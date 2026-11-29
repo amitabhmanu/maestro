@@ -95,6 +95,55 @@
    "genre": "Hindi film songs"
   },
   {
+   "name": "Shamshad Begum",
+   "wikidata": "Q3764762",
+   "born": 1919,
+   "died": 2013,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindi film songs"
+  },
+  {
+   "name": "Mahendra Kapoor",
+   "wikidata": "Q2737017",
+   "born": 1934,
+   "died": 2008,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindi film songs"
+  },
+  {
+   "name": "Suman Kalyanpur",
+   "wikidata": "Q3630686",
+   "born": 1937,
+   "died": 2026,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindi film songs"
+  },
+  {
+   "name": "Hemant Kumar",
+   "wikidata": "Q2732205",
+   "born": 1920,
+   "died": 1989,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer",
+    "composer"
+   ],
+   "genre": "Hindi and Bengali film songs"
+  },
+  {
    "name": "Talat Mahmood",
    "wikidata": "Q3595869",
    "born": 1924,
