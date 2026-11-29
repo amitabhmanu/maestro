@@ -125,3 +125,24 @@ def test_more_hfgk_ids_can_name_the_maestro(store_for):
     s.pack.data["identity"]["ids"]["hfgk"] = ["4357", "601"]
     assert hamraaz.maestro_person_id(s) == "4357" and hamraaz.maestro_person_ids(s) == ["4357", "601"]
     assert hamraaz._person(s, "601", "Rafi + Someone") == s.maestro_entity()
+
+
+def test_replay_resumes_where_it_stopped(store_for, tmp_path):
+    from maestro.crawl.runner import import_page, replay
+
+    old, new = store_for("rafi"), store_for("rafi")
+    raw = old.record_raw_page(hamraaz.BASE + "film.php?id=11", 200, "x", str(FIX / "film.html"))
+    job = old.enqueue_crawl(hamraaz.BASE + "film.php?id=11", "hamraaz", "container_sweep")
+    old.conn.execute("UPDATE job SET status = 'done', raw_page_id = %s WHERE id = %s", (raw, job["id"]))
+    import_page(old, "mohdrafi", "http://www.mohdrafi.com/x", ROOT / "tests" / "fixtures" / "mohdrafi" / "language.tsv",
+                tmp_path, {"tier": "B", "language": "Telugu"})
+    replay(old, new, only={"hamraaz"})  # a replay that stopped after the first page
+    stats = replay(old, new, resume=True)
+    # The film page is read again (the last one recorded), the import for the first time; nothing doubles.
+    assert stats.as_dict() == {"done": 2, "failed": 0, "skipped": 0}
+    assert len(new.query_graph("SELECT id FROM job")) == 1 and len(new.query_graph("SELECT id FROM raw_page")) == 2
+    stats = replay(old, new, resume=True)
+    assert stats.as_dict() == {"done": 1, "failed": 0, "skipped": 1}
+    fresh = store_for("rafi")
+    replay(old, fresh)
+    assert new.coverage_report()["tiers"] == fresh.coverage_report()["tiers"]
