@@ -12,6 +12,13 @@
     queued (the film records it as `soundtrack_article`) and read the same way, with its album infobox
     (`record_company` label, `album_release` date).
 
+A film score is not a song list: a track listing whose heading or caption names a score ("Original Motion
+Picture Score", "Complete score"), that follows a "Film score by ..." album infobox, or that comes after a
+lead naming only the score is left out, and the film gets a `score_tracks` count instead. A song already
+listed for the film (another edition of the album, or the film and its soundtrack page) is not listed again.
+Franchise pages ("Music of Superman", "Superman music", "List of ... albums") are not followed: they mix
+many films.
+
 Song titles go through the pack's lyrics policy like any title. The film is the container whose
 `wikipedia` claim names this article (or whose `soundtrack_article` names the soundtrack page); a page
 that matches no register film writes nothing.
@@ -26,7 +33,7 @@ from urllib.parse import quote, unquote, urlsplit
 from maestro.wikitable import Table, read_tables
 
 SOURCE = "wikipedia"
-VERSION = "3"
+VERSION = "4"
 BASE = "https://en.wikipedia.org/wiki/"
 MUSIC_HEADINGS = re.compile(r"\b(soundtrack|music|songs?|track ?list(?:ing)?|album|musical numbers?)\b", re.I)
 _SPLIT = re.compile(r"\s*(?:,|;|\band\b|&|/|\n)\s*")
@@ -100,9 +107,14 @@ def song_tables(page_html: str, whole_page: bool = False) -> list[tuple[Table, d
     """Track listings and song tables, each with the credits its listing gives every song ("All lyrics
     are written by ..."): in music sections, or anywhere on a soundtrack's own page."""
     out = []
+    boxes = [(m.start(), _album_type(page_html, m.start())) for m in _INFOBOX.finditer(page_html)]
+    sections = [m.start() for m in re.finditer(r"<h2\b", page_html)]
     for pos, block in _blocks(page_html):
         heading = _heading_at(page_html, pos)
         if not (whole_page or MUSIC_HEADINGS.search(heading)):
+            continue
+        if _is_score(page_html, pos, block, heading, boxes, sections, whole_page):
+            out.append((None, {"score": len(re.findall(r"<tr\b", block)) - 1}))
             continue
         text = _plain(block.split("<table", 1)[0])
         common = {}
@@ -126,9 +138,51 @@ def song_tables(page_html: str, whole_page: bool = False) -> list[tuple[Table, d
     return out
 
 
+_INFOBOX = re.compile(r'<table class="infobox')
+_ALBUM_TYPE = re.compile(r"\b(film score|score album|soundtrack album|studio album|compilation album|cast recording|"
+                         r"live album|remix album|extended play|single)\b\s*(?:/\s*[a-z ]+?\s*)?by\b", re.I)
+
+
+def _album_type(page_html: str, pos: int) -> str | None:
+    """An album infobox's kind ("Film score by John Williams" -> "film score")."""
+    m = _ALBUM_TYPE.search(_plain(page_html[pos:pos + 6000].replace("<", " <")))
+    return m.group(1).lower() if m else None
+
+
+def _is_score(page_html, pos, block, heading, boxes, sections, whole_page) -> bool:
+    """A track listing of the film's score, not its songs."""
+    cap = re.search(r"<caption.*?</caption>", block, re.S)
+    named = f"{heading} {_plain(cap.group(0)) if cap else ''}".lower()
+    columns = " ".join(_plain(h) for h in re.findall(r"<th\b[^>]*>(.*?)</th>", block, re.S)[:8]).lower()
+    if re.search(r"\bsongs?\b|musical numbers?|soundtrack album", named) or re.search(r"lyric|words", columns):
+        return False
+    if re.search(r"\bscore\b", named):
+        return True
+    if re.search(r"perform|artist|vocal|singer|extra|writer", columns):
+        return False
+    start = max([h for h in sections if h < pos], default=0)
+    kinds = [k for i, k in boxes if start <= i < pos and k] or \
+        ([k for i, k in boxes if i < pos and k][:1] if whole_page else [])
+    if kinds:
+        return kinds[-1] in ("film score", "score album")
+    lead = _plain(page_html[max(start, pos - 1500):pos].replace("</", " </")).lower()
+    return bool(re.search(r"\bscore\b", lead) and not re.search(r"\bsongs?\b", lead))
+
+
+def score_tracks(page_html: str, whole_page: bool = False) -> int:
+    return sum(c.get("score", 0) for t, c in song_tables(page_html, whole_page) if t is None)
+
+
+def title_key(title: str) -> str:
+    """The same track on two editions: same title, versions ("Reprise") kept apart."""
+    return re.sub(r"[^a-z0-9]", "", re.sub(r"\[.*?\]", "", (title or "").lower()))
+
+
 def parse_songs(page_html: str, whole_page: bool = False) -> list[dict]:
     songs = []
     for t, common in song_tables(page_html, whole_page):
+        if t is None:
+            continue
         headers = [h.lower() for h in t.header_texts()]
         ti = _col(headers, "title", "song", "track")
         si = _col(headers, "singer", "artist", "vocal", "performer", "playback", "extra")
@@ -350,6 +404,8 @@ def soundtrack_articles(page_html: str) -> list[str]:
         end = marks[i + 1][0] if i + 1 < len(marks) else len(page_html)
         for target in _MAIN.findall(page_html[pos:end]):
             title = unquote(html.unescape(target)).replace("_", " ")
+            if re.search(r"^(?:music of|list of)\b|\bmusic$|discography", title, re.I):
+                continue  # a franchise's music page mixes many films
             if re.search(r"soundtrack|album|music", title, re.I) and title not in out:
                 out.append(title)
     return out
@@ -400,9 +456,25 @@ def extract(ctx) -> None:
             ctx.enqueue(film_url(st), "wikipedia_film_songs", "enrich", priority=20)
     for k, v in album_details(page).items() if is_soundtrack else ():
         claim(film, k, v)
+    if scored := score_tracks(page, whole_page=is_soundtrack):
+        claim(film, "score_tracks", scored)
     songs = parse_songs(page, whole_page=is_soundtrack)
     if not songs and not is_soundtrack:
         songs = [{**s, "duration": None, "version": None} for s in song_lists(page)]
+    # one song once per film: other editions of the album, or the film page and its soundtrack page
+    seen = {title_key(r["t"]) for r in store.conn.execute(
+        """SELECT t.value #>> '{}' AS t FROM claim m
+           JOIN claim t ON t.entity_id = m.entity_id AND t.field = 'title' AND t.status = 'active'
+           JOIN claim x ON x.entity_id = m.entity_id AND x.field = 'xref' AND x.source_id = %s
+           WHERE m.field = 'part_of' AND m.ref_entity_id = %s AND m.status = 'active'
+             AND NOT (x.value #>> '{}') LIKE %s""", (SOURCE, film, article.replace("%", r"\%") + "#%")).fetchall()}
+    kept = []
+    for s in songs:
+        k = title_key(s["title"])
+        if k and k not in seen:
+            seen.add(k)
+            kept.append(s)
+    songs = kept
     if not songs:
         return
     year = store.conn.execute(

@@ -207,3 +207,55 @@ def test_raga_list(store_for):
     assert s.conn.execute("SELECT value FROM claim WHERE entity_id = %s AND field = 'raga'", (song,)).fetchone()["value"] == "Bhairavi"
     gaps = s.conn.execute("SELECT count(*) AS n FROM claim WHERE field = 'listing_gap' AND status = 'active'").fetchone()
     assert gaps["n"] == 1
+
+
+def _listing(heading, rows, columns="<th>No.</th><th>Title</th><th>Length</th>", caption=""):
+    body = "".join(f"<tr><th>{i}.</th><td>\"{t}\"</td><td>2:00</td></tr>" for i, t in enumerate(rows, 1))
+    return (f'<div class="mw-heading mw-heading2"><h2 id="{heading}">{heading}</h2></div>'
+            f'<div class="track-listing"><table class="tracklist">{caption}<tbody><tr>{columns}</tr>{body}'
+            '</tbody></table></div>')
+
+
+def test_wikipedia_film_songs_score_left_out():
+    # A soundtrack page with a film score infobox: its cues are counted, not listed as songs.
+    score_box = ('<table class="infobox vevent haudio"><tr><th>Film score by John Williams</th></tr>'
+                 '<tr><th>Released</th><td>1975</td></tr></table>')
+    page = f"<html><body>{score_box}{_listing('Track listing', ['Main Title', 'Shark Cage Fugue'])}</body></html>"
+    assert wfs.parse_songs(page, whole_page=True) == [] and wfs.score_tracks(page, whole_page=True) == 2
+    # The same infobox, but the listing names lyricists: songs after all (a musical's "film score").
+    lyrics = "<th>No.</th><th>Title</th><th>Lyrics</th><th>Length</th>"
+    page = f"<html><body>{score_box}{_listing('Track listing', ['On the Open Road'], lyrics)}</body></html>"
+    assert [s["title"] for s in wfs.parse_songs(page, whole_page=True)] == ["On the Open Road"]
+    # A film page with both: the caption names the score.
+    page = ("<html><body>" + _listing("Soundtrack", ["Little Light of Mine"],
+                                      "<th>No.</th><th>Title</th><th>Performer(s)</th><th>Length</th>")
+            + _listing("Music", ["Cue One", "Cue Two", "Cue Three"], caption="<caption>Score</caption>")
+            + "</body></html>")
+    assert [s["title"] for s in wfs.parse_songs(page)] == ["Little Light of Mine"] and wfs.score_tracks(page) == 3
+
+
+def test_wikipedia_film_songs_franchise_pages_not_followed():
+    page = """<html><body><div class="mw-heading mw-heading2"><h2 id="Music">Music</h2></div>
+<div role="note" class="hatnote">Main articles: <a href="https://en.wikipedia.org/wiki/Superman_II_(soundtrack)">Superman II (soundtrack)</a>
+and <a href="https://en.wikipedia.org/wiki/Superman_music">Superman music</a>
+and <a href="https://en.wikipedia.org/wiki/Music_of_the_DC_Universe">Music of the DC Universe</a></div></body></html>"""
+    assert wfs.soundtrack_articles(page) == ["Superman II (soundtrack)"]
+
+
+def test_wikipedia_film_songs_one_listing_per_film(store_for):
+    s = store_for("hindi-films")
+    fid = s.find_or_create_by_xref("container", "wikidata", "Q5", "Film X")
+    s.upsert_claim(fid, "wikipedia", value="Film X", source_id="wikidata")
+    ctx, _ = _ctx(s, "https://en.wikipedia.org/wiki/Film_X", TRACKS)
+    wfs.extract(ctx)
+    # The soundtrack page lists the same songs again, plus one more: only the new one is added.
+    extra = TRACKS.replace('<tr class="tracklist-total-length">',
+                           '<tr><th>4.</th><td>"Bonus Song"</td><td>Shaan</td><td>3:00</td></tr>'
+                           '<tr class="tracklist-total-length">').split('<table class="wikitable">')[0]
+    ctx, _ = _ctx(s, "https://en.wikipedia.org/wiki/Film_X_(soundtrack)", extra)
+    wfs.extract(ctx)
+    titles = [x["title"] for x in filmsongs.load_songs(s)[fid]]
+    assert sorted(titles) == ["Bonus Song", "Koi Kahe", "Koi Kahe (Reprise)", "Tamma Tamma (Recreated)"]
+    # Reading the same page again adds nothing.
+    wfs.extract(ctx)
+    assert len(filmsongs.load_songs(s)[fid]) == 4
