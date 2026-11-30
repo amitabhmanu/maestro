@@ -1,6 +1,8 @@
-"""hindigeetmala.net's song list for a singer: every song the site credits to them, with film, year and credits.
+"""hindigeetmala.net's song list for a singer, music director or lyricist (the pack's `roles.primary`):
+every song the site credits to them, with film, year and credits.
 
 Seed: https://www.hindigeetmala.net/singer/<identity.ids.hindigeetmala>.php, e.g. mohammed_rafi
+(/music_director/ or /lyricist/ for a composer or lyricist maestro)
 (robots.txt allows everything). The list
 runs over pages of ten (`?page=2` ... "Page 1 of 456" in the title); the first page queues the rest.
 Each song is marked up with schema.org microdata: title, singers, music director, film with its year,
@@ -31,12 +33,22 @@ EXTRACTOR = "hindigeetmala"
 BASE = "https://www.hindigeetmala.net/"
 
 
+ROLE_PAGES = {"singer": "singer", "composer": "music_director", "lyricist": "lyricist"}
+
+
 def maestro_path(store) -> str:
-    """The maestro's list page on the site, from the pack's `identity.ids.hindigeetmala`."""
+    """The maestro's list page on the site, from the pack's `identity.ids.hindigeetmala` and
+    `roles.primary`: /singer/<name>.php, /music_director/<name>.php or /lyricist/<name>.php."""
     name = (store.pack.data["identity"].get("ids") or {}).get("hindigeetmala")
     if not name:
         raise ValueError("the pack has no identity.ids.hindigeetmala (the <name> in /singer/<name>.php)")
-    return f"/singer/{name}.php"
+    kind = ROLE_PAGES.get(store.pack.data["roles"]["primary"], "singer")
+    return f"/{kind}/{name}.php"
+
+
+def maestro_roles(store) -> set[str]:
+    """The song roles that make a song the maestro's (the pack's `roles.in_scope`)."""
+    return set(store.pack.data["roles"]["in_scope"]) & set(ROLE_PAGES)
 
 TRACK = re.compile(r'<tr itemprop="track".*?</tr></table></td></tr>', re.S)
 NON_FILM = re.compile(r"^non[- ]?film", re.I)
@@ -230,11 +242,12 @@ def extract(ctx) -> None:
                 claim(fid, "year", film["year"])
             claim(song, "part_of", {}, ref=fid)
         sings = False
+        roles = maestro_roles(store)
         for role, people in (("singer", s["singers"]), ("composer", s["composers"]), ("lyricist", s["lyricists"])):
             for path, name in people:
                 pid = _person(store, path, name)
                 claim(song, "credit", {"role": role}, ref=pid)
-                sings = sings or (role == "singer" and pid == maestro)
+                sings = sings or (role in roles and pid == maestro)
         for path, name in s["actors"]:
             claim(song, "on_screen", ref=_person(store, path, name))
         for c in s["categories"]:

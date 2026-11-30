@@ -7,7 +7,9 @@ Two page kinds:
                    yields no song of theirs shows up as a gap.
   film.php?id=N    a film with its full song list: writes the film, its songs and every credit
 
-Song-level singers, lyricists and composers come from the song rows; actors shown with a song
+Song-level singers, lyricists and composers come from the song rows; a song is the maestro's when
+they hold one of the pack's `roles.in_scope` on it (or the film's crew gives them that role and the
+song row names nobody in it); actors shown with a song
 (picturisation) become `on_screen` claims, which the canon finder uses later.
 """
 
@@ -41,6 +43,15 @@ def maestro_person_ids(store) -> list[str]:
     if not pid:
         raise ValueError("the pack has no identity.ids.hfgk: find the maestro's person.php?id= on hamraaz.org")
     return [str(p) for p in pid] if isinstance(pid, list) else [str(pid)]
+
+
+SONG_ROLES = {"singer", "composer", "lyricist"}  # the roles HFGK credits on a song row
+
+
+def maestro_song_roles(store) -> set[str]:
+    """The song roles that make a song the maestro's: the pack's `roles.in_scope` (a singer's canon is
+    the songs they sing, a composer's the songs they compose, a lyricist's the songs they write)."""
+    return set(store.pack.data["roles"]["in_scope"]) & SONG_ROLES
 
 
 def maestro_person_id(store) -> str:
@@ -120,25 +131,35 @@ def extract(ctx) -> None:
     claim(film, "song_count", len(data["songs"]))
 
     maestro = store.maestro_entity()
+    ids = maestro_person_ids(store)
+    roles = maestro_song_roles(store)
+    # Roles the film's crew gives the maestro alone (e.g. its only music director): they hold for a sung
+    # song whose own row names nobody in that role. Rows with no credit at all (instrumentals, dialogue,
+    # "There may be more songs") are never the maestro's this way.
+    film_roles = {r for r in roles if any(c["role"] == r and c["person_id"] in ids for c in data["crew"])
+                  and all(c["person_id"] in ids for c in data["crew"] if c["role"] == r)}
     for s in data["songs"]:
         song = store.find_or_create_by_xref("song", SOURCE, s["id"], s["title"])
         claim(song, "title", s["title"])
         if s["title_hi"]:
             claim(song, "title_hi", s["title_hi"])
         claim(song, "part_of", {"position": s["number"]}, ref=film)
-        sings = False
+        mine = False
         for c in s["credits"]:
             pid = _person(store, c["person_id"], c["name"])
             if pid is None:
                 claim(song, "credit_unlinked", {"role": c["role"], "name": c["name"]})
                 continue
             claim(song, "credit", {"role": c["role"]}, ref=pid)
-            sings = sings or (pid == maestro and c["role"] == "singer")
+            mine = mine or (pid == maestro and c["role"] in roles)
+        if any(c["role"] == "singer" for c in s["credits"]):
+            mine = mine or any(not any(c["role"] == r for c in s["credits"]) for r in film_roles)
         for o in s["on_screen"]:
             claim(song, "on_screen", ref=_person(store, o["person_id"], o["name"]))
-        if sings:
+        if mine:
             # Tier A = Hindi film songs from released films; HFGK gives undated (unreleased) films a decade only.
             store.upsert_claim(song, "tier", value="A" if year.isdigit() else "C", source_id="claude",
                                kind="decided", extractor="hamraaz")
-    if any(c["role"] == "singer" and c["person_id"] in maestro_person_ids(store) for s in data["songs"] for c in s["credits"]):
-        claim(film, "credit", {"role": "singer"}, ref=maestro)
+    for role in sorted(roles):
+        if any(c["role"] == role and c["person_id"] in ids for s in data["songs"] for c in s["credits"]):
+            claim(film, "credit", {"role": role}, ref=maestro)

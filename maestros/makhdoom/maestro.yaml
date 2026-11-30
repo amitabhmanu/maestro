@@ -1,0 +1,92 @@
+# Drafted 30 Nov 2026 as a pilot of the "rare and revered" maestros (Amitabh: "continue all threads",
+# after the proposal https://claude.ai/artifact/WBBybtTkSuHkB42PJD4rUc). Template: the singers batch (Talat).
+version: 1
+status: approved
+identity:
+  name: Makhdoom Mohiuddin
+  slug: makhdoom
+  ids: {wikidata: "Q3764772", viaf: "47845297", isni: "0000000081267428", hfgk: ["9589", "24173"], hindigeetmala: "makhdoom_mohiuddin"}
+  variants: ["Makhdum Mohiuddin", "'Makhdum' Mohiuddin", "Makhdoom Mohiuddin", "मख़दूम मोहिउद्दीन"]
+  namesakes: []
+  active: [1960, 1983]
+  died: 1969
+  # No reissues_after: films after his death (Gaman 1978, Bazaar 1982) set his published poems anew.
+  _why:
+    reason: "Wikidata Q3764772 (entity data, 30 Nov 2026); HFGK person ids from the Hindi film register dump v5. HFGK holds him as two people: 9589 (6 films) and 24173 (one undated film, Insaf Kahan Hai)."
+    confidence: 0.85
+    evidence: [https://www.wikidata.org/wiki/Q3764772, "https://hamraaz.org/filmssite/public/person.php?id=9589", "https://www.hindigeetmala.net/lyricist/makhdoom_mohiuddin.php"]
+roles:
+  primary: lyricist
+  in_scope: [lyricist]
+  out_of_scope: []
+  _why:
+    reason: "Lyricist canon: film songs set to his poems. He died in 1969; later films (Gaman 1978, Bazaar 1982) used poems he had published."
+    confidence: 0.8
+canon_model:
+  unit: song
+  version_levels: [work, recording, release]
+  container: film
+  container_has_full_listing: true
+  _why:
+    reason: Same shape as Rafi's and Lata's canons. HFGK lists every song of every Hindi film to 1985, with song-level credits.
+    confidence: 0.9
+tiers:
+  A: {label: "Hindi film songs with his words, from released films", target_missing: 0.01}
+  C: {label: "Unreleased or shelved films (e.g. Insaf Kahan Hai)", target_missing: report_only}
+registers:
+  - name: HFGK Online V2.0 (Hindi Film Geet Kosh database, films and songs 1931-1985)
+    tiers: [A]
+    access: crawlable
+    role: ground_truth
+    url: "https://hamraaz.org/filmssite/public/person.php?id=9589"
+    _why:
+      reason: The person's HFGK filmography; the hamraaz extractor counts a song as theirs when they hold one of roles.in_scope on it. It stops at 1985. Same permission caveat as Rafi and Lata.
+      confidence: 0.85
+  - name: Hindi film register (maestros/hindi-films), all Hindi films with HFGK songs to 1985 and Wikipedia track listings after
+    tiers: [A]
+    access: crawlable
+    role: independent_check
+    _why:
+      reason: "7 songs in 7 films with Makhdum Mohiuddin as lyricist in register dump v5, 0 Binaca hits 1953-1983 (30 Nov 2026)."
+      confidence: 0.7
+sources:
+  - {id: hfgk_online, kind: structured, lineage: hfgk, reliability: 0.95, access: crawlable, url: "https://hamraaz.org/filmssite/public/", sweep: {url: "https://hamraaz.org/filmssite/public/person.php?id=9589", extractor: hamraaz, purpose: spine}, container_url: "https://hamraaz.org/filmssite/public/film.php?id={xref}"}
+  - {id: hindigeetmala, kind: semi, lineage: hindigeetmala, reliability: 0.85, access: crawlable, url: "https://www.hindigeetmala.net", unit_mode: enrich, enrich_until: 1985, extractor: hindigeetmala, sweep: {url: "https://www.hindigeetmala.net/lyricist/makhdoom_mohiuddin.php", extractor: hindigeetmala, purpose: spine}, _why: {reason: "4 songs on the site (30 Nov 2026)."}}
+  - {id: wikipedia_ragas, kind: semi, lineage: wiki, reliability: 0.6, access: crawlable, url: "https://en.wikipedia.org/wiki/List_of_film_songs_based_on_ragas", unit_mode: enrich, extractor: wikipedia_ragas, sweep: {url: "https://en.wikipedia.org/wiki/List_of_film_songs_based_on_ragas", extractor: wikipedia_ragas, purpose: enrich}}
+  - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+  - {id: songsofyore, kind: prose, lineage: songsofyore, reliability: 0.75, access: unavailable, url: https://www.songsofyore.com}  # robots.txt shuts out AI crawlers: import posts the user saves
+lexicon:
+  people_aliases: [../hindi-films/lexicon/people.tsv]
+  not_people: ../hindi-films/lexicon/not_people.tsv
+  styles: ../hindi-films/lexicon/ragas.tsv
+  lyric_stopwords: ../hindi-films/lexicon/lyric_stopwords.tsv
+  lyric_concepts: ../hindi-films/lexicon/lyric_concepts.tsv
+  lyric_variants: ../hindi-films/lexicon/lyric_variants.tsv
+collaborators:
+  composers: ["Jaidev", "Khayyam", "Iqbal Qureshi", "Salil Chowdhury", "Vanraj Bhatia"]
+verification:
+  method: credit
+taxonomies:
+  style: raga
+media_links:
+  lyrics_sites: [hindigeetmala.net, atulsongaday.me]
+  sources: {}
+popularity_signals:
+  contemporary: [binaca_geetmala, filmfare]
+  enduring: [reissues, wikipedia_articles, youtube, lastfm]
+  esteem: [songsofyore, expert_posts, atulsongaday]
+  lists: expert_lists.tsv
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  lyric_fields: [title, title_hi]
+  audio: derived_features_only
+budget:
+  crawl_requests_per_round: 1000
+  per_domain_rps: 0.5
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "Non-film settings of his poems (ghazal albums by Talat Aziz, Jagjit Singh and others): in scope as tier B?"
