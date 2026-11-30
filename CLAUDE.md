@@ -1,6 +1,6 @@
 # maestro
 
-A Claude Code harness that builds a complete, sourced canon for one specified maestro (singer, composer, lyricist or other music role, from any country or genre). Pilots: Mohammed Rafi, Eddy Arnold, Jean Wiener. Fourth maestro: Lata Mangeshkar (`maestros/lata`, approved 19 Nov 2026).
+A Claude Code harness that builds a complete, sourced canon for one specified maestro (singer, composer, lyricist or other music role, from any country or genre). Pilots: Mohammed Rafi, Eddy Arnold, Jean Wiener. Fourth maestro: Lata Mangeshkar (`maestros/lata`, approved 19 Nov 2026). Bollywood singers batch 1 (29 Nov 2026, built one at a time on the PC like Lata): `maestros/asha`, `kishore`, `geeta-dutt`, `shamshad`, `manna-dey`, `mahendra-kapoor`, `mukesh`, `suman`, `talat`, `hemant`.
 
 ## Architecture in one paragraph
 

@@ -1,0 +1,103 @@
+# Drafted 29 Nov 2026 for the Bollywood singers batch (Amitabh: "go with the plan"), on Lata's pack as template.
+version: 1
+status: approved
+identity:
+  name: Manna Dey
+  slug: manna-dey
+  # HFGK 17261 is the singer; 3700 holds his music director (11) and assistant MD credits, out of scope here.
+  ids: {wikidata: "Q156310", musicbrainz: "22f54aa9-3408-4de4-b953-cd44564f10a4", viaf: "3697137", isni: "0000000078389467", bnf: "13921558g", discogs: "621203", hfgk: "17261", hindigeetmala: "manna_dey"}
+  variants: ["Manna De", "Prabodh Chandra Dey", "मन्ना डे", "মান্না দে"]
+  namesakes: []
+  active: [1942, 2006]
+  died: 2013
+  reissues_after: 2013
+  _why:
+    reason: Wikidata Q156310 is the singer (maestro-identify, 29 Nov 2026); Discogs, MusicBrainz, VIAF and ISNI from its claims. Active years from the Hindi film register's first and last dated songs and Wikidata dates.
+    confidence: 0.9
+    evidence: [https://www.wikidata.org/wiki/Q156310, "https://hamraaz.org/filmssite/public/person.php?id=17261", "https://www.hindigeetmala.net/singer/manna_dey.php"]
+roles:
+  primary: singer
+  in_scope: [singer]
+  out_of_scope: [actor, producer, composer]
+  _why:
+    reason: Music contributions as a singer first, as for Rafi; other music roles are an open question.
+    confidence: 0.8
+canon_model:
+  unit: song
+  version_levels: [work, recording, release]
+  container: film
+  container_has_full_listing: true
+  _why:
+    reason: Same shape as Rafi's and Lata's canons. HFGK lists every song of every Hindi film to 1985.
+    confidence: 0.9
+tiers:
+  A: {label: "Hindi film songs from released films", target_missing: 0.01}
+  B: {label: "Non-Hindi film songs and non-film songs", target_missing: 0.05}
+  C: {label: "Unreleased or shelved films, chorus, radio and live recordings", target_missing: report_only}
+registers:
+  - name: HFGK Online V2.0 (Hindi Film Geet Kosh database, films and songs 1931-1985)
+    tiers: [A]
+    access: crawlable
+    role: ground_truth
+    url: "https://hamraaz.org/filmssite/public/person.php?id=17261"
+    _why:
+      reason: The singer's HFGK filmography. It stops at 1985. Same permission caveat as Rafi and Lata.
+      confidence: 0.85
+  - name: Hindi film register (maestros/hindi-films), all Hindi films with HFGK songs to 1985 and Wikipedia track listings after
+    tiers: [A]
+    access: crawlable
+    role: independent_check
+    _why:
+      reason: "1,271 new (not reused) songs credited to Manna Dey in register dump v5 (29 Nov 2026); `maestro-films check-canon` checks the canon's films against it."
+      confidence: 0.7
+sources:
+  - {id: hfgk_online, kind: structured, lineage: hfgk, reliability: 0.95, access: crawlable, url: "https://hamraaz.org/filmssite/public/", sweep: {url: "https://hamraaz.org/filmssite/public/person.php?id=17261", extractor: hamraaz, purpose: spine}, container_url: "https://hamraaz.org/filmssite/public/film.php?id={xref}"}
+  - {id: hindigeetmala, kind: semi, lineage: hindigeetmala, reliability: 0.85, access: crawlable, url: "https://www.hindigeetmala.net", unit_mode: enrich, enrich_until: 1985, extractor: hindigeetmala, sweep: {url: "https://www.hindigeetmala.net/singer/manna_dey.php", extractor: hindigeetmala, purpose: spine}, _why: {reason: "1,390+ songs on the site (29 Nov 2026). As for Lata: details only to 1985, where it mostly copies HFGK; from 1986 it creates the songs HFGK cannot hold, so its lineage is its own."}}
+  - {id: wikipedia_ragas, kind: semi, lineage: wiki, reliability: 0.6, access: crawlable, url: "https://en.wikipedia.org/wiki/List_of_film_songs_based_on_ragas", unit_mode: enrich, extractor: wikipedia_ragas, sweep: {url: "https://en.wikipedia.org/wiki/List_of_film_songs_based_on_ragas", extractor: wikipedia_ragas, purpose: enrich}}
+  - {id: hindigeetmala_lyrics, kind: semi, lineage: hindigeetmala, reliability: 0.8, access: crawlable, url: "https://www.hindigeetmala.net", unit_mode: enrich, extractor: hindigeetmala_lyrics}  # private lyrics for word counts only
+  - {id: lrclib, kind: structured, lineage: lrclib, reliability: 0.7, access: api, api_rps: 1, url: "https://lrclib.net/api/", unit_mode: enrich, extractor: lrclib}  # private lyrics for word counts only
+  - {id: musicbrainz, kind: structured, lineage: musicbrainz, reliability: 0.8, access: api, api_rps: 1, distinct_ids: false, url: "https://musicbrainz.org/ws/2/", sweep: {url: "https://musicbrainz.org/ws/2/release?track_artist=22f54aa9-3408-4de4-b953-cd44564f10a4&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits", purpose: spine}}
+  - {id: discogs, kind: structured, lineage: discogs, reliability: 0.75, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, sweep: {url: "https://api.discogs.com/artists/621203/releases?sort=year&per_page=100&page=1", extractor: discogs, purpose: spine}}
+  - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
+  - {id: atulsongaday, kind: semi, lineage: atul, reliability: 0.75, access: unavailable, url: https://atulsongaday.me}  # bot challenge: reuse the saved "List of songs yearwise" page (manual-imports/rafi/atul-songs-yearwise.html)
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+  - {id: songsofyore, kind: prose, lineage: songsofyore, reliability: 0.75, access: unavailable, url: https://www.songsofyore.com}  # robots.txt shuts out AI crawlers: import posts the user saves
+lexicon:
+  people_aliases: [lexicon/people.tsv, ../hindi-films/lexicon/people.tsv]
+  not_people: ../hindi-films/lexicon/not_people.tsv
+  styles: ../hindi-films/lexicon/ragas.tsv
+  lyric_stopwords: ../hindi-films/lexicon/lyric_stopwords.tsv
+  lyric_concepts: ../hindi-films/lexicon/lyric_concepts.tsv
+  lyric_variants: ../hindi-films/lexicon/lyric_variants.tsv
+collaborators:
+  composers: ["S. N. Tripathi", "Shankar-Jaikishan", "Laxmikant-Pyarelal", "R. D. Burman", "Chitragupt", "Kalyanji-Anandji", "S. D. Burman", "Salil Chowdhury", "Anil Biswas", "Shankar Rao Vyas"]
+  co_singers: ["Asha Bhosle", "Lata Mangeshkar", "Mohammed Rafi", "Kishore Kumar", "Geeta Dutt", "Mahendra Kapoor"]
+verification:
+  method: voice
+  references: gold/voice_refs/
+  confusables: ["Mohammed Rafi", "Kishore Kumar", "Mukesh", "Mahendra Kapoor", "Talat Mahmood", "Hemant Kumar"]
+taxonomies:
+  style: raga
+media_links:
+  lyrics_sites: [hindigeetmala.net, atulsongaday.me]
+  sources: {atulsongaday: lyrics}
+popularity_signals:
+  contemporary: [binaca_geetmala, filmfare]
+  enduring: [reissues, wikipedia_articles, youtube, lastfm]
+  esteem: [songsofyore, expert_posts, atulsongaday]
+  lists: expert_lists.tsv
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  lyric_fields: [title, title_hi]
+  audio: derived_features_only
+budget:
+  crawl_requests_per_round: 5000
+  per_domain_rps: 0.5
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "Tier B register for non-Hindi and non-film songs: MusicBrainz, Discogs, Wikipedia; any fan list Amitabh can save pages from."
+  - "Other music roles (composer credits) in scope?"
+  - Permission from the HFGK Online site master before going live (same as Rafi and Lata).
