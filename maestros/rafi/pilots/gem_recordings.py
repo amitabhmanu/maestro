@@ -255,7 +255,7 @@ def _before_candidate(http, cache, g, b):
 
 
 NON_ORIGINAL = re.compile(r"\b(cover(ed)? by|cover|karaoke|re-?mix|mix|pitch|instrumental|unplugged|tribute|"
-                          r"recreated|reprise|guitar|flute|piano|sax(ophone)?|harmonium|violin|live)\b|\bwith [a-z]+\b")
+                          r"recreated|reprise|guitar|flute|piano|sax(ophone)?|harmonium|violin|live)\b|\bwith (mamta|tanusrita|friends?|my|me)\b")
 RIP_SITES = re.compile(r"pagal ?new|pagal ?world|hotmentos|songs ?\.? ?pk|djmaza|mr-?jatt|webmusic|downloadming|"
                        r"songspk|bestwap|wapking|djpunjab|mp3mad|raag\.fm|freshmaza|mymp3song|"
                        r"www\.[a-z0-9-]+\.(com|net|in|pk|me|co)")
@@ -283,7 +283,8 @@ def _film_or_year(g, text):
 
 def _eligible(c):
     return bool((c["singer_named"] or c["film_or_year"]) and not c["non_original"] and not c["rip_site"]
-                and c["sim"] >= 0.75)
+                # a partial title match (Mere Sapno Ki Rani vs ... Tum Nahi Ho) needs film or year too
+                and (c["sim"] >= 0.85 or (c["sim"] >= 0.75 and c["film_or_year"])))
 
 
 def _quality(c):
@@ -419,7 +420,7 @@ def main():
     s.add_argument("--out", required=True)
     s.add_argument("--before", nargs="*", help="earlier find-gems gems.csv files")
     s.add_argument("--measure", action="store_true", help="fetch, measure and delete the top candidates")
-    s.add_argument("--measure-top", type=int, default=3)
+    s.add_argument("--measure-top", type=int, default=5)
     s.add_argument("--rps", type=float, default=1.0)
     r = sub.add_parser("rip-check", help="flag piracy-site rips and covers among recordings already matched")
     r.add_argument("matches", nargs="+", help="matches.csv / gem-matches.csv files")
