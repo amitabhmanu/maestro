@@ -62,3 +62,5 @@ def test_a_wave_needs_several_films():
     assert not _spread(one_film, 1958, 1962)
     spread = [(1960, "A"), (1960, "B"), (1961, "C"), (1961, "A"), (1962, "D")]
     assert _spread(spread, 1958, 1962)
+    exactly_half = [(1995, "Gupt")] * 6 + [(1995, "A"), (1996, "B"), (1997, "C"), (1998, "D"), (1999, "E"), (1999, "F")]
+    assert not _spread(exactly_half, 1993, 2000)

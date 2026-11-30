@@ -38,7 +38,7 @@ MIN_SONGS = 8
 WAVE_MIN = 12          # a wave needs a word heard in at least this many songs
 WAVE_SHARE = 0.5       # and more than this share of them inside its window
 WAVE_WINDOWS = (3, 4, 5, 6, 8, 10)
-WAVE_FILMS = 3         # and songs from at least this many films inside the window, none holding half of them
+WAVE_FILMS = 3         # and songs from at least this many films inside the window, none holding half or more of them
                        # (a film's title echoing through its own songs, Gupt or Chhalia, is not a trend)
 
 # Devanagari -> a plain romanisation close to how Hindi film sites spell (no diacritics).
@@ -305,7 +305,7 @@ def word_films(songs: list[dict[str, Any]], lex: Lexicon, joined: dict[str, str]
 def _spread(occ: list[tuple[int, Any]], a: int, b: int) -> bool:
     films = Counter(c for y, c in occ if a <= y <= b)
     n = sum(films.values())
-    return len(films) >= WAVE_FILMS and films.most_common(1)[0][1] * 2 <= n
+    return len(films) >= WAVE_FILMS and films.most_common(1)[0][1] * 2 < n
 
 
 def waves(years: Counter, per: dict[str, Counter], stop: set[str], min_total: int = WAVE_MIN,
