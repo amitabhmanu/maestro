@@ -49,3 +49,15 @@ So the pilot does not show that vectors can't find copies; it shows previews can
   tracks; Qmax alignment is the classic baseline.
 - Ground truth from text (itwofs.com, the lists above) is easy and can be stored now as sourced
   claims ("tune source"), independent of audio.
+
+## Full tracks from archive.org (30 Nov, recordings published by 1965)
+
+12 reported copies where both songs predate 1966, plus 28 decoys (`copied_tunes_pre1966.tsv`,
+results in `copied-tunes-ia/`). archive.org search found 33 of 52 rows but only 2 of the 12 Hindi
+copies (Babuji Dheere Chalna, Dil Deke Dekho), so only 2 pairs could be tested; neither source came
+in the top 5 (Quizas ranked 9th by melody; Sugartime 18th to 30th). Several matches were other
+artists' 78s, a "revival" or undated items; two out-of-scope matches (a modern accordion cover,
+a remix) had their features deleted afterwards.
+
+Conclusion: archive.org cannot supply the Hindi side of the known copies, so it cannot test the
+method either. The test needs pinned recordings the user owns (`local` mode).
