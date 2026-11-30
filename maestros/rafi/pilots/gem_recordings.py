@@ -1,9 +1,10 @@
 """Find the best legal recording of each tagged gem (Rafi, Lata, ...), and say how good it is.
 
-Run on a machine that can reach archive.org and commons.wikimedia.org (the PC):
+Run on a machine that can reach archive.org (the PC):
 
     python maestros/rafi/pilots/gem_recordings.py search --gems GEMS.json --out DIR
         [--before gems.csv ...] [--measure] [--rps 1]
+    python maestros/rafi/pilots/gem_recordings.py rip-check MATCHES.csv ... --out FLAGS.csv
 
 ``GEMS.json`` lists the gems: ``[{"maestro", "unit", "title", "year", "container"}, ...]`` (rows
 of the gem-tags ledger). ``--before`` takes earlier ``find-gems`` outputs (``gems.csv``) so the
@@ -14,7 +15,15 @@ Sources, each searched in several ways (title words alone, title with film, film
 * Internet Archive items (mediatype audio): every audio file of each item, with format, bitrate
   (size over length), the item's collection and what its description says about the transfer
   (78 rpm, LP, cassette, CD, remaster).
-* Wikimedia Commons audio files (freely licensed by Commons' own rule).
+
+Wikimedia Commons was tried and dropped (25 Nov 2026): its search API is disallowed by robots.txt
+and it holds almost no Indian film songs.
+
+The best pick must name the singer or agree on film or year, and must look like the original
+record: covers, karaoke, mixes, pitch-shifted copies, instrumentals and modern-sounding recordings
+(noise floor under -60 dB) are kept as candidates but never picked; uploads that are rips from
+piracy download sites are flagged (``rip_site``) and never picked either. Each gem's earlier match
+(``--before``) is always a candidate, so a search never loses what the sound map already has.
 
 Legal posture (CLAUDE.md, Amitabh's approval 14 Nov 2026): only songs published in 1965 or
 earlier (public domain in India) are searched; later gems are listed with what would fill the gap.
@@ -41,7 +50,6 @@ sys.path.insert(0, str(Path(__file__).parent))
 from audio_gems import LAST_PD_YEAR, Http, _discard, _year, norm, sim  # noqa: E402
 
 IA_SEARCH = "https://archive.org/advancedsearch.php"
-COMMONS = "https://commons.wikimedia.org/w/api.php"
 NAMES = {"rafi": ["mohammed rafi", "mohd rafi", "md rafi", "rafi"],
          "lata": ["lata mangeshkar", "lata"]}
 LOSSLESS = {"Flac", "FLAC", "24bit Flac", "WAVE", "Apple Lossless Audio", "AIFF"}
@@ -79,17 +87,30 @@ def search(args):
                        gap="your own copy (CD, purchased download, Carvaan); analyse locally, keep features only")
             best_rows.append(row)
             continue
-        cands = _ia_candidates(http, meta_cache, g) + _commons_candidates(http, g)
+        cands = _ia_candidates(http, meta_cache, g)
+        prev = _before_candidate(http, meta_cache, g, b)
+        if prev:
+            cands = [c for c in cands if (c["identifier"], c["file"]) != (prev["identifier"], prev["file"])] + [prev]
         cands.sort(key=_rank, reverse=True)
         if args.measure:
-            for c in cands[: args.measure_top]:
-                c.update(_measure(http, c["download"]))
+            for c in [c for c in cands if _eligible(c)][: args.measure_top] + ([prev] if prev else []):
+                if "measured_q" not in c and "quality_note" not in c:
+                    c.update(_measure(http, c["download"]))
+                    if c.get("noise_floor_db") not in (None, "") and c["noise_floor_db"] < -60:
+                        c["non_original"] = c["non_original"] or "modern recording (noise floor under -60 dB)"
         cands.sort(key=_rank, reverse=True)
+        if prev:
+            row["before_flag"] = prev["rip_site"] or prev["non_original"]
         for c in cands:
-            cand_rows.append({"maestro": row["maestro"], "unit": g["unit"], **c})
-        if cands:
-            c = cands[0]
-            row.update(status="found", **{k: c.get(k, "") for k in BEST_FIELDS}, n_candidates=len(cands))
+            cand_rows.append({"maestro": row["maestro"], "unit": g["unit"], "eligible": _eligible(c), **c})
+        good = [c for c in cands if _eligible(c)]
+        if good:
+            c = good[0]
+            status = ("same as before" if prev and c is prev else "better than before" if prev else "new")
+            row.update(status=status, **{k: c.get(k, "") for k in BEST_FIELDS}, n_candidates=len(cands))
+        elif cands:
+            row.update(status="only doubtful candidates (wrong song, cover or rip)", n_candidates=len(cands),
+                       gap="your own copy (78/LP/CD); or a collector's upload to the Internet Archive")
         else:
             row.update(status="no legal source found", n_candidates=0,
                        gap="your own copy (78/LP/CD); or a collector's upload to the Internet Archive")
@@ -104,6 +125,7 @@ def search(args):
 
 
 BEST_FIELDS = ["source", "identifier", "file", "download", "page", "match_title", "sim", "singer_named",
+               "film_or_year", "rip_site",
                "format", "lossless", "kbps", "length_s", "transfer", "license", "quality",
                "bandwidth_khz", "noise_floor_db", "clipped_pct", "quality_note"]
 
@@ -125,7 +147,7 @@ def _queries(g):
     raw = [w for w in re.sub(r"[^A-Za-z ]+", " ", g["title"]).split() if len(w) > 1]
     # the canon spells as HFGK does (Kabhee, Hamane); uploads use common spellings (Kabhi, Hamne),
     # so long words are searched fuzzily (Lucene word~1)
-    fuzzy = [w.lower() + "~1" if len(w) >= 4 else w.lower() for w in raw[:4]]
+    fuzzy = [w.lower() + "~1" if len(w) >= 3 else w.lower() for w in raw[:4]]
     film = (g.get("container") or "").strip()
     short = NAMES.get(g.get("maestro"), [g.get("maestro", "")])[-1]
     qs = []
@@ -136,12 +158,14 @@ def _queries(g):
         qs.append(f'{" ".join(raw[:3])} "{film}"')
     if film:
         qs.append(f'"{film}" {short}')
+        fw = [w.lower() + "~1" if len(w) >= 4 else w.lower() for w in re.sub(r"[^A-Za-z ]+", " ", film).split()]
+        if len(fw) > 1:  # Preet Parayi / Parai
+            qs.append(" AND ".join(fw + [short]))
     return list(dict.fromkeys(qs))
 
 
 def _ia_candidates(http, cache, g):
     k = norm(g["title"])
-    names = NAMES.get(g.get("maestro"), [])
     found = {}
     for q in _queries(g):
         url = IA_SEARCH + "?" + urllib.parse.urlencode(
@@ -170,23 +194,8 @@ def _ia_candidates(http, cache, g):
                 s = sim(k, norm(str(title)))
                 if s < 0.72:
                     continue
-                ftext = " ".join(_s(f.get(x)) for x in ("title", "artist", "creator", "name")).lower()
-                length = _seconds(f.get("length"))
-                size = int(f.get("size") or 0)
-                kbps = round(size * 8 / length / 1000) if length and size else ""
+                c = _ia_candidate(ident, meta, f, title, s, g, text)
                 key = (ident, f["name"])
-                c = {"source": "Internet Archive", "identifier": ident, "file": f["name"],
-                     "download": f"https://archive.org/download/{ident}/{urllib.parse.quote(f['name'])}",
-                     "page": f"https://archive.org/details/{ident}", "match_title": str(title)[:120],
-                     "sim": round(s, 3), "singer_named": any(nm in ftext or nm in text for nm in names),
-                     "format": f.get("format"), "lossless": f.get("format") in LOSSLESS,
-                     "original": f.get("source") == "original", "kbps": kbps,
-                     "length_s": round(length) if length else "", "transfer": _transfer(text),
-                     "item_year": _year(m.get("year") or m.get("date")) or "",
-                     "license": _s(m.get("licenseurl")) or "none stated (public domain by date)",
-                     "collection": ",".join(m.get("collection", []) if isinstance(m.get("collection"), list)
-                                            else [_s(m.get("collection"))])}
-                c["quality"] = _quality(c)
                 if key not in found or _rank(c) > _rank(found[key]):
                     found[key] = c
     # an item's derivatives (VBR MP3 made from a FLAC) are the same recording: keep its best file
@@ -198,38 +207,83 @@ def _ia_candidates(http, cache, g):
     return list(by_rec.values())
 
 
-def _commons_candidates(http, g):
-    k = norm(g["title"])
-    raw = [w for w in re.sub(r"[^A-Za-z ]+", " ", g["title"]).split() if len(w) > 1][:4]
-    if len(raw) < 2:
-        return []
-    url = COMMONS + "?" + urllib.parse.urlencode(
-        {"action": "query", "format": "json", "generator": "search", "gsrnamespace": 6, "gsrlimit": 10,
-         "gsrsearch": f'{" ".join(raw)} filetype:audio', "prop": "imageinfo",
-         "iiprop": "url|size|mime|extmetadata"})
-    try:
-        pages = json.loads(http.get(url)).get("query", {}).get("pages", {})
-    except Exception as e:  # noqa: BLE001
-        print(f"  commons failed: {e}", file=sys.stderr)
-        return []
-    out = []
-    for p in pages.values():
-        ii = (p.get("imageinfo") or [{}])[0]
-        title = p["title"].split(":", 1)[-1].rsplit(".", 1)[0]
-        s = sim(k, norm(title))
-        if s < 0.72:
-            continue
-        ext = ii.get("extmetadata", {})
-        mime = ii.get("mime", "")
-        c = {"source": "Wikimedia Commons", "identifier": p["title"], "file": p["title"], "download": ii.get("url", ""),
-             "page": ii.get("descriptionurl", ""), "match_title": title, "sim": round(s, 3),
-             "singer_named": any(nm in json.dumps(ext).lower() for nm in NAMES.get(g.get("maestro"), [])),
-             "format": mime, "lossless": mime in ("audio/flac", "audio/x-flac", "audio/wav"), "original": True,
-             "kbps": "", "length_s": "", "transfer": "", "item_year": "",
-             "license": _s(ext.get("LicenseShortName", {}).get("value")), "collection": ""}
-        c["quality"] = _quality(c)
-        out.append(c)
-    return out
+def _ia_candidate(ident, meta, f, title, s, g, text):
+    m = meta.get("metadata", {})
+    names = NAMES.get(g.get("maestro"), [])
+    ftext = " ".join(_s(f.get(x)) for x in ("title", "artist", "creator", "album", "name")).lower()
+    length = _seconds(f.get("length"))
+    size = int(f.get("size") or 0)
+    alltext = f"{text} {ftext} {ident.lower()}"
+    c = {"source": "Internet Archive", "identifier": ident, "file": f["name"],
+         "download": f"https://archive.org/download/{ident}/{urllib.parse.quote(f['name'])}",
+         "page": f"https://archive.org/details/{ident}", "match_title": str(title)[:120],
+         "sim": round(s, 3), "singer_named": any(nm in alltext for nm in names),
+         "film_or_year": _film_or_year(g, alltext),
+         "non_original": _non_original(f"{ftext} {ident.lower()}"), "rip_site": _rip_site(alltext),
+         "format": f.get("format"), "lossless": f.get("format") in LOSSLESS,
+         "original": f.get("source") == "original",
+         "kbps": round(size * 8 / length / 1000) if length and size else "",
+         "length_s": round(length) if length else "", "transfer": _transfer(text),
+         "item_year": _year(m.get("year") or m.get("date")) or "",
+         "license": _s(m.get("licenseurl")) or "none stated (public domain by date)",
+         "collection": ",".join(m.get("collection", []) if isinstance(m.get("collection"), list)
+                                else [_s(m.get("collection"))])}
+    c["quality"] = _quality(c)
+    return c
+
+
+def _before_candidate(http, cache, g, b):
+    """The file the sound map already uses for this gem, as a candidate (never lost by a search)."""
+    ident, name = b.get("identifier"), b.get("file")
+    if not ident or not name:
+        return None
+    if ident not in cache:
+        try:
+            cache[ident] = json.loads(http.get(f"https://archive.org/metadata/{ident}"))
+        except Exception:  # noqa: BLE001
+            cache[ident] = None
+    meta = cache[ident]
+    f = next((f for f in (meta or {}).get("files", []) if f.get("name") == name), None)
+    if not meta or not f:
+        return None
+    m = meta.get("metadata", {})
+    text = " ".join(_s(m.get(x)) for x in ("title", "description", "subject", "notes", "creator")).lower()
+    title = f.get("title") or Path(name).stem
+    c = _ia_candidate(ident, meta, f, title, max(sim(norm(g["title"]), norm(str(title))), 0.85), g, text)
+    c["before"] = True
+    return c
+
+
+NON_ORIGINAL = re.compile(r"\b(cover(ed)? by|cover|karaoke|re-?mix|mix|pitch|instrumental|unplugged|tribute|"
+                          r"recreated|reprise|guitar|flute|piano|sax(ophone)?|harmonium|violin|live)\b|\bwith [a-z]+\b")
+RIP_SITES = re.compile(r"pagal ?new|pagal ?world|hotmentos|songs ?\.? ?pk|djmaza|mr-?jatt|webmusic|downloadming|"
+                       r"songspk|bestwap|wapking|djpunjab|mp3mad|raag\.fm|freshmaza|mymp3song|"
+                       r"www\.[a-z0-9-]+\.(com|net|in|pk|me|co)")
+
+
+def _non_original(text):
+    m = NON_ORIGINAL.search(text.replace("_", " "))
+    return m.group(0) if m else ""
+
+
+def _rip_site(text):
+    m = RIP_SITES.search(text)
+    return m.group(0) if m else ""
+
+
+def _film_or_year(g, text):
+    film = norm(g.get("container") or "")
+    if film and len(film) >= 4 and film in norm(text[:4000]):
+        return "film"
+    year = g.get("year")
+    if year and any(str(y) in text for y in range(int(year) - 1, int(year) + 2)):
+        return "year"
+    return ""
+
+
+def _eligible(c):
+    return bool((c["singer_named"] or c["film_or_year"]) and not c["non_original"] and not c["rip_site"]
+                and c["sim"] >= 0.75)
 
 
 def _quality(c):
@@ -245,7 +299,7 @@ def _quality(c):
 def _rank(c):
     # title match first (wrong song is worthless), then measured quality, then metadata quality
     measured = c.get("measured_q")
-    return (c["sim"] >= 0.85, c["singer_named"], measured if measured is not None else -1, c["quality"], c["sim"])
+    return (_eligible(c), c["sim"] >= 0.85, measured if measured is not None else -1, c["quality"], c["sim"])
 
 
 def _transfer(text):
@@ -313,23 +367,40 @@ def _measure(http, url):
 # ---------------------------------------------------------------- report
 
 def _summary(rows):
-    pd = [r for r in rows if r["year"] and int(r["year"]) <= LAST_PD_YEAR]
     had = lambda r: r["before"] in ("already matched", "found")  # noqa: E731
     by = collections.defaultdict(collections.Counter)
     for r in rows:
         m = by[r["maestro"]]
         m["gems"] += 1
-        if r in pd:
+        if r["year"] and int(r["year"]) <= LAST_PD_YEAR:
             m["public_domain"] += 1
             m["had_recording_before"] += had(r)
-            m["has_candidate_now"] += r["status"] == "found"
-            m["new"] += r["status"] == "found" and not had(r)
+            m["has_good_recording_now"] += r["status"] in ("new", "better than before", "same as before")
+            m["new"] += r["status"] == "new"
+            m["better_than_before"] += r["status"] == "better than before"
+            m["only_doubtful"] += r["status"].startswith("only doubtful")
             m["lossless"] += r.get("lossless") is True
-            m["better_than_before"] += bool(had(r) and r.get("identifier") and
-                                            (r["identifier"], r["file"]) != (r["before_identifier"], r["before_file"]))
+            m["before_was_rip_or_cover"] += bool(had(r) and r["status"] != "same as before" and
+                                                 r.get("before_flag"))
         else:
             m["after_1965"] += 1
     return {k: dict(v) for k, v in by.items()}
+
+
+def rip_check(args):
+    """Flag the recordings a sound map already uses that look like piracy-site rips or covers."""
+    rows = []
+    for p in args.matches:
+        for r in csv.DictReader(open(p, encoding="utf-8")):
+            text = f"{r.get('identifier', '')} {r.get('file', '')} {r.get('archive_title', '')}".lower()
+            rip, cover = _rip_site(text), _non_original(text.replace("-", " "))
+            if rip or cover:
+                rows.append({"matches": p, "unit": r.get("unit"), "group": r.get("group"),
+                             "identifier": r.get("identifier"), "file": r.get("file"),
+                             "rip_site": rip, "non_original": cover})
+    _write(Path(args.out), rows)
+    print(json.dumps(collections.Counter((r["matches"], "rip" if r["rip_site"] else "cover") for r in rows)
+                     .most_common(), indent=1))
 
 
 def _write(path, rows):
@@ -350,8 +421,11 @@ def main():
     s.add_argument("--measure", action="store_true", help="fetch, measure and delete the top candidates")
     s.add_argument("--measure-top", type=int, default=3)
     s.add_argument("--rps", type=float, default=1.0)
+    r = sub.add_parser("rip-check", help="flag piracy-site rips and covers among recordings already matched")
+    r.add_argument("matches", nargs="+", help="matches.csv / gem-matches.csv files")
+    r.add_argument("--out", required=True, help="CSV to write")
     args = ap.parse_args()
-    search(args)
+    {"search": search, "rip-check": rip_check}[args.cmd](args)
 
 
 if __name__ == "__main__":
