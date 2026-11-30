@@ -169,7 +169,9 @@ def _ia_candidates(http, cache, g):
     found = {}
     for q in _queries(g):
         url = IA_SEARCH + "?" + urllib.parse.urlencode(
-            {"q": f"({q}) AND mediatype:(audio)", "fl[]": ["identifier"], "rows": 20, "output": "json"}, doseq=True)
+            # whole radio programmes (Radio Ceylon, SLBC) name every film and fill all 20 rows of a
+            # film query, crowding out song uploads; they never hold a song as a file of its own
+            {"q": f"({q}) AND mediatype:(audio) AND NOT identifier:(radio-ceylon* OR slbc-*)", "fl[]": ["identifier"], "rows": 20, "output": "json"}, doseq=True)
         try:
             docs = json.loads(http.get(url))["response"]["docs"]
         except Exception as e:  # noqa: BLE001
@@ -391,14 +393,29 @@ def _summary(rows):
 def rip_check(args):
     """Flag the recordings a sound map already uses that look like piracy-site rips or covers."""
     rows = []
+    http, cache = (Http(args.rps), {}) if args.metadata else (None, None)
     for p in args.matches:
         for r in csv.DictReader(open(p, encoding="utf-8")):
             text = f"{r.get('identifier', '')} {r.get('file', '')} {r.get('archive_title', '')}".lower()
-            rip, cover = _rip_site(text), _non_original(text.replace("-", " "))
+            own = text
+            ident = r.get("identifier") or ""
+            if http and ident:  # some rip tags live only in the item's metadata (ID3 titles, description)
+                if ident not in cache:
+                    try:
+                        cache[ident] = json.loads(http.get(f"https://archive.org/metadata/{ident}"))
+                    except Exception:  # noqa: BLE001
+                        cache[ident] = {}
+                meta = cache[ident] or {}
+                m = meta.get("metadata", {})
+                text += " " + " ".join([_s(m.get(x)) for x in ("title", "description", "subject", "notes")] +
+                                       [_s(f.get(x)) for f in meta.get("files", [])
+                                        for x in ("title", "artist", "album", "comment")]).lower()
+            rip, cover = _rip_site(text), _non_original(own.replace("-", " "))
+            where = "name" if _rip_site(own) else "item metadata" if rip else ""
             if rip or cover:
                 rows.append({"matches": p, "unit": r.get("unit"), "group": r.get("group"),
                              "identifier": r.get("identifier"), "file": r.get("file"),
-                             "rip_site": rip, "non_original": cover})
+                             "rip_site": rip, "rip_where": where, "non_original": cover})
     _write(Path(args.out), rows)
     print(json.dumps(collections.Counter((r["matches"], "rip" if r["rip_site"] else "cover") for r in rows)
                      .most_common(), indent=1))
@@ -425,6 +442,8 @@ def main():
     r = sub.add_parser("rip-check", help="flag piracy-site rips and covers among recordings already matched")
     r.add_argument("matches", nargs="+", help="matches.csv / gem-matches.csv files")
     r.add_argument("--out", required=True, help="CSV to write")
+    r.add_argument("--metadata", action="store_true", help="also read each item's archive.org metadata")
+    r.add_argument("--rps", type=float, default=1.0)
     args = ap.parse_args()
     {"search": search, "rip-check": rip_check}[args.cmd](args)
 
