@@ -43,6 +43,7 @@ import json
 import re
 import sys
 import tempfile
+import time
 import urllib.parse
 from pathlib import Path
 
@@ -76,47 +77,33 @@ def search(args):
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     cand_rows, best_rows = [], []
+    done = set()
+    if args.resume and (out / "best.csv").exists():  # carry on after an interruption
+        best_rows = list(csv.DictReader(open(out / "best.csv", encoding="utf-8")))
+        if (out / "candidates.csv").exists():
+            cand_rows = list(csv.DictReader(open(out / "candidates.csv", encoding="utf-8")))
+        done = {(r["maestro"], str(r["unit"])) for r in best_rows}
+        print(f"resuming: {len(done)} gems already done", file=sys.stderr)
     for n, g in enumerate(gems, 1):
-        year = g.get("year")
-        b = before.get((g.get("maestro"), str(g["unit"])), {})
-        row = {"maestro": g.get("maestro", ""), "unit": g["unit"], "year": year or "", "title": g["title"],
-               "film": g.get("container") or "", "before": b.get("status", ""),
-               "before_identifier": b.get("identifier", ""), "before_file": b.get("file", "")}
-        if not year or int(year) > LAST_PD_YEAR:
-            row.update(status="after 1965: no legal free source",
-                       gap="your own copy (CD, purchased download, Carvaan); analyse locally, keep features only")
-            best_rows.append(row)
+        if (g.get("maestro", ""), str(g["unit"])) in done:
             continue
-        cands = _ia_candidates(http, meta_cache, g)
-        prev = _before_candidate(http, meta_cache, g, b)
-        if prev:
-            cands = [c for c in cands if (c["identifier"], c["file"]) != (prev["identifier"], prev["file"])] + [prev]
-        cands.sort(key=_rank, reverse=True)
-        if args.measure:
-            for c in [c for c in cands if _eligible(c)][: args.measure_top] + ([prev] if prev else []):
-                if "measured_q" not in c and "quality_note" not in c:
-                    c.update(_measure(http, c["download"]))
-                    if c.get("noise_floor_db") not in (None, "") and c["noise_floor_db"] < -60:
-                        c["non_original"] = c["non_original"] or "modern recording (noise floor under -60 dB)"
-        cands.sort(key=_rank, reverse=True)
-        if prev:
-            row["before_flag"] = prev["rip_site"] or prev["non_original"]
+        for attempt in range(1, 31):  # a network outage (the PC slept) is waited out, never recorded
+            FAILS[0] = 0
+            row, cands = _search_gem(args, http, meta_cache, before, g)
+            if not FAILS[0]:
+                break
+            print(f"  network failures on {g['unit']} (attempt {attempt}); waiting 2 minutes", file=sys.stderr)
+            meta_cache = {k: v for k, v in meta_cache.items() if v}
+            time.sleep(120)
+        else:
+            sys.exit("network still down after an hour; rerun with --resume")
         for c in cands:
             cand_rows.append({"maestro": row["maestro"], "unit": g["unit"], "eligible": _eligible(c), **c})
-        good = [c for c in cands if _eligible(c)]
-        if good:
-            c = good[0]
-            status = ("same as before" if prev and c is prev else "better than before" if prev else "new")
-            row.update(status=status, **{k: c.get(k, "") for k in BEST_FIELDS}, n_candidates=len(cands))
-        elif cands:
-            row.update(status="only doubtful candidates (wrong song, cover or rip)", n_candidates=len(cands),
-                       gap="your own copy (78/LP/CD); or a collector's upload to the Internet Archive")
-        else:
-            row.update(status="no legal source found", n_candidates=0,
-                       gap="your own copy (78/LP/CD); or a collector's upload to the Internet Archive")
         best_rows.append(row)
         print(f"{n}/{len(gems)} {row['maestro']} {g['unit']}: {row['status']}"
               f" ({len(cands)} candidates)", file=sys.stderr)
+        _write(out / "candidates.csv", cand_rows)  # after every gem, so an interruption loses nothing
+        _write(out / "best.csv", best_rows)
     _write(out / "candidates.csv", cand_rows)
     _write(out / "best.csv", best_rows)
     summary = _summary(best_rows)
@@ -124,8 +111,50 @@ def search(args):
     print(json.dumps(summary, indent=1))
 
 
+def _search_gem(args, http, meta_cache, before, g):
+    """One gem: its candidates and its best.csv row. Network failures are counted in FAILS."""
+    year = g.get("year")
+    b = before.get((g.get("maestro"), str(g["unit"])), {})
+    row = {"maestro": g.get("maestro", ""), "unit": g["unit"], "year": year or "", "title": g["title"],
+           "film": g.get("container") or "", "before": b.get("status", ""),
+           "before_identifier": b.get("identifier", ""), "before_file": b.get("file", "")}
+    if not year or int(year) > LAST_PD_YEAR:
+        row.update(status="after 1965: no legal free source",
+                   gap="your own copy (CD, purchased download, Carvaan); analyse locally, keep features only")
+        return row, []
+    cands = _ia_candidates(http, meta_cache, g)
+    prev = _before_candidate(http, meta_cache, g, b)
+    if prev:
+        cands = [c for c in cands if (c["identifier"], c["file"]) != (prev["identifier"], prev["file"])] + [prev]
+    cands.sort(key=_rank, reverse=True)
+    if args.measure:
+        for c in [c for c in cands if _eligible(c)][: args.measure_top] + ([prev] if prev else []):
+            if "measured_q" not in c and "quality_note" not in c:
+                c.update(_measure(http, c["download"]))
+                note = str(c.get("quality_note", ""))
+                if "urlopen error" in note or "getaddrinfo" in note:
+                    FAILS[0] += 1
+                if c.get("noise_floor_db") not in (None, "") and c["noise_floor_db"] < -60:
+                    c["non_original"] = c["non_original"] or "modern recording (noise floor under -60 dB)"
+    cands.sort(key=_rank, reverse=True)
+    if prev:
+        row["before_flag"] = prev["rip_site"] or prev.get("item_rip") or prev["non_original"]
+    good = [c for c in cands if _eligible(c)]
+    if good:
+        c = good[0]
+        status = ("same as before" if prev and c is prev else "better than before" if prev else "new")
+        row.update(status=status, **{k: c.get(k, "") for k in BEST_FIELDS}, n_candidates=len(cands))
+    elif cands:
+        row.update(status="only doubtful candidates (wrong song, cover or rip)", n_candidates=len(cands),
+                   gap="your own copy (78/LP/CD); or a collector's upload to the Internet Archive")
+    else:
+        row.update(status="no legal source found", n_candidates=0,
+                   gap="your own copy (78/LP/CD); or a collector's upload to the Internet Archive")
+    return row, cands
+
+
 BEST_FIELDS = ["source", "identifier", "file", "download", "page", "match_title", "sim", "singer_named",
-               "film_or_year", "rip_site",
+               "film_or_year", "rip_site", "item_rip",
                "format", "lossless", "kbps", "length_s", "transfer", "license", "quality",
                "bandwidth_khz", "noise_floor_db", "clipped_pct", "quality_note"]
 
@@ -176,15 +205,11 @@ def _ia_candidates(http, cache, g):
             docs = json.loads(http.get(url))["response"]["docs"]
         except Exception as e:  # noqa: BLE001
             print(f"  search failed ({q}): {e}", file=sys.stderr)
+            FAILS[0] += 1
             continue
         for d in docs:
             ident = d["identifier"]
-            if ident not in cache:
-                try:
-                    cache[ident] = json.loads(http.get(f"https://archive.org/metadata/{ident}"))
-                except Exception:  # noqa: BLE001
-                    cache[ident] = None
-            meta = cache[ident]
+            meta = _metadata(http, cache, ident)
             if not meta:
                 continue
             m = meta.get("metadata", {})
@@ -209,6 +234,29 @@ def _ia_candidates(http, cache, g):
     return list(by_rec.values())
 
 
+FAILS = [0]  # network failures while searching the current gem (a sleeping PC loses DNS)
+
+
+def _metadata(http, cache, ident):
+    """An item's metadata; a failed fetch is not cached, so a network outage is not remembered."""
+    if ident not in cache:
+        try:
+            cache[ident] = json.loads(http.get(f"https://archive.org/metadata/{ident}"))
+        except Exception:  # noqa: BLE001
+            FAILS[0] += 1
+            return None
+    return cache[ident]
+
+
+def _item_rip(ident, meta):
+    """A rip tag on any file of the item: a compilation holding piracy-tagged files is dropped whole
+    (Amitabh, 30 Nov 2026)."""
+    m = meta.get("metadata", {})
+    text = " ".join([ident, _s(m.get("title")), _s(m.get("description"))] +
+                    [_s(f.get(x)) for f in meta.get("files", []) for x in ("name", "title", "artist", "album", "comment")])
+    return _rip_site(text.lower())
+
+
 def _ia_candidate(ident, meta, f, title, s, g, text):
     m = meta.get("metadata", {})
     names = NAMES.get(g.get("maestro"), [])
@@ -222,6 +270,7 @@ def _ia_candidate(ident, meta, f, title, s, g, text):
          "sim": round(s, 3), "singer_named": any(nm in alltext for nm in names),
          "film_or_year": _film_or_year(g, alltext),
          "non_original": _non_original(f"{ftext} {ident.lower()}"), "rip_site": _rip_site(alltext),
+         "item_rip": _item_rip(ident, meta),
          "format": f.get("format"), "lossless": f.get("format") in LOSSLESS,
          "original": f.get("source") == "original",
          "kbps": round(size * 8 / length / 1000) if length and size else "",
@@ -239,12 +288,7 @@ def _before_candidate(http, cache, g, b):
     ident, name = b.get("identifier"), b.get("file")
     if not ident or not name:
         return None
-    if ident not in cache:
-        try:
-            cache[ident] = json.loads(http.get(f"https://archive.org/metadata/{ident}"))
-        except Exception:  # noqa: BLE001
-            cache[ident] = None
-    meta = cache[ident]
+    meta = _metadata(http, cache, ident)
     f = next((f for f in (meta or {}).get("files", []) if f.get("name") == name), None)
     if not meta or not f:
         return None
@@ -285,6 +329,7 @@ def _film_or_year(g, text):
 
 def _eligible(c):
     return bool((c["singer_named"] or c["film_or_year"]) and not c["non_original"] and not c["rip_site"]
+                and not c.get("item_rip")
                 # a partial title match (Mere Sapno Ki Rani vs ... Tum Nahi Ho) needs film or year too
                 and (c["sim"] >= 0.85 or (c["sim"] >= 0.75 and c["film_or_year"])))
 
@@ -439,6 +484,7 @@ def main():
     s.add_argument("--measure", action="store_true", help="fetch, measure and delete the top candidates")
     s.add_argument("--measure-top", type=int, default=5)
     s.add_argument("--rps", type=float, default=1.0)
+    s.add_argument("--resume", action="store_true", help="skip gems already in OUT/best.csv")
     r = sub.add_parser("rip-check", help="flag piracy-site rips and covers among recordings already matched")
     r.add_argument("matches", nargs="+", help="matches.csv / gem-matches.csv files")
     r.add_argument("--out", required=True, help="CSV to write")
