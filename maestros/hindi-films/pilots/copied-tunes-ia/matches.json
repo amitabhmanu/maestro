@@ -50,12 +50,9 @@
   "score": null
  },
  "q04s": {
-  "status": "ok",
-  "ia": "rum-and-coca-cola/Rum And Coca-Cola (remix 2).mp3",
-  "item": "Rum And Coca-Cola [1944-10-23]",
-  "score": 1.01,
-  "beats": 501,
-  "tempo": 151.99908447265625
+  "status": "removed",
+  "reason": "not a recording published by 1965 (modern cover / remix); features deleted",
+  "was": "rum-and-coca-cola/Rum And Coca-Cola (remix 2).mp3"
  },
  "q05c": {
   "status": "no_match",
@@ -63,12 +60,9 @@
   "score": null
  },
  "q05s": {
-  "status": "ok",
-  "ia": "szla-dzieweczka-do-laseczka-thr-ll-akordeon-cover/Szła dzieweczka do laseczka (THR!LL akordeon cover).mp3",
-  "item": "Szła Dzieweczka Do Laseczka ( THR! LL Akordeon Cover) [no date]",
-  "score": 0.693,
-  "beats": 307,
-  "tempo": 103.359375
+  "status": "removed",
+  "reason": "not a recording published by 1965 (modern cover / remix); features deleted",
+  "was": "szla-dzieweczka-do-laseczka-thr-ll-akordeon-cover/Szła dzieweczka do laseczka (THR!LL akordeon cover).mp3"
  },
  "q06c": {
   "status": "no_match",
