@@ -224,7 +224,12 @@ def archive_match(http, t):
         fname = ""
     best = None
     for c in cands:
-        files = json.loads(http.get(f"https://archive.org/metadata/{c['identifier']}")).get("files", [])
+        md = json.loads(http.get(f"https://archive.org/metadata/{c['identifier']}"))
+        when = str((md.get("metadata") or {}).get("date") or (md.get("metadata") or {}).get("year") or "")
+        y = re.search(r"(18|19|20)\d\d", when)
+        if y and int(y.group()) > 1965:
+            continue  # the item says it was published after 1965: not public domain in India
+        files = md.get("files", [])
         for f in files:
             name = f.get("name", "")
             if not name.lower().endswith(AUDIO_EXT) or (fname and name != fname):
@@ -242,7 +247,7 @@ def archive_match(http, t):
             if name.lower().endswith(".mp3"):
                 score += 0.01  # prefer mp3 among equal copies
             if not best or score > best[3]:
-                best = (c["identifier"], name, c.get("title") or "", score)
+                best = (c["identifier"], name, f'{c.get("title") or ""} [{when or "no date"}]', score)
     return best
 
 
