@@ -1,0 +1,116 @@
+# Full-track test: fill path with a file you own (any format). Rows left empty are skipped.
+id	role	pair	title	artist	year	path
+p01c	copy	p01	Jab Koi Baat Bigad Jaye	Kumar Sanu	1990	
+p01s	source	p01	500 Miles	Peter, Paul and Mary	1962	
+p02c	copy	p02	Mehbooba Mehbooba	R. D. Burman	1975	
+p02s	source	p02	Say You Love Me	Demis Roussos	1974	
+p03c	copy	p03	Chura Liya Hai Tumne Jo Dil Ko	Asha Bhosle	1973	
+p03s	source	p03	If It's Tuesday, This Must Be Belgium	Bojoura	1969	
+p04c	copy	p04	Koi Mil Gaya	Udit Narayan	1998	
+p04s	source	p04	Take That Look Off Your Face	Marti Webb	1980	
+p05c	copy	p05	Yeh Hai Bombay Meri Jaan	Mohammed Rafi	1956	
+p05s	source	p05	Oh My Darling Clementine	Bing Crosby	1941	
+p06c	copy	p06	Ae Dil Laaya Hai Bahaar	Kumar Sanu	2000	
+p06s	source	p06	Oh! Carol	Neil Sedaka	1959	
+p07c	copy	p07	Tumse Milke Aisa Laga	Suresh Wadkar	1989	
+p07s	source	p07	When I Need You	Leo Sayer	1977	
+p08c	copy	p08	Tip Tip Barsa Paani	Alka Yagnik	1994	
+p08s	source	p08	Roll Down the Rubber Man	Dr. Alban	1993	
+p09c	copy	p09	Dheere Dheere Se Meri Zindagi	Kumar Sanu	1990	
+p09s	source	p09	Come Into My Life	Joyce Sims	1987	
+p10c	copy	p10	Dil Ne Yeh Kaha Hai Dil Se	Kumar Sanu	2000	
+p10s	source	p10	Ahebak	Abdul Majeed Abdullah	1995	
+p11c	copy	p11	Koi Yahan Nache Nache	Usha Uthup	1982	
+p11s	source	p11	Video Killed the Radio Star	The Buggles	1979	
+p12c	copy	p12	Inteha Ho Gayi Intezar Ki	Kishore Kumar	1984	
+p12s	source	p12	The Runner	The Three Degrees	1979	
+p13c	copy	p13	Laila O Laila	Kanchan	1980	
+p13s	source	p13	Chicano	Black Blood	1975	
+p14c	copy	p14	Dil Deke Dekho	Mohammed Rafi	1959	
+p14s	source	p14	Sugartime	The McGuire Sisters	1958	
+p15c	copy	p15	Yoon Hi Kat Jayega Safar	Kumar Sanu	1993	
+p15s	source	p15	Lovely Lady of Arcadia	Demis Roussos	1978	
+p16c	copy	p16	Mil Gaya Hum Ko Saathi	Kishore Kumar	1977	
+p16s	source	p16	Mamma Mia	ABBA	1975	
+p17c	copy	p17	Aate Jaate Hanste Gaate	S. P. Balasubrahmanyam	1989	
+p17s	source	p17	I Just Called to Say I Love You	Stevie Wonder	1984	
+p18c	copy	p18	Dil Mera Churaya Kyun	Kumar Sanu	1995	
+p18s	source	p18	Last Christmas	Wham!	1984	
+p19c	copy	p19	Babuji Dheere Chalna	Geeta Dutt	1954	
+p19s	source	p19	Quizas, Quizas, Quizas	Nat King Cole	1958	
+p20c	copy	p20	Pehli Pehli Baar Mohabbat Ki Hai	Kumar Sanu	1998	
+p20s	source	p20	Born to Be Alive	Patrick Hernandez	1979	
+p21c	copy	p21	Tu Cheez Badi Hai Mast Mast	Udit Narayan	1994	
+p21s	source	p21	Dum Mast Qalandar	Nusrat Fateh Ali Khan	1990	
+p22c	copy	p22	Dekho Ab To Kisko Nahin Hai Khabar	Mohammed Rafi	1965	
+p22s	source	p22	I Want to Hold Your Hand	The Beatles	1963	
+p23c	copy	p23	Aao Twist Karen	Manna Dey	1965	
+p23s	source	p23	Let's Twist Again	Chubby Checker	1961	
+p24c	copy	p24	Itna Na Mujhse Tu Pyar Badha	Lata Mangeshkar	1961	
+p24s	source	p24	Symphony No. 40 in G Minor, K. 550: I. Molto allegro	Wolfgang Amadeus Mozart	1788	
+p25c	copy	p25	Hari Om Hari	Usha Uthup	1980	
+p25s	source	p25	One Way Ticket	Eruption	1979	
+p26c	copy	p26	Pretty Woman	Shankar Mahadevan	2003	
+p26s	source	p26	Oh, Pretty Woman	Roy Orbison	1964	
+p27c	copy	p27	Gela Gela Gela	Adnan Sami	2004	
+p27s	source	p27	Thoia Thoing	R. Kelly	2003	
+p28c	copy	p28	Pal Pal Har Pal	Sonu Nigam	2006	
+p28s	source	p28	Theme for a Dream	Cliff Richard	1961	
+p29c	copy	p29	Shikdum	Shaan	2004	
+p29s	source	p29	Simarik	Tarkan	1997	
+p30c	copy	p30	Kya Mujhe Pyar Hai	KK	2006	
+p30s	source	p30	Tak Bisakah	Peterpan	2005	
+dh00	decoy		Neele Neele Ambar Par	Kishore Kumar		
+dh01	decoy		Pal Pal Dil Ke Paas	Kishore Kumar		
+dh02	decoy		Yeh Dosti	Kishore Kumar		
+dh03	decoy		Gaata Rahe Mera Dil	Kishore Kumar		
+dh04	decoy		Kabhi Kabhi Mere Dil Mein	Mukesh		
+dh05	decoy		Lag Jaa Gale	Lata Mangeshkar		
+dh06	decoy		Chaudhvin Ka Chand	Mohammed Rafi		
+dh07	decoy		Kya Hua Tera Wada	Mohammed Rafi		
+dh08	decoy		Dard-E-Dil	Mohammed Rafi		
+dh09	decoy		Ek Ladki Ko Dekha	Kumar Sanu		
+dh10	decoy		Tujhe Dekha To	Kumar Sanu		
+dh11	decoy		Pehla Nasha	Udit Narayan		
+dh12	decoy		Kuch Kuch Hota Hai	Udit Narayan		
+dh13	decoy		Dil Hai Ki Manta Nahin	Kumar Sanu		
+dh14	decoy		Dum Maro Dum	Asha Bhosle		
+dh15	decoy		Piya Tu Ab To Aaja	Asha Bhosle		
+dh16	decoy		Aap Jaisa Koi	Nazia Hassan		
+dh17	decoy		I Am a Disco Dancer	Vijay Benedict		
+dh18	decoy		Ek Do Teen	Alka Yagnik		
+dh19	decoy		Choli Ke Peeche	Alka Yagnik		
+dh20	decoy		Mere Sapnon Ki Rani	Kishore Kumar		
+dh21	decoy		Roop Tera Mastana	Kishore Kumar		
+dh22	decoy		Kal Ho Naa Ho	Sonu Nigam		
+dh23	decoy		Jaadu Teri Nazar	Udit Narayan		
+dh24	decoy		Hothon Se Chhu Lo Tum	Jagjit Singh		
+dh25	decoy		Aaj Kal Tere Mere Pyar Ke Charche	Mohammed Rafi		
+dh26	decoy		Bachna Ae Haseeno	Kishore Kumar		
+dh27	decoy		Tu Tu Hai Wahi	Kishore Kumar		
+dw00	decoy		Leaving on a Jet Plane	Peter, Paul and Mary		
+dw01	decoy		Blowin' in the Wind	Peter, Paul and Mary		
+dw02	decoy		Dancing Queen	ABBA		
+dw03	decoy		Waterloo	ABBA		
+dw04	decoy		Forever and Ever	Demis Roussos		
+dw05	decoy		Calendar Girl	Neil Sedaka		
+dw06	decoy		You Make Me Feel Like Dancing	Leo Sayer		
+dw07	decoy		Ribbon in the Sky	Stevie Wonder		
+dw08	decoy		She Loves You	The Beatles		
+dw09	decoy		The Twist	Chubby Checker		
+dw10	decoy		Rasputin	Boney M.		
+dw11	decoy		Rivers of Babylon	Boney M.		
+dw12	decoy		Mr. Sandman	The Chordettes		
+dw13	decoy		Que Sera, Sera	Doris Day		
+dw14	decoy		Only You	The Platters		
+dw15	decoy		Careless Whisper	George Michael		
+dw16	decoy		Take On Me	a-ha		
+dw17	decoy		Lambada	Kaoma		
+dw18	decoy		Besame Mucho	Trio Los Panchos		
+dw19	decoy		Mustt Mustt	Nusrat Fateh Ali Khan		
+dw20	decoy		Eine kleine Nachtmusik, K. 525: I. Allegro	Wolfgang Amadeus Mozart		
+dw21	decoy		Symphony No. 25 in G Minor, K. 183: I. Allegro con brio	Wolfgang Amadeus Mozart		
+dw22	decoy		Hey Jude	The Beatles		
+dw23	decoy		Only Time	Enya		
+dw24	decoy		Ignition	R. Kelly		
+dw25	decoy		Living Doll	Cliff Richard		

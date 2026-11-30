@@ -23,11 +23,13 @@ holders for listening). A preview is written to a temporary file, analysed and d
 only derived features (chroma and pitch sequences, no audio) are kept in ``features.npz``.
 
     python copied_tunes.py fetch  tracks.tsv --out DIR [--country IN]   # needs itunes.apple.com
+    python copied_tunes.py local  tracks.tsv --out DIR                  # your own files (path column)
     python copied_tunes.py rank   tracks.tsv --out DIR                  # offline, from features
     python copied_tunes.py selftest                                     # synthetic check
 
 ``tracks.tsv`` columns: id, role (copy | source | decoy), pair (copy and source share it), title,
-artist, year, country (iTunes store), itunes_id (optional: pins the match).
+artist, year, country (iTunes store), itunes_id (optional: pins the match), path (local: a full
+track you own; read in place, never copied).
 """
 
 from __future__ import annotations
@@ -163,6 +165,36 @@ def fetch(args):
 
 
 # ---------------------------------------------------------------- features
+
+def local(args):
+    """Analyse the user's own lawfully obtained audio files (``path`` column), whole tracks.
+
+    Files are read in place and never copied, moved or changed; only features are written."""
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    feats_path, meta_path = out / "features.npz", out / "matches.json"
+    feats = dict(np.load(feats_path, allow_pickle=True)) if feats_path.exists() else {}
+    meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
+    for t in load_tracks(args.tracks):
+        path = (t.get("path") or "").strip()
+        if not path or (t["id"] in meta and f"{t['id']}|chroma" in feats and not args.refresh):
+            continue
+        if not Path(path).is_file():
+            print(f"{t['id']}: no file at {path}", file=sys.stderr)
+            continue
+        try:
+            f_ = analyse(path)
+        except Exception as e:  # noqa: BLE001
+            print(f"{t['id']}: {e}", file=sys.stderr)
+            continue
+        for k, v in f_.items():
+            feats[f"{t['id']}|{k}"] = v
+        meta[t["id"]] = {"status": "ok", "file": Path(path).name, "beats": int(f_["chroma"].shape[1]),
+                         "tempo": float(f_["tempo"][0])}
+        print(f"{t['id']}: {Path(path).name} ({f_['chroma'].shape[1]} beats)", file=sys.stderr)
+        np.savez_compressed(feats_path, **feats)
+        meta_path.write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
+
 
 def analyse(path: str) -> dict:
     import librosa
@@ -410,9 +442,13 @@ def main():
     r = sub.add_parser("rank")
     r.add_argument("tracks")
     r.add_argument("--out", required=True)
+    lo = sub.add_parser("local", help="analyse your own audio files named in the path column")
+    lo.add_argument("tracks")
+    lo.add_argument("--out", required=True)
+    lo.add_argument("--refresh", action="store_true")
     sub.add_parser("selftest")
     a = p.parse_args()
-    {"fetch": fetch, "rank": rank, "selftest": selftest}[a.cmd](a)
+    {"fetch": fetch, "local": local, "rank": rank, "selftest": selftest}[a.cmd](a)
 
 
 if __name__ == "__main__":
