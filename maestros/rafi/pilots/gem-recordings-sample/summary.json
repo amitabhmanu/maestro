@@ -3,18 +3,22 @@
   "gems": 10,
   "public_domain": 10,
   "had_recording_before": 7,
-  "has_candidate_now": 7,
-  "new": 2,
-  "lossless": 0,
-  "better_than_before": 4
+  "has_good_recording_now": 8,
+  "new": 1,
+  "better_than_before": 0,
+  "only_doubtful": 1,
+  "lossless": 1,
+  "before_was_rip_or_cover": 0
  },
  "lata": {
   "gems": 10,
   "public_domain": 10,
   "had_recording_before": 7,
-  "has_candidate_now": 4,
+  "has_good_recording_now": 9,
   "new": 2,
+  "better_than_before": 0,
+  "only_doubtful": 0,
   "lossless": 0,
-  "better_than_before": 0
+  "before_was_rip_or_cover": 0
  }
 }
