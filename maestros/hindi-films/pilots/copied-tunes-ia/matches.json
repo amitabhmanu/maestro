@@ -1,0 +1,361 @@
+{
+ "q01c": {
+  "status": "no_match",
+  "found": null,
+  "score": null
+ },
+ "q01s": {
+  "status": "ok",
+  "ia": "78_oh-my-darling-clementine_arthur-fields_gbia0405415a/Oh My Darling Clementine - Arthur Fields.mp3",
+  "item": "Oh My Darling Clementine [no date]",
+  "score": 1.01,
+  "beats": 240,
+  "tempo": 78.30255889892578
+ },
+ "q02c": {
+  "status": "ok",
+  "ia": "babuji-dheere-chalna/Babuji_Dheere_Chalna_.mp3",
+  "item": "Babuji Dheere Chalna [no date]",
+  "score": 1.01,
+  "beats": 367,
+  "tempo": 123.046875
+ },
+ "q02s": {
+  "status": "ok",
+  "ia": "78_quizas-quizas-quizas_careno-cuban-boys-osvaldo-farrs_gbia0438555a/QUIZAS - QUIZAS - QUIZAS - CARENO CUBAN BOYS.mp3",
+  "item": "QUIZAS - QUIZAS - QUIZAS [no date]",
+  "score": 1.01,
+  "beats": 364,
+  "tempo": 135.99917602539062
+ },
+ "q03c": {
+  "status": "ok",
+  "ia": "dil-deke-dekho/Dil Deke Dekho.mp3",
+  "item": "Dil Deke Dekho Revival [no date]",
+  "score": 1.01,
+  "beats": 390,
+  "tempo": 112.3471450805664
+ },
+ "q03s": {
+  "status": "ok",
+  "ia": "78_sugartime_frank-messina-and-the-mavericks-phillips-echols_gbia0513754a/SUGARTIME - FRANK MESSINA AND THE MAVERICKS.mp3",
+  "item": "SUGARTIME [no date]",
+  "score": 1.01,
+  "beats": 413,
+  "tempo": 117.4538345336914
+ },
+ "q04c": {
+  "status": "no_match",
+  "found": null,
+  "score": null
+ },
+ "q04s": {
+  "status": "ok",
+  "ia": "rum-and-coca-cola/Rum And Coca-Cola (remix 2).mp3",
+  "item": "Rum And Coca-Cola [1944-10-23]",
+  "score": 1.01,
+  "beats": 501,
+  "tempo": 151.99908447265625
+ },
+ "q05c": {
+  "status": "no_match",
+  "found": null,
+  "score": null
+ },
+ "q05s": {
+  "status": "ok",
+  "ia": "szla-dzieweczka-do-laseczka-thr-ll-akordeon-cover/Szła dzieweczka do laseczka (THR!LL akordeon cover).mp3",
+  "item": "Szła Dzieweczka Do Laseczka ( THR! LL Akordeon Cover) [no date]",
+  "score": 0.693,
+  "beats": 307,
+  "tempo": 103.359375
+ },
+ "q06c": {
+  "status": "no_match",
+  "found": null,
+  "score": null
+ },
+ "q06s": {
+  "status": "ok",
+  "ia": "MexicanHatDance/Mexican Hat Dance.mp3",
+  "item": "Mexican Hat Dance [1949]",
+  "score": 1.01,
+  "beats": 174,
+  "tempo": 117.4538345336914
+ },
+ "q07c": {
+  "status": "no_match",
+  "found": null,
+  "score": null
+ },
+ "q07s": {
+  "status": "no_match",
+  "found": null,
+  "score": null
+ },
+ "q08c": {
+  "status": "no_match",
+  "found": null,
+  "score": null
+ },
+ "q08s": {
+  "status": "ok",
+  "ia": "lp_symphony-no-40-in-g-minor_wolfgang-amadeus-mozart-franz-liszt/disc1/01.01. First Movement.mp3",
+  "item": "Symphony No. 40 In G Minor [1960]",
+  "score": 0.91,
+  "beats": 825,
+  "tempo": 107.666015625
+ },
+ "q09c": {
+  "status": "no_match",
+  "found": null,
+  "score": null
+ },
+ "q09s": {
+  "status": "no_match",
+  "found": null,
+  "score": null
+ },
+ "q10c": {
+  "status": "no_match",
+  "found": null,
+  "score": null
+ },
+ "q10s": {
+  "status": "ok",
+  "ia": "78_domani-tomorrow_julius-larosa-archie-bleyer-t-velona-u-minucci_gbia0017991b/Domani (Tomorrow) - Julius LaRosa - Archie Bleyer.mp3",
+  "item": "Domani (Tomorrow) [1955]",
+  "score": 1.01,
+  "beats": 420,
+  "tempo": 161.4990234375
+ },
+ "q11c": {
+  "status": "no_match",
+  "found": null,
+  "score": null
+ },
+ "q11s": {
+  "status": "ok",
+  "ia": "lets-twist-again/Let's Twist Again.mp3",
+  "item": "Let's Twist Again [no date]",
+  "score": 1.01,
+  "beats": 379,
+  "tempo": 161.4990234375
+ },
+ "q12c": {
+  "status": "no_match",
+  "found": null,
+  "score": null
+ },
+ "q12s": {
+  "status": "ok",
+  "ia": "i-want-to-hold-your-hand-remastered-2015/I Want To Hold Your Hand (Remastered 2015).mp3",
+  "item": "I Want To Hold Your Hand ( Remastered 2015) [1965-05-31]",
+  "score": 1.01,
+  "beats": 306,
+  "tempo": 129.19921875
+ },
+ "e01": {
+  "status": "ok",
+  "ia": "chaudhvin-ka-chand-ho/Chaudhvin Ka Chand Ho_.mp3",
+  "item": "Chaudhvin Ka Chand Ho [no date]",
+  "score": 0.933,
+  "beats": 333,
+  "tempo": 99.38401794433594
+ },
+ "e02": {
+  "status": "ok",
+  "ia": "awara-hoon/Awara Hoon.mp3",
+  "item": "Awara Hoon [no date]",
+  "score": 1.01,
+  "beats": 539,
+  "tempo": 184.5703125
+ },
+ "e03": {
+  "status": "ok",
+  "ia": "mera-joota-hai-japani/Mera Joota Hai Japani.mp3",
+  "item": "Mera Joota Hai Japani [no date]",
+  "score": 1.01,
+  "beats": 483,
+  "tempo": 112.3471450805664
+ },
+ "e04": {
+  "status": "ok",
+  "ia": "pyar-hua-iqrar-hua/Pyar_Hua_Iqrar_Hua_.mp3",
+  "item": "Pyar Hua Iqrar Hua [no date]",
+  "score": 1.01,
+  "beats": 554,
+  "tempo": 129.19921875
+ },
+ "e05": {
+  "status": "no_match",
+  "found": null,
+  "score": null
+ },
+ "e06": {
+  "status": "no_match",
+  "found": null,
+  "score": null
+ },
+ "e07": {
+  "status": "ok",
+  "ia": "yeh-raat-bheegi-bheegi/Yeh Raat Bheegi Bheegi.mp3",
+  "item": "Yeh Raat Bheegi Bheegi [no date]",
+  "score": 1.01,
+  "beats": 362,
+  "tempo": 92.28515625
+ },
+ "e08": {
+  "status": "no_match",
+  "found": null,
+  "score": null
+ },
+ "e09": {
+  "status": "no_match",
+  "found": null,
+  "score": null
+ },
+ "e10": {
+  "status": "ok",
+  "ia": "lag-jaa-gale/Lag Jaa Gale_.mp3",
+  "item": "Lag Jaa Gale [no date]",
+  "score": 1.01,
+  "beats": 561,
+  "tempo": 129.19921875
+ },
+ "e11": {
+  "status": "no_match",
+  "found": null,
+  "score": null
+ },
+ "e12": {
+  "status": "no_match",
+  "found": null,
+  "score": null
+ },
+ "e13": {
+  "status": "ok",
+  "ia": "kahin-deep-jale-kahin-dil/KAHIN DEEP JALE KAHIN DIL.mp3",
+  "item": "KAHIN DEEP JALE KAHIN DIL [no date]",
+  "score": 1.01,
+  "beats": 492,
+  "tempo": 103.359375
+ },
+ "e14": {
+  "status": "no_match",
+  "found": null,
+  "score": null
+ },
+ "e15": {
+  "status": "ok",
+  "ia": "queserasera/cdocumentsandsettingssamantamydocumentsmymusicqueserasera.mp3",
+  "item": "que sera sera [no date]",
+  "score": 1.01,
+  "beats": 359,
+  "tempo": 172.265625
+ },
+ "e16": {
+  "status": "ok",
+  "ia": "mr-sandman/Mr Sandman.mp3",
+  "item": "Mr Sandman [1954-10]",
+  "score": 1.01,
+  "beats": 257,
+  "tempo": 107.666015625
+ },
+ "e17": {
+  "status": "ok",
+  "ia": "78_only-you_the-deerhill-dudes_gbia0197532c/ONLY YOU - The Deerhill Dudes.mp3",
+  "item": "ONLY YOU [1955]",
+  "score": 1.01,
+  "beats": 147,
+  "tempo": 78.30255889892578
+ },
+ "e18": {
+  "status": "ok",
+  "ia": "Audio1_47/DianaL_64kb.mp3",
+  "item": "diana 1 [no date]",
+  "score": 0.843,
+  "beats": 6123,
+  "tempo": 129.19921875
+ },
+ "e19": {
+  "status": "ok",
+  "ia": "78_volare-nel-blu-dipinto-di-blu_bergin-moduguo_gbia0402993a/VOLARE (NEL BLU DIPINTO DI BLU) - Bergin.mp3",
+  "item": "VOLARE (NEL BLU DIPINTO DI BLU) [no date]",
+  "score": 1.01,
+  "beats": 246,
+  "tempo": 78.30255889892578
+ },
+ "e20": {
+  "status": "ok",
+  "ia": "78_jambalaya-square_the-49ers-oklahoma-city_gbia0193355b/JAMBALAYA SQUARE - The 49'ers (Oklahoma City).mp3",
+  "item": "JAMBALAYA SQUARE [1953]",
+  "score": 0.73,
+  "beats": 386,
+  "tempo": 112.3471450805664
+ },
+ "e21": {
+  "status": "ok",
+  "ia": "bill-haley-rock-aound-the-clock/Bill Haley - Rock aound the clock.mp3",
+  "item": "Rock around the Clock [1954]",
+  "score": 0.91,
+  "beats": 192,
+  "tempo": 89.10291290283203
+ },
+ "e22": {
+  "status": "ok",
+  "ia": "78_tennessee-waltz_cow-boy-copas-stewart-king_gbia0124646b/TENNESSEE WALTZ - Cow Boy Copas - Stewart.mp3",
+  "item": "TENNESSEE WALTZ [no date]",
+  "score": 1.01,
+  "beats": 312,
+  "tempo": 107.666015625
+ },
+ "e23": {
+  "status": "ok",
+  "ia": "78_la-bamba_hermanos-huesca_gbia0511376a/LA BAMBA - Hermanos Huesca.mp3",
+  "item": "LA BAMBA [1944]",
+  "score": 1.01,
+  "beats": 326,
+  "tempo": 112.3471450805664
+ },
+ "e24": {
+  "status": "ok",
+  "ia": "78_besame-mucho_mario-lanza-skylar-velasquez-ray-sinatra_gbia7015431b/BESAME MUCHO - MARIO LANZA - Skylar - Velasquez.mp3",
+  "item": "BESAME MUCHO [1956]",
+  "score": 1.01,
+  "beats": 415,
+  "tempo": 135.99917602539062
+ },
+ "e25": {
+  "status": "ok",
+  "ia": "78_mambo-no-5_pepe-nunez-perez-prade_gbia0431946a/MAMBO No. 5 - PEPE NUNEZ - Perez Prade.mp3",
+  "item": "MAMBO No. 5 [no date]",
+  "score": 1.01,
+  "beats": 279,
+  "tempo": 92.28515625
+ },
+ "e26": {
+  "status": "ok",
+  "ia": "shelovesyou_201907/SHE LOVES YOU.mp3",
+  "item": "SHE LOVES YOU [no date]",
+  "score": 1.01,
+  "beats": 412,
+  "tempo": 123.046875
+ },
+ "e27": {
+  "status": "ok",
+  "ia": "SymphonyNo.25InGMinorK.183/Symphony No. 25 in G minor K. 183 - I. Allegro con brio.mp3",
+  "item": "Symphony No. 25 In G Minor K. 183 [no date]",
+  "score": 0.814,
+  "beats": 436,
+  "tempo": 92.28515625
+ },
+ "e28": {
+  "status": "ok",
+  "ia": "oncomers-the-twist/Oncomers_The_Twist.mp3",
+  "item": "The Twist [1961]",
+  "score": 1.01,
+  "beats": 412,
+  "tempo": 143.5546875
+ }
+}
