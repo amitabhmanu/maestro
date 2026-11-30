@@ -111,3 +111,11 @@ not proof. Whether audio can confirm one is the pilot in `pilots/copied_tunes.py
 
 `people.tsv` maps spellings of one music director (Hemanta Mukhopadhyay / Hemant Kumar) so they are not
 flagged as disagreeing; add to it as the review list turns up more.
+
+## One-hit wonders (draft)
+
+`scripts/one_hit_wonders.py` lists singers, composers and lyricists whose only Binaca Geetmala yearly-list songs (1953-1983, read from hindigeetmala.net at 0.5 rps) come from one film, using this register's songs for credits and career size. Rules and thresholds are in the script's docstring (agreed with Amitabh 29-30 Nov 2026: one film counts as one hit). Run it on a register report folder:
+
+    uv run python maestros/hindi-films/scripts/one_hit_wonders.py --register <report dir with films.csv, songs.csv> --cache data/hindi-films/binaca --out one-hit-wonders.csv
+
+It needs no database. Before 1953 there is no chart; Last.fm listener counts proved too thin for that era, so early artists wait for saved expert year lists.
