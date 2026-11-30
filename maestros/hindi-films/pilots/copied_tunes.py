@@ -167,8 +167,26 @@ def fetch(args):
 def analyse(path: str) -> dict:
     import librosa
 
-    y, sr = librosa.load(path, sr=SR, mono=True)
+    try:
+        y, sr = librosa.load(path, sr=SR, mono=True)
+    except Exception:  # noqa: BLE001  libsndfile cannot read AAC (.m4a) without ffmpeg
+        y, sr = decode_av(path), SR
     return analyse_signal(y, sr)
+
+
+def decode_av(path: str) -> np.ndarray:
+    """Decode any container (AAC in .m4a) to mono float32 at SR with PyAV (bundles ffmpeg)."""
+    import av
+
+    with av.open(path) as c:
+        rs = av.AudioResampler(format="flt", layout="mono", rate=SR)
+        parts = []
+        for frame in c.decode(audio=0):
+            for f in rs.resample(frame):
+                parts.append(f.to_ndarray().reshape(-1))
+        for f in rs.resample(None):
+            parts.append(f.to_ndarray().reshape(-1))
+    return np.concatenate(parts).astype(np.float32)
 
 
 def analyse_signal(y, sr) -> dict:

@@ -1,0 +1,1127 @@
+{
+ "p01c": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1128776556,
+  "track": "Jab Koi Baat Bigad Jaye (Sad Version)",
+  "artist": "Kumar Sanu",
+  "album": "Jurm (Original Motion Picture Soundtrack)",
+  "released": "1991-08-15",
+  "tempo": 172.265625
+ },
+ "p01s": {
+  "status": "ok",
+  "score": 1.065,
+  "itunes_id": 79029766,
+  "track": "500 Miles",
+  "artist": "Peter, Paul & Mary",
+  "album": "The Very Best of Peter, Paul and Mary",
+  "released": "1962-01-01",
+  "tempo": 92.28515625
+ },
+ "p02c": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1443485697,
+  "track": "Mehbooba Mehbooba",
+  "artist": "R.D. Burman",
+  "album": "Sholay (Original Motion Picture Soundtrack)",
+  "released": "1975-01-01",
+  "tempo": 112.3471450805664
+ },
+ "p02s": {
+  "status": "ok",
+  "score": 0.834,
+  "itunes_id": 1443123445,
+  "track": "Island of Love",
+  "artist": "Demis Roussos",
+  "album": "Collected",
+  "released": "1998-06-30",
+  "tempo": 129.19921875
+ },
+ "p03c": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1818110077,
+  "track": "Chura Liya Hai Tumne Jo Dil Ko (Remix)",
+  "artist": "Asha Bhosle",
+  "album": "Asha Bhosle Mood (Trap Hits)",
+  "released": "2023-02-17",
+  "tempo": 161.4990234375
+ },
+ "p03s": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1448823635,
+  "track": "If It's Tuesday, This Must Be Belgium",
+  "artist": "Bojoura",
+  "album": "Everybody's Day",
+  "released": "1967-11-09",
+  "tempo": 86.1328125
+ },
+ "p04c": {
+  "status": "ok",
+  "score": 1.0,
+  "itunes_id": 1599518144,
+  "track": "Koi Mil Gaya",
+  "artist": "Udit Narayan & K.S. Chithra",
+  "album": "Koi Mil Gaya (Original Motion Picture Soundtrack)",
+  "released": "2003-05-31",
+  "tempo": 123.046875
+ },
+ "p04s": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1846668753,
+  "track": "Take That Look off Your Face (\"Tell Me on a Sunday\" Original Cast Recording)",
+  "artist": "Marti Webb",
+  "album": "Unmasked: The Platinum Collection",
+  "released": "2011-11-18",
+  "tempo": 103.359375
+ },
+ "p05c": {
+  "status": "ok",
+  "score": 0.864,
+  "itunes_id": 1346985097,
+  "track": "Yeh Hai Bombay Meri Jaan",
+  "artist": "Mohd. Rafi & Geeta Dutt",
+  "album": "C.I.D. (Original Motion Picture Soundtrack)",
+  "released": "1956-12-30",
+  "tempo": 161.4990234375
+ },
+ "p05s": {
+  "status": "ok",
+  "score": 0.82,
+  "itunes_id": 1586886532,
+  "track": "Oh My Darling Clementine",
+  "artist": "Bar Scott",
+  "album": "Great Songs to Sing Along With",
+  "released": "1992-06-01",
+  "tempo": 129.19921875
+ },
+ "p06c": {
+  "status": "no_match",
+  "score": 0.0,
+  "found": null
+ },
+ "p06s": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 255266852,
+  "track": "Oh! Carol",
+  "artist": "NEIL SEDAKA",
+  "album": "The Very Best of Neil Sedaka",
+  "released": "1959-06-12",
+  "tempo": 135.99917602539062
+ },
+ "p07c": {
+  "status": "ok",
+  "score": 0.787,
+  "itunes_id": 1536507644,
+  "track": "Tumse Milke",
+  "artist": "Asha Bhosle & Suresh Wadkar",
+  "album": "Parinda (Original Motion Picture Soundtrack)",
+  "released": "1989-11-03",
+  "tempo": 151.99908447265625
+ },
+ "p07s": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 64820174,
+  "track": "When I Need You (Remastered)",
+  "artist": "Leo Sayer",
+  "album": "Endless Flight",
+  "released": "1977-02-01",
+  "tempo": 112.3471450805664
+ },
+ "p08c": {
+  "status": "ok",
+  "score": 0.989,
+  "itunes_id": 1128665304,
+  "track": "Tip Tip Barsa Paani",
+  "artist": "Alka Yagnik & Udit Narayan",
+  "album": "Mohra (Original Motion Picture Soundtrack)",
+  "released": "1994-04-02",
+  "tempo": 103.359375
+ },
+ "p08s": {
+  "status": "ok",
+  "score": 1.026,
+  "itunes_id": 1614627126,
+  "track": "Roll Down Di Rubber Man",
+  "artist": "Dr. Alban",
+  "album": "One Love (Second Edition)",
+  "released": "1993-01-01",
+  "tempo": 92.28515625
+ },
+ "p09c": {
+  "status": "ok",
+  "score": 0.859,
+  "itunes_id": 1205635152,
+  "track": "Dheere Dheere Se Meri Zindagi Mein Aana (From \"Aashiqui\")",
+  "artist": "Anuradha Paudwal & Kumar Sanu",
+  "album": "Ultimate Romantic Duet - Kumar Sanu & Anuradha Paudwal",
+  "released": "1989-12-26",
+  "tempo": 172.265625
+ },
+ "p09s": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1621774046,
+  "track": "Come into My Life",
+  "artist": "Joyce Sims",
+  "album": "Come into My Life",
+  "released": "1987-01-01",
+  "tempo": 172.265625
+ },
+ "p10c": {
+  "status": "ok",
+  "score": 0.933,
+  "itunes_id": 1128363701,
+  "track": "Dil Ne Yeh Kaha Hai Dil Se",
+  "artist": "Udit Narayan, Alka Yagnik & Kumar Sanu",
+  "album": "Tum Dil Ki Dhadkan Mein with Shayeri - Dard-e-Dil, Vol. 6",
+  "released": "2000-10-11",
+  "tempo": 107.666015625
+ },
+ "p10s": {
+  "status": "no_match",
+  "score": 0.0,
+  "found": null
+ },
+ "p11c": {
+  "status": "ok",
+  "score": 0.928,
+  "itunes_id": 1764479689,
+  "track": "Koi Yahan Nache Nache (BollyTech Mix)",
+  "artist": "Usha Uthup, Bappi Lahiri & Farooq Qaiser",
+  "album": "Koi Yahan Nache Nache (BollyTech Mix) - Single",
+  "released": "2024-09-03",
+  "tempo": 129.19921875
+ },
+ "p11s": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1444090128,
+  "track": "Video Killed the Radio Star",
+  "artist": "The Buggles",
+  "album": "The Age of Plastic",
+  "released": "1979-10-01",
+  "tempo": 129.19921875
+ },
+ "p12c": {
+  "status": "ok",
+  "score": 0.962,
+  "itunes_id": 1338726785,
+  "track": "Intaha Ho Gai Intezar Ki",
+  "artist": "Kishore Kumar & Asha Bhosle",
+  "album": "Sharaabi (Original Motion Picture Soundtrack)",
+  "released": "1984-12-01",
+  "tempo": 151.99908447265625
+ },
+ "p12s": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 312048175,
+  "track": "The Runner",
+  "artist": "The Three Degrees",
+  "album": "The Best of the Three Degrees",
+  "released": "1978-01-01",
+  "tempo": 135.99917602539062
+ },
+ "p13c": {
+  "status": "ok",
+  "score": 0.968,
+  "itunes_id": 1443457539,
+  "track": "Laila O Laila",
+  "artist": "Kanchan & Amit Kumar",
+  "album": "Qurbani (Original Soundtrack)",
+  "released": "1980-01-01",
+  "tempo": 129.19921875
+ },
+ "p13s": {
+  "status": "no_match",
+  "score": 0.327,
+  "found": "Scab / Chicano Batman"
+ },
+ "p14c": {
+  "status": "ok",
+  "score": 0.701,
+  "itunes_id": 1328480885,
+  "track": "Dil Deke Dekho Dil Deke Dekho",
+  "artist": "Mohd. Rafi",
+  "album": "Dil Deke Dekho (Original Motion Picture Soundtrack)",
+  "released": "1957-12-31",
+  "tempo": 112.3471450805664
+ },
+ "p14s": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1443886360,
+  "track": "Sugartime",
+  "artist": "The McGuire Sisters",
+  "album": "The McGuire Sisters' Greatest Hits",
+  "released": "1960-01-01",
+  "tempo": 95.703125
+ },
+ "p15c": {
+  "status": "ok",
+  "score": 0.8,
+  "itunes_id": 1536813621,
+  "track": "Yunhi Kat Jaayega",
+  "artist": "Kumar Sanu & Alka Yagnik",
+  "album": "Hum Hain Rahi Pyar Ke (Original Motion Picture Soundtrack)",
+  "released": "1993-07-05",
+  "tempo": 161.4990234375
+ },
+ "p15s": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1440783535,
+  "track": "Lovely Lady of Arcadia",
+  "artist": "Demis Roussos",
+  "album": "Demis Roussos - Greatest Hits (1971 - 1980)",
+  "released": "1983-01-01",
+  "tempo": 75.99954223632812
+ },
+ "p17s": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1446743353,
+  "track": "I Just Called to Say I Love You (Single Version)",
+  "artist": "Stevie Wonder",
+  "album": "The Definitive Collection",
+  "released": "2002-10-21",
+  "tempo": 112.3471450805664
+ },
+ "p18s": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 282658482,
+  "track": "Last Christmas",
+  "artist": "Wham!",
+  "album": "Twenty Five",
+  "released": "1984-01-01",
+  "tempo": 107.666015625
+ },
+ "p19c": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1704806675,
+  "track": "Babuji Dheere Chalna",
+  "artist": "Geeta Dutt",
+  "album": "Vintage Melody Geeta Dutt",
+  "released": "1954-01-02",
+  "tempo": 123.046875
+ },
+ "p19s": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 724356912,
+  "track": "Quizas, Quizas, Quizas (Perhaps, Perhaps, Perhaps)",
+  "artist": "Nat \"King\" Cole",
+  "album": "The World of Nat King Cole",
+  "released": "1958-01-01",
+  "tempo": 107.666015625
+ },
+ "p20c": {
+  "status": "ok",
+  "score": 0.987,
+  "itunes_id": 1652739280,
+  "track": "Pehli Pehli Baar Mohabbat Ki Hai (From \"Sirf Tum\")",
+  "artist": "Kumar Sanu & Alka Yagnik",
+  "album": "Voice of 90’S Kumar Sanu",
+  "released": "1999-03-12",
+  "tempo": 80.74951171875
+ },
+ "p20s": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 404333806,
+  "track": "Born to Be Alive (Extended Version)",
+  "artist": "Patrick Hernandez",
+  "album": "Born to Be Alive  (Extended Version) - Single",
+  "released": "1979-01-01",
+  "tempo": 129.19921875
+ },
+ "p21c": {
+  "status": "ok",
+  "score": 0.947,
+  "itunes_id": 1281577235,
+  "track": "Tu Cheez Badi Hain Mast Mast (With Jhankar Beats) [From \"Mohra\"]",
+  "artist": "Udit Narayan & Kavita Krishnamurthy",
+  "album": "90s Evergreen Romantic Songs (With Jhankar Beats)",
+  "released": "1990-05-17",
+  "tempo": 86.1328125
+ },
+ "p21s": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 262353609,
+  "track": "Dum Mast Qalandar",
+  "artist": "Nusrat Fateh Ali Khan",
+  "album": "Mehfil-E-Sama Nusrat Fateh Ali Khan In Concert Vol. 28",
+  "released": "1979-01-01",
+  "tempo": 92.28515625
+ },
+ "p22c": {
+  "status": "ok",
+  "score": 0.783,
+  "itunes_id": 1327875290,
+  "track": "Dekho Abto Kisiko Nahin Hai Khabar",
+  "artist": "Mohd. Rafi, S. D. Batish, Balbir & Asha Bhosle",
+  "album": "Janwar (Original Motion Picture Soundtrack) - EP",
+  "released": "1965-12-01",
+  "tempo": 161.4990234375
+ },
+ "p22s": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1468023761,
+  "track": "I Want to Hold Your Hand",
+  "artist": "The Beatles",
+  "album": "Meet The Beatles!",
+  "released": "1963-11-29",
+  "tempo": 129.19921875
+ },
+ "p23c": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1409560376,
+  "track": "Aao Twist Karen",
+  "artist": "Manna Dey",
+  "album": "Bhoot Bungla (Original Motion Picture Soundtrack)",
+  "released": "1964-12-01",
+  "tempo": 89.10291290283203
+ },
+ "p23s": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1440563003,
+  "track": "Let's Twist Again",
+  "artist": "Chubby Checker",
+  "album": "The Best of Chubby Checker: Cameo Parkway 1959-1963",
+  "released": "1961-06-01",
+  "tempo": 83.35433197021484
+ },
+ "p24c": {
+  "status": "ok",
+  "score": 1.005,
+  "itunes_id": 1328970231,
+  "track": "Itna Na Mujhse Tu Pyar Badha (Duet)",
+  "artist": "Talat Mahmood & Lata Mangeshkar",
+  "album": "Chhaya (Original Motion Picture Soundtrack)",
+  "released": "1950-12-31",
+  "tempo": 143.5546875
+ },
+ "p24s": {
+  "status": "ok",
+  "score": 0.818,
+  "itunes_id": 1701884177,
+  "track": "Symphony No. 40 in G Minor, K. 550: I. Molto allegro",
+  "artist": "Norwegian Radio Orchestra & Petr Popelka",
+  "album": "Mozart: Symphonies Nos. 39 & 40",
+  "released": "2023-08-18",
+  "tempo": 117.4538345336914
+ },
+ "p25c": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1355023111,
+  "track": "Hari Om Hari (From \"Pyaara Dushman\")",
+  "artist": "Usha Uthup",
+  "album": "Jhoom Jhoom Jhoom Baba - Disco Special",
+  "released": "1980-12-31",
+  "tempo": 135.99917602539062
+ },
+ "p25s": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 450769517,
+  "track": "One Way Ticket",
+  "artist": "Eruption",
+  "album": "4 Hits: Eruption - EP",
+  "released": "1978-01-01",
+  "tempo": 123.046875
+ },
+ "p26c": {
+  "status": "ok",
+  "score": 0.948,
+  "itunes_id": 300388932,
+  "track": "Pretty Woman",
+  "artist": "Shankar Ehsaan Loy, Shankar Mahadevan & Ravi 'Rags' Khote",
+  "album": "Kal Ho Naa Ho (Original Motion Picture Soundtrack)",
+  "released": "2003-09-15",
+  "tempo": 172.265625
+ },
+ "p26s": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1192907672,
+  "track": "Oh, Pretty Woman (Live)",
+  "artist": "Roy Orbison",
+  "album": "Black & White Night 30 (Live)",
+  "released": "1989-10-23",
+  "tempo": 129.19921875
+ },
+ "p27c": {
+  "status": "ok",
+  "score": 0.913,
+  "itunes_id": 6765475653,
+  "track": "Gela Gela Gela (Lofi Mix)",
+  "artist": "Abhimanyu-Pragya, Adnan Sami & Sunidhi Chauhan",
+  "album": "Gela Gela Gela (Lofi Mix)[Original Motion Picture Soundtrack] - Single",
+  "released": "2026-05-14",
+  "tempo": 123.046875
+ },
+ "p27s": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 252023356,
+  "track": "Thoia Thoing",
+  "artist": "R. Kelly",
+  "album": "The R. in R&B Collection, Vol. 1",
+  "released": "2003-05-09",
+  "tempo": 117.4538345336914
+ },
+ "p28c": {
+  "status": "ok",
+  "score": 0.971,
+  "itunes_id": 1790158093,
+  "track": "Pal Pal … Har Pal (From \"Lage Raho Munna Bhai\")",
+  "artist": "Sonu Nigam & Shreya Ghoshal",
+  "album": "Bollywood Best Duet Songs Sonu Nigam,Shreya Ghoshal",
+  "released": "2006-06-28",
+  "tempo": 135.99917602539062
+ },
+ "p28s": {
+  "status": "ok",
+  "score": 1.005,
+  "itunes_id": 696775826,
+  "track": "Theme for a Dream",
+  "artist": "Cliff Richard & The Shadows",
+  "album": "40 Golden Greats",
+  "released": "1979-01-01",
+  "tempo": 117.4538345336914
+ },
+ "p29c": {
+  "status": "ok",
+  "score": 0.92,
+  "itunes_id": 673571403,
+  "track": "Shikdum",
+  "artist": "Shaan & Shreya Ghoshal",
+  "album": "Dhoom (Original Motion Picture Soundtrack)",
+  "released": "2004-07-16",
+  "tempo": 123.046875
+ },
+ "p29s": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 268956340,
+  "track": "Simarik",
+  "artist": "Tarkan",
+  "album": "Arabian 2000 & 1 Nights, Vol. 1",
+  "released": "2000-01-01",
+  "tempo": 129.19921875
+ },
+ "p30c": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1815947740,
+  "track": "Kya Mujhe Pyar Hai (From \"Woh Lamhe\")",
+  "artist": "KK",
+  "album": "Pritam's Super Hit Love Songs",
+  "released": "2006-08-12",
+  "tempo": 117.4538345336914
+ },
+ "p30s": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1179693006,
+  "track": "Tak Bisakah",
+  "artist": "peterpan",
+  "album": "Hits Terbaik NOAH - Peterpan - EP",
+  "released": "2005-06-26",
+  "tempo": 117.4538345336914
+ },
+ "dh00": {
+  "status": "ok",
+  "score": 0.986,
+  "itunes_id": 6776249729,
+  "track": "Neele Neele Ambar Par (Male) [Jhankar Remix]",
+  "artist": "DJ Harshit Shah & Kishore Kumar",
+  "album": "Neele Neele Ambar Par (Male) [Jhankar Remix] - Single",
+  "released": "2026-06-04",
+  "tempo": 129.19921875
+ },
+ "dh01": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1443458534,
+  "track": "Pal Pal Dil Ke Paas",
+  "artist": "Kishore Kumar",
+  "album": "Blackmail (Original Soundtrack)",
+  "released": "1973-01-01",
+  "tempo": 123.046875
+ },
+ "dh02": {
+  "status": "ok",
+  "score": 0.85,
+  "itunes_id": 1443485698,
+  "track": "Yeh Dosti Hum Nahin (Sad Version)",
+  "artist": "Kishore Kumar",
+  "album": "Sholay (Original Motion Picture Soundtrack)",
+  "released": "1975-01-01",
+  "tempo": 143.5546875
+ },
+ "dh03": {
+  "status": "ok",
+  "score": 0.986,
+  "itunes_id": 1338699554,
+  "track": "Gaata Rahe Mera Dil",
+  "artist": "Lata Mangeshkar & Kishore Kumar",
+  "album": "Guide (Original Motion Picture Soundtrack)",
+  "released": "1965-02-01",
+  "tempo": 89.10291290283203
+ },
+ "dh04": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1337261256,
+  "track": "Kabhi Kabhi Mere Dil Mein",
+  "artist": "Mukesh",
+  "album": "Kabhi Kabhie (Original Motion Picture Soundtrack) [Dialogues Version]",
+  "released": "1976-12-30",
+  "tempo": 103.359375
+ },
+ "dh05": {
+  "status": "ok",
+  "score": 1.07,
+  "itunes_id": 1772683316,
+  "track": "Lag Ja Gale (LoFi)",
+  "artist": "Lata Mangeshkar",
+  "album": "Bollywood Lofi",
+  "released": "2022-01-26",
+  "tempo": 86.1328125
+ },
+ "dh06": {
+  "status": "ok",
+  "score": 0.892,
+  "itunes_id": 1377312967,
+  "track": "Chaudhvin Ka Chand Ho (From \"Chaudhvin Ka Chand\")",
+  "artist": "Mohd. Rafi",
+  "album": "Memoirically - Mohammed Rafi",
+  "released": "1947-12-31",
+  "tempo": 99.38401794433594
+ },
+ "dh07": {
+  "status": "ok",
+  "score": 0.857,
+  "itunes_id": 1784730422,
+  "track": "Kya hua Tera Wada",
+  "artist": "Anwar Rafi",
+  "album": "Bollywood Dreams",
+  "released": "1994-01-27",
+  "tempo": 92.28515625
+ },
+ "dh08": {
+  "status": "ok",
+  "score": 0.67,
+  "itunes_id": 1338708214,
+  "track": "Dard-E-Dil Dard-E-Jigar",
+  "artist": "Mohd. Rafi",
+  "album": "Karz (Original Motion Picture Soundtrack)",
+  "released": "1980-12-01",
+  "tempo": 123.046875
+ },
+ "dh09": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1450857379,
+  "track": "Ek Ladki Ko Dekha",
+  "artist": "Kumar Sanu",
+  "album": "1942 A Love Story (Original Motion Picture Soundtrack)",
+  "released": "1994-01-01",
+  "tempo": 161.4990234375
+ },
+ "dh10": {
+  "status": "ok",
+  "score": 0.967,
+  "itunes_id": 1352484512,
+  "track": "Tujhe Dekha To",
+  "artist": "Lata Mangeshkar & Kumar Sanu",
+  "album": "Dilwale Dulhania Le Jayenge (Original Motion Picture Soundtrack) [Dialogues Version]",
+  "released": "2003-01-01",
+  "tempo": 78.30255889892578
+ },
+ "dh11": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1772683637,
+  "track": "Pehla Nasha (LoFi Mix)",
+  "artist": "Udit Narayan",
+  "album": "Lofi Chill Mix",
+  "released": "2021-10-28",
+  "tempo": 129.19921875
+ },
+ "dh12": {
+  "status": "ok",
+  "score": 0.985,
+  "itunes_id": 1845851985,
+  "track": "Kuch Kuch Hota Hai",
+  "artist": "Udit Narayan & Sadhana Sargam",
+  "album": "Kismat (Original Motion Picture Soundtrack)",
+  "released": "1995-01-01",
+  "tempo": 172.265625
+ },
+ "dh13": {
+  "status": "ok",
+  "score": 0.962,
+  "itunes_id": 1517408013,
+  "track": "Dil Hai Ki Manta Nahin (From \"Dil Hai Ke Manta Nahin\")",
+  "artist": "Anuradha Paudwal & Kumar Sanu",
+  "album": "90’S Evergreen Romantic Songs",
+  "released": "1991-06-13",
+  "tempo": 117.4538345336914
+ },
+ "dh14": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1355021193,
+  "track": "Dum Maro Dum (From \"Hare Rama Hare Krishna\")",
+  "artist": "Asha Bhosle",
+  "album": "Jhoom Jhoom Jhoom Baba - Disco Special",
+  "released": "1971-12-09",
+  "tempo": 129.19921875
+ },
+ "dh15": {
+  "status": "ok",
+  "score": 1.0,
+  "itunes_id": 1454048218,
+  "track": "Piya Tu Ab To Aaja",
+  "artist": "Asha Bhosle & R.D. Burman",
+  "album": "Piya Tu Ab To Aaja - Single",
+  "released": "2005-04-30",
+  "tempo": 123.046875
+ },
+ "dh16": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1442571689,
+  "track": "Aap Jaisa Koi",
+  "artist": "Nazia Hassan",
+  "album": "DJ Hits, Vol. 1",
+  "released": "1980-06-20",
+  "tempo": 107.666015625
+ },
+ "dh17": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1364954823,
+  "track": "I Am A Disco Dancer",
+  "artist": "Vijay Benedict",
+  "album": "Disco Dancer (Original Motion Picture Soundtrack)",
+  "released": "1982-10-12",
+  "tempo": 129.19921875
+ },
+ "dh18": {
+  "status": "ok",
+  "score": 0.961,
+  "itunes_id": 302387843,
+  "track": "Ek Do Teen",
+  "artist": "Laxmikant-Pyarelal & Alka Yagnik",
+  "album": "I Remember Laxmikant By Pyarelal",
+  "released": "2000-09-15",
+  "tempo": 129.19921875
+ },
+ "dh19": {
+  "status": "ok",
+  "score": 1.013,
+  "itunes_id": 1536507918,
+  "track": "Choli Ke Peeche",
+  "artist": "Alka Yagnik & Ila Arun",
+  "album": "Khal Nayak (Original Motion Picture Soundtrack)",
+  "released": "1993-08-06",
+  "tempo": 95.703125
+ },
+ "dh20": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1338718015,
+  "track": "Mere Sapnon Ki Rani",
+  "artist": "Kishore Kumar",
+  "album": "Aradhana (Original Motion Picture Soundtrack)",
+  "released": "1969-12-01",
+  "tempo": 117.4538345336914
+ },
+ "dh21": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1338717833,
+  "track": "Roop Tera Mastana",
+  "artist": "Kishore Kumar",
+  "album": "Aradhana (Original Motion Picture Soundtrack)",
+  "released": "1969-11-07",
+  "tempo": 112.3471450805664
+ },
+ "dh22": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 261308968,
+  "track": "Kal Ho Naa Ho",
+  "artist": "Sonu Nigam",
+  "album": "Kal Ona Do",
+  "released": "2003-09-27",
+  "tempo": 161.4990234375
+ },
+ "dh23": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1508200939,
+  "track": "Jaadu Teri Nazar (From \"Darr\")",
+  "artist": "Udit Narayan",
+  "album": "Ignite Your Romance",
+  "released": "1990-12-01",
+  "tempo": 184.5703125
+ },
+ "dh24": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1443765854,
+  "track": "Hothon Se Chhu Lo Tum",
+  "artist": "Jagjit Singh",
+  "album": "Prem Geet (Original Soundtrack)",
+  "released": "1981-01-01",
+  "tempo": 99.38401794433594
+ },
+ "dh25": {
+  "status": "ok",
+  "score": 0.831,
+  "itunes_id": 1328745576,
+  "track": "Aajkal Tere Mere Pyar Ke Charche",
+  "artist": "Suman Kalyanpur & Mohd. Rafi",
+  "album": "Brahmachari (Original Motion Picture Soundtrack)",
+  "released": "1967-12-01",
+  "tempo": 99.38401794433594
+ },
+ "dh26": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1410101461,
+  "track": "Bachna Ae Haseeno (Khatooba Mix)",
+  "artist": "Kishore Kumar",
+  "album": "The Hottest Dance Mix",
+  "released": "2007-07-31",
+  "tempo": 92.28515625
+ },
+ "dh27": {
+  "status": "ok",
+  "score": 0.829,
+  "itunes_id": 1443810010,
+  "track": "Tu Tu Hai Wahi (2012 Remix Cover Version)",
+  "artist": "Vaishali Samant",
+  "album": "Forever - 2",
+  "released": "2012-01-01",
+  "tempo": 86.1328125
+ },
+ "dw00": {
+  "status": "ok",
+  "score": 1.065,
+  "itunes_id": 79029925,
+  "track": "Leaving On a Jet Plane",
+  "artist": "Peter, Paul & Mary",
+  "album": "The Very Best of Peter, Paul and Mary",
+  "released": "1967-01-01",
+  "tempo": 129.19921875
+ },
+ "dw01": {
+  "status": "ok",
+  "score": 1.065,
+  "itunes_id": 357903680,
+  "track": "Blowin' In the Wind",
+  "artist": "Peter, Paul & Mary",
+  "album": "In the Wind",
+  "released": "1963-10-01",
+  "tempo": 103.359375
+ },
+ "dw02": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1422648513,
+  "track": "Dancing Queen",
+  "artist": "ABBA",
+  "album": "ABBA Gold: Greatest Hits",
+  "released": "1976-01-01",
+  "tempo": 99.38401794433594
+ },
+ "dw03": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1422649021,
+  "track": "Waterloo",
+  "artist": "ABBA",
+  "album": "ABBA Gold: Greatest Hits",
+  "released": "1974-03-04",
+  "tempo": 151.99908447265625
+ },
+ "dw04": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1440783521,
+  "track": "Forever and Ever",
+  "artist": "Demis Roussos",
+  "album": "Demis Roussos - Greatest Hits (1971 - 1980)",
+  "released": "1983-01-01",
+  "tempo": 117.4538345336914
+ },
+ "dw05": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 255267277,
+  "track": "Calendar Girl",
+  "artist": "NEIL SEDAKA",
+  "album": "The Very Best of Neil Sedaka",
+  "released": "1996-06-06",
+  "tempo": 123.046875
+ },
+ "dw06": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 64754376,
+  "track": "You Make Me Feel Like Dancing",
+  "artist": "Leo Sayer",
+  "album": "The Very Best of Leo Sayer",
+  "released": "1976-10-01",
+  "tempo": 95.703125
+ },
+ "dw07": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1442820115,
+  "track": "Ribbon In the Sky (Live/1995)",
+  "artist": "Stevie Wonder",
+  "album": "Natural Wonder (Live)",
+  "released": "1995-11-25",
+  "tempo": 135.99917602539062
+ },
+ "dw08": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1713066755,
+  "track": "She Loves You (2023 Mix)",
+  "artist": "The Beatles",
+  "album": "The Beatles 1962–1966 (2023 Edition) [The Red Album]",
+  "released": "2023-11-10",
+  "tempo": 151.99908447265625
+ },
+ "dw09": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1440562877,
+  "track": "The Twist",
+  "artist": "Chubby Checker",
+  "album": "The Best of Chubby Checker: Cameo Parkway 1959-1963",
+  "released": "1960-06-01",
+  "tempo": 78.30255889892578
+ },
+ "dw10": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 553356946,
+  "track": "Rasputin",
+  "artist": "Boney M.",
+  "album": "The Essential Boney M.",
+  "released": "1978-07-28",
+  "tempo": 129.19921875
+ },
+ "dw11": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 250727833,
+  "track": "Rivers of Babylon (2007 Remastered Version)",
+  "artist": "Boney M.",
+  "album": "Nightflight to Venus (2007 Remastered Version)",
+  "released": "1978-04-03",
+  "tempo": 117.4538345336914
+ },
+ "dw12": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1713796573,
+  "track": "Mr. Sandman",
+  "artist": "The Chordettes",
+  "album": "The Chordettes' Best",
+  "released": "1957-01-01",
+  "tempo": 112.3471450805664
+ },
+ "dw13": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 192656127,
+  "track": "Que Sera, Sera",
+  "artist": "Doris Day",
+  "album": "Doris Day's Greatest Hits",
+  "released": "1956-01-01",
+  "tempo": 172.265625
+ },
+ "dw14": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1440922191,
+  "track": "Only You (And You Alone)",
+  "artist": "The Platters",
+  "album": "20th Century Masters - The Millennium Series: The Best of The Platters (Remastered)",
+  "released": "1955-01-01",
+  "tempo": 80.74951171875
+ },
+ "dw15": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 429945616,
+  "track": "Careless Whisper",
+  "artist": "George Michael",
+  "album": "Ladies & Gentlemen",
+  "released": "1984-07-24",
+  "tempo": 151.99908447265625
+ },
+ "dw16": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 380907765,
+  "track": "Take On Me",
+  "artist": "a-ha",
+  "album": "Hunting High and Low (Deluxe Edition)",
+  "released": "1985-06-01",
+  "tempo": 172.265625
+ },
+ "dw17": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1838975647,
+  "track": "Lambada (House Remix)",
+  "artist": "Kaoma",
+  "album": "Lambada (House Remix) - Single",
+  "released": "2025-06-13",
+  "tempo": 129.19921875
+ },
+ "dw18": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1778522773,
+  "track": "Bésame Mucho",
+  "artist": "Trio Los Panchos",
+  "album": "Canciones del Corazón",
+  "released": "2012-09-04",
+  "tempo": 117.4538345336914
+ },
+ "dw19": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1653379095,
+  "track": "Mustt Mustt",
+  "artist": "Nusrat Fateh Ali Khan",
+  "album": "Mustt Mustt (Real World Gold)",
+  "released": "1989-11-30",
+  "tempo": 161.4990234375
+ },
+ "dw20": {
+  "status": "ok",
+  "score": 0.898,
+  "itunes_id": 291356677,
+  "track": "Eine Kleine Nachtmusik, K. 525: I. Allegro",
+  "artist": "Capella Istropolitana & Wolfgang Sobotka",
+  "album": "Mozart: Eine Kleine Nachtmusik",
+  "released": "1987-01-01",
+  "tempo": 135.99917602539062
+ },
+ "dw21": {
+  "status": "ok",
+  "score": 0.814,
+  "itunes_id": 691433219,
+  "track": "Symphony No. 25 in G Minor, K. 183: I. Allegro con brio",
+  "artist": "Neville Marriner & Academy of St Martin in the Fields",
+  "album": "Mozart: Symphonies Nos. 24 - 27 & 32",
+  "released": "1972-01-01",
+  "tempo": 78.30255889892578
+ },
+ "dw22": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1441133277,
+  "track": "Hey Jude",
+  "artist": "The Beatles",
+  "album": "The Beatles 1967-1970 (The Blue Album)",
+  "released": "1968-08-26",
+  "tempo": 151.99908447265625
+ },
+ "dw23": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 96216872,
+  "track": "Only Time",
+  "artist": "Enya",
+  "album": "A Day Without Rain",
+  "released": "2000-11-20",
+  "tempo": 83.35433197021484
+ },
+ "dw24": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 283567746,
+  "track": "Ignition (Remix)",
+  "artist": "R. Kelly",
+  "album": "Chocolate Factory",
+  "released": "2002-10-22",
+  "tempo": 135.99917602539062
+ },
+ "dw25": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1482293317,
+  "track": "Living Doll (2003 Remaster)",
+  "artist": "Cliff Richard",
+  "album": "The Best of the Rock 'n' Roll Pioneers",
+  "released": "1959-01-01",
+  "tempo": 129.19921875
+ },
+ "p16c": {
+  "status": "ok",
+  "score": 1.005,
+  "itunes_id": 1410101885,
+  "track": "Mil Gaya Hum Ko Saathi",
+  "artist": "Asha Bhosle & Kishore Kumar",
+  "album": "The Hottest Dance Mix",
+  "released": "2007-07-31",
+  "tempo": 129.19921875
+ },
+ "p16s": {
+  "status": "ok",
+  "score": 1.1,
+  "itunes_id": 1440861294,
+  "track": "Mamma Mia",
+  "artist": "ABBA",
+  "album": "ABBA (Bonus Track Version)",
+  "released": "1975-04-21",
+  "tempo": 135.99917602539062
+ },
+ "p17c": {
+  "status": "ok",
+  "score": 1.014,
+  "itunes_id": 1337350604,
+  "track": "Aate Jaate Hanste Gaate",
+  "artist": "Lata Mangeshkar & S.P. Balasubrahmanyam",
+  "album": "Maine Pyar Kiya (Original Motion Picture Soundtrack)",
+  "released": "1989-12-01",
+  "tempo": 123.046875
+ },
+ "p18c": {
+  "status": "ok",
+  "score": 1.04,
+  "itunes_id": 1353860892,
+  "track": "Dil Mera Churaya Kyun (Recreated Version)",
+  "artist": "Jaan Kumar Sanu",
+  "album": "Dil Mera Churaya Kyun (Recreated Version) - Single",
+  "released": "2018-03-03",
+  "tempo": 107.666015625
+ }
+}
