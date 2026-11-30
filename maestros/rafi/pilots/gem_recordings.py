@@ -259,8 +259,8 @@ def _before_candidate(http, cache, g, b):
 NON_ORIGINAL = re.compile(r"\b(cover(ed)? by|cover|karaoke|re-?mix|mix|pitch|instrumental|unplugged|tribute|"
                           r"recreated|reprise|guitar|flute|piano|sax(ophone)?|harmonium|violin|live)\b|\bwith (mamta|tanusrita|friends?|my|me)\b")
 RIP_SITES = re.compile(r"pagal ?new|pagal ?world|hotmentos|songs ?\.? ?pk|djmaza|mr-?jatt|webmusic|downloadming|"
-                       r"songspk|bestwap|wapking|djpunjab|mp3mad|raag\.fm|freshmaza|mymp3song|"
-                       r"www\.[a-z0-9-]+\.(com|net|in|pk|me|co)")
+                       r"songspk|bestwap|wapking|djpunjab|mp3mad|raag\.fm|freshmaza|mymp3song|songsdl|mp3hungama|radiorocking|"
+                       r"(www\.|@ ?)[a-z0-9-]+\.(com|net|in|pk|me|co)\b")
 
 
 def _non_original(text):
