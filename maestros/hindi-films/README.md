@@ -78,6 +78,22 @@ a later film's track listing remakes an older film's song (marked Recreated/Remi
 music director credited). Neither counts in a film's `new_songs`; nor do versions inside one film
 (Reprise, Female, Sad...). Remakes of whole films come from Wikidata (based on / remade as).
 
+## Reported copied tunes
+
+`lexicon/tune_sources.tsv` lists Hindi film songs that published lists say copy an earlier song's
+tune (one row per report, with the pages that name it). Import it after any edit:
+
+```
+uv run maestro-import --pack maestros/hindi-films --extractor tune_sources \
+  --url https://github.com/amitabhmanu/maestro/blob/main/maestros/hindi-films/lexicon/tune_sources.tsv \
+  maestros/hindi-films/lexicon/tune_sources.tsv
+```
+
+A matched song gets `tune_source` (`status: reported`, source song, artist, year, `cited_by`); a
+row whose song the film lacks becomes `listing_gap` (`tune_source_song_not_found`). A report is
+not proof. Whether audio can confirm one is the pilot in `pilots/copied_tunes.py`
+(`pilots/copied-tunes-out/findings.md`).
+
 ## Report files
 
 - `films.csv`: one row per film: Wikidata and IMDb IDs, title (HFGK's transliteration first), Hindi title,
