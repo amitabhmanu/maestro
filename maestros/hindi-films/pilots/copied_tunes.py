@@ -23,12 +23,13 @@ holders for listening). A preview is written to a temporary file, analysed and d
 only derived features (chroma and pitch sequences, no audio) are kept in ``features.npz``.
 
     python copied_tunes.py fetch  tracks.tsv --out DIR [--country IN]   # needs itunes.apple.com
+    python copied_tunes.py archive tracks.tsv --out DIR                 # full tracks <= 1965, archive.org
     python copied_tunes.py local  tracks.tsv --out DIR                  # your own files (path column)
     python copied_tunes.py rank   tracks.tsv --out DIR                  # offline, from features
     python copied_tunes.py selftest                                     # synthetic check
 
 ``tracks.tsv`` columns: id, role (copy | source | decoy), pair (copy and source share it), title,
-artist, year, country (iTunes store), itunes_id (optional: pins the match), path (local: a full
+artist, year, country (iTunes store), itunes_id (optional: pins the match), ia (identifier[/file]: pins an archive.org file), path (local: a full
 track you own; read in place, never copied).
 """
 
@@ -44,6 +45,7 @@ import sys
 import tempfile
 import time
 import unicodedata
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -192,6 +194,111 @@ def local(args):
         meta[t["id"]] = {"status": "ok", "file": Path(path).name, "beats": int(f_["chroma"].shape[1]),
                          "tempo": float(f_["tempo"][0])}
         print(f"{t['id']}: {Path(path).name} ({f_['chroma'].shape[1]} beats)", file=sys.stderr)
+        np.savez_compressed(feats_path, **feats)
+        meta_path.write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
+
+
+AUDIO_EXT = (".mp3", ".ogg", ".flac")
+
+
+def archive_match(http, t):
+    """Best Internet Archive audio file for a row: (identifier, file name, item title, score).
+
+    ``ia`` (identifier or identifier/file) pins it; otherwise an advanced search on the title (and
+    the artist's surname), then the file whose own title or name best matches the row's title."""
+    pin = (t.get("ia") or "").strip()
+    if pin:
+        ident, _, fname = pin.partition("/")
+        cands = [{"identifier": ident, "title": "", "creator": ""}]
+    else:
+        q = f'title:("{t["title"]}") AND mediatype:audio'
+        url = "https://archive.org/advancedsearch.php?" + urllib.parse.urlencode(
+            [("q", q), ("fl[]", "identifier"), ("fl[]", "title"), ("fl[]", "creator"), ("fl[]", "year"),
+             ("rows", "25"), ("output", "json")])
+        cands = json.loads(http.get(url))["response"]["docs"]
+        for c in cands:
+            cr = c.get("creator") or ""
+            cr = " ".join(cr) if isinstance(cr, list) else cr
+            c["_s"] = sim(t["title"], c.get("title") or "") * 0.7 + sim(t["artist"], cr) * 0.3
+        cands = sorted(cands, key=lambda c: -c["_s"])[:3]
+        fname = ""
+    best = None
+    for c in cands:
+        files = json.loads(http.get(f"https://archive.org/metadata/{c['identifier']}")).get("files", [])
+        for f in files:
+            name = f.get("name", "")
+            if not name.lower().endswith(AUDIO_EXT) or (fname and name != fname):
+                continue
+            try:
+                length = float(f.get("length") or 0)
+            except ValueError:
+                length = 0.0
+            if length and not (60 <= length <= 900):
+                continue
+            score = max(sim(t["title"], f.get("title") or ""), sim(t["title"], Path(name).stem),
+                        sim(t["title"], c.get("title") or "") * 0.9)
+            if fname:
+                score = 1.0
+            if name.lower().endswith(".mp3"):
+                score += 0.01  # prefer mp3 among equal copies
+            if not best or score > best[3]:
+                best = (c["identifier"], name, c.get("title") or "", score)
+    return best
+
+
+def archive(args):
+    """Full tracks from the Internet Archive, published in 1965 or earlier only (public domain in
+    India; Amitabh's approval of 14 Nov 2026). Each file is analysed from a temporary copy and
+    deleted at once; only features are kept. robots.txt is honoured, one request a second."""
+    import urllib.robotparser
+
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    feats_path, meta_path = out / "features.npz", out / "matches.json"
+    feats = dict(np.load(feats_path, allow_pickle=True)) if feats_path.exists() else {}
+    meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
+    http = Http(args.gap)
+    rp = urllib.robotparser.RobotFileParser()
+    rp.parse(http.get("https://archive.org/robots.txt").decode("utf-8", "replace").splitlines())
+    for t in load_tracks(args.tracks):
+        if t["id"] in meta and f"{t['id']}|chroma" in feats and not args.refresh:
+            continue
+        year = int(t["year"]) if (t.get("year") or "").strip().isdigit() else None
+        if year is None or year > 1965:
+            print(f"{t['id']}: skipped, not published by 1965 ({t.get('year')})", file=sys.stderr)
+            continue
+        try:
+            m = archive_match(http, t)
+        except Exception as e:  # noqa: BLE001
+            print(f"{t['id']}: search failed: {e}", file=sys.stderr)
+            continue
+        if not m or m[3] < args.min_match:
+            meta[t["id"]] = {"status": "no_match", "found": m and f"{m[0]}/{m[1]}", "score": m and round(m[3], 3)}
+            print(f"{t['id']}: no archive match", file=sys.stderr)
+            meta_path.write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
+            continue
+        url = f"https://archive.org/download/{m[0]}/{urllib.parse.quote(m[1])}"
+        if not rp.can_fetch(UA, url):
+            print(f"{t['id']}: robots.txt disallows {url}", file=sys.stderr)
+            continue
+        fd, tmp = tempfile.mkstemp(suffix=Path(m[1]).suffix)
+        try:
+            with os.fdopen(fd, "wb") as f:
+                f.write(http.get(url))
+            f_ = analyse(tmp)
+        except Exception as e:  # noqa: BLE001
+            print(f"{t['id']}: {e}", file=sys.stderr)
+            continue
+        finally:
+            try:
+                os.remove(tmp)  # never keep the audio
+            except OSError:
+                pass
+        for k, v in f_.items():
+            feats[f"{t['id']}|{k}"] = v
+        meta[t["id"]] = {"status": "ok", "ia": f"{m[0]}/{m[1]}", "item": m[2], "score": round(m[3], 3),
+                         "beats": int(f_["chroma"].shape[1]), "tempo": float(f_["tempo"][0])}
+        print(f"{t['id']}: {m[0]}/{m[1]} ({m[3]:.2f})", file=sys.stderr)
         np.savez_compressed(feats_path, **feats)
         meta_path.write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
 
@@ -446,9 +553,15 @@ def main():
     lo.add_argument("tracks")
     lo.add_argument("--out", required=True)
     lo.add_argument("--refresh", action="store_true")
+    ar = sub.add_parser("archive", help="full tracks published by 1965 from the Internet Archive")
+    ar.add_argument("tracks")
+    ar.add_argument("--out", required=True)
+    ar.add_argument("--gap", type=float, default=1.0)
+    ar.add_argument("--min-match", type=float, default=0.6)
+    ar.add_argument("--refresh", action="store_true")
     sub.add_parser("selftest")
     a = p.parse_args()
-    {"fetch": fetch, "local": local, "rank": rank, "selftest": selftest}[a.cmd](a)
+    {"fetch": fetch, "local": local, "archive": archive, "rank": rank, "selftest": selftest}[a.cmd](a)
 
 
 if __name__ == "__main__":
