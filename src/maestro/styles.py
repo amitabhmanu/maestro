@@ -12,12 +12,18 @@ season, light, mood). Sources word a raga their own way ("Yaman / Kalyani (raga)
 sources name ragas that share nothing is `style_disputed`. The snapshot gets `style`: the taxonomy,
 the table's entries for the names in use, and how many units have one. It reads only the snapshot,
 so `maestro-explore --relink` can add it to a saved snapshot without the database.
+
+`maestro-raga disputed --snapshot canon/<slug>.json` lists the units whose sources disagree;
+`maestro-raga confirm --pack maestros/<slug> UNIT RAGA` records the user's answer as a `user` raga
+claim (the user's earlier answer on that unit is superseded, never deleted).
 """
 
 from __future__ import annotations
 
 import csv
+import json
 import re
+import unicodedata
 from pathlib import Path
 from typing import Any
 
@@ -30,6 +36,12 @@ TIMES = {  # traditional prahars (Bhatkhande's time theory), in the order of a d
 }
 STATUS_ORDER = {"confirmed": 0, "sourced": 1, "inferred": 2}
 INFERRED_SOURCES = {"audio", "reuse"}
+PERSON_NAMES = {"Hemant"}  # ragas named like singers: in prose only as "raga Hemant"
+
+
+def _plain(s: str) -> str:
+    """Accents dropped, length kept where it can be ("Rāg" -> "Rag")."""
+    return "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.combining(c))
 
 
 def _key(s: str) -> str:
@@ -63,8 +75,8 @@ class Names:
 
     def _one(self, part: str) -> str | None:
         part = re.sub(r"\[[^\]]*\]", "", part)
-        part = re.sub(r"\((?:raga|raag|hindustani|carnatic|hindustani raga|eastern folk version)\)", "", part, flags=re.I)
-        part = re.sub(r"^\s*(?:raa?g[a]?)\s+", "", part, flags=re.I).strip(" \"'“”.,")
+        part = re.sub(r"\((?:raga|raag|hindustani|carnatic|hindustani raga|eastern folk version)\)", "", part, flags=re.IGNORECASE)
+        part = re.sub(r"^\s*(?:raa?g[a]?)\s+", "", part, flags=re.IGNORECASE).strip(" \"'“”.,")
         if not part:
             return None
         if _key(part) in self.index:
@@ -80,6 +92,31 @@ class Names:
             if _key(w) in self.index and len(w) >= 4:
                 return self.index[_key(w)]
         return None
+
+    def mentions(self, text: str) -> list[tuple[int, str, str]]:
+        """The table's ragas named in running prose, in order: (position, name, as written). A name counts
+        only capitalised ("Bahar", not the "bahar" of a song title), not when a capitalised word follows
+        (a person: "Hemant Kumar") or when it is only "X, too"; the longest name wins ("Maru Bihag", not
+        "Bihag")."""
+        if not hasattr(self, "_prose"):
+            spellings = sorted({_plain(n) for name, e in self.table.items() for n in (name, *e["aliases"])},
+                               key=len, reverse=True)
+            alts = [re.escape(s[0].upper()) + "(?i:" + re.sub(r"\\ ", r"[\\s-]+", re.escape(s[1:])) + ")"
+                    for s in spellings if len(s) >= 3]
+            self._prose = re.compile(r"(?<![\w-])(?:" + "|".join(alts) + r")(?!\w)")
+        out = []
+        plain = _plain(text)
+        for m in self._prose.finditer(plain):
+            after = plain[m.end():m.end() + 20]
+            # A person ("Hemant Kumar", "Durga Khote", "Pahadi Sanyal"), or a raga named only as also heard.
+            if re.match(r"\s+(?!(?:Raa?ga?s?|Raag|Thaat|Anga?)\b)[A-Z][a-z]", after) or re.match(r",?\s+too\b", after):
+                continue
+            if m.group(0) in PERSON_NAMES and not re.search(r"\bRaa?ga?\s+$|\bRaag\s+$", plain[max(0, m.start() - 6):m.start()], re.IGNORECASE):
+                continue
+            hit = self.names(m.group(0))
+            if hit and hit[0] in self.table:
+                out.append((m.start(), hit[0], m.group(0)))
+        return out
 
     def names(self, label: str) -> list[str]:
         """The table's names in a label, in order. Several ragas ("A & B", "A + B") give several names;
@@ -170,3 +207,59 @@ def add_style(snap: dict[str, Any], pack_data: dict[str, Any], pack_dir: Path | 
         **counts,
     }
     return snap
+
+
+def disputed(snap: dict[str, Any]) -> list[dict[str, Any]]:
+    """The snapshot's units whose sources name ragas that share nothing."""
+    return [u for u in snap.get("units", []) if u.get("style_disputed")]
+
+
+def confirm(store, unit: int, raga: str) -> int:
+    """Record the user's raga for a unit: a `user` claim, which settles a dispute (see unit_styles)."""
+    store.conn.execute("""UPDATE claim SET status = 'superseded' WHERE entity_id = %s AND field = 'raga'
+                          AND source_id = 'user' AND status = 'active' AND value <> %s::jsonb""",
+                       (unit, json.dumps(raga)))
+    return store.upsert_claim(unit, "raga", value=raga, source_id="user", kind="decided", extractor="maestro-raga")
+
+
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+    import sys
+
+    p = argparse.ArgumentParser(prog="maestro-raga", description="Ragas: list disputes, record the user's answers.")
+    sub = p.add_subparsers(dest="cmd", required=True)
+    d = sub.add_parser("disputed", help="units whose sources disagree on the raga")
+    d.add_argument("--snapshot", required=True, type=Path)
+    c = sub.add_parser("confirm", help="record the user's raga for a unit")
+    c.add_argument("--pack", required=True)
+    c.add_argument("--dsn", help="default $MAESTRO_DSN_<SLUG>, then $MAESTRO_DSN (.env is read)")
+    c.add_argument("unit", type=int)
+    c.add_argument("raga")
+    args = p.parse_args(argv)
+    if args.cmd == "disputed":
+        snap = json.loads(args.snapshot.read_text(encoding="utf-8"))
+        for u in disputed(snap):
+            said = "; ".join(f"{e['n']} ({', '.join(e['src'])})" for e in u.get("styles", []))
+            print(f"{u['id']}\t{u.get('title')}\t{u.get('container') or ''}\t{u.get('year') or ''}\t{said}")
+        return 0
+
+    from maestro import config
+    from maestro.pack import load_pack
+    from maestro.store import Store
+
+    pack = load_pack(args.pack)
+    dsn = config.dsn_for(pack.slug, args.dsn)
+    if not dsn:
+        p.error(f"--dsn (or {config.dsn_env_name(pack.slug)} or MAESTRO_DSN) is required")
+    table = load_table(table_path(pack.data, pack.path.parent))
+    if table and not set(Names(table).names(args.raga)) <= set(table):
+        print(f"note: the raga table does not know “{args.raga}”; it is kept as written", file=sys.stderr)
+    store = Store.connect(dsn, pack)
+    try:
+        if not store.conn.execute("SELECT 1 FROM entity WHERE id = %s", (args.unit,)).fetchone():
+            p.error(f"no unit {args.unit}")
+        confirm(store, args.unit, args.raga)
+    finally:
+        store.close()
+    print(f"{pack.slug}: unit {args.unit} confirmed as {args.raga}")
+    return 0
