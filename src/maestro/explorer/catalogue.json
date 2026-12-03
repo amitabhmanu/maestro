@@ -1508,6 +1508,140 @@
    "genre": "Hindi film lyrics",
    "collection": "Rare and revered",
    "note": "Utsav, Vijeta, Saransh."
+  },
+  {
+   "name": "Jagmohan",
+   "wikidata": "Q21605360",
+   "born": 1918,
+   "died": 2003,
+   "country": "India",
+   "region": "South Asia",
+   "collection": "Rare and revered",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindi film and non-film geet",
+   "note": "Barakha ki raat (Sardar, 1955) and Bengali-Hindi non-film geet."
+  },
+  {
+   "name": "Kabban Mirza",
+   "wikidata": "Q6343998",
+   "country": "India",
+   "region": "South Asia",
+   "collection": "Rare and revered",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindi film music",
+   "note": "Two films only: Aayi zanjeer ki jhankar and Tera hijr mera naseeb (Razia Sultan)."
+  },
+  {
+   "name": "Bhupen Hazarika",
+   "wikidata": "Q855128",
+   "born": 1926,
+   "died": 2011,
+   "country": "India",
+   "region": "South Asia",
+   "collection": "Rare and revered",
+   "roles": [
+    "singer",
+    "composer",
+    "lyricist"
+   ],
+   "genre": "Assamese folk, Hindi film music",
+   "note": "Rudaali, Ek Pal, Darmiyaan, Gajagamini."
+  },
+  {
+   "name": "Jaspal Singh",
+   "wikidata": "Q6163873",
+   "country": "India",
+   "region": "South Asia",
+   "collection": "Rare and revered",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindi film music",
+   "note": "Geet Gaata Chal and Sawan Ko Aane Do."
+  },
+  {
+   "name": "Jagjit Singh",
+   "wikidata": "Q107067",
+   "born": 1941,
+   "died": 2011,
+   "country": "India",
+   "region": "South Asia",
+   "collection": "Rare and revered",
+   "roles": [
+    "singer",
+    "composer"
+   ],
+   "genre": "Ghazal",
+   "note": "Arth, Saath Saath, Prem Geet; the ghazal albums that defined the 1980s."
+  },
+  {
+   "name": "Ghulam Ali",
+   "wikidata": "Q3595190",
+   "born": 1940,
+   "country": "Pakistan",
+   "region": "South Asia",
+   "collection": "Rare and revered",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Ghazal",
+   "note": "Chupke chupke raat din (Nikaah) and a lifetime of ghazal albums."
+  },
+  {
+   "name": "Anup Jalota",
+   "wikidata": "Q3349252",
+   "born": 1953,
+   "country": "India",
+   "region": "South Asia",
+   "collection": "Rare and revered",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Bhajan, ghazal",
+   "note": "Bhajan and ghazal albums; a handful of film songs."
+  },
+  {
+   "name": "Penaz Masani",
+   "wikidata": "Q6071207",
+   "country": "India",
+   "region": "South Asia",
+   "collection": "Rare and revered",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Ghazal",
+   "note": "Ghazal albums of the 1980s; one film, Shiva."
+  },
+  {
+   "name": "Rashid Khan",
+   "wikidata": "Q4781922",
+   "born": 1968,
+   "died": 2024,
+   "country": "India",
+   "region": "South Asia",
+   "collection": "Rare and revered",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindustani classical",
+   "note": "Aaoge jab tum (Jab We Met); Rampur-Sahaswan gharana."
+  },
+  {
+   "name": "Papon",
+   "born": 1975,
+   "country": "India",
+   "region": "South Asia",
+   "collection": "Rare and revered",
+   "roles": [
+    "singer",
+    "composer"
+   ],
+   "genre": "Assamese folk, Hindi film music",
+   "note": "Moh moh ke dhaage (Dum Laga Ke Haisha)."
   }
  ]
 }

@@ -32,6 +32,7 @@ canon_model:
     confidence: 0.9
 tiers:
   A: {label: "Hindi film songs with his words, from released films", target_missing: 0.01}
+  B: {label: "Non-film settings of his poems (ghazal albums)", target_missing: report_only}
   C: {label: "Unreleased or shelved films (e.g. Insaf Kahan Hai)", target_missing: report_only}
 registers:
   - name: HFGK Online V2.0 (Hindi Film Geet Kosh database, films and songs 1931-1985)
@@ -51,7 +52,7 @@ registers:
       confidence: 0.7
 sources:
   - {id: hfgk_online, kind: structured, lineage: hfgk, reliability: 0.95, access: crawlable, url: "https://hamraaz.org/filmssite/public/", sweep: {url: "https://hamraaz.org/filmssite/public/person.php?id=9589", extractor: hamraaz, purpose: spine}, container_url: "https://hamraaz.org/filmssite/public/film.php?id={xref}"}
-  - {id: hindigeetmala, kind: semi, lineage: hindigeetmala, reliability: 0.85, access: crawlable, url: "https://www.hindigeetmala.net", unit_mode: enrich, enrich_until: 1985, extractor: hindigeetmala, sweep: {url: "https://www.hindigeetmala.net/lyricist/makhdoom_mohiuddin.php", extractor: hindigeetmala, purpose: spine}, _why: {reason: "4 songs on the site (30 Nov 2026)."}}
+  - {id: hindigeetmala, kind: semi, lineage: hindigeetmala, reliability: 0.85, access: crawlable, url: "https://www.hindigeetmala.net", unit_mode: enrich, enrich_until: 1985, non_film_tier: B, non_film_albums: ["Kahkashan 2 (Jagjit Singh)", "Paigham E Mohabbat"], extractor: hindigeetmala, sweep: {url: "https://www.hindigeetmala.net/lyricist/makhdoom_mohiuddin.php", extractor: hindigeetmala, purpose: spine}, _why: {reason: "4 songs on the site (30 Nov 2026). Its 3 album songs are Tier B: the canon includes non-film work where it makes sense (Amitabh, 3 Dec 2026)."}}
   - {id: wikipedia_ragas, kind: semi, lineage: wiki, reliability: 0.6, access: crawlable, url: "https://en.wikipedia.org/wiki/List_of_film_songs_based_on_ragas", unit_mode: enrich, extractor: wikipedia_ragas, sweep: {url: "https://en.wikipedia.org/wiki/List_of_film_songs_based_on_ragas", extractor: wikipedia_ragas, purpose: enrich}}
   - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
   - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
@@ -89,4 +90,4 @@ budget:
   model_spend_usd: null
   review_hours_per_week: null
 open_questions:
-  - "Non-film settings of his poems (ghazal albums by Talat Aziz, Jagjit Singh and others): in scope as tier B?"
+  - "Non-film settings of his poems: Tier B now holds the 3 album songs Hindi Geetmala lists (3 Dec 2026). Other ghazal albums (Talat Aziz and others) need a source: MusicBrainz works or Discogs credits."

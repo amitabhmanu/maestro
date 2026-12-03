@@ -178,3 +178,20 @@ def test_place_finds_a_film_spelt_one_letter_differently_in_the_same_year(store_
     assert why == "matched" and units == [u]
     s._hgm_canon_index = None
     assert hgm.place(s, {"title": "Dil Apna Aur Preet Parai", "year": 1962}, "Ajib Dastan Hai Yeh")[1] == "film_not_in_canon"
+
+
+def test_non_film_tier_creates_non_film_songs_and_named_albums_in_enrich_mode(store_for):
+    s = store_for("rafi")
+    src = next(x for x in s.pack.data["sources"] if x["id"] == "hindigeetmala")
+    src.update(unit_mode="enrich", non_film_tier="B", non_film_albums=["Mast Kalandar"])   # as if an album
+    src.pop("enrich_until", None)
+    _run(s, SEED + "?page=456", "page456.html")
+    ghazal = s.entity_by_xref("hindigeetmala", "song:zulmat_kade_men_mere_shab_rafi", "song")
+    assert _values(s, ghazal, "tier") == ["B"] and _values(s, ghazal, "part_of") == []
+    album = s.entity_by_xref("hindigeetmala", "album:mast_kalandar", "container")
+    assert album and _values(s, album, "container_kind") == ["album"]
+    songs = [r["entity_id"] for r in s.conn.execute(
+        "SELECT entity_id FROM claim WHERE field = 'part_of' AND ref_entity_id = %s AND status = 'active'", (album,))]
+    assert songs and all(_values(s, u, "tier") == ["B"] for u in songs)
+    assert all(_values(s, u, "category") == ["Non-Film album"] for u in songs)
+    assert s.entity_by_xref("hindigeetmala", "movie:naag_lok", "container") is None    # films stay enrich-only
