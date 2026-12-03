@@ -1,0 +1,11 @@
+method,copy,source,rank,of,top,score
+timbre,q02c,q02s,20,32,e13,-0.3387
+timbre,q03c,q03s,30,32,e01,-0.3903
+2dftm,q02c,q02s,18,32,e03,0.6802
+2dftm,q03c,q03s,30,32,e03,0.5807
+chroma,q02c,q02s,12,32,e18,2.1155
+chroma,q03c,q03s,18,32,e18,1.8657
+melody,q02c,q02s,9,32,e18,16.849
+melody,q03c,q03s,27,32,e18,13.466
+chroma+melody,q02c,q02s,10,32,e18,1.2222
+chroma+melody,q03c,q03s,23,32,e18,-0.3018

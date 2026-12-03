@@ -2,7 +2,7 @@
 
 from collections import Counter
 
-from maestro.lyricwords import (Lexicon, build, check_publishable, devanagari_to_latin, key, script_of, waves,
+from maestro.lyricwords import (Lexicon, _spread, build, check_publishable, devanagari_to_latin, key, script_of, waves,
                                 words_of)
 
 
@@ -55,3 +55,12 @@ def test_build_publishes_counts_only():
     assert data["concepts"]["x"]["words"]["haya"]["years"]["1960"] == 10
     assert not check_publishable(data, 8)
     assert all(sum(w["years"].values()) >= 8 for w in data["words"].values())
+
+
+def test_a_wave_needs_several_films():
+    one_film = [(1960, "Gupt")] * 9 + [(1961, "Other")]
+    assert not _spread(one_film, 1958, 1962)
+    spread = [(1960, "A"), (1960, "B"), (1961, "C"), (1961, "A"), (1962, "D")]
+    assert _spread(spread, 1958, 1962)
+    exactly_half = [(1995, "Gupt")] * 6 + [(1995, "A"), (1996, "B"), (1997, "C"), (1998, "D"), (1999, "E"), (1999, "F")]
+    assert not _spread(exactly_half, 1993, 2000)

@@ -101,6 +101,10 @@ def test_song_page_writes_private_lyrics_and_public_meta(store_for):
     assert check_store(s)["ok"]
     _run(s, mod, url, song_page(), {"purpose": "enrich", "entity_id": u})   # a re-read adds nothing
     assert len(_claims(s, u, "lyrics")) == 1
+    # A NUL in a page (Postgres jsonb refuses it) is dropped: same text, so still one claim.
+    hl.store_lyrics(s, u, INVENTED + chr(0), source_id="hindigeetmala_lyrics", meta_source="hindigeetmala",
+                    extractor="hindigeetmala_lyrics", raw_page_id=None)
+    assert len(_claims(s, u, "lyrics")) == 1
 
 
 def test_song_page_of_another_singer_writes_nothing(store_for):

@@ -38,6 +38,8 @@ MIN_SONGS = 8
 WAVE_MIN = 12          # a wave needs a word heard in at least this many songs
 WAVE_SHARE = 0.5       # and more than this share of them inside its window
 WAVE_WINDOWS = (3, 4, 5, 6, 8, 10)
+WAVE_FILMS = 3         # and songs from at least this many films inside the window, none holding half or more of them
+                       # (a film's title echoing through its own songs, Gupt or Chhalia, is not a trend)
 
 # Devanagari -> a plain romanisation close to how Hindi film sites spell (no diacritics).
 _CONS = {
@@ -290,8 +292,26 @@ def count(songs: list[dict[str, Any]], lex: Lexicon) -> tuple[Counter, dict[str,
     return years, per, forms, joined
 
 
-def waves(years: Counter, per: dict[str, Counter], stop: set[str], min_total: int = WAVE_MIN) -> list[dict[str, Any]]:
-    """Words concentrated in one window of years and rarer on both sides of it."""
+def word_films(songs: list[dict[str, Any]], lex: Lexicon, joined: dict[str, str], keys: set[str]) -> dict[str, list[tuple[int, Any]]]:
+    """Per word key (of `keys`), the (year, container) of every song that uses it."""
+    out: dict[str, list[tuple[int, Any]]] = defaultdict(list)
+    for i, s in enumerate(songs):
+        seen = {joined.get(k, k) for k in (lex.norm(w) for w in words_of(s["text"], opening_only=s["kind"] == "opening"))}
+        for k in seen & keys:
+            out[k].append((s["year"], s.get("container") if s.get("container") is not None else f"song{i}"))
+    return out
+
+
+def _spread(occ: list[tuple[int, Any]], a: int, b: int) -> bool:
+    films = Counter(c for y, c in occ if a <= y <= b)
+    n = sum(films.values())
+    return len(films) >= WAVE_FILMS and films.most_common(1)[0][1] * 2 < n
+
+
+def waves(years: Counter, per: dict[str, Counter], stop: set[str], min_total: int = WAVE_MIN,
+          films: dict[str, list[tuple[int, Any]]] | None = None) -> list[dict[str, Any]]:
+    """Words concentrated in one window of years and rarer on both sides of it, heard across several
+    films inside the window when `films` (word_films) is given."""
     ys = sorted(years)
     if not ys:
         return []
@@ -318,6 +338,8 @@ def waves(years: Counter, per: dict[str, Counter], stop: set[str], min_total: in
                 if after_n < 50 or (after + 0.5) / after_n > rate_in / 2:
                     continue
                 if before_n >= 50 and (before + 0.5) / before_n > rate_in / 2:
+                    continue
+                if films is not None and not _spread(films.get(w, []), a, b):
                     continue
                 ratio = rate_in / ((t - inside + 0.5) / max(total_songs - n_in, 1))
                 score = math.log(ratio) * math.log(inside)
@@ -365,7 +387,8 @@ def build(songs: list[dict[str, Any]], lex: Lexicon, *, maestro: dict[str, Any],
         "lyrics_years": {str(y): n for y, n in sorted(Counter(s["year"] for s in songs if s["kind"] == "lyrics").items())},
         "words": words,
         "concepts": concepts,
-        "waves": waves(years, per, lex.stop)[:top_waves],
+        "waves": waves(years, per, lex.stop, films=word_films(
+            songs, lex, joined, {k for k, c in per.items() if sum(c.values()) >= WAVE_MIN}))[:top_waves],
     }
 
 
@@ -409,7 +432,12 @@ def main(argv: list[str] | None = None) -> int:
         from maestro.explore import snapshot
         from maestro.store import Store
 
-        store = Store.connect(args.dsn or dsn_for(pack), pack)
+        dsn = dsn_for(pack.path.parent.name, args.dsn or None)
+        if not dsn:
+            from maestro.config import dsn_env_name
+            print(f"no DSN: pass --dsn or set {dsn_env_name(pack.path.parent.name)} in .env", file=sys.stderr)
+            return 2
+        store = Store.connect(dsn, pack)
         snap = snapshot(store)
     songs = songs_from_snapshot(snap)
     if args.dsn is not None and args.text == "best":

@@ -60,7 +60,8 @@ def lyrics_meta(text: str, source: str) -> dict:
 def store_lyrics(store, unit: int, text: str, *, source_id: str, meta_source: str, extractor: str,
                  raw_page_id: int | None) -> None:
     """The private `lyrics` claim and its publishable `lyrics_meta` beside it."""
-    common = {"source_id": source_id, "extractor": extractor, "extractor_version": VERSION, "raw_page_id": raw_page_id}
+    text = text.replace("\x00", "")  # Postgres jsonb refuses NUL (one Rafi page carries one)
+    common ={"source_id": source_id, "extractor": extractor, "extractor_version": VERSION, "raw_page_id": raw_page_id}
     store.upsert_claim(unit, "lyrics", value=text, **common)
     store.upsert_claim(unit, "lyrics_meta", value=lyrics_meta(text, meta_source), **common)
 

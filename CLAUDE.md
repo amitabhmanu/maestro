@@ -1,6 +1,6 @@
 # maestro
 
-A Claude Code harness that builds a complete, sourced canon for one specified maestro (singer, composer, lyricist or other music role, from any country or genre). Pilots: Mohammed Rafi, Eddy Arnold, Jean Wiener. Fourth maestro: Lata Mangeshkar (`maestros/lata`, approved 19 Nov 2026). Rare and revered pilots (30 Nov 2026, the first composer and lyricist canons of Hindi film): Jagjit Kaur (`maestros/jagjit-kaur`), Sajjad Hussain (`maestros/sajjad-hussain`), Makhdoom Mohiuddin (`maestros/makhdoom`); the full shelf of 53 is the catalogue's `Rare and revered` collection.
+A Claude Code harness that builds a complete, sourced canon for one specified maestro (singer, composer, lyricist or other music role, from any country or genre). Pilots: Mohammed Rafi, Eddy Arnold, Jean Wiener. Fourth maestro: Lata Mangeshkar (`maestros/lata`, approved 19 Nov 2026). Bollywood singers batch 1 (29 Nov 2026, built one at a time on the PC like Lata): `maestros/asha`, `kishore`, `geeta-dutt`, `shamshad`, `manna-dey`, `mahendra-kapoor`, `mukesh`, `suman`, `talat`, `hemant`. Rare and revered pilots (30 Nov 2026, the first composer and lyricist canons of Hindi film): Jagjit Kaur (`maestros/jagjit-kaur`), Sajjad Hussain (`maestros/sajjad-hussain`), Makhdoom Mohiuddin (`maestros/makhdoom`); the full shelf of 53 is the catalogue's `Rare and revered` collection.
 
 ## Architecture in one paragraph
 
