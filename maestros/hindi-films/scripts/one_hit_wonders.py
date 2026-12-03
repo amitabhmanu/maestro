@@ -16,6 +16,9 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--register", required=True)
 ap.add_argument("--cache", required=True)
 ap.add_argument("--out", required=True)
+ap.add_argument("--extra-hits", action="append", default=[],
+                help="JSON rows of other hit lists (e.g. Songs of Yore memorable songs, parse_soy.py); rank null = listed, unranked")
+ap.add_argument("--window-start", type=int, default=1950, help="first year the hit lists can see (1937 with Songs of Yore 1939-51)")
 ap.add_argument("--lexicon", default=str(Path(__file__).resolve().parents[1] / "lexicon"))
 A = ap.parse_args()
 os.makedirs(A.cache, exist_ok=True)
@@ -38,6 +41,14 @@ for y in range(1953,1984):
     for s in songs: s['chart_year']=y
     rows+=songs; pass
 bc=rows
+UNRANKED = 99  # listed by an expert year review, not ranked
+for extra in A.extra_hits:
+    import json
+    for r in json.load(open(extra, encoding="utf-8")):
+        if not r.get("film"):
+            continue  # non-film songs have no register entry
+        r["rank"] = r.get("rank") or UNRANKED
+        bc.append(r)
 
 # --- register songs and title matching
 def fold(s):
@@ -182,7 +193,7 @@ def strength(h): return sum(max(1,41-rk) for _,rk in h['charts'])
 out=[]
 for k,x in person.items():
     if len({skel(h['film'] or '') for h in x['hits'].values()})!=1 or x['ambiguous']: continue
-    tot=sum(x['years'].values()); inwin=sum(v for y,v in x['years'].items() if 1950<=y<=1986)
+    tot=sum(x['years'].values()); inwin=sum(v for y,v in x['years'].items() if A.window_start<=y<=1986)
     name=x['names'].most_common(1)[0][0] if x['names'] else k
     toks=set(fold(name).split())
     induo=[d for d,t in duo if d!=k and len(toks)>=1 and toks<=t and len(t)>len(toks)]
@@ -242,7 +253,7 @@ for o in out:
 out.sort(key=lambda o:(o['class']!='one-hit wonder',o['class'],o['peak'],-o['strength']))
 with open(A.out,'w',newline='',encoding='utf-8') as f:
     w=csv.writer(f)
-    w.writerow(['rank','class','name','hit_as','hit_film','film_year','charting_songs','binaca_years_and_ranks','peak_rank','register_songs','active_from','active_to','films_before_1986','films_after_1985','singers','music_directors','lyricists'])
+    w.writerow(['rank','class','name','hit_as','hit_film','film_year','charting_songs','hit_lists_years_and_ranks','peak_rank','register_songs','active_from','active_to','films_before_1986','films_after_1985','singers','music_directors','lyricists'])
     for i,o in enumerate(out,1):
-        w.writerow([i,o['class'],o['name'],'+'.join(o['hit_as']),o['film'],o['film_year'],o['song'],'; '.join(f"{y} #{r}" for y,r in o['charts']),o['peak'],o['career_songs'],o['first'],o['last'],o.get('films_before_1986',''),o.get('films_after_1985',''),'; '.join(o['singers']),'; '.join(o['composers']),'; '.join(o['lyricists'])])
+        w.writerow([i,o['class'],o['name'],'+'.join(o['hit_as']),o['film'],o['film_year'],o['song'],'; '.join((f"{y} #{r}" if r!=UNRANKED else f"{y} SoY") for y,r in o['charts']),o['peak'],o['career_songs'],o['first'],o['last'],o.get('films_before_1986',''),o.get('films_after_1985',''),'; '.join(o['singers']),'; '.join(o['composers']),'; '.join(o['lyricists'])])
 print(collections.Counter(o['class'] for o in out))

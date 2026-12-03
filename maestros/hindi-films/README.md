@@ -118,4 +118,4 @@ flagged as disagreeing; add to it as the review list turns up more.
 
     uv run python maestros/hindi-films/scripts/one_hit_wonders.py --register <report dir with films.csv, songs.csv> --cache data/hindi-films/binaca --out one-hit-wonders.csv
 
-It needs no database. Before 1953 there is no chart; Last.fm listener counts proved too thin for that era, so early artists wait for saved expert year lists.
+It needs no database. Before 1953 there is no chart, and Last.fm proved too thin. Songs of Yore's year reviews (1939-1951, saved by Amitabh 3 Dec 2026 since the site blocks crawlers) list each year's memorable songs: read them with `python maestros/hindi-films/scripts/parse_soy.py soy.json <saved posts>` and add `--extra-hits soy.json --window-start 1937`. An early 'hit' is an expert's memorable song, a wider net than Binaca's top 30.
