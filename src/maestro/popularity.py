@@ -47,8 +47,8 @@ from typing import Any
 
 from maestro.completeness import Unit, load_units
 from maestro.pack import load_pack
-from maestro.resolve import (TITLE_LETTERS, Groups, Normaliser, WholeTitleIndex, _prefix_similarity, _squash,
-                             catalogue_key, fold, skeleton,
+from maestro.resolve import (SKELETON_MIN, TITLE_LETTERS, Groups, Normaliser, WholeTitleIndex, _prefix_similarity, _squash,
+                             _squash_container, catalogue_key, close_spelling, fold, skeleton,
                              title_similarity, whole_title_similarity)
 from maestro.store import Store
 
@@ -216,6 +216,23 @@ _FROM_TAIL = re.compile(r"""\s*(?:[,\-–—:]\s*)?[\(\[\{]?\s*From\s+(?:the\s+(
                         r"""([^'"“”‘’\)\]\}]+?)['"“”‘’]{0,2}\s*[\)\]\}]?\s*$""", re.I)
 _VERSION_TAIL = re.compile(r"\s*(?:[-–—]\s*|[\(\[]\s*)?(?:revival|remaster(?:ed)?|version\s*\d*|pt\.?\s*\d+|part\s*\d+"
                            r"|(?:male|female)(?:\s+vocals?)?|sad|happy|jhankar)\s*[\)\]]?\s*$", re.I)
+# Notes a stream service adds after a separator: a remix ("- Heartlock Mix", "(Trap Mix)"), spoken lines
+# ("With Dialogue By ..."), or a slowed or lo-fi edit. They name the song they rework.
+_STREAM_TAIL = re.compile(r"\s*(?:[-–—]\s*|[\(\[]\s*)(?:[^()\[\]\-–—]{0,40}?\b(?:re)?mix(?:ed)?|(?:with\s+)?dialogues?\b[^()\[\]]{0,60}"
+                          r"|unplugged|lo-?fi|slowed(?:\s*\+?\s*(?:and\s+)?reverb)?)\s*[\)\]]?\s*$", re.I)
+# "Title - Singer" or "Title - Film": one spaced dash, the tail a few words.
+_DASH_TAIL = re.compile(r"^(.{8,}?)\s+[-–—]\s+([^-–—]{3,40})$")
+_FILM_PAREN = re.compile(r"[\(\[]\s*([^()\[\]]{3,40}?)\s*[\)\]]\s*$")  # "Title (Film)"
+SKELETON_CONTAINER = 5  # consonants a film name's skeleton needs to match on its own ("Gunga Jumna"/"Ganga Jamuna")
+
+
+def _same_film_name(a: str, b: str) -> bool:
+    """Two spellings of one film name: the same consonants, and either enough of them to be telling
+    ("Gunga Jumna"/"Ganga Jamuna") or close letters ("Mandi" is not "Mahananda")."""
+    ka, kb = skeleton(a), skeleton(b)
+    if ka != kb or len(ka) < SKELETON_MIN:
+        return False
+    return len(ka) >= SKELETON_CONTAINER or close_spelling(_squash_container(a), _squash_container(b))
 
 
 def mention_titles(title: str, container: str | None) -> list[tuple[str, str | None]]:
@@ -232,7 +249,7 @@ def mention_titles(title: str, container: str | None) -> list[tuple[str, str | N
         container = container or m.group(1).strip()
         t = t[:m.start()].strip(" -,")
     for _ in range(2):
-        t = _VERSION_TAIL.sub("", t).strip(" -,")
+        t = _STREAM_TAIL.sub("", _VERSION_TAIL.sub("", t)).strip(" -,")
     parts = [p.strip() for p in re.split(r"\s+--\s+", t) if p.strip()]
     if len(parts) >= 2:
         out.append((parts[0], container or parts[-1]))
@@ -240,6 +257,9 @@ def mention_titles(title: str, container: str | None) -> list[tuple[str, str | N
     m = re.match(r"^([^:]{3,40})\s*::?\s*(.{8,})$", t)
     if m:
         out.append((m.group(2).strip(), container or m.group(1).strip()))
+    m = _DASH_TAIL.match(t)
+    if m:  # the tail may be the singer (matched without a film) or the film
+        out.append((m.group(1).strip(), container or m.group(2).strip()))
     if t != (title or "").strip() or container:
         out.append((title, None))
     seen, uniq = set(), []
@@ -289,7 +309,8 @@ class MentionMatcher:
             return False
         k = (cid, ckey)
         if k not in self._cmatch:
-            self._cmatch[k] = any(whole_title_similarity(t, ckey) >= CONTAINER_MATCH for t in self.ckeys.get(cid, ()))
+            self._cmatch[k] = any(whole_title_similarity(t, ckey) >= CONTAINER_MATCH or _same_film_name(t, ckey)
+                                  for t in self.ckeys.get(cid, ()))
         return self._cmatch[k]
 
     def match(self, m: dict[str, Any]) -> int | None:
@@ -661,17 +682,30 @@ def queue_twins(store: Store, res: dict[str, Any]) -> list[dict[str, Any]]:
             if len(k) == 4:
                 by_opening[k].append(uid)
     distinct = _distinct_pairs(store)
+    cnames = {cid: {norm.container(t) for t in ts} - {""} for cid, ts in _container_titles(store, groups).items()}
+
+    def names_film(film: str | None, cid: int | None) -> bool:
+        if not film or cid is None:
+            return False
+        f = norm.container(film)
+        return any(whole_title_similarity(f, c) >= CONTAINER_MATCH or _same_film_name(f, c) for c in cnames.get(cid, ()))
+
     out = []
     for uid, s in scored.items():
         if not s.unit.lineages or not s.unit.lineages <= loose_lineages:
             continue
+        # A compilation track that names its film ("Chadh Gayo Papi Bichua (Madhumati)") carries the
+        # compilation's year, decades after the film: the film's name stands in for the year.
+        films = {c for t in s.titles for _t, c in mention_titles(t, None) if c}
+        films |= {m.group(1) for t in s.titles if (m := _FILM_PAREN.search(t or ""))}
         best: tuple[float, int] | None = None
         for a in keys[uid]:
             for o in by_opening.get(skeleton(a)[:4], ()):
                 os_ = scored[o]
                 if o == uid or os_.unit.lineages <= loose_lineages:
                     continue
-                if s.unit.year and os_.unit.year and abs(s.unit.year - os_.unit.year) > 1:
+                if (s.unit.year and os_.unit.year and abs(s.unit.year - os_.unit.year) > 1
+                        and not any(names_film(f, os_.unit.container) for f in films)):
                     continue
                 if tuple(sorted((uid, o))) in distinct or not groups.can_join(uid, o):
                     continue
