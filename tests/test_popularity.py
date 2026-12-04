@@ -413,6 +413,12 @@ def test_stream_titles_match_by_film_tail_and_opening(store_for):
     assert mention_titles("Ye Mahalon, Ye Takton, From ''Pyaasa''", None)[0] == ("Ye Mahalon, Ye Takton", "Pyaasa")
     assert mention_titles("Jo Baat Tujh Mein Hai -- Mohd.Rafi -- Taj Mahal", None)[0] == ("Jo Baat Tujh Mein Hai", "Taj Mahal")
     assert mention_titles("Isharon Isharon Mein - Revival", None)[0] == ("Isharon Isharon Mein", None)
+    assert mention_titles("Mera Dil Ye Pukare - Heartlock Mix", None)[0] == ("Mera Dil Ye Pukare", None)
+    assert mention_titles("Thoda Resham Lagta Hai (Trap Mix)", None)[0] == ("Thoda Resham Lagta Hai", None)
+    assert mention_titles("Dekha Ek Khwab - With Dialogue By Amitabh", None)[0] == ("Dekha Ek Khwab", None)
+    assert ("Tujhse Naraz Nahin Zindagi", "Lata Mangeshkar") in mention_titles("Tujhse Naraz Nahin Zindagi - Lata Mangeshkar", None)
+    from maestro.popularity import _same_film_name
+    assert _same_film_name("gunga jumna", "ganga jamuna") and not _same_film_name("mandi", "mahananda")
     s = store_for("rafi")
     hit, side, plain, f = _canon(s)
     c = ctx(s)
@@ -438,3 +444,27 @@ def test_queue_twins(store_for):
     assert [sorted(t["units"]) for t in twins] == [sorted([twin, side])]
     assert any(sorted(r["subject_ids"]) == sorted([twin, side]) for r in open_reviews(s, kind="unit_near_title"))
     assert queue_twins(s, res) == []  # queued once
+
+
+
+def test_queue_twins_compilation_names_its_film(store_for):
+    from maestro.popularity import queue_twins
+    s = store_for("rafi")
+    hit, side, plain, f = _canon(s)
+    comp = song(s, "musicbrainz", "mb-2", "Jinhen Naaz Hai Hind Par (Pyaasa)", None, None)
+    s.upsert_claim(comp, "year", value=2003, source_id="musicbrainz")  # the compilation's year
+    other = song(s, "musicbrainz", "mb-3", "Jinhen Naaz Hai Hind Par Vo", None, None)
+    s.upsert_claim(other, "year", value=2003, source_id="musicbrainz")  # no film named: too far in time
+    twins = queue_twins(s, score_canon(s))
+    assert [sorted(t["units"]) for t in twins] == [sorted([comp, hit])]
+
+
+def test_binaca_film_spelling_matches(store_for):
+    s = store_for("rafi")
+    _canon(s)
+    gj = film(s, "hfgk_online", "11", "Ganga Jamuna", 1961)
+    s.upsert_claim(gj, "title", value="Ganga Jamuna", source_id="hfgk_online")
+    swan = song(s, "hfgk_online", "102", "Do Hanson Ka Joda Bichhad Gayo Re, Ghadi Ki Ghadi", gj, None)
+    record_mention(ctx(s), "wikipedia", "binaca_geetmala", "Do Hanso Ka Joda Bichhad Gayo Re", strength=30,
+                   year=1962, container="Gunga Jumna", note="#2")
+    assert {e.signal for e in score_canon(s)["units"][swan].evidence} == {"binaca_geetmala"}
