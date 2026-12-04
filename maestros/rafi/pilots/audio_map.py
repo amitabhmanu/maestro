@@ -408,11 +408,15 @@ def map_(args):
     (out / "map-report.md").write_text(text, encoding="utf-8")
     summary = {"views": summary, "neighbour_overlap": agree, "cluster_agreement": cl_agree, "chance": chance}
     (out / "map-summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
-    recs = {key: {"n": num[key], "listen": f"https://archive.org/download/{files[key]['identifier']}/"
-                                           f"{urllib.parse.quote(files[key]['file'])}",
-                  "upload": files[key]["identifier"]} for key in common}
-    if args.gems and Path(args.gems).exists():  # Amitabh's own gem tags, shown on the map at his request
-        gem_keys = {r["key"] for r in csv.DictReader(open(args.gems, encoding="utf-8")) if r.get("key")}
+    def _listen(f):  # a file Amitabh owns (own_files.py) has no public link: it is played from his copy
+        if f["identifier"].startswith("own:"):
+            return ""
+        return f"https://archive.org/download/{f['identifier']}/{urllib.parse.quote(f['file'])}"
+
+    recs = {key: {"n": num[key], "listen": _listen(files[key]), "upload": files[key]["identifier"]} for key in common}
+    gem_files = [g for g in (args.gems or []) if Path(g).exists()]
+    if gem_files:  # Amitabh's own gem tags, shown on the map at his request
+        gem_keys = {r["key"] for g in gem_files for r in csv.DictReader(open(g, encoding="utf-8")) if r.get("key")}
         for key in common:
             recs[key]["gem"] = key in gem_keys
         is_gem = [key in gem_keys for key in common]
@@ -601,7 +605,8 @@ def main():
     m.add_argument("--craft", default="data/pilots/audio/features.csv", help="the earlier pilot's 20 features")
     m.add_argument("--k", type=int, default=10)
     m.add_argument("--models", default="mert,clap", help="views to map; recordings must be in all of them")
-    m.add_argument("--gems", help="gems.csv from find-gems: mark Amitabh's tagged gems on the map")
+    m.add_argument("--gems", nargs="*", help="gems.csv from find-gems (and own-gems.csv from own_files.py): "
+                                             "mark Amitabh's tagged gems on the map")
     m.add_argument("--trials", type=int, default=30)
     m.add_argument("--pcs", type=int, default=24, help="principal axes kept for the latent views")
     m.add_argument("--dup", type=float, default=0.985)

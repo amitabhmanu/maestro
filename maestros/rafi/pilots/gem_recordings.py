@@ -302,7 +302,7 @@ def _before_candidate(http, cache, g, b):
 
 
 NON_ORIGINAL = re.compile(r"\b(cover(ed)? by|cover|karaoke|re-?mix|mix|pitch|instrumental|unplugged|tribute|"
-                          r"recreated|reprise|guitar|flute|piano|sax(ophone)?|harmonium|violin|live)\b|\bwith (mamta|tanusrita|friends?|my|me)\b")
+                          r"recreated|revival|jhankar|reprise|guitar|flute|piano|sax(ophone)?|harmonium|violin|live)\b|\bwith (mamta|tanusrita|friends?|my|me)\b")
 RIP_SITES = re.compile(r"pagal ?new|pagal ?world|hotmentos|songs ?\.? ?pk|djmaza|mr-?jatt|webmusic|downloadming|"
                        r"songspk|bestwap|wapking|djpunjab|mp3mad|raag\.fm|freshmaza|mymp3song|songsdl|mp3hungama|radiorocking|"
                        r"(www\.|@ ?)[a-z0-9-]+\.(com|net|in|pk|me|co)\b")
@@ -489,6 +489,29 @@ def _write(path, rows):
         w.writerows(rows)
 
 
+GOOD = ("same as before", "better than before", "new")
+
+
+def shopping(args):
+    """The gems still without a clean legal recording, with store search links, for Amitabh to buy or
+    look up in his own collection (own_files.py then adds what he has to the sound map)."""
+    rows = []
+    for r in csv.DictReader(open(args.best, encoding="utf-8")):
+        if r["status"] in GOOD:
+            continue
+        words = re.sub(r"[^A-Za-z ]+", " ", r["title"]).split()[:5]
+        q = " ".join(words + re.sub(r"[^A-Za-z ]+", " ", r["film"]).split()[:3])
+        name = {"rafi": "Mohammed Rafi", "lata": "Lata Mangeshkar"}.get(r["maestro"], r["maestro"])
+        rows.append({"maestro": r["maestro"], "unit": r["unit"], "year": r["year"], "film": r["film"],
+                     "title": r["title"],
+                     "why": "after 1965: no free legal source" if r["status"].startswith("after") else r["status"],
+                     "itunes": "https://music.apple.com/in/search?term=" + urllib.parse.quote(f"{q} {name}"),
+                     "saregama": "https://www.google.com/search?q=" + urllib.parse.quote(f"site:saregama.com {q}")})
+    rows.sort(key=lambda r: (r["maestro"], int(r["year"] or 0), r["film"]))
+    _write(Path(args.out), rows)
+    print(f"{len(rows)} gems to find", file=sys.stderr)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -505,8 +528,11 @@ def main():
     r.add_argument("--out", required=True, help="CSV to write")
     r.add_argument("--metadata", action="store_true", help="also read each item's archive.org metadata")
     r.add_argument("--rps", type=float, default=1.0)
+    sh = sub.add_parser("shopping", help="gems still without a clean recording, with store search links")
+    sh.add_argument("--best", required=True, help="best.csv from search")
+    sh.add_argument("--out", required=True)
     args = ap.parse_args()
-    {"search": search, "rip-check": rip_check}[args.cmd](args)
+    {"search": search, "rip-check": rip_check, "shopping": shopping}[args.cmd](args)
 
 
 if __name__ == "__main__":
