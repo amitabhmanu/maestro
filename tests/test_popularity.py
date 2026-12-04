@@ -468,3 +468,13 @@ def test_binaca_film_spelling_matches(store_for):
     record_mention(ctx(s), "wikipedia", "binaca_geetmala", "Do Hanso Ka Joda Bichhad Gayo Re", strength=30,
                    year=1962, container="Gunga Jumna", note="#2")
     assert {e.signal for e in score_canon(s)["units"][swan].evidence} == {"binaca_geetmala"}
+
+
+def test_maestro_name_is_not_a_song(store_for):
+    s = store_for("rafi")
+    hit, side, plain, f = _canon(s)
+    name = s.pack.data["identity"]["name"]
+    talk = song(s, "hfgk_online", "103", f"{name} Speaks About His Life", None, None)
+    record_mention(ctx(s), "lastfm", "lastfm", f"{name} - Jinhen Naaz Hai Hind Par", strength=50, note="50 listeners")
+    u = score_canon(s)["units"]
+    assert u[hit].signals.get("lastfm") == 50 and not u[talk].signals.get("lastfm")
