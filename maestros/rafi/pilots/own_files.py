@@ -173,7 +173,7 @@ def embed(args):
     for n, r in enumerate(rows, 1):
         p = root / r["file"]
         k = own_key(p)
-        known[k] = {"key": k, "identifier": f"own:{norm(r['album'])[:40] or 'own'}", "file": r["file"], "units": r["unit"]}
+        known[k] = {"key": k, "identifier": f"{args.prefix}:{norm(r['album'])[:40] or 'own'}", "file": r["file"], "units": r["unit"]}
         if r.get("gem") == "True":
             gem_rows.append({"unit": r["unit"], "key": k, "status": "own copy"})
         if all((mp / "emb" / m / f"{k}.npy").exists() for m in models):
@@ -213,6 +213,8 @@ def main():
     e.add_argument("--map", required=True, help="sound-map folder (files.csv, emb/)")
     e.add_argument("--folder", help="where the files are now, if they moved since match")
     e.add_argument("--models", default="clap")
+    e.add_argument("--prefix", default="own", help="identifier prefix; 'own-unverified' for files whose source "
+                                                   "Amitabh has yet to confirm (kept out of published maps)")
     args = ap.parse_args()
     {"match": match, "embed": embed}[args.cmd](args)
 

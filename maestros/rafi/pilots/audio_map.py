@@ -409,7 +409,7 @@ def map_(args):
     summary = {"views": summary, "neighbour_overlap": agree, "cluster_agreement": cl_agree, "chance": chance}
     (out / "map-summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
     def _listen(f):  # a file Amitabh owns (own_files.py) has no public link: it is played from his copy
-        if f["identifier"].startswith("own:"):
+        if f["identifier"].startswith(("own:", "own-unverified:")):
             return ""
         return f"https://archive.org/download/{f['identifier']}/{urllib.parse.quote(f['file'])}"
 
