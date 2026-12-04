@@ -1,0 +1,26 @@
+{
+ "lata": {
+  "gems": 106,
+  "public_domain": 49,
+  "had_recording_before": 35,
+  "has_good_recording_now": 37,
+  "new": 6,
+  "better_than_before": 9,
+  "only_doubtful": 7,
+  "lossless": 0,
+  "before_was_rip_or_cover": 8,
+  "after_1965": 57
+ },
+ "rafi": {
+  "gems": 181,
+  "public_domain": 141,
+  "had_recording_before": 86,
+  "has_good_recording_now": 76,
+  "new": 6,
+  "better_than_before": 12,
+  "only_doubtful": 32,
+  "lossless": 9,
+  "before_was_rip_or_cover": 24,
+  "after_1965": 40
+ }
+}
