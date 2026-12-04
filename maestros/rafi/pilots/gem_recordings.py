@@ -269,7 +269,8 @@ def _ia_candidate(ident, meta, f, title, s, g, text):
          "page": f"https://archive.org/details/{ident}", "match_title": str(title)[:120],
          "sim": round(s, 3), "singer_named": any(nm in alltext for nm in names),
          "film_or_year": _film_or_year(g, alltext),
-         "non_original": _non_original(f"{ftext} {ident.lower()}"), "rip_site": _rip_site(alltext),
+         "non_original": _cover_account(m) or _non_original(f"{ftext} {ident.lower()}"),
+         "rip_site": _rip_site(alltext),
          "item_rip": _item_rip(ident, meta),
          "format": f.get("format"), "lossless": f.get("format") in LOSSLESS,
          "original": f.get("source") == "original",
@@ -305,6 +306,20 @@ NON_ORIGINAL = re.compile(r"\b(cover(ed)? by|cover|karaoke|re-?mix|mix|pitch|ins
 RIP_SITES = re.compile(r"pagal ?new|pagal ?world|hotmentos|songs ?\.? ?pk|djmaza|mr-?jatt|webmusic|downloadming|"
                        r"songspk|bestwap|wapking|djpunjab|mp3mad|raag\.fm|freshmaza|mymp3song|songsdl|mp3hungama|radiorocking|"
                        r"(www\.|@ ?)[a-z0-9-]+\.(com|net|in|pk|me|co)\b")
+
+
+# Accounts that upload their own cover recordings, matched on the item's creator. One singer pair
+# (credited "SA Feroz" / "Safeer Kahlon", 46 items: karaoke duets, "my humble attempt") supplied 40
+# best picks of the full run before this rule (Dec 2026).
+COVER_ACCOUNTS = ["sa feroz", "safeer kahlon"]
+
+
+def _cover_account(m):
+    creator = _s(m.get("creator")).lower()
+    for name in COVER_ACCOUNTS:
+        if name in creator:
+            return f"cover account ({name})"
+    return ""
 
 
 def _non_original(text):
