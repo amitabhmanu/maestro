@@ -524,6 +524,11 @@ def sweep(args):
     if isinstance(gems, dict):
         gems = [t for t in gems["tags"] if not t.get("untagged_seen_at")]
     gems = [g for g in gems if g.get("year") and int(g["year"]) <= LAST_PD_YEAR]
+    buckets = collections.defaultdict(list)  # songs by the first letters of their title: thousands of
+    for g in gems:                            # songs against tens of thousands of files stays fast
+        k = norm(g["title"])
+        if k:
+            buckets[k[:2]].append((k, g))
     out = Path(args.out)
     best = list(csv.DictReader(open(out / "best.csv", encoding="utf-8")))
     cands_all = list(csv.DictReader(open(out / "candidates.csv", encoding="utf-8")))
@@ -545,7 +550,7 @@ def sweep(args):
                                 "files": [f for f in meta.get("files", []) if f.get("format") in LOSSLESS | LOSSY]}
                 if i % 50 == 0:
                     cache_path.write_text(json.dumps(cache), encoding="utf-8")
-            _sweep_item(ident, cache[ident], gems, found, name)
+            _sweep_item(ident, cache[ident], buckets, found, name)
         cache_path.write_text(json.dumps(cache), encoding="utf-8")
     byrow = {(r["maestro"], r["unit"]): r for r in best}
     changed = []
@@ -593,7 +598,7 @@ def sweep(args):
     print(json.dumps(s, indent=1))
 
 
-def _sweep_item(ident, meta, gems, found, sweep_name):
+def _sweep_item(ident, meta, buckets, found, sweep_name):
     m = meta["metadata"]
     text = " ".join(_s(m.get(f)) for f in ("title", "description", "subject", "notes", "creator")).lower()
     for f in meta["files"]:
@@ -608,10 +613,10 @@ def _sweep_item(ident, meta, gems, found, sweep_name):
         if len(nt.split()) < 3:
             continue
         whole = f"{text} {ftext} {f['name'].lower()} {_s(f.get('artist')).lower()}"
-        for g in gems:
+        for gk, g in buckets.get(nt[:2], []):
             if not any(nm in whole for nm in NAMES.get(g.get("maestro"), [])):
                 continue
-            s = sim(norm(g["title"]), nt)
+            s = sim(gk, nt)
             if s < 0.72:
                 continue
             c = _ia_candidate(ident, {"metadata": m, "files": meta["files"]}, f, title, s, g, f"{text} {ftext}")
