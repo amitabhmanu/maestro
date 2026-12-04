@@ -112,8 +112,12 @@ def test_site(store_for, tmp_path):
     # The picker's catalogue ships beside the page, and the index names each canon's Wikidata item.
     catalogue = json.loads((tmp_path / "catalogue.json").read_text("utf-8"))
     assert catalogue["format"] == "maestro-catalogue/1"
-    assert all(m["name"] and m["wikidata"].startswith("Q") and m["region"] in catalogue["regions"].values()
+    assert all(m["name"] and m.get("wikidata", "Q").startswith("Q") and m["region"] in catalogue["regions"].values()
                for m in catalogue["maestros"])
+    # Most have a Wikidata item; a few lesser-known film composers have none yet and match by name.
+    assert sum("wikidata" in m for m in catalogue["maestros"]) > 0.9 * len(catalogue["maestros"])
+    # A maestro's collection (a shelf of its own in the picker) is one the catalogue describes.
+    assert all(m["collection"] in catalogue["collections"] for m in catalogue["maestros"] if "collection" in m)
     assert "wikidata" in index["maestros"][0] and "roles" in index["maestros"][0]
     # A later run for another maestro keeps the first one listed.
     main(["--out", str(tmp_path)])

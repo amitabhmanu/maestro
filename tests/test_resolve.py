@@ -14,6 +14,7 @@ from maestro.resolve import (
     resolve,
     review_questions,
     unlink_non_people,
+    complete_surname_credits,
 )
 
 
@@ -620,3 +621,42 @@ def test_same_consonants_but_different_spellings_do_not_merge(store_for):
     resolve(s)
     g = Groups(s)
     assert g.find(a) == g.find(h) and g.find(b) != g.find(h)
+
+
+def _lyricists(s, u):
+    return {r["ref_entity_id"] for r in s.conn.execute(
+        "SELECT ref_entity_id FROM claim WHERE entity_id = %s AND field = 'credit' AND status = 'active'"
+        " AND value ->> 'role' = 'lyricist'", (u,)).fetchall()}
+
+
+def test_a_surname_credit_takes_the_full_name_its_film_credits(store_for):
+    s = store_for("rafi")
+    lyr = lambda e, p: s.upsert_claim(e, "credit", ref_entity_id=p, value={"role": "lyricist"}, source_id="hfgk_online")
+    malik, varma, sahir = (person(s, "hfgk_online", x, n) for x, n in (("1", "Malik"), ("2", "Varma Malik"), ("3", "Sahir Ludhianvi")))
+    dehalvi, sajan, mahendra = (person(s, "hfgk_online", x, n) for x, n in (("4", "Dehalvi"), ("5", "Sajan Dehalvi"), ("6", "Mahendra Dehalvi")))
+    anjum = person(s, "hfgk_online", "7", "Anjum")
+    anjum_j = person(s, "hfgk_online", "8", "Anjum Jaipuri")
+    f1, f2, f3 = film(s, "hfgk_online", "10", "Jiyo Aur Jeene Do", 1982), film(s, "hfgk_online", "11", "Two Dehalvis", 1981), film(s, "hfgk_online", "12", "Hamara Ghar", 1950)
+    for f, people in ((f1, (varma, sahir)), (f2, (sajan, mahendra)), (f3, (anjum, anjum_j))):
+        for p in people:
+            lyr(f, p)
+    a, b, c = song(s, "hfgk_online", "100", "A", f1), song(s, "hfgk_online", "101", "B", f2), song(s, "hfgk_online", "102", "C", f3)
+    lyr(a, malik); lyr(b, dehalvi); lyr(c, anjum)
+    assert complete_surname_credits(s) == 1
+    assert _lyricists(s, a) == {varma}  # one Malik in the film
+    assert _lyricists(s, b) == {dehalvi}  # two Dehalvis: left alone
+    assert _lyricists(s, c) == {anjum}  # the film credits "Anjum" itself
+    assert complete_surname_credits(s) == 0
+
+
+def test_an_empty_shown_as_drops_the_credit(store_for):
+    s = store_for("rafi")
+    ma, faiz = person(s, "hfgk_online", "15485", "M A"), person(s, "hfgk_online", "9", "Ibrahim Faiz")
+    a = song(s, "hfgk_online", "100", "Song A")
+    for p in (ma, faiz):
+        s.upsert_claim(a, "credit", ref_entity_id=p, value={"role": "lyricist"}, source_id="hfgk_online")
+    unlink_non_people(s)
+    assert _lyricists(s, a) == {faiz}
+    assert not s.conn.execute("SELECT 1 FROM claim WHERE entity_id = %s AND field = 'credit_unlinked' AND status = 'active'",
+                              (a,)).fetchone()
+

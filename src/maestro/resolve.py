@@ -6,6 +6,7 @@ Stages (design doc, component 5), cheapest first:
    (`lexicon.transliteration`, `lexicon.people_aliases`, `lexicon.container_aliases`: TSV files of
    `variant<TAB>canonical`, relative to the pack folder). `lexicon.not_people` lists credit names
    that are no person (a chorus); credits to them become `credit_unlinked` claims first.
+   A unit credit to a bare surname takes the full name its container credits in that role.
 2. Block: only records that share a normalised key (and, for units, a resolved container) are compared.
 3. Decide: records from *different* sources with the same key are merged automatically (a reversible
    `same_as` claim). Records that one source keeps apart (two ids in the same source) are never merged
@@ -106,7 +107,9 @@ def load_display_names(pack_dir: Path, rel: str | list[str] | None) -> dict[str,
     names = {}
     for path in _lexicon_paths(pack_dir, rel):
         for row in _rows(path):
-            names[fold(row[0])] = names[fold(row[1])] = row[1].strip()
+            names[fold(row[0])] = row[1].strip()
+            if row[1].strip():
+                names[fold(row[1])] = row[1].strip()
     return names
 
 
@@ -325,10 +328,12 @@ class ResolveStats:
     merged: dict[str, int] = field(default_factory=lambda: defaultdict(int))
     queued: dict[str, int] = field(default_factory=lambda: defaultdict(int))
     unlinked: int = 0  # credits to records that name no person (`unlink_non_people`)
+    completed: int = 0  # surname-only credits given their full name (`complete_surname_credits`)
 
     def as_dict(self) -> dict[str, Any]:
         return {"merged": dict(self.merged), "queued": dict(self.queued),
-                **({"unlinked_credits": self.unlinked} if self.unlinked else {})}
+                **({"unlinked_credits": self.unlinked} if self.unlinked else {}),
+                **({"completed_credits": self.completed} if self.completed else {})}
 
 
 def _records(store: Store, type_: str) -> list[dict[str, Any]]:
@@ -1217,12 +1222,66 @@ def unlink_non_people(store: Store) -> int:
         (ids,)).fetchall()
     for r in rows:
         role = (r["value"] or {}).get("role") if isinstance(r["value"], dict) else None
-        store.upsert_claim(r["entity_id"], "credit_unlinked", value={"role": role, "name": names[fold(r["label"])]},
-                           source_id=r["source_id"], kind=r["kind"], confidence=r["confidence"],
-                           extractor=r["extractor"], extractor_version=r["extractor_version"],
-                           raw_page_id=r["raw_page_id"], private=r["visibility"] == "private")
+        shown = names[fold(r["label"])]
+        if shown:  # an empty "shown as" drops the credit: a piece of another name, such as a degree
+            store.upsert_claim(r["entity_id"], "credit_unlinked", value={"role": role, "name": shown},
+                               **_carried(r))
         store.conn.execute("UPDATE claim SET status = 'superseded' WHERE id = %s", (r["id"],))
     return len(rows)
+
+
+def _carried(r: dict) -> dict:
+    """The provenance of a claim, for the claim that supersedes it."""
+    return {"source_id": r["source_id"], "kind": r["kind"], "confidence": r["confidence"],
+            "extractor": r["extractor"], "extractor_version": r["extractor_version"],
+            "raw_page_id": r["raw_page_id"], "private": r["visibility"] == "private"}
+
+
+def complete_surname_credits(store: Store) -> int:
+    """Give a unit's surname-only credit the full name its container credits.
+
+    Some sources credit a song to a bare surname ("Malik", "Dehalvi") where the film's own credits
+    name the person in full ("Varma Malik"). When the container's credits in the same role hold
+    exactly one other person whose name ends with that word, the unit's credit is superseded by a
+    credit to that person; with none or several (two Dehalvis in one film) it stays as it is. A
+    container that credits the bare name itself is left alone. Runs on every resolve. Returns the
+    number of credits moved.
+    """
+    groups = Groups(store)
+    unit = store.pack.unit
+    one_word = {r["id"]: fold(r["label"]) for r in store.conn.execute(
+        "SELECT id, label FROM entity WHERE type = 'person'").fetchall()
+        if len(fold(r["label"]).split()) == 1 and len(fold(r["label"])) >= 3}
+    if not one_word:
+        return 0
+    rows = store.conn.execute(
+        """SELECT c.*, p.ref_entity_id AS container FROM claim c
+           JOIN entity u ON u.id = c.entity_id AND u.type = %s
+           JOIN claim p ON p.entity_id = c.entity_id AND p.field = 'part_of' AND p.status = 'active'
+           WHERE c.ref_entity_id = ANY(%s) AND c.field = 'credit' AND c.status = 'active' ORDER BY c.id""",
+        (unit, list(one_word))).fetchall()
+    film_credits: dict[tuple[int, str], list[tuple[int, str]]] = defaultdict(list)
+    for r in store.conn.execute(
+        """SELECT DISTINCT c.entity_id, c.value ->> 'role' AS role, c.ref_entity_id, e.label
+           FROM claim c JOIN entity e ON e.id = c.ref_entity_id
+           WHERE c.entity_id = ANY(%s) AND c.field = 'credit' AND c.status = 'active'""",
+        (list({r["container"] for r in rows}),)).fetchall():
+        film_credits[(r["entity_id"], r["role"])].append((r["ref_entity_id"], fold(r["label"])))
+    moved = 0
+    for r in rows:
+        role = (r["value"] or {}).get("role") if isinstance(r["value"], dict) else None
+        word, me = one_word[r["ref_entity_id"]], groups.find(r["ref_entity_id"])
+        credited = film_credits.get((r["container"], role), [])
+        if any(groups.find(pid) == me for pid, _ in credited):
+            continue  # the film credits the bare name too: it is a person of its own
+        full = {groups.find(pid) for pid, name in credited
+                if len(name.split()) > 1 and name.split()[-1] == word}
+        if len(full) != 1:
+            continue
+        store.upsert_claim(r["entity_id"], "credit", value=r["value"], ref_entity_id=full.pop(), **_carried(r))
+        store.conn.execute("UPDATE claim SET status = 'superseded' WHERE id = %s", (r["id"],))
+        moved += 1
+    return moved
 
 
 def resolve(store: Store) -> ResolveStats:
@@ -1230,6 +1289,7 @@ def resolve(store: Store) -> ResolveStats:
     norm = Normaliser.for_store(store)
     stats = ResolveStats()
     stats.unlinked = unlink_non_people(store)
+    stats.completed = complete_surname_credits(store)
     resolve_people(store, norm, stats)
     resolve_containers(store, norm, stats)
     resolve_units(store, norm, stats)

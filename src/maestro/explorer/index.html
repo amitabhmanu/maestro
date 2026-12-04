@@ -20,6 +20,7 @@
   --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --g-expert: #9a6a12; --g-lead: #4f3fd0;
   --r: 8px; --dock-h: 0px;
+  --c1: #257de0; --c2: #f47230; --c3: #00b894; --c4: #f2a600; --c5: #ee7fac; --c6: #008a17; --c7: #6a4ce2; --c8: #ec4647;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #0e0c16; --panel: #17141f; --ink: #ece9f5; --ink-2: #bdb7d0; --muted: #8d87a3; --line: #2a2638;
@@ -29,6 +30,7 @@
   --t-A: #3987e5; --t-B: #d95926; --t-C: #199e70; --t-D: #c98500; --t-none: #6b6880;
   --seq-0: #1b1828; --seq-1: #2f2766; --seq-2: #43389a; --seq-3: #6656d0; --seq-4: #8f80f0; --seq-5: #c4baff;
   --g-expert: #e2b45a; --g-lead: #a99cff;
+  --c1: #338ced; --c2: #e76624; --c3: #00a888; --c4: #d28e05; --c5: #e24d8b; --c6: #0aac23; --c7: #9887ef; --c8: #eb6263;
   color-scheme: dark; } }
 :root[data-theme="dark"] {
   --bg: #0e0c16; --panel: #17141f; --ink: #ece9f5; --ink-2: #bdb7d0; --muted: #8d87a3; --line: #2a2638;
@@ -38,7 +40,8 @@
   --t-A: #3987e5; --t-B: #d95926; --t-C: #199e70; --t-D: #c98500; --t-none: #6b6880;
   --seq-0: #1b1828; --seq-1: #2f2766; --seq-2: #43389a; --seq-3: #6656d0; --seq-4: #8f80f0; --seq-5: #c4baff;
   --g-expert: #e2b45a; --g-lead: #a99cff;
-  color-scheme: dark; }
+  color-scheme: dark;   --c1: #338ced; --c2: #e76624; --c3: #00a888; --c4: #d28e05; --c5: #e24d8b; --c6: #0aac23; --c7: #9887ef; --c8: #eb6263;
+}
 
 * { box-sizing: border-box; }
 html, body { height: 100%; }
@@ -232,6 +235,17 @@ td.n, th.n { text-align: right; font-family: var(--f-mono); }
 .provisional { font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--warn); border: 1px dashed currentColor; border-radius: 999px; padding: 1px 8px; }
 .legend .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
 .legend .dot.ring { background: transparent !important; border: 2px solid; }
+.waves { display: grid; grid-template-columns: minmax(90px, 140px) 1fr; gap: 3px 10px; align-items: center; font-size: 13px; }
+.waves .w { text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.waves .track { position: relative; height: 14px; }
+.waves .span { position: absolute; top: 2px; height: 10px; border-radius: 4px; background: var(--accent); opacity: .85; }
+.waves .span.on { background: var(--brass); opacity: 1; }
+.waves .axis { position: relative; height: 16px; color: var(--muted); font: 10.5px var(--f-mono); }
+.waves .axis span { position: absolute; transform: translateX(-50%); }
+.wordchips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
+.wordchips button { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 2px 10px; font: inherit; font-size: 12.5px; cursor: pointer; }
+.wordchips button i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+.wordchips button:hover { background: var(--hover); }
 .dropzone { max-width: 560px; margin: 60px auto; text-align: center; }
 .dropzone h1 { font-size: 30px; margin-bottom: 8px; }
 .dropzone p { color: var(--ink-2); }
@@ -327,12 +341,15 @@ h2, h3 { font-family: var(--f-body); font-weight: 700; letter-spacing: -0.01em; 
 .mcard .disc { width: 46px; --ds: 46px; }
 .mcard .nm { font-weight: 700; line-height: 1.2; }
 .mcard .g { font-size: 12.5px; color: var(--ink-2); line-height: 1.3; }
+.mcard .nt { font-size: 12px; color: var(--muted); line-height: 1.35; margin-top: 4px; }
+.shelf > p { margin: -4px 0 12px; font-size: 13px; }
 .mcard .y { font: 11.5px var(--f-mono); color: var(--muted); margin-top: 2px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 .status { font: 600 10.5px var(--f-body); letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; padding: 1px 7px; border: 1px solid currentColor; }
 .status.soon { color: var(--muted); }
 .status.building { color: var(--brass); background: var(--brass-soft); border-color: transparent; }
 .status.live { color: var(--accent); }
 .mnote { grid-column: 1 / -1; background: var(--accent-soft); border-radius: 12px; padding: 14px 16px; font-size: 13.5px; display: grid; gap: 6px; }
+.band .mnote { color: var(--ink); margin-top: 12px; }
 .mnote code { font-family: var(--f-mono); font-size: 12.5px; background: var(--panel); border-radius: 4px; padding: 1px 6px; user-select: all; }
 .foot { margin-top: 34px; color: var(--muted); font-size: 12.5px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 
@@ -418,6 +435,33 @@ body.fdrag, body.fdrag * { cursor: col-resize !important; user-select: none !imp
   .dock .screen { width: 100%; }
   .rcard .disc { width: 64px; --ds: 64px; }
 }
+/* Ragas: the day strip (one column per prahar, dawn to before dawn, then ragas with no fixed hour) and a raga's songs */
+.rsum { display: flex; gap: 8px 18px; flex-wrap: wrap; align-items: baseline; margin: 4px 0 14px; font-size: 13.5px; }
+.rsum .big { font: 800 30px var(--f-display); }
+.rtools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-left: auto; }
+.rstrip { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); gap: 10px; }
+.rcol { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 10px 10px 8px; min-width: 0; }
+.rcol.day h3 { border-top: 3px solid var(--brass); }
+.rcol.night h3 { border-top: 3px solid var(--accent); }
+.rcol h3 { font: 600 13px var(--f-body); padding-top: 6px; display: flex; justify-content: space-between; gap: 6px; }
+.rcol .when { font: 11.5px var(--f-mono); color: var(--muted); margin: 1px 0 8px; }
+.rbtn { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; width: 100%; text-align: left; border: 0; background: transparent; border-radius: 6px; padding: 4px 6px; color: var(--ink); }
+.rbtn:hover { background: var(--hover); }
+.rbtn.on { background: var(--accent-soft); outline: 1px solid var(--accent); }
+.rbtn .nm { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rbtn .ct { font: 12px var(--f-mono); color: var(--ink-2); }
+.rbtn .b { grid-column: 1 / -1; height: 5px; background: var(--seq-3); border-radius: 0 4px 4px 0; min-width: 4px; }
+.rpanel { margin-top: 16px; }
+.rpanel .facts { display: flex; gap: 6px 14px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); margin: 4px 0 10px; }
+.rst { font: 600 10.5px var(--f-body); letter-spacing: .05em; text-transform: uppercase; border-radius: 999px; padding: 0 6px; border: 1px solid currentColor; white-space: nowrap; }
+.rst.confirmed { color: var(--good); }
+.rst.sourced { color: var(--ink-2); }
+.rst.inferred { color: var(--muted); border-style: dashed; }
+.rchip { display: inline-block; font-size: 12px; border: 1px solid var(--line); border-radius: 999px; padding: 0 7px; color: var(--ink-2); }
+.rchip.disputed { border-color: var(--warn); color: var(--warn); }
+.rnote { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+.rdet { display: grid; gap: 6px; }
+.rdet .ln { display: flex; gap: 6px; flex-wrap: wrap; align-items: baseline; }
 </style>
 
 <header class="top">
@@ -429,9 +473,11 @@ body.fdrag, body.fdrag * { cursor: col-resize !important; user-select: none !imp
       <span class="sep" id="sep1" aria-hidden="true"></span>
       <a href="#overview" id="v-overview">Overview</a>
       <a href="#browse" id="v-browse">Songs</a>
+      <a href="#ragas" id="v-ragas" hidden>Ragas</a>
       <a href="#gems" id="v-gems">Gems &amp; hits</a>
       <a href="#map" id="v-map">Map</a>
       <a href="#insights" id="v-insights">Collaborators</a>
+      <a href="#words" id="v-words">Words</a>
       <a href="#coverage" id="v-coverage">Coverage</a>
       <span class="sep" id="sep2" aria-hidden="true"></span>
       <a href="#films" id="v-films" hidden>Films</a>
@@ -472,9 +518,9 @@ const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
 
 // ---------------------------------------------------------------- state
 const S = { index: [], registers: [], cat: [], snaps: {}, slug: null, d: null, f: blank(), view: "home", limit: 150, sel: null, group: "none", answer: null, sample: null, busy: null,
-  loading: null, qsets: {}, home: { q: "", role: "", region: "", open: null } };
-const MAESTRO_VIEWS = ["overview", "browse", "gems", "map", "insights", "coverage"];
-function blank() { return { text: "", yFrom: null, yTo: null, tiers: [], people: [], containers: [], langs: [], perf: null, minLin: null, maxLin: null, live: false, noTier: false, noYear: false, gems: false, sort: "year" }; }
+  loading: null, qsets: {}, raga: null, rgroup: lsGet("rgroup") || "time", home: { q: "", role: "", region: "", open: null } };
+const MAESTRO_VIEWS = ["overview", "browse", "ragas", "gems", "map", "insights", "words", "coverage"];
+function blank() { return { text: "", yFrom: null, yTo: null, tiers: [], people: [], containers: [], langs: [], perf: null, minLin: null, maxLin: null, live: false, noTier: false, noYear: false, gems: false, styles: [], styleAny: false, time: null, sort: "year" }; }
 
 // ---------------------------------------------------------------- loading
 async function boot() {
@@ -483,6 +529,7 @@ async function boot() {
   S.index = idx.maestros || [];
   S.registers = idx.registers || [];
   S.cat = cat.maestros || [];
+  S.collections = cat.collections || {};
   document.getElementById("v-films").hidden = !S.registers.length;
   if (!S.index.length && S.registers.length && !location.hash) { location.hash = "#films"; return; }
   render();
@@ -513,7 +560,7 @@ async function selectMaestro(slug) {
     if (S.slug !== slug) return; // another maestro was picked while this one loaded
   }
   if (S.view === "home" || S.view === "films") location.hash = "#overview";
-  S.d = S.snaps[slug]; S.f = blank(); S.sel = null; S.answer = null; S.limit = 150;
+  S.d = S.snaps[slug]; S.f = blank(); S.sel = null; S.answer = null; S.limit = 150; S.raga = null;
   const q = document.getElementById("q"); q.value = "";
   q.placeholder = examples(S.d)[0] ? "Try: " + examples(S.d)[0] : "Search titles, people, years…";
   renderMaestros(); render();
@@ -546,8 +593,9 @@ function prep(d) {
     u._ckey = c ? squash(fold([c.title, ...(c.alt_titles || []), ...(c.personnel || [])].join(" "))) : "";
     u._perf = d.perfRole ? (u.credits[d.perfRole] || []).length : null;
     u._lin = u.lineages.length;
-    u._pop = u.pop ? u.pop.score : 0;
+    u._styles = (u.styles || []).map(e => e.n);
     u._reach = reachOf(u, d);
+    u._pop = u.pop ? (u.pop.reach != null ? u.pop.reach : u.pop.score) : 0; // reach: what the map and the low label use
     if (!u.gemness && !d.gemness) u.gemness = provisionalGemness(u.pop);
     for (const [role, ids] of Object.entries(u.credits)) for (const p of ids) if (p !== me) {
       (roleCount[p] ||= {})[role] = (roleCount[p][role] || 0) + 1;
@@ -592,6 +640,13 @@ function prep(d) {
   d.tierKeys = Object.keys(d.tiers);
   d.tierWords = tierWords(d.tiers, d);
   d.byId = new Map(d.units.map(u => [u.id, u]));
+  // The style taxonomy (raga): names and other names the query parser knows.
+  if (d.style && d.style.units) {
+    d.styleIdx = new Map();
+    for (const [n, e] of Object.entries(d.style.table || {})) for (const a of [n, ...(e.aliases || [])]) if (!d.styleIdx.has(fold(a))) d.styleIdx.set(fold(a), n);
+    for (const n of d.style.unknown || []) if (!d.styleIdx.has(fold(n))) d.styleIdx.set(fold(n), n);
+    d.styleWord = d.style.taxonomy || "style";
+  } else d.style = null;
   d.hasPop = d.units.some(u => u._pop > 0);
   d.low = lowRule(d);
   bindTags(d);
@@ -662,6 +717,8 @@ function parseQuery(raw, d) {
   take(/\b(?:(?:my|our|tagged)\s+)?(?:(rare|hidden|forgotten|overlooked)\s+)?(?:gems?|deep\s+cuts?|underrated|rarities|rare\s+ones?)\b/g, m => { f.gems = m[1] || /rar/.test(m[0]) ? "rare" : "all"; f.sort = "gem"; });
   take(/\b(?:most\s+popular|biggest\s+hits?|popular|hits|best\s+known|famous|well[\s-]known)\s*(?:first)?\b/g, () => { f.sort = "popular"; });
 
+  if (d.styleIdx) parseStyles(f, d, take, () => s);
+
   let toks = fold(s).split(" ").filter(Boolean);
   const rest = [];
   const tierW = d.tierWords;
@@ -701,6 +758,28 @@ function parseQuery(raw, d) {
   f.text = rest.join(" ");
   return f;
 }
+// Ragas in a question: "raga Yaman", "Yaman raga", or a raga's name alone when it is not also a common
+// title word, a person or a film ("Bahar", "Desh", "Hemant" need the cue). With the word raga, times of day
+// ("morning ragas", "monsoon") pick ragas by their traditional hour; "raga songs" alone asks for any raga.
+const TIMEWORDS = [["before dawn", ["n4"]], ["dawn", ["n4", "d1"]], ["early morning", ["d1"]], ["late morning", ["d2"]], ["morning", ["d1", "d2"]],
+  ["late afternoon", ["d4"]], ["sunset", ["d4"]], ["dusk", ["d4", "n1"]], ["afternoon", ["d3", "d4"]], ["evening", ["n1"]], ["late night", ["n3"]], ["midnight", ["n3"]],
+  ["night", ["n1", "n2", "n3"]], ["monsoon", ["monsoon"]], ["rainy season", ["monsoon"]], ["rain", ["monsoon"]], ["spring", ["spring"]]];
+const reEsc = x => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function parseStyles(f, d, take, cur) {
+  const w = "(?:raga|raag|rag)s?", add = n => { if (!f.styles.includes(n)) f.styles.push(n); };
+  const cue = new RegExp(`\\b${w}\\b`).test(cur());
+  for (const k of [...d.styleIdx.keys()].sort((a, b) => b.length - a.length)) {
+    const n = d.styleIdx.get(k), ke = reEsc(k);
+    const cued = new RegExp(`\\b(?:${w}\\s+${ke}|${ke}\\s+${w})\\b`, "g");
+    if (cued.test(cur())) { take(cued, () => add(n)); continue; }
+    const bare = new RegExp(`(?:^|\\s)${ke}(?=\\s|$)`, "g");
+    if (k.length >= 5 && !d.tokens.has(k) && !d.names.has(k) && !d.conts.has(k) && (d.titleWords[k] || 0) < 3 && bare.test(cur())) take(bare, () => add(n));
+  }
+  if (!cue) return;
+  for (const [word, codes] of TIMEWORDS) take(new RegExp(`\\b${word}\\b`, "g"), () => { f.time = [...new Set([...(f.time || []), ...codes])]; });
+  take(/\b(?:in\s+an?\s+|based\s+on\s+an?\s+|classical\s+)?(?:raga|raag|rag)s?(?:[\s-]+based)?\b/g, () => { if (!f.styles.length && !f.time) f.styleAny = true; });
+}
+function slotsOf(d, n) { const e = (d.style.table || {})[n]; if (!e) return ["unknown"]; const out = [e.time || (e.season ? null : "free"), e.season].filter(Boolean); return out.length ? out : ["free"]; }
 function matchPerson(toks, i, d, cued) {
   for (let n = Math.min(5, toks.length - i); n >= 1; n--) {
     const k = toks.slice(i, i + n).join(" ");
@@ -765,6 +844,9 @@ function applyFilter(d, f) {
     if (f.live && !u.live) continue;
     if (f.gems && !(u._tag && (f.gems !== "rare" || u._tag.rare))) continue;
     if (f.minLin != null && u._lin < f.minLin) continue;
+    if (f.styles.length && !f.styles.some(n => u._styles.includes(n))) continue;
+    if (f.styleAny && !u._styles.length) continue;
+    if (f.time && !u._styles.some(n => slotsOf(d, n).some(t => f.time.includes(t)))) continue;
     if (f.maxLin != null && u._lin > f.maxLin) continue;
     if (f.perf && u._perf != null) {
       const n = u._perf;
@@ -808,6 +890,9 @@ function chipList(f, d) {
   if (f.minLin != null) c.push(["sources", `${f.minLin}+ lineages`, g => { g.minLin = null; }]);
   if (f.live) c.push(["kind", "live", g => { g.live = false; }]);
   if (f.gems) c.push(["only", f.gems === "rare" ? "your rare gems" : "your gems", g => { g.gems = false; if (g.sort === "gem") g.sort = "year"; }]);
+  for (const n of f.styles || []) c.push([d.styleWord || "raga", n, g => { g.styles = g.styles.filter(x => x !== n); }]);
+  if (f.styleAny) c.push([d.styleWord || "raga", "any known", g => { g.styleAny = false; }]);
+  if (f.time) c.push(["time", f.time.map(t => timeLabel(d, t)).join(", "), g => { g.time = null; }]);
   if (f.noTier) c.push(["tier", "none assigned", g => { g.noTier = false; }]);
   if (f.noYear) c.push(["year", "unknown", g => { g.noYear = false; }]);
   if (f.text) c.push(["words", f.text, g => { g.text = ""; }]);
@@ -858,6 +943,8 @@ function renderMaestros() {
   document.getElementById("sep2").hidden = document.getElementById("v-films").hidden;
   const u = (S.d && S.d.unitWord) || (m && m.unit) || "song";
   document.getElementById("v-browse").textContent = cap(u) + "s";
+  const rg = document.getElementById("v-ragas");
+  if (!rg.hidden) { const st = S.d && S.d.style; rg.hidden = !st; if (st) rg.textContent = cap(st.taxonomy) + "s"; }
 }
 function setView() {
   const v = (location.hash || "#home").slice(1);
@@ -887,9 +974,11 @@ function render() {
   S.res = res;
   if (S.view === "overview") renderOverview(res);
   else if (S.view === "browse") renderBrowse(res);
+  else if (S.view === "ragas") renderRagas(res);
   else if (S.view === "gems") renderGems(res);
   else if (S.view === "map") renderMap(res);
   else if (S.view === "insights") renderInsights(res);
+  else if (S.view === "words") renderWords();
   else renderCoverage();
   wireAnswer();
   document.getElementById("backdrop").classList.toggle("on", ["browse", "map"].includes(S.view) && !!S.sel && innerWidth <= 1180);
@@ -927,6 +1016,10 @@ function renderFacets(res) {
   }
   const conts = counts(res, u => u.container != null ? [u.container] : []).slice(0, 8);
   if (conts.length) h += `<div class="facet"><h3>${esc(cap(d.contWord))}s</h3>${facetRows(conts, res.length, "cont", k => f.containers.includes(+k), k => (d.C[k] || {}).title || k)}</div>`;
+  if (d.style) {
+    const st = counts(res, u => u._styles).slice(0, 10);
+    if (st.length) h += `<div class="facet"><h3>${esc(cap(d.styleWord))}</h3>${facetRows(st, res.length, "style", k => f.styles.includes(k), k => k)}</div>`;
+  }
   const langs = counts(res, u => u._lang ? [u._lang] : []);
   if (langs.length) h += `<div class="facet"><h3>Language</h3>${facetRows(langs, res.length, "lang", k => f.langs.includes(k), k => k)}</div>`;
   const lin = counts(res, u => [u._lin >= 2 ? "2" : String(u._lin)]).sort((a, b) => a[0].localeCompare(b[0]));
@@ -940,6 +1033,7 @@ function onFacet(kind, k) {
   else if (kind === "perf") f.perf = f.perf === k ? null : k;
   else if (kind === "cont") f.containers = toggle(f.containers, +k);
   else if (kind === "lang") f.langs = toggle(f.langs, k);
+  else if (kind === "style") f.styles = toggle(f.styles, k);
   else if (kind === "lin") { if (k === "1") { f.maxLin = f.maxLin === 1 ? null : 1; f.minLin = null; } else if (k === "2") { f.minLin = f.minLin === 2 ? null : 2; f.maxLin = null; } }
   else if (kind.startsWith("p:")) {
     const role = kind.slice(2), id = +k;
@@ -954,6 +1048,7 @@ function unitMeta(u, d) {
   if (d.perfRole) { const co = (u.credits[d.perfRole] || []).filter(p => p !== me); if (co.length) bits.push(`<span class="muted">with</span> ${esc(co.slice(0, 4).map(pname).join(", "))}${co.length > 4 ? " +" + (co.length - 4) : ""}`); }
   if (!u._c) { const cat = (u.catalogue || u.matrix || [])[0]; if (cat) bits.push(`<span class="mono">${esc(cat)}</span>`); }
   if (u._lang) bits.push(esc(u._lang));
+  if (u._styles.length) bits.push(`<span class="rchip${u.style_disputed ? " disputed" : ""}" title="${esc(cap(d.styleWord || "raga"))}${u.style_disputed ? ": sources disagree" : ""}">${esc(u._styles.join(" / "))}</span>`);
   return bits.join(" · ");
 }
 function linDots(n, max = 3) { let s = ""; for (let i = 0; i < max; i++) s += `<i class="${i < n ? "on" : ""}"></i>`; return `<span class="lin" title="Seen by ${n} independent source lineage${n === 1 ? "" : "s"}">${s}</span>`; }
@@ -1037,6 +1132,88 @@ function renderBrowse(res) {
   const more = document.getElementById("more"); if (more) more.onclick = () => { S.limit += 300; render(); };
   wireMain(main);
 }
+// ---------------------------------------------------------------- ragas (the pack's style taxonomy)
+const SLOT_ORDER = ["d1", "d2", "d3", "d4", "n1", "n2", "n3", "n4", "monsoon", "spring", "free", "unknown"];
+const SLOT_EXTRA = { monsoon: ["Monsoon", "the Malhars and rain ragas"], spring: ["Spring", "Basant, Bahar and Holi ragas"],
+  free: ["No fixed hour", "light, folk-based and Carnatic-born ragas"], unknown: ["Not in the raga table yet", "as the source wrote it"] };
+const STATUS_WORD = { confirmed: "confirmed by you", sourced: "sourced", inferred: "inferred" };
+const SRC_NAME = { user: "you", unrecorded: "source not recorded", wikipedia_ragas: "Wikipedia raga list", hindigeetmala: "Hindi Geetmala", audio: "audio analysis", reuse: "the original song" };
+const srcName = s => SRC_NAME[s] || s;
+function timeLabel(d, t) { const x = (d.style && d.style.times || {})[t]; return x ? x.split(",")[0] : (SLOT_EXTRA[t] || [t])[0]; }
+function timeWhen(d, t) { const x = (d.style && d.style.times || {})[t]; return x ? x.split(", ").slice(1).join(", ") : (SLOT_EXTRA[t] || [, ""])[1]; }
+function styleFacts(d, n) {
+  const e = (d.style.table || {})[n];
+  if (!e) return `<span>Not in the raga table yet</span>`;
+  const bits = [];
+  if (e.thaat) bits.push(`<span><span class="muted">thaat</span> ${esc(e.thaat)}</span>`);
+  bits.push(`<span><span class="muted">time</span> ${e.time ? esc(d.style.times[e.time]) : "no fixed hour"}${e.season ? ` · ${esc(e.season)}` : ""}</span>`);
+  if (e.mood) bits.push(`<span><span class="muted">mood</span> ${esc(e.mood)}</span>`);
+  if (e.light) bits.push(`<span class="muted">light-classical: film songs use it loosely</span>`);
+  return bits.join("");
+}
+function styleDetail(u, d) {
+  const lines = u.styles.map(e => `<div class="ln"><b><button class="linklike" data-style="${esc(e.n)}">${esc(e.n)}</button></b><span class="rst ${e.st}">${esc(STATUS_WORD[e.st] || e.st)}</span>
+    <span class="muted">${esc(e.src.map(srcName).join(", "))}${e.as ? ` · written “${esc(e.as.join("”, “"))}”` : ""}</span></div>
+    <div class="ln" style="font-size:12.5px">${styleFacts(d, e.n)}</div>`).join("");
+  return `<div class="rdet">${lines}${u.style_disputed ? `<div class="rchip disputed">The sources disagree; both are kept until you confirm one.</div>` : ""}</div>`;
+}
+function renderRagas(res) {
+  const d = S.d, main = document.getElementById("main"), st = d.style, word = d.styleWord;
+  if (!st) { main.innerHTML = `<div class="empty">This canon has no ${esc(word || "raga")} data.</div>`; return; }
+  const by = new Map(); // raga -> units in the current results
+  let tagged = 0, disputed = 0; const bySrc = {};
+  for (const u of res) {
+    if (!u._styles.length) continue;
+    tagged++; if (u.style_disputed) disputed++;
+    for (const e of u.styles) { (by.get(e.n) || by.set(e.n, []).get(e.n)).push(u); for (const x of e.src) bySrc[x] = (bySrc[x] || 0) + 1; }
+  }
+  const max = Math.max(1, ...[...by.values()].map(x => x.length));
+  const btn = n => { const k = by.get(n).length; return `<button type="button" class="rbtn${S.raga === n ? " on" : ""}" data-raga="${esc(n)}" title="${esc(n)}: ${plural(k, d.unitWord)}"><span class="nm">${esc(n)}</span><span class="ct">${k}</span><span class="b" style="width:${(k / max * 100).toFixed(1)}%"></span></button>`; };
+  const arrange = S.rgroup || "time";
+  const cols = new Map();
+  for (const n of by.keys()) {
+    const e = st.table[n] || {};
+    const keys = arrange === "thaat" ? [e.thaat || (st.table[n] ? "No thaat" : "Not in the raga table yet")] : arrange === "count" ? ["all"] : [slotsOf(d, n)[0]];
+    for (const k of keys) (cols.get(k) || cols.set(k, []).get(k)).push(n);
+  }
+  const order = arrange === "time" ? SLOT_ORDER : [...cols.keys()].sort((a, b) => cols.get(b).reduce((s, n) => s + by.get(n).length, 0) - cols.get(a).reduce((s, n) => s + by.get(n).length, 0));
+  const strip = order.filter(k => cols.has(k)).map(k => {
+    const names = cols.get(k).sort((a, b) => by.get(b).length - by.get(a).length || a.localeCompare(b));
+    const total = new Set(names.flatMap(n => by.get(n))).size;
+    const head = arrange === "time" ? timeLabel(d, k) : arrange === "thaat" ? k : `All ${word}s`;
+    const when = arrange === "time" ? timeWhen(d, k) : arrange === "thaat" && k !== "No thaat" && !k.startsWith("Not") ? "parent scale" : "";
+    const cls = arrange === "time" ? (k[0] === "d" && k.length === 2 ? " day" : k[0] === "n" && k.length === 2 ? " night" : "") : "";
+    return `<div class="rcol${cls}"><h3><span>${esc(head)}</span><span class="mono muted">${total}</span></h3>${when ? `<div class="when">${esc(when)}</div>` : ""}${names.map(btn).join("")}</div>`;
+  }).join("");
+  // the chosen raga (or the songs whose sources disagree)
+  let panel = "";
+  if (S.raga && (S.raga === "__disputed" || by.has(S.raga))) {
+    const list = (S.raga === "__disputed" ? res.filter(u => u.style_disputed) : by.get(S.raga)).slice().sort((a, b) => (a.year || 9999) - (b.year || 9999) || a.title.localeCompare(b.title));
+    S.qsets.ragas = list;
+    const stc = {}; if (S.raga !== "__disputed") for (const u of list) { const e = u.styles.find(x => x.n === S.raga); stc[e.st] = (stc[e.st] || 0) + 1; }
+    const title = S.raga === "__disputed" ? "Sources disagree" : S.raga;
+    panel = `<section class="panel rpanel" id="rpanel"><div class="phead"><h2>${esc(title)}</h2>${playAllBtn("ragas", list)}
+      ${S.raga !== "__disputed" ? `<button class="btn" type="button" id="rsongs">Show in ${esc(cap(d.unitWord))}s</button>` : ""}</div>
+      ${S.raga !== "__disputed" ? `<div class="facts">${styleFacts(d, S.raga)}</div>` : `<div class="sub">Two sources name ${word}s that share nothing. Each ${esc(d.unitWord)} keeps both; open one to see who says what.</div>`}
+      <div class="sub">${plural(list.length, d.unitWord)}${Object.keys(stc).length ? " · " + Object.entries(stc).map(([k, v]) => `${v} ${STATUS_WORD[k]}`).join(", ") : ""}</div>
+      <div class="ledger">${list.map(u => rowHtml(u, d, "ragas")).join("")}</div></section>`;
+  }
+  const pct = res.length ? (tagged / res.length * 100) : 0;
+  main.innerHTML = `<section style="min-width:0">${answerHtml()}
+    <div class="list-head"><h2>${esc(cap(word))}s</h2>
+      <div class="rtools"><label class="muted" for="rgrp">Arrange by</label><select id="rgrp"><option value="time">time of day</option><option value="thaat">thaat</option><option value="count">most ${esc(d.unitWord)}s</option></select></div></div>
+    <div class="rsum"><span class="big mono">${tagged.toLocaleString()}</span><span>of ${plural(res.length, d.unitWord)} ${res.length === d.units.length ? "in the canon" : "matching"} have a known ${esc(word)} (${pct < 10 ? pct.toFixed(1) : Math.round(pct)}%), ${esc(plural(by.size, word))}.</span>
+      <span class="muted">Tags from ${Object.entries(bySrc).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${esc(srcName(k))} (${v})`).join(", ") || "no source yet"}.</span>
+      ${disputed ? `<button class="linklike" type="button" data-raga="__disputed">${disputed} where sources disagree</button>` : ""}</div>
+    <div class="rstrip">${strip || `<div class="empty">No ${esc(d.unitWord)} here has a known ${esc(word)}.</div>`}</div>
+    <div class="rnote">Only ${esc(word)}s a source names are shown; most ${esc(d.unitWord)}s have none yet. Times and moods are the traditional ones (Bhatkhande's prahars), a guide only: composers used any ${esc(word)} for any scene.</div>
+    ${panel}</section>`;
+  document.getElementById("rgrp").value = arrange;
+  document.getElementById("rgrp").onchange = e => { S.rgroup = e.target.value; lsSet("rgroup", S.rgroup); render(); };
+  main.querySelectorAll("[data-raga]").forEach(b => b.onclick = () => { S.raga = S.raga === b.dataset.raga ? null : b.dataset.raga; render(); const p = document.getElementById("rpanel"); if (p) p.scrollIntoView({ behavior: "smooth", block: "start" }); });
+  const rs = document.getElementById("rsongs"); if (rs) rs.onclick = () => { S.f.styles = [S.raga]; location.hash = "#browse"; };
+  wireMain(main);
+}
 function wireMain(main) {
   main.querySelectorAll(".frow").forEach(b => b.onclick = () => onFacet(b.dataset.f, b.dataset.k));
   main.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => { const y = +b.dataset.dec; if (S.f.yFrom === y && S.f.yTo === y + 9) S.f.yFrom = S.f.yTo = null; else { S.f.yFrom = y; S.f.yTo = y + 9; } S.limit = 150; render(); });
@@ -1044,6 +1221,7 @@ function wireMain(main) {
   main.querySelectorAll("[data-person]").forEach(b => b.onclick = () => { const role = b.dataset.role || null; S.f = blank(); S.f.people = [{ id: +b.dataset.person, role: role === "any" ? null : role }]; S.sel = null; document.getElementById("q").value = ""; location.hash = "#browse"; render(); });
   main.querySelectorAll("[data-cont]").forEach(b => b.onclick = () => { S.f = blank(); S.f.containers = [+b.dataset.cont]; S.group = "none"; S.sel = null; document.getElementById("q").value = ""; location.hash = "#browse"; render(); });
   main.querySelectorAll("[data-unit]").forEach(b => b.onclick = () => openUnit(+b.dataset.unit));
+  main.querySelectorAll("[data-style]").forEach(b => b.onclick = () => { S.raga = b.dataset.style; S.sel = null; location.hash = "#ragas"; render(); });
   const x = document.getElementById("closedetail"); if (x) x.onclick = () => { S.sel = null; render(); };
   const fd = document.getElementById("facets"); if (fd) fd.ontoggle = () => { if (innerWidth <= 760) lsSet("facets", fd.open ? "open" : "closed"); };
   main.querySelectorAll("[data-apply]").forEach(b => b.onclick = () => { S.f = JSON.parse(b.dataset.apply); location.hash = "#browse"; render(); });
@@ -1066,6 +1244,7 @@ function detailHtml(u, d) {
   if (u._c && u._c.credits) for (const [r, ids] of Object.entries(u._c.credits)) if (!u.credits[r] && ["director", "composer", "lyricist", "producer"].includes(r)) add(cap(roleName(r)) + ` (${esc(d.contWord)})`, ids.map(p => `<button class="linklike" data-person="${p}" data-role="any">${esc(pname(p))}</button>`).join(", "));
   add("On screen", (u.on_screen || []).map(p => `<button class="linklike" data-person="${p}" data-role="on_screen">${esc(pname(p))}</button>`).join(", "));
   add("Language", esc(u._lang));
+  if (u.styles && d.style) add(cap(d.styleWord), styleDetail(u, d));
   for (const [k, lbl] of [["date", "Recorded"], ["recorded_year", "Recorded"], ["release_year", "Released"], ["catalogue", "Catalogue"], ["matrix", "Matrix"], ["label", "Label"], ["issues", "Issued on"], ["description", "Description"], ["work_type", "Form"], ["kind", "Kind"], ["category", "Category"], ["performer", "Performer"], ["artist_credit", "Credited as"], ["full_title", "Full title"]])
     if (u[k]) add(lbl, `<span class="${["catalogue", "matrix", "date"].includes(k) ? "mono" : ""}">${esc(u[k].map(x => roleName(String(x))).join(" · "))}</span>`);
   if (u._c && u._c.kind && u._c.kind.includes("session")) { add("Place", esc((u._c.place || []).join(" · "))); add("Personnel", esc((u._c.personnel || []).join(" · "))); }
@@ -1184,7 +1363,7 @@ function personCard(res) {
 // browser; either way they can be exported (format maestro-gem-tags/1, read by maestro-score
 // --picks-file) and imported again. maestro-gem-tags merges them into a ledger that never loses a tag.
 const LOW_REISSUES = 2, COUNT_Q = 0.9, COUNT_SHARE = 0.2, COUNT_DISTINCT = 20; // as in popularity.py
-const LOW_RULE_TEXT = "no chart, award or hit list, no cover or article, and outside the top 10% of releases, listeners and views (2 releases or fewer never count)";
+const LOW_RULE_TEXT = "no chart, award or hit list, no cover or article, and no count above its cut-off: the top 10% of releases, listeners or views, or 1 million YouTube views or 100 Last.fm listeners, whichever is lower (views and listeners add up over uploads; 2 releases or fewer never count). Low means a popularity score under 50";
 const POP_FACETS = ["contemporary", "penetration", "enduring"];
 function strengthOf(e) { const m = String(e.note || "").replace(/(\d),(?=\d{3}\b)/g, "$1").match(/\d+(?:\.\d+)?/); return m ? +m[0] : 1; }
 // Count thresholds: from the snapshot when it carries them, else derived here from the evidence notes.
@@ -1217,18 +1396,34 @@ function popularBecause(u, d) { // the evidence that makes a unit popular, stron
 }
 function isLow(u, d) { return u.pop && typeof u.pop.low === "boolean" ? u.pop.low : !popularBecause(u, d).length; }
 function lowWhy(u, d) {
-  if (isLow(u, d)) return [u.pop ? "low popularity: no chart, award or article, and not in the top 10% of any count" : "no popularity evidence at all"];
-  const why = popularBecause(u, d);
+  if (isLow(u, d)) return [u.pop ? "low popularity: no chart, award or article, and no count (views, listeners, releases) above its cut-off" : "no popularity evidence at all"];
+  const why = u.pop && u.pop.popular_because ? u.pop.popular_because : popularBecause(u, d);
   return why.length ? why.map(w => "popular: " + w) : [`popular (${u._reach} of 100)`];
 }
 
-const TAGS = { map: new Map(), mode: "local", db: null, dl: null, ready: true, readOnly: false, msg: null };
+const TAGS = { map: new Map(), seed: new Map(), mode: "local", db: null, dl: null, ready: true, readOnly: false, msg: null };
 const tagDocId = (slug, id) => `${slug}~${id}`;
+// Outside claude.ai (Netlify, maestro-explore --serve) the page shows the published seed tags
+// (canon/gem-tags.json, written by `maestro-gem-tags site`) with this browser's own changes on top:
+// localStorage "gemTags" holds tags added here, "gemTagsOff" the seed tags removed here.
 function loadLocalTags() {
-  try { const a = JSON.parse(lsGet("gemTags") || "[]"); TAGS.map = new Map(a.filter(t => t && t.maestro && t.unit != null).map(t => [tagDocId(t.maestro, t.unit), t])); }
-  catch { TAGS.map = new Map(); }
+  let own = [], off = [];
+  try { own = JSON.parse(lsGet("gemTags") || "[]"); off = JSON.parse(lsGet("gemTagsOff") || "[]"); } catch {}
+  const hidden = new Set(Array.isArray(off) ? off : []);
+  TAGS.map = new Map([...TAGS.seed].filter(([id]) => !hidden.has(id)));
+  for (const t of Array.isArray(own) ? own : []) if (t && t.maestro && t.unit != null) TAGS.map.set(tagDocId(t.maestro, t.unit), t);
 }
-function saveLocalTags() { lsSet("gemTags", JSON.stringify([...TAGS.map.values()])); }
+function saveLocalTags() {
+  lsSet("gemTags", JSON.stringify([...TAGS.map].filter(([id, t]) => TAGS.seed.get(id) !== t).map(([, t]) => t)));
+  lsSet("gemTagsOff", JSON.stringify([...TAGS.seed.keys()].filter(id => !TAGS.map.has(id))));
+}
+async function loadSeedTags() {
+  try {
+    const r = await fetch("canon/gem-tags.json"); if (!r.ok) return;
+    const x = await r.json(); if (!x || x.format !== "maestro-gem-tags/1" || !Array.isArray(x.tags)) return;
+    TAGS.seed = new Map(x.tags.filter(t => t && t.maestro && t.unit != null).map(t => [tagDocId(t.maestro, t.unit), t]));
+  } catch {}
+}
 // Attach tags to units; a tag whose unit id changed (a rebuilt canon) is found again by title and year.
 function bindTags(d) {
   const slug = d.maestro.slug; let n = 0;
@@ -1245,7 +1440,8 @@ function bindTags(d) {
 }
 function onTagsChanged() { for (const d of Object.values(S.snaps)) bindTags(d); if (S.d || S.view === "films") render(); }
 const tagRank = u => u._tag ? (u._tag.rare ? 2 : 1) : 0;
-function tagBadge(u) { return u._tag ? `<span class="gem${u._tag.rare ? " rare" : ""}" title="Tagged by you${u._tag.rare ? ", with low popularity" : ""}">${u._tag.rare ? "rare gem" : "gem"}</span>` : ""; }
+const taggedBy = () => TAGS.seed.size ? "Tagged" : "Tagged by you";
+function tagBadge(u) { return u._tag ? `<span class="gem${u._tag.rare ? " rare" : ""}" title="${taggedBy()}${u._tag.rare ? ", with low popularity" : ""}">${u._tag.rare ? "rare gem" : "gem"}</span>` : ""; }
 function tagRecord(u, d) { return { maestro: d.maestro.slug, unit: u.id, title: u.title, year: u.year || null, container: u._c ? u._c.title : null, tagged_at: new Date().toISOString() }; }
 async function setTag(u, on) {
   const d = S.d, id = u._tag ? u._tag.id : tagDocId(d.maestro.slug, u.id);
@@ -1267,14 +1463,16 @@ async function writeTag(id, rec) {
 }
 function tagStoreNote() {
   if (TAGS.mode === "pending") return "Loading your tags…";
-  return TAGS.mode === "db" ? "Tags are saved with this page, so they follow you to any device." : "Tags are saved in this browser only: export them to keep a copy.";
+  if (TAGS.mode === "db") return "Tags are saved with this page, so they follow you to any device.";
+  return TAGS.seed.size ? `Showing ${plural(TAGS.seed.size, "curated gem tag")}. Your own changes are saved in this browser only: export them to keep a copy.`
+    : "Tags are saved in this browser only: export them to keep a copy.";
 }
 function tagBox(u, d) {
-  const low = isLow(u, d), why = popularBecause(u, d).slice(0, 2);
+  const low = isLow(u, d), why = (u.pop && u.pop.popular_because ? u.pop.popular_because : popularBecause(u, d)).slice(0, 2);
   const line = low ? (d.hasPop ? "Popularity is low, so a gem tag makes this a rare gem." : "No popularity evidence, so a gem tag makes this a rare gem.")
     : `Popular${why.length ? ` (${why.join("; ")})` : ""}, so a gem tag makes this a gem, not a rare gem.`;
   const off = TAGS.mode === "pending" || TAGS.readOnly;
-  return `<div class="tagbox">${u._tag ? `<div>${tagBadge(u)} <span class="muted">tagged by you</span></div>` : ""}
+  return `<div class="tagbox">${u._tag ? `<div>${tagBadge(u)} <span class="muted">${taggedBy().toLowerCase()}</span></div>` : ""}
     <div class="muted">${esc(line)}</div>
     <button class="btn${u._tag ? "" : " primary"}" type="button" data-tag="${u.id}"${off ? " disabled" : ""}>${u._tag ? "Remove gem tag" : "☆ Tag as gem"}</button>
     ${TAGS.msg ? `<div class="muted">${esc(TAGS.msg)}</div>` : ""}</div>`;
@@ -1320,7 +1518,11 @@ async function importTags(text) {
 }
 async function initTags() {
   loadLocalTags();
-  if (!(window.claude && typeof window.claude.use === "function")) return;
+  if (!(window.claude && typeof window.claude.use === "function")) {
+    await loadSeedTags();
+    if (TAGS.seed.size && TAGS.mode !== "db") { loadLocalTags(); onTagsChanged(); }
+    return;
+  }
   window.claude.use("downloads").then(x => { TAGS.dl = x; }).catch(() => {});
   TAGS.mode = "pending";
   let db = null; try { db = await window.claude.use("db"); } catch {}
@@ -1351,6 +1553,11 @@ function reachOf(u, d) {
   const vals = present.map(f => p.facets[f] || 0), ws = present.map(f => FACET_WEIGHTS[f] || 0), wsum = ws.reduce((a, b) => a + b, 0) || 1;
   return Math.round(0.7 * Math.max(...vals) + 0.3 * vals.reduce((s, v, i) => s + v * ws[i], 0) / wsum);
 }
+// A dot's x: its reach, jittered a little but never across the 50 line, so a low unit stays left of it.
+function jitterX(u, d) {
+  const x = u._reach + jitter(u.id, 1) * 3;
+  return isLow(u, d) ? Math.max(0, Math.min(49.5, x)) : Math.min(100, Math.max(50, x));
+}
 const GEMNESS_FALLBACK = { default: "provisional", models: [{ id: "provisional", label: "Provisional: expert word, else lead", provisional: true,
   about: "A placeholder until gemness has its own model. Expert word: how strongly expert gem lists (or your own picks) single the unit out, whatever its popularity. Lead: a 'worth a listen' hint (a strong team, a hit beside it) with no expert word yet; leads are not gems. Units with neither are unrated, not zero." }] };
 function provisionalGemness(p) {
@@ -1369,6 +1576,7 @@ function renderMap(res) {
     main.innerHTML = `<div class="stack">${answerHtml()}<div class="panel"><h2>No popularity evidence yet</h2><div class="sub">The map needs popularity scores. Run <span class="mono">maestro-score</span> after crawling a popularity source, then <span class="mono">maestro-explore</span> again.</div></div></div>`;
     return wireMain(main);
   }
+  if ((S.mapMine ?? !!d.tagCount) && d.tagCount) return renderMineMap(res);
   const model = G.models.some(m => m.id === S.gemModel) ? S.gemModel : G.default, M = G.models.find(m => m.id === model);
   const showUnrated = S.mapUnrated !== false;
   const rated = res.filter(u => gemOf(u, model)), unrated = res.length - rated.length;
@@ -1379,13 +1587,14 @@ function renderMap(res) {
     ${answerHtml()}
     <div class="panel"><h2>Popularity × gemness</h2>
       <div class="sub">Every ${esc(d.unitWord)} in ${scope}. Across: popularity (charts, listeners, views, reissues; ranked within ${esc(d.maestro.name)}'s canon, expert praise left out). Up: gemness. Click a dot to open the ${esc(d.unitWord)} with its watch, listen and lyrics links.</div>
+      ${d.tagCount ? mapModeSeg(false) : ""}
       <div class="maptools"><label class="muted" for="gemmodel">Gemness</label><select id="gemmodel">${G.models.map(m => `<option value="${esc(m.id)}"${m.id === model ? " selected" : ""}>${esc(m.label)}</option>`).join("")}</select>
         ${M.provisional ? `<span class="provisional" title="${esc(M.about)}">provisional</span>` : ""}
         <label><input type="checkbox" id="unrated"${showUnrated ? " checked" : ""}> show unrated (${unrated.toLocaleString()})</label></div>
       <div class="mapbox" id="mapbox"><canvas id="map" role="img" aria-label="Scatter of ${esc(d.unitWord)}s: popularity across, gemness up"></canvas></div>
       <div class="legend">${Object.entries(BASIS).map(([b, [lbl, v]]) => `<span><i class="dot${b === "lead" ? " ring" : ""}" style="background:var(${v});border-color:var(${v})"></i>${esc(lbl)} · <span class="mono">${byBasis(b).toLocaleString()}</span></span>`).join("")}
         <span><i class="dot" style="background:var(--t-none);width:6px;height:6px"></i>Unrated (no gemness evidence yet) · <span class="mono">${unrated.toLocaleString()}</span></span>
-        <span><i class="dot ring" style="border-color:var(--warn)"></i>Tagged by you · <span class="mono">${res.filter(u => u._tag).length.toLocaleString()}</span></span></div>
+        <span><i class="dot ring" style="border-color:var(--warn)"></i>${taggedBy()} · <span class="mono">${res.filter(u => u._tag).length.toLocaleString()}</span></span></div>
       <div class="sub" style="margin:10px 0 0">${esc(M.about)}</div></div>
     <div class="panel"><h2>Top left: good and overlooked</h2><div class="sub">Highest gemness with the least popularity, in ${scope}.</div>
       <div class="ledger">${rated.sort((a, b) => (gemOf(b, model).score - b._reach) - (gemOf(a, model).score - a._reach)).slice(0, 15).map(u => { const g = gemOf(u, model); return `<div class="row${S.sel === u.id ? " sel" : ""}" data-u="${u.id}" tabindex="0" role="button"><div class="yr">${u.year || "—"}</div>
@@ -1394,9 +1603,88 @@ function renderMap(res) {
   </div>
   ${sel ? `<aside class="detail" id="detail" aria-label="${esc(d.unitWord)} details">${detailHtml(sel, d)}</aside>` : ""}</div>`;
   wireMain(main);
+  wireMapMode();
   document.getElementById("gemmodel").onchange = e => { S.gemModel = e.target.value; render(); };
   document.getElementById("unrated").onchange = e => { S.mapUnrated = e.target.checked; render(); };
   drawMap(res, model, showUnrated);
+}
+function mapModeSeg(mine) {
+  return `<div class="seg" id="mapmode" role="group" aria-label="Which songs" style="margin-bottom:12px">${[["mine", `Only ${taggedBy() === "Tagged" ? "the tagged" : "my"} gems`], ["all", `All ${esc(S.d.unitWord)}s`]].map(([v, l]) => `<button type="button" data-v="${v}" aria-pressed="${(v === "mine") === mine}">${l}</button>`).join("")}</div>`;
+}
+function wireMapMode() { document.querySelectorAll("#mapmode button").forEach(b => b.onclick = () => { S.mapMine = b.dataset.v === "mine"; S.sel = null; render(); }); }
+// "Only my gems": the tagged units alone, placed by popularity (x) and year (y). The split that matters is the
+// rule, not a point on the axis: a rare gem has low popularity (isLow: no chart, award or article, outside the
+// top 10% of every count); any other tagged unit is a popular gem. The canon holds each song once, so a song
+// reused in a later film is never a second dot.
+function popSourcesNote(d) {
+  const sig = (d.popularity && d.popularity.signals) || {}, facets = new Set(Object.values(sig).map(x => x.facet));
+  if (facets.has("contemporary")) return "";
+  const reach = Object.entries(sig).filter(([, x]) => x.facet !== "esteem").map(([k]) => k === "reissues" ? "release counts" : k.replace(/_/g, " "));
+  return `<div class="sub" style="margin:10px 0 0;color:var(--warn)">Popularity for ${esc(d.maestro.name)} is thin so far: ${reach.length ? `only ${esc(reach.join(", "))}` : "no reach evidence"}, with no chart, award, Last.fm or YouTube evidence yet. Until those are crawled, "low popularity" here mostly means "on few releases", so some well-known ${esc(d.unitWord)}s can still show as rare.</div>`;
+}
+function renderMineMap(res) {
+  const d = S.d, main = document.getElementById("main"), mine = res.filter(u => u._tag);
+  const rare = mine.filter(u => u._tag.rare), pop = mine.filter(u => !u._tag.rare);
+  const sel = S.sel != null ? d.byId.get(S.sel) : null, pct = n => mine.length ? Math.round(100 * n / mine.length) : 0;
+  const scope = isBlank(S.f) ? "" : " that match your search";
+  const row = (u, side) => `<div class="row${S.sel === u.id ? " sel" : ""}" data-u="${u.id}" tabindex="0" role="button"><div class="yr">${u.year || "—"}</div>
+    <div style="min-width:0"><div class="t">${playBtn(u)}<span class="tt">${esc(u.title)}</span> ${tagBadge(u)}</div><div class="meta">${side}</div></div>
+    <div class="side mono" style="font-size:11.5px;color:var(--muted)">pop ${u._reach}</div></div>`;
+  const why = u => esc(lowWhy(u, d).slice(0, 2).join(" · "));
+  main.innerHTML = `<div class="mapwrap${sel ? " has-detail" : ""}"><div class="stack" style="min-width:0">
+    ${answerHtml()}
+    <div class="panel"><h2>${taggedBy() === "Tagged" ? "Tagged gems" : "Your gems"} by popularity</h2>
+      <div class="sub">The ${plural(mine.length, d.unitWord)} ${taggedBy().toLowerCase()} as gems${scope}. Across: popularity (charts, awards, listeners, views, releases; ranked within ${esc(d.maestro.name)}'s canon, expert praise left out). Up: year. Filled: a rare gem, with low popularity (no chart, award or article, and outside the top 10% of every count). Ring: a gem that became popular. Click a dot for its links.</div>
+      ${mapModeSeg(true)}
+      <div class="mineSplit" role="img" aria-label="${rare.length} rare, ${pop.length} popular" style="display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--line);margin:2px 0 8px">
+        <span style="width:${pct(rare.length)}%;background:var(--warn)"></span><span style="width:${pct(pop.length)}%;background:var(--g-lead)"></span></div>
+      <div class="legend" style="margin:0 0 10px"><span><i class="dot" style="background:var(--warn);border-color:var(--warn)"></i>Rare gems (low popularity) · <span class="mono">${rare.length}</span> <span class="muted">(${pct(rare.length)}%)</span></span>
+        <span><i class="dot ring" style="border-color:var(--g-lead)"></i>Popular gems · <span class="mono">${pop.length}</span> <span class="muted">(${pct(pop.length)}%)</span></span></div>
+      ${mine.length ? `<div class="mapbox" id="mapbox"><canvas id="map" role="img" aria-label="Scatter of tagged gems: popularity across, year up"></canvas></div>` : `<div class="empty">No tagged gem${scope}.</div>`}
+      ${popSourcesNote(d)}</div>
+    <div class="grid2">
+      <div class="panel"><h2>Rare gems</h2><div class="sub">Low popularity, least known first.</div>
+        <div class="ledger">${rare.sort((a, b) => a._reach - b._reach || (a.year || 0) - (b.year || 0)).map(u => row(u, unitMeta(u, d))).join("") || `<div class="empty">None.</div>`}</div></div>
+      <div class="panel"><h2>Gems that became popular</h2><div class="sub">Tagged as gems, but popular by the rule; what made each one popular.</div>
+        <div class="ledger">${pop.sort((a, b) => b._reach - a._reach).map(u => row(u, why(u))).join("") || `<div class="empty">None.</div>`}</div></div>
+    </div>
+  </div>
+  ${sel ? `<aside class="detail" id="detail" aria-label="${esc(d.unitWord)} details">${detailHtml(sel, d)}</aside>` : ""}</div>`;
+  wireMain(main); wireMapMode();
+  if (mine.length) drawMineMap(mine);
+}
+function drawMineMap(mine) {
+  const box = document.getElementById("mapbox"), cv = document.getElementById("map");
+  const W = box.clientWidth, H = Math.max(300, Math.min(520, Math.round(W * 0.55))), dpr = devicePixelRatio || 1;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + "px";
+  const ctx = cv.getContext("2d"); ctx.scale(dpr, dpr);
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const ys = mine.map(u => u.year).filter(Boolean), y0 = Math.floor((Math.min(...ys, 1950) - 1) / 5) * 5, y1 = Math.ceil((Math.max(...ys, 1950) + 1) / 5) * 5;
+  const L = 50, R = 14, T = 14, B = 34, pw = W - L - R, ph = H - T - B;
+  const X = v => L + v / 100 * pw, Y = v => T + (1 - (v - y0) / (y1 - y0)) * ph;
+  ctx.font = `10.5px ${css("--f-mono")}`; ctx.fillStyle = css("--muted"); ctx.strokeStyle = css("--line"); ctx.lineWidth = 1;
+  for (const v of [0, 25, 50, 75, 100]) { ctx.beginPath(); ctx.moveTo(X(v), T); ctx.lineTo(X(v), T + ph); ctx.stroke(); ctx.textAlign = "center"; ctx.fillText(v, X(v), T + ph + 13); }
+  const step = (y1 - y0) > 40 ? 10 : 5;
+  for (let y = Math.ceil(y0 / step) * step; y <= y1; y += step) { ctx.beginPath(); ctx.moveTo(L, Y(y)); ctx.lineTo(L + pw, Y(y)); ctx.stroke(); ctx.textAlign = "right"; ctx.fillText(y, L - 6, Y(y) + 3.5); }
+  ctx.textAlign = "center"; ctx.fillStyle = css("--ink-2"); ctx.font = `12px ${css("--f-body")}`;
+  ctx.fillText("Popularity →", L + pw / 2, H - 6);
+  const pts = [], warn = css("--warn"), lead = css("--g-lead"), ring = css("--panel");
+  for (const rareFirst of [false, true]) for (const u of mine) {
+    if (u._tag.rare !== rareFirst) continue;
+    const x = X(Math.min(100, Math.max(0, u._reach + jitter(u.id, 1) * 3))), y = Y((u.year || y0) + jitter(u.id, 2) * 0.8);
+    ctx.beginPath(); ctx.arc(x, y, 4.5, 0, 2 * Math.PI);
+    if (rareFirst) { ctx.fillStyle = warn; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = ring; ctx.stroke(); }
+    else { ctx.lineWidth = 1.6; ctx.strokeStyle = lead; ctx.stroke(); }
+    pts.push({ u, x, y, r: 6 });
+  }
+  const sel = S.sel != null ? pts.find(p => p.u.id === S.sel) : null;
+  if (sel) { ctx.beginPath(); ctx.arc(sel.x, sel.y, 8, 0, 2 * Math.PI); ctx.lineWidth = 2; ctx.strokeStyle = css("--ink"); ctx.stroke(); }
+  const hit = e => { const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top; let best = null, bd = 100;
+    for (let i = pts.length - 1; i >= 0; i--) { const p = pts[i], dd = (p.x - mx) ** 2 + (p.y - my) ** 2; if (dd < bd && dd <= (p.r + 4) ** 2) { bd = dd; best = p; } } return best; };
+  cv.onmousemove = e => { const p = hit(e); if (!p) return hideTip();
+    showTip(e, `<b>${esc(p.u.title)}</b>${p.u.year ? ` <span class="mono">${p.u.year}</span>` : ""}<br>${p.u._tag.rare ? "rare gem" : "popular gem"} · popularity ${p.u._reach}<br><span style="opacity:.8">${esc(lowWhy(p.u, S.d).slice(0, 2).join("; "))}</span>`); };
+  cv.onmouseleave = hideTip;
+  cv.onclick = e => { const p = hit(e); if (p) { hideTip(); openUnit(p.u.id); } };
 }
 function drawMap(res, model, showUnrated) {
   const d = S.d, box = document.getElementById("mapbox"), cv = document.getElementById("map");
@@ -1413,6 +1701,12 @@ function drawMap(res, model, showUnrated) {
     ctx.textAlign = "center"; ctx.fillText(v, X(v), T + ph + 13);
     ctx.textAlign = "right"; ctx.fillText(v, L - 6, Y(v) + 3.5);
   }
+  // Under 50 is low popularity (the label that makes a tagged gem a rare gem), 50 and over popular.
+  ctx.save(); ctx.strokeStyle = css("--muted"); ctx.setLineDash([4, 3]);
+  ctx.beginPath(); ctx.moveTo(X(50), T); ctx.lineTo(X(50), T + ph); ctx.stroke(); ctx.restore();
+  ctx.fillStyle = css("--muted"); ctx.font = `11px ${css("--f-body")}`;
+  ctx.textAlign = "right"; ctx.fillText("low ←", X(50) - 4, T + ph - 5);
+  ctx.textAlign = "left"; ctx.fillText("→ popular", X(50) + 4, T + ph - 5);
   ctx.textAlign = "center"; ctx.fillStyle = css("--ink-2"); ctx.font = `12px ${css("--f-body")}`;
   ctx.fillText("Popularity →", L + pw / 2, H - 6);
   ctx.save(); ctx.translate(12, T + ph / 2); ctx.rotate(-Math.PI / 2); ctx.fillText("Gemness →", 0, 0); ctx.restore();
@@ -1426,7 +1720,7 @@ function drawMap(res, model, showUnrated) {
   if (showUnrated) {
     ctx.fillStyle = css("--t-none"); ctx.globalAlpha = 0.45;
     for (const u of res) if (!gemOf(u, model)) {
-      const x = X(Math.min(100, Math.max(0, u._reach + jitter(u.id, 1) * 3))), y = sy + strip / 2 + jitter(u.id, 2) * (strip - 8);
+      const x = X(jitterX(u, d)), y = sy + strip / 2 + jitter(u.id, 2) * (strip - 8);
       ctx.fillRect(x - 1.5, y - 1.5, 3, 3); pts.push({ u, x, y, r: 3 });
     }
     ctx.globalAlpha = 1;
@@ -1435,7 +1729,7 @@ function drawMap(res, model, showUnrated) {
     const col = css(BASIS[b][1]);
     for (const u of res) {
       const g = gemOf(u, model); if (!g || g.basis !== b) continue;
-      const x = X(Math.min(100, Math.max(0, u._reach + jitter(u.id, 1) * 3))), y = Y(Math.min(100, Math.max(0, g.score + jitter(u.id, 2) * 1.6)));
+      const x = X(jitterX(u, d)), y = Y(Math.min(100, Math.max(0, g.score + jitter(u.id, 2) * 1.6)));
       ctx.beginPath(); ctx.arc(x, y, 4.5, 0, 2 * Math.PI);
       if (b === "expert") { ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = ring; ctx.stroke(); }
       else { ctx.lineWidth = 1.6; ctx.strokeStyle = col; ctx.globalAlpha = 0.8; ctx.stroke(); ctx.globalAlpha = 1; }
@@ -1763,25 +2057,31 @@ function filmsCard(r) {
     <div style="min-width:0"><h3>${esc(r.name)}</h3><div class="m">Every film, matched across Wikidata, Wikipedia and HFGK. Separate from any maestro.</div>
     <div class="n">${r.films.toLocaleString()} films →</div></div></a>`;
 }
-function maestroCard(x) {
+function maestroCard(x, withNote = false) {
   const st = x.snap ? (x.snap.draft ? ["building", "Draft"] : ["live", "Ready"]) : x.status === "building" ? ["building", "In progress"] : ["soon", "Coming soon"];
   const open = S.home.open === x.name;
   const card = `<button type="button" class="mcard" ${x.snap ? `data-open="${esc(x.snap.slug)}"` : `data-more="${esc(x.name)}" aria-expanded="${open}"`}>
     ${discHtml(x.name, x, x.snap ? "" : "off")}<div style="min-width:0"><div class="nm">${esc(x.name)}</div>
     <div class="g">${esc([x.genre, x.country].filter(Boolean).join(" · "))}</div>
-    <div class="y">${lifeYears(x) ? `<span>${lifeYears(x)}</span>` : ""}<span class="status ${st[0]}">${st[1]}</span></div></div></button>`;
+    ${withNote && x.note ? `<div class="nt">${esc(x.note)}</div>` : ""}<div class="y">${lifeYears(x) ? `<span>${lifeYears(x)}</span>` : ""}<span class="status ${st[0]}">${st[1]}</span></div></div></button>`;
   if (!open) return card;
   const why = x.status === "building"
     ? `<div>The canon for <b>${esc(x.name)}</b> is being built now. It opens here as soon as its first snapshot is published.</div>`
     : `<div><b>${esc(x.name)}</b> has no canon yet. To start one, run this in Claude Code in the maestro repository:</div><div><code>/profile-maestro ${esc(x.name)}</code></div>
        <div class="muted">It researches ${esc(x.name)}, proposes a pack of sources and tiers for your approval, then the crawl builds the canon.</div>`;
-  return card + `<div class="mnote">${why}${x.wikidata ? `<div><a href="https://www.wikidata.org/wiki/${esc(x.wikidata)}" target="_blank" rel="noopener noreferrer">${esc(x.name)} on Wikidata</a></div>` : ""}</div>`;
+  return card + `<div class="mnote">${x.note ? `<div>${esc(x.note)}</div>` : ""}${why}${x.wikidata ? `<div><a href="https://www.wikidata.org/wiki/${esc(x.wikidata)}" target="_blank" rel="noopener noreferrer">${esc(x.name)} on Wikidata</a></div>` : ""}</div>`;
 }
 function renderHome() {
   const main = document.getElementById("main"), H = S.home, all = crate(), ready = all.filter(x => x.snap);
   const words = fold(H.q).split(" ").filter(Boolean);
   const shown = all.filter(x => (!H.role || x.roles.includes(H.role)) && (!H.region || x.region === H.region)
-    && words.every(w => fold([x.name, x.genre, x.country, x.region, ...x.roles].join(" ")).includes(w)));
+    && words.every(w => fold([x.name, x.genre, x.country, x.region, x.collection || "", ...x.roles].join(" ")).includes(w)));
+  // Collections (catalogue.json `collections`): a shelf of their own above the full list, each card with its note.
+  const shelves = Object.entries(S.collections || {}).map(([name, about]) => {
+    const xs = all.filter(x => x.collection === name);
+    return xs.length ? `<section class="hsec shelf"><h2>${esc(name)} <span class="muted">${xs.length} maestros</span></h2><p class="muted">${esc(about)}</p>
+      <div class="crate">${xs.map(x => maestroCard(x, true)).join("")}</div></section>` : "";
+  }).join("");
   const regions = REGION_ORDER.filter(r => all.some(x => x.region === r));
   const units = ready.reduce((n, x) => n + x.snap.units, 0), building = all.filter(x => !x.snap && x.status === "building").length;
   const flat = H.region || words.length || !regions.length;
@@ -1796,6 +2096,7 @@ function renderHome() {
       <div class="staff"></div></section>
     ${ready.length || S.registers.length ? `<div class="ready">${ready.map(readyCard).join("")}${S.registers.map(filmsCard).join("")}</div>`
       : `<div class="card" style="margin-top:18px">No canon is loaded. Write snapshots with <span class="mono">maestro-explore --maestro maestros/&lt;slug&gt;=&lt;dsn&gt;</span> and open this page from that folder, or open a snapshot file below.</div>`}
+    ${H.q || H.role || H.region ? "" : shelves}
     ${all.length ? `<section class="hsec"><h2>Every maestro <span class="muted">${all.length} across ${regions.length} regions${building ? `, ${building} in progress` : ""}</span></h2>
       <div class="hfilters"><input id="hq" type="search" aria-label="Search maestros" placeholder="Name, genre or country" value="${esc(H.q)}">
         ${seg("hrole", H.role, ROLE_FILTERS.filter(([r]) => all.some(x => x.roles.includes(r))))}${seg("hregion", H.region, regions.map(r => [r, r]))}</div>
@@ -2244,6 +2545,141 @@ S.group = lsGet("group") || "none";
 
 if (window.claude && typeof window.claude.use === "function") {
   window.claude.use("sample").then(s => { if (s) { S.sample = s; document.getElementById("askbtn").hidden = false; } }).catch(() => {});
+}
+
+// ---- Words view: lyric words over time (maestro-words). Counts only: no lyric text reaches the page.
+const WCOL = ["--c1", "--c2", "--c3", "--c4", "--c5", "--c6", "--c7", "--c8"];
+const W = { data: {}, picked: {}, concept: {} };
+async function loadWords(m) {
+  if (W.data[m.slug] !== undefined) return W.data[m.slug];
+  W.data[m.slug] = null;
+  try { const r = await fetch(m.words); if (!r.ok) throw new Error(r.status); W.data[m.slug] = await r.json(); }
+  catch (e) { W.data[m.slug] = { error: e.message }; }
+  return W.data[m.slug];
+}
+function wordLookup(wd) {
+  if (wd._look) return wd._look;
+  const look = {};
+  for (const [k, w] of Object.entries(wd.words)) { look[k] = k; look[w.label.toLowerCase()] = k; for (const sp of w.spellings) look[sp.toLowerCase()] ||= k; }
+  return (wd._look = look);
+}
+// Share of songs per year that use a word, pooled over a window of years around each year (thin years borrow from neighbours).
+function wordSeries(wd, counts, half) {
+  const ys = Object.keys(wd.years).map(Number).sort((a, b) => a - b), out = [];
+  for (const y of ys) {
+    let n = 0, c = 0;
+    for (let k = y - half; k <= y + half; k++) { n += wd.years[k] || 0; c += counts[k] || 0; }
+    out.push({ y, n, c, v: n >= 40 ? c / n : null });
+  }
+  return out;
+}
+function lineChart(el, series, opts) {
+  const all = series.flatMap(s => s.pts.filter(p => p.v != null));
+  if (!all.length) { el.innerHTML = `<div class="empty">Not enough songs to draw this.</div>`; return; }
+  const lo = Math.min(...all.map(p => p.y)), hi = Math.max(...all.map(p => p.y));
+  const max = Math.max(...all.map(p => p.v)) || 1;
+  const step = [0.005, 0.01, 0.02, 0.025, 0.05, 0.1, 0.2, 0.25].find(s => max / s <= 5) || 0.5, top = Math.ceil(max / step) * step;
+  const Wd = Math.max(320, Math.min(el.clientWidth || 800, 1100)), H = 240, L = 44, R = 70, B = 24, T = 10;
+  const sx = y => L + (hi === lo ? 0 : (y - lo) / (hi - lo)) * (Wd - L - R), sy = v => H - B - (v / top) * (H - B - T);
+  let svg = `<svg width="${Wd}" height="${H}" viewBox="0 0 ${Wd} ${H}" role="img" aria-label="${esc(opts.label)}">`;
+  for (let v = 0; v <= top + 1e-9; v += step) svg += `<line class="gl" x1="${L}" x2="${Wd - R}" y1="${sy(v)}" y2="${sy(v)}" /><text x="${L - 6}" y="${sy(v) + 3}" text-anchor="end">${(v * 100).toFixed(step < 0.01 ? 1 : 0)}%</text>`;
+  const every = hi - lo > 40 ? 10 : 5;
+  for (let y = Math.ceil(lo / every) * every; y <= hi; y += every) svg += `<text x="${sx(y)}" y="${H - 8}" text-anchor="middle">${y}</text>`;
+  svg += `<line x1="${L}" x2="${Wd - R}" y1="${H - B}" y2="${H - B}" stroke="var(--muted)" />`;
+  series.forEach((s, i) => {
+    let d = "", pen = false;
+    for (const p of s.pts) { if (p.v == null) { pen = false; continue; } d += `${pen ? "L" : "M"}${sx(p.y).toFixed(1)},${sy(p.v).toFixed(1)}`; pen = true; }
+    svg += `<path d="${d}" fill="none" stroke="var(${WCOL[i % 8]})" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />`;
+    const last = [...s.pts].reverse().find(p => p.v != null);
+    if (last && series.length <= 4) svg += `<text x="${sx(last.y) + 6}" y="${sy(last.v) + 3}" style="fill:var(--ink-2);font:12px var(--f-body)">${esc(s.name)}</text>`;
+  });
+  svg += `<line id="wx" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--muted)" stroke-dasharray="3 3" visibility="hidden" /><rect id="whit" x="${L}" y="${T}" width="${Wd - L - R}" height="${H - B - T}" fill="transparent" /></svg>`;
+  el.innerHTML = svg;
+  const hit = el.querySelector("#whit"), wx = el.querySelector("#wx");
+  hit.onmousemove = e => {
+    const r = hit.getBoundingClientRect(), y = Math.round(lo + (e.clientX - r.left) / r.width * (hi - lo));
+    wx.setAttribute("x1", sx(y)); wx.setAttribute("x2", sx(y)); wx.setAttribute("visibility", "visible");
+    showTip(e, `<b>${y}</b>${opts.window ? ` <span class="muted">(${y - opts.window}–${y + opts.window})</span>` : ""}<br>` + series.map((s, i) => { const p = s.pts.find(q => q.y === y); return `<i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(${WCOL[i % 8]});margin-right:5px"></i>${esc(s.name)}: ${p && p.v != null ? `${(p.v * 100).toFixed(1)}% · ${p.c} of ${p.n} ${esc(opts.of)}` : "too few songs"}`; }).join("<br>"));
+  };
+  hit.onmouseleave = () => { wx.setAttribute("visibility", "hidden"); hideTip(); };
+}
+function renderWords() {
+  const d = S.d, main = document.getElementById("main"), m = S.index.find(x => x.slug === S.slug);
+  if (!m || !m.words) { main.innerHTML = `<div class="stack"><div class="panel"><h2>Words over time</h2><div class="empty">No word counts for ${esc(d.maestro.name)} yet. Run <span class="mono">maestro-words --site</span> to add them.</div></div></div>`; return; }
+  const wd = W.data[m.slug];
+  if (wd === undefined || wd === null) { main.innerHTML = `<div class="empty">Loading word counts…</div>`; loadWords(m).then(() => { if (S.view === "words" && S.slug === m.slug) render(); }); return; }
+  if (wd.error) { main.innerHTML = `<div class="empty">Could not load ${esc(m.words)} (${esc(wd.error)}).</div>`; return; }
+  const look = wordLookup(wd), label = k => (wd.words[k] || {}).label || k;
+  const waves = wd.waves.filter(w => wd.words[w.word]).slice(0, 40).sort((a, b) => a.from - b.from || b.score - a.score);
+  let picked = W.picked[m.slug] || (W.picked[m.slug] = waves.slice().sort((a, b) => b.score - a.score).slice(0, 3).map(w => w.word));
+  const ys = Object.keys(wd.years).map(Number), lo = Math.min(...ys), hi = Math.max(...ys);
+  const lyr = wd.text.lyrics, op = wd.text.opening, total = lyr + op;
+  const basis = lyr ? `${plural(total, "song")}: full lyrics for ${lyr.toLocaleString()}, the opening line for the other ${op.toLocaleString()}` : `the opening lines of ${plural(total, "song")} (full lyrics not collected yet)`;
+  const concepts = Object.entries(wd.concepts);
+  const cid = W.concept[m.slug] && wd.concepts[W.concept[m.slug]] ? W.concept[m.slug] : (concepts[0] || [null])[0];
+  const pos = y => ((y - lo) / Math.max(1, hi - lo) * 100).toFixed(2);
+  main.innerHTML = `<div class="stack">
+    <div class="panel"><h2>Words that came and went</h2><div class="sub">Words more than half of whose ${esc(d.unitWord)}s fall in one stretch of years, and that are clearly rarer before and after it. Counted from ${esc(basis)}. Click a word to add it to the chart below.</div>
+      <div class="waves">${waves.map(w => `<button class="linklike w" data-word="${esc(w.word)}" title="${esc(label(w.word))}: ${w.inside} of ${w.total} ${esc(d.unitWord)}s in ${w.from}–${w.to}">${esc(label(w.word))}</button><div class="track"><span class="span${picked.includes(w.word) ? " on" : ""}" style="left:${pos(w.from)}%;width:${Math.max(1, pos(w.to + 1) - pos(w.from))}%" title="${w.from}–${w.to}: ${w.inside} of ${w.total} ${esc(d.unitWord)}s"></span></div>`).join("") || `<span class="muted">No word stands out yet.</span>`}
+      <span></span><div class="axis">${Array.from({ length: Math.floor(hi / 10) - Math.ceil(lo / 10) + 1 }, (_, i) => (Math.ceil(lo / 10) + i) * 10).map(y => `<span style="left:${pos(y)}%">${y}</span>`).join("")}</div></div></div>
+    <div class="panel"><h2>A word over time</h2><div class="sub">Share of ${esc(d.unitWord)}s each year that use the word, pooled over three years. Spellings count as one word. Years with fewer than 40 ${esc(d.unitWord)}s are left blank.</div>
+      <form id="wform" autocomplete="off" style="display:flex;gap:8px;flex-wrap:wrap"><input id="wq" type="search" placeholder="Add a word: dil, pyaar, zulfen…" aria-label="Add a word" style="flex:1;min-width:180px"><button class="btn" type="submit">Add</button></form>
+      <div class="wordchips">${picked.map((k, i) => `<button data-drop="${esc(k)}" title="Remove"><i style="background:var(${WCOL[i % 8]})"></i>${esc(label(k))} ×</button>`).join("")}</div>
+      <div class="chart" id="wchart"></div><div class="sub" id="wmiss" style="margin:6px 0 0"></div></div>
+    ${cid ? `<div class="panel"><h2>One idea, many words</h2><div class="sub">Which word ${esc(d.unitWord)}s used for an idea, as a share of all the words for it, pooled over five years. Words are a draft list; some carry other meanings.</div>
+      <div style="margin-bottom:10px"><label class="muted" for="wconcept">Idea </label><select id="wconcept">${concepts.map(([k, c]) => `<option value="${esc(k)}"${k === cid ? " selected" : ""}>${esc(c.label)}</option>`).join("")}</select> <span class="muted" style="font-size:12.5px">${esc(wd.concepts[cid].note || "")}</span></div>
+      <div class="chart" id="wconc"></div><div class="legend" id="wclegend"></div></div>` : ""}
+  </div>`;
+  const draw = () => lineChart(document.getElementById("wchart"), picked.filter(k => wd.words[k]).map(k => ({ name: label(k), pts: wordSeries(wd, wd.words[k].years, 1) })), { label: "Share of songs using each word", window: 1, of: d.unitWord + "s" });
+  draw();
+  if (cid) drawConcept(wd, wd.concepts[cid], d.unitWord);
+  main.querySelectorAll("[data-word]").forEach(b => b.onclick = () => { const k = b.dataset.word; if (!picked.includes(k)) picked.push(k); if (picked.length > 8) picked.shift(); render(); });
+  main.querySelectorAll("[data-drop]").forEach(b => b.onclick = () => { W.picked[m.slug] = picked.filter(k => k !== b.dataset.drop); render(); });
+  document.getElementById("wform").onsubmit = e => {
+    e.preventDefault();
+    const miss = [];
+    for (const raw of document.getElementById("wq").value.split(/[,\s]+/).filter(Boolean)) {
+      const k = look[raw.toLowerCase()];
+      if (!k) miss.push(raw); else if (!picked.includes(k)) picked.push(k);
+    }
+    while (picked.length > 8) picked.shift();
+    render();
+    if (miss.length) document.getElementById("wmiss").textContent = `Not counted: ${miss.join(", ")} (fewer than ${wd.min_songs} ${d.unitWord}s use it, or it is spelt differently).`;
+  };
+  const sel = document.getElementById("wconcept"); if (sel) sel.onchange = e => { W.concept[m.slug] = e.target.value; render(); };
+}
+function drawConcept(wd, c, unitWord) {
+  const el = document.getElementById("wconc"), lg = document.getElementById("wclegend");
+  let words = Object.entries(c.words).map(([w, x]) => ({ w, years: x.years, t: Object.values(x.years).reduce((a, b) => a + b, 0) })).sort((a, b) => b.t - a.t);
+  if (words.length > 7) { const rest = words.slice(6), other = {}; for (const r of rest) for (const [y, n] of Object.entries(r.years)) other[y] = (other[y] || 0) + n; words = [...words.slice(0, 6), { w: "other words", years: other, t: rest.reduce((a, r) => a + r.t, 0) }]; }
+  const ys = Object.keys(wd.years).map(Number).sort((a, b) => a - b);
+  const pts = ys.map(y => { const v = words.map(x => { let n = 0; for (let k = y - 2; k <= y + 2; k++) n += x.years[k] || 0; return n; }); return { y, v, t: v.reduce((a, b) => a + b, 0) }; }).filter(p => p.t >= 10);
+  lg.innerHTML = words.map((x, i) => `<span><i style="background:var(${WCOL[i]})"></i>${esc(x.w)} (${x.t})</span>`).join("");
+  if (pts.length < 2) { el.innerHTML = `<div class="empty">Too few ${esc(unitWord)}s use these words to chart them.</div>`; return; }
+  const lo = pts[0].y, hi = pts[pts.length - 1].y, Wd = Math.max(320, Math.min(el.clientWidth || 800, 1100)), H = 240, L = 44, R = 12, B = 24, T = 10;
+  const sx = y => L + (hi === lo ? 0 : (y - lo) / (hi - lo)) * (Wd - L - R), sy = v => H - B - v * (H - B - T);
+  let svg = `<svg width="${Wd}" height="${H}" viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Words for ${esc(c.label)} over time">`;
+  for (const v of [0, 0.25, 0.5, 0.75, 1]) svg += `<text x="${L - 6}" y="${sy(v) + 3}" text-anchor="end">${v * 100}%</text>`;
+  let acc = pts.map(() => 0);
+  words.forEach((x, i) => {
+    const lower = acc.slice(), upper = pts.map((p, j) => acc[j] + p.v[i] / p.t);
+    let d = pts.map((p, j) => `${j ? "L" : "M"}${sx(p.y).toFixed(1)},${sy(upper[j]).toFixed(1)}`).join("");
+    for (let j = pts.length - 1; j >= 0; j--) d += `L${sx(pts[j].y).toFixed(1)},${sy(lower[j]).toFixed(1)}`;
+    svg += `<path d="${d}Z" fill="var(${WCOL[i]})" stroke="var(--panel)" stroke-width="1.5" />`;
+    acc = upper;
+  });
+  const every = hi - lo > 40 ? 10 : 5;
+  for (let y = Math.ceil(lo / every) * every; y <= hi; y += every) svg += `<text x="${sx(y)}" y="${H - 8}" text-anchor="middle">${y}</text>`;
+  svg += `<line id="cx" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--ink)" stroke-dasharray="3 3" visibility="hidden" /><rect id="chit" x="${L}" y="${T}" width="${Wd - L - R}" height="${H - B - T}" fill="transparent" /></svg>`;
+  el.innerHTML = svg;
+  const hit = el.querySelector("#chit"), cx = el.querySelector("#cx");
+  hit.onmousemove = e => {
+    const r = hit.getBoundingClientRect(), y = Math.round(lo + (e.clientX - r.left) / r.width * (hi - lo)), p = pts.find(q => q.y === y);
+    if (!p) return;
+    cx.setAttribute("x1", sx(y)); cx.setAttribute("x2", sx(y)); cx.setAttribute("visibility", "visible");
+    showTip(e, `<b>${y}</b> <span class="muted">(${y - 2}–${y + 2}, ${p.t} uses)</span><br>` + words.map((x, i) => `<i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:var(${WCOL[i]});margin-right:5px"></i>${esc(x.w)}: ${Math.round(p.v[i] / p.t * 100)}% (${p.v[i]})`).join("<br>"));
+  };
+  hit.onmouseleave = () => { cx.setAttribute("visibility", "hidden"); hideTip(); };
 }
 initTags();
 boot();

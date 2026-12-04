@@ -1,12 +1,15 @@
 {
  "format": "maestro-catalogue/1",
- "about": "Maestros the explorer offers. A maestro whose canon snapshot is loaded (matched by Wikidata id) opens; status 'building' marks a canon under way; the rest are planned. Birth and death years and ids from Wikidata.",
+ "about": "Maestros the explorer offers. A maestro whose canon snapshot is loaded (matched by Wikidata id) opens; status 'building' marks a canon under way; the rest are planned. Birth and death years and ids from Wikidata. A collection (e.g. 'Rare and revered': small output, few or no chart hits, high esteem) groups maestros on a shelf of their own, each with a one-line note.",
  "regions": {
   "SA": "South Asia",
   "AM": "The Americas",
   "EU": "Europe",
   "MEA": "Middle East & Africa",
   "EA": "East Asia"
+ },
+ "collections": {
+  "Rare and revered": "Singers, classical masters, composers and lyricists of Hindi cinema with a small film output, few or no chart hits, and lasting esteem."
  },
  "maestros": [
   {
@@ -93,6 +96,55 @@
     "singer"
    ],
    "genre": "Hindi film songs"
+  },
+  {
+   "name": "Shamshad Begum",
+   "wikidata": "Q3764762",
+   "born": 1919,
+   "died": 2013,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindi film songs"
+  },
+  {
+   "name": "Mahendra Kapoor",
+   "wikidata": "Q2737017",
+   "born": 1934,
+   "died": 2008,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindi film songs"
+  },
+  {
+   "name": "Suman Kalyanpur",
+   "wikidata": "Q3630686",
+   "born": 1937,
+   "died": 2026,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindi film songs"
+  },
+  {
+   "name": "Hemant Kumar",
+   "wikidata": "Q2732205",
+   "born": 1920,
+   "died": 1989,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer",
+    "composer"
+   ],
+   "genre": "Hindi and Bengali film songs"
   },
   {
    "name": "Talat Mahmood",
@@ -234,7 +286,9 @@
    "roles": [
     "singer"
    ],
-   "genre": "Hindustani classical"
+   "genre": "Hindustani classical",
+   "collection": "Rare and revered",
+   "note": "Ketaki gulab juhi (Basant Bahar) and Ankahee."
   },
   {
    "name": "Ravi Shankar",
@@ -247,7 +301,9 @@
     "instrumentalist",
     "composer"
    ],
-   "genre": "Hindustani classical, sitar"
+   "genre": "Hindustani classical, sitar",
+   "collection": "Rare and revered",
+   "note": "Neecha Nagar, Anuradha, Godaan, Meera."
   },
   {
    "name": "Noor Jehan",
@@ -755,6 +811,824 @@
     "singer"
    ],
    "genre": "Kayōkyoku, enka"
+  },
+  {
+   "name": "Jagjit Kaur",
+   "wikidata": "Q27656974",
+   "born": 1930,
+   "died": 2021,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindi film songs",
+   "collection": "Rare and revered",
+   "note": "27 film songs, no chart hits: Khayyam's quietest songs (Shagoon, Bazaar, Umrao Jaan).",
+   "status": "building"
+  },
+  {
+   "name": "Meena Kapoor",
+   "wikidata": "Q6807583",
+   "born": 1930,
+   "died": 2017,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindi film songs",
+   "collection": "Rare and revered",
+   "note": "Anil Biswas's main voice: Rasiya re man basiya, Kachchi hai umariya."
+  },
+  {
+   "name": "Mubarak Begum",
+   "wikidata": "Q6930843",
+   "born": 1935,
+   "died": 2016,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindi film songs",
+   "collection": "Rare and revered",
+   "note": "Kabhi tanhaiyon mein: two chart songs, then obscurity."
+  },
+  {
+   "name": "Sudha Malhotra",
+   "wikidata": "Q7633738",
+   "born": 1936,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindi film songs",
+   "collection": "Rare and revered",
+   "note": "Tum mujhe bhool bhi jao; left playback young."
+  },
+  {
+   "name": "Surinder Kaur",
+   "wikidata": "Q422838",
+   "born": 1929,
+   "died": 2006,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindi film songs",
+   "collection": "Rare and revered",
+   "note": "Nightingale of Punjab, a brief Hindi film spell (1947-52)."
+  },
+  {
+   "name": "Parul Ghosh",
+   "wikidata": "Q7141200",
+   "born": 1915,
+   "died": 1977,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindi film songs",
+   "collection": "Rare and revered",
+   "note": "Anil Biswas's sister: Papiha re (Kismet)."
+  },
+  {
+   "name": "C. H. Atma",
+   "wikidata": "Q24952096",
+   "born": 1923,
+   "died": 1975,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindi film songs",
+   "collection": "Rare and revered",
+   "note": "Saigal-style voice; 28 film songs, Nagina (1951)."
+  },
+  {
+   "name": "Talat Aziz",
+   "wikidata": "Q7678941",
+   "born": 1956,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindi film songs",
+   "collection": "Rare and revered",
+   "note": "Ghazals of Umrao Jaan and Bazaar."
+  },
+  {
+   "name": "Chitra Singh",
+   "wikidata": "Q2724719",
+   "born": 1945,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindi film songs",
+   "collection": "Rare and revered",
+   "note": "Ghazals of Saath Saath and Arth."
+  },
+  {
+   "name": "Vani Jairam",
+   "wikidata": "Q2051336",
+   "born": 1945,
+   "died": 2023,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindi film songs",
+   "collection": "Rare and revered",
+   "note": "Bole re papihara (Guddi); a short Hindi career."
+  },
+  {
+   "name": "Anup Ghoshal",
+   "wikidata": "Q3350306",
+   "born": 1945,
+   "died": 2023,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindi film songs",
+   "collection": "Rare and revered",
+   "note": "Tujhse naraz nahin zindagi (Masoom)."
+  },
+  {
+   "name": "Amir Khan",
+   "wikidata": "Q2843494",
+   "born": 1912,
+   "died": 1974,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindustani classical",
+   "collection": "Rare and revered",
+   "note": "Indore gharana master: Baiju Bawra, Jhanak Jhanak Payal Baaje, Goonj Uthi Shehnai."
+  },
+  {
+   "name": "D. V. Paluskar",
+   "wikidata": "Q3630021",
+   "born": 1921,
+   "died": 1955,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindustani classical",
+   "collection": "Rare and revered",
+   "note": "Aaj gaawat man mero with Amir Khan (Baiju Bawra)."
+  },
+  {
+   "name": "Bade Ghulam Ali Khan",
+   "wikidata": "Q2745300",
+   "born": 1902,
+   "died": 1968,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindustani classical",
+   "collection": "Rare and revered",
+   "note": "Prem jogan ban ke, Mughal-e-Azam: his only film songs."
+  },
+  {
+   "name": "Kishori Amonkar",
+   "wikidata": "Q2117321",
+   "born": 1932,
+   "died": 2017,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer",
+    "composer"
+   ],
+   "genre": "Hindustani classical",
+   "collection": "Rare and revered",
+   "note": "Title song of Geet Gaya Pattharon Ne; composed Drishti."
+  },
+  {
+   "name": "Pandit Jasraj",
+   "wikidata": "Q2426558",
+   "born": 1930,
+   "died": 2020,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindustani classical",
+   "collection": "Rare and revered",
+   "note": "Vandana karo (Ladki Sahyadri Ki)."
+  },
+  {
+   "name": "Begum Akhtar",
+   "wikidata": "Q3595116",
+   "born": 1914,
+   "died": 1974,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindustani classical",
+   "collection": "Rare and revered",
+   "note": "Queen of ghazal; Roti (1942)."
+  },
+  {
+   "name": "Shobha Gurtu",
+   "wikidata": "Q539711",
+   "born": 1925,
+   "died": 2004,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindustani classical",
+   "collection": "Rare and revered",
+   "note": "Thumri queen: Phagun, Main Tulsi Tere Aangan Ki."
+  },
+  {
+   "name": "Parveen Sultana",
+   "wikidata": "Q3631779",
+   "born": 1950,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindustani classical",
+   "collection": "Rare and revered",
+   "note": "Hamen tumse pyar kitna (Kudrat), Pakeezah."
+  },
+  {
+   "name": "Lakshmi Shankar",
+   "wikidata": "Q6479919",
+   "born": 1926,
+   "died": 2013,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindustani classical",
+   "collection": "Rare and revered",
+   "note": "Thumri and bhajan voice from Dharti Ke Lal (1946)."
+  },
+  {
+   "name": "Ghulam Mustafa Khan",
+   "wikidata": "Q5557645",
+   "born": 1931,
+   "died": 2021,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindustani classical",
+   "collection": "Rare and revered",
+   "note": "Umrao Jaan, Badnam Basti, Aagman."
+  },
+  {
+   "name": "Bismillah Khan",
+   "wikidata": "Q379707",
+   "born": 1916,
+   "died": 2006,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "instrumentalist"
+   ],
+   "genre": "Hindustani classical",
+   "collection": "Rare and revered",
+   "note": "The shehnai of Goonj Uthi Shehnai."
+  },
+  {
+   "name": "Sajjad Hussain",
+   "wikidata": "Q7402678",
+   "born": 1917,
+   "died": 1995,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Hindi film music",
+   "collection": "Rare and revered",
+   "note": "The composers' composer: Sangdil, Rustom Sohrab; 17 films, no chart hits.",
+   "status": "building"
+  },
+  {
+   "name": "S. Mohinder",
+   "wikidata": "Q7387693",
+   "born": 1925,
+   "died": 2020,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Hindi film music",
+   "collection": "Rare and revered",
+   "note": "Guzra hua zamana (Shirin Farhad); Nanak Naam Jahaz Hai."
+  },
+  {
+   "name": "Ramlal",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Hindi film music",
+   "collection": "Rare and revered",
+   "note": "Sehra and Geet Gaya Pattharon Ne."
+  },
+  {
+   "name": "Dan Singh",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Hindi film music",
+   "collection": "Rare and revered",
+   "note": "Woh tere pyar ka gham (My Love)."
+  },
+  {
+   "name": "Jamal Sen",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Hindi film music",
+   "collection": "Rare and revered",
+   "note": "Shokhiyan, Daera: folk-rooted melody."
+  },
+  {
+   "name": "Iqbal Qureshi",
+   "wikidata": "Q104587964",
+   "born": 1930,
+   "died": 1998,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Hindi film music",
+   "collection": "Rare and revered",
+   "note": "Love in Simla, Cha Cha Cha."
+  },
+  {
+   "name": "Mukul Roy",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Hindi film music",
+   "collection": "Rare and revered",
+   "note": "Detective, Sailaab."
+  },
+  {
+   "name": "G. S. Kohli",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Hindi film music",
+   "collection": "Rare and revered",
+   "note": "Namasteji, Faulad, Shikari."
+  },
+  {
+   "name": "Kanu Roy",
+   "wikidata": "Q6365648",
+   "born": 1912,
+   "died": 1981,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Hindi film music",
+   "collection": "Rare and revered",
+   "note": "Basu Bhattacharya's films: Anubhav, Grihapravesh."
+  },
+  {
+   "name": "Raghunath Seth",
+   "wikidata": "Q2127248",
+   "born": 1931,
+   "died": 2014,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "instrumentalist",
+    "composer"
+   ],
+   "genre": "Hindi film music",
+   "collection": "Rare and revered",
+   "note": "Flautist: Phir Bhi, Kissa Kursi Ka."
+  },
+  {
+   "name": "Vanraj Bhatia",
+   "wikidata": "Q15486048",
+   "born": 1927,
+   "died": 2021,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Hindi film music",
+   "collection": "Rare and revered",
+   "note": "Shyam Benegal's composer: Bhumika, Junoon, Mandi."
+  },
+  {
+   "name": "Kuldeep Singh",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Hindi film music",
+   "collection": "Rare and revered",
+   "note": "Saath Saath: Tumko dekha, Pyar mujhse jo kiya."
+  },
+  {
+   "name": "Ali Akbar Khan",
+   "wikidata": "Q468356",
+   "born": 1922,
+   "died": 2009,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "instrumentalist",
+    "composer"
+   ],
+   "genre": "Hindi film music",
+   "collection": "Rare and revered",
+   "note": "Aandhiyan, Hamsafar, The Householder."
+  },
+  {
+   "name": "Pannalal Ghosh",
+   "wikidata": "Q2602611",
+   "born": 1911,
+   "died": 1960,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "instrumentalist",
+    "composer"
+   ],
+   "genre": "Hindi film music",
+   "collection": "Rare and revered",
+   "note": "Flute pioneer who scored 1940s films."
+  },
+  {
+   "name": "Sudhir Phadke",
+   "wikidata": "Q3633266",
+   "born": 1919,
+   "died": 2002,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "composer",
+    "singer"
+   ],
+   "genre": "Hindi film music",
+   "collection": "Rare and revered",
+   "note": "Jyoti kalash chhalke; a Marathi giant."
+  },
+  {
+   "name": "Saraswati Devi",
+   "wikidata": "Q7423271",
+   "born": 1912,
+   "died": 1980,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Hindi film music",
+   "collection": "Rare and revered",
+   "note": "Bombay Talkies, one of the first women composers."
+  },
+  {
+   "name": "Hridaynath Mangeshkar",
+   "wikidata": "Q5923672",
+   "born": 1937,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Hindi film music",
+   "collection": "Rare and revered",
+   "note": "Lekin, Maya Memsaab."
+  },
+  {
+   "name": "Kaif Bhopali",
+   "wikidata": "Q6347645",
+   "born": 1917,
+   "died": 1991,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "lyricist"
+   ],
+   "genre": "Hindi film lyrics",
+   "collection": "Rare and revered",
+   "note": "Pakeezah, Shankar Hussain."
+  },
+  {
+   "name": "Makhdoom Mohiuddin",
+   "wikidata": "Q3764772",
+   "born": 1908,
+   "died": 1969,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "lyricist"
+   ],
+   "genre": "Hindi film lyrics",
+   "collection": "Rare and revered",
+   "note": "Phir chhidi raat (Bazaar), Aap ki yaad aati rahi (Gaman).",
+   "status": "building"
+  },
+  {
+   "name": "Shahryar",
+   "born": 1936,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "lyricist"
+   ],
+   "genre": "Hindi film lyrics",
+   "collection": "Rare and revered",
+   "note": "Umrao Jaan, Gaman, Anjuman."
+  },
+  {
+   "name": "Ali Sardar Jafri",
+   "wikidata": "Q3595881",
+   "born": 1913,
+   "died": 2000,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "lyricist"
+   ],
+   "genre": "Hindi film lyrics",
+   "collection": "Rare and revered",
+   "note": "Progressive poet: Dharti Ke Lal, Footpath."
+  },
+  {
+   "name": "Josh Malihabadi",
+   "wikidata": "Q3631671",
+   "born": 1898,
+   "died": 1982,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "lyricist"
+   ],
+   "genre": "Hindi film lyrics",
+   "collection": "Rare and revered",
+   "note": "Poet of the revolution; 1940s film songs."
+  },
+  {
+   "name": "Akhtar-ul-Iman",
+   "wikidata": "Q4700820",
+   "born": 1915,
+   "died": 1996,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "lyricist"
+   ],
+   "genre": "Hindi film lyrics",
+   "collection": "Rare and revered",
+   "note": "Poet before screenwriter."
+  },
+  {
+   "name": "Aarzoo Lakhnavi",
+   "wikidata": "Q99575167",
+   "born": 1873,
+   "died": 1951,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "lyricist"
+   ],
+   "genre": "Hindi film lyrics",
+   "collection": "Rare and revered",
+   "note": "New Theatres' lyricist: Street Singer."
+  },
+  {
+   "name": "Pandit Narendra Sharma",
+   "wikidata": "Q7130664",
+   "born": 1913,
+   "died": 1989,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "lyricist"
+   ],
+   "genre": "Hindi film lyrics",
+   "collection": "Rare and revered",
+   "note": "Jyoti kalash chhalke, Yashomati maiya."
+  },
+  {
+   "name": "Nida Fazli",
+   "wikidata": "Q3631073",
+   "born": 1938,
+   "died": 2016,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "lyricist"
+   ],
+   "genre": "Hindi film lyrics",
+   "collection": "Rare and revered",
+   "note": "Kabhi kisi ko mukammal (Ahista Ahista)."
+  },
+  {
+   "name": "Balkavi Bairagi",
+   "wikidata": "Q53791933",
+   "born": 1931,
+   "died": 2018,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "lyricist"
+   ],
+   "genre": "Hindi film lyrics",
+   "collection": "Rare and revered",
+   "note": "Reshma Aur Shera, Do Boond Pani."
+  },
+  {
+   "name": "Padma Sachdev",
+   "wikidata": "Q2045965",
+   "born": 1940,
+   "died": 2021,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "lyricist"
+   ],
+   "genre": "Hindi film lyrics",
+   "collection": "Rare and revered",
+   "note": "Mera chhota sa ghar baar (Prem Parbat)."
+  },
+  {
+   "name": "Vasant Dev",
+   "wikidata": "Q12452258",
+   "born": 1929,
+   "died": 1996,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "lyricist"
+   ],
+   "genre": "Hindi film lyrics",
+   "collection": "Rare and revered",
+   "note": "Utsav, Vijeta, Saransh."
+  },
+  {
+   "name": "Jagmohan",
+   "wikidata": "Q21605360",
+   "born": 1918,
+   "died": 2003,
+   "country": "India",
+   "region": "South Asia",
+   "collection": "Rare and revered",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindi film and non-film geet",
+   "note": "Barakha ki raat (Sardar, 1955) and Bengali-Hindi non-film geet."
+  },
+  {
+   "name": "Kabban Mirza",
+   "wikidata": "Q6343998",
+   "country": "India",
+   "region": "South Asia",
+   "collection": "Rare and revered",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindi film music",
+   "note": "Two films only: Aayi zanjeer ki jhankar and Tera hijr mera naseeb (Razia Sultan)."
+  },
+  {
+   "name": "Bhupen Hazarika",
+   "wikidata": "Q855128",
+   "born": 1926,
+   "died": 2011,
+   "country": "India",
+   "region": "South Asia",
+   "collection": "Rare and revered",
+   "roles": [
+    "singer",
+    "composer",
+    "lyricist"
+   ],
+   "genre": "Assamese folk, Hindi film music",
+   "note": "Rudaali, Ek Pal, Darmiyaan, Gajagamini."
+  },
+  {
+   "name": "Jaspal Singh",
+   "wikidata": "Q6163873",
+   "country": "India",
+   "region": "South Asia",
+   "collection": "Rare and revered",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindi film music",
+   "note": "Geet Gaata Chal and Sawan Ko Aane Do."
+  },
+  {
+   "name": "Jagjit Singh",
+   "wikidata": "Q107067",
+   "born": 1941,
+   "died": 2011,
+   "country": "India",
+   "region": "South Asia",
+   "collection": "Rare and revered",
+   "roles": [
+    "singer",
+    "composer"
+   ],
+   "genre": "Ghazal",
+   "note": "Arth, Saath Saath, Prem Geet; the ghazal albums that defined the 1980s."
+  },
+  {
+   "name": "Ghulam Ali",
+   "wikidata": "Q3595190",
+   "born": 1940,
+   "country": "Pakistan",
+   "region": "South Asia",
+   "collection": "Rare and revered",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Ghazal",
+   "note": "Chupke chupke raat din (Nikaah) and a lifetime of ghazal albums."
+  },
+  {
+   "name": "Anup Jalota",
+   "wikidata": "Q3349252",
+   "born": 1953,
+   "country": "India",
+   "region": "South Asia",
+   "collection": "Rare and revered",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Bhajan, ghazal",
+   "note": "Bhajan and ghazal albums; a handful of film songs."
+  },
+  {
+   "name": "Penaz Masani",
+   "wikidata": "Q6071207",
+   "country": "India",
+   "region": "South Asia",
+   "collection": "Rare and revered",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Ghazal",
+   "note": "Ghazal albums of the 1980s; one film, Shiva."
+  },
+  {
+   "name": "Rashid Khan",
+   "wikidata": "Q4781922",
+   "born": 1968,
+   "died": 2024,
+   "country": "India",
+   "region": "South Asia",
+   "collection": "Rare and revered",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindustani classical",
+   "note": "Aaoge jab tum (Jab We Met); Rampur-Sahaswan gharana."
   }
  ]
 }
