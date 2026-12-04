@@ -162,3 +162,22 @@ def test_confirm_records_the_users_raga(store_for):
     snap = snapshot(s)
     u = next(x for x in snap["units"] if x["id"] == a)
     assert u["styles"][0] == {"n": "Adana", "src": ["wikipedia_ragas", "user"], "st": "confirmed"} and not disputed(snap)
+
+
+def test_songsofyore_ragas_only_for_the_maestros_songs(store_for):
+    s = store_for("lata")
+    f = film(s, "hfgk_online", "10", "Bazaar", 1982)
+    a = song(s, "hfgk_online", "100", "Karoge Yaad To", f)
+    page = ("<title>Khayyam at the Mountain Peak (1): Songs on Pahadi | Songs of Yore</title>"
+            '<div class="entry-content">\n<p>1. Karoge yaad to har baat yaad ayegi from Bazaar (1982)</p></div>'
+            "<p>Categories Pahadi</p>")
+    raw = s.record_raw_page("https://www.songsofyore.com/x/", 200, "x", "p")
+    from maestro.extractors import songsofyore
+    ctx = ExtractContext(s, {"purpose": "enrich"}, Page(url="https://www.songsofyore.com/x/", status=200,
+                                                        body=page.encode(), sha256="x", path=None), raw)
+    songsofyore._add_ragas(ctx, "songsofyore")
+    assert _values(s, a, "raga") == []                       # no singer named, and the post is not about Lata
+    ctx.page = Page(url=ctx.page.url, status=200, sha256="y", path=None,
+                    body=page.replace("Khayyam at", "Lata Mangeshkar at").encode())
+    songsofyore._add_ragas(ctx, "songsofyore")
+    assert _values(s, a, "raga") == ["Pahadi"]

@@ -21,7 +21,8 @@ Posts that name a song's raga (the site's series "Film songs based on classical 
 raga, a composer's classical songs) also give the maestro's songs a `raga` claim, when the pack has a
 raga table (`lexicon.styles`): `ragas(page, names)` reads which raga the post puts each song in (see
 there). Like Hindi Geetmala's ragas, these are placed in the canon's own film by title and add no
-lineage; a song another singer sang is left alone.
+lineage; a song another singer sang is left alone, and so is a song whose line names no singer unless
+the post's title names the maestro.
 """
 
 from __future__ import annotations
@@ -229,8 +230,11 @@ def _add_ragas(ctx, source: str) -> None:
         return
     ident = store.pack.data["identity"]
     who = [ident["name"], *ident.get("variants", [])]
+    head = re.search(r"<title>([^<]+)", ctx.page.text)
+    about_maestro = bool(head) and sung_by({"singers": unescape(head.group(1))}, who)
     for s in ragas(ctx.page.text, Names(table)):
-        if s["singers"] and not sung_by(s, who):
+        # A line that names no singer counts only in a post about the maestro ("Classical songs of Rafi").
+        if not sung_by(s, who) if s["singers"] else not about_maestro:
             continue
         units, _why = place(store, {"title": s["film"], "year": s["year"]}, s["title"])
         for unit in units:
