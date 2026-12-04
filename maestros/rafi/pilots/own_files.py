@@ -33,7 +33,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from audio_gems import load_canon, norm, sim  # noqa: E402
-from gem_recordings import _non_original  # noqa: E402
+from gem_recordings import _non_original, _rip_site  # noqa: E402
 
 AUDIO = {".mp3", ".m4a", ".aac", ".flac", ".wav", ".ogg", ".opus", ".wma", ".aif", ".aiff", ".alac"}
 FIELDS = ["file", "tag_title", "album", "artist", "status", "unit", "unit_title", "film", "year", "sim",
@@ -56,6 +56,23 @@ def _tags(path: Path) -> dict:
     return t
 
 
+def _all_tags(path: Path) -> str:
+    """Every text tag of the file (comments, URL frames, encoder notes too), for the rip-site check."""
+    try:
+        import mutagen
+
+        f = mutagen.File(path)
+        if not f or not f.tags:
+            return ""
+        vals = []
+        for v in f.tags.values():
+            for x in (getattr(v, "text", None) or [getattr(v, "url", None) or v]):
+                vals.append(str(x))
+        return " ".join(vals)[:20000]
+    except Exception:  # noqa: BLE001
+        return ""
+
+
 def match(args):
     units, containers, _ = load_canon(args.canon)
     gems = set()
@@ -76,6 +93,10 @@ def match(args):
         t = _tags(p)
         rel = str(p.relative_to(root))
         row = {"file": rel, "tag_title": t["title"], "album": t["album"], "artist": t["artist"]}
+        rip = _rip_site(f"{rel} {_all_tags(p)}".lower())
+        if rip:  # a file a piracy download site tagged (title, comment, URL frames) is a rip, not owned media
+            rows.append({**row, "status": "skip", "note": f"rip-site tag ({rip})"})
+            continue
         bad = _non_original(f"{t['title']} {t['album']} {p.name}".lower()) or _reissue(f"{t['album']} {rel}".lower())
         if bad:
             rows.append({**row, "status": "skip", "note": f"not the original record ({bad})"})
