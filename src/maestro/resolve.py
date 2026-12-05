@@ -159,7 +159,12 @@ class Normaliser:
 # ---- groups and review queue ---------------------------------------------------
 
 class Groups:
-    """Union-find over active same_as claims, so merged records count once."""
+    """Union-find over active same_as claims, so merged records count once.
+
+    A group's root is the record that stands for it everywhere (canon unit ids, snapshot ids, gem
+    tags), so it must not depend on the order claims come back in: it is the group's lowest id among
+    records not merged away (a canon unit is never merged away), else its lowest id.
+    """
 
     def __init__(self, store: Store):
         self.parent: dict[int, int] = {}
@@ -167,9 +172,11 @@ class Groups:
         # Sources whose ids do not mean distinct things (MusicBrainz keeps a recording per release
         # version): two of their records may still be one unit.
         self.loose = {s["id"] for s in store.pack.data.get("sources", []) if s.get("distinct_ids") is False}
-        for r in store.conn.execute(
+        rows = store.conn.execute(
             "SELECT entity_id, ref_entity_id FROM claim WHERE field = 'same_as' AND status = 'active'"
-        ).fetchall():
+        ).fetchall()
+        self.away: set[int] = {r["entity_id"] for r in rows}
+        for r in rows:
             self.union(r["ref_entity_id"], r["entity_id"])
 
     def find(self, x: int) -> int:
@@ -181,8 +188,13 @@ class Groups:
         return root
 
     def union(self, keep: int, other: int) -> None:
+        """Record that `other` is merged into `keep`. The joined group's root is its best record
+        (see the class note), whichever order the merges arrive in."""
+        self.away.add(other)
         a, b = self.find(keep), self.find(other)
         if a != b:
+            if (a in self.away, a) > (b in self.away, b):
+                a, b = b, a
             self.parent[b] = a
             if b in self.src:
                 self.src.setdefault(a, set()).update(self.src.pop(b))
