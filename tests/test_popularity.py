@@ -478,3 +478,40 @@ def test_maestro_name_is_not_a_song(store_for):
     record_mention(ctx(s), "lastfm", "lastfm", f"{name} - Jinhen Naaz Hai Hind Par", strength=50, note="50 listeners")
     u = score_canon(s)["units"]
     assert u[hit].signals.get("lastfm") == 50 and not u[talk].signals.get("lastfm")
+
+
+def test_short_and_partial_stream_titles():
+    from maestro.popularity import mention_titles, words_within
+    # A label's catalogue note names the film.
+    assert mention_titles("Angh Se Achhi Hai (Language: Hindi; Film: Chorni; Film Artists: Jeetendra", None)[0] \
+        == ("Angh Se Achhi Hai", "Chorni")
+    # 'Film - Title' and 'Title - Other line - Remix'.
+    readings = mention_titles("Bandini - O Jogi Jab Se Tu Aaya", None)
+    assert ("O Jogi Jab Se Tu Aaya", "Bandini") in readings
+    # One of the unit's words left out; the first two words must agree.
+    assert words_within("ye dil tum bin lagta nahin", "ye dil tum bin kahin lagta nahin ham kya karen")
+    assert not words_within("ye dil tum bin lagta nahin", "ye dil tum bin kahin aur lagta nahin")
+    assert not words_within("dil tum bin lagta nahin", "ye dil tum bin lagta nahin ham kya karen")
+    assert mention_titles("Dil Ka Diya Jalake Gaya Yeh Koi - Commentary", None)[0] == ("Dil Ka Diya Jalake Gaya Yeh Koi", None)
+
+
+def test_short_titles_and_scraps(store_for):
+    s = store_for("rafi")
+    hit, side, plain, f = _canon(s)
+    other = person(s, "hfgk_online", "3", "Another")
+    rasik = song(s, "hfgk_online", "104", "Rasik Balama Hae Dil Kyon Lagaya Tose", f, other)
+    hanson = song(s, "hfgk_online", "105", "Do Hanson Ka Joda Bichhad Gayo Re Gajab Bhayo Ram", f, other)
+    aaaa = song(s, "hfgk_online", "106", "A A A A Sajan Sang Kahe Neha Lagae", None, other)
+    c = ctx(s)
+    lf = lambda title, n: record_mention(c, "lastfm", "lastfm", title, strength=n, note=f"{n} Last.fm listeners")
+    lf("Rasik Balma", 30)  # shorter than an opening line, alike enough
+    lf("Do Hanso Ka Joda Bichhad Gayo Re", 20)  # 'Hanso' and 'Hanson' open alike
+    lf("Jinhen Naaz Hai Hind Par Vo - AA", 10)  # a scrap ('AA') names no song
+    lf("Hum Aapki Aankhon Mein Dil Ko Basa Den", 7)  # one word of the unit left out
+    name = s.pack.data["identity"]["name"]
+    lf(f"Rasik Balma - {name[:-3]}", 3)  # the maestro's name cut short is not a song
+    lf("Rasik Balma - www.Songs.pk", 2)  # a short title is no scrap once the site is cut away
+    u = score_canon(s)["units"]
+    assert sum(e.strength for e in u[rasik].evidence if e.signal == "lastfm") == 35 and u[hanson].signals.get("lastfm") == 20
+    assert u[hit].signals.get("lastfm") == 10 and not u[aaaa].signals.get("lastfm")
+    assert u[side].signals.get("lastfm") == 7
