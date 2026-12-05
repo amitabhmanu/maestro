@@ -660,3 +660,28 @@ def test_an_empty_shown_as_drops_the_credit(store_for):
     assert not s.conn.execute("SELECT 1 FROM claim WHERE entity_id = %s AND field = 'credit_unlinked' AND status = 'active'",
                               (a,)).fetchone()
 
+
+
+def test_a_group_is_always_rooted_at_its_canon_unit(store_for):
+    # Merges can chain through records that are themselves merged away ("x is y", "y is k"). Read
+    # in any order, the group must stand under its canon unit k, or the song drops out of the canon.
+    from maestro.completeness import load_units
+    from maestro.resolve import Groups
+
+    s = store_for("rafi")
+    k = song(s, "hfgk_online", "801", "Ai Malik Tere Bande Hum")
+    x = song(s, "atulsongaday", "802", "Aye Maalik Tere Bande Hum")
+    y = song(s, "musicbrainz", "803", "Ae Malik Tere Bande Ham")
+    s.merge_entities(k, x, "test")
+    s.merge_entities(y, x, "test")
+    s.merge_entities(k, y, "test")
+    g = Groups(s)
+    assert g.find(x) == g.find(y) == g.find(k) == k
+    assert k in load_units(s, g)
+    # Two canon units joined through a third record: the lower id stands for both.
+    a = song(s, "hfgk_online", "811", "Ajanabee Kaun Ho Tum")
+    b = song(s, "hfgk_online", "812", "Ajnabi Kaun Ho Tum")
+    c = song(s, "atulsongaday", "813", "Ajnabi Kaun Ho Tum")
+    s.merge_entities(b, c, "test")
+    s.merge_entities(a, c, "test")
+    assert Groups(s).find(b) == Groups(s).find(c) == min(a, b)
