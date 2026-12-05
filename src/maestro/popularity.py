@@ -279,8 +279,12 @@ class MentionMatcher:
     matching container and its opening line must match; otherwise the whole title must match. Of
     several recordings of one title, the one made in or closest before the mention's year wins."""
 
-    def __init__(self, scored: dict[int, Scored], norm: Normaliser, ctitles: dict[int, set[str]]):
+    def __init__(self, scored: dict[int, Scored], norm: Normaliser, ctitles: dict[int, set[str]],
+                 maestro_names: list[str] | tuple[str, ...] = ()):
         self.scored, self.norm = scored, norm
+        # The maestro's own name is never a song title: "Lata Mangeshkar - Suno Sajna" must not read
+        # "Lata Mangeshkar" as the song (it opens "Lata Mangeshkar Speaks ..." in her canon).
+        self.names = {k for n in maestro_names for k in _keys(norm, n)}
         self.ukeys = {uid: sorted({k for t in s.titles for k in _keys(norm, t)}) for uid, s in scored.items()}
         self.ckeys = {cid: {norm.container(t) for t in ts} - {""} for cid, ts in ctitles.items()}
         self._cmatch: dict[tuple[int, str], bool] = {}
@@ -297,6 +301,23 @@ class MentionMatcher:
             for k in {skeleton(k)[:4] for k in ks}:
                 if len(k) == 4:
                     self.by_opening[k].append(uid)
+
+    def _readings(self, m: dict[str, Any]) -> list[tuple[str, str | None]]:
+        """`mention_titles`, without readings that take the maestro's name for the song: in
+        "Maestro - Song" the tail is the song."""
+        out = []
+        for title, container in mention_titles(m["title"], m.get("container")):
+            if self._is_maestro(title):
+                if not container or self._is_maestro(container):
+                    continue
+                title, container = container, None
+            if (title, container) not in out:
+                out.append((title, container))
+        return out
+
+    def _is_maestro(self, title: str) -> bool:
+        """A reading that is the maestro's name, or opens with it ("Lata Mangeshkar - ..." split wrongly)."""
+        return any(k == n or k.startswith(n + " ") for k in _keys(self.norm, title) for n in self.names)
 
     def _container_units(self, ckey: str) -> list[int]:
         if ckey not in self._cunits:
@@ -316,7 +337,7 @@ class MentionMatcher:
     def match(self, m: dict[str, Any]) -> int | None:
         """The unit a mention names: its title as given, then the readings `mention_titles` finds, and
         last the opening line alone (no film named, no whole title alike)."""
-        for title, container in mention_titles(m["title"], m.get("container")):
+        for title, container in self._readings(m):
             uid = self._match({**m, "title": title, "container": container})
             if uid is None and container:
                 uid = self._match({**m, "title": title, "container": None})
@@ -326,7 +347,7 @@ class MentionMatcher:
 
     def _match_opening(self, m: dict[str, Any]) -> int | None:
         best: dict[int, float] = {}
-        for title, _c in mention_titles(m["title"], m.get("container")):
+        for title, _c in self._readings(m):
             for a in _keys(self.norm, title):
                 if len(_squash(a.replace(" ", ""))) < OPENING_ALONE_LETTERS:
                     continue
@@ -590,7 +611,9 @@ def score_canon(store: Store, include_private: bool = False) -> dict[str, Any]:
             if sig in sc.unit.sources:
                 add(uid, Evidence(sig, 1, f"listed by {sig}", sig, cap=PRESENCE_CAP, framing="listed"))
 
-    matcher = MentionMatcher(scored, norm, _container_titles(store, groups))
+    ident = pack.data.get("identity") or {}
+    matcher = MentionMatcher(scored, norm, _container_titles(store, groups),
+                             [ident.get("name") or "", *(ident.get("variants") or [])])
     unmatched = []
     ignored: dict[str, int] = defaultdict(int)
     for m in _mentions(store, include_private):
