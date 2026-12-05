@@ -549,6 +549,81 @@ def _z(M):
 
 # ---------------------------------------------------------------- synthetic self-test
 
+def _align_row(job):
+    a, seqs, idx = job
+    return a, [align_score(seqs[a], seqs[b]) if b > a else 0.0 for b in idx]
+
+
+def discover(args):
+    """All-against-all search for tune pairs nobody listed: every track in the features is
+    compared with every other (chroma and melody alignment, hub-corrected), and pairs that stand
+    out for either signal are written to ``candidates.csv``. Pairs whose titles are alike
+    (versions of one song) are marked ``same_title`` rather than dropped. Rows already computed
+    are cached in ``align_cache.npz``, so an interrupted run resumes."""
+    from concurrent.futures import ProcessPoolExecutor
+
+    out = Path(args.out)
+    tracks = {t["id"]: t for t in load_tracks(args.tracks)}
+    F = dict(np.load(out / "features.npz", allow_pickle=True))
+    ids = [i for i in tracks if f"{i}|chroma" in F]
+    n = len(ids)
+    cache_p = out / "align_cache.npz"
+    S, done = {}, np.zeros(n, bool)
+    if cache_p.exists():
+        c = np.load(cache_p, allow_pickle=True)
+        if list(c["ids"]) == ids:
+            S = {k: c[k] for k in ("chroma", "melody")}
+            done = c["done"]
+    for name in ("chroma", "melody"):
+        S.setdefault(name, np.zeros((n, n)))
+    idx = list(range(n))
+    seqs = {name: [F[f"{i}|{name}"] for i in ids] for name in ("chroma", "melody")}
+    todo = [a for a in range(n) if not done[a]]
+    print(f"{n} tracks, {len(todo)} rows to align", file=sys.stderr)
+    t0 = time.time()
+    with ProcessPoolExecutor(max_workers=args.workers) as pool:
+        for k0 in range(0, len(todo), 10):
+            batch = todo[k0:k0 + 10]
+            for name in ("chroma", "melody"):
+                for a, row in pool.map(_align_row, [(a, seqs[name], idx) for a in batch]):
+                    S[name][a, :] = row
+            done[batch] = True
+            np.savez_compressed(cache_p, ids=np.array(ids), done=done, **S)
+            k = k0 + len(batch)
+            rate = (time.time() - t0) / k
+            print(f"row {k}/{len(todo)}, ~{rate * (len(todo) - k) / 60:.0f} min left", file=sys.stderr)
+    full = {name: S[name] + S[name].T for name in S}
+    hub = {name: _csls(full[name]) for name in full}
+    z = {name: _z(hub[name]) for name in hub}
+    rows = []
+    order = {name: np.argsort(-hub[name], axis=1) for name in hub}
+    for a in range(n):
+        for b in range(a + 1, n):
+            zc, zm = float(z["chroma"][a, b]), float(z["melody"][a, b])
+            if max(zc, zm) < args.min_z:
+                continue
+            ta, tb = tracks[ids[a]], tracks[ids[b]]
+            rank_ab = {name: int(np.where(order[name][a] == b)[0][0]) + 1 for name in hub}
+            rank_ba = {name: int(np.where(order[name][b] == a)[0][0]) + 1 for name in hub}
+            rows.append({
+                "a": ids[a], "a_title": ta["title"], "a_artist": ta.get("artist", ""),
+                "b": ids[b], "b_title": tb["title"], "b_artist": tb.get("artist", ""),
+                "z_chords": round(zc, 2), "z_tune": round(zm, 2),
+                "rank_chords": max(rank_ab["chroma"], rank_ba["chroma"]),
+                "rank_tune": max(rank_ab["melody"], rank_ba["melody"]),
+                "signal": "both" if min(zc, zm) >= args.min_z else ("chords" if zc >= zm else "tune"),
+                "same_title": sim(ta["title"], tb["title"]) >= 0.6,
+            })
+    rows.sort(key=lambda r: -max(r["z_chords"], r["z_tune"]))
+    with open(out / "candidates.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]) if rows else ["a"])
+        w.writeheader()
+        w.writerows(rows)
+    np.savez_compressed(out / "discover_similarity.npz", ids=np.array(ids), **{f"{k}_hub": v for k, v in hub.items()})
+    print(f"{len(rows)} candidate pairs (z >= {args.min_z}); "
+          f"{sum(not r['same_title'] for r in rows)} with different titles", file=sys.stderr)
+
+
 def selftest(_args):
     """A tune, its copy (other key, tempo, timbre, added chords), and unrelated tunes."""
     rng = np.random.default_rng(1)
@@ -610,9 +685,14 @@ def main():
     ar.add_argument("--gap", type=float, default=1.0)
     ar.add_argument("--min-match", type=float, default=0.6)
     ar.add_argument("--refresh", action="store_true")
+    d = sub.add_parser("discover", help="all-against-all search for unlisted tune pairs")
+    d.add_argument("tracks")
+    d.add_argument("--out", required=True)
+    d.add_argument("--min-z", type=float, default=3.0, help="keep pairs this many SDs above the mean (either signal)")
+    d.add_argument("--workers", type=int, default=1)
     sub.add_parser("selftest")
     a = p.parse_args()
-    {"fetch": fetch, "local": local, "archive": archive, "rank": rank, "selftest": selftest}[a.cmd](a)
+    {"fetch": fetch, "local": local, "archive": archive, "rank": rank, "discover": discover, "selftest": selftest}[a.cmd](a)
 
 
 if __name__ == "__main__":
