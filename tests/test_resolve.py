@@ -694,3 +694,39 @@ def test_a_group_is_always_rooted_at_its_canon_unit(store_for):
     s.merge_entities(n, v, "test")
     g = Groups(s)
     assert n < u and g.find(n) == g.find(v) == u and u in load_units(s, g)
+
+
+def test_a_later_release_joins_the_film_whose_songs_it_holds(store_for):
+    # MusicBrainz dates a film's soundtrack by a later release (its "Chori Chori" is 1975), before
+    # the pack's reissues_after. The release's songs pick the film: the 1956 one, not a namesake.
+    s = store_for("rafi")
+    old = film(s, "hfgk_online", "900", "Chori Chori", 1956)
+    remake = film(s, "hfgk_online", "901", "Chori Chori", 1973)
+    rel = film(s, "musicbrainz", "release-group:cc", "Chori Chori", 1975)
+    song(s, "hfgk_online", "910", "Ye Rat Bhigi-Bhigi, Ye Mast Fizaen", old)
+    song(s, "hfgk_online", "911", "Panchhi Banun Udati Phirun Mast Gagan Men", old)
+    song(s, "hfgk_online", "912", "Rasik Balama, Hae Dil Kyon Lagaya", old)
+    song(s, "hfgk_online", "913", "Chori Chori Koi Aaye Chupke Chupke", remake)
+    song(s, "musicbrainz", "r10", "Yeh Raat Bheegi Bheegi", rel)
+    song(s, "musicbrainz", "r11", "Panchhi Banoon Udti Phiroon", rel)
+    song(s, "musicbrainz", "r12", "Rasik Balma", rel)
+    resolve(s)
+    from maestro.resolve import Groups
+
+    g = Groups(s)
+    assert g.find(rel) == g.find(old) != g.find(remake)
+    assert s.coverage_report()["tiers"]["A"]["observed"] == 4
+
+
+def test_a_release_databases_short_title_opens_the_films_song(store_for):
+    s = store_for("rafi")
+    f1 = film(s, "hfgk_online", "920", "Asha", 1957)
+    f2 = film(s, "musicbrainz", "release-group:a", "Asha", 1957)
+    h = song(s, "hfgk_online", "921", "Ruk Ja Rat, Thahar Ja Re Chanda, Bedard Rat Hai", f1)
+    song(s, "hfgk_online", "922", "Ina Mina Dika, Dai Dama Nika", f1)
+    m = song(s, "musicbrainz", "r20", "Ruk Ja Raat", f2)
+    resolve(s)
+    from maestro.resolve import Groups, short_title_similarity
+
+    assert Groups(s).find(m) == h
+    assert short_title_similarity("ruk ja raat", "ina mina dika dai dama nika") < 0.5
