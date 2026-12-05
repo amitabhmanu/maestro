@@ -460,7 +460,11 @@ def rank(args):
 
     n = len(ids)
     S = {"timbre": cos(timbre), "2dftm": cos(tf)}
+    prev = _saved_alignments(out, ids) if args.reuse else {}
     for name, seqs in (("chroma", chroma), ("melody", melody)):
+        if name in prev:
+            S[name] = prev[name]
+            continue
         M = np.zeros((n, n))
         for a in range(n):
             for b in range(n):
@@ -468,6 +472,11 @@ def rank(args):
                     M[a, b] = align_score(seqs[ids[a]], seqs[ids[b]])
         S[name] = (M + M.T) / 2  # symmetric
     S["chroma+melody"] = _z(S["chroma"]) + _z(S["melody"])
+    # Hub correction (CSLS, Lample et al. 2018): a track that scores high against everything (a
+    # drone-like pitch track, a dense chord loop) is pulled down by its own mean top-k similarity.
+    for name in ("chroma", "melody"):
+        S[f"{name} (hub-corrected)"] = _csls(S[name])
+    S["chroma+melody (hub-corrected)"] = _z(S["chroma (hub-corrected)"]) + _z(S["melody (hub-corrected)"])
 
     queries = [(i, j) for i in ids for j in ids if i != j and tracks[i]["role"] == "copy"
                and tracks[j]["role"] == "source" and tracks[i]["pair"] == tracks[j]["pair"]]
@@ -496,6 +505,30 @@ def rank(args):
     print(json.dumps(summary, indent=1))
     if missing:
         print("no features:", ", ".join(missing), file=sys.stderr)
+
+
+def _saved_alignments(out, ids):
+    """Chroma and melody alignment matrices from an earlier rank run over the same tracks."""
+    p = out / "similarity.npz"
+    if not p.exists():
+        return {}
+    z = np.load(p, allow_pickle=True)
+    old = list(z["ids"])
+    if set(ids) - set(old):
+        return {}
+    idx = [old.index(i) for i in ids]
+    return {k: z[k][np.ix_(idx, idx)] for k in ("chroma", "melody") if k in z.files}
+
+
+def _csls(M, k=10):
+    """Cross-domain similarity local scaling: 2*s(a,b) - r(a) - r(b), r = mean of the k best scores."""
+    X = M.copy()
+    np.fill_diagonal(X, -np.inf)
+    k = max(1, min(k, len(X) - 1))
+    r = np.sort(X, axis=1)[:, -k:].mean(1)
+    out = 2 * M - r[:, None] - r[None, :]
+    np.fill_diagonal(out, 0.0)
+    return out
 
 
 def _z(M):
@@ -554,6 +587,8 @@ def main():
     r = sub.add_parser("rank")
     r.add_argument("tracks")
     r.add_argument("--out", required=True)
+    r.add_argument("--reuse", action="store_true",
+                   help="reuse chroma/melody alignments from an earlier run's similarity.npz (minutes, not half an hour)")
     lo = sub.add_parser("local", help="analyse your own audio files named in the path column")
     lo.add_argument("tracks")
     lo.add_argument("--out", required=True)
