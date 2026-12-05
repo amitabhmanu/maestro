@@ -610,6 +610,7 @@ def resolve_containers(store: Store, norm: Normaliser, stats: ResolveStats) -> N
                 stats.merged["container"] += 1
 
     _match_reissues(store, groups, distinct, stats, recs)
+    _match_later_releases(store, norm, groups, distinct, stats, recs)
 
     by_year: dict[int, list[dict]] = defaultdict(list)
     for r in recs:
@@ -658,6 +659,94 @@ def _match_reissues(store: Store, groups: Groups, distinct: set, stats: ResolveS
             groups.union(a, b)
             dated_early.add(groups.find(a))
             stats.merged["container"] += 1
+
+
+RELEASE_SONGS_SHARE = 0.5  # of a later release's songs that must be the film's for the two to merge
+RELEASE_SHORT_LETTERS = 6  # a title this short may still vouch for a film ...
+RELEASE_SHORT_RATIO = 0.9  # ... when it opens one of the film's songs this closely
+
+
+def _match_later_releases(store, norm, groups, distinct, stats, recs) -> None:
+    """A release from a source whose ids do not mean distinct things (MusicBrainz) dated years after a
+    film of the same title is usually that film's soundtrack put out again (MusicBrainz's "Chori Chori"
+    of 1975 is the 1956 film's), even before the pack's `identity.reissues_after`. Its songs decide:
+    the release joins the earlier film of its title (squash key, or the same consonants spelt
+    closely) that shares the most of its songs, when at least half of them open like that film's
+    songs; with fewer, it goes to review. Short titles count too ("Aaja Ab To Aaja" opens "Aja Ab To
+    Aja, Meri Qismat Ke Kharidar"): the songs only vouch for the film here, they are not merged."""
+    if not groups.loose:
+        return
+    container_of = _containers_of_units(store)
+    units = {r["id"]: r["label"] for r in store.conn.execute(
+        "SELECT id, label FROM entity WHERE type = %s", (store.pack.unit,)).fetchall()}
+    songs: dict[int, list[str]] = defaultdict(list)
+    for u, c in container_of.items():
+        if u in units:
+            key = norm.title(units[u])
+            if key:
+                songs[groups.find(c)].append(key)
+    films: dict[str, set[int]] = defaultdict(set)
+    year_of: dict[int, int] = {}
+    label_of: dict[int, str] = {}
+    for r in recs:
+        if r["year"] is None or not r["squashed"]:
+            continue
+        g = groups.find(r["id"])
+        if set(groups.sources(g)) - groups.loose:
+            films[r["squashed"]].add(g)
+            if r.get("skeleton"):
+                films["~" + r["skeleton"]].add(g)
+            year_of[g] = min(year_of.get(g, r["year"]), r["year"])
+            label_of.setdefault(g, r["label"])
+
+    def opens_like(k: str, t: str) -> bool:
+        if title_similarity(k, t, CLEAR_TITLE_RATIO) >= CLEAR_TITLE_RATIO:
+            return True
+        sk, st = _squash(k.replace(" ", "")), _squash(t.replace(" ", ""))
+        return len(sk) >= RELEASE_SHORT_LETTERS and _prefix_similarity(sk, st, RELEASE_SHORT_RATIO) >= RELEASE_SHORT_RATIO
+
+    def shared(release: int, film: int) -> int:
+        theirs = songs.get(film, [])
+        return sum(1 for k in songs.get(release, []) if any(opens_like(k, t) for t in theirs))
+
+    done: set[int] = set()
+    for r in recs:
+        g = groups.find(r["id"])
+        if g in done or r["year"] is None or not r["squashed"] or set(groups.sources(g)) - groups.loose:
+            continue  # only releases no strict source lists, and each group once
+        done.add(g)
+        own = songs.get(g, [])
+        if not own:
+            continue
+        cands = set(films.get(r["squashed"], ()))
+        if r.get("skeleton"):
+            cands |= {f for f in films.get("~" + r["skeleton"], ())
+                      if any(close_spelling(r["squashed"], o["squashed"]) for o in recs
+                             if o["squashed"] and groups.find(o["id"]) == f)}
+        cands = {f for f in cands if f != g and year_of.get(f, r["year"]) < r["year"]
+                 and tuple(sorted((f, g))) not in distinct and groups.can_join(f, g)}
+        if not cands:
+            continue
+        hits = {f: shared(g, f) for f in cands}
+        matched = [f for f, n in hits.items() if n]
+        if not matched:
+            continue
+        # Two earlier records sharing its songs are one film held twice (HFGK's and Atul's), not a
+        # remake: a remake's songs are new. The release joins the one sharing the most.
+        film = max(matched, key=lambda f: (hits[f], -f))
+        if hits[film] >= max(1, RELEASE_SONGS_SHARE * len(own)):
+            a, b = sorted((film, g))
+            store.merge_entities(a, b, f"release {r['label']!r} dated {r['year']}: {hits[film]} of its "
+                                       f"{len(own)} songs are the {year_of[film]} film's")
+            groups.union(a, b)
+            stats.merged["container"] += 1
+            continue
+        for f in matched:
+            a, b = sorted((f, g))
+            if queue_review(store, "container_near_title", [a, b],
+                            {"labels": [label_of[f], r["label"]], "years": [year_of[f], r["year"]],
+                             "shared_songs": hits[f], "songs": len(own)}, priority=2):
+                stats.queued["container"] += 1
 
 
 _SQUASH = [("oo", "u"), ("ee", "i"), ("q", "k"), ("w", "v"), ("ph", "f"), ("aye", "ae"), ("ay", "ai"),
@@ -753,6 +842,22 @@ def title_similarity(a: str, b: str, floor: float = 0.0) -> float:
             if best >= 0.999:
                 return best
     return best
+
+
+SHORT_TITLE_LETTERS = 6  # a release database's short title ("O Sunta Ja", "Ruk Ja Raat") ...
+
+
+def short_title_similarity(a: str, b: str) -> float:
+    """How closely the shorter of two titles opens the longer, for titles under MIN_TITLE_LETTERS
+    that `title_similarity` does not compare. A release database often keeps only a song's first
+    words ("Ruk Ja Raat" for "Ruk Ja Rat, Thahar Ja Re Chanda"); callers use it only when one record
+    comes from such a source."""
+    sa, sb = _squash(a.replace(" ", "")), _squash(b.replace(" ", ""))
+    if len(sa) > len(sb):
+        sa, sb = sb, sa
+    if len(sa) < SHORT_TITLE_LETTERS or len(sa) >= MIN_TITLE_LETTERS:
+        return 0.0
+    return _prefix_similarity(sa, sb)
 
 
 def catalogue_key(number: str) -> str | None:
@@ -1192,6 +1297,8 @@ def _match_titles(store, groups, distinct, stats, entries, context) -> None:
             if a == b or (set(ra["sources"]) & set(rb["sources"])) - groups.loose:
                 continue  # one source listing two titles in a context means two units
             sim = title_similarity(ka, kb, REVIEW_TITLE_RATIO)
+            if sim < REVIEW_TITLE_RATIO and (set(ra["sources"]) | set(rb["sources"])) & groups.loose:
+                sim = short_title_similarity(ka, kb)
             pair = (min(a, b), max(a, b))
             if sim >= REVIEW_TITLE_RATIO and sim > scores.get(pair, (0.0,))[0]:
                 scores[pair] = (sim, ka, kb, ra, rb)
