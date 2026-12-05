@@ -162,8 +162,10 @@ class Groups:
     """Union-find over active same_as claims, so merged records count once.
 
     A group's root is the record that stands for it everywhere (canon unit ids, snapshot ids, gem
-    tags), so it must not depend on the order claims come back in: it is the group's lowest id among
-    records not merged away (a canon unit is never merged away), else its lowest id.
+    tags), so it must not depend on the order claims come back in. It is the group's canon unit: a
+    record not merged away that credits the maestro in an in-scope role, the lowest id if several
+    (two canon units joined through a third record). A group without one is rooted at its lowest id
+    not merged away, else its lowest id.
     """
 
     def __init__(self, store: Store):
@@ -176,8 +178,19 @@ class Groups:
             "SELECT entity_id, ref_entity_id FROM claim WHERE field = 'same_as' AND status = 'active'"
         ).fetchall()
         self.away: set[int] = {r["entity_id"] for r in rows}
+        self.credited: set[int] | None = None  # None: every record may stand for its group (registers)
+        if not store.is_register:
+            # Read the maestro without creating it (Store.maestro_entity would write).
+            self.credited = {r["entity_id"] for r in store.conn.execute(
+                """SELECT DISTINCT c.entity_id FROM claim c
+                   JOIN claim m ON m.entity_id = c.ref_entity_id AND m.field = 'is_maestro' AND m.status = 'active'
+                   WHERE c.field = 'credit' AND c.status = 'active' AND c.value ->> 'role' = ANY(%s)""",
+                (store.pack.data["roles"]["in_scope"],)).fetchall()}
         for r in rows:
             self.union(r["ref_entity_id"], r["entity_id"])
+
+    def _rank(self, x: int) -> tuple[bool, bool, int]:
+        return (x in self.away, self.credited is not None and x not in self.credited, x)
 
     def find(self, x: int) -> int:
         root = x
@@ -193,7 +206,7 @@ class Groups:
         self.away.add(other)
         a, b = self.find(keep), self.find(other)
         if a != b:
-            if (a in self.away, a) > (b in self.away, b):
+            if self._rank(a) > self._rank(b):
                 a, b = b, a
             self.parent[b] = a
             if b in self.src:
