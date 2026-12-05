@@ -350,7 +350,10 @@ def analyse_signal(y, sr) -> dict:
     sync = lambda X: librosa.util.sync(X, beats, aggregate=np.median) if len(beats) > 4 else X[:, ::20]  # noqa: E731
     return {
         "chroma": sync(chroma[:, :n]).astype(np.float32),
-        "melody": sync(mel).astype(np.float32),
+        # Melody: share of each beat's frames on each pitch class (mean, not median: a median of
+        # one-hot frames is empty for most beats, and empty beats matched every other song).
+        "melody": (librosa.util.sync(mel, beats, aggregate=np.mean) if len(beats) > 4
+                   else mel[:, ::20]).astype(np.float32),
         "timbre": np.concatenate([mfcc.mean(1), mfcc.std(1)]).astype(np.float32),
         "tempo": np.array([float(np.atleast_1d(tempo)[0])], dtype=np.float32),
         "voiced": np.array([float(ok.mean())], dtype=np.float32),
@@ -412,8 +415,16 @@ except ImportError:  # pragma: no cover
     _qmax = _qmax_py
 
 
+def voiced_only(X):
+    """Drop beats with no pitch (silence, unvoiced or instrumental beats): an empty beat has no
+    direction, and in the recurrence plot it matched every beat of every other song."""
+    keep = X.sum(0) > 1e-6
+    return X[:, keep]
+
+
 def align_score(a, b, kappa=0.1, m=3, keys=2):
     """Qmax local-alignment score of sequences a and b over the best transpositions and 1x/2x tempo."""
+    a, b = voiced_only(a), voiced_only(b)
     if a.shape[1] < m + 4 or b.shape[1] < m + 4:
         return 0.0
     ga = a.mean(1)
@@ -426,7 +437,7 @@ def align_score(a, b, kappa=0.1, m=3, keys=2):
             D = 1.0 - Ea.T @ Eb / m
             ta = np.quantile(D, kappa, axis=1, keepdims=True)
             tb = np.quantile(D, kappa, axis=0, keepdims=True)
-            R = (D <= ta) & (D <= tb)
+            R = (D <= ta) & (D <= tb) & (D < 1.0 - 1e-6)  # orthogonal beats never count as alike
             best = max(best, _qmax(R) / np.sqrt(min(R.shape)))
     return best
 
