@@ -685,3 +685,12 @@ def test_a_group_is_always_rooted_at_its_canon_unit(store_for):
     s.merge_entities(b, c, "test")
     s.merge_entities(a, c, "test")
     assert Groups(s).find(b) == Groups(s).find(c) == min(a, b)
+    # A record that does not credit the maestro (another singer's listing of the film's song) never
+    # stands for the group, even with the lowest id.
+    n = song(s, "hfgk_online", "821", "Mujhe Gale Se Laga Lo", rafi=False)
+    u = song(s, "hfgk_online", "822", "Mujhe Gale Se Laga Lo, Bahut Udas Hoon")
+    v = song(s, "atulsongaday", "823", "Mujhe Gale Se Laga Lo")
+    s.merge_entities(u, v, "test")
+    s.merge_entities(n, v, "test")
+    g = Groups(s)
+    assert n < u and g.find(n) == g.find(v) == u and u in load_units(s, g)
