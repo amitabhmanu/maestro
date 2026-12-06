@@ -1,1 +1,300 @@
-{"maestros":[{"slug":"eddy-arnold","name":"Eddy Arnold","unit":"recording","units":1130,"file":"canon/eddy-arnold.json","generated_at":"2026-11-19T05:53:42+00:00","wikidata":"Q721943","active":[1944,2008],"roles":["singer"]},{"slug":"jean-wiener","name":"Jean Wiener","unit":"work","units":205,"file":"canon/jean-wiener.json","generated_at":"2026-11-19T05:53:43+00:00","wikidata":"Q553384","active":[1920,1982],"roles":["composer"]},{"slug":"rafi","name":"Mohammed Rafi","unit":"song","units":4770,"file":"canon/rafi.json","generated_at":"2026-12-06T05:00:44+00:00","wikidata":"Q156815","active":[1941,1980],"roles":["singer"],"words":"canon/words/rafi.json"},{"slug":"lata","name":"Lata Mangeshkar","unit":"song","units":6500,"file":"canon/lata.json","generated_at":"2026-12-06T06:39:19+00:00","wikidata":"Q156347","active":[1942,2019],"roles":["singer"],"words":"canon/words/lata.json"},{"slug":"jagjit-kaur","name":"Jagjit Kaur","unit":"song","units":33,"file":"canon/jagjit-kaur.json","generated_at":"2026-12-03T16:08:26+00:00","wikidata":"Q27656974","active":[1951,1984],"roles":["singer"],"draft":true},{"slug":"makhdoom","name":"Makhdoom Mohiuddin","unit":"song","units":9,"file":"canon/makhdoom.json","generated_at":"2026-12-03T16:07:41+00:00","wikidata":"Q3764772","active":[1960,1983],"roles":["lyricist"],"draft":true},{"slug":"sajjad-hussain","name":"Sajjad Hussain","unit":"song","units":110,"file":"canon/sajjad-hussain.json","generated_at":"2026-12-03T16:07:40+00:00","wikidata":"Q7402678","active":[1944,1977],"roles":["composer"],"draft":true}],"registers":[{"slug":"hindi-films","name":"Hindi cinema","films":13576,"file":"canon/films/hindi-films.json","generated_at":"2026-11-19T13:01:22+00:00"}]}
+{
+ "maestros": [
+  {
+   "slug": "asha",
+   "name": "Asha Bhosle",
+   "unit": "song",
+   "units": 8978,
+   "file": "canon/asha.json",
+   "generated_at": "2026-12-06T10:31:04+00:00",
+   "wikidata": "Q38393",
+   "active": [
+    1943,
+    2025
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "eddy-arnold",
+   "name": "Eddy Arnold",
+   "unit": "recording",
+   "units": 1130,
+   "file": "canon/eddy-arnold.json",
+   "generated_at": "2026-11-19T05:53:42+00:00",
+   "wikidata": "Q721943",
+   "active": [
+    1944,
+    2008
+   ],
+   "roles": [
+    "singer"
+   ]
+  },
+  {
+   "slug": "geeta-dutt",
+   "name": "Geeta Dutt",
+   "unit": "song",
+   "units": 1584,
+   "file": "canon/geeta-dutt.json",
+   "generated_at": "2026-12-06T10:31:37+00:00",
+   "wikidata": "Q470416",
+   "active": [
+    1946,
+    1971
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "hemant",
+   "name": "Hemant Kumar",
+   "unit": "song",
+   "units": 364,
+   "file": "canon/hemant.json",
+   "generated_at": "2026-12-06T10:32:50+00:00",
+   "wikidata": "Q2732205",
+   "active": [
+    1942,
+    1989
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "jagjit-kaur",
+   "name": "Jagjit Kaur",
+   "unit": "song",
+   "units": 33,
+   "file": "canon/jagjit-kaur.json",
+   "generated_at": "2026-12-03T16:08:26+00:00",
+   "wikidata": "Q27656974",
+   "active": [
+    1951,
+    1984
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "jean-wiener",
+   "name": "Jean Wiener",
+   "unit": "work",
+   "units": 205,
+   "file": "canon/jean-wiener.json",
+   "generated_at": "2026-11-19T05:53:43+00:00",
+   "wikidata": "Q553384",
+   "active": [
+    1920,
+    1982
+   ],
+   "roles": [
+    "composer"
+   ]
+  },
+  {
+   "slug": "kishore",
+   "name": "Kishore Kumar",
+   "unit": "song",
+   "units": 3223,
+   "file": "canon/kishore.json",
+   "generated_at": "2026-12-06T10:31:27+00:00",
+   "wikidata": "Q471542",
+   "active": [
+    1946,
+    1987
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "lata",
+   "name": "Lata Mangeshkar",
+   "unit": "song",
+   "units": 6500,
+   "file": "canon/lata.json",
+   "generated_at": "2026-12-06T06:39:19+00:00",
+   "wikidata": "Q156347",
+   "active": [
+    1942,
+    2019
+   ],
+   "roles": [
+    "singer"
+   ],
+   "words": "canon/words/lata.json"
+  },
+  {
+   "slug": "mahendra-kapoor",
+   "name": "Mahendra Kapoor",
+   "unit": "song",
+   "units": 1631,
+   "file": "canon/mahendra-kapoor.json",
+   "generated_at": "2026-12-06T10:32:10+00:00",
+   "wikidata": "Q2737017",
+   "active": [
+    1953,
+    2008
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "makhdoom",
+   "name": "Makhdoom Mohiuddin",
+   "unit": "song",
+   "units": 9,
+   "file": "canon/makhdoom.json",
+   "generated_at": "2026-12-03T16:07:41+00:00",
+   "wikidata": "Q3764772",
+   "active": [
+    1960,
+    1983
+   ],
+   "roles": [
+    "lyricist"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "manna-dey",
+   "name": "Manna Dey",
+   "unit": "song",
+   "units": 1663,
+   "file": "canon/manna-dey.json",
+   "generated_at": "2026-12-06T10:31:59+00:00",
+   "wikidata": "Q156310",
+   "active": [
+    1942,
+    2006
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "rafi",
+   "name": "Mohammed Rafi",
+   "unit": "song",
+   "units": 4770,
+   "file": "canon/rafi.json",
+   "generated_at": "2026-12-06T05:00:44+00:00",
+   "wikidata": "Q156815",
+   "active": [
+    1941,
+    1980
+   ],
+   "roles": [
+    "singer"
+   ],
+   "words": "canon/words/rafi.json"
+  },
+  {
+   "slug": "mukesh",
+   "name": "Mukesh",
+   "unit": "song",
+   "units": 1119,
+   "file": "canon/mukesh.json",
+   "generated_at": "2026-12-06T10:32:24+00:00",
+   "wikidata": "Q2367593",
+   "active": [
+    1941,
+    1976
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "sajjad-hussain",
+   "name": "Sajjad Hussain",
+   "unit": "song",
+   "units": 110,
+   "file": "canon/sajjad-hussain.json",
+   "generated_at": "2026-12-03T16:07:40+00:00",
+   "wikidata": "Q7402678",
+   "active": [
+    1944,
+    1977
+   ],
+   "roles": [
+    "composer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "shamshad",
+   "name": "Shamshad Begum",
+   "unit": "song",
+   "units": 1322,
+   "file": "canon/shamshad.json",
+   "generated_at": "2026-12-06T10:31:47+00:00",
+   "wikidata": "Q3764762",
+   "active": [
+    1941,
+    1981
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "suman",
+   "name": "Suman Kalyanpur",
+   "unit": "song",
+   "units": 1013,
+   "file": "canon/suman.json",
+   "generated_at": "2026-12-06T10:32:36+00:00",
+   "wikidata": "Q3630686",
+   "active": [
+    1954,
+    1988
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "talat",
+   "name": "Talat Mahmood",
+   "unit": "song",
+   "units": 528,
+   "file": "canon/talat.json",
+   "generated_at": "2026-12-06T10:32:43+00:00",
+   "wikidata": "Q3595869",
+   "active": [
+    1945,
+    1986
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  }
+ ],
+ "registers": [
+  {
+   "slug": "hindi-films",
+   "name": "Hindi cinema",
+   "films": 13576,
+   "file": "canon/films/hindi-films.json",
+   "generated_at": "2026-11-19T13:01:22+00:00"
+  }
+ ]
+}
