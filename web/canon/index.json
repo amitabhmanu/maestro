@@ -4,9 +4,9 @@
    "slug": "asha",
    "name": "Asha Bhosle",
    "unit": "song",
-   "units": 8847,
+   "units": 8846,
    "file": "canon/asha.json",
-   "generated_at": "2026-12-10T18:12:24+00:00",
+   "generated_at": "2026-12-10T23:26:33+00:00",
    "wikidata": "Q38393",
    "active": [
     1943,
@@ -101,9 +101,9 @@
    "slug": "kishore",
    "name": "Kishore Kumar",
    "unit": "song",
-   "units": 3061,
+   "units": 3056,
    "file": "canon/kishore.json",
-   "generated_at": "2026-12-10T18:12:37+00:00",
+   "generated_at": "2026-12-10T23:26:45+00:00",
    "wikidata": "Q471542",
    "active": [
     1946,
