@@ -1,0 +1,4199 @@
+{
+"answers": [
+{
+"items": [
+120,
+121
+],
+"groups": [
+[
+2191,
+3737
+],
+[
+5022
+]
+],
+"note": "singers_round1 carried over: same question answered for another singer"
+},
+{
+"items": [
+122
+],
+"groups": [
+[
+2397,
+2764
+]
+],
+"note": "singers_round1 carried over: same question answered for another singer"
+},
+{
+"items": [
+130
+],
+"groups": [
+[
+4773,
+4853
+]
+],
+"note": "singers_round1 carried over: same question answered for another singer"
+},
+{
+"items": [
+759
+],
+"groups": [
+[
+14,
+9647
+]
+],
+"note": "singers_round1 carried over: your answers: all container_near_title merged"
+},
+{
+"items": [
+760
+],
+"groups": [
+[
+67,
+10445
+]
+],
+"note": "singers_round1 carried over: your answers: all container_near_title merged"
+},
+{
+"items": [
+761
+],
+"groups": [
+[
+106,
+11803
+]
+],
+"note": "singers_round1 carried over: your answers: all container_near_title merged"
+},
+{
+"items": [
+762
+],
+"groups": [
+[
+139,
+11712
+]
+],
+"note": "singers_round1 carried over: same question answered for another singer"
+},
+{
+"items": [
+763
+],
+"groups": [
+[
+143,
+11905
+]
+],
+"note": "singers_round1 carried over: your answers: all container_near_title merged"
+},
+{
+"items": [
+764
+],
+"groups": [
+[
+232,
+13779
+]
+],
+"note": "singers_round1 carried over: your answers: all container_near_title merged"
+},
+{
+"items": [
+765
+],
+"groups": [
+[
+392,
+17103
+]
+],
+"note": "singers_round1 carried over: same question answered for another singer"
+},
+{
+"items": [
+766
+],
+"groups": [
+[
+416,
+17881
+]
+],
+"note": "singers_round1 carried over: your answers: all container_near_title merged"
+},
+{
+"items": [
+1
+],
+"groups": [
+[
+526,
+536
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+2
+],
+"groups": [
+[
+539,
+2426
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+3
+],
+"groups": [
+[
+558,
+559
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+4
+],
+"groups": [
+[
+609,
+610
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+5
+],
+"groups": [
+[
+626,
+1842
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+6,
+7
+],
+"groups": [
+[
+651,
+686,
+1098
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+8
+],
+"groups": [
+[
+659,
+1560
+]
+],
+"note": "singers_round1 carried over: same question answered for another singer"
+},
+{
+"items": [
+9
+],
+"groups": [
+[
+673,
+4556
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+11
+],
+"groups": [
+[
+678,
+729
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+12
+],
+"groups": [
+[
+695,
+696
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+13
+],
+"groups": [
+[
+707,
+886
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+14
+],
+"groups": [
+[
+725,
+1169
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+15
+],
+"groups": [
+[
+739,
+998
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+16
+],
+"groups": [
+[
+760,
+787
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+17
+],
+"groups": [
+[
+783,
+784
+]
+],
+"note": "singers_round1 carried over: same question answered for another singer"
+},
+{
+"items": [
+18
+],
+"groups": [
+[
+847,
+5401
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+19
+],
+"groups": [
+[
+858,
+6060
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+20
+],
+"groups": [
+[
+899,
+1060
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+21
+],
+"groups": [
+[
+905,
+1926
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+22
+],
+"groups": [
+[
+942,
+3918
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+23
+],
+"groups": [
+[
+975,
+4684
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+24
+],
+"groups": [
+[
+1024,
+1027
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+25
+],
+"groups": [
+[
+1038,
+5165
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+26
+],
+"groups": [
+[
+1081,
+1082
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+27
+],
+"groups": [
+[
+1107,
+3215
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+28
+],
+"groups": [
+[
+1139,
+2484
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+29
+],
+"groups": [
+[
+1142,
+2242
+]
+],
+"note": "singers_round1 carried over: same question answered for another singer"
+},
+{
+"items": [
+30
+],
+"groups": [
+[
+1182,
+1184
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+31
+],
+"groups": [
+[
+1207,
+6048
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+32
+],
+"groups": [
+[
+1212,
+4578
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+33
+],
+"groups": [
+[
+1218,
+3562
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+34
+],
+"groups": [
+[
+1233,
+2785
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+35
+],
+"groups": [
+[
+1258,
+3961
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+36
+],
+"groups": [
+[
+1271,
+2914
+]
+],
+"note": "singers_round1 carried over: same question answered for another singer"
+},
+{
+"items": [
+37
+],
+"groups": [
+[
+1309,
+6004
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+38
+],
+"groups": [
+[
+1376,
+2686
+]
+],
+"note": "singers_round1 carried over: same question answered for another singer"
+},
+{
+"items": [
+39
+],
+"groups": [
+[
+1389,
+2171
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+40
+],
+"groups": [
+[
+1397,
+6633
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+41
+],
+"groups": [
+[
+1412,
+2765
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+42
+],
+"groups": [
+[
+1465,
+1781
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+43
+],
+"groups": [
+[
+1482,
+2130
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+44
+],
+"groups": [
+[
+1511,
+4460
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+45
+],
+"groups": [
+[
+1516,
+2430
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+47
+],
+"groups": [
+[
+1620,
+6726
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+48
+],
+"groups": [
+[
+1624,
+1629
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+49
+],
+"groups": [
+[
+1716,
+4268
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+50
+],
+"groups": [
+[
+1757,
+2892
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+51
+],
+"groups": [
+[
+1770,
+2716
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+52
+],
+"groups": [
+[
+1892,
+1898
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+53
+],
+"groups": [
+[
+1911,
+1917
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+54
+],
+"groups": [
+[
+1974,
+2627
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+55
+],
+"groups": [
+[
+2048,
+5412
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+56
+],
+"groups": [
+[
+2099,
+3853
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+57
+],
+"groups": [
+[
+2100,
+5020
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+59
+],
+"groups": [
+[
+2141,
+4094
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+60
+],
+"groups": [
+[
+2213,
+2219
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+61
+],
+"groups": [
+[
+2228,
+2368
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+62
+],
+"groups": [
+[
+2280,
+2907
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+64
+],
+"groups": [
+[
+2346,
+2351
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+65
+],
+"groups": [
+[
+2350,
+3427
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+66
+],
+"groups": [
+[
+2355,
+2937
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+67
+],
+"groups": [
+[
+2392,
+2402
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+68
+],
+"groups": [
+[
+2410,
+4243
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+70
+],
+"groups": [
+[
+2600,
+2605
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+71
+],
+"groups": [
+[
+2608,
+2992
+]
+],
+"note": "singers_round1 carried over: same question answered for another singer"
+},
+{
+"items": [
+72
+],
+"groups": [
+[
+2745,
+2746
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+73
+],
+"groups": [
+[
+2783,
+3459
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+74
+],
+"groups": [
+[
+2808,
+2820
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+75
+],
+"groups": [
+[
+2877,
+3520
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+76
+],
+"groups": [
+[
+2915,
+6045
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+77
+],
+"groups": [
+[
+2960,
+4332
+]
+],
+"note": "singers_round1 carried over: same question answered for another singer"
+},
+{
+"items": [
+78
+],
+"groups": [
+[
+3150,
+3868
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+79
+],
+"groups": [
+[
+3213,
+3218
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+80
+],
+"groups": [
+[
+3293,
+6001
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+81
+],
+"groups": [
+[
+3296,
+6360
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+82
+],
+"groups": [
+[
+3299,
+6814
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+83
+],
+"groups": [
+[
+3360,
+3388
+]
+],
+"note": "singers_round1 carried over: same question answered for another singer"
+},
+{
+"items": [
+84
+],
+"groups": [
+[
+3584,
+3594
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+85
+],
+"groups": [
+[
+3979,
+5185
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+86
+],
+"groups": [
+[
+4218,
+4783
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+87
+],
+"groups": [
+[
+4224,
+5244
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+89
+],
+"groups": [
+[
+4483,
+6581
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+90
+],
+"groups": [
+[
+4487,
+6701
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+91
+],
+"groups": [
+[
+4612,
+4618
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+92
+],
+"groups": [
+[
+4804,
+5674
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+93
+],
+"groups": [
+[
+4838,
+5162
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+94
+],
+"groups": [
+[
+5028,
+5030
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+95
+],
+"groups": [
+[
+5371,
+5445
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+96
+],
+"groups": [
+[
+5389,
+6149
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+97
+],
+"groups": [
+[
+5682,
+5685
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+98
+],
+"groups": [
+[
+6201,
+6202
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+99
+],
+"groups": [
+[
+6729,
+6730
+]
+],
+"note": "singers_round1 carried over: your answers: all same_person_same_source merged"
+},
+{
+"items": [
+139,
+845,
+846
+],
+"groups": [
+[
+2328,
+12366
+],
+[
+2329
+]
+],
+"note": "singers_round1 carried over: same question answered for another singer"
+},
+{
+"items": [
+500
+],
+"groups": [
+[
+115,
+12031
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_conflict merged"
+},
+{
+"items": [
+501
+],
+"groups": [
+[
+356,
+16809
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_conflict merged"
+},
+{
+"items": [
+502
+],
+"groups": [
+[
+365,
+16339
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_conflict merged"
+},
+{
+"items": [
+503
+],
+"groups": [
+[
+415,
+17980
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_conflict merged"
+},
+{
+"items": [
+504
+],
+"groups": [
+[
+426,
+18417
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_conflict merged"
+},
+{
+"items": [
+505
+],
+"groups": [
+[
+7404,
+7460
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+506
+],
+"groups": [
+[
+7893,
+7955
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+507
+],
+"groups": [
+[
+9007,
+9070
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+508
+],
+"groups": [
+[
+56,
+10740
+]
+],
+"note": "singers_round1 carried over: same question answered for another singer"
+},
+{
+"items": [
+509
+],
+"groups": [
+[
+10648,
+10969
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+510
+],
+"groups": [
+[
+11082,
+11379
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+511
+],
+"groups": [
+[
+11131,
+11491
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+512
+],
+"groups": [
+[
+87,
+11362
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+513
+],
+"groups": [
+[
+11302,
+11327
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+514,
+515
+],
+"groups": [
+[
+11376,
+11544,
+11651
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+516
+],
+"groups": [
+[
+11720,
+12121
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+517
+],
+"groups": [
+[
+11764,
+12051
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+518
+],
+"groups": [
+[
+11807,
+12126
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+519
+],
+"groups": [
+[
+11873,
+12053
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+520,
+521,
+522
+],
+"groups": [
+[
+11912,
+11992,
+12505,
+12519
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+523
+],
+"groups": [
+[
+12093,
+12179
+]
+],
+"note": "singers_round1 carried over: same question answered for another singer"
+},
+{
+"items": [
+524
+],
+"groups": [
+[
+12610,
+13084
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+525
+],
+"groups": [
+[
+14011,
+14283
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+526
+],
+"groups": [
+[
+15395,
+15552
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+527
+],
+"groups": [
+[
+310,
+15735
+]
+],
+"note": "singers_round1 carried over: same question answered for another singer"
+},
+{
+"items": [
+528
+],
+"groups": [
+[
+15628,
+15718
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+529,
+530
+],
+"groups": [
+[
+16218,
+16376,
+16763
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+531
+],
+"groups": [
+[
+16252,
+16330
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+532
+],
+"groups": [
+[
+16378,
+16853
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+533,
+534,
+535
+],
+"groups": [
+[
+16387,
+16440,
+16895,
+16907
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+536
+],
+"groups": [
+[
+16469,
+16725
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+537
+],
+"groups": [
+[
+16518,
+16604
+]
+],
+"note": "singers_round1 carried over: same question answered for another singer"
+},
+{
+"items": [
+538
+],
+"groups": [
+[
+17063,
+17625
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+539
+],
+"groups": [
+[
+17259,
+17324
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+540
+],
+"groups": [
+[
+17277,
+17552
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+541
+],
+"groups": [
+[
+17737,
+17911
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+542
+],
+"groups": [
+[
+17841,
+17891
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+543
+],
+"groups": [
+[
+422,
+18016
+]
+],
+"note": "singers_round1 carried over: same question answered for another singer"
+},
+{
+"items": [
+544
+],
+"groups": [
+[
+18438,
+18452
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+545
+],
+"groups": [
+[
+18601,
+18747
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+546
+],
+"groups": [
+[
+18729,
+19089
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+547
+],
+"groups": [
+[
+19204,
+19441
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+548
+],
+"groups": [
+[
+19220,
+19762
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+549
+],
+"groups": [
+[
+19237,
+19334
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+550
+],
+"groups": [
+[
+19337,
+19689
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+551,
+552
+],
+"groups": [
+[
+19348,
+19427,
+19867
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+553
+],
+"groups": [
+[
+19412,
+19849
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+554
+],
+"groups": [
+[
+19432,
+19457
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+555
+],
+"groups": [
+[
+19478,
+19587
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+556
+],
+"groups": [
+[
+19568,
+19595
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+557
+],
+"groups": [
+[
+19636,
+19810
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+558
+],
+"groups": [
+[
+19912,
+20447
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+559
+],
+"groups": [
+[
+19925,
+20063
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+560,
+561
+],
+"groups": [
+[
+19983,
+20086,
+20582
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+562
+],
+"groups": [
+[
+19988,
+19994
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+563
+],
+"groups": [
+[
+20011,
+20521
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+564,
+565
+],
+"groups": [
+[
+490,
+20029,
+20434
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+566
+],
+"groups": [
+[
+20045,
+20551
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+567
+],
+"groups": [
+[
+20058,
+20641
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+568
+],
+"groups": [
+[
+20101,
+20637
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+569
+],
+"groups": [
+[
+20126,
+20608
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+570,
+571
+],
+"groups": [
+[
+20143,
+20267,
+20487
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+572,
+573
+],
+"groups": [
+[
+20188,
+20296,
+20493
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+574
+],
+"groups": [
+[
+20248,
+20317
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+575
+],
+"groups": [
+[
+20713,
+21023
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+576,
+577,
+578
+],
+"groups": [
+[
+20739,
+20909,
+20920,
+21197
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+579
+],
+"groups": [
+[
+20751,
+21241
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+580
+],
+"groups": [
+[
+20753,
+20843
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+581
+],
+"groups": [
+[
+20788,
+21169
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+582
+],
+"groups": [
+[
+20835,
+21325
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+583
+],
+"groups": [
+[
+20847,
+21272
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+584
+],
+"groups": [
+[
+20864,
+21045
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+585,
+586
+],
+"groups": [
+[
+20948,
+21050,
+21070
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+587,
+588
+],
+"groups": [
+[
+21057,
+21080,
+21089
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+589
+],
+"groups": [
+[
+21202,
+21259
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+590
+],
+"groups": [
+[
+21372,
+21680
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+591
+],
+"groups": [
+[
+21394,
+21714
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+593
+],
+"groups": [
+[
+21404,
+21866
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+594,
+595
+],
+"groups": [
+[
+21465,
+21611,
+21834
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+596
+],
+"groups": [
+[
+21472,
+21684
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+597,
+598
+],
+"groups": [
+[
+21475,
+21672,
+21784
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+599
+],
+"groups": [
+[
+21479,
+21658
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+600
+],
+"groups": [
+[
+21492,
+21594
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+601
+],
+"groups": [
+[
+21580,
+21777
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+602
+],
+"groups": [
+[
+21934,
+22306
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+603
+],
+"groups": [
+[
+21936,
+22177
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+604,
+605
+],
+"groups": [
+[
+21938,
+21987,
+22118
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+606
+],
+"groups": [
+[
+21949,
+22223
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+607
+],
+"groups": [
+[
+21983,
+21991
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+608
+],
+"groups": [
+[
+22038,
+22346
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+609,
+610
+],
+"groups": [
+[
+22079,
+22131,
+22186
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+611
+],
+"groups": [
+[
+22096,
+22218
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+612
+],
+"groups": [
+[
+22140,
+22352
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+613,
+614
+],
+"groups": [
+[
+22158,
+22205,
+22250
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+615
+],
+"groups": [
+[
+22188,
+22209
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+616
+],
+"groups": [
+[
+22477,
+22569
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+617
+],
+"groups": [
+[
+22537,
+22755
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+618
+],
+"groups": [
+[
+22551,
+22611
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+619
+],
+"groups": [
+[
+22575,
+22769
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+620,
+621
+],
+"groups": [
+[
+22589,
+22720,
+22842
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+622
+],
+"groups": [
+[
+22654,
+23093
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+623
+],
+"groups": [
+[
+22660,
+22875
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+624
+],
+"groups": [
+[
+22672,
+22722
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+625
+],
+"groups": [
+[
+22810,
+22858
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+626
+],
+"groups": [
+[
+23036,
+23113
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+627
+],
+"groups": [
+[
+23133,
+23428
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+628,
+629
+],
+"groups": [
+[
+23156,
+23354,
+23495
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+630
+],
+"groups": [
+[
+23171,
+23359
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+631
+],
+"groups": [
+[
+23182,
+23681
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+632
+],
+"groups": [
+[
+23185,
+23288
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+633
+],
+"groups": [
+[
+23209,
+23401
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+634
+],
+"groups": [
+[
+23212,
+23612
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+635
+],
+"groups": [
+[
+23226,
+23328
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+636
+],
+"groups": [
+[
+23232,
+23457
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+637
+],
+"groups": [
+[
+23250,
+23394
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+638
+],
+"groups": [
+[
+23252,
+23315
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+639
+],
+"groups": [
+[
+23261,
+23628
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+640
+],
+"groups": [
+[
+23294,
+23305
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+641
+],
+"groups": [
+[
+23336,
+23338
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+642
+],
+"groups": [
+[
+23690,
+23847
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+643
+],
+"groups": [
+[
+23698,
+23976
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+644
+],
+"groups": [
+[
+23710,
+24228
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+645
+],
+"groups": [
+[
+23711,
+24088
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+646
+],
+"groups": [
+[
+23713,
+24265
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+647
+],
+"groups": [
+[
+23739,
+23811
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+648
+],
+"groups": [
+[
+23748,
+24304
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+649
+],
+"groups": [
+[
+23770,
+24124
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+650,
+651
+],
+"groups": [
+[
+23778,
+23944,
+24005
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+652
+],
+"groups": [
+[
+23892,
+23910
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+653
+],
+"groups": [
+[
+23899,
+23941
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+654
+],
+"groups": [
+[
+23902,
+24050
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+655
+],
+"groups": [
+[
+24064,
+24108
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+656
+],
+"groups": [
+[
+24343,
+24624
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+657,
+658
+],
+"groups": [
+[
+24347,
+24475,
+24510
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+659,
+660,
+661
+],
+"groups": [
+[
+24363,
+24499,
+24515,
+24566
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+662,
+663
+],
+"groups": [
+[
+24376,
+24423,
+24554
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+664
+],
+"groups": [
+[
+24378,
+24556
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+665
+],
+"groups": [
+[
+24380,
+24503
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+666
+],
+"groups": [
+[
+24393,
+24472
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+667
+],
+"groups": [
+[
+24397,
+24694
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+668
+],
+"groups": [
+[
+24435,
+24492
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+669
+],
+"groups": [
+[
+24442,
+24793
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+670
+],
+"groups": [
+[
+24482,
+24770
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+671
+],
+"groups": [
+[
+24629,
+24698
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+672
+],
+"groups": [
+[
+24797,
+24996
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+673
+],
+"groups": [
+[
+24874,
+25213
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+674
+],
+"groups": [
+[
+24877,
+24941
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+675
+],
+"groups": [
+[
+24913,
+25243
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+676
+],
+"groups": [
+[
+24919,
+25104
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+677
+],
+"groups": [
+[
+24931,
+24987
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+678
+],
+"groups": [
+[
+24955,
+25030
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+679
+],
+"groups": [
+[
+24972,
+25143
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+680
+],
+"groups": [
+[
+25020,
+25042
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+681
+],
+"groups": [
+[
+25034,
+25245
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+682
+],
+"groups": [
+[
+25081,
+25146
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+683
+],
+"groups": [
+[
+25264,
+25377
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+684
+],
+"groups": [
+[
+25275,
+25403
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+685
+],
+"groups": [
+[
+25288,
+25644
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+686
+],
+"groups": [
+[
+25325,
+25736
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+687,
+688
+],
+"groups": [
+[
+25327,
+25337,
+25679
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+689
+],
+"groups": [
+[
+25344,
+25652
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+690
+],
+"groups": [
+[
+25362,
+25390
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+691
+],
+"groups": [
+[
+25382,
+25509
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+692
+],
+"groups": [
+[
+25431,
+25530
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+693
+],
+"groups": [
+[
+25541,
+25673
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+694
+],
+"groups": [
+[
+25809,
+26159
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+695
+],
+"groups": [
+[
+25822,
+26103
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+696
+],
+"groups": [
+[
+25834,
+26028
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+697
+],
+"groups": [
+[
+25862,
+26265
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+698
+],
+"groups": [
+[
+25909,
+25913
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+699
+],
+"groups": [
+[
+25989,
+26173
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+700
+],
+"groups": [
+[
+26014,
+26164
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+701
+],
+"groups": [
+[
+26054,
+26367
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+702
+],
+"groups": [
+[
+26113,
+26198
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+703
+],
+"groups": [
+[
+26407,
+26788
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+704
+],
+"groups": [
+[
+26427,
+26707
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+705,
+706
+],
+"groups": [
+[
+26471,
+26653,
+26822
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+707
+],
+"groups": [
+[
+26496,
+26545
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+708
+],
+"groups": [
+[
+26511,
+26771
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+709
+],
+"groups": [
+[
+26518,
+26987
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+710
+],
+"groups": [
+[
+26584,
+26680
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+711
+],
+"groups": [
+[
+26596,
+26744
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+712
+],
+"groups": [
+[
+26665,
+26800
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+713,
+714
+],
+"groups": [
+[
+26740,
+26878,
+26929
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+715
+],
+"groups": [
+[
+27006,
+27120
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+716
+],
+"groups": [
+[
+27032,
+27133
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+717
+],
+"groups": [
+[
+27053,
+27077
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+718
+],
+"groups": [
+[
+27058,
+27527
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+719
+],
+"groups": [
+[
+27099,
+27185
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+720
+],
+"groups": [
+[
+27124,
+27153
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+721
+],
+"groups": [
+[
+27139,
+27491
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+722
+],
+"groups": [
+[
+27196,
+27330
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+723
+],
+"groups": [
+[
+27240,
+27353
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+724
+],
+"groups": [
+[
+27243,
+27539
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+725
+],
+"groups": [
+[
+27582,
+27696
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+726
+],
+"groups": [
+[
+27593,
+27718
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+727,
+728
+],
+"groups": [
+[
+27615,
+28028,
+28104
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+729
+],
+"groups": [
+[
+27680,
+27786
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+730
+],
+"groups": [
+[
+27769,
+28070
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+731
+],
+"groups": [
+[
+27980,
+27990
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+732
+],
+"groups": [
+[
+28236,
+28250
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+733
+],
+"groups": [
+[
+28412,
+28537
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+734
+],
+"groups": [
+[
+28531,
+28543
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+735
+],
+"groups": [
+[
+28653,
+28802
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+736
+],
+"groups": [
+[
+28768,
+28786
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+737
+],
+"groups": [
+[
+28847,
+29053
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+738
+],
+"groups": [
+[
+28899,
+29062
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+739
+],
+"groups": [
+[
+29443,
+29665
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+740
+],
+"groups": [
+[
+29454,
+29557
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+741
+],
+"groups": [
+[
+29866,
+30001
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+742
+],
+"groups": [
+[
+29904,
+30065
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+743
+],
+"groups": [
+[
+30046,
+30169
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+744
+],
+"groups": [
+[
+30115,
+30122
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+745
+],
+"groups": [
+[
+30266,
+30393
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+746
+],
+"groups": [
+[
+30362,
+30515
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+747
+],
+"groups": [
+[
+30688,
+30753
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+748
+],
+"groups": [
+[
+30764,
+30795
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+749
+],
+"groups": [
+[
+30788,
+30827
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+750
+],
+"groups": [
+[
+30929,
+31050
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+751
+],
+"groups": [
+[
+31007,
+31218
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+752
+],
+"groups": [
+[
+31542,
+31559
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+753
+],
+"groups": [
+[
+31570,
+31593
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+754
+],
+"groups": [
+[
+31972,
+32010
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+755
+],
+"groups": [
+[
+32359,
+32426
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+756
+],
+"groups": [
+[
+32888,
+32899
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+757
+],
+"groups": [
+[
+33165,
+33232
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+758
+],
+"groups": [
+[
+33911,
+33926
+]
+],
+"note": "singers_round1 carried over: your answers: all same_container_same_source merged"
+},
+{
+"items": [
+801
+],
+"groups": [
+[
+9432,
+9442
+]
+],
+"note": "singers_round1 carried over: your answers: all same_unit_same_source merged"
+},
+{
+"items": [
+803
+],
+"groups": [
+[
+25695,
+25711
+]
+],
+"note": "singers_round1 carried over: your answers: all same_unit_same_source merged"
+},
+{
+"items": [
+804
+],
+"groups": [
+[
+25700,
+25719
+]
+],
+"note": "singers_round1 carried over: your answers: all same_unit_same_source merged"
+},
+{
+"items": [
+813,
+814
+],
+"groups": [
+[
+1199,
+10772
+],
+[
+1204
+]
+],
+"note": "singers_round1 carried over: same question answered for another singer"
+},
+{
+"items": [
+857
+],
+"groups": [
+[
+2801,
+13085
+]
+],
+"note": "singers_round1 carried over: same question answered for another singer"
+},
+{
+"items": [
+877
+],
+"groups": [
+[
+3414,
+13358
+]
+],
+"note": "singers_round1 carried over: same question answered for another singer"
+},
+{
+"items": [
+906
+],
+"groups": [
+[
+4586,
+15452
+]
+],
+"note": "singers_round1 carried over: same question answered for another singer"
+},
+{
+"items": [
+925
+],
+"groups": [
+[
+5026,
+16626
+]
+],
+"note": "singers_round1 carried over: same question answered for another singer"
+},
+{
+"items": [
+930,
+931
+],
+"groups": [
+[
+5134,
+5137,
+16273
+]
+],
+"note": "singers_round1 carried over: same question answered for another singer"
+},
+{
+"items": [
+942
+],
+"groups": [
+[
+5488,
+17615
+]
+],
+"note": "singers_round1 carried over: same question answered for another singer"
+},
+{
+"items": [
+962
+],
+"groups": [
+[
+6396,
+18529
+]
+],
+"note": "singers_round1 carried over: same question answered for another singer"
+},
+{
+"items": [
+992
+],
+"groups": [
+[
+6699,
+26638
+]
+],
+"note": "singers_round1 carried over: same question answered for another singer"
+}
+]
+}
