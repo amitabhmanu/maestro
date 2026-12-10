@@ -1,0 +1,85 @@
+# Drafted 10 Dec 2026 (Amitabh: "also build canons for Mehdi hassan, yesudas, ghulam Ali, nusrat, rahat").
+# Thread "Build canons for ghazal, qawwali and Yesudas". Status draft until Amitabh approves.
+version: 1
+status: draft
+identity:
+  name: Mehdi Hassan
+  slug: mehdi-hassan
+  ids: {wikidata: "Q395249", musicbrainz: "bd0a20b2-ad1d-4440-ab22-e6dc71e6e199", discogs: "1652613", viaf: "3730649", hindigeetmala: "mehdi_hassan", pakmag: "2258", hfgk: null}
+  variants: ["Mehdi Hassan", "Mehdi Hasan", "Mehndi Hassan", "Ustad Mehdi Hassan", "Mehdi Hassan Khan", "مہدی حسن", "मेहदी हसन"]
+  namesakes: []
+  active: [1952, 2010]
+  died: 2012
+  reissues_after: 2010  # last new recording: the Sarhad duet with Lata (recorded 2009-10); later dates are reissues
+  _why:
+    reason: "Wikidata Q395249; MusicBrainz artist bd0a20b2 links Discogs 1652613 (main) and 2228409 (second entry) and VIAF 3730649 (checked 10 Dec 2026). Pakistan Film Magazine artist pid 2258: first film Shikar 1956, career 1953-2001. Hindi Geetmala lists 40+ songs."
+    confidence: 0.85
+    evidence: [https://www.wikidata.org/wiki/Q395249, https://musicbrainz.org/artist/bd0a20b2-ad1d-4440-ab22-e6dc71e6e199, "https://www.pakmag.net/film/artist.php?pid=2258", https://www.hindigeetmala.net/singer/mehdi_hassan.php]
+roles:
+  primary: singer
+  in_scope: [singer]
+  out_of_scope: [composer]
+  _why: {reason: "Singer canon. He set many of his own ghazals to music; those settings are covered because he sang them.", confidence: 0.8}
+canon_model:
+  unit: song
+  version_levels: [work, recording, release]
+  container: film
+  container_has_full_listing: true
+  match_titles_across_containers: true  # a ghazal recorded live and in the studio is one song
+  _why: {reason: "Film songs sit in Pakistani films whose song lists Pakistan Film Magazine gives in full. A ghazal he sang in many mehfils and albums is one song with several recordings (draft default).", confidence: 0.7}
+tiers:
+  A: {label: "Film songs (Pakistani Urdu and Punjabi films, and Indian films)", target_missing: 0.05}
+  B: {label: "Non-film ghazals, geet and songs (albums, radio and TV recordings)", target_missing: report_only}
+  C: {label: "Live concert recordings of songs not issued otherwise, unreleased films", target_missing: report_only}
+registers:
+  - name: Pakistan Film Magazine (pakmag.net), film records and film song lists
+    tiers: [A]
+    access: crawlable
+    role: ground_truth
+    url: "https://pakmag.net/film/artist/MehdiHassan.php"
+    _why: {reason: "Lists his films (684 songs in 488 films: 585 songs in 397 Urdu films, 97 in 85 Punjabi films) and calls the figures incomplete. Each film page lists its songs with singers, music and poet.", confidence: 0.7, evidence: ["https://pakmag.net/film/artist/MehdiHassan.php"]}
+sources:
+  - {id: pakmag, kind: semi, lineage: pakmag, reliability: 0.85, access: crawlable, url: "https://pakmag.net/film/", extractor: pakmag, sweep: {url: "https://pakmag.net/film/artist/MehdiHassan.php", extractor: pakmag, purpose: spine}, container_url: "https://pakmag.net/film/details.php?pid={xref}", _why: {reason: "Pakistan Film Magazine (pakmag.net): Pakistani film database with song lists per film (singers, music, poet) and a film-records page per artist (artist.php?pid=2258). robots.txt allows /film/ with a 10 s crawl delay (checked 10 Dec 2026). Read by the core pakmag extractor (artist records page, or the films an artist profile links).", confidence: 0.7, evidence: ["https://pakmag.net/film/artist.php?pid=2258", "https://pakmag.net/film/db/music.php"]}}
+  - {id: hindigeetmala, kind: semi, lineage: hindigeetmala, reliability: 0.8, access: crawlable, url: "https://www.hindigeetmala.net", non_film_tier: B, extractor: hindigeetmala, sweep: {url: "https://www.hindigeetmala.net/singer/mehdi_hassan.php", extractor: hindigeetmala, purpose: spine}}
+  - {id: musicbrainz, kind: structured, lineage: musicbrainz, reliability: 0.8, access: api, api_rps: 1, distinct_ids: false, default_tier: B, url: "https://musicbrainz.org/ws/2/", sweep: {url: "https://musicbrainz.org/ws/2/release?track_artist=bd0a20b2-ad1d-4440-ab22-e6dc71e6e199&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits", purpose: spine}}
+  - {id: discogs, kind: structured, lineage: discogs, reliability: 0.75, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, sweep: {url: "https://api.discogs.com/artists/1652613/releases?sort=year&per_page=100&page=1", extractor: discogs, purpose: spine}, _why: {reason: "Details only, as for every singer: compilations would become their own containers."}}
+  - {id: wikipedia, kind: semi, lineage: wiki, reliability: 0.6, access: crawlable, url: "https://en.wikipedia.org/wiki/Mehdi_Hassan"}
+  - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+lexicon:
+  people_aliases: [../hindi-films/lexicon/people.tsv]
+  not_people: ../hindi-films/lexicon/not_people.tsv
+  styles: ../hindi-films/lexicon/ragas.tsv
+collaborators:
+  composers: ["Nisar Bazmi", "Robin Ghosh", "Master Inayat Hussain", "M. Ashraf", "Khalil Ahmed", "Sohail Rana", "Nashad"]
+  co_singers: ["Noor Jehan", "Naheed Akhtar", "Mala", "Runa Laila", "Mehnaz"]
+verification:
+  method: credit
+checksums:
+  - {scope: "Pakistani film songs (Pakistan Film Magazine; incomplete by its own note)", total: 684, source: "https://pakmag.net/film/artist/MehdiHassan.php", filter: {tiers: [A]}, tolerance: 0.1}
+taxonomies:
+  style: raga
+media_links:
+  lyrics_sites: [rekhta.org]
+  sources: {}
+popularity_signals:
+  contemporary: [pakmag_hit, nigar_awards]
+  enduring: [reissues, wikipedia_articles, youtube, lastfm]
+  esteem: [expert_posts]
+  lists: expert_lists.tsv
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  # Ghazal, qawwali and film song titles are their opening words (the matla or mukhda).
+  lyric_fields: [title, title_hi]
+  audio: derived_features_only
+budget:
+  crawl_requests_per_round: 2000
+  per_domain_rps: 0.1  # pakmag.net and msidb.org ask for a 10 s crawl delay
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "Live mehfil recordings: one song with several recordings (draft default), or each live recording its own unit?"
+  - "Tier B has no register: MusicBrainz (226 recordings), Discogs (details only) and Hindi Geetmala's albums; Radio and PTV recordings have no source."
+  - "Indian film songs (e.g. Sarhad 2010 duet with Lata): Hindi Geetmala creates them (no HFGK id found from the cloud; check HFGK on the PC)."

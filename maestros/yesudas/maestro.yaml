@@ -1,0 +1,84 @@
+# Drafted 10 Dec 2026 (Amitabh: "also build canons for Mehdi hassan, yesudas, ghulam Ali, nusrat, rahat").
+# Thread "Build canons for ghazal, qawwali and Yesudas". Status draft until Amitabh approves.
+version: 1
+status: draft
+identity:
+  name: K. J. Yesudas
+  slug: yesudas
+  ids: {wikidata: "Q2051849", musicbrainz: "9634022a-8f04-4e44-94fa-33804458787f", discogs: "1788904", viaf: "28263250", hindigeetmala: "yesudas", msidb: "KJ Yesudas", hfgk: null}
+  variants: ["K. J. Yesudas", "KJ Yesudas", "K J Yesudas", "Yesudas", "Jesudas", "Kattassery Joseph Yesudas", "Dr. K. J. Yesudas", "Dasettan", "Gaana Gandharvan", "കെ. ജെ. യേശുദാസ്", "യേശുദാസ്", "கே. ஜே. யேசுதாஸ்", "కె. జె. ఏసుదాసు", "के. जे. येसुदास"]
+  namesakes: ["Vijay Yesudas (son, singer, MusicBrainz 0fc76d45) and Vikram Yesudas: different people; a bare 'Yesudas' after 2000 may be Vijay"]
+  active: [1961, 2026]
+  _why:
+    reason: "MusicBrainz 9634022a (born 1940-01-10, IN) links Wikidata Q2051849, Discogs 1788904 and VIAF 28263250 (checked 10 Dec 2026: 1,030 recordings). Malayalam Sangeetham Info profile 'KJ Yesudas': 5,271 Malayalam film songs in 2,458 films and 2,031 album songs on 312 albums. Hindi Geetmala files him as both yesudas (200+) and k_j_yesudas (10+)."
+    confidence: 0.85
+    evidence: [https://musicbrainz.org/artist/9634022a-8f04-4e44-94fa-33804458787f, "https://msidb.org/displayProfile.php?category=singers&artist=KJ%20Yesudas", https://www.hindigeetmala.net/singer/yesudas.php, https://en.wikipedia.org/wiki/K._J._Yesudas_discography]
+roles:
+  primary: singer
+  in_scope: [singer]
+  out_of_scope: [composer, actor]
+canon_model:
+  unit: song
+  version_levels: [work, recording, release]
+  container: film
+  container_has_full_listing: true
+  _why: {reason: "Film songs in films whose full song lists MSI (Malayalam) and Hindi Geetmala give. The often-quoted 50,000+ songs across languages has no register behind it; MSI's 7,300 Malayalam songs is the largest checkable body.", confidence: 0.7}
+tiers:
+  A: {label: "Malayalam and Hindi film songs", target_missing: 0.02}
+  B: {label: "Malayalam non-film songs (Tharangini and other albums: devotional, festival, light music)", target_missing: 0.05}
+  C: {label: "Songs in other languages (Tamil, Telugu, Kannada, Bengali, others), Carnatic concerts", target_missing: report_only}
+registers:
+  - name: Malayalam Sangeetham Info (msidb.org), Malayalam film and album songs
+    tiers: [A, B]
+    access: crawlable
+    role: ground_truth
+    url: "https://msidb.org/displayProfile.php?category=singers&artist=KJ%20Yesudas"
+    _why: {reason: "Malayalam music database since 2003 (12,000+ films and albums, 60,000+ songs). robots.txt allows AI crawlers with a 10 s delay but bars the filtered song lists (songs.php?...), so his songs come from film pages (m.php?mid=, about 9,500) and album pages (a.php?mid=) walked by id with the core msidb extractor: about a day at 10 s.", confidence: 0.7, evidence: [https://en.msidb.org/robots.txt, https://en.msidb.org/llms.txt]}
+sources:
+  - {id: msidb, kind: structured, lineage: msidb, reliability: 0.9, access: crawlable, url: "https://msidb.org/", extractor: msidb, _why: {reason: "Register for Tiers A (Malayalam) and B: see registers. Its film (m.php, ids 1 to about 9,500) and album (a.php) pages are queued by id with python -m maestro.extractors.msidb; filtered lists are barred by robots.txt."}}
+  - {id: hindigeetmala, kind: semi, lineage: hindigeetmala, reliability: 0.8, access: crawlable, url: "https://www.hindigeetmala.net", non_film_tier: B, extractor: hindigeetmala, sweep: {url: "https://www.hindigeetmala.net/singer/yesudas.php", extractor: hindigeetmala, purpose: spine}, _why: {reason: "Hindi film songs (no HFGK id found from the cloud; HFGK is not reachable here). Also k_j_yesudas (10+ songs) as a second seed."}}
+  - {id: musicbrainz, kind: structured, lineage: musicbrainz, reliability: 0.8, access: api, api_rps: 1, distinct_ids: false, default_tier: C, url: "https://musicbrainz.org/ws/2/", sweep: {url: "https://musicbrainz.org/ws/2/release?track_artist=9634022a-8f04-4e44-94fa-33804458787f&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits", purpose: spine}}
+  - {id: discogs, kind: structured, lineage: discogs, reliability: 0.75, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, sweep: {url: "https://api.discogs.com/artists/1788904/releases?sort=year&per_page=100&page=1", extractor: discogs, purpose: spine}, _why: {reason: "Details only, as for every singer: compilations would become their own containers."}}
+  - {id: wikipedia, kind: semi, lineage: wiki, reliability: 0.6, access: crawlable, url: "https://en.wikipedia.org/wiki/K._J._Yesudas_discography"}
+  - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+lexicon:
+  people_aliases: [../hindi-films/lexicon/people.tsv]
+  not_people: ../hindi-films/lexicon/not_people.tsv
+  styles: ../hindi-films/lexicon/ragas.tsv
+collaborators:
+  composers: ["G. Devarajan", "V. Dakshinamoorthy", "M. S. Baburaj", "Salil Chowdhury", "Raveendran", "Johnson", "M. G. Radhakrishnan", "Ilaiyaraaja", "Ravindra Jain"]
+  lyricists: ["Vayalar Ramavarma", "P. Bhaskaran", "O. N. V. Kurup", "Sreekumaran Thampi", "Yusufali Kechery", "Kaithapram"]
+  co_singers: ["S. Janaki", "P. Susheela", "K. S. Chithra", "P. Madhuri", "Vani Jairam", "P. Jayachandran"]
+verification:
+  method: credit
+checksums:
+  - {scope: "Malayalam film songs (MSI profile, 10 Dec 2026)", total: 5271, source: "https://msidb.org/displayProfile.php?category=singers&artist=KJ%20Yesudas", filter: {tiers: [A]}, tolerance: 0.05}
+  - {scope: "Malayalam album songs (MSI profile, 312 albums)", total: 2031, source: "https://msidb.org/displayProfile.php?category=singers&artist=KJ%20Yesudas", filter: {tiers: [B]}, tolerance: 0.05}
+taxonomies:
+  style: raga
+media_links:
+  lyrics_sites: [msidb.org, hindigeetmala.net]
+  sources: {}
+popularity_signals:
+  contemporary: [national_film_awards, kerala_state_film_awards, filmfare]
+  enduring: [reissues, wikipedia_articles, youtube, lastfm]
+  esteem: [expert_posts]
+  lists: expert_lists.tsv
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  # Ghazal, qawwali and film song titles are their opening words (the matla or mukhda).
+  lyric_fields: [title, title_hi]
+  audio: derived_features_only
+budget:
+  crawl_requests_per_round: 20000
+  per_domain_rps: 0.1  # pakmag.net and msidb.org ask for a 10 s crawl delay
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "msidb.org film and album pages are walked by id (filtered lists are barred): about a day at its 10 s crawl delay."
+  - "Tamil, Telugu, Kannada and other languages: Tier C report-only (draft). Registers for them (e.g. Tamil film databases) can come later."
+  - "The Hindi tier A checksum and HFGK id for pre-1985 Hindi film songs (Chitchor, Swami): look up on the PC."
+  - "The two Hindi Geetmala pages (yesudas, k_j_yesudas): the pack seeds the first; add the second seed by hand until the extractor takes a list."
