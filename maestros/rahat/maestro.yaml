@@ -1,0 +1,79 @@
+# Drafted 10 Dec 2026 (Amitabh: "also build canons for Mehdi hassan, yesudas, ghulam Ali, nusrat, rahat").
+# Thread "Build canons for ghazal, qawwali and Yesudas". Status draft until Amitabh approves.
+version: 1
+status: draft
+identity:
+  name: Rahat Fateh Ali Khan
+  slug: rahat
+  ids: {wikidata: "Q691490", musicbrainz: "014431e3-c5a3-4a57-b86b-fe8f2e3253ff", discogs: "526770", viaf: "27374742", hindigeetmala: "rahat_fateh_ali_khan", hfgk: null}
+  variants: ["Rahat Fateh Ali Khan", "Ustad Rahat Fateh Ali Khan", "Rahat Fateh Ali", "Rahat Nusrat Fateh Ali Khan", "راحت فتح علی خان", "राहत फ़तेह अली ख़ान"]
+  namesakes: []
+  active: [1997, 2026]
+  _why:
+    reason: "Wikidata Q691490; MusicBrainz 014431e3 (born 1974-12-09, PK) links Discogs 526770 and VIAF 27374742 (checked 10 Dec 2026: 617 recordings, 71 release groups). Hindi Geetmala lists 300+ songs; Wikipedia's list ~305 song rows 1997-2024."
+    confidence: 0.9
+    evidence: [https://musicbrainz.org/artist/014431e3-c5a3-4a57-b86b-fe8f2e3253ff, https://en.wikipedia.org/wiki/List_of_songs_recorded_by_Rahat_Fateh_Ali_Khan, https://www.hindigeetmala.net/singer/rahat_fateh_ali_khan.php]
+roles:
+  primary: singer
+  in_scope: [singer]
+  out_of_scope: [composer]
+canon_model:
+  unit: song
+  version_levels: [work, recording, release]
+  container: film
+  container_has_full_listing: true
+  _why: {reason: "Most of his work is film songs (Hindi from 2003, Pakistani from 1997). HFGK stops at 1985, so Hindi Geetmala creates his Hindi film songs, as for Lata after 1985.", confidence: 0.8}
+tiers:
+  A: {label: "Film songs (Hindi, Pakistani Urdu and Punjabi films)", target_missing: 0.05}
+  B: {label: "Non-film: TV drama soundtracks, Coke Studio, singles, national songs, qawwali and other albums", target_missing: 0.1}
+  C: {label: "Reprise and unplugged versions issued only on streaming, unreleased songs, songs replaced by another singer", target_missing: report_only}
+registers:
+  - name: Wikipedia, List of songs recorded by Rahat Fateh Ali Khan
+    tiers: [A, B]
+    access: crawlable
+    role: independent_check
+    url: https://en.wikipedia.org/wiki/List_of_songs_recorded_by_Rahat_Fateh_Ali_Khan
+    _why: {reason: "~110 Hindi film, ~41 Pakistani film, ~83 drama and ~71 non-film rows, 1997-2024 (read 10 Dec 2026). Not complete (Hindi Geetmala has 300+ songs). Needs the core wikipedia_list extractor to read its tables.", confidence: 0.6}
+sources:
+  - {id: hindigeetmala, kind: semi, lineage: hindigeetmala, reliability: 0.8, access: crawlable, url: "https://www.hindigeetmala.net", non_film_tier: B, extractor: hindigeetmala, sweep: {url: "https://www.hindigeetmala.net/singer/rahat_fateh_ali_khan.php", extractor: hindigeetmala, purpose: spine}}
+  - {id: wikipedia_list, kind: semi, lineage: wiki, reliability: 0.7, access: crawlable, url: "https://en.wikipedia.org/wiki/List_of_songs_recorded_by_Rahat_Fateh_Ali_Khan", extractor: wikipedia_list, sweep: {url: "https://en.wikipedia.org/wiki/List_of_songs_recorded_by_Rahat_Fateh_Ali_Khan", extractor: wikipedia_list, purpose: spine}}
+  - {id: pakmag, kind: semi, lineage: pakmag, reliability: 0.85, access: crawlable, url: "https://pakmag.net/film/", extractor: pakmag, container_url: "https://pakmag.net/film/details.php?pid={xref}", _why: {reason: "Pakistani film song lists (no artist page for him found yet); needs a new core extractor and the host allowed."}}
+  - {id: musicbrainz, kind: structured, lineage: musicbrainz, reliability: 0.8, access: api, api_rps: 1, distinct_ids: false, url: "https://musicbrainz.org/ws/2/", sweep: {url: "https://musicbrainz.org/ws/2/release?track_artist=014431e3-c5a3-4a57-b86b-fe8f2e3253ff&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits", purpose: spine}}
+  - {id: discogs, kind: structured, lineage: discogs, reliability: 0.75, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, sweep: {url: "https://api.discogs.com/artists/526770/releases?sort=year&per_page=100&page=1", extractor: discogs, purpose: spine}, _why: {reason: "Details only, as for every singer: compilations would become their own containers."}}
+  - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+lexicon:
+  people_aliases: [../hindi-films/lexicon/people.tsv]
+  not_people: ../hindi-films/lexicon/not_people.tsv
+  styles: ../hindi-films/lexicon/ragas.tsv
+collaborators:
+  composers: ["Sajid-Wajid", "Vishal-Shekhar", "Pritam", "Shankar-Ehsaan-Loy", "Salim-Sulaiman", "Himesh Reshammiya", "Sachin-Jigar"]
+verification:
+  method: credit
+checksums: []
+taxonomies:
+  style: raga
+media_links:
+  lyrics_sites: [hindigeetmala.net]
+  sources: {}
+popularity_signals:
+  contemporary: [filmfare]
+  enduring: [wikipedia_articles, youtube, lastfm]
+  esteem: [expert_posts]
+  lists: expert_lists.tsv
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  # Ghazal, qawwali and film song titles are their opening words (the matla or mukhda).
+  lyric_fields: [title, title_hi]
+  audio: derived_features_only
+budget:
+  crawl_requests_per_round: 2000
+  per_domain_rps: 0.1  # pakmag.net and msidb.org ask for a 10 s crawl delay
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "Drama soundtracks, Coke Studio and singles in Tier B (draft), or film songs only?"
+  - "Reprise, unplugged and recreated versions of his own film songs: versions of the same song (draft), not new units."
+  - "Check that core wikipedia_list reads this page's Hindi, Pakistani film, drama and non-film tables."
