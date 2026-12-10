@@ -342,6 +342,28 @@
    "genre": "Qawwali"
   },
   {
+   "name": "Rahat Fateh Ali Khan",
+   "wikidata": "Q691490",
+   "born": 1974,
+   "country": "Pakistan",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Qawwali and film songs"
+  },
+  {
+   "name": "K. J. Yesudas",
+   "wikidata": "Q2051849",
+   "born": 1940,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Malayalam film songs"
+  },
+  {
    "name": "Umm Kulthum",
    "wikidata": "Q1110560",
    "born": 1898,
