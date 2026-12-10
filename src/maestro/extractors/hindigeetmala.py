@@ -23,7 +23,9 @@ handful, and a third Tier B lineage with so few songs throws the estimate off (6
 A source's `non_film_tier` (e.g. B, for a maestro whose canon includes non-film work: Amitabh, 3 Dec 2026)
 turns that off: the maestro's non-film songs become units of that tier at any year, also in enrich mode.
 The site files some non-film albums as films (Jagjit Singh's "Kahkashan 2", "Paigham E Mohabbat");
-the source's `non_film_albums` names them, and their songs count as non-film, in an album container.
+the source's `non_film_albums` names them (or its `non_film_album_pattern` matches them, for a maestro
+with many albums such as Ghulam Ali's "Mahtab (Ghulam Ali)"), and their songs count as non-film, in an
+album container.
 """
 
 from __future__ import annotations
@@ -41,14 +43,19 @@ BASE = "https://www.hindigeetmala.net/"
 ROLE_PAGES = {"singer": "singer", "composer": "music_director", "lyricist": "lyricist"}
 
 
-def maestro_path(store) -> str:
-    """The maestro's list page on the site, from the pack's `identity.ids.hindigeetmala` and
-    `roles.primary`: /singer/<name>.php, /music_director/<name>.php or /lyricist/<name>.php."""
-    name = (store.pack.data["identity"].get("ids") or {}).get("hindigeetmala")
-    if not name:
+def maestro_paths(store) -> list[str]:
+    """The maestro's list pages on the site, from the pack's `identity.ids.hindigeetmala` (a name, or a
+    list when the site files the maestro under two names: Yesudas and K J Yesudas) and `roles.primary`:
+    /singer/<name>.php, /music_director/<name>.php or /lyricist/<name>.php. The first is the main one."""
+    names = (store.pack.data["identity"].get("ids") or {}).get("hindigeetmala")
+    if not names:
         raise ValueError("the pack has no identity.ids.hindigeetmala (the <name> in /singer/<name>.php)")
     kind = ROLE_PAGES.get(store.pack.data["roles"]["primary"], "singer")
-    return f"/{kind}/{name}.php"
+    return [f"/{kind}/{n}.php" for n in ([names] if isinstance(names, str) else names)]
+
+
+def maestro_path(store) -> str:
+    return maestro_paths(store)[0]
 
 
 def maestro_roles(store) -> set[str]:
@@ -61,7 +68,9 @@ NON_FILM = re.compile(r"^non[- ]?film", re.I)
 
 def _non_film(source: dict, film: dict | None) -> bool:
     """A song outside films: no film, a "Non-Film (...)" album, or an album the pack names."""
-    return film is None or bool(NON_FILM.match(film["title"])) or film["title"] in source.get("non_film_albums", [])
+    pattern = source.get("non_film_album_pattern")
+    return (film is None or bool(NON_FILM.match(film["title"])) or film["title"] in source.get("non_film_albums", [])
+            or bool(pattern and re.search(pattern, film["title"], re.I)))
 
 
 def _text(s: str) -> str:
@@ -96,7 +105,7 @@ def parse(page: str) -> dict:
 
 
 def _person(store, path: str, name: str) -> int:
-    if path == maestro_path(store):
+    if path in maestro_paths(store):
         eid = store.maestro_entity()
         store.upsert_claim(eid, "xref", value=path, source_id=SOURCE)
         return eid
@@ -215,8 +224,11 @@ def _enrich(ctx, songs: list[dict], claim, source: dict) -> None:
 def extract(ctx) -> None:
     data = parse(ctx.page.text)
     if "page=" not in ctx.page.url:
+        # Later pages of the list this page heads (one of the maestro's names on the site).
+        here = re.sub(r"^https?://[^/]+", "", ctx.page.url).split("?")[0]
+        own = here if here in maestro_paths(ctx.store) else maestro_path(ctx.store)
         for p in range(2, data["pages"] + 1):
-            ctx.enqueue(urljoin(BASE, f"{maestro_path(ctx.store).lstrip('/')}?page={p}"), EXTRACTOR, "spine")
+            ctx.enqueue(urljoin(BASE, f"{own.lstrip('/')}?page={p}"), EXTRACTOR, "spine")
 
     store, raw = ctx.store, ctx.raw_page_id
     maestro = store.maestro_entity()
