@@ -33,10 +33,10 @@ registers:
     access: crawlable
     role: independent_check
     url: https://en.wikipedia.org/wiki/List_of_songs_recorded_by_Rahat_Fateh_Ali_Khan
-    _why: {reason: "~110 Hindi film, ~41 Pakistani film, ~83 drama and ~71 non-film rows, 1997-2024 (read 10 Dec 2026). Not complete (Hindi Geetmala has 300+ songs). Needs the core wikipedia_list extractor to read its tables.", confidence: 0.6}
+    _why: {reason: "~110 Hindi film, ~41 Pakistani film, ~83 drama and ~71 non-film rows, 1997-2024 (read 10 Dec 2026). Not complete (Hindi Geetmala has 300+ songs). The core wikipedia_list extractor reads only its film tables, as mentions; making it a unit source (drama and non-film tables too) is a small core change.", confidence: 0.6}
 sources:
   - {id: hindigeetmala, kind: semi, lineage: hindigeetmala, reliability: 0.8, access: crawlable, url: "https://www.hindigeetmala.net", non_film_tier: B, extractor: hindigeetmala, sweep: {url: "https://www.hindigeetmala.net/singer/rahat_fateh_ali_khan.php", extractor: hindigeetmala, purpose: spine}}
-  - {id: wikipedia_list, kind: semi, lineage: wiki, reliability: 0.7, access: crawlable, url: "https://en.wikipedia.org/wiki/List_of_songs_recorded_by_Rahat_Fateh_Ali_Khan", extractor: wikipedia_list, sweep: {url: "https://en.wikipedia.org/wiki/List_of_songs_recorded_by_Rahat_Fateh_Ali_Khan", extractor: wikipedia_list, purpose: spine}}
+  - {id: wikipedia_list, kind: semi, lineage: wiki, reliability: 0.7, access: crawlable, url: "https://en.wikipedia.org/wiki/List_of_songs_recorded_by_Rahat_Fateh_Ali_Khan", extractor: wikipedia_list, sweep: {url: "https://en.wikipedia.org/wiki/List_of_songs_recorded_by_Rahat_Fateh_Ali_Khan", extractor: wikipedia_list, purpose: enrich}, _why: {reason: "The core wikipedia_list extractor records each film-table row as a mention (popularity evidence), not a unit; its drama and non-film tables are not read yet."}}
   - {id: pakmag, kind: semi, lineage: pakmag, reliability: 0.85, access: crawlable, url: "https://pakmag.net/film/", extractor: pakmag, container_url: "https://pakmag.net/film/details.php?pid={xref}", _why: {reason: "Pakistani film song lists (no artist page for him found yet); needs a new core extractor and the host allowed."}}
   - {id: musicbrainz, kind: structured, lineage: musicbrainz, reliability: 0.8, access: api, api_rps: 1, distinct_ids: false, url: "https://musicbrainz.org/ws/2/", sweep: {url: "https://musicbrainz.org/ws/2/release?track_artist=014431e3-c5a3-4a57-b86b-fe8f2e3253ff&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits", purpose: spine}}
   - {id: discogs, kind: structured, lineage: discogs, reliability: 0.75, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, sweep: {url: "https://api.discogs.com/artists/526770/releases?sort=year&per_page=100&page=1", extractor: discogs, purpose: spine}, _why: {reason: "Details only, as for every singer: compilations would become their own containers."}}
@@ -76,4 +76,4 @@ budget:
 open_questions:
   - "Drama soundtracks, Coke Studio and singles in Tier B (draft), or film songs only?"
   - "Reprise, unplugged and recreated versions of his own film songs: versions of the same song (draft), not new units."
-  - "Check that core wikipedia_list reads this page's Hindi, Pakistani film, drama and non-film tables."
+  - "Wikipedia list as a unit source for his drama soundtracks and non-film songs (core wikipedia_list reads film tables as mentions only)."
