@@ -4,9 +4,9 @@
    "slug": "asha",
    "name": "Asha Bhosle",
    "unit": "song",
-   "units": 8978,
+   "units": 8847,
    "file": "canon/asha.json",
-   "generated_at": "2026-12-06T10:31:04+00:00",
+   "generated_at": "2026-12-10T18:12:24+00:00",
    "wikidata": "Q38393",
    "active": [
     1943,
@@ -14,8 +14,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "eddy-arnold",
@@ -37,9 +36,9 @@
    "slug": "geeta-dutt",
    "name": "Geeta Dutt",
    "unit": "song",
-   "units": 1584,
+   "units": 1573,
    "file": "canon/geeta-dutt.json",
-   "generated_at": "2026-12-06T10:31:37+00:00",
+   "generated_at": "2026-12-10T18:12:44+00:00",
    "wikidata": "Q470416",
    "active": [
     1946,
@@ -47,8 +46,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "hemant",
@@ -56,7 +54,7 @@
    "unit": "song",
    "units": 364,
    "file": "canon/hemant.json",
-   "generated_at": "2026-12-06T10:32:50+00:00",
+   "generated_at": "2026-12-10T18:13:12+00:00",
    "wikidata": "Q2732205",
    "active": [
     1942,
@@ -64,8 +62,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "jagjit-kaur",
@@ -104,9 +101,9 @@
    "slug": "kishore",
    "name": "Kishore Kumar",
    "unit": "song",
-   "units": 3223,
+   "units": 3061,
    "file": "canon/kishore.json",
-   "generated_at": "2026-12-06T10:31:27+00:00",
+   "generated_at": "2026-12-10T18:12:37+00:00",
    "wikidata": "Q471542",
    "active": [
     1946,
@@ -114,8 +111,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "lata",
@@ -138,9 +134,9 @@
    "slug": "mahendra-kapoor",
    "name": "Mahendra Kapoor",
    "unit": "song",
-   "units": 1631,
+   "units": 1597,
    "file": "canon/mahendra-kapoor.json",
-   "generated_at": "2026-12-06T10:32:10+00:00",
+   "generated_at": "2026-12-10T18:13:00+00:00",
    "wikidata": "Q2737017",
    "active": [
     1953,
@@ -148,8 +144,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "makhdoom",
@@ -172,9 +167,9 @@
    "slug": "manna-dey",
    "name": "Manna Dey",
    "unit": "song",
-   "units": 1663,
+   "units": 1625,
    "file": "canon/manna-dey.json",
-   "generated_at": "2026-12-06T10:31:59+00:00",
+   "generated_at": "2026-12-10T18:12:56+00:00",
    "wikidata": "Q156310",
    "active": [
     1942,
@@ -182,8 +177,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "rafi",
@@ -206,9 +200,9 @@
    "slug": "mukesh",
    "name": "Mukesh",
    "unit": "song",
-   "units": 1119,
+   "units": 1083,
    "file": "canon/mukesh.json",
-   "generated_at": "2026-12-06T10:32:24+00:00",
+   "generated_at": "2026-12-10T18:13:04+00:00",
    "wikidata": "Q2367593",
    "active": [
     1941,
@@ -216,8 +210,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "sajjad-hussain",
@@ -240,9 +233,9 @@
    "slug": "shamshad",
    "name": "Shamshad Begum",
    "unit": "song",
-   "units": 1322,
+   "units": 1310,
    "file": "canon/shamshad.json",
-   "generated_at": "2026-12-06T10:31:47+00:00",
+   "generated_at": "2026-12-10T18:12:49+00:00",
    "wikidata": "Q3764762",
    "active": [
     1941,
@@ -250,16 +243,15 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "suman",
    "name": "Suman Kalyanpur",
    "unit": "song",
-   "units": 1013,
+   "units": 1007,
    "file": "canon/suman.json",
-   "generated_at": "2026-12-06T10:32:36+00:00",
+   "generated_at": "2026-12-10T18:13:07+00:00",
    "wikidata": "Q3630686",
    "active": [
     1954,
@@ -267,16 +259,15 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "talat",
    "name": "Talat Mahmood",
    "unit": "song",
-   "units": 528,
+   "units": 522,
    "file": "canon/talat.json",
-   "generated_at": "2026-12-06T10:32:43+00:00",
+   "generated_at": "2026-12-10T18:13:10+00:00",
    "wikidata": "Q3595869",
    "active": [
     1945,
@@ -284,8 +275,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   }
  ],
  "registers": [
