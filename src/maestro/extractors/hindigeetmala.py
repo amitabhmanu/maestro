@@ -23,7 +23,9 @@ handful, and a third Tier B lineage with so few songs throws the estimate off (6
 A source's `non_film_tier` (e.g. B, for a maestro whose canon includes non-film work: Amitabh, 3 Dec 2026)
 turns that off: the maestro's non-film songs become units of that tier at any year, also in enrich mode.
 The site files some non-film albums as films (Jagjit Singh's "Kahkashan 2", "Paigham E Mohabbat");
-the source's `non_film_albums` names them, and their songs count as non-film, in an album container.
+the source's `non_film_albums` names them (or its `non_film_album_pattern` matches them, for a maestro
+with many albums such as Ghulam Ali's "Mahtab (Ghulam Ali)"), and their songs count as non-film, in an
+album container.
 """
 
 from __future__ import annotations
@@ -61,7 +63,9 @@ NON_FILM = re.compile(r"^non[- ]?film", re.I)
 
 def _non_film(source: dict, film: dict | None) -> bool:
     """A song outside films: no film, a "Non-Film (...)" album, or an album the pack names."""
-    return film is None or bool(NON_FILM.match(film["title"])) or film["title"] in source.get("non_film_albums", [])
+    pattern = source.get("non_film_album_pattern")
+    return (film is None or bool(NON_FILM.match(film["title"])) or film["title"] in source.get("non_film_albums", [])
+            or bool(pattern and re.search(pattern, film["title"], re.I)))
 
 
 def _text(s: str) -> str:
