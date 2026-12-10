@@ -33,9 +33,9 @@ registers:
     access: crawlable
     role: ground_truth
     url: "https://msidb.org/displayProfile.php?category=singers&artist=KJ%20Yesudas"
-    _why: {reason: "Malayalam music database since 2003 (12,000+ films and albums, 60,000+ songs). robots.txt allows AI crawlers with a 10 s delay but bars the filtered song lists (songs.php?...), so his songs come from film pages (m.php?mid=) and album pages (a.php?mid=) listed in its sitemaps: ~12,000 pages, about 34 hours at 10 s. Needs a new core extractor and the host allowed.", confidence: 0.7, evidence: [https://en.msidb.org/robots.txt, https://en.msidb.org/llms.txt]}
+    _why: {reason: "Malayalam music database since 2003 (12,000+ films and albums, 60,000+ songs). robots.txt allows AI crawlers with a 10 s delay but bars the filtered song lists (songs.php?...), so his songs come from film pages (m.php?mid=, about 9,500) and album pages (a.php?mid=) walked by id with the core msidb extractor: about a day at 10 s.", confidence: 0.7, evidence: [https://en.msidb.org/robots.txt, https://en.msidb.org/llms.txt]}
 sources:
-  - {id: msidb, kind: structured, lineage: msidb, reliability: 0.9, access: crawlable, url: "https://msidb.org/", extractor: msidb, sweep: {url: "https://msidb.org/sitemap.xml", extractor: msidb, purpose: spine}, container_url: "https://msidb.org/m.php?mid={xref}", _why: {reason: "Register for Tiers A (Malayalam) and B: see registers."}}
+  - {id: msidb, kind: structured, lineage: msidb, reliability: 0.9, access: crawlable, url: "https://msidb.org/", extractor: msidb, _why: {reason: "Register for Tiers A (Malayalam) and B: see registers. Its film (m.php, ids 1 to about 9,500) and album (a.php) pages are queued by id with python -m maestro.extractors.msidb; filtered lists are barred by robots.txt."}}
   - {id: hindigeetmala, kind: semi, lineage: hindigeetmala, reliability: 0.8, access: crawlable, url: "https://www.hindigeetmala.net", non_film_tier: B, extractor: hindigeetmala, sweep: {url: "https://www.hindigeetmala.net/singer/yesudas.php", extractor: hindigeetmala, purpose: spine}, _why: {reason: "Hindi film songs (no HFGK id found from the cloud; HFGK is not reachable here). Also k_j_yesudas (10+ songs) as a second seed."}}
   - {id: musicbrainz, kind: structured, lineage: musicbrainz, reliability: 0.8, access: api, api_rps: 1, distinct_ids: false, default_tier: C, url: "https://musicbrainz.org/ws/2/", sweep: {url: "https://musicbrainz.org/ws/2/release?track_artist=9634022a-8f04-4e44-94fa-33804458787f&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits", purpose: spine}}
   - {id: discogs, kind: structured, lineage: discogs, reliability: 0.75, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, sweep: {url: "https://api.discogs.com/artists/1788904/releases?sort=year&per_page=100&page=1", extractor: discogs, purpose: spine}, _why: {reason: "Details only, as for every singer: compilations would become their own containers."}}
@@ -73,12 +73,12 @@ legal:
   lyric_fields: [title, title_hi]
   audio: derived_features_only
 budget:
-  crawl_requests_per_round: 2000
+  crawl_requests_per_round: 20000
   per_domain_rps: 0.1  # pakmag.net and msidb.org ask for a 10 s crawl delay
   model_spend_usd: null
   review_hours_per_week: null
 open_questions:
-  - "msidb.org needs a new core extractor and the host allowed; a full sitemap pass is ~34 hours at its 10 s crawl delay."
+  - "msidb.org film and album pages are walked by id (filtered lists are barred): about a day at its 10 s crawl delay."
   - "Tamil, Telugu, Kannada and other languages: Tier C report-only (draft). Registers for them (e.g. Tamil film databases) can come later."
   - "The Hindi tier A checksum and HFGK id for pre-1985 Hindi film songs (Chitchor, Swami): look up on the PC."
   - "The two Hindi Geetmala pages (yesudas, k_j_yesudas): the pack seeds the first; add the second seed by hand until the extractor takes a list."

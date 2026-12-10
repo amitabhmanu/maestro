@@ -38,7 +38,7 @@ registers:
     _why: {reason: "No discography register exists for his albums; Tier B is built from Hindi Geetmala, MusicBrainz and Discogs and estimated from their overlap.", confidence: 0.6}
 sources:
   - {id: hindigeetmala, kind: semi, lineage: hindigeetmala, reliability: 0.8, access: crawlable, url: "https://www.hindigeetmala.net", non_film_tier: B, extractor: hindigeetmala, sweep: {url: "https://www.hindigeetmala.net/singer/ghulam_ali.php", extractor: hindigeetmala, purpose: spine}}
-  - {id: pakmag, kind: semi, lineage: pakmag, reliability: 0.85, access: crawlable, url: "https://pakmag.net/film/", extractor: pakmag, sweep: {url: "https://pakmag.net/film/artist/GhulamAli.php", extractor: pakmag, purpose: spine}, container_url: "https://pakmag.net/film/details.php?pid={xref}", _why: {reason: "Pakistan Film Magazine (pakmag.net): Pakistani film database with song lists per film (singers, music, poet) and a film-records page per artist (artist.php?pid=1161). robots.txt allows /film/ with a 10 s crawl delay (checked 10 Dec 2026). Needs a new core extractor and the host allowed (not reachable from the cloud sandbox yet).", confidence: 0.7, evidence: ["https://pakmag.net/film/artist.php?pid=1161", "https://pakmag.net/film/db/music.php"]}}
+  - {id: pakmag, kind: semi, lineage: pakmag, reliability: 0.85, access: crawlable, url: "https://pakmag.net/film/", extractor: pakmag, sweep: {url: "https://pakmag.net/film/artist/GhulamAli.php", extractor: pakmag, purpose: spine}, container_url: "https://pakmag.net/film/details.php?pid={xref}", _why: {reason: "Pakistan Film Magazine (pakmag.net): Pakistani film database with song lists per film (singers, music, poet) and a film-records page per artist (artist.php?pid=1161). robots.txt allows /film/ with a 10 s crawl delay (checked 10 Dec 2026). Read by the core pakmag extractor (artist records page, or the films an artist profile links).", confidence: 0.7, evidence: ["https://pakmag.net/film/artist.php?pid=1161", "https://pakmag.net/film/db/music.php"]}}
   - {id: musicbrainz, kind: structured, lineage: musicbrainz, reliability: 0.8, access: api, api_rps: 1, distinct_ids: false, default_tier: B, url: "https://musicbrainz.org/ws/2/", sweep: {url: "https://musicbrainz.org/ws/2/release?track_artist=ea0213e9-de08-4858-8915-c42e890df377&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits", purpose: spine}}
   - {id: discogs, kind: structured, lineage: discogs, reliability: 0.75, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, sweep: {url: "https://api.discogs.com/artists/824482/releases?sort=year&per_page=100&page=1", extractor: discogs, purpose: spine}, _why: {reason: "Details only, as for every singer: compilations would become their own containers."}}
   - {id: wikipedia, kind: semi, lineage: wiki, reliability: 0.6, access: crawlable, url: "https://en.wikipedia.org/wiki/Ghulam_Ali_(singer)"}
@@ -61,7 +61,7 @@ media_links:
   lyrics_sites: [rekhta.org, hindigeetmala.net]
   sources: {}
 popularity_signals:
-  contemporary: [binaca_geetmala, filmfare]
+  contemporary: [pakmag_hit, binaca_geetmala, filmfare]
   enduring: [reissues, wikipedia_articles, youtube, lastfm]
   esteem: [expert_posts]
   lists: expert_lists.tsv
