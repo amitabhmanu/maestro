@@ -47,7 +47,7 @@
             "bnf": {"type": ["string", "null"]},
             "discogs": {"type": ["string", "null"], "pattern": "^[0-9]+$"},
             "hfgk": {"oneOf": [{"type": ["string", "null"], "pattern": "^[0-9]+$"}, {"type": "array", "items": {"type": "string", "pattern": "^[0-9]+$"}, "minItems": 1}], "description": "Person id in HFGK Online V2.0 (hamraaz.org/filmssite/public/person.php?id=N). The core hamraaz extractor records the maestro's filmography and credits from it. A list: the first id is the maestro's own page; the others are credit records the user ruled are the maestro (a combined credit such as 'Lata Mangeshkar + Rafi')."},
-            "hindigeetmala": {"type": ["string", "null"], "pattern": "^[a-z0-9_]+$", "description": "Page name on hindigeetmala.net (/singer/<name>.php, e.g. mohammed_rafi). The core hindigeetmala extractor reads that list."},
+            "hindigeetmala": {"oneOf": [{"type": ["string", "null"], "pattern": "^[a-z0-9_]+$"}, {"type": "array", "items": {"type": "string", "pattern": "^[a-z0-9_]+$"}, "minItems": 1}], "description": "Page name on hindigeetmala.net (/singer/<name>.php, e.g. mohammed_rafi). The core hindigeetmala extractor reads that list. A list when the site files the maestro under two names (yesudas, k_j_yesudas); the first is the main page."},
             "pakmag": {"type": ["string", "null"], "pattern": "^[0-9]+$", "description": "Artist id on Pakistan Film Magazine (pakmag.net/film/artist.php?pid=N)."},
             "msidb": {"type": ["string", "null"], "description": "Singer profile name on Malayalam Sangeetham Info (msidb.org/displayProfile.php?category=singers&artist=<name>)."}
           },
