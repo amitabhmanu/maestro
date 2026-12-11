@@ -1,0 +1,97 @@
+from maestro import images as I
+
+PAGE = """<html><body><div id="mw-content-text"><div class="fullImageLink"></div>
+<div class="fileInfo">(954 × 642 pixels, file size: 384 KB, MIME type: <span class="mime-type">image/jpeg</span>)</div>
+<table><tr><td id="fileinfotpl&#95;aut" class="fileinfo-paramfield">Author</td><td>India Post, <a href="x">Government of India</a></td></tr>
+<tr><td id="fileinfotpl&#95;src">Source</td><td>[1]</td></tr></table>
+<span class="licensetpl&#95;short" style="display:none;">CC BY-SA 4.0</span>
+<span class="licensetpl&#95;link" style="display:none;">https://creativecommons.org/licenses/by-sa/4.0</span>
+<span class="licensetpl&#95;attr&#95;req" style="display:none;">true</span>
+<span class="licensetpl&#95;attr" style="display:none;">Photo by A. Person</span>
+</div><div class="printfooter"></div></body></html>"""
+
+
+def test_parse_and_accept_free_licence():
+    info = I.parse_file_page(PAGE)
+    assert info["licences"] == ["CC BY-SA 4.0"] and info["width"] == 954 and info["mime"] == "image/jpeg"
+    assert info["author"] == "India Post, Government of India" and info["attribution"] == "Photo by A. Person"
+    assert I.verdict(info) == ("accepted", "", "CC BY-SA 4.0")
+    assert I.credit_line(info, "CC BY-SA 4.0") == "Photo by A. Person / Wikimedia Commons, CC BY-SA 4.0"
+
+
+def test_verdicts_for_unfree_unknown_and_flagged_files():
+    base = {"licences": [], "trouble": "", "missing": False}
+    assert I.verdict({**base, "licences": ["Public domain"]})[0] == "accepted"
+    assert I.verdict({**base, "licences": ["PD-US-no notice"]})[0] == "accepted"
+    assert I.verdict({**base, "licences": ["GFDL"]})[0] == "rejected"
+    assert I.verdict({**base, "licences": ["GFDL", "CC BY 3.0"]}) == ("accepted", "", "CC BY 3.0")
+    assert I.verdict({**base, "licences": ["CC BY-NC 2.0"]})[0] == "review"
+    assert I.verdict(base) == ("rejected", "no machine-readable licence", "")
+    assert I.verdict({**base, "licences": ["CC0"], "trouble": "Nominated for deletion"})[0] == "rejected"
+    assert I.verdict({"missing": True})[0] == "rejected"
+    flagged = PAGE.replace("</div><div class=\"printfooter\">", "This file has been nominated for deletion.</div><div class=\"printfooter\">")
+    assert I.verdict(I.parse_file_page(flagged))[0] == "rejected"
+
+
+def test_file_names_and_thumbnails():
+    assert I.norm_file("http://commons.wikimedia.org/wiki/Special:FilePath/Mohammed%20Rafi%202016%20postcard%20of%20India.jpg") \
+        == "Mohammed_Rafi_2016_postcard_of_India.jpg"
+    assert I.thumb_url("Mohammed Rafi 2016 postcard of India.jpg", 120) == (
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Mohammed_Rafi_2016_postcard_of_India.jpg/"
+        "120px-Mohammed_Rafi_2016_postcard_of_India.jpg")
+    assert I.thumb_url("Logo.svg", 120).endswith("/120px-Logo.svg.png")
+
+
+class _Page:
+    def __init__(self, status, body=""):
+        self.status, self.text = status, body
+
+
+class _Fetcher:
+    def __init__(self):
+        self.urls = []
+
+    def fetch(self, url):
+        self.urls.append(url)
+        return _Page(404) if "Gone" in url else _Page(200, PAGE)
+
+
+def test_merge_check_and_report(tmp_path):
+    found = [{"subject": "Q1", "kind": "film", "label": "A", "year": 1950, "group": "hindi-films 1950s",
+              "role": "poster", "file": "A.jpg"},
+             {"subject": "Q2", "kind": "maestro", "label": "B", "year": "", "group": "maestros", "role": "portrait",
+              "file": "A.jpg"},
+             {"subject": "Q3", "kind": "film", "label": "C", "year": 1951, "group": "hindi-films 1950s",
+              "role": "still", "file": "Gone.jpg"}]
+    rows = I.merge([], found)
+    f = _Fetcher()
+    assert I.check(rows, f) == 2 and len(f.urls) == 2  # a file two subjects share is read once
+    assert f.urls[0].endswith("File:A.jpg")  # maestros first
+    assert {r["subject"]: r["status"] for r in rows} == {"Q1": "accepted", "Q2": "accepted", "Q3": "rejected"}
+    p = tmp_path / "images.tsv"
+    I.write_ledger(p, rows)
+    back = I.read_ledger(p)
+    assert len(back) == 3 and I.merge(back, found[:1])[0]["status"] in ("accepted", "rejected")
+    assert I.check(back, f) == 0  # nothing left unchecked
+    s = I.report(back, tmp_path / "rep")
+    assert s["hindi-films 1950s"] == {"files": 2, "accepted": 1, "rejected": 1, "review": 0, "unchecked": 0,
+                                      "subjects": 2, "with_accepted": 1}
+    assert (tmp_path / "rep" / "credits.json").exists() and (tmp_path / "rep" / "rejected.csv").exists()
+
+
+def test_site_writes_portraits_and_credits(tmp_path):
+    rows = [
+        {"subject": "Q1", "kind": "maestro", "label": "A", "year": "", "group": "maestros", "role": "", "file": "A.jpg",
+         "status": "accepted", "credit_line": "X / Wikimedia Commons, CC BY 4.0", "licence_url": "https://cc/by"},
+        {"subject": "Q2", "kind": "film", "label": "F <b>", "year": "1950", "group": "hindi-films 1950s", "role": "poster",
+         "file": "F.jpg", "status": "accepted", "credit_line": "Public domain", "licence_url": ""},
+        {"subject": "Q3", "kind": "maestro", "label": "C", "year": "", "group": "maestros", "role": "", "file": "C.jpg",
+         "status": "rejected", "credit_line": "", "licence_url": ""},
+    ]
+    n = I.site(rows, tmp_path)
+    assert n == {"portraits": 1, "credited": 2}
+    import json
+    imgs = json.loads((tmp_path / "canon" / "images.json").read_text())["maestros"]
+    assert list(imgs) == ["Q1"] and imgs["Q1"]["thumb"].endswith("/250px-A.jpg")
+    page = (tmp_path / "credits.html").read_text()
+    assert "F &lt;b&gt;" in page and "C.jpg" not in page and page.index("Maestros") < page.index("Hindi films")

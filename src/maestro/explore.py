@@ -130,15 +130,25 @@ def media_search(pack_data: dict[str, Any]) -> dict[str, list[dict[str, str]]]:
     return out
 
 
-def add_media(snap: dict[str, Any], pack_data: dict[str, Any]) -> dict[str, Any]:
+def add_media(snap: dict[str, Any], pack_data: dict[str, Any],
+              recordings: dict[str, dict[str, str]] | None = None) -> dict[str, Any]:
     """Give each unit of a snapshot its `media` (where to watch, listen, read) and the snapshot its searches.
 
     Reads only the snapshot (source links and popularity evidence, strongest first), so it also
-    refreshes snapshots whose database is gone. One link per site, the best first."""
+    refreshes snapshots whose database is gone. One link per site, the best first. `recordings`
+    ({unit id: entry}, default the atlas recordings ledger's rows for this maestro) adds a public domain
+    Internet Archive recording as the unit's first listen link, with its archive.org embed."""
+    if recordings is None:
+        from maestro.media import listen_entries
+
+        recordings = listen_entries().get(((snap.get("maestro") or {}).get("slug")) or "", {})
     sources = (pack_data.get("media_links") or {}).get("sources") or {}
     names = {}
     for unit in snap["units"]:
         found: dict[tuple[str, str], dict[str, str]] = {}
+        rec = recordings.get(str(unit.get("id")))
+        if rec and (not rec.get("title") or rec["title"] == unit.get("title")):
+            found[("listen", "Internet Archive")] = {k: v for k, v in rec.items() if k != "title"}
         cands = [(x["source"], x["url"], None) for x in unit.get("links", [])]
         cands += [(e["source"], e["url"], e.get("note")) for e in (unit.get("pop") or {}).get("evidence", []) if e.get("url")]
         for src, url, note in cands:

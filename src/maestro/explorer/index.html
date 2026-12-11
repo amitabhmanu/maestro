@@ -300,6 +300,9 @@ h2, h3 { font-family: var(--f-body); font-weight: 700; letter-spacing: -0.01em; 
 .disc::after { content: ""; position: absolute; width: 6%; aspect-ratio: 1; border-radius: 50%; background: #0d0c12; }
 .disc b { position: absolute; top: 37%; font: 800 calc(var(--ds, 56px) * .16)/1 var(--f-display); color: #fff; letter-spacing: .04em; z-index: 1; pointer-events: none; }
 .disc.off { filter: grayscale(.85) brightness(.95); opacity: .75; }
+.disc img { position: absolute; width: 62%; aspect-ratio: 1; border-radius: 50%; object-fit: cover; object-position: 50% 25%; z-index: 1; box-shadow: 0 0 0 2px rgba(0,0,0,.35); }
+.disc.photo b { display: none; }
+.disc.photo::after { z-index: 2; }
 @media (prefers-reduced-motion: no-preference) { .disc.spin { animation: spin 3.2s linear infinite; } }
 @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -525,7 +528,9 @@ function blank() { return { text: "", yFrom: null, yTo: null, tiers: [], people:
 // ---------------------------------------------------------------- loading
 async function boot() {
   const getJson = async url => { const r = await fetch(url); if (!r.ok) throw new Error(r.status); return r.json(); };
-  const [idx, cat] = await Promise.all([getJson("canon/index.json").catch(() => ({})), getJson("catalogue.json").catch(() => ({}))]);
+  const [idx, cat, img] = await Promise.all([getJson("canon/index.json").catch(() => ({})), getJson("catalogue.json").catch(() => ({})),
+    getJson("canon/images.json").catch(() => ({}))]);
+  S.img = img.maestros || {};
   S.index = idx.maestros || [];
   S.registers = idx.registers || [];
   { const i = S.registers.findIndex(r => r.slug === lsGet("filmReg")); if (i > 0) FS.ri = i; }
@@ -2036,7 +2041,9 @@ function catFor(m) {
   return S.cat.find(c => (qid && c.wikidata === qid) || fold(c.name) === fold(m.name)) || null;
 }
 function discHtml(name, c, cls = "") {
-  return `<span class="disc ${cls}" style="--h:${hueOf((c && c.genre) || name)}" aria-hidden="true"><b>${esc(initials(name))}</b></span>`;
+  // A freely licensed portrait (canon/images.json, from Wikimedia Commons) becomes the record's label.
+  const p = c && c.wikidata && (S.img || {})[c.wikidata], src = p && /^https:\/\/upload\.wikimedia\.org\//.test(p.thumb) ? p.thumb : "";
+  return `<span class="disc ${cls}${src ? " photo" : ""}" style="--h:${hueOf((c && c.genre) || name)}" aria-hidden="true"><b>${esc(initials(name))}</b>${src ? `<img src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('photo');this.remove()">` : ""}</span>`;
 }
 function loadingHtml(m) {
   return `<div class="empty">${m ? discHtml(m.name, catFor(m), "spin") : ""}<div style="margin-top:12px">Loading ${m ? esc(m.name) + "'s canon" : "the canon"}…</div></div>`;
@@ -2102,7 +2109,7 @@ function renderHome() {
       <div class="hfilters"><input id="hq" type="search" aria-label="Search maestros" placeholder="Name, genre or country" value="${esc(H.q)}">
         ${seg("hrole", H.role, ROLE_FILTERS.filter(([r]) => all.some(x => x.roles.includes(r))))}${seg("hregion", H.region, regions.map(r => [r, r]))}</div>
       ${shown.length ? groups : `<div class="empty">No maestro matches. Clear the search or a filter.</div>`}</section>` : ""}
-    <div class="foot"><span>Have a canon snapshot file?</span><button class="btn" type="button" id="openfile">Open a snapshot…</button><span>Names, years and Wikidata ids from Wikidata.</span></div>`;
+    <div class="foot"><span>Have a canon snapshot file?</span><button class="btn" type="button" id="openfile">Open a snapshot…</button><span>Names, years and Wikidata ids from Wikidata.</span>${Object.keys(S.img || {}).length ? `<a href="credits.html">Portraits: Wikimedia Commons, free licences (credits)</a>` : ""}</div>`;
   main.querySelectorAll("[data-open]").forEach(b => b.onclick = () => selectMaestro(b.dataset.open));
   main.querySelectorAll("[data-more]").forEach(b => b.onclick = () => { H.open = H.open === b.dataset.more ? null : b.dataset.more; renderHome(); });
   for (const [id, key] of [["hrole", "role"], ["hregion", "region"]]) {
@@ -2208,11 +2215,15 @@ const PL = { q: [], i: -1, d: null, small: false, embed: !(window.claude && type
 function ytId(url) { const m = String(url).match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/)([\w-]{11})/); return m ? m[1] : null; }
 function videoOf(u) {
   for (const m of u.media || []) if (m.kind === "watch") { const id = ytId(m.url); if (id) return { kind: "youtube", id, url: m.url, note: m.note, site: "YouTube" }; }
-  for (const m of u.media || []) { const a = String(m.url).match(/archive\.org\/details\/([^/?#]+)/); if (a) return { kind: "archive", id: a[1], url: m.url, note: m.note, site: "Internet Archive" }; }
+  for (const m of u.media || []) {
+    const a = String(m.url).match(/archive\.org\/details\/([^/?#]+)/); if (!a) continue;
+    const e = String(m.embed || "").match(/^https:\/\/archive\.org\/embed\/([\w.%\-\/]+)$/);  // one track of the item
+    return { kind: "archive", id: a[1], path: e ? e[1] : null, url: m.url, note: m.note, site: "Internet Archive" };
+  }
   return null;
 }
 function embedUrl(v) {
-  return v.kind === "youtube" ? `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1` : `https://archive.org/embed/${encodeURIComponent(v.id)}?autoplay=1`;
+  return v.kind === "youtube" ? `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1` : `https://archive.org/embed/${v.path || encodeURIComponent(v.id)}?autoplay=1`;
 }
 function playBtn(u, qs = "list", cls = "") {
   const v = videoOf(u); if (!v) return "";
