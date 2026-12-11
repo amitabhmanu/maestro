@@ -21,6 +21,22 @@ def test_musicbrainz_works_skip_parts_and_uncredited():
     assert page["page_size"] == 3
 
 
+def test_musicbrainz_works_skip_arrangements_keep_cowriters_and_translators():
+    data = {"work-count": 3, "work-offset": 0, "works": [
+        {"id": "w1", "title": "Autumn Leaves", "type": "Song",
+         "relations": [{"type": "translator", "artist": {"id": ME}},
+                       {"type": "composer", "artist": {"id": "kosma", "name": "Joseph Kosma"}},
+                       {"type": "arranger", "artist": {"id": "x", "name": "Someone"}}]},
+        {"id": "w2", "title": "Autumn Leaves", "type": None,
+         "relations": [{"type": "lyricist", "artist": {"id": ME}},
+                       {"type": "arrangement", "direction": "backward", "work": {"id": "w1"}}]},
+        {"id": "w3", "title": "Jingle Bells", "type": None, "relations": [{"type": "arranger", "artist": {"id": ME}}]},
+    ]}
+    page = musicbrainz_works.parse(data, ME, {"lyricist", "composer", "singer"})
+    assert [(w["id"], w["roles"], w["others"]) for w in page["works"]] == [
+        ("w1", ["lyricist"], [{"role": "composer", "name": "Joseph Kosma"}])]
+
+
 def test_wikidata_films_take_the_original_title_and_first_year():
     data = {"results": {"bindings": [
         {"film": {"value": "http://www.wikidata.org/entity/Q1"}, "title": {"value": "Touchez pas au grisbi"},

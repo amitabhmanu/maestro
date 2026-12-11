@@ -33,7 +33,7 @@ canon_model:
   container: film
   container_has_full_listing: false
   match_titles_across_containers: true  # most sources give songs without the film or show
-  kind_tiers: {stage_song: B, popular_song: B, unpublished: C, posthumous_completion: C, performance_recording: D}
+  kind_tiers: {film_song: A, stage_song: B, popular_song: B, unpublished: C, posthumous_completion: C, performance_recording: D}
   _why:
     reason: >-
       The song (work) is the unit: hundreds of singers recorded each one. A film is the container for
@@ -80,8 +80,15 @@ sources:
   # MusicBrainz works: ~413, of which ~337 credit him as a writer. A work only it knows is a song for neither film nor stage (B) until a film source places it.
   - {id: musicbrainz, kind: structured, lineage: musicbrainz, reliability: 0.75, access: api, api_rps: 1, distinct_ids: false, default_tier: B, url: "https://musicbrainz.org/ws/2/", sweep: {url: "https://musicbrainz.org/ws/2/work?artist=b342d50e-401c-4c77-b7e4-2b3e7beaf00a&limit=100&offset=0&fmt=json&inc=artist-rels+work-rels", extractor: musicbrainz_works, purpose: spine}}
   - {id: discogs, kind: structured, lineage: discogs, reliability: 0.75, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, _why: {reason: "19,000+ releases credit him, mostly other singers' records of his songs: details only, never a source of units (as for Eddy Arnold and Jean Wiener)."}}
-  - {id: wikipedia, kind: semi, lineage: wiki, reliability: 0.6, access: crawlable, url: "https://en.wikipedia.org/wiki/List_of_songs_with_lyrics_by_Johnny_Mercer"}
-  # The Hollywood film register (maestros/hollywood-films) places his film songs in their films.
+  # Wikipedia's partial list (about 50 songs, with years and composers, no films): units of tier B until the register places them.
+  - {id: wikipedia, kind: semi, lineage: wiki, reliability: 0.6, access: crawlable, default_tier: B, url: "https://en.wikipedia.org/wiki/List_of_songs_with_lyrics_by_Johnny_Mercer", sweep: {url: "https://en.wikipedia.org/wiki/List_of_songs_with_lyrics_by_Johnny_Mercer", extractor: wikipedia_songs, purpose: spine}}
+  # His songs with their own articles (core wikipedia_song_articles, same source): seed
+  # https://en.wikipedia.org/wiki/Category:Songs_with_lyrics_by_Johnny_Mercer and .../Category:Songs_written_by_Johnny_Mercer;
+  # an article whose lead names the film the song was written for places it there.
+  # The Academy's nominations for Best Original Song (Wikipedia's table): core oscar_songs places his 18 nominated songs in their films.
+  - {id: oscars, kind: semi, lineage: academy, reliability: 0.9, access: crawlable, url: "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Original_Song", sweep: {url: "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Original_Song", extractor: oscar_songs, purpose: spine}}
+  # The Hollywood film register (maestros/hollywood-films) places his film songs in their films (tier A):
+  # `maestro-films place --pack maestros/hollywood-films --canon maestros/johnny-mercer=DSN`.
   - {id: hollywood_films, kind: structured, lineage: wiki, reliability: 0.7, access: api, url: "https://query.wikidata.org/sparql"}
   - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
   # Reference only: robots.txt forbids ClaudeBot and the site signals use=reference.

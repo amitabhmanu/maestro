@@ -19,6 +19,10 @@ differently, song counts that differ) and a summary (summary.json, summary.md).
   maestro-films match --pack maestros/hindi-films [--dsn DSN]
   maestro-films report --pack maestros/hindi-films --out data/films
   maestro-films check-canon --pack maestros/hindi-films --canon maestros/rafi=DSN --out data/films
+  maestro-films place --pack maestros/hollywood-films --canon maestros/johnny-mercer=DSN [--source hollywood_films]
+
+`place` puts a work-level canon's songs (a lyricist's, whose other sources name no films) in the
+register's films: see `place_canon`.
 """
 
 from __future__ import annotations
@@ -1153,6 +1157,171 @@ def canon_films(canon: Store) -> list[Film]:
     return [Film(root, ms) for root, ms in sorted(out.items())]
 
 
+# Section titles of a score or stage film, never one song: not matched by title alone.
+GENERIC_TITLES = {"finale", "prologue", "epilogue", "overture", "main title", "end title", "end titles", "intro",
+                  "introduction", "entracte", "intermission", "exit music", "reprise", "medley", "opening", "theme",
+                  "main theme", "love theme", "lullaby"}
+
+
+def place_canon(register: Store, canon: Store, source_id: str, out: Path | None = None) -> dict[str, Any]:
+    """Place a maestro's songs in the register's films (a canon whose unit is the work, such as a
+    lyricist's: its other sources list songs without films).
+
+    A register song becomes a canon unit in its film (kind `film_song`, which the pack's
+    `canon_model.kind_tiers` tiers, and a `part_of` claim on a film container
+    keyed by the film's Wikidata id) when its listing credits the maestro as a writer, or when the canon
+    already holds a song of the same title and the film is the maestro's (another of its songs credits
+    the maestro as a writer) or the listing names a co-writer the canon gives that song. A song the
+    register marks as an earlier film's, reused, joins that film's unit as a later appearance, not a new
+    song. The register source is `source_id`, one of the canon pack's sources. Matches the rules cannot
+    confirm are written to `possible-placements.csv` for review; nothing is placed by year alone.
+    """
+    from maestro import filmsongs
+
+    pack = canon.pack.data
+    ident = pack["identity"]
+    me = [ident["name"], *ident.get("variants", [])]
+    span = ident.get("active") or [None, None]
+    lo = (span[0] or 0) - 1
+    hi = (span[1] or 9999) + 1
+    norm = Normaliser.for_store(register)
+    groups = Groups(register)
+    films = {f.id: f for f in films_in_groups(register)}
+    songs = filmsongs.load_songs(register, groups)
+    years = {fid: f.pick("year") for fid, f in films.items()}
+    titles = {fid: f.pick("title") for fid, f in films.items()}
+    filmsongs.mark_reuse(songs, years, titles)
+
+    def is_me(names: list[str]) -> bool:
+        return any(names_agree([n], [m], norm) for n in names for m in me)
+
+    # The canon's own songs by title, with the co-writers and years its sources give them. Titles are
+    # compared word for word (English titles: a consonant skeleton would join "Baía" and "Baby-O").
+    def words(t: str) -> str:
+        return norm.title(re.sub(r"[()\[\]]", " ", fold(t or "").replace("’", "'").replace("'", "")))
+
+    known: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    cowriters: dict[int, list[str]] = defaultdict(list)
+    unit_years: dict[int, set[int]] = defaultdict(set)
+    for r in canon.conn.execute(
+            """SELECT c.entity_id, c.field, c.value FROM claim c WHERE c.status = 'active' AND (c.field = 'year'
+                 OR (c.field = 'credit_unlinked' AND c.value ->> 'role' IN ('composer', 'lyricist', 'songwriter')))"""
+    ).fetchall():
+        if r["field"] == "year" and isinstance(r["value"], int):
+            unit_years[r["entity_id"]].add(r["value"])
+        elif r["field"] == "credit_unlinked":
+            cowriters[r["entity_id"]].append(r["value"]["name"])
+    for r in canon.conn.execute(canon._canon_units_sql(), canon._canon_params()).fetchall():
+        k = words(r["label"])
+        if k:
+            known[k].append({"id": r["id"], "title": r["label"], "cowriters": cowriters.get(r["id"], []),
+                             "years": unit_years.get(r["id"], set())})
+
+    def same_title(t: str) -> list[dict[str, Any]]:
+        k = words(t)
+        if not k or k in GENERIC_TITLES:
+            return []
+        got = list(known.get(k, []))
+        if len(k.split()) >= 3:  # "I'm an Old Cowhand" / "I'm an Old Cowhand (From the Rio Grande)"
+            got += [c for kk, cs in known.items() if kk != k and len(kk.split()) >= 3
+                    and (kk.startswith(k + " ") or k.startswith(kk + " ")) for c in cs]
+        return got
+
+    maestro = canon.maestro_entity()
+    def writer(s: dict[str, Any]) -> bool:
+        return is_me(s["lyr"]) or is_me(s["md"])
+
+    my_films = {fid for fid, ss in songs.items() if any(writer(s) and not s.get("reuse") for s in ss)}
+    # A film where two or more different songs carry titles of the canon's songs is the maestro's too.
+    for fid, ss in songs.items():
+        if len({words(s["title"]) for s in ss if same_title(s["title"])}) >= 2:
+            my_films.add(fid)
+    placed: dict[str, int] = {}  # title words -> canon unit
+    stats: Counter = Counter()
+    possible: list[dict[str, Any]] = []
+    placed_films: list[int] = []
+
+    def claim(eid, fld, value=None, ref=None):
+        canon.upsert_claim(eid, fld, value=value, ref_entity_id=ref, source_id=source_id,
+                           extractor="maestro-films place", extractor_version="1")
+
+    def film_container(fid: int) -> int:
+        f = films[fid]
+        qid = f.pick("qid")
+        key = f"film:{qid}" if qid else f"film:{titles[fid]}|{years[fid]}"
+        cid = canon.find_or_create_by_xref("container", source_id, key, titles[fid] or key)
+        claim(cid, "title", titles[fid] or key)
+        claim(cid, "container_kind", "film")
+        if years[fid]:
+            claim(cid, "year", years[fid])
+        if qid:
+            claim(cid, "wikidata", qid)
+        return cid
+
+    order = sorted(songs, key=lambda fid: (years.get(fid) or 9999, fid))
+    for fid in order:
+        y = years.get(fid)
+        if fid not in films or y is None or not lo <= y <= hi:
+            continue
+        for s in songs[fid]:
+            same = same_title(s["title"])
+            basis = None
+            if writer(s):
+                basis = "credited"
+            elif not same:
+                continue
+            elif fid in my_films:
+                basis = "title in the maestro's film"
+            elif any(names_agree(s["lyr"] + s["md"], c["cowriters"], norm) for c in same):
+                basis = "title and co-writer"
+            elif not (s["lyr"] + s["md"]) and any(abs(y - cy) <= 1 for c in same for cy in c["years"]):
+                basis = "title and year"
+            else:
+                possible.append({"film": titles[fid], "year": y, "wikidata": films[fid].pick("qid") or "",
+                                 "song": s["title"], "writers": "; ".join(s["lyr"] + s["md"]),
+                                 "singers": "; ".join(s["sing"]), "canon_songs": "; ".join(c["title"] for c in same),
+                                 "canon_years": "; ".join(str(x) for c in same for x in sorted(c["years"]))})
+                continue
+            # One song, one unit: a reprise, another version in the same film, or the song again in a later
+            # film (the register's reuse mark, or the same title already placed) joins the first one.
+            base = norm.title(re.sub(r"(\s*[(\[][^)\]]*[)\]])+\s*$", "", s["title"] or "").replace("’", "").replace("'", ""))
+            earlier = next((u for kk, u in placed.items() if kk == base or (
+                min(len(kk.split()), len(base.split())) >= 3 and (kk.startswith(base + " ") or base.startswith(kk + " ")))),
+                None)
+            cid = film_container(fid)
+            if earlier is not None:
+                kind = (s.get("reuse") or {}).get("kind") or "same title, placed earlier"
+                claim(earlier, "part_of", {"reuse": kind}, ref=cid)  # the earliest film stays its container
+                stats["reused"] += 1
+                continue
+            uid = canon.find_or_create_by_xref(canon.pack.unit, source_id, f"song:{s['id']}", s["title"])
+            placed[base] = uid
+            claim(uid, "title", s["title"])
+            claim(uid, "part_of", {"position": s["n"]} if s["n"] else {}, ref=cid)
+            claim(uid, "work_kind", "film_song")  # the pack's canon_model.kind_tiers gives its tier
+            claim(uid, "placement", {"basis": basis, "film": titles[fid], "year": y})
+            for role, names in (("lyricist", s["lyr"]), ("composer", s["md"]), ("singer", s["sing"])):
+                for n in names:
+                    if is_me([n]):
+                        claim(uid, "credit", {"role": role}, ref=maestro)
+                    else:
+                        claim(uid, "credit_unlinked", {"role": role, "name": n})
+            placed_films.append(fid)
+            stats[basis] += 1
+    result = {"placed": sum(v for k, v in stats.items() if k != "reused"), **stats,
+              "films": len(set(placed_films)), "possible": len(possible)}
+    if out is not None:
+        out.mkdir(parents=True, exist_ok=True)
+        path = out / "possible-placements.csv"
+        with path.open("w", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, fieldnames=["film", "year", "wikidata", "song", "writers", "singers", "canon_songs",
+                                               "canon_years"])
+            w.writeheader()
+            w.writerows(possible)
+        result["possible_file"] = str(path)
+    return result
+
+
 def check_canon(register: Store, canon: Store, out: Path) -> dict[str, Any]:
     """Compare a maestro's canon films with the register: matched by source xref (e.g. the same HFGK
     film id), else by title key and year. Each canon film is flagged where an independent source in
@@ -1288,7 +1457,7 @@ def plan(store: Store, what: str, batch: int | None = None) -> dict[str, Any]:
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="maestro-films", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("command", choices=["match", "report", "check-canon", "decide", "plan"])
+    p.add_argument("command", choices=["match", "report", "check-canon", "place", "decide", "plan"])
     p.add_argument("--what", choices=list(PLANS), help="plan: which enrichment to queue (then run maestro-crawl "
                                                         "with no --seed)")
     p.add_argument("--batch", type=int, default=0, help="plan: films per request (default per source)")
@@ -1298,7 +1467,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--pack", required=True, help="a register pack, e.g. maestros/hindi-films")
     p.add_argument("--dsn", help="register store (default $MAESTRO_DSN_<SLUG>)")
     p.add_argument("--out", type=Path, help="folder for report files (default <data dir>/<slug>/report)")
-    p.add_argument("--canon", action="append", default=[], help="check-canon: maestros/<slug>=<dsn> (repeatable)")
+    p.add_argument("--canon", action="append", default=[], help="check-canon, place: maestros/<slug>=<dsn> (repeatable)")
+    p.add_argument("--source", help="place: the canon pack's source id for this register (default: the register's "
+                                    "slug with underscores)")
     args = p.parse_args(argv)
     pack = load_pack(args.pack)
     if pack.data["identity"].get("kind") != "register":
@@ -1323,6 +1494,20 @@ def main(argv: list[str] | None = None) -> int:
             p.error("decide needs FILM_ID FLAG VALUE")
         fid, flag, value = args.decision
         result = decide(store, int(fid), flag, value, args.note)
+    elif args.command == "place":
+        if len(args.canon) != 1:
+            p.error("place needs one --canon maestros/<slug>=<dsn>")
+        folder, _, cdsn = args.canon[0].partition("=")
+        cpack = load_pack(folder)
+        canon = Store.connect(config.dsn_for(cpack.slug, cdsn or None), cpack)
+        canon.migrate()
+        canon.sync_sources()
+        sid = args.source or pack.slug.replace("-", "_")
+        if sid not in {x["id"] for x in cpack.data["sources"]}:
+            p.error(f"{folder} has no source {sid!r} (pass --source)")
+        with canon.conn.transaction():
+            result = place_canon(store, canon, sid, out / cpack.slug)
+        canon.close()
     else:
         if not args.canon:
             p.error("check-canon needs --canon maestros/<slug>=<dsn>")

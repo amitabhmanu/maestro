@@ -49,6 +49,23 @@
    ]
   },
   {
+   "slug": "ghulam-ali",
+   "name": "Ghulam Ali",
+   "unit": "song",
+   "units": 272,
+   "file": "canon/ghulam-ali.json",
+   "generated_at": "2026-12-10T23:27:27+00:00",
+   "wikidata": "Q3595190",
+   "active": [
+    1960,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
    "slug": "hemant",
    "name": "Hemant Kumar",
    "unit": "song",
@@ -96,6 +113,23 @@
    "roles": [
     "composer"
    ]
+  },
+  {
+   "slug": "johnny-mercer",
+   "name": "Johnny Mercer",
+   "unit": "work",
+   "units": 411,
+   "file": "canon/johnny-mercer.json",
+   "generated_at": "2026-12-11T05:01:26+00:00",
+   "wikidata": "Q363698",
+   "active": [
+    1930,
+    1976
+   ],
+   "roles": [
+    "lyricist"
+   ],
+   "draft": true
   },
   {
    "slug": "kishore",
@@ -180,6 +214,23 @@
    ]
   },
   {
+   "slug": "mehdi-hassan",
+   "name": "Mehdi Hassan",
+   "unit": "song",
+   "units": 753,
+   "file": "canon/mehdi-hassan.json",
+   "generated_at": "2026-12-10T23:27:27+00:00",
+   "wikidata": "Q395249",
+   "active": [
+    1952,
+    2010
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
    "slug": "rafi",
    "name": "Mohammed Rafi",
    "unit": "song",
@@ -211,6 +262,40 @@
    "roles": [
     "singer"
    ]
+  },
+  {
+   "slug": "nusrat",
+   "name": "Nusrat Fateh Ali Khan",
+   "unit": "song",
+   "units": 247,
+   "file": "canon/nusrat.json",
+   "generated_at": "2026-12-10T23:27:27+00:00",
+   "wikidata": "Q299073",
+   "active": [
+    1965,
+    1997
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "rahat",
+   "name": "Rahat Fateh Ali Khan",
+   "unit": "song",
+   "units": 415,
+   "file": "canon/rahat.json",
+   "generated_at": "2026-12-10T23:27:27+00:00",
+   "wikidata": "Q691490",
+   "active": [
+    1997,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
   },
   {
    "slug": "sajjad-hussain",
@@ -276,74 +361,6 @@
    "roles": [
     "singer"
    ]
-  },
-  {
-   "slug": "ghulam-ali",
-   "name": "Ghulam Ali",
-   "unit": "song",
-   "units": 272,
-   "file": "canon/ghulam-ali.json",
-   "generated_at": "2026-12-10T23:27:27+00:00",
-   "wikidata": "Q3595190",
-   "active": [
-    1960,
-    2026
-   ],
-   "roles": [
-    "singer"
-   ],
-   "draft": true
-  },
-  {
-   "slug": "mehdi-hassan",
-   "name": "Mehdi Hassan",
-   "unit": "song",
-   "units": 753,
-   "file": "canon/mehdi-hassan.json",
-   "generated_at": "2026-12-10T23:27:27+00:00",
-   "wikidata": "Q395249",
-   "active": [
-    1952,
-    2010
-   ],
-   "roles": [
-    "singer"
-   ],
-   "draft": true
-  },
-  {
-   "slug": "nusrat",
-   "name": "Nusrat Fateh Ali Khan",
-   "unit": "song",
-   "units": 247,
-   "file": "canon/nusrat.json",
-   "generated_at": "2026-12-10T23:27:27+00:00",
-   "wikidata": "Q299073",
-   "active": [
-    1965,
-    1997
-   ],
-   "roles": [
-    "singer"
-   ],
-   "draft": true
-  },
-  {
-   "slug": "rahat",
-   "name": "Rahat Fateh Ali Khan",
-   "unit": "song",
-   "units": 415,
-   "file": "canon/rahat.json",
-   "generated_at": "2026-12-10T23:27:27+00:00",
-   "wikidata": "Q691490",
-   "active": [
-    1997,
-    2026
-   ],
-   "roles": [
-    "singer"
-   ],
-   "draft": true
   }
  ],
  "registers": [
