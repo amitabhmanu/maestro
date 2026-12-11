@@ -73,9 +73,15 @@ def search(args):
         gems = [t for t in gems["tags"] if not t.get("untagged_seen_at")]
     before = _before(args.before or [])
     http = Http(args.rps)
-    meta_cache: dict[str, dict | None] = {}
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
+    # metadata (trimmed, no audio) and search results persist, so a song list of thousands that
+    # shares films and compilations fetches each item and each query once, across restarts too
+    cache_path = out / "search-cache.json"
+    disk = json.load(open(cache_path, encoding="utf-8")) if cache_path.exists() else {}
+    meta_cache: dict[str, dict | None] = disk.get("meta", {})
+    QUERY_CACHE.clear()
+    QUERY_CACHE.update(disk.get("queries", {}))
     cand_rows, best_rows = [], []
     done = set()
     if args.resume and (out / "best.csv").exists():  # carry on after an interruption
@@ -104,6 +110,9 @@ def search(args):
               f" ({len(cands)} candidates)", file=sys.stderr)
         _write(out / "candidates.csv", cand_rows)  # after every gem, so an interruption loses nothing
         _write(out / "best.csv", best_rows)
+        if n % 20 == 0:
+            cache_path.write_text(json.dumps({"meta": {k: v for k, v in meta_cache.items() if v},
+                                              "queries": QUERY_CACHE}), encoding="utf-8")
     _write(out / "candidates.csv", cand_rows)
     _write(out / "best.csv", best_rows)
     summary = _summary(best_rows)
@@ -201,14 +210,14 @@ def _ia_candidates(http, cache, g):
             # whole radio programmes (Radio Ceylon, SLBC) name every film and fill all 20 rows of a
             # film query, crowding out song uploads; they never hold a song as a file of its own
             {"q": f"({q}) AND mediatype:(audio) AND NOT identifier:(radio-ceylon* OR slbc-*)", "fl[]": ["identifier"], "rows": 20, "output": "json"}, doseq=True)
-        try:
-            docs = json.loads(http.get(url))["response"]["docs"]
-        except Exception as e:  # noqa: BLE001
-            print(f"  search failed ({q}): {e}", file=sys.stderr)
-            FAILS[0] += 1
-            continue
-        for d in docs:
-            ident = d["identifier"]
+        if url not in QUERY_CACHE:
+            try:
+                QUERY_CACHE[url] = [d["identifier"] for d in json.loads(http.get(url))["response"]["docs"]]
+            except Exception as e:  # noqa: BLE001
+                print(f"  search failed ({q}): {e}", file=sys.stderr)
+                FAILS[0] += 1
+                continue
+        for ident in QUERY_CACHE[url]:
             meta = _metadata(http, cache, ident)
             if not meta:
                 continue
@@ -234,6 +243,9 @@ def _ia_candidates(http, cache, g):
     return list(by_rec.values())
 
 
+QUERY_CACHE: dict[str, list[str]] = {}  # search URL -> identifiers
+FILE_KEYS = ("name", "title", "artist", "album", "comment", "creator", "format", "size", "length", "source")
+
 FAILS = [0]  # network failures while searching the current gem (a sleeping PC loses DNS)
 
 
@@ -241,7 +253,9 @@ def _metadata(http, cache, ident):
     """An item's metadata; a failed fetch is not cached, so a network outage is not remembered."""
     if ident not in cache:
         try:
-            cache[ident] = json.loads(http.get(f"https://archive.org/metadata/{ident}"))
+            meta = json.loads(http.get(f"https://archive.org/metadata/{ident}"))
+            cache[ident] = {"metadata": meta.get("metadata", {}),  # trimmed: what the rules read
+                            "files": [{k: f[k] for k in FILE_KEYS if k in f} for f in meta.get("files", [])]}
         except Exception:  # noqa: BLE001
             FAILS[0] += 1
             return None
@@ -302,7 +316,7 @@ def _before_candidate(http, cache, g, b):
 
 
 NON_ORIGINAL = re.compile(r"\b(cover(ed)? by|cover|karaoke|re-?mix|mix|pitch|instrumental|unplugged|tribute|"
-                          r"recreated|reprise|guitar|flute|piano|sax(ophone)?|harmonium|violin|live)\b|\bwith (mamta|tanusrita|friends?|my|me)\b")
+                          r"recreated|revival|jhankar|reprise|guitar|flute|piano|sax(ophone)?|harmonium|violin|live)\b|\bwith (mamta|tanusrita|friends?|my|me)\b")
 RIP_SITES = re.compile(r"pagal ?new|pagal ?world|hotmentos|songs ?\.? ?pk|djmaza|mr-?jatt|webmusic|downloadming|"
                        r"songspk|bestwap|wapking|djpunjab|mp3mad|raag\.fm|freshmaza|mymp3song|songsdl|mp3hungama|radiorocking|"
                        r"(www\.|@ ?)[a-z0-9-]+\.(com|net|in|pk|me|co)\b")
@@ -327,8 +341,16 @@ def _non_original(text):
     return m.group(0) if m else ""
 
 
+# Sites whose own archive is on the Internet Archive, uploaded by the site itself: their name is a
+# signature, not the mark of a piracy download site re-hosting label files. VintageSense.com: a
+# vintage subcontinent music site; its owner uploaded ~260 items (2013, CC BY 3.0, source "78",
+# "mainly produced / recorded before 1960"), one song per file, named with song id, year, film and
+# singers. Measured quality (noise floor, bandwidth) still decides whether a file is a good pick.
+TRUSTED_SITES = re.compile(r"(www\.)?vintagesense\.com")
+
+
 def _rip_site(text):
-    m = RIP_SITES.search(text)
+    m = RIP_SITES.search(TRUSTED_SITES.sub(" ", text))
     return m.group(0) if m else ""
 
 
@@ -481,12 +503,168 @@ def rip_check(args):
                      .most_common(), indent=1))
 
 
+# ---------------------------------------------------------------- sweep
+
+# Collections whose items the title search cannot reach: item titles name no song (VintageSense
+# numbers its items; the record collectors' society files a disc under its sleeve), so the songs are
+# found only by reading every item's file list.
+SWEEPS = {
+    "vintagesense": "identifier:*VintageSense*",
+    "sirc": "collection:MudritSangeet AND mediatype:audio",  # Society of Indian Record Collectors (Chandvankar)
+    "great78-india": "collection:georgeblood AND coverage:India",
+}
+VS_NAME = re.compile(r"VintageSense\.com_(?P<year>\d{4})_(?P<film>.+?)-+\d{4}-*_(?P<singers>.+?)_\d{4}-.*?-\d{4}-+"
+                     r"(?P<song>.+?)_VintageSense", re.I)
+
+
+def sweep(args):
+    """Read every file of the SWEEPS collections, match them to the gems up to 1965, measure the
+    eligible matches and re-pick each gem's best recording in an existing search output."""
+    gems = json.load(open(args.gems, encoding="utf-8"))
+    if isinstance(gems, dict):
+        gems = [t for t in gems["tags"] if not t.get("untagged_seen_at")]
+    gems = [g for g in gems if g.get("year") and int(g["year"]) <= LAST_PD_YEAR]
+    buckets = collections.defaultdict(list)  # songs by the first letters of their title: thousands of
+    for g in gems:                            # songs against tens of thousands of files stays fast
+        k = norm(g["title"])
+        if k:
+            buckets[k[:2]].append((k, g))
+    out = Path(args.out)
+    best = list(csv.DictReader(open(out / "best.csv", encoding="utf-8")))
+    cands_all = list(csv.DictReader(open(out / "candidates.csv", encoding="utf-8")))
+    http = Http(args.rps)
+    cache_path = out / "sweep-metadata.json"  # item metadata only (no audio), so a rerun skips fetches
+    cache = json.load(open(cache_path, encoding="utf-8")) if cache_path.exists() else {}
+    found = collections.defaultdict(dict)  # (maestro, unit) -> {(ident, stem): candidate}
+    for name in args.collections:
+        q = SWEEPS[name]
+        url = IA_SEARCH + "?" + urllib.parse.urlencode({"q": q, "fl[]": "identifier", "rows": 10000, "output": "json"})
+        idents = [d["identifier"] for d in json.loads(http.get(url))["response"]["docs"]]
+        print(f"{name}: {len(idents)} items", file=sys.stderr)
+        for i, ident in enumerate(idents, 1):
+            if ident not in cache:
+                meta = _metadata(http, {}, ident)
+                if meta is None:
+                    continue
+                cache[ident] = {"metadata": meta.get("metadata", {}),
+                                "files": [f for f in meta.get("files", []) if f.get("format") in LOSSLESS | LOSSY]}
+                if i % 50 == 0:
+                    cache_path.write_text(json.dumps(cache), encoding="utf-8")
+            _sweep_item(ident, cache[ident], buckets, found, name)
+        cache_path.write_text(json.dumps(cache), encoding="utf-8")
+    byrow = {(r["maestro"], r["unit"]): r for r in best}
+    changed = []
+    for g in gems:
+        key = (g.get("maestro", ""), str(g["unit"]))
+        cands = sorted(found.get(key, {}).values(), key=_rank, reverse=True)
+        if not cands:
+            continue
+        for c in [c for c in cands if _eligible(c)][: args.measure_top]:
+            c.update(_measure(http, c["download"]))
+            if c.get("noise_floor_db") not in (None, "") and c["noise_floor_db"] < -60:
+                c["non_original"] = c["non_original"] or "modern recording (noise floor under -60 dB)"
+        cands.sort(key=_rank, reverse=True)
+        known = {(c["identifier"], c["file"]) for c in cands_all if (c["maestro"], c["unit"]) == key}
+        for c in cands:
+            if (c["identifier"], c["file"]) not in known:
+                cands_all.append({"maestro": key[0], "unit": g["unit"], "eligible": _eligible(c), **c})
+        new = next((c for c in cands if _eligible(c) and c.get("measured_q") is not None), None)
+        r = byrow.get(key)
+        if not new or r is None:
+            continue
+        old_q = _row_quality(r) if r["status"] in GOOD else None
+        if old_q is not None and (r["identifier"], r["file"]) == (new["identifier"], new["file"]):
+            continue
+        if old_q is not None and new["measured_q"] <= old_q:
+            continue
+        had = r["before"] in ("already matched", "found")
+        status = (r["status"] if r["status"] in ("new", "better than before") else
+                  "better than before" if had else "new")
+        prev = f"{r['status']}: {r.get('identifier', '')}/{r.get('file', '')}" if r["status"] in GOOD else r["status"]
+        for k in BEST_FIELDS:
+            r[k] = ""
+        r.update(status=status, **{k: new.get(k, "") for k in BEST_FIELDS}, gap="",
+                 found_by=f"sweep ({new['sweep']})", replaced=prev)
+        changed.append((key, prev, new["measured_q"], old_q))
+        print(f"{key}: {prev[:60]} -> {new['identifier']}/{new['file'][:60]} (q {old_q} -> {new['measured_q']})",
+              file=sys.stderr)
+    for r in best:  # _summary compares these as Python values
+        r["lossless"] = r.get("lossless") in (True, "True")
+    _write(out / "best.csv", best)
+    _write(out / "candidates.csv", cands_all)
+    s = _summary(best)
+    s["sweep"] = {"collections": args.collections, "gems_with_matches": len(found), "picks_changed": len(changed)}
+    (out / "summary.json").write_text(json.dumps(s, indent=1), encoding="utf-8")
+    print(json.dumps(s, indent=1))
+
+
+def _sweep_item(ident, meta, buckets, found, sweep_name):
+    m = meta["metadata"]
+    text = " ".join(_s(m.get(f)) for f in ("title", "description", "subject", "notes", "creator")).lower()
+    for f in meta["files"]:
+        vs = VS_NAME.search(f["name"])
+        if vs:
+            title = vs["song"].replace("-", " ")
+            ftext = f"{vs['film']} {vs['singers']} {vs['year']}".replace("-", " ").lower()
+        else:
+            title = f.get("title") or (_s(m.get("title")) if len(meta["files"]) <= 3 else "") or Path(f["name"]).stem
+            ftext = ""
+        nt = norm(str(title))
+        if len(nt.split()) < 3:
+            continue
+        whole = f"{text} {ftext} {f['name'].lower()} {_s(f.get('artist')).lower()}"
+        for gk, g in buckets.get(nt[:2], []):
+            if not any(nm in whole for nm in NAMES.get(g.get("maestro"), [])):
+                continue
+            s = sim(gk, nt)
+            if s < 0.72:
+                continue
+            c = _ia_candidate(ident, {"metadata": m, "files": meta["files"]}, f, title, s, g, f"{text} {ftext}")
+            c["sweep"] = sweep_name
+            key = (g.get("maestro", ""), str(g["unit"]))
+            rk = (ident, Path(f["name"]).stem)
+            if rk not in found[key] or _rank(c) > _rank(found[key][rk]):
+                found[key][rk] = c
+
+
+def _row_quality(r):
+    """The measured quality of a best.csv row, recomputed from its stored measurements."""
+    try:
+        bw, floor, clipped = float(r["bandwidth_khz"]), float(r["noise_floor_db"]), float(r["clipped_pct"])
+    except (KeyError, ValueError):
+        return -1
+    return round(min(40, bw * 3) + min(40, -floor) + (20 if clipped < 0.05 else 10 if clipped < 0.5 else 0))
+
+
 def _write(path, rows):
     keys = list(dict.fromkeys(k for r in rows for k in r))
     with open(path, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, keys)
         w.writeheader()
         w.writerows(rows)
+
+
+GOOD = ("same as before", "better than before", "new")
+
+
+def shopping(args):
+    """The gems still without a clean legal recording, with store search links, for Amitabh to buy or
+    look up in his own collection (own_files.py then adds what he has to the sound map)."""
+    rows = []
+    for r in csv.DictReader(open(args.best, encoding="utf-8")):
+        if r["status"] in GOOD:
+            continue
+        words = re.sub(r"[^A-Za-z ]+", " ", r["title"]).split()[:5]
+        q = " ".join(words + re.sub(r"[^A-Za-z ]+", " ", r["film"]).split()[:3])
+        name = {"rafi": "Mohammed Rafi", "lata": "Lata Mangeshkar"}.get(r["maestro"], r["maestro"])
+        rows.append({"maestro": r["maestro"], "unit": r["unit"], "year": r["year"], "film": r["film"],
+                     "title": r["title"],
+                     "why": "after 1965: no free legal source" if r["status"].startswith("after") else r["status"],
+                     "itunes": "https://music.apple.com/in/search?term=" + urllib.parse.quote(f"{q} {name}"),
+                     "saregama": "https://www.google.com/search?q=" + urllib.parse.quote(f"site:saregama.com {q}")})
+    rows.sort(key=lambda r: (r["maestro"], int(r["year"] or 0), r["film"]))
+    _write(Path(args.out), rows)
+    print(f"{len(rows)} gems to find", file=sys.stderr)
 
 
 def main():
@@ -505,8 +683,17 @@ def main():
     r.add_argument("--out", required=True, help="CSV to write")
     r.add_argument("--metadata", action="store_true", help="also read each item's archive.org metadata")
     r.add_argument("--rps", type=float, default=1.0)
+    sh = sub.add_parser("shopping", help="gems still without a clean recording, with store search links")
+    sh.add_argument("--best", required=True, help="best.csv from search")
+    sh.add_argument("--out", required=True)
+    sw = sub.add_parser("sweep", help="read whole collections the title search misses; re-pick gems in OUT")
+    sw.add_argument("--gems", required=True)
+    sw.add_argument("--out", required=True, help="an existing search output (best.csv, candidates.csv)")
+    sw.add_argument("--collections", nargs="+", default=list(SWEEPS), choices=list(SWEEPS))
+    sw.add_argument("--measure-top", type=int, default=3)
+    sw.add_argument("--rps", type=float, default=1.0)
     args = ap.parse_args()
-    {"search": search, "rip-check": rip_check}[args.cmd](args)
+    {"search": search, "rip-check": rip_check, "shopping": shopping, "sweep": sweep}[args.cmd](args)
 
 
 if __name__ == "__main__":

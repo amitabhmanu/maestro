@@ -1,0 +1,33 @@
+{
+ "rafi": {
+  "gems": 2438,
+  "public_domain": 2438,
+  "had_recording_before": 119,
+  "has_good_recording_now": 406,
+  "new": 298,
+  "better_than_before": 12,
+  "only_doubtful": 207,
+  "lossless": 9,
+  "before_was_rip_or_cover": 12
+ },
+ "lata": {
+  "gems": 2821,
+  "public_domain": 2821,
+  "had_recording_before": 177,
+  "has_good_recording_now": 562,
+  "new": 386,
+  "better_than_before": 17,
+  "only_doubtful": 313,
+  "lossless": 0,
+  "before_was_rip_or_cover": 1
+ },
+ "sweep": {
+  "collections": [
+   "vintagesense",
+   "sirc",
+   "great78-india"
+  ],
+  "gems_with_matches": 1741,
+  "picks_changed": 580
+ }
+}

@@ -124,7 +124,7 @@ textarea { font-family: var(--mono); font-size: 12px; width: 100%; min-height: 6
 <script>
 const ALL = /*MAP_DATA*/null;
 const BOOK = ALL.maestros || { rafi: Object.assign({ name: "Mohammed Rafi", short: "Rafi" }, ALL) };
-const MODEL_NAMES = { mert: "MERT", clap: "CLAP", craft: "20 features" };
+const MODEL_NAMES = { mert: "MERT", clap: "CLAP", "clap-lp4k": "CLAP, same narrow band", craft: "20 features" };
 const PALETTE = ["#4269d0", "#efb118", "#ff725c", "#6cc5b0", "#3ca951", "#ff8ab7", "#a463f2", "#97bbf5", "#9c6b4e", "#e45756"];
 let who, DATA, recs, maps, S, models, byNum;
 let model, colourBy = "cluster", sel = null, hover = null, query = "", hidden = new Set();
@@ -246,12 +246,12 @@ cv.addEventListener("mousemove", e => { const p = nearest(e); hover = p ? p.k : 
     tip.style.left = Math.min(p.x + 10, r.width - 200) + "px"; tip.style.top = (p.y + 10) + "px"; } else tip.hidden = true; draw(); });
 cv.addEventListener("mouseleave", () => { hover = null; tip.hidden = true; draw(); });
 cv.addEventListener("click", e => { const p = nearest(e); if (p) select(p.k); });
-const listen = k => `<a href="${recs[k].listen}" target="_blank" rel="noopener">#${recs[k].n}</a>`;
+const listen = k => recs[k].listen ? `<a href="${recs[k].listen}" target="_blank" rel="noopener">#${recs[k].n}</a>` : `#${recs[k].n}`;
 function select(k) {
   sel = k; const panel = document.getElementById("panel"), o = other();
   const inOther = o ? new Set(maps[o].nn[k].map(x => x[0])) : new Set();
   panel.innerHTML = `<h2>Recording #${recs[k].n}${recs[k].gem ? ' <span class="chip">your gem</span>' : ""}</h2>
-    <dl class="meta"><dt>Listen</dt><dd><a href="${recs[k].listen}" target="_blank" rel="noopener">Play from the Internet Archive</a></dd>
+    <dl class="meta"><dt>Listen</dt><dd>${recs[k].listen ? `<a href="${recs[k].listen}" target="_blank" rel="noopener">Play from the Internet Archive</a>` : "Your own copy (not online)"}</dd>
     <dt>${colourings.cluster.label}</dt><dd>${colourings.cluster.get(k)} (${MODEL_NAMES[model]})</dd>
     <dt>Isolation</dt><dd>${isoBand(k)}</dd></dl>
     <div style="display:grid;gap:4px"><span style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)">Its vector, first 24 axes</span>${strip(k)}</div>
