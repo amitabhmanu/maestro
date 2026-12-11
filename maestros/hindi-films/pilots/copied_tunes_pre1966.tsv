@@ -1,0 +1,55 @@
+# Full-track test from the Internet Archive: reported copies (lexicon/tune_sources.tsv) whose two recordings were
+# both published in 1965 or earlier, plus decoys of the same years. Pin a wrong match with the ia column.
+id	role	pair	title	artist	year	ia
+q01c	copy	q01	Ae Dil Hai Mushkil Jeena Yahan	Mohammed Rafi	1956	
+q01s	source	q01	Oh My Darling Clementine	traditional	1950	
+q02c	copy	q02	Babuji Dheere Chalna	Geeta Dutt	1954	
+q02s	source	q02	Quizas Quizas Quizas	Bobby Capo	1948	
+q03c	copy	q03	Dil Deke Dekho	Mohammed Rafi	1959	
+q03s	source	q03	Sugartime	McGuire Sisters	1958	
+q04c	copy	q04	O Babu O Lala	Asha Bhosle	1958	
+q04s	source	q04	Rum and Coca-Cola	Andrews Sisters	1945	
+q05c	copy	q05	Dil Tadap Tadap Ke Keh Raha Hai	Mukesh	1958	
+q05s	source	q05	Szla dzieweczka	traditional	1950	
+q06c	copy	q06	Jeevan Ke Safar Mein Rahi	Kishore Kumar	1955	
+q06s	source	q06	Mexican Hat Dance	traditional	1945	
+q07c	copy	q07	Gore Gore O Banke Chhore	Lata Mangeshkar	1950	
+q07s	source	q07	Chico Chico from Puerto Rico	Edmundo Ros	1945	
+q08c	copy	q08	Itna Na Mujhse Tu Pyar Badha	Talat Mahmood	1961	
+q08s	source	q08	Symphony No. 40 in G minor	Mozart	1950	
+q09c	copy	q09	Baba Loo	Kishore Kumar	1961	
+q09s	source	q09	Tequila	The Champs	1958	
+q10c	copy	q10	Thandi Hawa Yeh Chandni Suhani	Kishore Kumar	1961	
+q10s	source	q10	Domani	Julius La Rosa	1955	
+q11c	copy	q11	Aao Twist Karen	Manna Dey	1965	
+q11s	source	q11	Let's Twist Again	Chubby Checker	1961	
+q12c	copy	q12	Dekho Ab To Kisko Nahin Hai Khabar	Mohammed Rafi	1965	
+q12s	source	q12	I Want to Hold Your Hand	The Beatles	1963	
+e01	decoy		Chaudhvin Ka Chand	Mohammed Rafi	1960	
+e02	decoy		Awara Hoon	Mukesh	1951	
+e03	decoy		Mera Joota Hai Japani	Mukesh	1955	
+e04	decoy		Pyar Hua Iqrar Hua	Lata Mangeshkar	1955	
+e05	decoy		Jaane Kahan Mera Jigar Gaya Ji	Mohammed Rafi	1955	
+e06	decoy		Leke Pehla Pehla Pyar	Asha Bhosle	1956	
+e07	decoy		Yeh Raat Bheegi Bheegi	Lata Mangeshkar	1956	
+e08	decoy		Sar Jo Tera Chakraye	Mohammed Rafi	1957	
+e09	decoy		Eena Meena Deeka	Kishore Kumar	1957	
+e10	decoy		Lag Jaa Gale	Lata Mangeshkar	1964	
+e11	decoy		Aaja Sanam Madhur Chandni Mein	Lata Mangeshkar	1956	
+e12	decoy		Hai Apna Dil To Awara	Hemant Kumar	1958	
+e13	decoy		Kahin Deep Jale Kahin Dil	Lata Mangeshkar	1962	
+e14	decoy		Khoya Khoya Chand	Mohammed Rafi	1960	
+e15	decoy		Que Sera Sera	Doris Day	1956	
+e16	decoy		Mr. Sandman	The Chordettes	1954	
+e17	decoy		Only You	The Platters	1955	
+e18	decoy		Diana	Paul Anka	1957	
+e19	decoy		Volare	Domenico Modugno	1958	
+e20	decoy		Jambalaya	Hank Williams	1952	
+e21	decoy		Rock Around the Clock	Bill Haley	1954	
+e22	decoy		Tennessee Waltz	Patti Page	1950	
+e23	decoy		La Bamba	Ritchie Valens	1958	
+e24	decoy		Besame Mucho	Trio Los Panchos	1950	
+e25	decoy		Mambo No. 5	Perez Prado	1950	
+e26	decoy		She Loves You	The Beatles	1963	
+e27	decoy		Symphony No. 25 in G minor	Mozart	1950	
+e28	decoy		The Twist	Chubby Checker	1960	

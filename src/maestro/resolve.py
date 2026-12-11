@@ -6,6 +6,7 @@ Stages (design doc, component 5), cheapest first:
    (`lexicon.transliteration`, `lexicon.people_aliases`, `lexicon.container_aliases`: TSV files of
    `variant<TAB>canonical`, relative to the pack folder). `lexicon.not_people` lists credit names
    that are no person (a chorus); credits to them become `credit_unlinked` claims first.
+   A unit credit to a bare surname takes the full name its container credits in that role.
 2. Block: only records that share a normalised key (and, for units, a resolved container) are compared.
 3. Decide: records from *different* sources with the same key are merged automatically (a reversible
    `same_as` claim). Records that one source keeps apart (two ids in the same source) are never merged
@@ -106,7 +107,9 @@ def load_display_names(pack_dir: Path, rel: str | list[str] | None) -> dict[str,
     names = {}
     for path in _lexicon_paths(pack_dir, rel):
         for row in _rows(path):
-            names[fold(row[0])] = names[fold(row[1])] = row[1].strip()
+            names[fold(row[0])] = row[1].strip()
+            if row[1].strip():
+                names[fold(row[1])] = row[1].strip()
     return names
 
 
@@ -156,7 +159,14 @@ class Normaliser:
 # ---- groups and review queue ---------------------------------------------------
 
 class Groups:
-    """Union-find over active same_as claims, so merged records count once."""
+    """Union-find over active same_as claims, so merged records count once.
+
+    A group's root is the record that stands for it everywhere (canon unit ids, snapshot ids, gem
+    tags), so it must not depend on the order claims come back in. It is the group's canon unit: a
+    record not merged away that credits the maestro in an in-scope role, the lowest id if several
+    (two canon units joined through a third record). A group without one is rooted at its lowest id
+    not merged away, else its lowest id.
+    """
 
     def __init__(self, store: Store):
         self.parent: dict[int, int] = {}
@@ -164,10 +174,23 @@ class Groups:
         # Sources whose ids do not mean distinct things (MusicBrainz keeps a recording per release
         # version): two of their records may still be one unit.
         self.loose = {s["id"] for s in store.pack.data.get("sources", []) if s.get("distinct_ids") is False}
-        for r in store.conn.execute(
+        rows = store.conn.execute(
             "SELECT entity_id, ref_entity_id FROM claim WHERE field = 'same_as' AND status = 'active'"
-        ).fetchall():
+        ).fetchall()
+        self.away: set[int] = {r["entity_id"] for r in rows}
+        self.credited: set[int] | None = None  # None: every record may stand for its group (registers)
+        if not store.is_register:
+            # Read the maestro without creating it (Store.maestro_entity would write).
+            self.credited = {r["entity_id"] for r in store.conn.execute(
+                """SELECT DISTINCT c.entity_id FROM claim c
+                   JOIN claim m ON m.entity_id = c.ref_entity_id AND m.field = 'is_maestro' AND m.status = 'active'
+                   WHERE c.field = 'credit' AND c.status = 'active' AND c.value ->> 'role' = ANY(%s)""",
+                (store.pack.data["roles"]["in_scope"],)).fetchall()}
+        for r in rows:
             self.union(r["ref_entity_id"], r["entity_id"])
+
+    def _rank(self, x: int) -> tuple[bool, bool, int]:
+        return (x in self.away, self.credited is not None and x not in self.credited, x)
 
     def find(self, x: int) -> int:
         root = x
@@ -178,8 +201,13 @@ class Groups:
         return root
 
     def union(self, keep: int, other: int) -> None:
+        """Record that `other` is merged into `keep`. The joined group's root is its best record
+        (see the class note), whichever order the merges arrive in."""
+        self.away.add(other)
         a, b = self.find(keep), self.find(other)
         if a != b:
+            if self._rank(a) > self._rank(b):
+                a, b = b, a
             self.parent[b] = a
             if b in self.src:
                 self.src.setdefault(a, set()).update(self.src.pop(b))
@@ -325,10 +353,12 @@ class ResolveStats:
     merged: dict[str, int] = field(default_factory=lambda: defaultdict(int))
     queued: dict[str, int] = field(default_factory=lambda: defaultdict(int))
     unlinked: int = 0  # credits to records that name no person (`unlink_non_people`)
+    completed: int = 0  # surname-only credits given their full name (`complete_surname_credits`)
 
     def as_dict(self) -> dict[str, Any]:
         return {"merged": dict(self.merged), "queued": dict(self.queued),
-                **({"unlinked_credits": self.unlinked} if self.unlinked else {})}
+                **({"unlinked_credits": self.unlinked} if self.unlinked else {}),
+                **({"completed_credits": self.completed} if self.completed else {})}
 
 
 def _records(store: Store, type_: str) -> list[dict[str, Any]]:
@@ -580,6 +610,7 @@ def resolve_containers(store: Store, norm: Normaliser, stats: ResolveStats) -> N
                 stats.merged["container"] += 1
 
     _match_reissues(store, groups, distinct, stats, recs)
+    _match_later_releases(store, norm, groups, distinct, stats, recs)
 
     by_year: dict[int, list[dict]] = defaultdict(list)
     for r in recs:
@@ -628,6 +659,94 @@ def _match_reissues(store: Store, groups: Groups, distinct: set, stats: ResolveS
             groups.union(a, b)
             dated_early.add(groups.find(a))
             stats.merged["container"] += 1
+
+
+RELEASE_SONGS_SHARE = 0.5  # of a later release's songs that must be the film's for the two to merge
+RELEASE_SHORT_LETTERS = 6  # a title this short may still vouch for a film ...
+RELEASE_SHORT_RATIO = 0.9  # ... when it opens one of the film's songs this closely
+
+
+def _match_later_releases(store, norm, groups, distinct, stats, recs) -> None:
+    """A release from a source whose ids do not mean distinct things (MusicBrainz) dated years after a
+    film of the same title is usually that film's soundtrack put out again (MusicBrainz's "Chori Chori"
+    of 1975 is the 1956 film's), even before the pack's `identity.reissues_after`. Its songs decide:
+    the release joins the earlier film of its title (squash key, or the same consonants spelt
+    closely) that shares the most of its songs, when at least half of them open like that film's
+    songs; with fewer, it goes to review. Short titles count too ("Aaja Ab To Aaja" opens "Aja Ab To
+    Aja, Meri Qismat Ke Kharidar"): the songs only vouch for the film here, they are not merged."""
+    if not groups.loose:
+        return
+    container_of = _containers_of_units(store)
+    units = {r["id"]: r["label"] for r in store.conn.execute(
+        "SELECT id, label FROM entity WHERE type = %s", (store.pack.unit,)).fetchall()}
+    songs: dict[int, list[str]] = defaultdict(list)
+    for u, c in container_of.items():
+        if u in units:
+            key = norm.title(units[u])
+            if key:
+                songs[groups.find(c)].append(key)
+    films: dict[str, set[int]] = defaultdict(set)
+    year_of: dict[int, int] = {}
+    label_of: dict[int, str] = {}
+    for r in recs:
+        if r["year"] is None or not r["squashed"]:
+            continue
+        g = groups.find(r["id"])
+        if set(groups.sources(g)) - groups.loose:
+            films[r["squashed"]].add(g)
+            if r.get("skeleton"):
+                films["~" + r["skeleton"]].add(g)
+            year_of[g] = min(year_of.get(g, r["year"]), r["year"])
+            label_of.setdefault(g, r["label"])
+
+    def opens_like(k: str, t: str) -> bool:
+        if title_similarity(k, t, CLEAR_TITLE_RATIO) >= CLEAR_TITLE_RATIO:
+            return True
+        sk, st = _squash(k.replace(" ", "")), _squash(t.replace(" ", ""))
+        return len(sk) >= RELEASE_SHORT_LETTERS and _prefix_similarity(sk, st, RELEASE_SHORT_RATIO) >= RELEASE_SHORT_RATIO
+
+    def shared(release: int, film: int) -> int:
+        theirs = songs.get(film, [])
+        return sum(1 for k in songs.get(release, []) if any(opens_like(k, t) for t in theirs))
+
+    done: set[int] = set()
+    for r in recs:
+        g = groups.find(r["id"])
+        if g in done or r["year"] is None or not r["squashed"] or set(groups.sources(g)) - groups.loose:
+            continue  # only releases no strict source lists, and each group once
+        done.add(g)
+        own = songs.get(g, [])
+        if not own:
+            continue
+        cands = set(films.get(r["squashed"], ()))
+        if r.get("skeleton"):
+            cands |= {f for f in films.get("~" + r["skeleton"], ())
+                      if any(close_spelling(r["squashed"], o["squashed"]) for o in recs
+                             if o["squashed"] and groups.find(o["id"]) == f)}
+        cands = {f for f in cands if f != g and year_of.get(f, r["year"]) < r["year"]
+                 and tuple(sorted((f, g))) not in distinct and groups.can_join(f, g)}
+        if not cands:
+            continue
+        hits = {f: shared(g, f) for f in cands}
+        matched = [f for f, n in hits.items() if n]
+        if not matched:
+            continue
+        # Two earlier records sharing its songs are one film held twice (HFGK's and Atul's), not a
+        # remake: a remake's songs are new. The release joins the one sharing the most.
+        film = max(matched, key=lambda f: (hits[f], -f))
+        if hits[film] >= max(1, RELEASE_SONGS_SHARE * len(own)):
+            a, b = sorted((film, g))
+            store.merge_entities(a, b, f"release {r['label']!r} dated {r['year']}: {hits[film]} of its "
+                                       f"{len(own)} songs are the {year_of[film]} film's")
+            groups.union(a, b)
+            stats.merged["container"] += 1
+            continue
+        for f in matched:
+            a, b = sorted((f, g))
+            if queue_review(store, "container_near_title", [a, b],
+                            {"labels": [label_of[f], r["label"]], "years": [year_of[f], r["year"]],
+                             "shared_songs": hits[f], "songs": len(own)}, priority=2):
+                stats.queued["container"] += 1
 
 
 _SQUASH = [("oo", "u"), ("ee", "i"), ("q", "k"), ("w", "v"), ("ph", "f"), ("aye", "ae"), ("ay", "ai"),
@@ -723,6 +842,22 @@ def title_similarity(a: str, b: str, floor: float = 0.0) -> float:
             if best >= 0.999:
                 return best
     return best
+
+
+SHORT_TITLE_LETTERS = 6  # a release database's short title ("O Sunta Ja", "Ruk Ja Raat") ...
+
+
+def short_title_similarity(a: str, b: str) -> float:
+    """How closely the shorter of two titles opens the longer, for titles under MIN_TITLE_LETTERS
+    that `title_similarity` does not compare. A release database often keeps only a song's first
+    words ("Ruk Ja Raat" for "Ruk Ja Rat, Thahar Ja Re Chanda"); callers use it only when one record
+    comes from such a source."""
+    sa, sb = _squash(a.replace(" ", "")), _squash(b.replace(" ", ""))
+    if len(sa) > len(sb):
+        sa, sb = sb, sa
+    if len(sa) < SHORT_TITLE_LETTERS or len(sa) >= MIN_TITLE_LETTERS:
+        return 0.0
+    return _prefix_similarity(sa, sb)
 
 
 def catalogue_key(number: str) -> str | None:
@@ -1162,6 +1297,8 @@ def _match_titles(store, groups, distinct, stats, entries, context) -> None:
             if a == b or (set(ra["sources"]) & set(rb["sources"])) - groups.loose:
                 continue  # one source listing two titles in a context means two units
             sim = title_similarity(ka, kb, REVIEW_TITLE_RATIO)
+            if sim < REVIEW_TITLE_RATIO and (set(ra["sources"]) | set(rb["sources"])) & groups.loose:
+                sim = short_title_similarity(ka, kb)
             pair = (min(a, b), max(a, b))
             if sim >= REVIEW_TITLE_RATIO and sim > scores.get(pair, (0.0,))[0]:
                 scores[pair] = (sim, ka, kb, ra, rb)
@@ -1217,12 +1354,66 @@ def unlink_non_people(store: Store) -> int:
         (ids,)).fetchall()
     for r in rows:
         role = (r["value"] or {}).get("role") if isinstance(r["value"], dict) else None
-        store.upsert_claim(r["entity_id"], "credit_unlinked", value={"role": role, "name": names[fold(r["label"])]},
-                           source_id=r["source_id"], kind=r["kind"], confidence=r["confidence"],
-                           extractor=r["extractor"], extractor_version=r["extractor_version"],
-                           raw_page_id=r["raw_page_id"], private=r["visibility"] == "private")
+        shown = names[fold(r["label"])]
+        if shown:  # an empty "shown as" drops the credit: a piece of another name, such as a degree
+            store.upsert_claim(r["entity_id"], "credit_unlinked", value={"role": role, "name": shown},
+                               **_carried(r))
         store.conn.execute("UPDATE claim SET status = 'superseded' WHERE id = %s", (r["id"],))
     return len(rows)
+
+
+def _carried(r: dict) -> dict:
+    """The provenance of a claim, for the claim that supersedes it."""
+    return {"source_id": r["source_id"], "kind": r["kind"], "confidence": r["confidence"],
+            "extractor": r["extractor"], "extractor_version": r["extractor_version"],
+            "raw_page_id": r["raw_page_id"], "private": r["visibility"] == "private"}
+
+
+def complete_surname_credits(store: Store) -> int:
+    """Give a unit's surname-only credit the full name its container credits.
+
+    Some sources credit a song to a bare surname ("Malik", "Dehalvi") where the film's own credits
+    name the person in full ("Varma Malik"). When the container's credits in the same role hold
+    exactly one other person whose name ends with that word, the unit's credit is superseded by a
+    credit to that person; with none or several (two Dehalvis in one film) it stays as it is. A
+    container that credits the bare name itself is left alone. Runs on every resolve. Returns the
+    number of credits moved.
+    """
+    groups = Groups(store)
+    unit = store.pack.unit
+    one_word = {r["id"]: fold(r["label"]) for r in store.conn.execute(
+        "SELECT id, label FROM entity WHERE type = 'person'").fetchall()
+        if len(fold(r["label"]).split()) == 1 and len(fold(r["label"])) >= 3}
+    if not one_word:
+        return 0
+    rows = store.conn.execute(
+        """SELECT c.*, p.ref_entity_id AS container FROM claim c
+           JOIN entity u ON u.id = c.entity_id AND u.type = %s
+           JOIN claim p ON p.entity_id = c.entity_id AND p.field = 'part_of' AND p.status = 'active'
+           WHERE c.ref_entity_id = ANY(%s) AND c.field = 'credit' AND c.status = 'active' ORDER BY c.id""",
+        (unit, list(one_word))).fetchall()
+    film_credits: dict[tuple[int, str], list[tuple[int, str]]] = defaultdict(list)
+    for r in store.conn.execute(
+        """SELECT DISTINCT c.entity_id, c.value ->> 'role' AS role, c.ref_entity_id, e.label
+           FROM claim c JOIN entity e ON e.id = c.ref_entity_id
+           WHERE c.entity_id = ANY(%s) AND c.field = 'credit' AND c.status = 'active'""",
+        (list({r["container"] for r in rows}),)).fetchall():
+        film_credits[(r["entity_id"], r["role"])].append((r["ref_entity_id"], fold(r["label"])))
+    moved = 0
+    for r in rows:
+        role = (r["value"] or {}).get("role") if isinstance(r["value"], dict) else None
+        word, me = one_word[r["ref_entity_id"]], groups.find(r["ref_entity_id"])
+        credited = film_credits.get((r["container"], role), [])
+        if any(groups.find(pid) == me for pid, _ in credited):
+            continue  # the film credits the bare name too: it is a person of its own
+        full = {groups.find(pid) for pid, name in credited
+                if len(name.split()) > 1 and name.split()[-1] == word}
+        if len(full) != 1:
+            continue
+        store.upsert_claim(r["entity_id"], "credit", value=r["value"], ref_entity_id=full.pop(), **_carried(r))
+        store.conn.execute("UPDATE claim SET status = 'superseded' WHERE id = %s", (r["id"],))
+        moved += 1
+    return moved
 
 
 def resolve(store: Store) -> ResolveStats:
@@ -1230,6 +1421,7 @@ def resolve(store: Store) -> ResolveStats:
     norm = Normaliser.for_store(store)
     stats = ResolveStats()
     stats.unlinked = unlink_non_people(store)
+    stats.completed = complete_surname_credits(store)
     resolve_people(store, norm, stats)
     resolve_containers(store, norm, stats)
     resolve_units(store, norm, stats)

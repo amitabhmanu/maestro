@@ -118,10 +118,29 @@ def chunk(y, sr):
     return [p for p in parts if len(p) >= 3 * sr] or [y]
 
 
+def _decode_av(path):
+    """Decode with PyAV (FFmpeg) when libsndfile cannot: mono float32 at 48 kHz, up to MAX_S."""
+    import av
+    import numpy as np
+
+    out = []
+    with av.open(str(path)) as c:
+        rs = av.AudioResampler(format="flt", layout="mono", rate=48000)
+        for frame in c.decode(audio=0):
+            for f in rs.resample(frame):
+                out.append(f.to_ndarray().reshape(-1))
+            if sum(len(o) for o in out) >= MAX_S * 48000:
+                break
+    return np.concatenate(out)[: int(MAX_S * 48000)].astype(np.float32)
+
+
 def embed_file(path, embedders):
     import librosa
 
-    y, sr = librosa.load(path, sr=48000, mono=True, duration=MAX_S)
+    try:
+        y, sr = librosa.load(path, sr=48000, mono=True, duration=MAX_S)
+    except Exception:  # noqa: BLE001  libsndfile stops on some MP3 frames ("Unspecified internal error")
+        y = _decode_av(path)
     y, _ = librosa.effects.trim(y, top_db=35)
     peak = float(abs(y).max()) if len(y) else 0.0
     if peak > 0:

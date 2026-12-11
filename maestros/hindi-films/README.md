@@ -78,6 +78,22 @@ a later film's track listing remakes an older film's song (marked Recreated/Remi
 music director credited). Neither counts in a film's `new_songs`; nor do versions inside one film
 (Reprise, Female, Sad...). Remakes of whole films come from Wikidata (based on / remade as).
 
+## Reported copied tunes
+
+`lexicon/tune_sources.tsv` lists Hindi film songs that published lists say copy an earlier song's
+tune (one row per report, with the pages that name it). Import it after any edit:
+
+```
+uv run maestro-import --pack maestros/hindi-films --extractor tune_sources \
+  --url https://github.com/amitabhmanu/maestro/blob/main/maestros/hindi-films/lexicon/tune_sources.tsv \
+  maestros/hindi-films/lexicon/tune_sources.tsv
+```
+
+A matched song gets `tune_source` (`status: reported`, source song, artist, year, `cited_by`); a
+row whose song the film lacks becomes `listing_gap` (`tune_source_song_not_found`). A report is
+not proof. Whether audio can confirm one is the pilot in `pilots/copied_tunes.py`
+(`pilots/copied-tunes-out/findings.md`).
+
 ## Report files
 
 - `films.csv`: one row per film: Wikidata and IMDb IDs, title (HFGK's transliteration first), Hindi title,
@@ -95,3 +111,11 @@ music director credited). Neither counts in a film's `new_songs`; nor do version
 
 `people.tsv` maps spellings of one music director (Hemanta Mukhopadhyay / Hemant Kumar) so they are not
 flagged as disagreeing; add to it as the review list turns up more.
+
+## One-hit wonders (draft)
+
+`scripts/one_hit_wonders.py` lists singers, composers and lyricists whose only Binaca Geetmala yearly-list songs (1953-1983, read from hindigeetmala.net at 0.5 rps) come from one film, using this register's songs for credits and career size. Rules and thresholds are in the script's docstring (agreed with Amitabh 29-30 Nov 2026: one film counts as one hit). Run it on a register report folder:
+
+    uv run python maestros/hindi-films/scripts/one_hit_wonders.py --register <report dir with films.csv, songs.csv> --cache data/hindi-films/binaca --out one-hit-wonders.csv
+
+It needs no database. Before 1953 there is no chart, and Last.fm proved too thin. Songs of Yore's year reviews (1939-1951, saved by Amitabh 3 Dec 2026 since the site blocks crawlers) list each year's memorable songs: read them with `python maestros/hindi-films/scripts/parse_soy.py soy.json <saved posts>` and add `--extra-hits soy.json --window-start 1937`. An early 'hit' is an expert's memorable song, a wider net than Binaca's top 30.

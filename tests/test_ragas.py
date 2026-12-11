@@ -98,3 +98,86 @@ def test_snapshot_keeps_each_ragas_source(store_for):
     u = next(x for x in snap["units"] if x["id"] == a)
     assert u["styles"] == [{"n": "Pahadi", "src": ["hindigeetmala", "wikipedia_ragas"], "as": ["Pahadi [circular reference]"], "st": "sourced"}]
     assert snap["style"]["taxonomy"] == "raga" and snap["style"]["table"]["Pahadi"]["light"] is True
+
+
+SOY = """<html><head><title>Film songs based on classical ragas (10) – Bihag and its family | Songs of Yore</title></head>
+<body><div class="entry-content" itemprop="text"><p>I present a few songs in Bihag, along with Maru Bihag and Nat Bihag.</p>
+<p>1. Tere sur aur mere geet by Lata Mangeshkar from Goonj Uthi Shehnaai (1959), music Vasant Desai</p>
+<p>This is the iconic song of Bihag. It is purely incidental that Hemant also sang that year.</p>
+<p>2. Tum to pyar ho by Mohammad Rafi and Lata Mangeshkar from Sehra (1963), music Ramlal</p>
+<p>We now shift to Maru Bihag – a more popular variant of Bihag.</p>
+<p>3. Payal wali dekhna by Kishore Kumar from Ek Raaz (1963), music Chitragupta</p>
+<p>A mention in passing of raga Nand. It is close to Bihag. Chandrakantha.com lists only one song in this raga:</p>
+<p>4. Tu jahan jahan chalega by Lata Mangeshkar from Mera Saaya (1966), music Madan Mohan</p>
+<p>The next two songs are based on the raag Bhairavi.</p>
+<p>5. Song five by Lata Mangeshkar from Film Five (1960)</p>
+<p>6. Song six by Lata Mangeshkar from Film Six (1961)</p>
+<p>A classical piece by Hemant Kumar, too: Desh</p>
+<p>7. Song seven by Lata Mangeshkar from Film Seven (1962)</p>
+<p>Categories Bihag and its family, Guest Authors</p></div><div id="comments"></div></body></html>"""
+
+
+def test_mentions_read_ragas_out_of_prose():
+    n = Names(load_table(TABLE))
+    found = [(name, said) for _, name, said in n.mentions(
+        "We now shift to Maru-Bihag, not Bihag. Hemant Kumar sang it; raga Hemant is rare. Khamaj, too. "
+        "O sajna barkha bahar aayee. Another one in Dev Gandhar")]
+    assert found == [("Maru Bihag", "Maru-Bihag"), ("Bihag", "Bihag"), ("Hemant", "Hemant"), ("Devgandhari", "Dev Gandhar")]
+
+
+def test_songsofyore_reads_each_songs_raga():
+    from maestro.extractors.songsofyore import ragas
+
+    got = [(s["title"], s["raga"]) for s in ragas(SOY, Names(load_table(TABLE)))]
+    assert got == [("Tere sur aur mere geet", "Bihag"), ("Tum to pyar ho", "Maru Bihag"),
+                   ("Payal wali dekhna", "Maru Bihag"),       # the section goes on
+                   ("Tu jahan jahan chalega", "Nand"),        # "only one song in this raga:"
+                   ("Song five", "Bhairavi"), ("Song six", "Bhairavi"),   # "the next two songs"
+                   ("Song seven", "Bhairavi")]                # a classical piece is not about the song
+
+
+def test_songsofyore_line_raga_and_intro():
+    from maestro.extractors.songsofyore import ragas
+
+    page = SOY.replace("Bihag and its family", "Rafi").replace(
+        "1. Tere sur aur mere geet by", "1. Tere sur aur mere geet, in Malkauns from Baiju (1952) by").replace(
+        "This is the iconic song of Bihag.", "So I post links to the songs of Rafi in Gara:")
+    got = {s["title"]: s["raga"] for s in ragas(page, Names(load_table(TABLE)))}
+    assert got["Tere sur aur mere geet"] == "Malkauns" and got["Tum to pyar ho"] == "Maru Bihag"
+
+
+def test_confirm_records_the_users_raga(store_for):
+    from maestro.styles import confirm, disputed
+
+    s = store_for("rafi")
+    f = film(s, "hfgk_online", "10", "Anpadh", 1962)
+    a = song(s, "hfgk_online", "100", "Aap Ki Nazron Ne Samjha", f)
+    s.upsert_claim(a, "raga", value="Darbari", source_id="hindigeetmala")
+    s.upsert_claim(a, "raga", value="Adana", source_id="wikipedia_ragas")
+    snap = snapshot(s)
+    assert [u["id"] for u in disputed(snap)] == [a]
+    confirm(s, a, "Darbari")
+    confirm(s, a, "Adana")                                    # changed my mind: the first answer is superseded
+    assert _values(s, a, "raga") == ["Darbari", "Adana", "Adana"]
+    snap = snapshot(s)
+    u = next(x for x in snap["units"] if x["id"] == a)
+    assert u["styles"][0] == {"n": "Adana", "src": ["wikipedia_ragas", "user"], "st": "confirmed"} and not disputed(snap)
+
+
+def test_songsofyore_ragas_only_for_the_maestros_songs(store_for):
+    s = store_for("lata")
+    f = film(s, "hfgk_online", "10", "Bazaar", 1982)
+    a = song(s, "hfgk_online", "100", "Karoge Yaad To", f)
+    page = ("<title>Khayyam at the Mountain Peak (1): Songs on Pahadi | Songs of Yore</title>"
+            '<div class="entry-content">\n<p>1. Karoge yaad to har baat yaad ayegi from Bazaar (1982)</p></div>'
+            "<p>Categories Pahadi</p>")
+    raw = s.record_raw_page("https://www.songsofyore.com/x/", 200, "x", "p")
+    from maestro.extractors import songsofyore
+    ctx = ExtractContext(s, {"purpose": "enrich"}, Page(url="https://www.songsofyore.com/x/", status=200,
+                                                        body=page.encode(), sha256="x", path=None), raw)
+    songsofyore._add_ragas(ctx, "songsofyore")
+    assert _values(s, a, "raga") == []                       # no singer named, and the post is not about Lata
+    ctx.page = Page(url=ctx.page.url, status=200, sha256="y", path=None,
+                    body=page.replace("Khayyam at", "Lata Mangeshkar at").encode())
+    songsofyore._add_ragas(ctx, "songsofyore")
+    assert _values(s, a, "raga") == ["Pahadi"]

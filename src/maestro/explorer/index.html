@@ -341,12 +341,15 @@ h2, h3 { font-family: var(--f-body); font-weight: 700; letter-spacing: -0.01em; 
 .mcard .disc { width: 46px; --ds: 46px; }
 .mcard .nm { font-weight: 700; line-height: 1.2; }
 .mcard .g { font-size: 12.5px; color: var(--ink-2); line-height: 1.3; }
+.mcard .nt { font-size: 12px; color: var(--muted); line-height: 1.35; margin-top: 4px; }
+.shelf > p { margin: -4px 0 12px; font-size: 13px; }
 .mcard .y { font: 11.5px var(--f-mono); color: var(--muted); margin-top: 2px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 .status { font: 600 10.5px var(--f-body); letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; padding: 1px 7px; border: 1px solid currentColor; }
 .status.soon { color: var(--muted); }
 .status.building { color: var(--brass); background: var(--brass-soft); border-color: transparent; }
 .status.live { color: var(--accent); }
 .mnote { grid-column: 1 / -1; background: var(--accent-soft); border-radius: 12px; padding: 14px 16px; font-size: 13.5px; display: grid; gap: 6px; }
+.band .mnote { color: var(--ink); margin-top: 12px; }
 .mnote code { font-family: var(--f-mono); font-size: 12.5px; background: var(--panel); border-radius: 4px; padding: 1px 6px; user-select: all; }
 .foot { margin-top: 34px; color: var(--muted); font-size: 12.5px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 
@@ -527,6 +530,7 @@ async function boot() {
   S.registers = idx.registers || [];
   { const i = S.registers.findIndex(r => r.slug === lsGet("filmReg")); if (i > 0) FS.ri = i; }
   S.cat = cat.maestros || [];
+  S.collections = cat.collections || {};
   document.getElementById("v-films").hidden = !S.registers.length;
   if (!S.index.length && S.registers.length && !location.hash) { location.hash = "#films"; return; }
   render();
@@ -2054,25 +2058,31 @@ function filmsCard(r, i) {
     <div style="min-width:0"><h3>${esc(r.name)}</h3><div class="m">Every film, matched film by film across its sources. Separate from any maestro.</div>
     <div class="n">${r.films.toLocaleString()} films →</div></div></a>`;
 }
-function maestroCard(x) {
+function maestroCard(x, withNote = false) {
   const st = x.snap ? (x.snap.draft ? ["building", "Draft"] : ["live", "Ready"]) : x.status === "building" ? ["building", "In progress"] : ["soon", "Coming soon"];
   const open = S.home.open === x.name;
   const card = `<button type="button" class="mcard" ${x.snap ? `data-open="${esc(x.snap.slug)}"` : `data-more="${esc(x.name)}" aria-expanded="${open}"`}>
     ${discHtml(x.name, x, x.snap ? "" : "off")}<div style="min-width:0"><div class="nm">${esc(x.name)}</div>
     <div class="g">${esc([x.genre, x.country].filter(Boolean).join(" · "))}</div>
-    <div class="y">${lifeYears(x) ? `<span>${lifeYears(x)}</span>` : ""}<span class="status ${st[0]}">${st[1]}</span></div></div></button>`;
+    ${withNote && x.note ? `<div class="nt">${esc(x.note)}</div>` : ""}<div class="y">${lifeYears(x) ? `<span>${lifeYears(x)}</span>` : ""}<span class="status ${st[0]}">${st[1]}</span></div></div></button>`;
   if (!open) return card;
   const why = x.status === "building"
     ? `<div>The canon for <b>${esc(x.name)}</b> is being built now. It opens here as soon as its first snapshot is published.</div>`
     : `<div><b>${esc(x.name)}</b> has no canon yet. To start one, run this in Claude Code in the maestro repository:</div><div><code>/profile-maestro ${esc(x.name)}</code></div>
        <div class="muted">It researches ${esc(x.name)}, proposes a pack of sources and tiers for your approval, then the crawl builds the canon.</div>`;
-  return card + `<div class="mnote">${why}${x.wikidata ? `<div><a href="https://www.wikidata.org/wiki/${esc(x.wikidata)}" target="_blank" rel="noopener noreferrer">${esc(x.name)} on Wikidata</a></div>` : ""}</div>`;
+  return card + `<div class="mnote">${x.note ? `<div>${esc(x.note)}</div>` : ""}${why}${x.wikidata ? `<div><a href="https://www.wikidata.org/wiki/${esc(x.wikidata)}" target="_blank" rel="noopener noreferrer">${esc(x.name)} on Wikidata</a></div>` : ""}</div>`;
 }
 function renderHome() {
   const main = document.getElementById("main"), H = S.home, all = crate(), ready = all.filter(x => x.snap);
   const words = fold(H.q).split(" ").filter(Boolean);
   const shown = all.filter(x => (!H.role || x.roles.includes(H.role)) && (!H.region || x.region === H.region)
-    && words.every(w => fold([x.name, x.genre, x.country, x.region, ...x.roles].join(" ")).includes(w)));
+    && words.every(w => fold([x.name, x.genre, x.country, x.region, x.collection || "", ...x.roles].join(" ")).includes(w)));
+  // Collections (catalogue.json `collections`): a shelf of their own above the full list, each card with its note.
+  const shelves = Object.entries(S.collections || {}).map(([name, about]) => {
+    const xs = all.filter(x => x.collection === name);
+    return xs.length ? `<section class="hsec shelf"><h2>${esc(name)} <span class="muted">${xs.length} maestros</span></h2><p class="muted">${esc(about)}</p>
+      <div class="crate">${xs.map(x => maestroCard(x, true)).join("")}</div></section>` : "";
+  }).join("");
   const regions = REGION_ORDER.filter(r => all.some(x => x.region === r));
   const units = ready.reduce((n, x) => n + x.snap.units, 0), building = all.filter(x => !x.snap && x.status === "building").length;
   const flat = H.region || words.length || !regions.length;
@@ -2087,6 +2097,7 @@ function renderHome() {
       <div class="staff"></div></section>
     ${ready.length || S.registers.length ? `<div class="ready">${ready.map(readyCard).join("")}${S.registers.map(filmsCard).join("")}</div>`
       : `<div class="card" style="margin-top:18px">No canon is loaded. Write snapshots with <span class="mono">maestro-explore --maestro maestros/&lt;slug&gt;=&lt;dsn&gt;</span> and open this page from that folder, or open a snapshot file below.</div>`}
+    ${H.q || H.role || H.region ? "" : shelves}
     ${all.length ? `<section class="hsec"><h2>Every maestro <span class="muted">${all.length} across ${regions.length} regions${building ? `, ${building} in progress` : ""}</span></h2>
       <div class="hfilters"><input id="hq" type="search" aria-label="Search maestros" placeholder="Name, genre or country" value="${esc(H.q)}">
         ${seg("hrole", H.role, ROLE_FILTERS.filter(([r]) => all.some(x => x.roles.includes(r))))}${seg("hregion", H.region, regions.map(r => [r, r]))}</div>

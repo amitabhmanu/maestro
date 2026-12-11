@@ -146,3 +146,27 @@ def test_replay_resumes_where_it_stopped(store_for, tmp_path):
     fresh = store_for("rafi")
     replay(old, fresh)
     assert new.coverage_report()["tiers"] == fresh.coverage_report()["tiers"]
+
+
+def test_a_composer_canon_holds_the_songs_they_compose(store_for):
+    # The same film page read for a composer maestro (HFGK person 502, the film's music director).
+    s = store_for("rafi")
+    s.pack.data["identity"]["ids"]["hfgk"] = "502"
+    s.pack.data["roles"]["in_scope"] = ["composer"]
+    raw = s.record_raw_page("u", 200, "x", "p")
+    hamraaz.extract(ExtractContext(s, {}, page("film.html", hamraaz.BASE + "film.php?id=11"), raw))
+    # Both song rows credit him as composer (the film page also lists him as its music director).
+    assert s.coverage_report()["tiers"]["A"]["observed"] == 2
+    credits = s.query_graph(
+        """SELECT c.value ->> 'role' AS role FROM claim c JOIN entity e ON e.id = c.entity_id
+           WHERE c.field = 'credit' AND e.type = 'container' AND c.ref_entity_id = %(m)s""", {"m": s.maestro_entity()})
+    assert [r["role"] for r in credits] == ["composer"]
+
+
+def test_a_lyricist_canon_holds_only_the_songs_they_write(store_for):
+    s = store_for("rafi")
+    s.pack.data["identity"]["ids"]["hfgk"] = "503"
+    s.pack.data["roles"]["in_scope"] = ["lyricist"]
+    raw = s.record_raw_page("u", 200, "x", "p")
+    hamraaz.extract(ExtractContext(s, {}, page("film.html", hamraaz.BASE + "film.php?id=11"), raw))
+    assert s.coverage_report()["tiers"]["A"]["observed"] == 1

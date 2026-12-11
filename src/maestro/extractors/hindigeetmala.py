@@ -1,6 +1,8 @@
-"""hindigeetmala.net's song list for a singer: every song the site credits to them, with film, year and credits.
+"""hindigeetmala.net's song list for a singer, music director or lyricist (the pack's `roles.primary`):
+every song the site credits to them, with film, year and credits.
 
 Seed: https://www.hindigeetmala.net/singer/<identity.ids.hindigeetmala>.php, e.g. mohammed_rafi
+(/music_director/ or /lyricist/ for a composer or lyricist maestro)
 (robots.txt allows everything). The list
 runs over pages of ten (`?page=2` ... "Page 1 of 456" in the title); the first page queues the rest.
 Each song is marked up with schema.org microdata: title, singers, music director, film with its year,
@@ -17,6 +19,13 @@ screen and categories; nothing that counts as a sighting (title, credit, part_of
 the site adds no lineage. A song the canon cannot place becomes a `listing_gap` claim on the maestro
 (reason `film_not_in_canon` or `song_not_in_film`), the list Amitabh checks by hand. Non-film songs get no tier from this source: the site lists only a
 handful, and a third Tier B lineage with so few songs throws the estimate off (6,085 for 234 on a test).
+
+A source's `non_film_tier` (e.g. B, for a maestro whose canon includes non-film work: Amitabh, 3 Dec 2026)
+turns that off: the maestro's non-film songs become units of that tier at any year, also in enrich mode.
+The site files some non-film albums as films (Jagjit Singh's "Kahkashan 2", "Paigham E Mohabbat");
+the source's `non_film_albums` names them (or its `non_film_album_pattern` matches them, for a maestro
+with many albums such as Ghulam Ali's "Mahtab (Ghulam Ali)"), and their songs count as non-film, in an
+album container.
 """
 
 from __future__ import annotations
@@ -31,15 +40,37 @@ EXTRACTOR = "hindigeetmala"
 BASE = "https://www.hindigeetmala.net/"
 
 
-def maestro_path(store) -> str:
-    """The maestro's list page on the site, from the pack's `identity.ids.hindigeetmala`."""
-    name = (store.pack.data["identity"].get("ids") or {}).get("hindigeetmala")
-    if not name:
+ROLE_PAGES = {"singer": "singer", "composer": "music_director", "lyricist": "lyricist"}
+
+
+def maestro_paths(store) -> list[str]:
+    """The maestro's list pages on the site, from the pack's `identity.ids.hindigeetmala` (a name, or a
+    list when the site files the maestro under two names: Yesudas and K J Yesudas) and `roles.primary`:
+    /singer/<name>.php, /music_director/<name>.php or /lyricist/<name>.php. The first is the main one."""
+    names = (store.pack.data["identity"].get("ids") or {}).get("hindigeetmala")
+    if not names:
         raise ValueError("the pack has no identity.ids.hindigeetmala (the <name> in /singer/<name>.php)")
-    return f"/singer/{name}.php"
+    kind = ROLE_PAGES.get(store.pack.data["roles"]["primary"], "singer")
+    return [f"/{kind}/{n}.php" for n in ([names] if isinstance(names, str) else names)]
+
+
+def maestro_path(store) -> str:
+    return maestro_paths(store)[0]
+
+
+def maestro_roles(store) -> set[str]:
+    """The song roles that make a song the maestro's (the pack's `roles.in_scope`)."""
+    return set(store.pack.data["roles"]["in_scope"]) & set(ROLE_PAGES)
 
 TRACK = re.compile(r'<tr itemprop="track".*?</tr></table></td></tr>', re.S)
 NON_FILM = re.compile(r"^non[- ]?film", re.I)
+
+
+def _non_film(source: dict, film: dict | None) -> bool:
+    """A song outside films: no film, a "Non-Film (...)" album, or an album the pack names."""
+    pattern = source.get("non_film_album_pattern")
+    return (film is None or bool(NON_FILM.match(film["title"])) or film["title"] in source.get("non_film_albums", [])
+            or bool(pattern and re.search(pattern, film["title"], re.I)))
 
 
 def _text(s: str) -> str:
@@ -74,7 +105,7 @@ def parse(page: str) -> dict:
 
 
 def _person(store, path: str, name: str) -> int:
-    if path == maestro_path(store):
+    if path in maestro_paths(store):
         eid = store.maestro_entity()
         store.upsert_claim(eid, "xref", value=path, source_id=SOURCE)
         return eid
@@ -159,13 +190,13 @@ def place(store, film: dict, title: str) -> tuple[list[int], str]:
     return [], "song_not_in_film"
 
 
-def _enrich(ctx, songs: list[dict], claim) -> None:
+def _enrich(ctx, songs: list[dict], claim, source: dict) -> None:
     from maestro.lyrics import first_line
 
     store, maestro = ctx.store, ctx.store.maestro_entity()
     for s in songs:
         film = s["film"]
-        if film is None or NON_FILM.match(film["title"]):
+        if _non_film(source, film):
             continue
         units, why = place(store, film, s["title"])
         url = urljoin(BASE, f"song/{s['key']}.htm")
@@ -193,8 +224,11 @@ def _enrich(ctx, songs: list[dict], claim) -> None:
 def extract(ctx) -> None:
     data = parse(ctx.page.text)
     if "page=" not in ctx.page.url:
+        # Later pages of the list this page heads (one of the maestro's names on the site).
+        here = re.sub(r"^https?://[^/]+", "", ctx.page.url).split("?")[0]
+        own = here if here in maestro_paths(ctx.store) else maestro_path(ctx.store)
         for p in range(2, data["pages"] + 1):
-            ctx.enqueue(urljoin(BASE, f"{maestro_path(ctx.store).lstrip('/')}?page={p}"), EXTRACTOR, "spine")
+            ctx.enqueue(urljoin(BASE, f"{own.lstrip('/')}?page={p}"), EXTRACTOR, "spine")
 
     store, raw = ctx.store, ctx.raw_page_id
     maestro = store.maestro_entity()
@@ -208,33 +242,44 @@ def extract(ctx) -> None:
     if source.get("unit_mode") == "enrich":
         # With enrich_until, only film songs dated after that year create units: the years the
         # register does not cover (HFGK stops at 1985). Earlier, undated and non-film songs add details.
+        # With non_film_tier, non-film songs are created at any year.
         until = source.get("enrich_until")
-        later = [s for s in songs if until is not None and s["film"] and s["film"]["year"]
-                 and not NON_FILM.match(s["film"]["title"]) and s["film"]["year"] > until]
-        _enrich(ctx, [s for s in songs if s not in later], claim)
+        later = [s for s in songs if (source.get("non_film_tier") and _non_film(source, s["film"]))
+                 or (until is not None and not _non_film(source, s["film"]) and s["film"]["year"]
+                     and s["film"]["year"] > until)]
+        _enrich(ctx, [s for s in songs if s not in later], claim, source)
         songs = later
 
     for s in songs:
         film = s["film"]
-        non_film = film is None or bool(NON_FILM.match(film["title"]))
+        non_film = _non_film(source, film)
+        album = non_film and film is not None and not NON_FILM.match(film["title"])
         song = store.find_or_create_by_xref("song", SOURCE, f"song:{s['key']}", s["title"])
         claim(song, "title", s["title"])
         if non_film:
-            claim(song, "category", film["title"] if film else "Non-Film")
+            claim(song, "category", "Non-Film album" if album else film["title"] if film else "Non-Film")
             if film and film["year"]:
                 claim(song, "year", film["year"])
-        else:
+        if album:
+            aid = store.find_or_create_by_xref("container", SOURCE, f"album:{film['key']}", film["title"])
+            claim(aid, "title", film["title"])
+            claim(aid, "container_kind", "album")
+            if film["year"]:
+                claim(aid, "year", film["year"])
+            claim(song, "part_of", {}, ref=aid)
+        elif not non_film:
             fid = store.find_or_create_by_xref("container", SOURCE, f"movie:{film['key']}", film["title"])
             claim(fid, "title", film["title"])
             if film["year"]:
                 claim(fid, "year", film["year"])
             claim(song, "part_of", {}, ref=fid)
         sings = False
+        roles = maestro_roles(store)
         for role, people in (("singer", s["singers"]), ("composer", s["composers"]), ("lyricist", s["lyricists"])):
             for path, name in people:
                 pid = _person(store, path, name)
                 claim(song, "credit", {"role": role}, ref=pid)
-                sings = sings or (role == "singer" and pid == maestro)
+                sings = sings or (role in roles and pid == maestro)
         for path, name in s["actors"]:
             claim(song, "on_screen", ref=_person(store, path, name))
         for c in s["categories"]:
@@ -243,5 +288,8 @@ def extract(ctx) -> None:
             else:
                 claim(song, "category", c)
         if sings:
-            if not non_film and film["year"]:
+            if non_film and source.get("non_film_tier"):
+                store.upsert_claim(song, "tier", value=source["non_film_tier"], source_id="claude", kind="decided",
+                                   extractor=EXTRACTOR)
+            elif not non_film and film["year"]:
                 store.upsert_claim(song, "tier", value="A", source_id="claude", kind="decided", extractor=EXTRACTOR)

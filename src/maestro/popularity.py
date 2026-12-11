@@ -47,8 +47,8 @@ from typing import Any
 
 from maestro.completeness import Unit, load_units
 from maestro.pack import load_pack
-from maestro.resolve import (TITLE_LETTERS, Groups, Normaliser, WholeTitleIndex, _prefix_similarity, _squash,
-                             catalogue_key, fold, skeleton,
+from maestro.resolve import (SKELETON_MIN, TITLE_LETTERS, Groups, Normaliser, WholeTitleIndex, _prefix_similarity, _squash,
+                             _squash_container, catalogue_key, close_spelling, fold, skeleton,
                              title_similarity, whole_title_similarity)
 from maestro.store import Store
 
@@ -208,6 +208,12 @@ TITLE_MATCH = 0.9       # whole-title likeness needed when the mention names no 
 OPENING_ALONE = 0.92    # opening-line likeness needed when it names none and no whole title matches
 OPENING_ALONE_LETTERS = 12  # ... for a mention title at least this long (squashed letters)
 OPENING_ALONE_LEAD = 0.05   # ... and ahead of any candidate in another film or album by this much
+OPENING_SHORT = 0.95    # ... or, for a shorter title ('Rasik Balma', 'Milo Na Tum'), this likeness
+OPENING_SHORT_LETTERS = 9   # ... down to this many letters
+OPENING_KEY = 3         # consonants that index openings ('Do Hanso' and 'Do Hanson' share 'dns')
+WORDS_SKIPPED = 1       # an opening may leave out this many words ('Ye Dil Tum Bin [Kahin] Lagta Nahin')
+WORDS_SKIPPED_MIN = 5   # ... when the mention title has at least this many words
+READING_LETTERS = 6     # a part cut from a longer title ('- AA', '- II') must have this many letters to be read
 OPENING_MATCH = 0.82    # opening-line likeness needed inside a matched container
 CONTAINER_MATCH = 0.85
 
@@ -216,6 +222,26 @@ _FROM_TAIL = re.compile(r"""\s*(?:[,\-–—:]\s*)?[\(\[\{]?\s*From\s+(?:the\s+(
                         r"""([^'"“”‘’\)\]\}]+?)['"“”‘’]{0,2}\s*[\)\]\}]?\s*$""", re.I)
 _VERSION_TAIL = re.compile(r"\s*(?:[-–—]\s*|[\(\[]\s*)?(?:revival|remaster(?:ed)?|version\s*\d*|pt\.?\s*\d+|part\s*\d+"
                            r"|(?:male|female)(?:\s+vocals?)?|sad|happy|jhankar)\s*[\)\]]?\s*$", re.I)
+# Notes a stream service adds after a separator: a remix ("- Heartlock Mix", "(Trap Mix)"), spoken lines
+# ("With Dialogue By ..."), or a slowed or lo-fi edit. They name the song they rework.
+_STREAM_TAIL = re.compile(r"\s*(?:[-–—]\s*|[\(\[]\s*)(?:[^()\[\]\-–—]{0,40}?\b(?:re)?mix(?:ed)?|(?:with\s+)?dialogues?\b[^()\[\]]{0,60}"
+                          r"|unplugged|commentary|lo-?fi|slowed(?:\s*\+?\s*(?:and\s+)?reverb)?)\s*[\)\]]?\s*$", re.I)
+# "Title - Singer" or "Title - Film": one spaced dash, the tail a few words.
+_DASH_TAIL = re.compile(r"^(.{8,}?)\s+[-–—]\s+([^-–—]{3,40})$")
+# A label's catalogue note: "Title (Language: Hindi; Film: Chorni; Film Artists: ...)", often cut short.
+_LANGUAGE_TAIL = re.compile(r"\s*[\(\[]\s*Language\s*:(?P<rest>[^\)\]]*)[\)\]]?\s*$", re.I)
+_DASH = re.compile(r"\s+[-–—]\s+")
+_FILM_PAREN = re.compile(r"[\(\[]\s*([^()\[\]]{3,40}?)\s*[\)\]]\s*$")  # "Title (Film)"
+SKELETON_CONTAINER = 5  # consonants a film name's skeleton needs to match on its own ("Gunga Jumna"/"Ganga Jamuna")
+
+
+def _same_film_name(a: str, b: str) -> bool:
+    """Two spellings of one film name: the same consonants, and either enough of them to be telling
+    ("Gunga Jumna"/"Ganga Jamuna") or close letters ("Mandi" is not "Mahananda")."""
+    ka, kb = skeleton(a), skeleton(b)
+    if ka != kb or len(ka) < SKELETON_MIN:
+        return False
+    return len(ka) >= SKELETON_CONTAINER or close_spelling(_squash_container(a), _squash_container(b))
 
 
 def mention_titles(title: str, container: str | None) -> list[tuple[str, str | None]]:
@@ -227,12 +253,17 @@ def mention_titles(title: str, container: str | None) -> list[tuple[str, str | N
     claims were stored before the extractors learnt some of these, so they are read again here."""
     t = re.sub(r"::\s*www\.[^:]*::|\bwww\.\S+", " ", title or "").strip()
     out: list[tuple[str, str | None]] = []
+    m = _LANGUAGE_TAIL.search(t)
+    if m and m.start() > 0:
+        film = re.search(r"\bFilm\s*:\s*([^;\)\]]+)", m.group("rest"), re.I)
+        container = container or (film.group(1).strip() if film else None)
+        t = t[:m.start()].strip(" -,")
     m = _FROM_TAIL.search(t)
     if m and m.start() > 0:
         container = container or m.group(1).strip()
         t = t[:m.start()].strip(" -,")
     for _ in range(2):
-        t = _VERSION_TAIL.sub("", t).strip(" -,")
+        t = _STREAM_TAIL.sub("", _VERSION_TAIL.sub("", t)).strip(" -,")
     parts = [p.strip() for p in re.split(r"\s+--\s+", t) if p.strip()]
     if len(parts) >= 2:
         out.append((parts[0], container or parts[-1]))
@@ -240,6 +271,15 @@ def mention_titles(title: str, container: str | None) -> list[tuple[str, str | N
     m = re.match(r"^([^:]{3,40})\s*::?\s*(.{8,})$", t)
     if m:
         out.append((m.group(2).strip(), container or m.group(1).strip()))
+    m = _DASH_TAIL.match(t)
+    if m:  # the tail may be the singer (matched without a film) or the film
+        out.append((m.group(1).strip(), container or m.group(2).strip()))
+    # More parts ('Title - Other line - Remix', 'Film - Title - Singer') or 'Film - Title': the first
+    # part as the song with the last as its film, then the last as the song with the first as its film.
+    dashed = [p.strip() for p in _DASH.split(t) if p.strip()]
+    if len(dashed) >= 2:
+        out.append((dashed[0], container or dashed[-1]))
+        out.append((dashed[-1], container or dashed[0]))
     if t != (title or "").strip() or container:
         out.append((title, None))
     seen, uniq = set(), []
@@ -248,6 +288,29 @@ def mention_titles(title: str, container: str | None) -> list[tuple[str, str | N
             seen.add(x)
             uniq.append(x)
     return uniq
+
+
+def words_within(mention: str, unit: str) -> bool:
+    """True when a mention title's words open the unit's title in order, with up to WORDS_SKIPPED of
+    the unit's words left out between them ('ye dil tum bin lagta nahin' in 'ye dil tum bin kahin
+    lagta nahin ham kya karen'). Words compare by their consonants, so spellings of one word agree.
+    Only for titles of WORDS_SKIPPED_MIN words or more whose first two words agree."""
+    mw, uw = mention.split(), unit.split()
+    if len(mw) < WORDS_SKIPPED_MIN or len(uw) < len(mw):
+        return False
+    ms = [skeleton(w) or w for w in mw]
+    us = [skeleton(w) or w for w in uw[:len(mw) + WORDS_SKIPPED]]
+    if ms[:2] != us[:2]:
+        return False
+    i = skipped = 0
+    for w in ms:
+        while i < len(us) and us[i] != w:
+            i += 1
+            skipped += 1
+        if i == len(us) or skipped > WORDS_SKIPPED:
+            return False
+        i += 1
+    return True
 
 
 def _keys(norm: Normaliser, title: str) -> set[str]:
@@ -259,8 +322,12 @@ class MentionMatcher:
     matching container and its opening line must match; otherwise the whole title must match. Of
     several recordings of one title, the one made in or closest before the mention's year wins."""
 
-    def __init__(self, scored: dict[int, Scored], norm: Normaliser, ctitles: dict[int, set[str]]):
+    def __init__(self, scored: dict[int, Scored], norm: Normaliser, ctitles: dict[int, set[str]],
+                 maestro_names: list[str] | tuple[str, ...] = ()):
         self.scored, self.norm = scored, norm
+        # The maestro's own name is never a song title: "Lata Mangeshkar - Suno Sajna" must not read
+        # "Lata Mangeshkar" as the song (it opens "Lata Mangeshkar Speaks ..." in her canon).
+        self.names = {k for n in maestro_names for k in _keys(norm, n)}
         self.ukeys = {uid: sorted({k for t in s.titles for k in _keys(norm, t)}) for uid, s in scored.items()}
         self.ckeys = {cid: {norm.container(t) for t in ts} - {""} for cid, ts in ctitles.items()}
         self._cmatch: dict[tuple[int, str], bool] = {}
@@ -274,9 +341,32 @@ class MentionMatcher:
         self._cunits: dict[str, list[int]] = {}
         self.by_opening: dict[str, list[int]] = defaultdict(list)  # first consonants -> units
         for uid, ks in self.ukeys.items():
-            for k in {skeleton(k)[:4] for k in ks}:
-                if len(k) == 4:
+            for k in {skeleton(k)[:OPENING_KEY] for k in ks}:
+                if len(k) == OPENING_KEY:
                     self.by_opening[k].append(uid)
+
+    def _readings(self, m: dict[str, Any]) -> list[tuple[str, str | None]]:
+        """`mention_titles`, without readings that take the maestro's name for the song: in
+        "Maestro - Song" the tail is the song."""
+        out = []
+        readings = mention_titles(m["title"], m.get("container"))
+        whole = {_squash((t or "").replace(" ", "")) for t in (m["title"], readings[0][0] if readings else "")}
+        for title, container in readings:
+            part = _squash((title or "").replace(" ", ""))
+            if part not in whole and len(part) < READING_LETTERS:
+                continue  # a scrap cut from a longer title ('- AA') names no song
+            if self._is_maestro(title):
+                if not container or self._is_maestro(container):
+                    continue
+                title, container = container, None
+            if (title, container) not in out:
+                out.append((title, container))
+        return out
+
+    def _is_maestro(self, title: str) -> bool:
+        """A reading that is the maestro's name, or opens with it ("Lata Mangeshkar - ..." split wrongly)."""
+        return any(k == n or k.startswith(n + " ") or (len(k) >= 8 and n.startswith(k))  # cut short: "Lata Mangesh"
+                   for k in _keys(self.norm, title) for n in self.names)
 
     def _container_units(self, ckey: str) -> list[int]:
         if ckey not in self._cunits:
@@ -289,13 +379,14 @@ class MentionMatcher:
             return False
         k = (cid, ckey)
         if k not in self._cmatch:
-            self._cmatch[k] = any(whole_title_similarity(t, ckey) >= CONTAINER_MATCH for t in self.ckeys.get(cid, ()))
+            self._cmatch[k] = any(whole_title_similarity(t, ckey) >= CONTAINER_MATCH or _same_film_name(t, ckey)
+                                  for t in self.ckeys.get(cid, ()))
         return self._cmatch[k]
 
     def match(self, m: dict[str, Any]) -> int | None:
         """The unit a mention names: its title as given, then the readings `mention_titles` finds, and
         last the opening line alone (no film named, no whole title alike)."""
-        for title, container in mention_titles(m["title"], m.get("container")):
+        for title, container in self._readings(m):
             uid = self._match({**m, "title": title, "container": container})
             if uid is None and container:
                 uid = self._match({**m, "title": title, "container": None})
@@ -305,15 +396,19 @@ class MentionMatcher:
 
     def _match_opening(self, m: dict[str, Any]) -> int | None:
         best: dict[int, float] = {}
-        for title, _c in mention_titles(m["title"], m.get("container")):
+        for title, _c in self._readings(m):
             for a in _keys(self.norm, title):
-                if len(_squash(a.replace(" ", ""))) < OPENING_ALONE_LETTERS:
+                letters = len(_squash(a.replace(" ", "")))
+                if letters < OPENING_SHORT_LETTERS:
                     continue
+                need = OPENING_ALONE if letters >= OPENING_ALONE_LETTERS else OPENING_SHORT
                 sa = _squash(a.replace(" ", ""))[:TITLE_LETTERS]
-                for uid in self.by_opening.get(skeleton(a)[:4], ()):
+                for uid in self.by_opening.get(skeleton(a)[:OPENING_KEY], ()):
                     # Openings only: with no film to vouch for it, a later line is too weak a match.
-                    sim = max(_prefix_similarity(sa, _squash(b.replace(" ", "")), OPENING_ALONE) for b in self.ukeys[uid])
-                    if sim >= OPENING_ALONE and sim > best.get(uid, 0.0):
+                    sim = max(_prefix_similarity(sa, _squash(b.replace(" ", "")), need) for b in self.ukeys[uid])
+                    if sim < need and any(words_within(a, b) for b in self.ukeys[uid]):
+                        sim = need  # every word of the mention, in order, with one of the unit's left out
+                    if sim >= need and sim > best.get(uid, 0.0):
                         best[uid] = sim
         if not best:
             return None
@@ -569,7 +664,9 @@ def score_canon(store: Store, include_private: bool = False) -> dict[str, Any]:
             if sig in sc.unit.sources:
                 add(uid, Evidence(sig, 1, f"listed by {sig}", sig, cap=PRESENCE_CAP, framing="listed"))
 
-    matcher = MentionMatcher(scored, norm, _container_titles(store, groups))
+    ident = pack.data.get("identity") or {}
+    matcher = MentionMatcher(scored, norm, _container_titles(store, groups),
+                             [ident.get("name") or "", *(ident.get("variants") or [])])
     unmatched = []
     ignored: dict[str, int] = defaultdict(int)
     for m in _mentions(store, include_private):
@@ -661,17 +758,30 @@ def queue_twins(store: Store, res: dict[str, Any]) -> list[dict[str, Any]]:
             if len(k) == 4:
                 by_opening[k].append(uid)
     distinct = _distinct_pairs(store)
+    cnames = {cid: {norm.container(t) for t in ts} - {""} for cid, ts in _container_titles(store, groups).items()}
+
+    def names_film(film: str | None, cid: int | None) -> bool:
+        if not film or cid is None:
+            return False
+        f = norm.container(film)
+        return any(whole_title_similarity(f, c) >= CONTAINER_MATCH or _same_film_name(f, c) for c in cnames.get(cid, ()))
+
     out = []
     for uid, s in scored.items():
         if not s.unit.lineages or not s.unit.lineages <= loose_lineages:
             continue
+        # A compilation track that names its film ("Chadh Gayo Papi Bichua (Madhumati)") carries the
+        # compilation's year, decades after the film: the film's name stands in for the year.
+        films = {c for t in s.titles for _t, c in mention_titles(t, None) if c}
+        films |= {m.group(1) for t in s.titles if (m := _FILM_PAREN.search(t or ""))}
         best: tuple[float, int] | None = None
         for a in keys[uid]:
             for o in by_opening.get(skeleton(a)[:4], ()):
                 os_ = scored[o]
                 if o == uid or os_.unit.lineages <= loose_lineages:
                     continue
-                if s.unit.year and os_.unit.year and abs(s.unit.year - os_.unit.year) > 1:
+                if (s.unit.year and os_.unit.year and abs(s.unit.year - os_.unit.year) > 1
+                        and not any(names_film(f, os_.unit.container) for f in films)):
                     continue
                 if tuple(sorted((uid, o))) in distinct or not groups.can_join(uid, o):
                     continue

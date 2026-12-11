@@ -14,6 +14,7 @@ from maestro.resolve import (
     resolve,
     review_questions,
     unlink_non_people,
+    complete_surname_credits,
 )
 
 
@@ -620,3 +621,112 @@ def test_same_consonants_but_different_spellings_do_not_merge(store_for):
     resolve(s)
     g = Groups(s)
     assert g.find(a) == g.find(h) and g.find(b) != g.find(h)
+
+
+def _lyricists(s, u):
+    return {r["ref_entity_id"] for r in s.conn.execute(
+        "SELECT ref_entity_id FROM claim WHERE entity_id = %s AND field = 'credit' AND status = 'active'"
+        " AND value ->> 'role' = 'lyricist'", (u,)).fetchall()}
+
+
+def test_a_surname_credit_takes_the_full_name_its_film_credits(store_for):
+    s = store_for("rafi")
+    lyr = lambda e, p: s.upsert_claim(e, "credit", ref_entity_id=p, value={"role": "lyricist"}, source_id="hfgk_online")
+    malik, varma, sahir = (person(s, "hfgk_online", x, n) for x, n in (("1", "Malik"), ("2", "Varma Malik"), ("3", "Sahir Ludhianvi")))
+    dehalvi, sajan, mahendra = (person(s, "hfgk_online", x, n) for x, n in (("4", "Dehalvi"), ("5", "Sajan Dehalvi"), ("6", "Mahendra Dehalvi")))
+    anjum = person(s, "hfgk_online", "7", "Anjum")
+    anjum_j = person(s, "hfgk_online", "8", "Anjum Jaipuri")
+    f1, f2, f3 = film(s, "hfgk_online", "10", "Jiyo Aur Jeene Do", 1982), film(s, "hfgk_online", "11", "Two Dehalvis", 1981), film(s, "hfgk_online", "12", "Hamara Ghar", 1950)
+    for f, people in ((f1, (varma, sahir)), (f2, (sajan, mahendra)), (f3, (anjum, anjum_j))):
+        for p in people:
+            lyr(f, p)
+    a, b, c = song(s, "hfgk_online", "100", "A", f1), song(s, "hfgk_online", "101", "B", f2), song(s, "hfgk_online", "102", "C", f3)
+    lyr(a, malik); lyr(b, dehalvi); lyr(c, anjum)
+    assert complete_surname_credits(s) == 1
+    assert _lyricists(s, a) == {varma}  # one Malik in the film
+    assert _lyricists(s, b) == {dehalvi}  # two Dehalvis: left alone
+    assert _lyricists(s, c) == {anjum}  # the film credits "Anjum" itself
+    assert complete_surname_credits(s) == 0
+
+
+def test_an_empty_shown_as_drops_the_credit(store_for):
+    s = store_for("rafi")
+    ma, faiz = person(s, "hfgk_online", "15485", "M A"), person(s, "hfgk_online", "9", "Ibrahim Faiz")
+    a = song(s, "hfgk_online", "100", "Song A")
+    for p in (ma, faiz):
+        s.upsert_claim(a, "credit", ref_entity_id=p, value={"role": "lyricist"}, source_id="hfgk_online")
+    unlink_non_people(s)
+    assert _lyricists(s, a) == {faiz}
+    assert not s.conn.execute("SELECT 1 FROM claim WHERE entity_id = %s AND field = 'credit_unlinked' AND status = 'active'",
+                              (a,)).fetchone()
+
+
+
+def test_a_group_is_always_rooted_at_its_canon_unit(store_for):
+    # Merges can chain through records that are themselves merged away ("x is y", "y is k"). Read
+    # in any order, the group must stand under its canon unit k, or the song drops out of the canon.
+    from maestro.completeness import load_units
+    from maestro.resolve import Groups
+
+    s = store_for("rafi")
+    k = song(s, "hfgk_online", "801", "Ai Malik Tere Bande Hum")
+    x = song(s, "atulsongaday", "802", "Aye Maalik Tere Bande Hum")
+    y = song(s, "musicbrainz", "803", "Ae Malik Tere Bande Ham")
+    s.merge_entities(k, x, "test")
+    s.merge_entities(y, x, "test")
+    s.merge_entities(k, y, "test")
+    g = Groups(s)
+    assert g.find(x) == g.find(y) == g.find(k) == k
+    assert k in load_units(s, g)
+    # Two canon units joined through a third record: the lower id stands for both.
+    a = song(s, "hfgk_online", "811", "Ajanabee Kaun Ho Tum")
+    b = song(s, "hfgk_online", "812", "Ajnabi Kaun Ho Tum")
+    c = song(s, "atulsongaday", "813", "Ajnabi Kaun Ho Tum")
+    s.merge_entities(b, c, "test")
+    s.merge_entities(a, c, "test")
+    assert Groups(s).find(b) == Groups(s).find(c) == min(a, b)
+    # A record that does not credit the maestro (another singer's listing of the film's song) never
+    # stands for the group, even with the lowest id.
+    n = song(s, "hfgk_online", "821", "Mujhe Gale Se Laga Lo", rafi=False)
+    u = song(s, "hfgk_online", "822", "Mujhe Gale Se Laga Lo, Bahut Udas Hoon")
+    v = song(s, "atulsongaday", "823", "Mujhe Gale Se Laga Lo")
+    s.merge_entities(u, v, "test")
+    s.merge_entities(n, v, "test")
+    g = Groups(s)
+    assert n < u and g.find(n) == g.find(v) == u and u in load_units(s, g)
+
+
+def test_a_later_release_joins_the_film_whose_songs_it_holds(store_for):
+    # MusicBrainz dates a film's soundtrack by a later release (its "Chori Chori" is 1975), before
+    # the pack's reissues_after. The release's songs pick the film: the 1956 one, not a namesake.
+    s = store_for("rafi")
+    old = film(s, "hfgk_online", "900", "Chori Chori", 1956)
+    remake = film(s, "hfgk_online", "901", "Chori Chori", 1973)
+    rel = film(s, "musicbrainz", "release-group:cc", "Chori Chori", 1975)
+    song(s, "hfgk_online", "910", "Ye Rat Bhigi-Bhigi, Ye Mast Fizaen", old)
+    song(s, "hfgk_online", "911", "Panchhi Banun Udati Phirun Mast Gagan Men", old)
+    song(s, "hfgk_online", "912", "Rasik Balama, Hae Dil Kyon Lagaya", old)
+    song(s, "hfgk_online", "913", "Chori Chori Koi Aaye Chupke Chupke", remake)
+    song(s, "musicbrainz", "r10", "Yeh Raat Bheegi Bheegi", rel)
+    song(s, "musicbrainz", "r11", "Panchhi Banoon Udti Phiroon", rel)
+    song(s, "musicbrainz", "r12", "Rasik Balma", rel)
+    resolve(s)
+    from maestro.resolve import Groups
+
+    g = Groups(s)
+    assert g.find(rel) == g.find(old) != g.find(remake)
+    assert s.coverage_report()["tiers"]["A"]["observed"] == 4
+
+
+def test_a_release_databases_short_title_opens_the_films_song(store_for):
+    s = store_for("rafi")
+    f1 = film(s, "hfgk_online", "920", "Asha", 1957)
+    f2 = film(s, "musicbrainz", "release-group:a", "Asha", 1957)
+    h = song(s, "hfgk_online", "921", "Ruk Ja Rat, Thahar Ja Re Chanda, Bedard Rat Hai", f1)
+    song(s, "hfgk_online", "922", "Ina Mina Dika, Dai Dama Nika", f1)
+    m = song(s, "musicbrainz", "r20", "Ruk Ja Raat", f2)
+    resolve(s)
+    from maestro.resolve import Groups, short_title_similarity
+
+    assert Groups(s).find(m) == h
+    assert short_title_similarity("ruk ja raat", "ina mina dika dai dama nika") < 0.5

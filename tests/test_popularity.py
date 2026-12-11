@@ -413,6 +413,12 @@ def test_stream_titles_match_by_film_tail_and_opening(store_for):
     assert mention_titles("Ye Mahalon, Ye Takton, From ''Pyaasa''", None)[0] == ("Ye Mahalon, Ye Takton", "Pyaasa")
     assert mention_titles("Jo Baat Tujh Mein Hai -- Mohd.Rafi -- Taj Mahal", None)[0] == ("Jo Baat Tujh Mein Hai", "Taj Mahal")
     assert mention_titles("Isharon Isharon Mein - Revival", None)[0] == ("Isharon Isharon Mein", None)
+    assert mention_titles("Mera Dil Ye Pukare - Heartlock Mix", None)[0] == ("Mera Dil Ye Pukare", None)
+    assert mention_titles("Thoda Resham Lagta Hai (Trap Mix)", None)[0] == ("Thoda Resham Lagta Hai", None)
+    assert mention_titles("Dekha Ek Khwab - With Dialogue By Amitabh", None)[0] == ("Dekha Ek Khwab", None)
+    assert ("Tujhse Naraz Nahin Zindagi", "Lata Mangeshkar") in mention_titles("Tujhse Naraz Nahin Zindagi - Lata Mangeshkar", None)
+    from maestro.popularity import _same_film_name
+    assert _same_film_name("gunga jumna", "ganga jamuna") and not _same_film_name("mandi", "mahananda")
     s = store_for("rafi")
     hit, side, plain, f = _canon(s)
     c = ctx(s)
@@ -438,3 +444,74 @@ def test_queue_twins(store_for):
     assert [sorted(t["units"]) for t in twins] == [sorted([twin, side])]
     assert any(sorted(r["subject_ids"]) == sorted([twin, side]) for r in open_reviews(s, kind="unit_near_title"))
     assert queue_twins(s, res) == []  # queued once
+
+
+
+def test_queue_twins_compilation_names_its_film(store_for):
+    from maestro.popularity import queue_twins
+    s = store_for("rafi")
+    hit, side, plain, f = _canon(s)
+    comp = song(s, "musicbrainz", "mb-2", "Jinhen Naaz Hai Hind Par (Pyaasa)", None, None)
+    s.upsert_claim(comp, "year", value=2003, source_id="musicbrainz")  # the compilation's year
+    other = song(s, "musicbrainz", "mb-3", "Jinhen Naaz Hai Hind Par Vo", None, None)
+    s.upsert_claim(other, "year", value=2003, source_id="musicbrainz")  # no film named: too far in time
+    twins = queue_twins(s, score_canon(s))
+    assert [sorted(t["units"]) for t in twins] == [sorted([comp, hit])]
+
+
+def test_binaca_film_spelling_matches(store_for):
+    s = store_for("rafi")
+    _canon(s)
+    gj = film(s, "hfgk_online", "11", "Ganga Jamuna", 1961)
+    s.upsert_claim(gj, "title", value="Ganga Jamuna", source_id="hfgk_online")
+    swan = song(s, "hfgk_online", "102", "Do Hanson Ka Joda Bichhad Gayo Re, Ghadi Ki Ghadi", gj, None)
+    record_mention(ctx(s), "wikipedia", "binaca_geetmala", "Do Hanso Ka Joda Bichhad Gayo Re", strength=30,
+                   year=1962, container="Gunga Jumna", note="#2")
+    assert {e.signal for e in score_canon(s)["units"][swan].evidence} == {"binaca_geetmala"}
+
+
+def test_maestro_name_is_not_a_song(store_for):
+    s = store_for("rafi")
+    hit, side, plain, f = _canon(s)
+    name = s.pack.data["identity"]["name"]
+    talk = song(s, "hfgk_online", "103", f"{name} Speaks About His Life", None, None)
+    record_mention(ctx(s), "lastfm", "lastfm", f"{name} - Jinhen Naaz Hai Hind Par", strength=50, note="50 listeners")
+    u = score_canon(s)["units"]
+    assert u[hit].signals.get("lastfm") == 50 and not u[talk].signals.get("lastfm")
+
+
+def test_short_and_partial_stream_titles():
+    from maestro.popularity import mention_titles, words_within
+    # A label's catalogue note names the film.
+    assert mention_titles("Angh Se Achhi Hai (Language: Hindi; Film: Chorni; Film Artists: Jeetendra", None)[0] \
+        == ("Angh Se Achhi Hai", "Chorni")
+    # 'Film - Title' and 'Title - Other line - Remix'.
+    readings = mention_titles("Bandini - O Jogi Jab Se Tu Aaya", None)
+    assert ("O Jogi Jab Se Tu Aaya", "Bandini") in readings
+    # One of the unit's words left out; the first two words must agree.
+    assert words_within("ye dil tum bin lagta nahin", "ye dil tum bin kahin lagta nahin ham kya karen")
+    assert not words_within("ye dil tum bin lagta nahin", "ye dil tum bin kahin aur lagta nahin")
+    assert not words_within("dil tum bin lagta nahin", "ye dil tum bin lagta nahin ham kya karen")
+    assert mention_titles("Dil Ka Diya Jalake Gaya Yeh Koi - Commentary", None)[0] == ("Dil Ka Diya Jalake Gaya Yeh Koi", None)
+
+
+def test_short_titles_and_scraps(store_for):
+    s = store_for("rafi")
+    hit, side, plain, f = _canon(s)
+    other = person(s, "hfgk_online", "3", "Another")
+    rasik = song(s, "hfgk_online", "104", "Rasik Balama Hae Dil Kyon Lagaya Tose", f, other)
+    hanson = song(s, "hfgk_online", "105", "Do Hanson Ka Joda Bichhad Gayo Re Gajab Bhayo Ram", f, other)
+    aaaa = song(s, "hfgk_online", "106", "A A A A Sajan Sang Kahe Neha Lagae", None, other)
+    c = ctx(s)
+    lf = lambda title, n: record_mention(c, "lastfm", "lastfm", title, strength=n, note=f"{n} Last.fm listeners")
+    lf("Rasik Balma", 30)  # shorter than an opening line, alike enough
+    lf("Do Hanso Ka Joda Bichhad Gayo Re", 20)  # 'Hanso' and 'Hanson' open alike
+    lf("Jinhen Naaz Hai Hind Par Vo - AA", 10)  # a scrap ('AA') names no song
+    lf("Hum Aapki Aankhon Mein Dil Ko Basa Den", 7)  # one word of the unit left out
+    name = s.pack.data["identity"]["name"]
+    lf(f"Rasik Balma - {name[:-3]}", 3)  # the maestro's name cut short is not a song
+    lf("Rasik Balma - www.Songs.pk", 2)  # a short title is no scrap once the site is cut away
+    u = score_canon(s)["units"]
+    assert sum(e.strength for e in u[rasik].evidence if e.signal == "lastfm") == 35 and u[hanson].signals.get("lastfm") == 20
+    assert u[hit].signals.get("lastfm") == 10 and not u[aaaa].signals.get("lastfm")
+    assert u[side].signals.get("lastfm") == 7
