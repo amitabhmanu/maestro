@@ -104,3 +104,22 @@ def test_reported_titles_meet_hfgk_spellings():
     assert B._match_song("Mil Gaya Hum Ko Saathi", film) == 3
     assert B._match_song("Raja Ko Rani Se Pyar Ho Gaya", film) == 4
     assert B._match_song("Jai Kaali", film) is None
+
+
+def test_film_about_and_films_lens_use_song_credits():
+    from maestro import atlasbuild as B
+
+    film = {"id": 7, "title": "Awara", "year": 1951, "title_hi": "आवारा", "alt": ["Awaara"], "dir": ["Raj Kapoor"],
+            "md": ["Shankar-Jaikishan"], "lyr": ["Shailendra", "Others"], "imdb": "tt1", "banner": ["R K Films, Bombay", "R. K. Films"],
+            "remade_as": [{"label": "Avare"}, {"label": "Q6056191"}], "song_file": "1950s", "lang": ["Hindi"]}
+    a = B.film_about(film)
+    assert a["h"] == "आवारा" and a["l"] == ["Shailendra"] and a["r"] == ["Avare"] and a["sf"] == "1950s"
+    assert "imdb" not in json.dumps(a) and "tt1" not in json.dumps(a)
+    score = {"id": 8, "title": "Waves", "year": 1944, "md": ["Robert E. Dolan"], "lyr": ["Johnny Mercer"], "banner": ["Paramount"]}
+    songs = {"r": {7: [{"m": ["Shankar-Jaikishan"], "l": ["Shailendra"]}, {"m": ["Shankar-Jaikishan"], "l": ["Shailendra"]}],
+                   8: [{"m": ["Harold Arlen"], "l": ["Johnny Mercer"]}, {"m": ["Harold Arlen"], "l": ["Johnny Mercer"], "u": {"kind": "reused"}}]}}
+    lens = B.films_lens({"r": {"films": [film, score]}}, songs)["registers"]["r"]
+    teams = {(t["composer"], t["lyricist"]): t["films"] for t in lens["teams"]}
+    assert teams == {("Shankar-Jaikishan", "Shailendra"): {"1950s": 1}, ("Harold Arlen", "Johnny Mercer"): {"1940s": 1}}
+    assert [b["films"] for b in lens["banners"] if b["name"] in ("R K Films", "R. K. Films")] == [{"1950s": 1}]
+    assert lens["languages"] == [{"language": "Hindi", "films": {"1950s": 1}}]

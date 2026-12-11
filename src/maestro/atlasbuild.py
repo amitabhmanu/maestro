@@ -8,8 +8,10 @@ Writes under `<out>/canon/atlas/`:
   the shelves, the approved observations, and the list of shards with their sizes.
 - `canon/<slug>.json`: each tiered song's place, genres and waves, and each container's tags.
 - `films/<register>-<decade>.json`: each register film's tags, its free image (Commons, with credit) and a
-  whole film to watch where one may be embedded.
-- `lenses/<lens>.json`: ragas, lyric words (aggregate waves only), gems (the tags visitors see), one-hit
+  whole film to watch where one may be embedded; `films/<register>-<decade>-about.json` the film page's
+  credits (other titles, director, music, lyrics, writer, cast, banner, remakes, Wikipedia article, the song
+  file that lists its songs). No IMDb ids.
+- `lenses/<lens>.json`: film teams, banners and languages per register (`films`), ragas, lyric words (aggregate waves only), gems (the tags visitors see), one-hit
   wonders, reported copied tunes (citations only; computed matches stay private) and playable coverage.
 - `observations.json`: every observation the templates produce, each with its evidence, guardrail values,
   the view it links to and its status (`candidate` until the user keeps it; `user` decisions in
@@ -116,6 +118,35 @@ def _film_media(rows: list[dict[str, str]]) -> dict[str, dict[str, str]]:
         if r.get("status") == "playable" and r.get("embed") and r["subject"] not in out:
             out[r["subject"]] = {"kind": r["kind"], "embed": r["embed"], "basis": r.get("basis", "")}
     return out
+
+
+ABOUT_FIELDS = (("alt", "a"), ("dir", "d"), ("md", "m"), ("lyr", "l"), ("wri", "wr"), ("banner", "b"), ("lang", "lg"))
+
+
+def film_about(f: dict[str, Any]) -> dict[str, Any]:
+    """The film page's credits for one register film (compact keys; empty fields left out)."""
+    rec: dict[str, Any] = {"id": f["id"]}
+    if f.get("title_hi"):
+        rec["h"] = f["title_hi"]
+    for src, key in ABOUT_FIELDS:
+        v = [x for x in f.get(src) or [] if x and x != "Others"]
+        if v:
+            rec[key] = list(dict.fromkeys(v))[:3] if src == "banner" else list(dict.fromkeys(v))
+    if f.get("cast"):
+        rec["c"] = f["cast"][:8]
+    remakes = [r.get("label") for r in f.get("remade_as") or [] if r.get("label") and not re.fullmatch(r"Q\d+", r["label"])]
+    if remakes:
+        rec["r"] = remakes
+    if f.get("wikipedia"):
+        rec["wp"] = f["wikipedia"]
+    if f.get("hfgk"):
+        rec["hf"] = f["hfgk"]
+    if f.get("song_file"):
+        rec["sf"] = f["song_file"]
+    for src, key in (("reused_songs", "ru"), ("soundtrack_songs", "st")):
+        if isinstance(f.get(src), int) and f[src]:
+            rec[key] = f[src]
+    return rec
 
 
 def build_register(at: A.Atlas, snap: dict[str, Any], industry: str, images: dict[str, Any],
@@ -281,6 +312,55 @@ def tune_lens(rows: list[dict[str, str]], reg: dict[str, Any], songs: dict[int, 
             "about": "Songs reported as copying an earlier tune, with the pages that report it. A report is not "
                      "proof. Matches computed from audio are not published.",
             "origins": TUNE_ORIGINS, "composers": composers, "tunes": out}
+
+
+def _banner_key(name: str) -> str:
+    """'R K Films, Bombay' and 'R. K. Films' are one banner: the part before a comma, letters and digits only."""
+    return re.sub(r"[^a-z0-9]", "", name.split(",")[0].lower())
+
+
+def films_lens(regs: dict[str, dict[str, Any]], songs: dict[str, dict[int, list[dict[str, Any]]]] | None = None,
+               top: int = 40) -> dict[str, Any]:
+    """Per register: the composer and lyricist teams with the most films (from each song's own credits, so a
+    film's score composer is not paired with its songwriters; one film counts once per team), the banners with
+    the most films and the films by language, each by decade."""
+    out: dict[str, Any] = {"format": "maestro-atlas-films-lens/1", "registers": {}}
+    skip = {"", "Others", "Unknown", "Traditional", "traditional"}
+    for slug, snap in regs.items():
+        teams: dict[tuple[str, str], dict[str, int]] = {}
+        banners: dict[str, dict[str, int]] = {}
+        forms: dict[str, dict[str, int]] = {}
+        langs: dict[str, dict[str, int]] = {}
+        for f in snap.get("films", []):
+            d = _dec(f.get("year") if isinstance(f.get("year"), int) else None)
+            pairs = set()
+            for x in ((songs or {}).get(slug) or {}).get(f["id"], []):
+                if x.get("u"):  # a reused song is the earlier film's team
+                    continue
+                ms = [m for m in x.get("m") or [] if m not in skip]
+                for m in ms:
+                    for ly in x.get("l") or []:
+                        if ly not in skip and ly not in ms:
+                            pairs.add((m, ly))
+            for pair in pairs:
+                _bump(teams, pair, d)
+            for b in dict.fromkeys(_banner_key(x) for x in f.get("banner") or [] if x):
+                if b:
+                    _bump(banners, b, d)
+            for x in f.get("banner") or []:
+                k = _banner_key(x)
+                if k:
+                    form = x.split(",")[0].strip()
+                    forms.setdefault(k, {})[form] = forms.setdefault(k, {}).get(form, 0) + 1
+            for lg in dict.fromkeys(f.get("lang") or []):
+                _bump(langs, lg, d)
+        best = lambda by: sorted(by.items(), key=lambda kv: -sum(kv[1].values()))[:top]
+        out["registers"][slug] = {
+            "teams": [{"composer": m, "lyricist": ly, "films": by} for (m, ly), by in best(teams)],
+            "banners": [{"name": max(forms[k].items(), key=lambda kv: kv[1])[0], "films": by} for k, by in best(banners)],
+            "languages": [{"language": lg, "films": by} for lg, by in best(langs)],
+        }
+    return out
 
 
 def words_lens(words: dict[str, dict[str, Any]]) -> dict[str, Any]:
@@ -540,6 +620,13 @@ def build(web: Path, atlas_dir: Path = A.DEFAULT_DIR, catalogue: Path | None = N
         for d, films in sorted(sh.items()):
             p = out / "films" / f"{slug}-{d}.json"
             wrote(p, "films", _dump(p, {"format": "maestro-atlas-films/1", "register": slug, "decade": d, "films": films}))
+        about: dict[str, list[dict[str, Any]]] = {}
+        for f in snap.get("films", []):
+            about.setdefault(_dec(f.get("year") if isinstance(f.get("year"), int) else None), []).append(film_about(f))
+        for d, films in sorted(about.items()):
+            p = out / "films" / f"{slug}-{d}-about.json"
+            wrote(p, "film-about", _dump(p, {"format": "maestro-atlas-film-about/1", "register": slug, "decade": d,
+                                              "song_files": snap.get("song_files") or {}, "films": films}))
         songs: dict[int, list[dict[str, Any]]] = {}
         for sf in (snap.get("song_files") or {}).values() if isinstance(snap.get("song_files"), dict) else snap.get("song_files") or []:
             fp = web / "canon" / "films" / Path(sf if isinstance(sf, str) else sf.get("file", "")).name
@@ -588,8 +675,9 @@ def build(web: Path, atlas_dir: Path = A.DEFAULT_DIR, catalogue: Path | None = N
     tune_rows = _rows(TUNE_SOURCES)
     if tune_rows and "hindi-films" in reg_aggs:
         lenses["tunes"] = tune_lens(tune_rows, reg_snaps["bollywood"], reg_songs["hindi-films"])
+    lenses["films"] = films_lens({slug: reg_snaps[agg["industry"]] for slug, agg in reg_aggs.items()}, reg_songs)
     lens_names = {"gems": "gems", "words": "words", "ragas": "ragas", "coverage": "coverage", "shelves": "shelves",
-                  "tunes": "copied-tunes"}
+                  "tunes": "copied-tunes", "films": "films"}
     for k, data in lenses.items():
         p = out / "lenses" / f"{lens_names[k]}.json"
         wrote(p, "lens", _dump(p, data))
