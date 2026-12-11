@@ -1163,7 +1163,8 @@ GENERIC_TITLES = {"finale", "prologue", "epilogue", "overture", "main title", "e
                   "main theme", "love theme", "lullaby"}
 
 
-def place_canon(register: Store, canon: Store, source_id: str, out: Path | None = None) -> dict[str, Any]:
+def place_canon(register: Store, canon: Store, source_id: str, out: Path | None = None,
+                accepted: set[tuple[str, int, str]] | None = None) -> dict[str, Any]:
     """Place a maestro's songs in the register's films (a canon whose unit is the work, such as a
     lyricist's: its other sources list songs without films).
 
@@ -1174,7 +1175,8 @@ def place_canon(register: Store, canon: Store, source_id: str, out: Path | None 
     the maestro as a writer) or the listing names a co-writer the canon gives that song. A song the
     register marks as an earlier film's, reused, joins that film's unit as a later appearance, not a new
     song. The register source is `source_id`, one of the canon pack's sources. Matches the rules cannot
-    confirm are written to `possible-placements.csv` for review; nothing is placed by year alone.
+    confirm are written to `possible-placements.csv` for review; nothing is placed by year alone. The
+    user's answers to that review, `accepted` (film, year, song), are placed with the basis "user".
     """
     from maestro import filmsongs
 
@@ -1276,6 +1278,8 @@ def place_canon(register: Store, canon: Store, source_id: str, out: Path | None 
                 basis = "title and co-writer"
             elif not (s["lyr"] + s["md"]) and any(abs(y - cy) <= 1 for c in same for cy in c["years"]):
                 basis = "title and year"
+            elif (titles[fid], y, s["title"]) in (accepted or set()):
+                basis = "user"
             else:
                 possible.append({"film": titles[fid], "year": y, "wikidata": films[fid].pick("qid") or "",
                                  "song": s["title"], "writers": "; ".join(s["lyr"] + s["md"]),
@@ -1468,6 +1472,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--dsn", help="register store (default $MAESTRO_DSN_<SLUG>)")
     p.add_argument("--out", type=Path, help="folder for report files (default <data dir>/<slug>/report)")
     p.add_argument("--canon", action="append", default=[], help="check-canon, place: maestros/<slug>=<dsn> (repeatable)")
+    p.add_argument("--accept", type=Path, help="place: TSV of the user's accepted possible placements "
+                                               "(film, year, song)")
     p.add_argument("--source", help="place: the canon pack's source id for this register (default: the register's "
                                     "slug with underscores)")
     args = p.parse_args(argv)
@@ -1506,7 +1512,11 @@ def main(argv: list[str] | None = None) -> int:
         if sid not in {x["id"] for x in cpack.data["sources"]}:
             p.error(f"{folder} has no source {sid!r} (pass --source)")
         with canon.conn.transaction():
-            result = place_canon(store, canon, sid, out / cpack.slug)
+            accepted = None
+            if args.accept:
+                with args.accept.open(encoding="utf-8") as fh:
+                    accepted = {(r["film"], int(r["year"]), r["song"]) for r in csv.DictReader(fh, delimiter="\t")}
+            result = place_canon(store, canon, sid, out / cpack.slug, accepted)
         canon.close()
     else:
         if not args.canon:

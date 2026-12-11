@@ -88,7 +88,8 @@ sources:
   # The Academy's nominations for Best Original Song (Wikipedia's table): core oscar_songs places his 18 nominated songs in their films.
   - {id: oscars, kind: semi, lineage: academy, reliability: 0.9, access: crawlable, url: "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Original_Song", sweep: {url: "https://en.wikipedia.org/wiki/Academy_Award_for_Best_Original_Song", extractor: oscar_songs, purpose: spine}}
   # The Hollywood film register (maestros/hollywood-films) places his film songs in their films (tier A):
-  # `maestro-films place --pack maestros/hollywood-films --canon maestros/johnny-mercer=DSN`.
+  # `maestro-films place --pack maestros/hollywood-films --canon maestros/johnny-mercer=DSN --accept maestros/johnny-mercer/placements.tsv`
+  # (placements.tsv: the possible placements Amitabh accepted at R4b, 11 Dec 2026; the rest are left out).
   - {id: hollywood_films, kind: structured, lineage: wiki, reliability: 0.7, access: api, url: "https://query.wikidata.org/sparql"}
   - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
   # Reference only: robots.txt forbids ClaudeBot and the site signals use=reference.

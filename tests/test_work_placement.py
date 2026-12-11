@@ -121,3 +121,6 @@ def test_place_canon_in_register_films(store_for, tmp_path):
     placed = {u.id: u for u in units.values() if u.container is not None}
     assert len(placed) == 4 and all(u.tier == "A" for u in placed.values())
     assert len(units) == 6  # the floating works merged into their film songs; "Dream" and "Finale" stay unplaced
+    # The user accepts the possible one: placed with basis "user".
+    again = place_canon(reg, c, "hollywood_films", None, {("Rosemary's Baby", 1968, "Dream")})
+    assert again["user"] == 1 and again["possible"] == 0
