@@ -63,7 +63,12 @@ MAX_S = 300.0
 MODELS = {
     "mert": {"repo": "m-a-p/MERT-v1-95M", "sr": 24000},
     "clap": {"repo": "laion/larger_clap_music", "sr": 48000},
+    # the same model hearing every recording cut to the band a worn 78 or a 26 kbps upload keeps
+    # (Amitabh, 6 Dec 2026): neighbours then follow singing and arrangement, not transfer quality
+    "clap-lp4k": {"repo": "laion/larger_clap_music", "sr": 48000, "lowpass": 3800},
 }
+_LOADED: dict = {}  # repo -> (processor, model)
+MAPPED = ("mert", "clap", "clap-lp4k", "craft")  # views drawn as a map; MERT single layers are only compared
 
 
 def file_key(identifier: str, name: str) -> str:
@@ -83,11 +88,14 @@ class Embedder:
 
             self.proc = Wav2Vec2FeatureExtractor.from_pretrained(repo, trust_remote_code=True)
             self.model = AutoModel.from_pretrained(repo, trust_remote_code=True)
+        elif repo in _LOADED:
+            self.proc, self.model = _LOADED[repo]
         else:
             from transformers import ClapModel, ClapProcessor
 
             self.proc = ClapProcessor.from_pretrained(repo)
             self.model = ClapModel.from_pretrained(repo)
+            _LOADED[repo] = (self.proc, self.model)
         self.model.eval()
 
     def __call__(self, chunks):
@@ -148,6 +156,9 @@ def embed_file(path, embedders):
     out = {}
     for name, e in embedders.items():
         ys = y if e.sr == 48000 else librosa.resample(y, orig_sr=48000, target_sr=e.sr)
+        cut = MODELS[name].get("lowpass")
+        if cut:  # a round trip through 2 x cut Hz removes everything above cut (anti-alias filter)
+            ys = librosa.resample(librosa.resample(ys, orig_sr=e.sr, target_sr=2 * cut), orig_sr=2 * cut, target_sr=e.sr)
         out[name] = e(chunk(ys, e.sr))
     return out, len(y) / 48000
 
@@ -341,7 +352,7 @@ def map_(args):
         sims_all = X @ X.T
         dup = [(i, j, float(sims_all[i, j])) for i in range(n) for j in range(i + 1, n) if sims_all[i, j] > args.dup]
         r = {"same_upload": same_upload, "same_upload_chance": upload_chance, "near_duplicates": len(dup)}
-        if v in ("mert", "clap", "craft"):
+        if v in MAPPED:
             Y, how = project(X)
             lab, cl = clusters(X)
             labs[v] = lab
@@ -365,7 +376,7 @@ def map_(args):
                        "cluster": {key: int(lab[i]) for i, key in enumerate(keys)}}
         summary[v] = r
 
-    names = [v for v in views if v in ("mert", "clap", "craft")]
+    names = [v for v in views if v in MAPPED]
     agree = {f"{a}~{b}": overlap(nn[a][0], nn[b][0]) for i, a in enumerate(names) for b in names[i + 1:]}
     cl_agree = {f"{a}~{b}": float(adjusted_rand_score(labs[a], labs[b]))
                 for i, a in enumerate(list(labs)) for b in list(labs)[i + 1:]}
