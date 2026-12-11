@@ -466,12 +466,14 @@ body.fdrag, body.fdrag * { cursor: col-resize !important; user-select: none !imp
 .rdet { display: grid; gap: 6px; }
 .rdet .ln { display: flex; gap: 6px; flex-wrap: wrap; align-items: baseline; }
 </style>
+<link rel="stylesheet" href="atlas.css">
 
 <header class="top">
   <div class="bar1">
     <a class="brand" href="#home" aria-label="maestro: all maestros"><span class="disc" style="--h:250" aria-hidden="true"></span>maestro</a>
     <nav class="maestros" id="maestros" aria-label="Maestro"></nav>
     <nav class="views" aria-label="View">
+      <a href="#atlas" id="v-atlas">Atlas</a>
       <a href="#home" id="v-home">Maestros</a>
       <span class="sep" id="sep1" aria-hidden="true"></span>
       <a href="#overview" id="v-overview">Overview</a>
@@ -537,6 +539,7 @@ async function boot() {
   S.cat = cat.maestros || [];
   S.collections = cat.collections || {};
   document.getElementById("v-films").hidden = !S.registers.length;
+  if (typeof ATLAS !== "undefined" && await ATLAS.boot() && !location.hash) { location.hash = "#atlas"; return; }
   if (!S.index.length && S.registers.length && !location.hash) { location.hash = "#films"; return; }
   render();
 }
@@ -961,6 +964,8 @@ function setView() {
   }
 }
 function render() {
+  // The atlas (atlas.js) owns "#atlas/..." and the canon links its observations use ("#rafi/ragas").
+  if (typeof ATLAS !== "undefined") { if (ATLAS.owns((location.hash || "").slice(1))) return ATLAS.render(); ATLAS.leave(); }
   setView();
   renderMaestros();
   S.qsets = {};
@@ -2701,5 +2706,6 @@ function drawConcept(wd, c, unitWord) {
   hit.onmouseleave = () => { cx.setAttribute("visibility", "hidden"); hideTip(); };
 }
 initTags();
-boot();
+addEventListener("DOMContentLoaded", boot);
 </script>
+<script src="atlas.js"></script>
