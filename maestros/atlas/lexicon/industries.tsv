@@ -1,0 +1,12 @@
+# Film industries: which country or city a film is from when its own record names none, which film-song genre its songs
+# take, which sites list its films, and which language of a film moves its songs to a child genre. Shared by every
+# canon and register (phase 4b, 11 Dec 2026). places: | separated place:years spans (years blank = always; -1989 = up to
+# 1989; 1990- = from 1990), read only when a film's banner, studio or country gives no place (tag src "industry").
+# domains: link hosts whose film pages belong to this industry (a register match wins over a host).
+# languages: | separated Language=genre pairs for a film's language (pakmag.net and register `lang`); * = any other language.
+# register: the slug of the film register that lists this industry's films (blank = films come from the canons only).
+id	name	wikidata	country	places	genre	domains	languages	register	sources	notes
+bollywood	Hindi cinema	Q93196	ind	ind	hindi-film-song	hamraaz.org|www.hamraaz.org|hindi-movies-songs.com|atulsongaday.me|www.hindigeetmala.net|hindigeetmala.net|www.mohdrafi.com	Hindi=hindi-film-song|Urdu=hindi-film-song|Hindustani=hindi-film-song|Malayalam=malayalam-film-song|Tamil=tamil-film-song|*=regional-indian-film-song	hindi-films	https://en.wikipedia.org/wiki/Hindi_cinema	Before 1947 films from Lahore and Karachi count as Indian films (R2).
+lollywood	Pakistani cinema	Q1800114	pak	pak	pakistani-film-song	pakmag.net|www.pakmag.net	Urdu=urdu-film-song|Punjabi=punjabi-film-song		https://en.wikipedia.org/wiki/Cinema_of_Pakistan	No register in MVP1: the films come from the canons (pakmag.net film pages). Country level only: pakmag.net names no studio or city.
+mollywood	Malayalam cinema	Q2744006	ind	in-kl:-1946|madras:1947-1989|in-kl:1990-	malayalam-film-song	msidb.org|en.msidb.org|malayalasangeetham.info|www.malayalasangeetham.info	*=malayalam-film-song		https://en.wikipedia.org/wiki/Malayalam_cinema	No register in MVP1: films come from the canons (msidb.org film pages). Wikipedia: based in Thiruvananthapuram in the 1920s, then Madras; back in Kerala (Kochi) by the late 1980s.
+hollywood	American cinema	Q380675	usa	usa	hollywood-film-song			hollywood-films	https://en.wikipedia.org/wiki/Cinema_of_the_United_States	

@@ -32,8 +32,8 @@ us-ny	New York (state)	state	usa		43.0000	-75.5000
 us-ga	Georgia (U.S. state)	state	usa	Q1428	33.0000	-83.5000					
 bombay	Mumbai	city	in-mh	Q1156	19.0758	72.8775	Bombay|Bomby|बंबई|मुंबई			film_centre	Capital of Hindi cinema; banners name it on 5,103 register films.
 calcutta	Kolkata	city	in-wb	Q1348	22.5675	88.3700	Calcutta|Calcatta|Culcutta|কলকাতা			film_centre	New Theatres made Hindi and Bengali films here in the 1930s and 1940s.
-madras	Chennai	city	in-tn	Q1352	13.0825	80.2750	Madras			film_centre	Gemini, AVM and Prasad made many Hindi films from the late 1940s.
-lahore	Lahore	city	pk-pb	Q11739	31.5497	74.3436	Lahore (Panjab)			film_centre	Hindi-Urdu film centre before Partition (later Lollywood).
+madras	Chennai	city	in-tn	Q1352	13.0825	80.2750	Madras			film_centre	Gemini, AVM and Prasad made many Hindi films from the late 1940s. Seat of Malayalam cinema too from the late 1940s until it returned to Kerala in the late 1980s.
+lahore	Lahore	city	pk-pb	Q11739	31.5497	74.3436	Lahore (Panjab)			film_centre	Hindi-Urdu film centre before Partition; after 1947 the main seat of Pakistani cinema (Lollywood).
 poona	Pune	city	in-mh	Q1538	18.5211	73.8553	Poona|Puna|पुणे			film_centre	Prabhat Film Company.
 kolhapur	Kolhapur	city	in-mh	Q209698	16.7000	74.2333	Kolhapure			film_centre	
 hyderabad	Hyderabad	city	in-ts	Q1361	17.3617	78.4747				film_centre	
@@ -42,7 +42,7 @@ delhi	Delhi	city	in-dl	Q1353	28.6667	77.2167	New Delhi			film_centre
 ahmedabad	Ahmedabad	city	in-gj	Q1070	23.0219	72.5797	Ahemdabad			film_centre	
 lucknow	Lucknow	city	in-up	Q47916	26.8470	80.9470				film_centre	
 sangli	Sangli	city	in-mh	Q429215	16.8667	74.5667				film_centre	
-karachi	Karachi	city	pk-sd	Q8660	24.8600	67.0100				film_centre	
+karachi	Karachi	city	pk-sd	Q8660	24.8600	67.0100				film_centre	Second centre of Pakistani cinema after 1947 (Eastern Film Studios and others).
 kotla-sultan-singh	Kotla Sultan Singh	city	in-pb	Q6434100	31.7833	75.0000				birthplace	Mohammed Rafi's birthplace.
 indore	Indore	city	in-mp	Q66616	22.7186	75.8550				birthplace	Lata Mangeshkar's birthplace.
 los-angeles	Los Angeles	city	us-ca	Q65	34.0522	-118.2437	LA			film_centre	Seat of the Hollywood studios.
@@ -51,3 +51,5 @@ culver-city	Culver City	city	us-ca	Q493378	34.0081	-118.4014				film_centre	MGM 
 burbank	Burbank	city	us-ca	Q39561	34.1803	-118.3283				film_centre	Warner Bros. and Disney studios.
 new-york	New York City	city	us-ny	Q60	40.7128	-74.0061	New York|NYC|Broadway			film_centre	Broadway, where many Hollywood film songs were first heard; early sound studios (Astoria).
 savannah	Savannah	city	us-ga	Q83813	32.0508	-81.1039				birthplace	Johnny Mercer's birthplace.
+thiruvananthapuram	Thiruvananthapuram	city	in-kl	Q167715	8.4875	76.9525	Trivandrum			film_centre	First home of Malayalam cinema in the 1920s; Chitranjali studio.
+kochi	Kochi	city	in-kl	Q1800	9.9667	76.2833	Cochin|Ernakulam			film_centre	Hub of Malayalam cinema since its return to Kerala in the late 1980s.

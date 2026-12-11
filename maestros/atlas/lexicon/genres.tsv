@@ -6,7 +6,7 @@ id	name	parent	kind	wikidata	maps_from	notes
 music	Music		music			
 film-music	Film music	music	music			Music made for films: songs and scores.
 film-song	Film song	film-music	music	Q93540236		
-hindi-film-song	Hindi film song	film-song	music	Q6942022	catalogue:Hindi film songs|catalogue:Hindi film music|catalogue:Hindi and Bengali film songs|catalogue:Hindi and Bengali film music|catalogue:Hindi film lyrics|catalogue:Hindi and Urdu film lyrics|catalogue:Film songs and ghazals	Every song from a Hindi film; the forms below are kinds of Hindi film song.
+hindi-film-song	Hindi film song	film-song	music	Q6942022	catalogue:Hindi film songs|catalogue:Hindi film music|catalogue:Hindi and Bengali film songs|catalogue:Hindi and Bengali film music|catalogue:Hindi film lyrics|catalogue:Hindi and Urdu film lyrics|catalogue:Film songs and ghazals|catalogue:Hindi film	Every song from a Hindi film; the forms below are kinds of Hindi film song.
 filmi-ghazal	Film ghazal	hindi-film-song	music	Q281111	hindigeetmala:Ghazals	A ghazal sung in a film. Non-film ghazals sit under South Asian light classical.
 filmi-qawwali	Film qawwali	hindi-film-song	music	Q512410	hindigeetmala:Qawwalis	
 filmi-bhajan	Film bhajan and prayer	hindi-film-song	music	Q854775	hindigeetmala:Religious Songs|hindigeetmala:Prayer	Devotional songs in films, Hindu, Muslim, Sikh or Christian.
@@ -33,10 +33,17 @@ indian-classical	Indian classical music	south-asian	music	Q1323698
 hindustani	Hindustani classical	indian-classical	music	Q1770695	catalogue:Hindustani classical|catalogue:Hindustani classical, sitar	
 carnatic	Carnatic	indian-classical	music	Q956883	catalogue:Carnatic	
 sa-light-classical	South Asian light classical	south-asian	music			
-ghazal	Ghazal	sa-light-classical	music	Q281111	catalogue:Ghazal|hindigeetmala:Non-Filmi Ghazals	Non-film ghazals.
-qawwali	Qawwali	sa-light-classical	music	Q512410	catalogue:Qawwali	
-sa-devotional	Devotional song	south-asian	music	Q762917	hindigeetmala:Non Filmi - Nazrul Geet	Non-film devotional songs and bhajans.
+ghazal	Ghazal	sa-light-classical	music	Q281111	catalogue:Ghazal|hindigeetmala:Non-Filmi Ghazals|hindigeetmala-nonfilm:Ghazals	Non-film ghazals (albums, radio, concerts). Hindi Geetmala's 'Ghazals' on a song from an album (hindigeetmala-nonfilm) lands here, on a film song under Film ghazal.
+qawwali	Qawwali	sa-light-classical	music	Q512410	catalogue:Qawwali|hindigeetmala-nonfilm:Qawwalis	Non-film qawwalis (albums, concerts, shrine recordings).
+sa-light-song	Light song (geet)	sa-light-classical	music		nonfilm-home:ind|nonfilm-home:pak|catalogue:Geet|catalogue:Non-film geet	Non-film songs from albums, radio and concerts that name no other form (geet, nazm, sugam sangeet). A song from a South Asian maestro's album with no ghazal, qawwali or devotional label lands here.
+sufi	Sufi song	sa-light-classical	music	Q1755959	catalogue:Sufi|catalogue:Sufi music|hindigeetmala-nonfilm:Sufi Songs	Kafi and other Sufi poetry sung outside qawwali form. No source labels a song Sufi yet: set by review or a later source.
+sa-devotional	Devotional song	south-asian	music	Q762917	hindigeetmala:Non Filmi - Nazrul Geet|hindigeetmala-nonfilm:Religious Songs|hindigeetmala-nonfilm:Prayer|catalogue:Devotional|catalogue:Bhajan	Non-film devotional songs: bhajans, naats, hamds, shabads.
 tamil-film-song	Tamil film song	film-song	music		catalogue:Tamil film music|catalogue:Tamil and Hindi film music	
+pakistani-film-song	Pakistani film song	film-song	music		catalogue:Pakistani film songs	Every song from a Pakistani film (Lollywood and the other centres), from 1948. Its films come from pakmag.net.
+urdu-film-song	Urdu film song (Pakistan)	pakistani-film-song	music		pakmag:Urdu	Pakistani films in Urdu (pakmag.net's film language).
+punjabi-film-song	Punjabi film song (Pakistan)	pakistani-film-song	music		pakmag:Punjabi	Pakistani films in Punjabi. Sindhi, Siraiki and Pashto films stay under Pakistani film song until a canon has enough of them.
+malayalam-film-song	Malayalam film song	film-song	music		catalogue:Malayalam film songs|msidb:Malayalam	Every song from a Malayalam film. Its films come from msidb.org.
+regional-indian-film-song	Indian film song in another language	film-song	music			Songs from Indian films in Punjabi, Gujarati, Marathi, Bengali, Telugu, Kannada and other languages, when a Hindi film canon holds a few. Split by language when such a canon is built.
 popular-song	Popular song	music	music			
 traditional-pop	Traditional pop	popular-song	music	Q1196752	catalogue:Traditional pop	
 great-american-songbook	Great American Songbook	traditional-pop	music	Q1151397	catalogue:Great American Songbook	A repertoire of standards, many first heard in Broadway shows and Hollywood films.

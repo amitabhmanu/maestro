@@ -129,3 +129,91 @@ def test_studio_gives_place_and_hollywood_genres():
                            "genre": ["Crime comedy"]}, "hollywood")
     assert t["place"] == [{"id": "usa", "src": "country"}]
     assert [g["id"] for g in t["genre"]] == ["film-crime", "film-comedy"]
+
+
+def _canon():
+    return {
+        "maestro": {"slug": "x", "ids": {"wikidata": "Q1"}},
+        "containers": {
+            "1": {"title": "Kanwari Beva", "year": 1956, "language": ["Urdu"],
+                  "links": [{"url": "https://pakmag.net/film/details.php?pid=1"}]},
+            "2": {"title": "Shaheed", "year": 1948, "links": [{"url": "https://musicbrainz.org/release-group/a"}]},
+            "3": {"title": "Saugaat", "kind": ["album"], "links": [{"url": "https://www.hindigeetmala.net/album/x"}]},
+            "4": {"title": "Passion: Sources", "year": 1989, "links": [{"url": "https://musicbrainz.org/release-group/b"}]},
+            "5": {"title": "Dead Man Walking: Music From and Inspired by the Motion Picture", "year": 1995,
+                  "links": [{"url": "https://musicbrainz.org/release-group/c"}]},
+        },
+        "units": [
+            {"id": 1, "tier": "A", "container": 1, "category": ["Ghazals"]},
+            {"id": 2, "tier": "A", "container": 2, "category": ["Qawwalis", "Sad Songs"], "styles": [{"id": "yaman"}]},
+            {"id": 3, "tier": "B", "container": 3, "category": ["Non-Film album", "Ghazals"]},
+            {"id": 4, "tier": "B", "container": None, "category": []},
+            {"id": 5, "tier": "B", "container": 4},
+            {"id": 6, "tier": None, "container": 2},
+            {"id": 7, "tier": "A", "container": 5},
+        ],
+    }
+
+
+def test_industries_table_and_spans():
+    a = atlas.load(LEX)
+    assert {"bollywood", "lollywood", "mollywood", "hollywood"} <= set(a.industries)
+    assert a.industry_for_host("pakmag.net") == "lollywood"
+    assert a.industry_place("mollywood", 1970) == "madras"
+    assert a.industry_place("mollywood", 1995) == "in-kl"
+    assert a.industry_genre("lollywood", ["Punjabi"]) == ("punjabi-film-song", "language")
+    assert a.industry_genre("lollywood", ["Sindhi"]) == ("pakistani-film-song", "industry")
+    assert a.industry_genre("bollywood", ["Gujarati"]) == ("regional-indian-film-song", "language")
+
+
+def test_tag_canon_film_and_non_film_songs():
+    a = atlas.load(LEX)
+    hindi = atlas.RegisterIndex({"films": [{"id": 9, "title": "Shaheed", "year": 1948, "banner": ["Filmistan, Bombay"],
+                                            "lang": ["Hindi"]}]}, "bollywood")
+    hw = atlas.RegisterIndex({"films": [{"id": 7, "title": "Dead Man Walking", "year": 1995}]}, "hollywood")
+    home = atlas.home_of(a, {"country": "Pakistan", "genre": "Ghazal"})
+    assert home == {"place": "pak", "genres": ["ghazal"]}
+    snap = _canon()
+    res = atlas.tag_canon(a, snap, "lollywood", {"bollywood": hindi, "hollywood": hw}, home)
+    C, U = snap["containers"], {u["id"]: u for u in snap["units"]}
+    assert C["1"]["atlas"]["industry"] == "lollywood" and C["1"]["atlas"]["place"] == [{"id": "pak", "src": "industry"}]
+    assert C["2"]["atlas"]["register_film"] == 9 and C["2"]["atlas"]["place"][0]["id"] == "bombay"
+    assert C["5"]["atlas"]["industry"] == "hollywood"  # a soundtrack release read as its film
+    g = lambda u: [x["id"] for x in U[u]["atlas"]["genre"]]
+    # a Pakistani film song: its language's genre; the Hindi film form 'Film ghazal' is not put on it
+    assert g(1) == ["urdu-film-song"]
+    assert g(2) == ["hindi-film-song", "filmi-qawwali", "theme-sad", "filmi-classical"]
+    assert U[2]["atlas"]["wave"] and U[1]["atlas"]["wave"] == []
+    # an album song: home country, the non-film ghazal, no wave
+    assert U[3]["atlas"] == {"film": False, "industry": None, "place": [{"id": "pak", "src": "maestro"}],
+                             "genre": [{"id": "ghazal", "src": "category"}], "wave": []}
+    assert g(4) == ["ghazal"] and U[4]["atlas"]["genre"][0]["src"] == "maestro"
+    assert U[5]["atlas"]["place"] == [] and "atlas" not in U[6]  # unknown film; untiered song left alone
+    assert res["untagged"]["untiered"] == 1 and res["untagged"]["unknown_industry_films"] == 1
+    rows = atlas.canon_review_rows(a, "x", snap)
+    assert [(r["issue"], r["title"]) for r in rows] == [("industry_unknown", "Passion: Sources")]
+    s = atlas.sample_songs({"x": snap}, {"x": 4})
+    assert len(s) == 4 and [x["container_kind"] for x in s[:2]] in (["film", "album"], ["film", "none"])
+
+
+def test_non_film_song_with_no_label_is_a_light_song():
+    a = atlas.load(LEX)
+    u = {"id": 1, "tier": "B", "category": ["Non-Filmi"]}
+    t = atlas.tag_unit(a, u, None, atlas.home_of(a, {"country": "India", "genre": "Hindi film songs"}))
+    assert [x["id"] for x in t["genre"]] == ["sa-light-song"] and t["place"][0]["id"] == "ind"
+
+
+def test_shelves_group_members_by_place_and_genre():
+    a = atlas.load(LEX)
+    cat = {"collections": {"Rare and revered": "x"},
+           "maestros": [{"name": "G", "wikidata": "Q2", "country": "Pakistan", "genre": "Ghazal",
+                         "collection": "Rare and revered"}]}
+    reg = {"films": [{"id": 1, "title": "Roti Kapda Aur Makaan", "year": 1974, "banner": ["Vishal, Bombay"]}]}
+    rows = [{"class": "one-hit wonder", "name": "J", "hit_film": "Roti Kapada Aur Makaan", "film_year": "1974",
+             "rank": "1"}, {"class": "one-off (under 10 songs)", "name": "K", "hit_film": "Z", "film_year": "1950"}]
+    out = atlas.shelves(a, cat, rows, reg, {"Q2": "g"})
+    rr, ohw = out["shelves"]
+    assert rr["members"][0]["place"] == ["pak"] and rr["members"][0]["canon"] == "g"
+    assert len(ohw["members"]) == 1 and ohw["members"][0]["register_film"] == 1
+    assert ohw["members"][0]["place"] == ["bombay"] and ohw["members"][0]["wave"]
+    assert out["by_place"]["south-asia"] == {"rare-and-revered": 1, "one-hit-wonders": 1}
