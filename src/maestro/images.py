@@ -434,18 +434,21 @@ def site(rows: list[dict[str, Any]], web: Path) -> dict[str, int]:
     order = sorted(groups, key=lambda g: (GROUP_ORDER.index(g) if g in GROUP_ORDER else len(GROUP_ORDER), g))
     e = html.escape
     names = {"maestros": "Maestros", "people": "Composers, lyricists and singers"}
-    parts = []
+    parts: list[str] = []
+    toc: list[str] = []
     for g in order:
         items = sorted(groups[g], key=lambda r: (str(r.get("year") or ""), r.get("label") or ""))
         lis = "".join(
-            f'<li><img src="{e(thumb_url(r["file"], 60))}" alt="" loading="lazy" width="40" height="40">'
+            f'<li><img src="{e(thumb_url(r["file"], 120))}" alt="" loading="lazy" width="72" height="72">'
             f'<div><b>{e(r.get("label") or r["subject"])}</b>{" (" + e(str(r["year"])) + ")" if r.get("year") else ""}'
             f'{" · " + e(r["role"]) if r.get("role") else ""}<br><a href="{e(file_page(r["file"]))}">{e(r["file"])}</a>'
             f'<br><span>{e(r.get("credit_line") or "")}</span>'
             + (f' · <a href="{e(r["licence_url"])}">licence</a>' if str(r.get("licence_url", "")).startswith("http") else "")
             + "</div></li>" for r in items)
         title = names.get(g, g.replace("hindi-films", "Hindi films,").replace("hollywood-films", "American films,"))
-        parts.append(f'<section><h2>{e(title)} <small>{len(items)}</small></h2><ul>{lis}</ul></section>')
+        gid = re.sub(r"[^a-z0-9]+", "-", g.lower()).strip("-")
+        toc.append(f'<a href="#{gid}">{e(title.rstrip(","))}</a>')
+        parts.append(f'<section id="{gid}"><h2>{e(title)} <small>{len(items)}</small></h2><ul>{lis}</ul></section>')
     n = len({r["file"] for r in acc})
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Image credits</title>
@@ -459,11 +462,13 @@ h2 {{ margin:28px 0 8px; font-size:18px; }} h2 small {{ color:var(--muted); font
 ul {{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:8px 18px; }}
 li {{ display:flex; gap:10px; font-size:13px; border-top:1px solid var(--line); padding-top:8px; min-width:0; }}
 li div {{ min-width:0; }} li span {{ color:var(--muted); }}
-img {{ width:40px; height:40px; object-fit:cover; border-radius:6px; flex:none; background:var(--line); }}
+img {{ width:72px; height:72px; object-fit:contain; border-radius:6px; flex:none; background:var(--line); }}
+nav {{ display:flex; flex-wrap:wrap; gap:4px 14px; font-size:13px; }}
 </style></head><body><main><h1>Image credits</h1>
 <p>{n:,} images, all from Wikimedia Commons, each public domain or under a free licence. Each line gives the
 author and licence as the file's Commons page states them; follow the link for the full terms. Images are
 shown from Commons' own servers; none is copied here. <a href="./">Back to the explorer</a></p>
+<nav aria-label="Groups">{"".join(toc)}</nav>
 {"".join(parts)}</main></body></html>"""
     (web / "credits.html").write_text(page, "utf-8")
     return {"portraits": len(portraits), "credited": n}

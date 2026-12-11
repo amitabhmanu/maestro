@@ -170,7 +170,8 @@ def coverage(snap: dict[str, Any], recs: dict[str, dict[str, Any]], film_ledger:
         films = set()
         for u in units:
             k = conts.get(str(u.get("container"))) if u.get("container") is not None else None
-            if not k or "film" not in (k.get("kind") or []) or not isinstance(k.get("year"), int):
+            # a container with no kind is a film (Hindi film canons file every song under its film)
+            if not k or (k.get("kind") and "film" not in k["kind"]) or not isinstance(k.get("year"), int):
                 continue
             if any(abs(y - k["year"]) <= 1 for y in watch.get(fold(k.get("title") or ""), ())):
                 films.add(str(u["container"]))

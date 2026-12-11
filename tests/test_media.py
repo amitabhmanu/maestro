@@ -64,3 +64,10 @@ def test_coverage_counts_songs_in_watchable_films():
            {"title": "Other", "year": "1945", "status": "link"}]
     c = M.coverage(snap, {}, led)
     assert c["in_watchable_film"] == 1 and c["watchable_films"] == 1
+
+
+def test_coverage_reads_kindless_containers_as_films():
+    snap = {"containers": {"1": {"title": "Achhut Kanya", "year": 1936}, "2": {"title": "Achhut Kanya", "kind": ["album"], "year": 1936}},
+            "units": [{"id": 1, "tier": "A", "container": 1}, {"id": 2, "tier": "B", "container": 2}]}
+    c = M.coverage(snap, {}, [{"title": "Achhut Kanya", "year": "1936", "status": "playable"}])
+    assert c["in_watchable_film"] == 1 and c["watchable_films"] == 1
