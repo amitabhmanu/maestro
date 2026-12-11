@@ -170,7 +170,7 @@ UNIT_TEXT_KEYS = {"title", "alt_titles", "title_alt_script", "lyrics", "lyric"}
 
 
 def check_snapshot(path: Path, policy: Policy) -> dict[str, Any]:
-    """An explorer snapshot (canon/<slug>.json, or a film register's song file) must hold no lyric text
+    """An explorer snapshot (canon/<slug>.json, a film register's song file or an atlas lens) must hold no lyric text
     beyond first lines. Only units and register songs
     are checked: container and people names are not lyrics (a film shown as "Juari / Majboor" is two
     films, not two lines)."""
@@ -188,10 +188,13 @@ def check_snapshot(path: Path, policy: Policy) -> dict[str, Any]:
                 and (policy.fields or key in ALWAYS_LYRIC_FIELDS) and beyond_first_line(node, policy.max_chars):
             bad.append(node)
 
-    for unit in data.get("units", []):
+    for unit in data.get("units", []) if isinstance(data.get("units"), list) else []:
         walk({k: v for k, v in unit.items() if k in UNIT_TEXT_KEYS})
     for song in data.get("songs", []) if isinstance(data.get("songs"), list) else []:
         walk({"title": song.get("t")})  # a film register's song file (canon/films/<slug>-songs-<decade>.json)
+    for item in [*(data.get("gems") or []), *(data.get("tunes") or [])]:  # atlas lenses (canon/atlas/lenses/)
+        if isinstance(item, dict):
+            walk({"title": item.get("title") or item.get("song")})
     return {"snapshot": str(path), "beyond_first_line": len(bad), "sample": bad[:10], "ok": not bad}
 
 

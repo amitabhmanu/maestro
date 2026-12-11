@@ -1,0 +1,91 @@
+import json
+
+from maestro import atlas as A
+from maestro import atlasbuild as B
+
+
+def _reg(films, with_songs, place=None, genre=None, with_genre=None):
+    return {"films": films, "songs": {}, "with_songs": with_songs, "with_genre": with_genre or films,
+            "place": place or {}, "genre": genre or {}, "wave": {}, "images": 0, "watch": 0}
+
+
+def test_city_share_needs_sample_share_and_lead():
+    at = A.load()
+    regs = {"hindi-films": _reg({"1950s": 1000, "1960s": 50}, {}, place={
+        "bombay": {"1950s": 800, "1960s": 40}, "madras": {"1950s": 100, "1960s": 5}})}
+    obs = B.observations(at, regs, {}, {}, {"hindi-films": "Hindi"})
+    share = [o for o in obs if o["template"] == "share_rank"]
+    # the 1960s have too few films to read
+    assert len(share) == 1 and share[0]["text"] == \
+        "In the 1950s, Mumbai made 89% of the Hindi films whose city is known."
+    regs["hindi-films"]["place"]["madras"]["1950s"] = 700  # no clear lead: nothing to say
+    assert not [o for o in B.observations(at, regs, {}, {}, {"hindi-films": "Hindi"}) if o["template"] == "share_rank"]
+
+
+def test_rise_and_fade_reads_only_decades_with_genres():
+    at = A.load()
+    films = {"1930s": 500, "1940s": 500, "1950s": 500, "1960s": 500}
+    regs = {"r": _reg(films, {}, genre={"film-stunt": {"1930s": 10, "1940s": 100, "1950s": 20, "1960s": 400}},
+                      with_genre={"1930s": 500, "1940s": 500, "1950s": 500, "1960s": 50})}
+    obs = [o for o in B.observations(at, regs, {}, {}, {"r": "Hindi"}) if o["template"] == "rise_fade"]
+    assert len(obs) == 1 and "rose from 2%" in obs[0]["text"] and "fell to 4% in the 1950s" in obs[0]["text"]
+
+
+def test_outliers_need_peers_of_one_industry():
+    at = A.load()
+    canons = {}
+    for i in range(6):
+        g = {"filmi-ghazal": {"1950s": 30}} if i == 0 else {"filmi-ghazal": {"1950s": 2}}
+        canons[f"c{i}"] = {"industry": "bollywood", "songs": {"1950s": 200}, "genre": g, "years": {}, "ragas": {}}
+    canons["fr"] = {"industry": None, "songs": {"1950s": 200}, "genre": {"film-score": {"1950s": 200}},
+                    "years": {}, "ragas": {}}
+    names = {k: k for k in canons}
+    obs = [o for o in B.observations(at, {}, canons, {}, names) if o["template"] == "outlier"]
+    assert [o["evidence"]["canon"] for o in obs] == ["c0"] and "other 5 canons" in obs[0]["text"]
+
+
+def test_reported_tunes_match_register_songs():
+    reg = {"films": [{"id": 1, "title": "Jewel Thief", "year": 1967}]}
+    songs = {1: [{"id": 9, "f": 1, "t": "Yeh Dil Na Hota Bechara"}]}
+    rows = [{"song": "Yeh Dil Na Hota Bechara", "film": "Jewel Thief", "year": "1967", "composer": "S. D. Burman",
+             "source_song": "X", "source_artist": "Y", "source_year": "1950", "cited_by": "https://a | https://b"},
+            {"song": "Z", "film": "Nowhere", "year": "1970", "composer": "", "cited_by": ""}]
+    t = B.tune_lens(rows, reg, songs)["tunes"]
+    assert t[0]["register_song"] == 9 and t[0]["cited_by"] == ["https://a", "https://b"]
+    assert t[1]["register_film"] is None and t[0]["status"] == "reported"
+
+
+def test_user_decisions_win(tmp_path):
+    p = tmp_path / "observations.tsv"
+    p.write_text("id\tdecision\ttext\nx:1\treword\tBetter words.\nx:2\tdrop\t\n", encoding="utf-8")
+    obs = [{"id": "x:1", "text": "a", "status": "candidate"}, {"id": "x:2", "text": "b", "status": "candidate"},
+           {"id": "x:3", "text": "c", "status": "candidate"}]
+    out = B.apply_decisions(obs, p)
+    assert [(o["status"], o["text"]) for o in out] == [("reword", "Better words."), ("drop", "b"), ("candidate", "c")]
+
+
+def test_build_writes_atlas_and_shards(tmp_path):
+    web = tmp_path
+    (web / "canon" / "films").mkdir(parents=True)
+    reg = {"register": {"slug": "hindi-films"}, "films": [
+        {"id": 1, "title": "Shaheed", "year": 1948, "banner": ["Filmistan, Bombay"], "songs": 3, "new_songs": 3,
+         "wikidata": "Q1"}], "song_files": {}}
+    (web / "canon" / "films" / "hindi-films.json").write_text(json.dumps(reg))
+    snap = {"maestro": {"slug": "x", "name": "X", "ids": {}}, "units": [
+        {"id": 5, "title": "A", "year": 1948, "tier": "A", "container": 7}],
+        "containers": {"7": {"title": "Shaheed", "year": 1948, "kind": ["film"]}}}
+    (web / "canon" / "x.json").write_text(json.dumps(snap))
+    (web / "canon" / "index.json").write_text(json.dumps({
+        "maestros": [{"slug": "x", "name": "X", "file": "canon/x.json"}],
+        "registers": [{"slug": "hindi-films", "name": "Hindi cinema", "file": "canon/films/hindi-films.json"}]}))
+    empty = tmp_path / "empty.tsv"
+    empty.write_text("subject\n")
+    res = B.build(web, images=empty, media=empty, recordings=empty, log=lambda m: None)
+    a = json.loads((web / "canon" / "atlas" / "atlas.json").read_text())
+    assert a["entries"]["place"]["bombay"]["films"]["hindi-films"] == {"1940s": 1}
+    assert a["entries"]["place"]["bombay"]["songs"]["x"] == {"1940s": 1}
+    shard = json.loads((web / "canon" / "atlas" / "canon" / "x.json").read_text())
+    assert shard["units"]["5"][0] == ["bombay"]
+    films = json.loads((web / "canon" / "atlas" / "films" / "hindi-films-1940s.json").read_text())["films"]
+    assert films[0]["p"] == ["bombay"] and films[0]["n"] == 3
+    assert res["atlas"]["gzip"] > 0 and res["shards"] >= 3

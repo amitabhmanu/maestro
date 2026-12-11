@@ -519,6 +519,9 @@ def main(argv: list[str] | None = None) -> int:
                         "packs (maestros/<slug>), without a database")
     p.add_argument("--draft", nargs="?", const=True, metavar="NOTE",
                    help="mark the snapshots as drafts (review items still open), with an optional note")
+    p.add_argument("--atlas", action="store_true",
+                   help="write the atlas file, its shards and the observations under OUT/canon/atlas from the snapshots "
+                        "listed in OUT/canon/index.json (maestro.atlasbuild)")
     p.add_argument("--serve", type=int, nargs="?", const=8765, metavar="PORT", help="serve the site on localhost")
     args = p.parse_args(argv)
     from maestro import config
@@ -559,6 +562,14 @@ def main(argv: list[str] | None = None) -> int:
             path.write_text(json.dumps(snap, ensure_ascii=False, separators=(",", ":"), default=str), "utf-8")
             n = sum(1 for u in snap["units"] if u.get("media"))
             print(f"{snap['maestro']['name']}: links for {n} of {len(snap['units'])} {snap['maestro']['unit']}s")
+    if args.atlas:
+        import sys
+
+        from maestro.atlasbuild import build
+
+        print(json.dumps(build(args.out, log=lambda m: print(m, file=sys.stderr)), indent=1))
+        if not snaps and not registers:
+            return 0  # the atlas files only: the page itself is built from src/maestro/explorer
     if not snaps and not registers and not (args.out / "canon" / "index.json").exists():
         p.error("give --maestro PACK=DSN (or --pack and --dsn), or --out a folder written earlier")
     if snaps or registers or not (args.out / "index.html").exists():
