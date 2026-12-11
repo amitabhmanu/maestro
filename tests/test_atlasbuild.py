@@ -48,11 +48,15 @@ def test_reported_tunes_match_register_songs():
     reg = {"films": [{"id": 1, "title": "Jewel Thief", "year": 1967}]}
     songs = {1: [{"id": 9, "f": 1, "t": "Yeh Dil Na Hota Bechara"}]}
     rows = [{"song": "Yeh Dil Na Hota Bechara", "film": "Jewel Thief", "year": "1967", "composer": "S. D. Burman",
-             "source_song": "X", "source_artist": "Y", "source_year": "1950", "cited_by": "https://a | https://b"},
+             "source_song": "X", "source_artist": "Y", "source_year": "1950", "cited_by": "https://a | https://b", "origin": "western"},
             {"song": "Z", "film": "Nowhere", "year": "1970", "composer": "", "cited_by": ""}]
     t = B.tune_lens(rows, reg, songs)["tunes"]
     assert t[0]["register_song"] == 9 and t[0]["cited_by"] == ["https://a", "https://b"]
     assert t[1]["register_film"] is None and t[0]["status"] == "reported"
+    assert t[0]["origin"] == "western" and t[1]["origin"] is None
+    lens = B.tune_lens([dict(rows[0], cited_by="https://a https://b")], reg, songs)
+    assert lens["tunes"][0]["cited_by"] == ["https://a", "https://b"]
+    assert lens["composers"] == {"S. D. Burman": {"western": 1}} and lens["origins"]["western"] == "Western pop"
 
 
 def test_user_decisions_win(tmp_path):
@@ -89,3 +93,14 @@ def test_build_writes_atlas_and_shards(tmp_path):
     films = json.loads((web / "canon" / "atlas" / "films" / "hindi-films-1940s.json").read_text())["films"]
     assert films[0]["p"] == ["bombay"] and films[0]["n"] == 3
     assert res["atlas"]["gzip"] > 0 and res["shards"] >= 3
+
+
+def test_reported_titles_meet_hfgk_spellings():
+    film = [{"id": 1, "t": "3 Ho Mahabooba, Mahabooba, Gulashan Men Gul Khilate Hain"},
+            {"id": 2, "t": "Dil Ne Yeh Kaha Hain Dil Se"}, {"id": 3, "t": "5d Mil Gaya Hamako Sathee Mil Gaya"},
+            {"id": 4, "t": "Raja Ko Rani Se Pyaar (Version I)"}, {"id": 5, "t": "Jai Maa Kaali"}]
+    assert B._match_song("Mehbooba Mehbooba", film) == 1
+    assert B._match_song("Dil Ne Yeh Kaha Hai Dil Se", film) == 2
+    assert B._match_song("Mil Gaya Hum Ko Saathi", film) == 3
+    assert B._match_song("Raja Ko Rani Se Pyar Ho Gaya", film) == 4
+    assert B._match_song("Jai Kaali", film) is None

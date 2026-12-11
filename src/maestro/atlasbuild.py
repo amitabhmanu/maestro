@@ -26,15 +26,20 @@ import gzip
 import hashlib
 import json
 import re
+from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any
 
 from maestro import atlas as A
-from maestro.resolve import fold
+from maestro.resolve import fold, skeleton
 
 OUT = Path("canon/atlas")
 DECISIONS = Path("maestros/atlas/observations.tsv")
 TUNE_SOURCES = Path("maestros/hindi-films/lexicon/tune_sources.tsv")
+# where a reported source tune comes from (the `origin` column of a tune_sources table)
+TUNE_ORIGINS = {"western": "Western pop", "latin": "Latin and Caribbean", "mideast": "Middle East and Mediterranean",
+                "asian": "East and Southeast Asian", "pakistani": "Pakistani", "folk": "Folk and traditional",
+                "classical": "Classical and film scores"}
 ONE_HIT = Path("maestros/atlas/one-hit-wonders.csv")
 
 # guardrails: an observation needs at least this much evidence, and an effect at least this large
@@ -213,6 +218,43 @@ def gem_lens(tags: list[dict[str, Any]], snaps: dict[str, dict[str, Any]], shard
     return {"format": "maestro-atlas-gems/1", "gems": out}
 
 
+def _song_key(title: str) -> str:
+    """A register song title for matching a reported song: HFGK's position ("3 Ho Mahabooba", "5d Mil Gaya"),
+    stray numbers ("Dheere 0.0 Dheere"), notes in brackets ("(Version I)") and words like "ho"/"o" that open a
+    line are dropped."""
+    k = fold(re.sub(r"\([^)]*\)?", " ", title))
+    k = re.sub(r"\b\d+[a-z]?\b", " ", k)
+    k = re.sub(r"^\s*(?:ho|o|oh|ae|ai|aye|e|are|arre)\s+", "", k)
+    return " ".join(k.split())
+
+
+def _skeleton_close(a: str, b: str) -> bool:
+    """Two titles whose consonant skeletons agree over the shorter one, allowing a slip or two
+    ("Dil Ne Yeh Kaha Hain" / "Hai", "Mere Rang Me" / "Mein", "Koee Yahan aha Nache")."""
+    sa, sb = skeleton(a), skeleton(b)
+    n = min(len(sa), len(sb))
+    if n < 6:
+        return False
+    return SequenceMatcher(None, sa[:n + 2], sb[:n + 2]).ratio() >= 0.85 or (len(sb) >= 8 and sb in sa)
+
+
+def _match_song(title: str, film_songs: list[dict[str, Any]]) -> int | None:
+    """The register song a reported title names: the same opening by fold, else by consonant skeleton
+    ("Mehbooba Mehbooba" meets HFGK's "Mahabooba, Mahabooba, Gulashan Men")."""
+    key = _song_key(title)
+    if not key:
+        return None
+    for match in (lambda a, b: a.startswith(b) or b.startswith(a),
+                  lambda a, b: (sa := skeleton(a)) and (sb := skeleton(b)) and len(min(sa, sb, key=len)) >= 4
+                  and (sa.startswith(sb) or sb.startswith(sa)),
+                  _skeleton_close):
+        for s in film_songs:
+            sk = _song_key(s.get("t") or "")
+            if sk and match(sk, key):
+                return s["id"]
+    return None
+
+
 def tune_lens(rows: list[dict[str, str]], reg: dict[str, Any], songs: dict[int, list[dict[str, Any]]]
               ) -> dict[str, Any]:
     """Reported copied tunes (each with its citations), matched to the register's film and song where they can be."""
@@ -223,20 +265,22 @@ def tune_lens(rows: list[dict[str, str]], reg: dict[str, Any], songs: dict[int, 
         f = idx.find(r.get("film") or "", year)
         song = None
         if f:
-            key = fold(r.get("song") or "")
-            for s in songs.get(f["id"], []):
-                sk = fold(s.get("t") or "")
-                if sk and (sk == key or sk.startswith(key) or key.startswith(sk)):
-                    song = s["id"]
-                    break
+            song = _match_song(r.get("song") or "", songs.get(f["id"], []))
         out.append({"song": r.get("song"), "film": r.get("film"), "year": year, "composer": r.get("composer"),
                     "source_song": r.get("source_song"), "source_artist": r.get("source_artist"),
                     "source_year": int(r["source_year"]) if (r.get("source_year") or "").isdigit() else None,
-                    "cited_by": [x for x in re.split(r"\s*\|\s*", r.get("cited_by") or "") if x],
+                    "cited_by": [x for x in re.split(r"[\s|]+", r.get("cited_by") or "") if x],
+                    "origin": (r.get("origin") or "").strip() or None,
                     "register_film": f["id"] if f else None, "register_song": song, "status": "reported"})
+    composers: dict[str, dict[str, int]] = {}
+    for t in out:
+        if t["composer"]:
+            by = composers.setdefault(t["composer"], {})
+            by[t["origin"] or "unknown"] = by.get(t["origin"] or "unknown", 0) + 1
     return {"format": "maestro-atlas-tunes/1",
             "about": "Songs reported as copying an earlier tune, with the pages that report it. A report is not "
-                     "proof. Matches computed from audio are not published.", "tunes": out}
+                     "proof. Matches computed from audio are not published.",
+            "origins": TUNE_ORIGINS, "composers": composers, "tunes": out}
 
 
 def words_lens(words: dict[str, dict[str, Any]]) -> dict[str, Any]:

@@ -2,16 +2,16 @@
 # domain or a free licence), rejected (reason says why), review (a licence the rules do not know), unchecked.
 # credit_line is shown beside the image on the site and on the credits page.
 subject	kind	label	year	group	role	file	status	reason	licence	licence_url	author	attribution	credit_line	width	height	mime	checked
-Q19571994	film	Gopal Krishna	1929	hindi-films 1920s	still	Gopal_Krishna_(1929_film).jpg	unchecked										
-Q52688296	film	Shakuntala	1920	hindi-films 1920s	still	Poster_of_Shakuntala_(1920_film).jpg	unchecked										
-Q4673650	film	Achhoot Kanya	1936	hindi-films 1930s	still	Achhut_Kanya2.jpg	unchecked										
-Q1280536	film	Alam Ara	1931	hindi-films 1930s	still	AlamAra.jpg	unchecked										
-Q19881909	film	Amar Jyoti	1936	hindi-films 1930s	still	Poster_for_Amar_Jyoti_(1936).jpg	unchecked										
-Q19882293	film	Bhabhi	1938	hindi-films 1930s	still	Bhabhi_1938.jpg	unchecked										
-Q58526415	film	Chhaya	1936	hindi-films 1930s	still	Master_Vinayak_and_Leela_Chitnis_in_'Chaaya'_(“Holy_Crime”)_1936_(14217597771).png	unchecked										
-Q18111517	film	Daku Mansoor	1934	hindi-films 1930s	still	Daku_Mansoor_(1934).jpg	unchecked										
-Q846889	film	Devdas	1935	hindi-films 1930s	still	Poster_de_Devdas_(1935).jpg	unchecked										
-Q19891331	film	Dharmatma	1935	hindi-films 1930s	still	Dharmatma_1935.jpg	unchecked										
+Q19571994	film	Gopal Krishna	1929	hindi-films 1920s	still	Gopal_Krishna_(1929_film).jpg	accepted		Public domain		Unknown Author		Unknown Author / Wikimedia Commons, Public domain	900	963	image/jpeg	2026-12-11
+Q52688296	film	Shakuntala	1920	hindi-films 1920s	still	Poster_of_Shakuntala_(1920_film).jpg	accepted		Public domain	https://creativecommons.org/licenses/by-sa/4.0	Unknown Author		Unknown Author / Wikimedia Commons, Public domain	500	613	image/jpeg	2026-12-11
+Q4673650	film	Achhoot Kanya	1936	hindi-films 1930s	still	Achhut_Kanya2.jpg	accepted		Public domain		Himanshu Rai (film producer)		Himanshu Rai (film producer) / Wikimedia Commons, Public domain	350	239	image/jpeg	2026-12-11
+Q1280536	film	Alam Ara	1931	hindi-films 1930s	still	AlamAra.jpg	accepted		Public domain		Unknown author Unknown author		Unknown author Unknown author / Wikimedia Commons, Public domain	351	294	image/jpeg	2026-12-11
+Q19881909	film	Amar Jyoti	1936	hindi-films 1930s	still	Poster_for_Amar_Jyoti_(1936).jpg	accepted		Public domain		Prabhat Film Company		Prabhat Film Company / Wikimedia Commons, Public domain	400	498	image/jpeg	2026-12-11
+Q19882293	film	Bhabhi	1938	hindi-films 1930s	still	Bhabhi_1938.jpg	accepted		Public domain		Franz Osten / Bombay Talkies		Franz Osten / Bombay Talkies / Wikimedia Commons, Public domain	338	480	image/jpeg	2026-12-11
+Q58526415	film	Chhaya	1936	hindi-films 1930s	still	Master_Vinayak_and_Leela_Chitnis_in_'Chaaya'_(“Holy_Crime”)_1936_(14217597771).png	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	Shruti Swamy from India		Shruti Swamy from India / Wikimedia Commons, CC BY 2.0	2000	1600	image/png	2026-12-11
+Q18111517	film	Daku Mansoor	1934	hindi-films 1930s	still	Daku_Mansoor_(1934).jpg	accepted		Public domain		New Theatres, Calcutta, Ltd.		New Theatres, Calcutta, Ltd. / Wikimedia Commons, Public domain	800	607	image/jpeg	2026-12-11
+Q846889	film	Devdas	1935	hindi-films 1930s	still	Poster_de_Devdas_(1935).jpg	accepted		Public domain		Unknown author Unknown author		Unknown author Unknown author / Wikimedia Commons, Public domain	336	540	image/jpeg	2026-12-11
+Q19891331	film	Dharmatma	1935	hindi-films 1930s	still	Dharmatma_1935.jpg	accepted		Public domain		Film's director/producer		Film's director/producer / Wikimedia Commons, Public domain	720	540	image/jpeg	2026-12-11
 Q18111787	film	Dharti Mata	1938	hindi-films 1930s	still	Saigal_in_Dharati_Mata.jpg	unchecked										
 Q18352112	film	Do Diwane	1936	hindi-films 1930s	poster	Be_Kharab_Jan_(Do_Diwane)_1936_film_poster.jpg	unchecked										
 Q1265839	film	Duniya Na Mane	1937	hindi-films 1930s	still	Duniya_Na_Mane_(Hindi)_1937.jpg	unchecked										
@@ -8516,395 +8516,395 @@ Q188626	person	Sonic Youth		people	composer	Sonic_Youth_2009.05.30_001.jpg	accep
 Q179150	person	Sonny Bono		people	composer	Sonny_Bono_in_1966.jpg	accepted		CC0	http://creativecommons.org/publicdomain/zero/1.0/deed.en	Joop van Bilsen / Anefo		Joop van Bilsen / Anefo / Wikimedia Commons, CC0	1045	1393	image/jpeg	2026-12-11
 Q299208	person	Sonny Rollins		people	composer	Sonny_Rollins_1974_press_photo.jpg	accepted		Public domain		Distributed by Milestone Records		Distributed by Milestone Records / Wikimedia Commons, Public domain	768	901	image/jpeg	2026-12-11
 Q470898	person	Sonu Nigam		people	composer	Sonu_Nigam121.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Bollywood Hungama		Bollywood Hungama / Wikimedia Commons, CC BY-SA 3.0	348	348	image/jpeg	2026-12-11
-Q21120155	person	Sonya Belousova		people	composer	Sonya_Belousova_at_2013_San_Diego_Comic_Con.png	unchecked										
-Q7565013	person	Soundwalk Collective		people	composer	Soundwalk_Collective.jpg	unchecked										
-Q7571500	person	Southwork		people	composer	Southwork.jpg	unchecked										
-Q1344131	person	Sparks		people	composer	SparksRoughTrade080917-10.jpg	unchecked										
-Q1344131	person	Sparks		people	composer	Sparks_-_TopPop_1974_04_(cropped).png	unchecked										
-Q55641	person	Spice Girls		people	composer	Spice_Girls_in_Toronto,_Ontario.jpg	unchecked										
-Q7577516	person	Spindrift		people	composer	Promo10small.jpg	unchecked										
-Q238795	person	St. Vincent		people	composer	St._Vincent_10_29_2018_-42_(46003066152)_(cropped_2).jpg	unchecked										
-Q238795	person	St. Vincent		people	composer	St_Vincent_2017_(crop).jpg	unchecked										
-Q315780	person	Stan Kenton		people	composer	Stan_Kenton_2.JPG	unchecked										
-Q50825	person	Stan Ridgway		people	composer	StanRidgway_Rome1.jpg	unchecked										
-Q453406	person	Stanley Clarke		people	composer	STANLEY_CLARKE_N_4EVER_Concert_at_International_Jazz_Festival_of_San_Javier_2022_11.jpg	unchecked										
-Q21598344	person	Stanley Silverman		people	composer	Stanley_Silverman_at_Home.png	unchecked										
-Q13561692	person	Starr Parodi		people	composer	Starr_Parodi_at_her_1928_Steinway_B.tif	unchecked										
-Q852435	person	Steely Dan		people	composer	Steely_Dan_-_Donald_Fagen_-_Luzern_2007.jpg	unchecked										
-Q3972556	person	Stefano Lentini		people	composer	Stefano_lentini_berlinale2013-s.jpg	unchecked										
-Q3972568	person	Stefano Mainetti		people	composer	Stefano_Mainetti.jpg	unchecked										
-Q921058	person	Stelvio Cipriani		people	composer	Stelvio_Cipriani.jpg	unchecked										
-Q45933921	person	Stemage		people	composer	Saori_Kobayashi_performance_at_MAGWest_2019_3_of_3.jpg	unchecked										
-Q7608199	person	Stephane Wrembel		people	composer	Wrembel171105_BCF0345embw.jpg	unchecked										
-Q108417210	person	Stephanie Economou		people	composer	Stephanie_Economou_at_the_2026_WonderCon_by_Gage_Skidmore_(cropped).jpg	unchecked										
-Q3498517	person	Stephen Bishop		people	composer	Stephen_Bishop_1977.JPG	unchecked										
-Q2108971	person	Stephen Bruton		people	composer	Stephen_Bruton_-_Ron_Baker_-_2006.jpg	unchecked										
-Q3973178	person	Stephen Flaherty		people	composer	StephenFlaherty-byPhilipRomano.jpg	unchecked										
-Q305202	person	Stephen Foster		people	composer	Stephen_Foster.jpg	unchecked										
-Q710199	person	Stephen Heller		people	composer	Stephen_Heller.jpg	unchecked										
-Q710199	person	Stephen Heller		people	composer	Stephen_Heller_by_Charles_Vogt.jpg	unchecked										
-Q7609567	person	Stephen J. Lawrence		people	composer	Stephen_J._Lawrence,_Composer.jpg	unchecked										
-Q542484	person	Stephen Schwartz		people	composer+lyricist	StephenSchwartz-byPhilipRomano.jpg	unchecked										
-Q153579	person	Stephen Sondheim		people	composer+lyricist	Stephen_Sondheim_-_smoking.JPG	unchecked										
-Q111572	person	Stephen Trask		people	composer	Stephen_Trask_at_the_2008_Tribeca_Film_Festival.JPG	unchecked										
-Q2395308	person	Stephin Merritt		people	composer	Stephin-merritt-at-cadogan-hall-crop.jpg	unchecked										
-Q829715	person	Stereo Total		people	composer	Stereo_total_3.jpg	unchecked										
-Q553276	person	Steve Allen		people	composer	Steve_Allen_-_press_photo.JPG	unchecked										
-Q310450	person	Steve Davis		people	composer	SteveDavisCropped.png	unchecked										
-Q310450	person	Steve Davis		people	composer	Steve_Davis_Warsaw_16.06.2007.jpg	unchecked										
-Q1798410	person	Steve Fisk		people	composer	Steve_Fisk_2013_(cropped).jpg	unchecked										
-Q7612985	person	Steve Karmen		people	composer+lyricist	Steve_Karmen_2018.jpg	unchecked										
-Q2010571	person	Steve Miller		people	composer	Steve_Miller_Press_2010.jpg	unchecked										
-Q7613412	person	Steve Moore		people	composer	Steve_Moore_2007.jpg	unchecked										
-Q554164	person	Steve Porcaro		people	composer	Steve_Porcaro_2013_(cropped).jpg	unchecked										
-Q262791	person	Steve Reich		people	composer	Steve_Reich,_composer,_cropped.jpg	unchecked										
-Q7610418	person	Steve Rucker		people	composer	SRM_headshot.jpg	unchecked										
-Q374962	person	Steve Stevens		people	composer	2019_RiP_Deadland_Ritual_-_Steve_Stevens_-_by_2eight_-_8SC9621.jpg	unchecked										
-Q193397	person	Steve Vai		people	composer	Steve_Vai,_3-Majówka_2023_08.jpg	unchecked										
-Q7614376	person	Steve Yeager		people	composer	Steve_Yeager_2008_NLCS.jpg	unchecked										
-Q2347469	person	Steven Bernstein		people	composer	Steven_Bernstein_IBK.JPG	unchecked										
-Q16214602	person	Steven Craig Zahler		people	composer	S._Craig_Zahler_(cropped).jpg	unchecked										
-Q15104233	person	Steven Price		people	composer	Steven_Price_in_2022.jpg	unchecked										
-Q19867364	person	Steven Schoenberg		people	composer	Steven_Schoenberg.Post-Concert.2012.JPG	unchecked										
-Q714	person	Stevie Wonder		people	composer+singer	Stevie_Wonder_1994.jpg	unchecked										
-Q315711	person	Stewart Copeland		people	composer	Stewart_Copeland_at_SXSW_London_June_2025_(cropped).jpg	unchecked										
-Q449763	person	Stig Anderson		people	composer	Stikkan_Anderson_1968_001.jpg	unchecked										
-Q483203	person	Sting		people	composer+lyricist	Sting_in_April_2018.jpg	unchecked										
-Q519031	person	Stormtroopers of Death		people	composer	Anthrax-Rock_im_Park_2014_by_2eight_DSC8216.jpg	unchecked										
-Q6590106	person	Strings		people	composer	The_band_Strings_at_a_concert.jpg	unchecked										
-Q1534615	person	Stu Phillips		people	composer	Stu_Phillips_2007.jpg	unchecked										
-Q2254634	person	Stuart A. Staples		people	composer	Stuart_Staples.jpg	unchecked										
-Q1346192	person	Stuart Adamson		people	composer	Stuart_Adamson_91.jpg	unchecked										
-Q4309945	person	Stuart Matthewman		people	composer	Stuart_Matthewman.jpg	unchecked										
-Q3500836	person	Stuart Stone		people	composer	Stu_Stone_in_Baghdad.jpg	unchecked										
-Q206244	person	Stéphane Grappelli		people	composer	Stephane_Grappelli_Allan_Warren.jpg	unchecked										
-Q826255	person	Suede		people	composer	Suede,_Brighton_Centre.jpg	unchecked										
-Q2344606	person	Sukhwinder Singh		people	composer	Sukhwinder_Singh_at_Asha_Bhosle's_80_glorious_years'_celebrations.jpg	unchecked										
-Q3541065	person	Sukshinder Shinda		people	composer	Photoshute_pic_2014-05-08_11-52.jpg	unchecked										
-Q981797	person	Sultan Khan		people	composer	Sultan_Khan_2009_-_Still_67757_crop.jpg	unchecked										
-Q354508	person	Sun Ra		people	composer	Sun_Ra_(1973_publicity_photo_-_Impulse_ABC_Dunhill).jpg	unchecked										
-Q12337732	person	Sune Rose Wagner		people	composer	Sune_Rose_Wagner_by_David_Shankbone.jpg	unchecked										
-Q2722933	person	Sunidhi Chauhan		people	composer	Sunidhi_Chauhan_performing_in_Delhi.jpg	unchecked										
-Q594855	person	Sunn O)))		people	composer	Sunn_O)))_-_Brutal_Assault_01.jpg	unchecked										
-Q3505372	person	Surkin		people	composer	Benoit_Heitz_at_the_2025_Toronto_International_Film_Festival.jpg	unchecked										
-Q391625	person	Suzanne Ciani		people	composer	Suzanne_Ciani_2012.jpg	unchecked										
-Q573017	person	Swans		people	composer	Swans_warsaw_10_12_2010_poland_m_kutera.jpg	unchecked										
-Q722232	person	Switchfoot		people	composer	SwitchfootConcert1.jpg	unchecked										
-Q694658	person	Sylvester Levay		people	composer	Sylvester_levay.jpg	unchecked										
-Q646208	person	Sylvia Fine		people	composer	Sylvia_and_Danny_Kaye_1945.jpg	unchecked										
-Q1004786	person	Szabolcs Fényes		people	composer	Fényes_Szabolcs.jpg	unchecked										
-Q3509904	person	Séamus Egan		people	composer	Séamus_Egan.jpg	unchecked										
-Q1225141	person	T Bone Burnett		people	composer	Tboneburnettcolor.jpg	unchecked										
-Q17182799	person	T. Zachary Cotler		people	composer	Original_wikipedia_image.jpg	unchecked										
-Q214227	person	T.I.		people	composer	T.I._2022_Interview.png	unchecked										
-Q353023	person	Taj Mahal		people	composer	Taj_Mahal_(musician).jpg	unchecked										
-Q16128777	person	Tal Yardeni		people	composer	המלחין_טל_ירדני.jpg	unchecked										
-Q205001	person	Talking Heads		people	composer	Talking_Heads_Remain_In_Light_(1980_Sire_publicity_photo)_(5-4_cropped).jpg	unchecked										
-Q958501	person	Talvin Wayne Cochran		people	singer	Wayne_Cochran_1969.JPG	unchecked										
-Q314176	person	Tan Dun		people	composer	Tan_Dun.JPG	unchecked										
-Q153616	person	Tangerine Dream		people	composer	Tangerine_Dream_-_Elbphilharmonie_Hamburg_2018_02.jpg	unchecked										
-Q28675855	person	Tanishk Bagchi		people	composer	Tanishk_Bagchi_graces_Dhvani_Bhanushali's_success_bash_of_Vaaste_(cropped).jpg	unchecked										
-Q940858	person	Tapan Sinha		people	composer	Tapan_Sinha_2013_stamp_of_India.jpg	unchecked										
-Q18755781	person	Tapas Relia		people	composer	Tapas_Relia.jpg	unchecked										
-Q47776452	person	Taura Stinson		people	composer	Taura_Stinson_on_RealTVfilms.jpg	unchecked										
-Q168274	person	Taylor Dayne		people	composer	Taylor_Dayne_by_Gage_Skidmore.jpg	unchecked										
-Q2610405	person	Taylor Hanson		people	composer	TaylorHanson.jpg	unchecked										
-Q26876	person	Taylor Swift		people	composer	Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_(3).png	unchecked										
-Q7691071	person	Tea Leaf Green		people	composer	Tea-Leaf-Green.jpg	unchecked										
-Q359303	person	Tech N9ne		people	composer	Tech_N9ne_Interview_2025.png	unchecked										
-Q1290968	person	Ted Fio Rito		people	composer	Ted_Fio_Rito_1945.JPG	unchecked										
-Q1357081	person	Ted Neeley		people	composer	TedNeeleyByPhilKonstantin.jpg	unchecked										
-Q2399862	person	Ted Weems		people	composer	Ted_weems_publicity_photo.jpg	unchecked										
-Q322308	person	Teddy Edwards		people	composer	Teddy_Edwards.jpg	unchecked										
-Q734756	person	Tegan and Sara		people	composer	Tegan_and_Sara_at_SAN.jpg	unchecked										
-Q768658	person	Telefon Tel Aviv		people	composer	Telefon_Tel_Aviv_(Trento_2009).jpg	unchecked										
-Q265494	person	Teo Macero		people	composer	Teo_Macero.jpg	unchecked										
-Q967230	person	Terence Blanchard		people	composer	Oscars_2019_Robin_and_Terence.jpg	unchecked										
-Q967230	person	Terence Blanchard		people	composer	Terence_Blanchard.jpg	unchecked										
-Q615123	person	Terje Rypdal		people	composer	Terje_Rypdal_+_Elephant9@51._Heineken_Jazzaldia_(28766660972).jpg	unchecked										
-Q4190071	person	Terrance Zdunich		people	composer	Terrance_zdunich.jpg	unchecked										
-Q16209913	person	Thao Nguyen		people	composer	ThaoNguyen.jpg	unchecked										
-Q861190	person	The 13th Floor Elevators		people	composer	The_13th_Floor_Elevators_(1960s_Photo).jpg	unchecked										
-Q1780979	person	The Album Leaf		people	composer	The_album_leaf.jpg	unchecked										
+Q21120155	person	Sonya Belousova		people	composer	Sonya_Belousova_at_2013_San_Diego_Comic_Con.png	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Thiebault		Thiebault / Wikimedia Commons, CC BY-SA 4.0	774	365	image/png	2026-12-11
+Q7565013	person	Soundwalk Collective		people	composer	Soundwalk_Collective.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Behaver		Behaver / Wikimedia Commons, CC BY-SA 4.0	863	439	image/jpeg	2026-12-11
+Q7571500	person	Southwork		people	composer	Southwork.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Alhasagianttongue		Alhasagianttongue / Wikimedia Commons, CC BY-SA 3.0	964	640	image/jpeg	2026-12-11
+Q1344131	person	Sparks		people	composer	SparksRoughTrade080917-10.jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	Raph_PH		Raph_PH / Wikimedia Commons, CC BY 2.0	3720	2082	image/jpeg	2026-12-11
+Q1344131	person	Sparks		people	composer	Sparks_-_TopPop_1974_04_(cropped).png	accepted		CC BY-SA 3.0 nl	https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en	AVRO		AVRO / Wikimedia Commons, CC BY-SA 3.0 nl	418	417	image/png	2026-12-11
+Q55641	person	Spice Girls		people	composer	Spice_Girls_in_Toronto,_Ontario.jpg	accepted		Public domain		Ezekiel.		Ezekiel. / Wikimedia Commons, Public domain	1952	1739	image/jpeg	2026-12-11
+Q7577516	person	Spindrift		people	composer	Promo10small.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Spindriftspin23		Spindriftspin23 / Wikimedia Commons, CC BY-SA 3.0	800	518	image/jpeg	2026-12-11
+Q238795	person	St. Vincent		people	composer	St._Vincent_10_29_2018_-42_(46003066152)_(cropped_2).jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	Justin Higuchi from Los Angeles, CA, USA		Justin Higuchi from Los Angeles, CA, USA / Wikimedia Commons, CC BY 2.0	922	1244	image/jpeg	2026-12-11
+Q238795	person	St. Vincent		people	composer	St_Vincent_2017_(crop).jpg	accepted		CC BY 3.0	https://creativecommons.org/licenses/by/3.0	Justin Higuchi		Justin Higuchi / Wikimedia Commons, CC BY 3.0	1886	1926	image/jpeg	2026-12-11
+Q315780	person	Stan Kenton		people	composer	Stan_Kenton_2.JPG	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Hans Bernhard ( Schnobby )		Hans Bernhard ( Schnobby ) / Wikimedia Commons, CC BY-SA 3.0	1558	2072	image/jpeg	2026-12-11
+Q50825	person	Stan Ridgway		people	composer	StanRidgway_Rome1.jpg	accepted		CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	RidgwayPhotos		RidgwayPhotos / Wikimedia Commons, CC BY-SA 2.0	2390	2969	image/jpeg	2026-12-11
+Q453406	person	Stanley Clarke		people	composer	STANLEY_CLARKE_N_4EVER_Concert_at_International_Jazz_Festival_of_San_Javier_2022_11.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Tsaorin		Tsaorin / Wikimedia Commons, CC BY-SA 4.0	4928	3264	image/jpeg	2026-12-11
+Q21598344	person	Stanley Silverman		people	composer	Stanley_Silverman_at_Home.png	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Sumner Wells Hatch		Sumner Wells Hatch / Wikimedia Commons, CC BY-SA 3.0	512	554	image/png	2026-12-11
+Q13561692	person	Starr Parodi		people	composer	Starr_Parodi_at_her_1928_Steinway_B.tif	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Doppler 75		Doppler 75 / Wikimedia Commons, CC BY-SA 3.0	1328	980	image/tiff	2026-12-11
+Q852435	person	Steely Dan		people	composer	Steely_Dan_-_Donald_Fagen_-_Luzern_2007.jpg	accepted		Public domain		Stephan Neuner		Stephan Neuner / Wikimedia Commons, Public domain	900	675	image/jpeg	2026-12-11
+Q3972556	person	Stefano Lentini		people	composer	Stefano_lentini_berlinale2013-s.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Filmcommission		Filmcommission / Wikimedia Commons, CC BY-SA 4.0	1578	1824	image/jpeg	2026-12-11
+Q3972568	person	Stefano Mainetti		people	composer	Stefano_Mainetti.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Mc7068		Mc7068 / Wikimedia Commons, CC BY-SA 4.0	4791	3701	image/jpeg	2026-12-11
+Q921058	person	Stelvio Cipriani		people	composer	Stelvio_Cipriani.jpg	accepted		Public domain		Unknown author Unknown author		Unknown author Unknown author / Wikimedia Commons, Public domain	173	319	image/jpeg	2026-12-11
+Q45933921	person	Stemage		people	composer	Saori_Kobayashi_performance_at_MAGWest_2019_3_of_3.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Jeanjung212		Jeanjung212 / Wikimedia Commons, CC BY-SA 4.0	2048	1536	image/jpeg	2026-12-11
+Q7608199	person	Stephane Wrembel		people	composer	Wrembel171105_BCF0345embw.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Bchalifour		Bchalifour / Wikimedia Commons, CC BY-SA 4.0	1800	1800	image/jpeg	2026-12-11
+Q108417210	person	Stephanie Economou		people	composer	Stephanie_Economou_at_the_2026_WonderCon_by_Gage_Skidmore_(cropped).jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Gage Skidmore		Gage Skidmore / Wikimedia Commons, CC BY-SA 4.0	3625	4297	image/jpeg	2026-12-11
+Q3498517	person	Stephen Bishop		people	composer	Stephen_Bishop_1977.JPG	accepted		Public domain		ABC Records		ABC Records / Wikimedia Commons, Public domain	858	656	image/jpeg	2026-12-11
+Q2108971	person	Stephen Bruton		people	composer	Stephen_Bruton_-_Ron_Baker_-_2006.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Ron Baker		Ron Baker / Wikimedia Commons, CC BY-SA 4.0	640	480	image/jpeg	2026-12-11
+Q3973178	person	Stephen Flaherty		people	composer	StephenFlaherty-byPhilipRomano.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	PhilipRomanoPhoto		PhilipRomanoPhoto / Wikimedia Commons, CC BY-SA 4.0	4024	6048	image/jpeg	2026-12-11
+Q305202	person	Stephen Foster		people	composer	Stephen_Foster.jpg	accepted		Public domain		Unknown author Unknown author		Unknown author Unknown author / Wikimedia Commons, Public domain	460	640	image/jpeg	2026-12-11
+Q710199	person	Stephen Heller		people	composer	Stephen_Heller.jpg	accepted		Public domain	https://creativecommons.org/publicdomain/mark/1.0/			Unknown author / Wikimedia Commons, Public domain	566	640	image/jpeg	2026-12-11
+Q710199	person	Stephen Heller		people	composer	Stephen_Heller_by_Charles_Vogt.jpg	accepted		Public domain	https://creativecommons.org/publicdomain/mark/1.0/	Lithographer : .mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;color:inherit}.mw-parser-output .commons-creator-table>tbody>tr{vertical-align:top}.mw-parser-output .commons-creator-table>tbody>tr>th{background-color:var(--backgro		Lithographer : .mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;color:inherit}.mw-parser-o / Wikimedia Commons, Public domain	3500	4600	image/jpeg	2026-12-11
+Q7609567	person	Stephen J. Lawrence		people	composer	Stephen_J._Lawrence,_Composer.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Lebedinsky		Lebedinsky / Wikimedia Commons, CC BY-SA 4.0	1024	555	image/jpeg	2026-12-11
+Q542484	person	Stephen Schwartz		people	composer+lyricist	StephenSchwartz-byPhilipRomano.jpg	accepted		CC BY 4.0	https://creativecommons.org/licenses/by/4.0	PhilipRomanoPhoto		PhilipRomanoPhoto / Wikimedia Commons, CC BY 4.0	1080	1620	image/jpeg	2026-12-11
+Q153579	person	Stephen Sondheim		people	composer+lyricist	Stephen_Sondheim_-_smoking.JPG	accepted		Public domain		Unknown photographer		Unknown photographer / Wikimedia Commons, Public domain	464	582	image/jpeg	2026-12-11
+Q111572	person	Stephen Trask		people	composer	Stephen_Trask_at_the_2008_Tribeca_Film_Festival.JPG	accepted		CC BY 3.0	https://creativecommons.org/licenses/by/3.0	.mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;color:inherit}.mw-parser-output .commons-creator-table>tbody>tr{vertical-align:top}.mw-parser-output .commons-creator-table>tbody>tr>th{background-color:var(--background-color-neutr		.mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;color:inherit}.mw-parser-output .commons- / Wikimedia Commons, CC BY 3.0	1629	2284	image/jpeg	2026-12-11
+Q2395308	person	Stephin Merritt		people	composer	Stephin-merritt-at-cadogan-hall-crop.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Stephin-merritt-at-cadogan-hall.jpg : Mym-uk derivative work: Nesnad ( talk )		Stephin-merritt-at-cadogan-hall.jpg : Mym-uk derivative work: Nesnad ( talk ) / Wikimedia Commons, CC BY-SA 3.0	358	554	image/jpeg	2026-12-11
+Q829715	person	Stereo Total		people	composer	Stereo_total_3.jpg	accepted		CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	Mike Burns from Somerville, MA, USA		Mike Burns from Somerville, MA, USA / Wikimedia Commons, CC BY-SA 2.0	2094	1392	image/jpeg	2026-12-11
+Q553276	person	Steve Allen		people	composer	Steve_Allen_-_press_photo.JPG	accepted		Public domain		UPI or AP		UPI or AP / Wikimedia Commons, Public domain	729	927	image/jpeg	2026-12-11
+Q310450	person	Steve Davis		people	composer	SteveDavisCropped.png	accepted		CC BY-SA 3.0	http://www.gnu.org/copyleft/fdl.html	J a1 (as modified by User:SMcCandlish - cropped for bio article usage)		J a1 (as modified by User:SMcCandlish - cropped for bio article usage) / Wikimedia Commons, CC BY-SA 3.0	815	1178	image/png	2026-12-11
+Q310450	person	Steve Davis		people	composer	Steve_Davis_Warsaw_16.06.2007.jpg	accepted		CC BY-SA 3.0	http://www.gnu.org/copyleft/fdl.html	J a1		J a1 / Wikimedia Commons, CC BY-SA 3.0	1952	1472	image/jpeg	2026-12-11
+Q1798410	person	Steve Fisk		people	composer	Steve_Fisk_2013_(cropped).jpg	accepted		CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	Daniel Spils		Daniel Spils / Wikimedia Commons, CC BY-SA 2.0	363	615	image/jpeg	2026-12-11
+Q7612985	person	Steve Karmen		people	composer+lyricist	Steve_Karmen_2018.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Tony Guida's New York; CUNY TV		Tony Guida's New York; CUNY TV / Wikimedia Commons, CC BY-SA 4.0	1920	1080	image/jpeg	2026-12-11
+Q2010571	person	Steve Miller		people	composer	Steve_Miller_Press_2010.jpg	accepted		CC BY-SA 4.0	http://www.gnu.org/copyleft/fdl.html	Tim Brown		Tim Brown / Wikimedia Commons, CC BY-SA 4.0	799	830	image/jpeg	2026-12-11
+Q7613412	person	Steve Moore		people	composer	Steve_Moore_2007.jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	Greg Dunlap		Greg Dunlap / Wikimedia Commons, CC BY 2.0	3024	2016	image/jpeg	2026-12-11
+Q554164	person	Steve Porcaro		people	composer	Steve_Porcaro_2013_(cropped).jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Evelina Gustafsson (evelinagustafsson@live.se)		Evelina Gustafsson (evelinagustafsson@live.se) / Wikimedia Commons, CC BY-SA 3.0	1946	2879	image/jpeg	2026-12-11
+Q262791	person	Steve Reich		people	composer	Steve_Reich,_composer,_cropped.jpg	accepted		Public domain		Gotfryd, Bernard, photographer		Gotfryd, Bernard, photographer / Wikimedia Commons, Public domain	558	919	image/jpeg	2026-12-11
+Q7610418	person	Steve Rucker		people	composer	SRM_headshot.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	LauraAndrewsCreative		LauraAndrewsCreative / Wikimedia Commons, CC BY-SA 4.0	2112	3168	image/jpeg	2026-12-11
+Q374962	person	Steve Stevens		people	composer	2019_RiP_Deadland_Ritual_-_Steve_Stevens_-_by_2eight_-_8SC9621.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Stefan Brending ( 2eight )		Stefan Brending ( 2eight ) / Wikimedia Commons, CC BY-SA 4.0	1367	2048	image/jpeg	2026-12-11
+Q193397	person	Steve Vai		people	composer	Steve_Vai,_3-Majówka_2023_08.jpg	accepted		CC BY 4.0	https://creativecommons.org/licenses/by/4.0	Wojciech Pędzich		Wojciech Pędzich / Wikimedia Commons, CC BY 4.0	5568	3712	image/jpeg	2026-12-11
+Q7614376	person	Steve Yeager		people	composer	Steve_Yeager_2008_NLCS.jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	jondoeforty1		jondoeforty1 / Wikimedia Commons, CC BY 2.0	1280	960	image/jpeg	2026-12-11
+Q2347469	person	Steven Bernstein		people	composer	Steven_Bernstein_IBK.JPG	accepted		CC BY-SA 3.0	http://www.gnu.org/copyleft/fdl.html	Svíčková		Svíčková / Wikimedia Commons, CC BY-SA 3.0	3172	2286	image/jpeg	2026-12-11
+Q16214602	person	Steven Craig Zahler		people	composer	S._Craig_Zahler_(cropped).jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	anna Hanks from Austin, Texas, USA		anna Hanks from Austin, Texas, USA / Wikimedia Commons, CC BY 2.0	1954	2604	image/jpeg	2026-12-11
+Q15104233	person	Steven Price		people	composer	Steven_Price_in_2022.jpg	accepted		CC BY 3.0	https://creativecommons.org/licenses/by/3.0	AMFM STUDIOS LLC		AMFM STUDIOS LLC / Wikimedia Commons, CC BY 3.0	366	458	image/jpeg	2026-12-11
+Q19867364	person	Steven Schoenberg		people	composer	Steven_Schoenberg.Post-Concert.2012.JPG	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Hampshire Hipster		Hampshire Hipster / Wikimedia Commons, CC BY-SA 4.0	4608	3072	image/jpeg	2026-12-11
+Q714	person	Stevie Wonder		people	composer+singer	Stevie_Wonder_1994.jpg	accepted		CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	Kingkongphoto & www.celebrity-photos.com from Laurel Maryland, USA		Kingkongphoto & www.celebrity-photos.com from Laurel Maryland, USA / Wikimedia Commons, CC BY-SA 2.0	507	686	image/jpeg	2026-12-11
+Q315711	person	Stewart Copeland		people	composer	Stewart_Copeland_at_SXSW_London_June_2025_(cropped).jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Duk3L1xon		Duk3L1xon / Wikimedia Commons, CC BY-SA 4.0	644	931	image/jpeg	2026-12-11
+Q449763	person	Stig Anderson		people	composer	Stikkan_Anderson_1968_001.jpg	accepted		Public domain		Unknown author Unknown author		Unknown author Unknown author / Wikimedia Commons, Public domain	658	800	image/jpeg	2026-12-11
+Q483203	person	Sting		people	composer+lyricist	Sting_in_April_2018.jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	Raph_PH		Raph_PH / Wikimedia Commons, CC BY 2.0	1602	2405	image/jpeg	2026-12-11
+Q519031	person	Stormtroopers of Death		people	composer	Anthrax-Rock_im_Park_2014_by_2eight_DSC8216.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Stefan Brending ( 2eight )		Stefan Brending ( 2eight ) / Wikimedia Commons, CC BY-SA 3.0	1365	2048	image/jpeg	2026-12-11
+Q6590106	person	Strings		people	composer	The_band_Strings_at_a_concert.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Arun Reginald ( talk · contribs )		Arun Reginald ( talk · contribs ) / Wikimedia Commons, CC BY-SA 3.0	500	332	image/jpeg	2026-12-11
+Q1534615	person	Stu Phillips		people	composer	Stu_Phillips_2007.jpg	accepted		CC BY-SA 2.5	https://creativecommons.org/licenses/by-sa/2.5	Original uploader was Clp2118 at en.wikipedia		Original uploader was Clp2118 at en.wikipedia / Wikimedia Commons, CC BY-SA 2.5	680	559	image/jpeg	2026-12-11
+Q2254634	person	Stuart A. Staples		people	composer	Stuart_Staples.jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	Ella Mullins		Ella Mullins / Wikimedia Commons, CC BY 2.0	1704	2272	image/jpeg	2026-12-11
+Q1346192	person	Stuart Adamson		people	composer	Stuart_Adamson_91.jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	David Dawson		David Dawson / Wikimedia Commons, CC BY 2.0	450	586	image/jpeg	2026-12-11
+Q4309945	person	Stuart Matthewman		people	composer	Stuart_Matthewman.jpg	accepted		CC BY 3.0	https://creativecommons.org/licenses/by/3.0	Julio Lopes		Julio Lopes / Wikimedia Commons, CC BY 3.0	783	1180	image/jpeg	2026-12-11
+Q3500836	person	Stuart Stone		people	composer	Stu_Stone_in_Baghdad.jpg	rejected	flagged on Commons: no permission	Public domain		Spc. Abel Trevino			1359	900	image/jpeg	2026-12-11
+Q206244	person	Stéphane Grappelli		people	composer	Stephane_Grappelli_Allan_Warren.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Allan warren		Allan warren / Wikimedia Commons, CC BY-SA 3.0	4414	4496	image/jpeg	2026-12-11
+Q826255	person	Suede		people	composer	Suede,_Brighton_Centre.jpg	accepted		CC BY 4.0	https://creativecommons.org/licenses/by/4.0	Bex Walton		Bex Walton / Wikimedia Commons, CC BY 4.0	5824	4368	image/jpeg	2026-12-11
+Q2344606	person	Sukhwinder Singh		people	composer	Sukhwinder_Singh_at_Asha_Bhosle's_80_glorious_years'_celebrations.jpg	accepted		CC BY 3.0	https://creativecommons.org/licenses/by/3.0	Bollywood Hungama		Bollywood Hungama / Wikimedia Commons, CC BY 3.0	362	468	image/jpeg	2026-12-11
+Q3541065	person	Sukshinder Shinda		people	composer	Photoshute_pic_2014-05-08_11-52.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	User:Junu rain khan		User:Junu rain khan / Wikimedia Commons, CC BY-SA 3.0	360	541	image/jpeg	2026-12-11
+Q981797	person	Sultan Khan		people	composer	Sultan_Khan_2009_-_Still_67757_crop.jpg	accepted		CC BY 3.0	https://creativecommons.org/licenses/by/3.0	Bollywood Hungama		Bollywood Hungama / Wikimedia Commons, CC BY 3.0	204	151	image/jpeg	2026-12-11
+Q354508	person	Sun Ra		people	composer	Sun_Ra_(1973_publicity_photo_-_Impulse_ABC_Dunhill).jpg	accepted		Public domain		English: Distributed by Impulse! Records and ABC/Dunhill Records. Photographer uncredited on the publicity photo itself; most likely Francis Ing, who is credited for the photography on Astro Black (see Discogs link above).		English: Distributed by Impulse! Records and ABC/Dunhill Records. Photographer uncredited on the publicity photo itself; most likely Francis Ing, who is credite / Wikimedia Commons, Public domain	1402	2048	image/jpeg	2026-12-11
+Q12337732	person	Sune Rose Wagner		people	composer	Sune_Rose_Wagner_by_David_Shankbone.jpg	accepted		CC BY-SA 3.0	http://www.gnu.org/copyleft/fdl.html	.mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;color:inherit}.mw-parser-output .commons-creator-table>tbody>tr{vertical-align:top}.mw-parser-output .commons-creator-table>tbody>tr>th{background-color:var(--background-color-neutr		.mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;color:inherit}.mw-parser-output .commons- / Wikimedia Commons, CC BY-SA 3.0	3264	2448	image/jpeg	2026-12-11
+Q2722933	person	Sunidhi Chauhan		people	composer	Sunidhi_Chauhan_performing_in_Delhi.jpg	accepted		CC BY 4.0	https://creativecommons.org/licenses/by/4.0	GaiusAugustine		GaiusAugustine / Wikimedia Commons, CC BY 4.0	900	1500	image/jpeg	2026-12-11
+Q594855	person	Sunn O)))		people	composer	Sunn_O)))_-_Brutal_Assault_01.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Dominik Matus		Dominik Matus / Wikimedia Commons, CC BY-SA 4.0	4230	2812	image/jpeg	2026-12-11
+Q3505372	person	Surkin		people	composer	Benoit_Heitz_at_the_2025_Toronto_International_Film_Festival.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Sara Komatsu		Sara Komatsu / Wikimedia Commons, CC BY-SA 4.0	4392	4645	image/jpeg	2026-12-11
+Q391625	person	Suzanne Ciani		people	composer	Suzanne_Ciani_2012.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Andiemusik1986		Andiemusik1986 / Wikimedia Commons, CC BY-SA 3.0	113	153	image/jpeg	2026-12-11
+Q573017	person	Swans		people	composer	Swans_warsaw_10_12_2010_poland_m_kutera.jpg	accepted		CC BY-SA 4.0	http://www.gnu.org/copyleft/fdl.html	M kutera		M kutera / Wikimedia Commons, CC BY-SA 4.0	1356	908	image/jpeg	2026-12-11
+Q722232	person	Switchfoot		people	composer	SwitchfootConcert1.jpg	accepted		CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	The original uploader was T-rex at English Wikipedia . Later versions were uploaded by MER-C , ThrowingStick at en.wikipedia .		The original uploader was T-rex at English Wikipedia . Later versions were uploaded by MER-C , ThrowingStick at en.wikipedia . / Wikimedia Commons, CC BY-SA 2.0	2288	1712	image/jpeg	2026-12-11
+Q694658	person	Sylvester Levay		people	composer	Sylvester_levay.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Creencia05		Creencia05 / Wikimedia Commons, CC BY-SA 4.0	576	960	image/jpeg	2026-12-11
+Q646208	person	Sylvia Fine		people	composer	Sylvia_and_Danny_Kaye_1945.jpg	accepted		Public domain		DS Publications Copyright information on page 2.		DS Publications Copyright information on page 2. / Wikimedia Commons, Public domain	879	1091	image/jpeg	2026-12-11
+Q1004786	person	Szabolcs Fényes		people	composer	Fényes_Szabolcs.jpg	accepted		Public domain		Unknown author Unknown author		Unknown author Unknown author / Wikimedia Commons, Public domain	166	231	image/jpeg	2026-12-11
+Q3509904	person	Séamus Egan		people	composer	Séamus_Egan.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	James Krall, San Juan Photo Arts		James Krall, San Juan Photo Arts / Wikimedia Commons, CC BY-SA 3.0	2298	3447	image/jpeg	2026-12-11
+Q1225141	person	T Bone Burnett		people	composer	Tboneburnettcolor.jpg	accepted		CC BY 2.5	https://creativecommons.org/licenses/by/2.5	en:user:Kulturvultur		en:user:Kulturvultur / Wikimedia Commons, CC BY 2.5	800	823	image/jpeg	2026-12-11
+Q17182799	person	T. Zachary Cotler		people	composer	Original_wikipedia_image.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Lizsimonrb		Lizsimonrb / Wikimedia Commons, CC BY-SA 4.0	248	347	image/jpeg	2026-12-11
+Q214227	person	T.I.		people	composer	T.I._2022_Interview.png	accepted		CC BY 3.0	https://creativecommons.org/licenses/by/3.0	HOTSPOTATL		HOTSPOTATL / Wikimedia Commons, CC BY 3.0	496	658	image/png	2026-12-11
+Q353023	person	Taj Mahal		people	composer	Taj_Mahal_(musician).jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	pixgremlin: http://www.aworan.com c/o Pix Gremlin		pixgremlin: http://www.aworan.com c/o Pix Gremlin / Wikimedia Commons, CC BY 2.0	480	722	image/jpeg	2026-12-11
+Q16128777	person	Tal Yardeni		people	composer	המלחין_טל_ירדני.jpg	accepted		CC BY 4.0	https://creativecommons.org/licenses/by/4.0	Orsha3012		Orsha3012 / Wikimedia Commons, CC BY 4.0	3177	3737	image/jpeg	2026-12-11
+Q205001	person	Talking Heads		people	composer	Talking_Heads_Remain_In_Light_(1980_Sire_publicity_photo)_(5-4_cropped).jpg	rejected	flagged on Commons: no permission	Public domain		Distributed by Sire Records . Photographer uncredited.			1054	843	image/jpeg	2026-12-11
+Q958501	person	Talvin Wayne Cochran		people	singer	Wayne_Cochran_1969.JPG	accepted		Public domain		GDM Productions/photograph-Glamour Studios, Miami		GDM Productions/photograph-Glamour Studios, Miami / Wikimedia Commons, Public domain	705	759	image/jpeg	2026-12-11
+Q314176	person	Tan Dun		people	composer	Tan_Dun.JPG	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	en:User:Iluv2write at en.wikipedia.org		en:User:Iluv2write at en.wikipedia.org / Wikimedia Commons, CC BY-SA 3.0	1319	1927	image/jpeg	2026-12-11
+Q153616	person	Tangerine Dream		people	composer	Tangerine_Dream_-_Elbphilharmonie_Hamburg_2018_02.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Frank Schwichtenberg		Frank Schwichtenberg / Wikimedia Commons, CC BY-SA 4.0	5675	3818	image/jpeg	2026-12-11
+Q28675855	person	Tanishk Bagchi		people	composer	Tanishk_Bagchi_graces_Dhvani_Bhanushali's_success_bash_of_Vaaste_(cropped).jpg	accepted		CC BY 3.0	https://creativecommons.org/licenses/by/3.0	Bollywood Hungama		Bollywood Hungama / Wikimedia Commons, CC BY 3.0	216	288	image/jpeg	2026-12-11
+Q940858	person	Tapan Sinha		people	composer	Tapan_Sinha_2013_stamp_of_India.jpg	accepted		GODL-India	https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf	India Post, Government of India		India Post, Government of India / Wikimedia Commons, GODL-India	929	689	image/jpeg	2026-12-11
+Q18755781	person	Tapas Relia		people	composer	Tapas_Relia.jpg	accepted		CC0	http://creativecommons.org/publicdomain/zero/1.0/deed.en	Ontheworks		Ontheworks / Wikimedia Commons, CC0	2924	3899	image/jpeg	2026-12-11
+Q47776452	person	Taura Stinson		people	composer	Taura_Stinson_on_RealTVfilms.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	RealTVfilms		RealTVfilms / Wikimedia Commons, CC BY-SA 3.0	897	904	image/jpeg	2026-12-11
+Q168274	person	Taylor Dayne		people	composer	Taylor_Dayne_by_Gage_Skidmore.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Gage Skidmore		Gage Skidmore / Wikimedia Commons, CC BY-SA 3.0	2700	4001	image/jpeg	2026-12-11
+Q2610405	person	Taylor Hanson		people	composer	TaylorHanson.jpg	accepted		Public domain		Neelix at English Wikipedia		Neelix at English Wikipedia / Wikimedia Commons, Public domain	512	417	image/jpeg	2026-12-11
+Q26876	person	Taylor Swift		people	composer	Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_(3).png	accepted		CC BY 3.0	https://creativecommons.org/licenses/by/3.0	iHeartRadioCA		iHeartRadioCA / Wikimedia Commons, CC BY 3.0	1801	2560	image/png	2026-12-11
+Q7691071	person	Tea Leaf Green		people	composer	Tea-Leaf-Green.jpg	accepted		CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	Steve Moyles		Steve Moyles / Wikimedia Commons, CC BY-SA 2.0	2805	1863	image/jpeg	2026-12-11
+Q359303	person	Tech N9ne		people	composer	Tech_N9ne_Interview_2025.png	accepted		CC BY 3.0	https://creativecommons.org/licenses/by/3.0	BOSS TALK 101		BOSS TALK 101 / Wikimedia Commons, CC BY 3.0	663	984	image/png	2026-12-11
+Q1290968	person	Ted Fio Rito		people	composer	Ted_Fio_Rito_1945.JPG	accepted		Public domain		MCA-Music Corporation of America (management)		MCA-Music Corporation of America (management) / Wikimedia Commons, Public domain	737	863	image/jpeg	2026-12-11
+Q1357081	person	Ted Neeley		people	composer	TedNeeleyByPhilKonstantin.jpg	accepted		Public domain		Philkon Phil Konstantin		Philkon Phil Konstantin / Wikimedia Commons, Public domain	334	506	image/jpeg	2026-12-11
+Q2399862	person	Ted Weems		people	composer	Ted_weems_publicity_photo.jpg	accepted		Public domain		Calvert, Chicago (photographer) Uploaded by We hope at en.wikipedia		Calvert, Chicago (photographer) Uploaded by We hope at en.wikipedia / Wikimedia Commons, Public domain	356	488	image/jpeg	2026-12-11
+Q322308	person	Teddy Edwards		people	composer	Teddy_Edwards.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Brianmcmillen		Brianmcmillen / Wikimedia Commons, CC BY-SA 4.0	465	684	image/jpeg	2026-12-11
+Q734756	person	Tegan and Sara		people	composer	Tegan_and_Sara_at_SAN.jpg	accepted		CC BY 3.0	https://creativecommons.org/licenses/by/3.0	Derek C. Mawhinney - a.k.a. Cafe Nervosa ( talk )		Derek C. Mawhinney - a.k.a. Cafe Nervosa ( talk ) / Wikimedia Commons, CC BY 3.0	600	799	image/jpeg	2026-12-11
+Q768658	person	Telefon Tel Aviv		people	composer	Telefon_Tel_Aviv_(Trento_2009).jpg	accepted		CC BY 3.0	https://creativecommons.org/licenses/by/3.0	Niccolò Caranti		Niccolò Caranti / Wikimedia Commons, CC BY 3.0	3872	2592	image/jpeg	2026-12-11
+Q265494	person	Teo Macero		people	composer	Teo_Macero.jpg	accepted		CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	Catherine Rankovic		Catherine Rankovic / Wikimedia Commons, CC BY-SA 2.0	712	1024	image/jpeg	2026-12-11
+Q967230	person	Terence Blanchard		people	composer	Oscars_2019_Robin_and_Terence.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	AZOffice		AZOffice / Wikimedia Commons, CC BY-SA 4.0	3713	5570	image/jpeg	2026-12-11
+Q967230	person	Terence Blanchard		people	composer	Terence_Blanchard.jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	Derek Bridges New Orleans, LA		Derek Bridges New Orleans, LA / Wikimedia Commons, CC BY 2.0	1363	2048	image/jpeg	2026-12-11
+Q615123	person	Terje Rypdal		people	composer	Terje_Rypdal_+_Elephant9@51._Heineken_Jazzaldia_(28766660972).jpg	accepted		CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	Urko Dorronsoro from Donostia - San Sebastian, Euskal Herria (Basque Country)		Urko Dorronsoro from Donostia - San Sebastian, Euskal Herria (Basque Country) / Wikimedia Commons, CC BY-SA 2.0	1955	1537	image/jpeg	2026-12-11
+Q4190071	person	Terrance Zdunich		people	composer	Terrance_zdunich.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	"Lindsey ""Moo"" CG ( Own work )"		"Lindsey ""Moo"" CG ( Own work ) / Wikimedia Commons, CC BY-SA 3.0"	490	540	image/jpeg	2026-12-11
+Q16209913	person	Thao Nguyen		people	composer	ThaoNguyen.jpg	accepted		CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	musicisentropy		musicisentropy / Wikimedia Commons, CC BY-SA 2.0	2899	1934	image/jpeg	2026-12-11
+Q861190	person	The 13th Floor Elevators		people	composer	The_13th_Floor_Elevators_(1960s_Photo).jpg	accepted		Public domain		Published in Not Fade Away by Doug Hanners		Published in Not Fade Away by Doug Hanners / Wikimedia Commons, Public domain	1370	695	image/jpeg	2026-12-11
+Q1780979	person	The Album Leaf		people	composer	The_album_leaf.jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	jefurii		jefurii / Wikimedia Commons, CC BY 2.0	800	600	image/jpeg	2026-12-11
 Q600344	person	The Band		people	composer	The_Last_Waltz.jpg	accepted		CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	David Gans		David Gans / Wikimedia Commons, CC BY-SA 2.0	600	406	image/jpeg	2026-12-11
-Q183048	person	The Beach Boys		people	composer	The_Beach_Boys,_May_29,_2012.jpg	unchecked										
-Q1299	person	The Beatles		people	composer	Beatles_Trenter_1963.jpg	unchecked										
-Q1299	person	The Beatles		people	composer	Beatles_ad_1965_just_the_beatles_crop.jpg	unchecked										
-Q1299	person	The Beatles		people	composer	The_Beatles_1963_Dezo_Hoffman_Capitol_Records_press_photo_4-3_crop.jpg	unchecked										
-Q223495	person	The Carpenters		people	composer	Carpenters_1974.jpg	unchecked										
-Q142636	person	The Chicks		people	composer	Dixie_Chicks_in_Austin,_Texas.jpg	unchecked										
-Q1087300	person	The Cinematic Orchestra		people	composer	The_cinematic_orchestra.JPG	unchecked										
-Q1240655	person	The Civil Wars		people	composer	The_Civil_Wars.jpg	unchecked										
-Q50975	person	The Crystal Method		people	composer	Crystal_Method_by_disavian.jpg	unchecked										
-Q502998	person	The D.O.C.		people	composer+singer	DOC_2025.jpg	unchecked										
-Q940536	person	The Damned		people	composer	The_Damned.jpg	unchecked										
-Q45354	person	The Doors		people	composer	Doors_electra_publicity_photo.JPG	unchecked										
-Q523184	person	The Flaming Lips		people	composer	Flaming_Lips_smog_Coyne_Scurlock.jpg	unchecked										
-Q2411477	person	The Four Preps		people	composer	The_Four_Preps_1959.jpg	unchecked										
-Q16223599	person	The Haxan Cloak		people	composer	The_Haxan_Cloak_live_at_2014_Pitchfork_Music_Festival.jpg	unchecked										
-Q2411985	person	The Holmes Brothers		people	composer	The_Holmes_Brothers.jpg	unchecked										
-Q634158	person	The Hoosiers		people	composer	Hoosiers.jpg	unchecked										
-Q1257490	person	The Hooters		people	composer	The_Hooters.jpg	unchecked										
-Q580823	person	The Impressions		people	composer	The_Impressions,_1964.png	unchecked										
-Q188713	person	The Kinks		people	composer	Fanclub_-_The_Kinks_2.png	unchecked										
-Q188713	person	The Kinks		people	composer	Helmfrid-sofa4_Touched.JPG	unchecked										
-Q1053608	person	The Lovin' Spoonful		people	composer	Lovin_Spoonful_1965.jpg	unchecked										
-Q2395213	person	The Low Anthem		people	composer	Low_Anthem_-_28273436875.jpg	unchecked										
-Q1514460	person	The Maine		people	composer	The_Maine_-_7271196316.jpg	unchecked										
-Q211965	person	The Moody Blues		people	composer	The_Moody_Blues_923-9509.jpg	unchecked										
-Q1287909	person	The Morning After Girls		people	composer	The_Morning_After_Girls.jpg	unchecked										
-Q1142566	person	The National		people	composer	The_National_at_Brooklyn_Academy_of_Music.jpg	unchecked										
-Q7754679	person	The Octopus Project		people	composer	The_Octopus_Project_Campfire_Photo.jpg	unchecked										
-Q178095	person	The Police		people	composer	"The_Police_""Reggatta_de_Blanc""_(1979_A&M_publicity_photo).jpg"	unchecked										
-Q947955	person	The Residents		people	composer	Residents_2013.jpg	unchecked										
-Q1273740	person	The Reverend Horton Heat		people	composer	Reverend_Horton_Heat.JPG	unchecked										
-Q7761448	person	The Rondo Brothers		people	composer	Rondo_Brothers_Band_Shot.jpeg	unchecked										
-Q1052139	person	The Roots		people	composer	The_Roots_2007.jpg	unchecked										
-Q218837	person	The Supremes		people	composer	The_Supremes_1966.JPG	unchecked										
-Q103550	person	The Velvet Underground		people	composer	Velvet_Underground_1968_by_Billy_Name.png	unchecked										
-Q24911667	person	The Wellspring		people	composer	The_Wellspring.jpg	unchecked										
-Q93346	person	The Who		people	composer	The_Who_2007_-2-.JPG	unchecked										
-Q93346	person	The Who		people	composer	Who_-_1975.jpg	unchecked										
-Q7781455	person	Theo Green		people	composer	Film_Composer_Theo_Green.jpg	unchecked										
-Q420880	person	They Might Be Giants		people	composer	They_Might_Be_Giants_in_Asheville,_2025.jpg	unchecked										
-Q776864	person	This Will Destroy You		people	composer	Thiswilldestroyyoufunfunfun2009.jpg	unchecked										
-Q188668	person	Thom Yorke		people	composer	AllPointsEastAug2022_(327_of_385)_(52327062411)_(cropped)_(cropped).jpg	unchecked										
-Q439572	person	Thomas Adès		people	composer	Orchestree_de_L´opéra_National_de_Paris011_(54749668116).jpg	unchecked										
-Q309709	person	Thomas Arne		people	composer	Thomas_Augustine_Arne.jpg	unchecked										
-Q2071956	person	Thomas Bergersen		people	composer	Thomas_Bergersen_Profile_Pic.jpg	unchecked										
-Q553790	person	Thomas Dolby		people	composer	Thomas_Dolby,_2006.jpg	unchecked										
-Q113667975	person	Thomas Foguenne		people	composer	Thomas_Foguenne.jpg	unchecked										
-Q319996	person	Thomas Newman		people	composer	Thomas_Newman.jpg	unchecked										
-Q7792787	person	Thomas Nöla		people	composer	Thomas_Nöla_in_Vermont,_2021.jpg	unchecked										
-Q7794011	person	Thomas Sleeper		people	composer	ThomasSleeper.jpg	unchecked										
-Q505677	person	Thurston Moore		people	composer	Thurston_Moore_Kongsberg_Jazzfestival_2024_(002828).jpg	unchecked										
-Q4415411	person	Tibor Szemző		people	composer	Szemző_Tibor.jpg	unchecked										
-Q3068648	person	Tim Hecker		people	composer	Tim_Hecker_-_A-Visions_4_(4690826583).jpg	unchecked										
-Q9087686	person	Tim Kasher		people	composer	The_Good_Life.jpg	unchecked										
-Q7803763	person	Tim Kelly		people	composer	TimothyPatrickKelly_1990-04.jpg	unchecked										
-Q23527	person	Tim Minchin		people	composer	Reason_Rally_DC_2012_(6871712316)_(cropped).jpg	unchecked										
-Q298295	person	Tim Rice		people	composer+lyricist	Tim_Rice,_1_December_2020.jpg	unchecked										
-Q7804209	person	Tim Rutili		people	composer	Timrutili2.jpg	unchecked										
-Q4111558	person	Tim Wynn		people	composer	TimWynn2009.jpg	unchecked										
-Q353897	person	Timothy Truman		people	composer	Timothytruman.jpg	unchecked										
-Q7807612	person	Timothy Williams		people	composer	Timothy_Williams_Composer_Headshot1.jpg	unchecked										
-Q131814	person	Tina Turner		people	composer	Tina_Turner_Breaks_All_the_Rules.png	unchecked										
-Q438635	person	Tina Weymouth		people	composer	Tina_Weymouth,_1977.jpg	unchecked										
-Q1320323	person	Tindersticks		people	composer	Tindersticks_-Royal_Festival_Hall_-3_May_2008.jpg	unchecked										
-Q331461	person	Tito Larriva		people	composer	Tito_Larriva.jpg	unchecked										
-Q2335168	person	TNT		people	composer	TNT_Norway.jpg	unchecked										
-Q450728	person	Tobe Hooper		people	composer	Cannes_2014_Texas_Chain_Saw_Massacre_3.jpg	unchecked										
-Q559819	person	Toby Keith		people	composer	Toby_Keith_DA-SD-07-31207_(cropped).jpg	unchecked										
-Q7812278	person	Todd Boekelheide		people	composer	Todd3_lighter.jpg	unchecked										
-Q2438419	person	Todd Cochran		people	composer	Todd_Cochran_-_pianist,_composer.jpg	unchecked										
-Q364875	person	Todd Rundgren		people	composer	ToddRundgren.png	unchecked										
-Q2438517	person	Todd Verow		people	composer	Todd_Verow.jpg	unchecked										
-Q7812828	person	Todor Kobakov		people	composer	Todor_Kobakov_and_Michael_Peter_Olsen_at_the_2015_Slaight_Music_Residency_Showcase.jpg	unchecked										
-Q7814834	person	Tom Bailey		people	composer	Thompson-twins-tom2.jpg	unchecked										
-Q930038	person	Tom Dumont		people	composer	TomDumont.jpg	unchecked										
-Q7815985	person	Tom Graeff		people	composer	Tom_Graeff_-_Teenagers_from_Outer_Space.png	unchecked										
-Q3992489	person	Tom Judson		people	composer	Tom_Judson_cropped.jpg	unchecked										
-Q7816543	person	Tom Lavin		people	composer	Tom_Lavin.jpg	unchecked										
-Q7816676	person	Tom MacRae		people	composer	Tom_MacRae_(cropped).jpg	unchecked										
-Q2439888	person	Tom McIntosh		people	composer	Tom_McIntosh.jpg	unchecked										
-Q1339951	person	Tom Noonan		people	composer	10.17.09TomNoonanByLuigiNovi.jpg	unchecked										
-Q2117272	person	Tom Petty and the Heartbreakers		people	composer	Tompetty_indy.jpg	unchecked										
-Q7817239	person	Tom Pierson		people	composer	TomPierson.jpg	unchecked										
-Q7817423	person	Tom Rothrock		people	composer	TomRothrock)FuzzyLand_Spring_2012.jpg	unchecked										
-Q1345526	person	Tom Russell		people	composer	Tomrussell1.jpg	unchecked										
-Q1651279	person	Tom Scott		people	composer	Tom_Scott.jpg	unchecked										
-Q320824	person	Tom T. Hall		people	composer	Tom_T._Hall.png	unchecked										
-Q57231	person	Tom Tykwer		people	composer	MKr350743_Tom_Tykwer_(NRW-Empfang,_Berlinale_2024).jpg	unchecked										
-Q285312	person	Tom Verlaine		people	composer	Tom_Verlaine_2014.jpg	unchecked										
-Q184805	person	Tom Waits		people	composer	Tom_Waits_(1974–75_Asylum_publicity_photo_-_headshot).jpg	unchecked										
-Q184805	person	Tom Waits		people	composer	Tom_Waits_(1974–75_Asylum_publicity_photo_-_with_cigarette).jpg	unchecked										
-Q16196408	person	Tommy Coster		people	composer	Tommy_Coster.JPG	unchecked										
-Q310298	person	Tommy Emmanuel		people	composer	2024-09-18_Concert_of_Tommy_Emmanuel_and_Mike_Dawes_at_UdK_Berlin_Konzertsaal_(Martin_Rulsch)_096.jpg	unchecked										
-Q310298	person	Tommy Emmanuel		people	composer	2024-09-18_Concert_of_Tommy_Emmanuel_and_Mike_Dawes_at_UdK_Berlin_Konzertsaal_(Martin_Rulsch)_169.jpg	unchecked										
-Q7819626	person	Tommy Leonetti		people	composer	Tommy_Leonetti.jpg	unchecked										
-Q675885	person	Tommy Vig		people	composer	Tommy_Vig_Profile_1.jpg	unchecked										
-Q4077119	person	Tonino Antoine Baliardo		people	composer	Tonino_Baliardo.JPG	unchecked										
-Q2143473	person	Tony Ashton		people	composer	TONY2.jpg	unchecked										
-Q321332	person	Tony Banks		people	composer	Banks.jpg	unchecked										
-Q16186150	person	Tony Berg		people	composer	Tony_Berg.jpg	unchecked										
-Q481477	person	Tony Conrad		people	composer	Tony_Conrad_3_-_DMS35th.jpg	unchecked										
-Q368435	person	Tony Hatch		people	composer	TonyHatch2013.jpg	unchecked										
-Q2080305	person	Tony Kanal		people	composer	TonyKanal.jpg	unchecked										
-Q3993289	person	Tony Moran		people	composer	TonyMoran3.WP07.BeachParty.SBM.FL.04ma07.jpg	unchecked										
-Q3531835	person	Tony Mottola		people	composer	Tony_Mottola_scoring_the_television_series_Danger_1954.jpg	unchecked										
-Q28140054	person	Tony Olmos		people	composer	Tony_Olmos_at_Oceanside_International_Film_Festival_2024_(cropped).jpg	unchecked										
-Q2731153	person	Tony Pastor		people	composer	Tony-Pastor-01.JPG	unchecked										
-Q7825754	person	Tori Kelly		people	composer	Tori_Kelly_@_The_Roxy_09_26_2023_(53416546074)_(cropped).jpg	unchecked										
-Q7825754	person	Tori Kelly		people	composer	Tori_Kelly_at_NAMM_1_24_2014_-11_(12231477865)_(cropped).jpg	unchecked										
-Q1412030	person	Tortoise		people	composer	TortoiseChicago2008.jpg	unchecked										
-Q7827614	person	Toshi Sabri		people	composer	Toshi_Sabri.jpg	unchecked										
-Q520111	person	Toshiro Mayuzumi		people	composer	Mayuzmi-Toshiro-1.jpg	unchecked										
-Q207472	person	Toto		people	composer	TOTO_live_2010_in_Copenhagen_in_KB_Hallen.JPG	unchecked										
-Q7831960	person	Trade Martin		people	composer	Trade_Martin.png	unchecked										
-Q13605596	person	Travis Scott		people	composer	TravisScott-byPhilipRomano.jpg	unchecked										
-Q282722	person	Trent Reznor		people	composer+singer	Trent-Reznor_2009.jpg	unchecked										
-Q282722	person	Trent Reznor		people	composer+singer	Trent_Reznor-FEB2008_(cropped,_but_higher_quality)_(2).jpg	unchecked										
-Q282722	person	Trent Reznor		people	composer+singer	Trent_Reznor_Lollapalooza_1991.jpg	unchecked										
-Q16150300	person	Trevor Anderson		people	composer	Trevor_Anderson_photo_credit_Lyle_Bell.jpg	unchecked										
-Q313092	person	Trevor Horn		people	composer	Trevor_Horn_(cropped2).jpg	unchecked										
-Q269244	person	Trevor Jones		people	composer	Mosma_2025_-_Trevor_Jones-2.jpg	unchecked										
-Q364881	person	Trevor Rabin		people	composer	Trevor_Rabin_2018_(cropped).jpg	unchecked										
-Q44414	person	Trey Parker		people	composer	Trey_Parker_by_Gage_Skidmore.jpg	unchecked										
-Q2415122	person	Tunde Adebimpe		people	composer	TV_on_the_Radio_live_20040913.jpg	unchecked										
-Q7852880	person	Tunde Jegede		people	composer	Tunde_Jegede.jpg	unchecked										
-Q2120656	person	Tune-Yards		people	composer	Tune_Yards_performing_at_Café_de_la_Danse_in_Paris_in_2011.jpg	unchecked										
-Q10385468	person	Tuomas Wäinölä		people	composer	Guitarrist_Tuomas_Wäinölä_performing.JPG	unchecked										
-Q6107	person	Tupac Shakur		people	composer	Tupac_Shakur_driver's_license_photo_(1996)_(cropped).png	unchecked										
-Q2354373	person	Ty Segall		people	composer	Ty_Segall_at_Bumbershoot_Festival_2012.jpg	unchecked										
-Q1345338	person	Tyler Bates		people	composer	Tyler_Bates_SDCC_2014.jpg	unchecked										
-Q529629	person	Tyler Hilton		people	composer	Tyler-Hilton_100625_photoby_Adam-Bielawski.jpg	unchecked										
-Q686301	person	Tyler Perry		people	composer	TylerPerry-byPhilipRomano.jpg	unchecked										
-Q311232	person	Tyrese Gibson		people	composer	TyreseGibsonDec08.jpg	unchecked										
-Q155467	person	Tōru Takemitsu		people	composer	Toru_Takemitsu_Shinchosha_1961-7.jpg	unchecked										
-Q396	person	U2		people	composer	U2_on_Joshua_Tree_Tour_2017_Brussels_8-1-17.jpg	unchecked										
-Q694768	person	Ulrich Schnauss		people	composer	Tangerine_Dream_-_Elbphilharmonie_Hamburg_2018_35_(cropped).jpg	unchecked										
-Q7903310	person	Uttam Singh		people	composer	Uttam_Singh.jpg	unchecked										
-Q317397	person	Uzeyir Hajibeyov		people	composer	Üzeyir_Hacıbəyov_(1946).jpg	unchecked										
-Q7906028	person	V. Dakshinamoorthy		people	composer	V._Dakshinamoorthy.jpg	unchecked										
-Q32394	person	Valgeir Sigurðsson		people	composer	Valgeir_Sigurðsson_-_PopTech_2012_-_Reykjavik_Iceland_(cropped).jpg	unchecked										
+Q183048	person	The Beach Boys		people	composer	The_Beach_Boys,_May_29,_2012.jpg	accepted		CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	Louise Palanker		Louise Palanker / Wikimedia Commons, CC BY-SA 2.0	2311	1686	image/jpeg	2026-12-11
+Q1299	person	The Beatles		people	composer	Beatles_Trenter_1963.jpg	accepted		Public domain		Bo Trenter		Bo Trenter / Wikimedia Commons, Public domain	400	309	image/jpeg	2026-12-11
+Q1299	person	The Beatles		people	composer	Beatles_ad_1965_just_the_beatles_crop.jpg	accepted		Public domain		EMI		EMI / Wikimedia Commons, Public domain	1156	839	image/jpeg	2026-12-11
+Q1299	person	The Beatles		people	composer	The_Beatles_1963_Dezo_Hoffman_Capitol_Records_press_photo_4-3_crop.jpg	accepted		Public domain		Dezo Hoffmann, Distributed by Capitol Records		Dezo Hoffmann, Distributed by Capitol Records / Wikimedia Commons, Public domain	3621	2717	image/jpeg	2026-12-11
+Q223495	person	The Carpenters		people	composer	Carpenters_1974.jpg	accepted		Public domain		.mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;color:inherit}.mw-parser-output .commons-creator-table>tbody>tr{vertical-align:top}.mw-parser-output .commons-creator-table>tbody>tr>th{background-color:var(--background-color-neutr		.mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;color:inherit}.mw-parser-output .commons- / Wikimedia Commons, Public domain	1750	2547	image/jpeg	2026-12-11
+Q142636	person	The Chicks		people	composer	Dixie_Chicks_in_Austin,_Texas.jpg	accepted		CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	Ron Baker ( https://www.flickr.com/photos/kingsnake )		Ron Baker ( https://www.flickr.com/photos/kingsnake ) / Wikimedia Commons, CC BY-SA 2.0	640	480	image/jpeg	2026-12-11
+Q1087300	person	The Cinematic Orchestra		people	composer	The_cinematic_orchestra.JPG	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Malanovsky		Malanovsky / Wikimedia Commons, CC BY-SA 3.0	1345	600	image/jpeg	2026-12-11
+Q1240655	person	The Civil Wars		people	composer	The_Civil_Wars.jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	Phil King		Phil King / Wikimedia Commons, CC BY 2.0	768	899	image/jpeg	2026-12-11
+Q50975	person	The Crystal Method		people	composer	Crystal_Method_by_disavian.jpg	accepted		CC BY 3.0	http://www.gnu.org/copyleft/fdl.html	Disavian at English Wikipedia		Disavian at English Wikipedia / Wikimedia Commons, CC BY 3.0	1152	864	image/jpeg	2026-12-11
+Q502998	person	The D.O.C.		people	composer+singer	DOC_2025.jpg	accepted		CC BY 3.0	https://creativecommons.org/licenses/by/3.0	BOSS TALK 101		BOSS TALK 101 / Wikimedia Commons, CC BY 3.0	888	1080	image/jpeg	2026-12-11
+Q940536	person	The Damned		people	composer	The_Damned.jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	Amber		Amber / Wikimedia Commons, CC BY 2.0	1024	768	image/jpeg	2026-12-11
+Q45354	person	The Doors		people	composer	Doors_electra_publicity_photo.JPG	accepted		Public domain		Joel Brodsky; Distributed by Elektra Records		Joel Brodsky; Distributed by Elektra Records / Wikimedia Commons, Public domain	1526	1132	image/jpeg	2026-12-11
+Q523184	person	The Flaming Lips		people	composer	Flaming_Lips_smog_Coyne_Scurlock.jpg	accepted		CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	Flickr user Mrmatt		Flickr user Mrmatt / Wikimedia Commons, CC BY-SA 2.0	1632	1224	image/jpeg	2026-12-11
+Q2411477	person	The Four Preps		people	composer	The_Four_Preps_1959.jpg	accepted		Public domain		Columbia Pictures		Columbia Pictures / Wikimedia Commons, Public domain	450	629	image/jpeg	2026-12-11
+Q16223599	person	The Haxan Cloak		people	composer	The_Haxan_Cloak_live_at_2014_Pitchfork_Music_Festival.jpg	accepted		CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	swimfinfan from Chicago		swimfinfan from Chicago / Wikimedia Commons, CC BY-SA 2.0	3984	3534	image/jpeg	2026-12-11
+Q2411985	person	The Holmes Brothers		people	composer	The_Holmes_Brothers.jpg	accepted		CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	"Kurt ""Doc"" Huot"		"Kurt ""Doc"" Huot / Wikimedia Commons, CC BY-SA 2.0"	2464	1648	image/jpeg	2026-12-11
+Q634158	person	The Hoosiers		people	composer	Hoosiers.jpg	accepted		CC BY 3.0	http://www.gnu.org/copyleft/fdl.html	Stephenmcleod		Stephenmcleod / Wikimedia Commons, CC BY 3.0	800	533	image/jpeg	2026-12-11
+Q1257490	person	The Hooters		people	composer	The_Hooters.jpg	accepted		CC BY-SA 2.0 de	https://creativecommons.org/licenses/by-sa/2.0/de/deed.en	The original uploader was Reckmann at German Wikipedia .		The original uploader was Reckmann at German Wikipedia . / Wikimedia Commons, CC BY-SA 2.0 de	900	785	image/jpeg	2026-12-11
+Q580823	person	The Impressions		people	composer	The_Impressions,_1964.png	accepted		Public domain		Unknown author Unknown author		Unknown author Unknown author / Wikimedia Commons, Public domain	268	282	image/png	2026-12-11
+Q188713	person	The Kinks		people	composer	Fanclub_-_The_Kinks_2.png	accepted		CC BY-SA 3.0 nl	https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en	VARA . Photographer: W. Veenman		VARA . Photographer: W. Veenman / Wikimedia Commons, CC BY-SA 3.0 nl	500	502	image/png	2026-12-11
+Q188713	person	The Kinks		people	composer	Helmfrid-sofa4_Touched.JPG	accepted		Public domain		Unknown photographer		Unknown photographer / Wikimedia Commons, Public domain	458	464	image/jpeg	2026-12-11
+Q1053608	person	The Lovin' Spoonful		people	composer	Lovin_Spoonful_1965.jpg	accepted		Public domain		Kama Sutra Records		Kama Sutra Records / Wikimedia Commons, Public domain	373	543	image/jpeg	2026-12-11
+Q2395213	person	The Low Anthem		people	composer	Low_Anthem_-_28273436875.jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	Paul Hudson		Paul Hudson / Wikimedia Commons, CC BY 2.0	1920	1282	image/jpeg	2026-12-11
+Q1514460	person	The Maine		people	composer	The_Maine_-_7271196316.jpg	accepted		CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	karina3094		karina3094 / Wikimedia Commons, CC BY-SA 2.0	3648	2736	image/jpeg	2026-12-11
+Q211965	person	The Moody Blues		people	composer	The_Moody_Blues_923-9509.jpg	accepted		CC0	http://creativecommons.org/publicdomain/zero/1.0/deed.en	Nationaal Archief, Den Haag, Rijksfotoarchief: Fotocollectie Algemeen Nederlands Fotopersbureau (ANEFO), 1945-1989 - negatiefstroken zwart/wit, nummer toegang 2.24.01.05, bestanddeelnummer 923-9509		Nationaal Archief, Den Haag, Rijksfotoarchief: Fotocollectie Algemeen Nederlands Fotopersbureau (ANEFO), 1945-1989 - negatiefstroken zwart/wit, nummer toegang 2 / Wikimedia Commons, CC0	3650	2399	image/jpeg	2026-12-11
+Q1287909	person	The Morning After Girls		people	composer	The_Morning_After_Girls.jpg	accepted		CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	https://www.flickr.com/photos/mrmatt/		https://www.flickr.com/photos/mrmatt/ / Wikimedia Commons, CC BY-SA 2.0	768	1024	image/jpeg	2026-12-11
+Q1142566	person	The National		people	composer	The_National_at_Brooklyn_Academy_of_Music.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Kenny Chung		Kenny Chung / Wikimedia Commons, CC BY-SA 3.0	768	576	image/jpeg	2026-12-11
+Q7754679	person	The Octopus Project		people	composer	The_Octopus_Project_Campfire_Photo.jpg	accepted		CC BY-SA 3.0	http://www.gnu.org/copyleft/fdl.html	Winkwinketc		Winkwinketc / Wikimedia Commons, CC BY-SA 3.0	375	265	image/jpeg	2026-12-11
+Q178095	person	The Police		people	composer	"The_Police_""Reggatta_de_Blanc""_(1979_A&M_publicity_photo).jpg"	rejected	flagged on Commons: no permission	Public domain		Distributed by A&M Records			1536	1024	image/jpeg	2026-12-11
+Q947955	person	The Residents		people	composer	Residents_2013.jpg	accepted		CC BY-SA 2.0 de	https://creativecommons.org/licenses/by-sa/2.0/de/deed.en	Own work		Own work / Wikimedia Commons, CC BY-SA 2.0 de	4000	3000	image/jpeg	2026-12-11
+Q1273740	person	The Reverend Horton Heat		people	composer	Reverend_Horton_Heat.JPG	accepted		CC BY 3.0	https://creativecommons.org/licenses/by/3.0	Gripweed		Gripweed / Wikimedia Commons, CC BY 3.0	2048	1536	image/jpeg	2026-12-11
+Q7761448	person	The Rondo Brothers		people	composer	Rondo_Brothers_Band_Shot.jpeg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Carmelo Sala		Carmelo Sala / Wikimedia Commons, CC BY-SA 3.0	2232	3968	image/jpeg	2026-12-11
+Q1052139	person	The Roots		people	composer	The_Roots_2007.jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	Aaron Matthews from Thornhill, Canada.		Aaron Matthews from Thornhill, Canada. / Wikimedia Commons, CC BY 2.0	1024	768	image/jpeg	2026-12-11
+Q218837	person	The Supremes		people	composer	The_Supremes_1966.JPG	accepted		Public domain		CBS Television		CBS Television / Wikimedia Commons, Public domain	684	820	image/jpeg	2026-12-11
+Q103550	person	The Velvet Underground		people	composer	Velvet_Underground_1968_by_Billy_Name.png	accepted		Public domain		Name, Billy		Name, Billy / Wikimedia Commons, Public domain	546	820	image/png	2026-12-11
+Q24911667	person	The Wellspring		people	composer	The_Wellspring.jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	Justin Higuchi		Justin Higuchi / Wikimedia Commons, CC BY 2.0	2000	2380	image/jpeg	2026-12-11
+Q93346	person	The Who		people	composer	The_Who_2007_-2-.JPG	accepted		CC BY-SA 3.0	http://www.gnu.org/copyleft/fdl.html	Joep Vullings ( see dutch userpage )		Joep Vullings ( see dutch userpage ) / Wikimedia Commons, CC BY-SA 3.0	1516	852	image/jpeg	2026-12-11
+Q93346	person	The Who		people	composer	Who_-_1975.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Jim Summaria		Jim Summaria / Wikimedia Commons, CC BY-SA 3.0	2472	1712	image/jpeg	2026-12-11
+Q7781455	person	Theo Green		people	composer	Film_Composer_Theo_Green.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Paraculo		Paraculo / Wikimedia Commons, CC BY-SA 4.0	1024	530	image/jpeg	2026-12-11
+Q420880	person	They Might Be Giants		people	composer	They_Might_Be_Giants_in_Asheville,_2025.jpg	accepted		CC0	http://creativecommons.org/publicdomain/zero/1.0/deed.en	CharlesMichael2002		CharlesMichael2002 / Wikimedia Commons, CC0	3527	2252	image/jpeg	2026-12-11
+Q776864	person	This Will Destroy You		people	composer	Thiswilldestroyyoufunfunfun2009.jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	https://www.flickr.com/photos/goincase/		https://www.flickr.com/photos/goincase/ / Wikimedia Commons, CC BY 2.0	4000	3000	image/jpeg	2026-12-11
+Q188668	person	Thom Yorke		people	composer	AllPointsEastAug2022_(327_of_385)_(52327062411)_(cropped)_(cropped).jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	Raph_PH		Raph_PH / Wikimedia Commons, CC BY 2.0	2700	2880	image/jpeg	2026-12-11
+Q439572	person	Thomas Adès		people	composer	Orchestree_de_L´opéra_National_de_Paris011_(54749668116).jpg	accepted		CC BY 4.0	https://creativecommons.org/licenses/by/4.0	Quincena Musical		Quincena Musical / Wikimedia Commons, CC BY 4.0	5646	3656	image/jpeg	2026-12-11
+Q309709	person	Thomas Arne		people	composer	Thomas_Augustine_Arne.jpg	accepted		Public domain	https://creativecommons.org/publicdomain/mark/1.0/	.mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;color:inherit}.mw-parser-output .commons-creator-table>tbody>tr{vertical-align:top}.mw-parser-output .commons-creator-table>tbody>tr>th{background-color:var(--background-color-neutr		.mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;color:inherit}.mw-parser-output .commons- / Wikimedia Commons, Public domain	997	1536	image/jpeg	2026-12-11
+Q2071956	person	Thomas Bergersen		people	composer	Thomas_Bergersen_Profile_Pic.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Thomas Bergersen		Thomas Bergersen / Wikimedia Commons, CC BY-SA 4.0	490	320	image/jpeg	2026-12-11
+Q553790	person	Thomas Dolby		people	composer	Thomas_Dolby,_2006.jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0			Unknown author / Wikimedia Commons, CC BY 2.0	2145	1732	image/jpeg	2026-12-11
+Q113667975	person	Thomas Foguenne		people	composer	Thomas_Foguenne.jpg	accepted		CC0	http://creativecommons.org/publicdomain/zero/1.0/deed.en	Chiang Jochen		Chiang Jochen / Wikimedia Commons, CC0	960	1280	image/jpeg	2026-12-11
+Q319996	person	Thomas Newman		people	composer	Thomas_Newman.jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	Simon Fernandez at https://www.flickr.com/people/40550965@N05		Simon Fernandez at https://www.flickr.com/people/40550965@N05 / Wikimedia Commons, CC BY 2.0	384	576	image/jpeg	2026-12-11
+Q7792787	person	Thomas Nöla		people	composer	Thomas_Nöla_in_Vermont,_2021.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Brunohelden		Brunohelden / Wikimedia Commons, CC BY-SA 4.0	1432	2000	image/jpeg	2026-12-11
+Q7794011	person	Thomas Sleeper		people	composer	ThomasSleeper.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Tsleeper		Tsleeper / Wikimedia Commons, CC BY-SA 3.0	557	720	image/jpeg	2026-12-11
+Q505677	person	Thurston Moore		people	composer	Thurston_Moore_Kongsberg_Jazzfestival_2024_(002828).jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Tore Sætre		Tore Sætre / Wikimedia Commons, CC BY-SA 4.0	3814	5721	image/jpeg	2026-12-11
+Q4415411	person	Tibor Szemző		people	composer	Szemző_Tibor.jpg	accepted		CC BY 4.0	https://creativecommons.org/licenses/by/4.0	.mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;color:inherit}.mw-parser-output .commons-creator-table>tbody>tr{vertical-align:top}.mw-parser-output .commons-creator-table>tbody>tr>th{background-color:var(--background-color-neutr		.mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;color:inherit}.mw-parser-output .commons- / Wikimedia Commons, CC BY 4.0	960	638	image/jpeg	2026-12-11
+Q3068648	person	Tim Hecker		people	composer	Tim_Hecker_-_A-Visions_4_(4690826583).jpg	accepted		CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	basic_sounds		basic_sounds / Wikimedia Commons, CC BY-SA 2.0	1600	1200	image/jpeg	2026-12-11
+Q9087686	person	Tim Kasher		people	composer	The_Good_Life.jpg	accepted		CC BY-SA 3.0	http://www.gnu.org/copyleft/fdl.html	Anders Jensen-Urstad		Anders Jensen-Urstad / Wikimedia Commons, CC BY-SA 3.0	800	600	image/jpeg	2026-12-11
+Q7803763	person	Tim Kelly		people	composer	TimothyPatrickKelly_1990-04.jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	IN2ALLMUSIC		IN2ALLMUSIC / Wikimedia Commons, CC BY 2.0	889	1142	image/jpeg	2026-12-11
+Q23527	person	Tim Minchin		people	composer	Reason_Rally_DC_2012_(6871712316)_(cropped).jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	S Pakhrin from DC, USA		S Pakhrin from DC, USA / Wikimedia Commons, CC BY 2.0	981	1729	image/jpeg	2026-12-11
+Q298295	person	Tim Rice		people	composer+lyricist	Tim_Rice,_1_December_2020.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Thecharmschool		Thecharmschool / Wikimedia Commons, CC BY-SA 4.0	960	1280	image/jpeg	2026-12-11
+Q7804209	person	Tim Rutili		people	composer	Timrutili2.jpg	accepted		Public domain		Anitrak		Anitrak / Wikimedia Commons, Public domain	448	299	image/jpeg	2026-12-11
+Q4111558	person	Tim Wynn		people	composer	TimWynn2009.jpg	accepted		CC0	http://creativecommons.org/publicdomain/zero/1.0/deed.en	Gamemusicfan1983		Gamemusicfan1983 / Wikimedia Commons, CC0	2249	2592	image/jpeg	2026-12-11
+Q353897	person	Timothy Truman		people	composer	Timothytruman.jpg	accepted		CC0	http://creativecommons.org/publicdomain/zero/1.0/deed.en	PKDASD at English Wikipedia		PKDASD at English Wikipedia / Wikimedia Commons, CC0	305	391	image/jpeg	2026-12-11
+Q7807612	person	Timothy Williams		people	composer	Timothy_Williams_Composer_Headshot1.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Labeachhouse		Labeachhouse / Wikimedia Commons, CC BY-SA 4.0	2008	3008	image/jpeg	2026-12-11
+Q131814	person	Tina Turner		people	composer	Tina_Turner_Breaks_All_the_Rules.png	accepted		Public domain		HBO		HBO / Wikimedia Commons, Public domain	1338	2033	image/png	2026-12-11
+Q438635	person	Tina Weymouth		people	composer	Tina_Weymouth,_1977.jpg	accepted		CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	Michael Markos - michaelmarkos11@gmail.com		Michael Markos - michaelmarkos11@gmail.com / Wikimedia Commons, CC BY-SA 2.0	533	800	image/jpeg	2026-12-11
+Q1320323	person	Tindersticks		people	composer	Tindersticks_-Royal_Festival_Hall_-3_May_2008.jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	Ella Mullins		Ella Mullins / Wikimedia Commons, CC BY 2.0	2272	1704	image/jpeg	2026-12-11
+Q331461	person	Tito Larriva		people	composer	Tito_Larriva.jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	crazyjaneski from Prague, Czech Republic		crazyjaneski from Prague, Czech Republic / Wikimedia Commons, CC BY 2.0	649	486	image/jpeg	2026-12-11
+Q2335168	person	TNT		people	composer	TNT_Norway.jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	gcardinal		gcardinal / Wikimedia Commons, CC BY 2.0	3168	2108	image/jpeg	2026-12-11
+Q450728	person	Tobe Hooper		people	composer	Cannes_2014_Texas_Chain_Saw_Massacre_3.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Dark Attsios		Dark Attsios / Wikimedia Commons, CC BY-SA 3.0	624	891	image/jpeg	2026-12-11
+Q559819	person	Toby Keith		people	composer	Toby_Keith_DA-SD-07-31207_(cropped).jpg	accepted		Public domain	https://creativecommons.org/publicdomain/mark/1.0/	SPC Laura M. Bigenho, USA		SPC Laura M. Bigenho, USA / Wikimedia Commons, Public domain	719	958	image/jpeg	2026-12-11
+Q7812278	person	Todd Boekelheide		people	composer	Todd3_lighter.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Jennifer Bradwell		Jennifer Bradwell / Wikimedia Commons, CC BY-SA 3.0	1944	1944	image/jpeg	2026-12-11
+Q2438419	person	Todd Cochran		people	composer	Todd_Cochran_-_pianist,_composer.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Truuthmadas		Truuthmadas / Wikimedia Commons, CC BY-SA 4.0	7310	5304	image/jpeg	2026-12-11
+Q364875	person	Todd Rundgren		people	composer	ToddRundgren.png	accepted		Public domain		No machine-readable author provided. CommonsHelper2 Bot assumed (based on copyright claims).		No machine-readable author provided. CommonsHelper2 Bot assumed (based on copyright claims). / Wikimedia Commons, Public domain	962	1268	image/png	2026-12-11
+Q2438517	person	Todd Verow		people	composer	Todd_Verow.jpg	accepted		CC0	http://creativecommons.org/publicdomain/zero/1.0/deed.en	ScottyMother		ScottyMother / Wikimedia Commons, CC0	740	800	image/jpeg	2026-12-11
+Q7812828	person	Todor Kobakov		people	composer	Todor_Kobakov_and_Michael_Peter_Olsen_at_the_2015_Slaight_Music_Residency_Showcase.jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	Canadian Film Centre		Canadian Film Centre / Wikimedia Commons, CC BY 2.0	3000	2100	image/jpeg	2026-12-11
+Q7814834	person	Tom Bailey		people	composer	Thompson-twins-tom2.jpg	accepted		CC BY-SA 3.0	http://www.gnu.org/copyleft/fdl.html	Andwhatsnext at English Wikipedia		Andwhatsnext at English Wikipedia / Wikimedia Commons, CC BY-SA 3.0	300	300	image/jpeg	2026-12-11
+Q930038	person	Tom Dumont		people	composer	TomDumont.jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	Catherine Dugas		Catherine Dugas / Wikimedia Commons, CC BY 2.0	408	468	image/jpeg	2026-12-11
+Q7815985	person	Tom Graeff		people	composer	Tom_Graeff_-_Teenagers_from_Outer_Space.png	accepted		Public domain		Tom Graeff		Tom Graeff / Wikimedia Commons, Public domain	862	1025	image/png	2026-12-11
+Q3992489	person	Tom Judson		people	composer	Tom_Judson_cropped.jpg	accepted		CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	Danny Casillas		Danny Casillas / Wikimedia Commons, CC BY-SA 2.0	1006	1461	image/jpeg	2026-12-11
+Q7816543	person	Tom Lavin		people	composer	Tom_Lavin.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	PublicPhoto		PublicPhoto / Wikimedia Commons, CC BY-SA 3.0	568	702	image/jpeg	2026-12-11
+Q7816676	person	Tom MacRae		people	composer	Tom_MacRae_(cropped).jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	Lindsay Adams-Riley		Lindsay Adams-Riley / Wikimedia Commons, CC BY 2.0	1258	1742	image/jpeg	2026-12-11
+Q2439888	person	Tom McIntosh		people	composer	Tom_McIntosh.jpg	accepted		Public domain		Photo by Tom Pich		Photo by Tom Pich / Wikimedia Commons, Public domain	275	318	image/jpeg	2026-12-11
+Q1339951	person	Tom Noonan		people	composer	10.17.09TomNoonanByLuigiNovi.jpg	accepted		CC BY 3.0	https://creativecommons.org/licenses/by/3.0	Nightscream		Nightscream / Wikimedia Commons, CC BY 3.0	1117	1085	image/jpeg	2026-12-11
+Q2117272	person	Tom Petty and the Heartbreakers		people	composer	Tompetty_indy.jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	The original uploader was Mudcrutch at English Wikipedia .		The original uploader was Mudcrutch at English Wikipedia . / Wikimedia Commons, CC BY 2.0	1024	680	image/jpeg	2026-12-11
+Q7817239	person	Tom Pierson		people	composer	TomPierson.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Furahiya		Furahiya / Wikimedia Commons, CC BY-SA 3.0	235	162	image/jpeg	2026-12-11
+Q7817423	person	Tom Rothrock		people	composer	TomRothrock)FuzzyLand_Spring_2012.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Sunbeam1975		Sunbeam1975 / Wikimedia Commons, CC BY-SA 3.0	493	476	image/jpeg	2026-12-11
+Q1345526	person	Tom Russell		people	composer	Tomrussell1.jpg	accepted		CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	Dan Tappan		Dan Tappan / Wikimedia Commons, CC BY-SA 2.0	960	1280	image/jpeg	2026-12-11
+Q1651279	person	Tom Scott		people	composer	Tom_Scott.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Phatang		Phatang / Wikimedia Commons, CC BY-SA 3.0	800	600	image/jpeg	2026-12-11
+Q320824	person	Tom T. Hall		people	composer	Tom_T._Hall.png	accepted		Public domain		Mercury Records		Mercury Records / Wikimedia Commons, Public domain	595	822	image/png	2026-12-11
+Q57231	person	Tom Tykwer		people	composer	MKr350743_Tom_Tykwer_(NRW-Empfang,_Berlinale_2024).jpg	rejected	flagged on Commons: copyright violation	CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Martin Kraft			2773	4159	image/jpeg	2026-12-11
+Q285312	person	Tom Verlaine		people	composer	Tom_Verlaine_2014.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Bene Riobó		Bene Riobó / Wikimedia Commons, CC BY-SA 3.0	630	866	image/jpeg	2026-12-11
+Q184805	person	Tom Waits		people	composer	Tom_Waits_(1974–75_Asylum_publicity_photo_-_headshot).jpg	accepted		Public domain		English: Published by Asylum Records. Photographer uncredited and unknown.		English: Published by Asylum Records. Photographer uncredited and unknown. / Wikimedia Commons, Public domain	857	995	image/jpeg	2026-12-11
+Q184805	person	Tom Waits		people	composer	Tom_Waits_(1974–75_Asylum_publicity_photo_-_with_cigarette).jpg	accepted		Public domain		English: Published by Asylum Records. Photographer uncredited and unknown.		English: Published by Asylum Records. Photographer uncredited and unknown. / Wikimedia Commons, Public domain	1600	1984	image/jpeg	2026-12-11
+Q16196408	person	Tommy Coster		people	composer	Tommy_Coster.JPG	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Richardinya		Richardinya / Wikimedia Commons, CC BY-SA 3.0	928	851	image/jpeg	2026-12-11
+Q310298	person	Tommy Emmanuel		people	composer	2024-09-18_Concert_of_Tommy_Emmanuel_and_Mike_Dawes_at_UdK_Berlin_Konzertsaal_(Martin_Rulsch)_096.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Martin Rulsch , Wikimedia Commons		Martin Rulsch , Wikimedia Commons / Wikimedia Commons, CC BY-SA 4.0	3201	4408	image/jpeg	2026-12-11
+Q310298	person	Tommy Emmanuel		people	composer	2024-09-18_Concert_of_Tommy_Emmanuel_and_Mike_Dawes_at_UdK_Berlin_Konzertsaal_(Martin_Rulsch)_169.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Martin Rulsch , Wikimedia Commons		Martin Rulsch , Wikimedia Commons / Wikimedia Commons, CC BY-SA 4.0	4419	3380	image/jpeg	2026-12-11
+Q7819626	person	Tommy Leonetti		people	composer	Tommy_Leonetti.jpg	accepted		Public domain		William Morris Agency (management)		William Morris Agency (management) / Wikimedia Commons, Public domain	431	518	image/jpeg	2026-12-11
+Q675885	person	Tommy Vig		people	composer	Tommy_Vig_Profile_1.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Tommy Vig		Tommy Vig / Wikimedia Commons, CC BY-SA 3.0	214	280	image/jpeg	2026-12-11
+Q4077119	person	Tonino Antoine Baliardo		people	composer	Tonino_Baliardo.JPG	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	.mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;color:inherit}.mw-parser-output .commons-creator-table>tbody>tr{vertical-align:top}.mw-parser-output .commons-creator-table>tbody>tr>th{background-color:var(--background-color-neutr		.mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;color:inherit}.mw-parser-output .commons- / Wikimedia Commons, CC BY-SA 3.0	3648	2736	image/jpeg	2026-12-11
+Q2143473	person	Tony Ashton		people	composer	TONY2.jpg	accepted		CC BY-SA 3.0	http://www.gnu.org/copyleft/fdl.html	Menerbes		Menerbes / Wikimedia Commons, CC BY-SA 3.0	568	848	image/jpeg	2026-12-11
+Q321332	person	Tony Banks		people	composer	Banks.jpg	accepted		Public domain		James Collins		James Collins / Wikimedia Commons, Public domain	1524	1319	image/jpeg	2026-12-11
+Q16186150	person	Tony Berg		people	composer	Tony_Berg.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Uclastudy1995		Uclastudy1995 / Wikimedia Commons, CC BY-SA 4.0	2120	2826	image/jpeg	2026-12-11
+Q481477	person	Tony Conrad		people	composer	Tony_Conrad_3_-_DMS35th.jpg	accepted		Public domain		Dave Pape		Dave Pape / Wikimedia Commons, Public domain	2221	2592	image/jpeg	2026-12-11
+Q368435	person	Tony Hatch		people	composer	TonyHatch2013.jpg	accepted		CC BY-SA 3.0	http://www.gnu.org/copyleft/fdl.html	Londonclanger		Londonclanger / Wikimedia Commons, CC BY-SA 3.0	587	725	image/jpeg	2026-12-11
+Q2080305	person	Tony Kanal		people	composer	TonyKanal.jpg	accepted		CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	Troy McClure from San Francisco, California, United States		Troy McClure from San Francisco, California, United States / Wikimedia Commons, CC BY-SA 2.0	295	441	image/jpeg	2026-12-11
+Q3993289	person	Tony Moran		people	composer	TonyMoran3.WP07.BeachParty.SBM.FL.04ma07.jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	.mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;color:inherit}.mw-parser-output .commons-creator-table>tbody>tr{vertical-align:top}.mw-parser-output .commons-creator-table>tbody>tr>th{background-color:var(--background-color-neutr		.mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;color:inherit}.mw-parser-output .commons- / Wikimedia Commons, CC BY 2.0	3456	2304	image/jpeg	2026-12-11
+Q3531835	person	Tony Mottola		people	composer	Tony_Mottola_scoring_the_television_series_Danger_1954.jpg	accepted		Public domain		TV Guide		TV Guide / Wikimedia Commons, Public domain	753	1178	image/jpeg	2026-12-11
+Q28140054	person	Tony Olmos		people	composer	Tony_Olmos_at_Oceanside_International_Film_Festival_2024_(cropped).jpg	accepted		CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	Daniel N. Butler		Daniel N. Butler / Wikimedia Commons, CC BY-SA 2.0	530	699	image/jpeg	2026-12-11
+Q2731153	person	Tony Pastor		people	composer	Tony-Pastor-01.JPG	accepted		Public domain	https://creativecommons.org/publicdomain/mark/1.0/	Sarony		Sarony / Wikimedia Commons, Public domain	394	433	image/jpeg	2026-12-11
+Q7825754	person	Tori Kelly		people	composer	Tori_Kelly_@_The_Roxy_09_26_2023_(53416546074)_(cropped).jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	Justin Higuchi		Justin Higuchi / Wikimedia Commons, CC BY 2.0	1081	1472	image/jpeg	2026-12-11
+Q7825754	person	Tori Kelly		people	composer	Tori_Kelly_at_NAMM_1_24_2014_-11_(12231477865)_(cropped).jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	Justin Higuchi from Los Angeles, CA, USA		Justin Higuchi from Los Angeles, CA, USA / Wikimedia Commons, CC BY 2.0	831	1061	image/jpeg	2026-12-11
+Q1412030	person	Tortoise		people	composer	TortoiseChicago2008.jpg	accepted		CC BY 3.0	https://creativecommons.org/licenses/by/3.0	Wasted Time R ( talk )		Wasted Time R ( talk ) / Wikimedia Commons, CC BY 3.0	2257	1046	image/jpeg	2026-12-11
+Q7827614	person	Toshi Sabri		people	composer	Toshi_Sabri.jpg	accepted		CC BY 3.0	https://creativecommons.org/licenses/by/3.0	Bollywood Hungama		Bollywood Hungama / Wikimedia Commons, CC BY 3.0	453	364	image/jpeg	2026-12-11
+Q520111	person	Toshiro Mayuzumi		people	composer	Mayuzmi-Toshiro-1.jpg	accepted		Public domain		産業経済新聞社（Sankei Shinbun Co., Ltd.）		産業経済新聞社（Sankei Shinbun Co., Ltd.） / Wikimedia Commons, Public domain	2361	2932	image/jpeg	2026-12-11
+Q207472	person	Toto		people	composer	TOTO_live_2010_in_Copenhagen_in_KB_Hallen.JPG	accepted		CC BY-SA 3.0	http://www.gnu.org/copyleft/fdl.html	Maltesen		Maltesen / Wikimedia Commons, CC BY-SA 3.0	2272	1704	image/jpeg	2026-12-11
+Q7831960	person	Trade Martin		people	composer	Trade_Martin.png	accepted		Public domain		RCA Victor		RCA Victor / Wikimedia Commons, Public domain	738	1050	image/png	2026-12-11
+Q13605596	person	Travis Scott		people	composer	TravisScott-byPhilipRomano.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	PhilipRomano		PhilipRomano / Wikimedia Commons, CC BY-SA 4.0	4024	6048	image/jpeg	2026-12-11
+Q282722	person	Trent Reznor		people	composer+singer	Trent-Reznor_2009.jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	Mykal Burns!		Mykal Burns! / Wikimedia Commons, CC BY 2.0	684	1048	image/jpeg	2026-12-11
+Q282722	person	Trent Reznor		people	composer+singer	Trent_Reznor-FEB2008_(cropped,_but_higher_quality)_(2).jpg	accepted		CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	Rob Sheridan		Rob Sheridan / Wikimedia Commons, CC BY-SA 2.0	620	905	image/jpeg	2026-12-11
+Q282722	person	Trent Reznor		people	composer+singer	Trent_Reznor_Lollapalooza_1991.jpg	accepted		CC BY-SA 3.0	http://www.gnu.org/copyleft/fdl.html	Rik Goldman		Rik Goldman / Wikimedia Commons, CC BY-SA 3.0	414	500	image/jpeg	2026-12-11
+Q16150300	person	Trevor Anderson		people	composer	Trevor_Anderson_photo_credit_Lyle_Bell.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Meridian Artists Inc.		Meridian Artists Inc. / Wikimedia Commons, CC BY-SA 4.0	1579	1920	image/jpeg	2026-12-11
+Q313092	person	Trevor Horn		people	composer	Trevor_Horn_(cropped2).jpg	accepted		Public domain		Bernard Gotfryd		Bernard Gotfryd / Wikimedia Commons, Public domain	1548	2141	image/jpeg	2026-12-11
+Q269244	person	Trevor Jones		people	composer	Mosma_2025_-_Trevor_Jones-2.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Pedro J Pacheco		Pedro J Pacheco / Wikimedia Commons, CC BY-SA 4.0	4000	6000	image/jpeg	2026-12-11
+Q364881	person	Trevor Rabin		people	composer	Trevor_Rabin_2018_(cropped).jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Sven Mandel		Sven Mandel / Wikimedia Commons, CC BY-SA 4.0	1602	2299	image/jpeg	2026-12-11
+Q44414	person	Trey Parker		people	composer	Trey_Parker_by_Gage_Skidmore.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Gage Skidmore		Gage Skidmore / Wikimedia Commons, CC BY-SA 3.0	1359	2153	image/jpeg	2026-12-11
+Q2415122	person	Tunde Adebimpe		people	composer	TV_on_the_Radio_live_20040913.jpg	accepted		CC BY-SA 3.0	http://www.gnu.org/copyleft/fdl.html			Unknown author / Wikimedia Commons, CC BY-SA 3.0	1600	2400	image/jpeg	2026-12-11
+Q7852880	person	Tunde Jegede		people	composer	Tunde_Jegede.jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	Richard Kaby		Richard Kaby / Wikimedia Commons, CC BY 2.0	2048	1370	image/jpeg	2026-12-11
+Q2120656	person	Tune-Yards		people	composer	Tune_Yards_performing_at_Café_de_la_Danse_in_Paris_in_2011.jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	fjludo		fjludo / Wikimedia Commons, CC BY 2.0	1000	1000	image/jpeg	2026-12-11
+Q10385468	person	Tuomas Wäinölä		people	composer	Guitarrist_Tuomas_Wäinölä_performing.JPG	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Mari Lehmonen		Mari Lehmonen / Wikimedia Commons, CC BY-SA 4.0	640	960	image/jpeg	2026-12-11
+Q6107	person	Tupac Shakur		people	composer	Tupac_Shakur_driver's_license_photo_(1996)_(cropped).png	accepted		Public domain		State of California DMV		State of California DMV / Wikimedia Commons, Public domain	213	285	image/png	2026-12-11
+Q2354373	person	Ty Segall		people	composer	Ty_Segall_at_Bumbershoot_Festival_2012.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	FranzForever		FranzForever / Wikimedia Commons, CC BY-SA 3.0	1860	1944	image/jpeg	2026-12-11
+Q1345338	person	Tyler Bates		people	composer	Tyler_Bates_SDCC_2014.jpg	accepted		CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	Neon Tommy		Neon Tommy / Wikimedia Commons, CC BY-SA 2.0	617	870	image/jpeg	2026-12-11
+Q529629	person	Tyler Hilton		people	composer	Tyler-Hilton_100625_photoby_Adam-Bielawski.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Photobra Adam Bielawski		Photobra Adam Bielawski / Wikimedia Commons, CC BY-SA 3.0	600	900	image/jpeg	2026-12-11
+Q686301	person	Tyler Perry		people	composer	TylerPerry-byPhilipRomano.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	PhilipRomanoPhoto		PhilipRomanoPhoto / Wikimedia Commons, CC BY-SA 4.0	4024	6048	image/jpeg	2026-12-11
+Q311232	person	Tyrese Gibson		people	composer	TyreseGibsonDec08.jpg	accepted		CC BY 3.0	https://creativecommons.org/licenses/by/3.0	Brian Raimondi at https://www.flickr.com/photos/braimondi/		Brian Raimondi at https://www.flickr.com/photos/braimondi/ / Wikimedia Commons, CC BY 3.0	239	336	image/jpeg	2026-12-11
+Q155467	person	Tōru Takemitsu		people	composer	Toru_Takemitsu_Shinchosha_1961-7.jpg	accepted		Public domain		株式会社 新潮社 ( Shinchosha Publishing Co, Ltd.)		株式会社 新潮社 ( Shinchosha Publishing Co, Ltd.) / Wikimedia Commons, Public domain	1123	1537	image/jpeg	2026-12-11
+Q396	person	U2		people	composer	U2_on_Joshua_Tree_Tour_2017_Brussels_8-1-17.jpg	accepted		CC BY 4.0	https://creativecommons.org/licenses/by/4.0	Remy		Remy / Wikimedia Commons, CC BY 4.0	3977	2090	image/jpeg	2026-12-11
+Q694768	person	Ulrich Schnauss		people	composer	Tangerine_Dream_-_Elbphilharmonie_Hamburg_2018_35_(cropped).jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Frank Schwichtenberg		Frank Schwichtenberg / Wikimedia Commons, CC BY-SA 4.0	994	1505	image/jpeg	2026-12-11
+Q7903310	person	Uttam Singh		people	composer	Uttam_Singh.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Uttambhagaur		Uttambhagaur / Wikimedia Commons, CC BY-SA 4.0	640	640	image/jpeg	2026-12-11
+Q317397	person	Uzeyir Hajibeyov		people	composer	Üzeyir_Hacıbəyov_(1946).jpg	accepted		Public domain		.mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;color:inherit}.mw-parser-output .commons-creator-table>tbody>tr{vertical-align:top}.mw-parser-output .commons-creator-table>tbody>tr>th{background-color:var(--background-color-neutr		.mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;color:inherit}.mw-parser-output .commons- / Wikimedia Commons, Public domain	541	765	image/jpeg	2026-12-11
+Q7906028	person	V. Dakshinamoorthy		people	composer	V._Dakshinamoorthy.jpg	accepted		CC BY 3.0	http://www.gnu.org/copyleft/fdl.html	Vaikoovery		Vaikoovery / Wikimedia Commons, CC BY 3.0	3688	2800	image/jpeg	2026-12-11
+Q32394	person	Valgeir Sigurðsson		people	composer	Valgeir_Sigurðsson_-_PopTech_2012_-_Reykjavik_Iceland_(cropped).jpg	accepted		CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	Emily Qualey		Emily Qualey / Wikimedia Commons, CC BY-SA 2.0	1350	2534	image/jpeg	2026-12-11
 Q2509755	person	Van Alexander		people	composer	Van-Alexander_2013-11-16.jpg	unchecked										
-Q2509755	person	Van Alexander		people	composer	Van_Alexander.jpg	unchecked										
-Q6969392	person	Van Cleave		people	composer	Nathan_Van_Cleave_(1910-1970).jpg	unchecked										
-Q339031	person	Van Dyke Parks		people	composer	Van_Dyke_Parks_1967.png	unchecked										
-Q153172	person	Vangelis		people	composer	Vangelis,_26_July_2012.jpg	unchecked										
-Q3494314	person	Vasundhara Das		people	composer	Vasundhara_das.jpg	unchecked										
-Q519693	person	Vernon Duke		people	composer	Vernon_Duke.jpg	unchecked										
-Q587628	person	Vernon Reid		people	composer	Lozlivingcolour-2016-05-31-04h35m58s185.png	unchecked										
-Q7932143	person	Vicente Gómez		people	composer	Vincente_Gomez_o.jpg	unchecked										
-Q983315	person	Vicente Sotto		people	composer	Senator_Vicente_Sotto_III_(2025)_(cropped).jpg	unchecked										
-Q7925711	person	Victor Baravalle		people	composer	Victor_Baravalle_(Rio_Rita_1929).jpg	unchecked										
-Q1275145	person	Victor Herbert		people	composer	Victor_Herbert.jpg	unchecked										
-Q19904202	person	Victor Hernández Stumpfhauser		people	composer	Sundance_Film_Festival_2024_-_Frida_-_Victor_Hernandez_Stumpfhauser-104A1723.jpg	unchecked										
-Q707999	person	Victor Schertzinger		people	composer	Victor_schertzinger.jpg	unchecked										
-Q3595530	person	Vidyasagar		people	composer	Vidyasagar_at_Anarkali_celebration.jpg	unchecked										
-Q171363	person	Viggo Mortensen		people	composer	Viggo_Mortensen_B_(2020).jpg	unchecked										
-Q3558246	person	Vijay Singh		people	composer	Shri_Vijay_Singh_addressing_a_Press_Conference_on_Master_Classes_during_the_37th_International_Film_Festival_(IFFI-2006)_at_Kala_Academy_in_Panaji,_Goa_on_November_24,_2006.jpg	unchecked										
-Q7929361	person	Viju Shah		people	composer	VijuShah.jpg	unchecked										
-Q1395417	person	Vilayat Khan		people	composer	Vilayat_Khan_2014_stampsheet_of_India_cr.jpg	unchecked										
-Q706953	person	Vince Guaraldi		people	composer	Vince_Guaraldi_Santa_Clara_1967_1_(cropped).jpg	unchecked										
-Q111291106	person	Vince Welch		people	composer	Vince_Welch_(cropped).jpg	unchecked										
-Q362353	person	Vincent Gallo		people	composer	Vincent_Gallo-1-2.jpg	unchecked										
-Q4512571	person	Vincent Koreman		people	composer	Vincent_koreman-1535707659.jpg	unchecked										
-Q3559853	person	Vincent Ségal		people	composer	JSLP2021VincentSegal.jpg	unchecked										
-Q746951	person	Vincent Youmans		people	composer	Vincent_Youmans,_1929.jpg	unchecked										
-Q170209	person	Vincenzo Bellini		people	composer	Lucchini-Bellini.jpg	unchecked										
-Q2527107	person	Vinny Golia		people	composer	Vinny_Golia_Trio_2_februari_2017_BIM_Amsterdam_-_Vinny_Golia_(51326850637).jpg	unchecked										
-Q16222120	person	Vipin Patwa		people	composer	Vipin_patwa_pic.jpg	unchecked										
-Q544485	person	Virgil Thomson		people	composer	Virgil_Thomson_by_Carl_Van_Vechten.jpg	unchecked										
-Q2742292	person	Vishal Bhardwaj		people	composer	Vishal_Bhardwaj_2010_-_still_110691_crop.jpg	unchecked										
-Q9369646	person	Vishal Dadlani		people	composer	Vishal_Dadlani_Indian_Idol_Junior_launch_(cropped).jpg	unchecked										
-Q3135937	person	Vishal–Shekhar		people	composer	Vishal_shekhar_live_hungama_concert1.jpg	unchecked										
-Q1398200	person	Vishwa Mohan Bhatt		people	composer	Pandit_Vishv_Moohan_Bhatt.jpg	unchecked										
-Q16003707	person	Vishwanathbuwa Jadhav		people	composer	Pandit_Vishwanathbuwa_B._Jadhav.jpg	unchecked										
-Q16731796	person	Vivek Maddala		people	composer	Vivek_Maddala_guitar_soundcheck_prior_to_performance.jpg	unchecked										
-Q276175	person	Vivian Kubrick		people	composer	Vivian_Kubrick1.jpg	unchecked										
-Q507940	person	Vladimir Cosma		people	composer	Vladimir_Cosma,_2007_(cropped).jpg	unchecked										
-Q12097968	person	Vladimir Gronskiy		people	composer	VPGrons;kiy-1-09-2010.jpg	unchecked										
-Q3395807	person	Voki Kostić		people	composer	МД_Војислав_Костић.jpg	unchecked										
-Q62083057	person	Víctor Reyes		people	composer	Víctor_Reyes.jpg	unchecked										
-Q352967	person	W. C. Handy		people	composer	W._C._Handy_(1941_Van_Vechten_portrait).jpg	unchecked										
-Q921216	person	W. G. Snuffy Walden		people	composer	W._G._Snuffy_Walden_06-11-2016_-7_(27688658501)_(cropped).jpg	unchecked										
-Q1344063	person	Waddy Wachtel		people	composer	Waddy_Wachtel_2009_(cropped).jpg	unchecked										
-Q19816339	person	Wade Schuman		people	composer	HazmatModine1_Stockholm20090715.jpg	unchecked										
-Q556980	person	Waldo de los Ríos		people	composer	Waldo-de-los-rios.jpg	unchecked										
-Q448781	person	Wally Badarou		people	composer	Wally_Badarou_Pop_Montreal_2016.jpg	unchecked										
-Q489643	person	Wally De Backer		people	singer	Gotye_(7751177112).jpg	unchecked										
-Q721684	person	Walter Afanasieff		people	composer	Walter_Afanasieff_and_Tamara_Gee_1_(cropped).jpg	unchecked										
-Q921204	person	Walter Becker		people	composer	Walter-Becker.jpg	unchecked										
-Q169341	person	Walter Donaldson		people	composer	Walter_Donaldson,_the_Tatler_1919.png	unchecked										
-Q2544053	person	Walter E. Johnston, III		people	composer	Gene_Johnston.png	unchecked										
-Q7965339	person	Walter Kent		people	composer	Walter_Kent_Sr_portrait_in_1936_by_De_Bellis_Studio.jpg	unchecked										
-Q2030370	person	Wang Chung		people	composer	Totally_Tubular_Festival,_Toronto_2024_(IMG_011)_(cropped).jpg	unchecked										
-Q2295871	person	War		people	composer	WarOriginalLineup_01.jpg	unchecked										
-Q383784	person	Warren Ellis		people	composer	Warren_Ellis_César_2016.jpg	unchecked										
-Q1464721	person	Warren Fitzgerald		people	composer	Warren_Fitzgerald_-_The_Vandals_2012-12-21_(cropped).JPG	unchecked										
-Q2552602	person	Watermelon Slim		people	composer	Watermelon_Slim_-_Pistoia_Blues_Festival_2008_02.jpg	unchecked										
-Q6543360	person	Wax		people	composer	2010_11_29_wax_before_an_interview_in_Los_Angeles.jpg	unchecked										
-Q251287	person	Waylon Jennings		people	composer	Waylon_Jennings_in_1976.jpg	unchecked										
-Q1339675	person	Wayne Kramer		people	composer	Wayne_Kramer_-_Fabrik_Hamburg_2018_04.jpg	unchecked										
-Q209956	person	Weezer		people	composer	Weezer_Bethlehem_2019_1.jpg	unchecked										
-Q44641	person	Wendy Carlos		people	composer	Wendy_Carlos_(Bay_Area_Reporter,_1985).jpg	unchecked										
-Q460852	person	Wendy Melvoin		people	composer	Wendy_Melvoin_in_2006_crop.jpg	unchecked										
-Q3567322	person	Werner Janssen		people	composer	Werner_Janssen_(1937).jpg	unchecked										
-Q215570	person	Werner R. Heymann		people	composer	Werner_R._Heymann.jpg	unchecked										
-Q715265	person	Wesley Willis		people	composer	Wesley_Willis_(cropped).jpg	unchecked										
-Q34389	person	Whitney Houston		people	composer	Whitney_Houston_(cropped3).JPEG	unchecked										
-Q637771	person	Wilco		people	composer	Wilco_MassMoca_AustinNelson.jpg	unchecked										
-Q17148786	person	Wild Cub		people	composer	Wild_Cub_2014.jpg	unchecked										
-Q204523	person	Wild Man Fischer		people	composer	Wild_man_fisher.jpg	unchecked										
-Q8002883	person	Will Hudson		people	composer	Oakland_vs_Michigan_08.jpg	unchecked										
-Q709464	person	Will Oldham		people	composer	Will_Oldham_2017.jpg	unchecked										
-Q19867131	person	Will Ryder		people	composer	Will_Ryder_AVN_Expo_2007.jpg	unchecked										
-Q40096	person	Will Smith		people	composer	TechCrunch_Disrupt_2019_(48834434641)_(cropped).jpg	unchecked										
-Q1348460	person	William Billings		people	composer	William_Billings_grave_memorial.jpg	unchecked										
-Q710714	person	William Bolcom		people	composer	William_Bolcom_at_Town_Hall_(cropped).jpg	unchecked										
-Q710714	person	William Bolcom		people	composer	William_bolcom_(cropped).jpg	unchecked										
-Q8009056	person	William Finn		people	composer	William_Finn.jpg	unchecked										
-Q3568658	person	William Goldstein		people	composer	Composer_William_Goldstein.jpg	unchecked										
-Q1397729	person	William Grant Still		people	composer	William_Grant_Still_by_Carl_Van_Vechten.jpg	unchecked										
-Q26558	person	William Kidd		people	composer	William_Kidd.jpg	unchecked										
-Q2621011	person	William Lava		people	composer	Composer_William_Lava_Headshot.jpg	unchecked										
-Q2579797	person	William M. Bass		people	composer	BillBass_cropped.png	unchecked										
-Q209152	person	William Penn		people	composer	William_Penn_at_22_1666.jpg	unchecked										
-Q26689608	person	William Susman		people	composer	William_Susman.jpg	unchecked										
-Q16218886	person	William Tyler		people	composer	WilliamTyler.jpg	unchecked										
-Q310939	person	William Walton		people	composer	William_Walton_(1976).jpg	unchecked										
-Q1388336	person	Willie Colón		people	composer	Willie_Colon_2017_(cropped).jpg	unchecked										
-Q204092	person	Willie Dixon		people	composer	Willie_Dixon.jpg	unchecked										
-Q206112	person	Willie Nelson		people	composer	Willie_Nelson_in_Redmond,_Washington_2008.jpg	unchecked										
-Q206112	person	Willie Nelson		people	composer	Willie_UK2K7_2.JPG	unchecked										
-Q4020211	person	Willie Nile		people	composer	Willie-Nile.jpg	unchecked										
-Q8022017	person	Willis Alan Ramsey		people	composer	Willis_Alan_Ramsey_by_Ron_Baker.jpg	unchecked										
-Q312270	person	Wilson Pickett		people	composer	Wilson_Pickett_1970s_press_photo.jpg	unchecked										
-Q526885	person	Wim Mertens		people	composer	WimMertens1990.jpg	unchecked										
-Q1349573	person	Win Butler		people	composer	WinButlerArcadeFireIreland.jpg	unchecked										
-Q622988	person	Wings		people	composer	Paul_McCartney_with_Linda_McCartney_-_Wings_-_1976.jpg	unchecked										
-Q3569394	person	Winston Sharples		people	composer	Burneyboysorchestrasepia.jpg	unchecked										
-Q319777	person	Wojciech Kilar		people	composer	Wojciech_Kilar_2.jpg	unchecked										
-Q254	person	Wolfgang Amadeus Mozart		people	composer	Wolfgang-amadeus-mozart_1.jpg	unchecked										
-Q25089	person	Woody Allen		people	composer	Woody_Allen_Cannes_2011.jpg	unchecked										
-Q55637894	person	Woody Jackson		people	composer	Woody_Jackson,_IndieCade_2012.jpg	unchecked										
-Q273076	person	Wynton Marsalis		people	composer	Wynton_Marsalis_2009_09_13.jpg	unchecked										
-Q334180	person	Xavier Cugat		people	composer	Xavier_Cugat_(Gottlieb_10661).jpg	unchecked										
-Q536198	person	Xena		people	singer	Lisa_Fischer_Cosmopolite_(213155).jpg	unchecked										
-Q98831670	person	Yair Elazar Glotman		people	composer	YEG_1323.jpg	unchecked										
-Q234716	person	Yanni		people	composer	YanniPressPhoto.jpg	unchecked										
-Q38875	person	Yasiin Bey		people	composer	Mos_Def_-_Ilosaarirock_2012.jpg	unchecked										
-Q8049939	person	Yasuaki Shimizu		people	composer	Yasuaki_Shimizu.jpg	unchecked										
-Q639301	person	Yello		people	composer	Dieter_Meier_and_Boris_Blank.jpg	unchecked										
-Q1273621	person	Yip Harburg		people	composer	Yip_Harburg_passport_photo_(1920)_(cropped).jpg	unchecked										
-Q221021	person	Yo La Tengo		people	composer	Yo_La_Tengo.jpg	unchecked										
-Q2679233	person	Yo Yo Honey Singh		people	composer	Yo_Yo_Honey_Singh_(2014)_04.jpg	unchecked										
-Q8054368	person	Yogesh Gaur		people	lyricist	Hindi_Film_Movies_Cinema_Lyricist_Yogesh_by_Camaal_Mustafa_Sikander_aka_Lens_Naayak.jpg	unchecked										
-Q117012	person	Yoko Ono		people	composer	MX_MM_YOKO_ONO_VISITANTE_DISTINGUIDA_CDMX.jpg	unchecked										
-Q311193	person	Yoshiki		people	composer	Yoshiki_Hayashi.jpg	unchecked										
-Q311193	person	Yoshiki		people	composer	Yoshiki_at_Hollywood_TCL_Theatre_on_January_9,_2024.png	unchecked										
-Q8058113	person	Young Fathers		people	composer	Young_Fathers_Melt!_2015_05.jpg	unchecked										
-Q25190536	person	Youssef Guezoum		people	composer	Youssef1.jpg	unchecked										
-Q3573298	person	Yugo Kanno		people	composer	Yokohama_International_Film_Festival_2023_Kanno_Yugo_(53090021122).jpg	unchecked										
-Q4513308	person	Yury Chernavsky		people	composer	Yury_G._Chernavsky.jpg	unchecked										
-Q1387724	person	Yuvan Shankar Raja		people	composer	Yuvan_Shankar_Raja_exclusive_HQ_Photos_Silverscreen.jpg	unchecked										
-Q2353570	person	Zac Hanson		people	composer	Zac_Hanson_live_in_Paris.jpg	unchecked										
-Q3574497	person	Zach Cregger		people	composer	Zach_Cregger_at_San_Diego_Comic_Con_2026-2.jpg	unchecked										
-Q22277528	person	Zach Dawes		people	composer	2016-07-01_20-38-02_eurockeenes.jpg	unchecked										
-Q429735	person	Zach Myers		people	composer	Shinedown_-_2022156165721_2022-06-05_Rock_am_Ring_-_Sven_-_1D_X_MK_II_-_0977_-_AK8I4615_(cropped).jpg	unchecked										
-Q144719	person	Zakir Hussain		people	composer	Ustad_Zakir_Hussain_1.jpg	unchecked										
-Q9387922	person	Zbigniew Górny		people	composer	Zbigniew_Górny.jpg	unchecked										
-Q168155	person	Zbigniew Preisner		people	composer	Zbigniew_Preisner_(cropped).JPG	unchecked										
-Q17649109	person	Zhu		people	composer	ZHU_(29357096668)_(cropped).jpg	unchecked										
-Q2606202	person	Zola Jesus		people	composer	Zola_Jesus_-_WAVES_VIENNA2011_d.jpg	unchecked										
-Q227121	person	Zoë Keating		people	composer	Zoe_Keating_-_Pop!Tech_2009_-_Camden,_ME.jpg	unchecked										
-Q3595893	person	Zubeen Garg		people	composer	"Zubeen_Garg_in_Audio_Release_of_""Zindagi"".jpg"	unchecked										
-Q3595893	person	Zubeen Garg		people	composer	Zubeen_Garg_in_Edufest_2016.jpg	unchecked										
-Q28762529	person	Ádám Balázs		people	composer	Balázs_Ádám_zeneszerző_(2017).png	unchecked										
-Q234737	person	Émilie Simon		people	composer	Emilie_Simon_2012.jpg	unchecked										
-Q288120	person	Éric Demarsan		people	composer	Mosma_2025_-_Éric_Demarsan-1_(cropped).jpg	unchecked										
-Q3591294	person	Éric Neveux		people	composer	Éric_Neveux.jpg	unchecked										
-Q63987	person	Éric Serra		people	composer	Eric_Serra_Césars_2016.jpg	unchecked										
-Q132098151	person	Òscar Senén		people	composer	Mosma_2025_-_Òscar_Senén.jpg	unchecked										
-Q292972	person	Ólafur Arnalds		people	composer	Olafur_Arnalds.jpg	unchecked										
+Q2509755	person	Van Alexander		people	composer	Van_Alexander.jpg	accepted		Public domain		Unknown author Unknown author		Unknown author Unknown author / Wikimedia Commons, Public domain	228	328	image/jpeg	2026-12-11
+Q6969392	person	Van Cleave		people	composer	Nathan_Van_Cleave_(1910-1970).jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Demoder		Demoder / Wikimedia Commons, CC BY-SA 4.0	1000	1199	image/jpeg	2026-12-11
+Q339031	person	Van Dyke Parks		people	composer	Van_Dyke_Parks_1967.png	accepted		Public domain		Warner Bros. Records		Warner Bros. Records / Wikimedia Commons, Public domain	425	433	image/png	2026-12-11
+Q153172	person	Vangelis		people	composer	Vangelis,_26_July_2012.jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	Ian Patterson		Ian Patterson / Wikimedia Commons, CC BY 2.0	1094	1544	image/jpeg	2026-12-11
+Q3494314	person	Vasundhara Das		people	composer	Vasundhara_das.jpg	accepted		CC BY 3.0	https://creativecommons.org/licenses/by/3.0	Praveenpn		Praveenpn / Wikimedia Commons, CC BY 3.0	987	1234	image/jpeg	2026-12-11
+Q519693	person	Vernon Duke		people	composer	Vernon_Duke.jpg	accepted		Public domain	https://creativecommons.org/publicdomain/mark/1.0/	New York World-Telegram and the Sun Newspaper Photograph Collection (Library of Congress)		New York World-Telegram and the Sun Newspaper Photograph Collection (Library of Congress) / Wikimedia Commons, Public domain	267	341	image/jpeg	2026-12-11
+Q587628	person	Vernon Reid		people	composer	Lozlivingcolour-2016-05-31-04h35m58s185.png	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Alex Lozupone		Alex Lozupone / Wikimedia Commons, CC BY-SA 4.0	2160	3840	image/png	2026-12-11
+Q7932143	person	Vicente Gómez		people	composer	Vincente_Gomez_o.jpg	accepted		No restrictions	https://www.flickr.com/commons/usage/	The Library of Congress		The Library of Congress / Wikimedia Commons, No restrictions	1024	1335	image/jpeg	2026-12-11
+Q983315	person	Vicente Sotto		people	composer	Senator_Vicente_Sotto_III_(2025)_(cropped).jpg	accepted		Public domain		Office of Senator Vicente Sotto III		Office of Senator Vicente Sotto III / Wikimedia Commons, Public domain	1130	1506	image/jpeg	2026-12-11
+Q7925711	person	Victor Baravalle		people	composer	Victor_Baravalle_(Rio_Rita_1929).jpg	accepted		Public domain		inconnu (RKO Radio Pictures/archives Hulton)		inconnu (RKO Radio Pictures/archives Hulton) / Wikimedia Commons, Public domain	439	402	image/jpeg	2026-12-11
+Q1275145	person	Victor Herbert		people	composer	Victor_Herbert.jpg	accepted		Public domain		Bain News Service, publisher		Bain News Service, publisher / Wikimedia Commons, Public domain	3408	4747	image/jpeg	2026-12-11
+Q19904202	person	Victor Hernández Stumpfhauser		people	composer	Sundance_Film_Festival_2024_-_Frida_-_Victor_Hernandez_Stumpfhauser-104A1723.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Frank Schulenburg		Frank Schulenburg / Wikimedia Commons, CC BY-SA 4.0	5000	4000	image/jpeg	2026-12-11
+Q707999	person	Victor Schertzinger		people	composer	Victor_schertzinger.jpg	accepted		Public domain		Unknown author Unknown author		Unknown author Unknown author / Wikimedia Commons, Public domain	250	332	image/jpeg	2026-12-11
+Q3595530	person	Vidyasagar		people	composer	Vidyasagar_at_Anarkali_celebration.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Prajeesh Raj		Prajeesh Raj / Wikimedia Commons, CC BY-SA 4.0	207	337	image/jpeg	2026-12-11
+Q171363	person	Viggo Mortensen		people	composer	Viggo_Mortensen_B_(2020).jpg	accepted		CC0	http://creativecommons.org/publicdomain/zero/1.0/deed.en	Joost Pauwels		Joost Pauwels / Wikimedia Commons, CC0	949	1363	image/jpeg	2026-12-11
+Q3558246	person	Vijay Singh		people	composer	Shri_Vijay_Singh_addressing_a_Press_Conference_on_Master_Classes_during_the_37th_International_Film_Festival_(IFFI-2006)_at_Kala_Academy_in_Panaji,_Goa_on_November_24,_2006.jpg	accepted		GODL-India	https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf	Ministry of Information and Broadcasting		Ministry of Information and Broadcasting / Wikimedia Commons, GODL-India	1900	1094	image/jpeg	2026-12-11
+Q7929361	person	Viju Shah		people	composer	VijuShah.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Akarshvaani		Akarshvaani / Wikimedia Commons, CC BY-SA 4.0	275	183	image/jpeg	2026-12-11
+Q1395417	person	Vilayat Khan		people	composer	Vilayat_Khan_2014_stampsheet_of_India_cr.jpg	accepted		GODL-India	https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf	India Post, Government of India		India Post, Government of India / Wikimedia Commons, GODL-India	750	731	image/jpeg	2026-12-11
+Q706953	person	Vince Guaraldi		people	composer	Vince_Guaraldi_Santa_Clara_1967_1_(cropped).jpg	accepted		Public domain		University of Santa Clara		University of Santa Clara / Wikimedia Commons, Public domain	606	806	image/jpeg	2026-12-11
+Q111291106	person	Vince Welch		people	composer	Vince_Welch_(cropped).jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Rob Street		Rob Street / Wikimedia Commons, CC BY-SA 4.0	532	709	image/jpeg	2026-12-11
+Q362353	person	Vincent Gallo		people	composer	Vincent_Gallo-1-2.jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	Vincent_Gallo-1.jpg : Brooklyn Token derivative work: Bluefairyturnedred ( talk )		Vincent_Gallo-1.jpg : Brooklyn Token derivative work: Bluefairyturnedred ( talk ) / Wikimedia Commons, CC BY 2.0	303	430	image/jpeg	2026-12-11
+Q4512571	person	Vincent Koreman		people	composer	Vincent_koreman-1535707659.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Vincent Koreman		Vincent Koreman / Wikimedia Commons, CC BY-SA 4.0	2021	3037	image/jpeg	2026-12-11
+Q3559853	person	Vincent Ségal		people	composer	JSLP2021VincentSegal.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Selbymay		Selbymay / Wikimedia Commons, CC BY-SA 4.0	1697	2543	image/jpeg	2026-12-11
+Q746951	person	Vincent Youmans		people	composer	Vincent_Youmans,_1929.jpg	accepted		Public domain		The Philadelphia Inquirer		The Philadelphia Inquirer / Wikimedia Commons, Public domain	573	1240	image/jpeg	2026-12-11
+Q170209	person	Vincenzo Bellini		people	composer	Lucchini-Bellini.jpg	accepted		Public domain	https://creativecommons.org/publicdomain/mark/1.0/	.mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;color:inherit}.mw-parser-output .commons-creator-table>tbody>tr{vertical-align:top}.mw-parser-output .commons-creator-table>tbody>tr>th{background-color:var(--background-color-neutr		.mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;color:inherit}.mw-parser-output .commons- / Wikimedia Commons, Public domain	452	600	image/jpeg	2026-12-11
+Q2527107	person	Vinny Golia		people	composer	Vinny_Golia_Trio_2_februari_2017_BIM_Amsterdam_-_Vinny_Golia_(51326850637).jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	Dirk Neven		Dirk Neven / Wikimedia Commons, CC BY 2.0	3743	4779	image/jpeg	2026-12-11
+Q16222120	person	Vipin Patwa		people	composer	Vipin_patwa_pic.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Vincontech		Vincontech / Wikimedia Commons, CC BY-SA 4.0	768	1024	image/jpeg	2026-12-11
+Q544485	person	Virgil Thomson		people	composer	Virgil_Thomson_by_Carl_Van_Vechten.jpg	accepted		Public domain		.mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;color:inherit}.mw-parser-output .commons-creator-table>tbody>tr{vertical-align:top}.mw-parser-output .commons-creator-table>tbody>tr>th{background-color:var(--background-color-neutr		.mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;color:inherit}.mw-parser-output .commons- / Wikimedia Commons, Public domain	958	1498	image/jpeg	2026-12-11
+Q2742292	person	Vishal Bhardwaj		people	composer	Vishal_Bhardwaj_2010_-_still_110691_crop.jpg	accepted		CC BY 3.0	https://creativecommons.org/licenses/by/3.0	Bollywood Hungama		Bollywood Hungama / Wikimedia Commons, CC BY 3.0	261	263	image/jpeg	2026-12-11
+Q9369646	person	Vishal Dadlani		people	composer	Vishal_Dadlani_Indian_Idol_Junior_launch_(cropped).jpg	accepted		CC BY 3.0	https://creativecommons.org/licenses/by/3.0	Bollywood Hungama		Bollywood Hungama / Wikimedia Commons, CC BY 3.0	228	230	image/jpeg	2026-12-11
+Q3135937	person	Vishal–Shekhar		people	composer	Vishal_shekhar_live_hungama_concert1.jpg	accepted		CC BY 3.0	https://creativecommons.org/licenses/by/3.0	Bollywood Hungama		Bollywood Hungama / Wikimedia Commons, CC BY 3.0	585	439	image/jpeg	2026-12-11
+Q1398200	person	Vishwa Mohan Bhatt		people	composer	Pandit_Vishv_Moohan_Bhatt.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Suyash Dwivedi		Suyash Dwivedi / Wikimedia Commons, CC BY-SA 4.0	1866	2800	image/jpeg	2026-12-11
+Q16003707	person	Vishwanathbuwa Jadhav		people	composer	Pandit_Vishwanathbuwa_B._Jadhav.jpg	accepted		Public domain		Anonymous Unknown author		Anonymous Unknown author / Wikimedia Commons, Public domain	1880	2816	image/jpeg	2026-12-11
+Q16731796	person	Vivek Maddala		people	composer	Vivek_Maddala_guitar_soundcheck_prior_to_performance.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Geosibley		Geosibley / Wikimedia Commons, CC BY-SA 4.0	916	960	image/jpeg	2026-12-11
+Q276175	person	Vivian Kubrick		people	composer	Vivian_Kubrick1.jpg	accepted		CC BY 3.0	https://creativecommons.org/licenses/by/3.0	suzy3d		suzy3d / Wikimedia Commons, CC BY 3.0	820	691	image/jpeg	2026-12-11
+Q507940	person	Vladimir Cosma		people	composer	Vladimir_Cosma,_2007_(cropped).jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Fbernaud		Fbernaud / Wikimedia Commons, CC BY-SA 4.0	613	868	image/jpeg	2026-12-11
+Q12097968	person	Vladimir Gronskiy		people	composer	VPGrons;kiy-1-09-2010.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	VPGrons'kiy		VPGrons'kiy / Wikimedia Commons, CC BY-SA 3.0	244	282	image/jpeg	2026-12-11
+Q3395807	person	Voki Kostić		people	composer	МД_Војислав_Костић.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Predatorius		Predatorius / Wikimedia Commons, CC BY-SA 4.0	1280	854	image/jpeg	2026-12-11
+Q62083057	person	Víctor Reyes		people	composer	Víctor_Reyes.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Salveta8		Salveta8 / Wikimedia Commons, CC BY-SA 4.0	4036	4004	image/jpeg	2026-12-11
+Q352967	person	W. C. Handy		people	composer	W._C._Handy_(1941_Van_Vechten_portrait).jpg	accepted		Public domain		.mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;color:inherit}.mw-parser-output .commons-creator-table>tbody>tr{vertical-align:top}.mw-parser-output .commons-creator-table>tbody>tr>th{background-color:var(--background-color-neutr		.mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;color:inherit}.mw-parser-output .commons- / Wikimedia Commons, Public domain	1036	1435	image/jpeg	2026-12-11
+Q921216	person	W. G. Snuffy Walden		people	composer	W._G._Snuffy_Walden_06-11-2016_-7_(27688658501)_(cropped).jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	Justin Higuchi from Los Angeles, CA, USA		Justin Higuchi from Los Angeles, CA, USA / Wikimedia Commons, CC BY 2.0	658	1078	image/jpeg	2026-12-11
+Q1344063	person	Waddy Wachtel		people	composer	Waddy_Wachtel_2009_(cropped).jpg	accepted		CC BY 3.0	https://creativecommons.org/licenses/by/3.0	LouisePalanker		LouisePalanker / Wikimedia Commons, CC BY 3.0	407	544	image/jpeg	2026-12-11
+Q19816339	person	Wade Schuman		people	composer	HazmatModine1_Stockholm20090715.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Kotoviski photographed by Henryk Kotowski		Kotoviski photographed by Henryk Kotowski / Wikimedia Commons, CC BY-SA 3.0	1000	1000	image/jpeg	2026-12-11
+Q556980	person	Waldo de los Ríos		people	composer	Waldo-de-los-rios.jpg	accepted		Public domain		Unknown author Unknown author		Unknown author Unknown author / Wikimedia Commons, Public domain	500	391	image/jpeg	2026-12-11
+Q448781	person	Wally Badarou		people	composer	Wally_Badarou_Pop_Montreal_2016.jpg	accepted		Public domain		Bull-Doser		Bull-Doser / Wikimedia Commons, Public domain	1920	2560	image/jpeg	2026-12-11
+Q489643	person	Wally De Backer		people	singer	Gotye_(7751177112).jpg	accepted		CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	.mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;color:inherit}.mw-parser-output .commons-creator-table>tbody>tr{vertical-align:top}.mw-parser-output .commons-creator-table>tbody>tr>th{background-color:var(--background-color-neutr		.mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;color:inherit}.mw-parser-output .commons- / Wikimedia Commons, CC BY-SA 2.0	874	1269	image/jpeg	2026-12-11
+Q721684	person	Walter Afanasieff		people	composer	Walter_Afanasieff_and_Tamara_Gee_1_(cropped).jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	Tamara Gee		Tamara Gee / Wikimedia Commons, CC BY 2.0	563	735	image/jpeg	2026-12-11
+Q921204	person	Walter Becker		people	composer	Walter-Becker.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Arielinson		Arielinson / Wikimedia Commons, CC BY-SA 4.0	648	863	image/jpeg	2026-12-11
+Q169341	person	Walter Donaldson		people	composer	Walter_Donaldson,_the_Tatler_1919.png	accepted		Public domain		Anonymous Unknown author		Anonymous Unknown author / Wikimedia Commons, Public domain	791	1597	image/png	2026-12-11
+Q2544053	person	Walter E. Johnston, III		people	composer	Gene_Johnston.png	accepted		Public domain	https://creativecommons.org/publicdomain/mark/1.0/	US Government		US Government / Wikimedia Commons, Public domain	527	602	image/png	2026-12-11
+Q7965339	person	Walter Kent		people	composer	Walter_Kent_Sr_portrait_in_1936_by_De_Bellis_Studio.jpg	accepted		Public domain		De Bellis Studio		De Bellis Studio / Wikimedia Commons, Public domain	2134	2494	image/jpeg	2026-12-11
+Q2030370	person	Wang Chung		people	composer	Totally_Tubular_Festival,_Toronto_2024_(IMG_011)_(cropped).jpg	accepted		CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	Dillan Payne		Dillan Payne / Wikimedia Commons, CC BY-SA 2.0	4032	2472	image/jpeg	2026-12-11
+Q2295871	person	War		people	composer	WarOriginalLineup_01.jpg	accepted		Public domain		Wardrums		Wardrums / Wikimedia Commons, Public domain	500	597	image/jpeg	2026-12-11
+Q383784	person	Warren Ellis		people	composer	Warren_Ellis_César_2016.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Georges Biard		Georges Biard / Wikimedia Commons, CC BY-SA 3.0	567	800	image/jpeg	2026-12-11
+Q1464721	person	Warren Fitzgerald		people	composer	Warren_Fitzgerald_-_The_Vandals_2012-12-21_(cropped).JPG	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	IllaZilla		IllaZilla / Wikimedia Commons, CC BY-SA 3.0	1266	1993	image/jpeg	2026-12-11
+Q2552602	person	Watermelon Slim		people	composer	Watermelon_Slim_-_Pistoia_Blues_Festival_2008_02.jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	Andrea Barsanti		Andrea Barsanti / Wikimedia Commons, CC BY 2.0	602	801	image/jpeg	2026-12-11
+Q6543360	person	Wax		people	composer	2010_11_29_wax_before_an_interview_in_Los_Angeles.jpg	accepted		CC BY 3.0	https://creativecommons.org/licenses/by/3.0	Own work		Own work / Wikimedia Commons, CC BY 3.0	550	367	image/jpeg	2026-12-11
+Q251287	person	Waylon Jennings		people	composer	Waylon_Jennings_in_1976.jpg	accepted		Public domain		RCA Records		RCA Records / Wikimedia Commons, Public domain	646	900	image/jpeg	2026-12-11
+Q1339675	person	Wayne Kramer		people	composer	Wayne_Kramer_-_Fabrik_Hamburg_2018_04.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Frank Schwichtenberg		Frank Schwichtenberg / Wikimedia Commons, CC BY-SA 4.0	2730	3337	image/jpeg	2026-12-11
+Q209956	person	Weezer		people	composer	Weezer_Bethlehem_2019_1.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Hunter Kahn		Hunter Kahn / Wikimedia Commons, CC BY-SA 4.0	4032	3024	image/jpeg	2026-12-11
+Q44641	person	Wendy Carlos		people	composer	Wendy_Carlos_(Bay_Area_Reporter,_1985).jpg	rejected	flagged on Commons: nominated for deletion	Public domain		V.L. Smith / Bay Area Reporter			1519	2208	image/jpeg	2026-12-11
+Q460852	person	Wendy Melvoin		people	composer	Wendy_Melvoin_in_2006_crop.jpg	accepted		CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	Charlie Llewellin from Austin, USA		Charlie Llewellin from Austin, USA / Wikimedia Commons, CC BY-SA 2.0	230	306	image/jpeg	2026-12-11
+Q3567322	person	Werner Janssen		people	composer	Werner_Janssen_(1937).jpg	accepted		Public domain		unknown (NBC)		unknown (NBC) / Wikimedia Commons, Public domain	759	843	image/jpeg	2026-12-11
+Q215570	person	Werner R. Heymann		people	composer	Werner_R._Heymann.jpg	accepted		Public domain	https://creativecommons.org/publicdomain/mark/1.0/	"""Archive at the Academy of Arts, Berlin / Duehrkopp"""		"""Archive at the Academy of Arts, Berlin / Duehrkopp"" / Wikimedia Commons, Public domain"	250	218	image/jpeg	2026-12-11
+Q715265	person	Wesley Willis		people	composer	Wesley_Willis_(cropped).jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	Greg from New York, NY, America		Greg from New York, NY, America / Wikimedia Commons, CC BY 2.0	179	259	image/jpeg	2026-12-11
+Q34389	person	Whitney Houston		people	composer	Whitney_Houston_(cropped3).JPEG	accepted		Public domain	https://creativecommons.org/publicdomain/mark/1.0/	PH2 Mark Kettenhofen		PH2 Mark Kettenhofen / Wikimedia Commons, Public domain	518	736	image/jpeg	2026-12-11
+Q637771	person	Wilco		people	composer	Wilco_MassMoca_AustinNelson.jpg	accepted		CC BY-SA 4.0	http://www.gnu.org/copyleft/fdl.html	Austin Nelson		Austin Nelson / Wikimedia Commons, CC BY-SA 4.0	4403	2936	image/jpeg	2026-12-11
+Q17148786	person	Wild Cub		people	composer	Wild_Cub_2014.jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	Nan Palmero		Nan Palmero / Wikimedia Commons, CC BY 2.0	5230	2942	image/jpeg	2026-12-11
+Q204523	person	Wild Man Fischer		people	composer	Wild_man_fisher.jpg	accepted		Public domain		Serarphoto		Serarphoto / Wikimedia Commons, Public domain	2578	3582	image/jpeg	2026-12-11
+Q8002883	person	Will Hudson		people	composer	Oakland_vs_Michigan_08.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Michael Barera		Michael Barera / Wikimedia Commons, CC BY-SA 4.0	2057	2294	image/jpeg	2026-12-11
+Q709464	person	Will Oldham		people	composer	Will_Oldham_2017.jpg	accepted		CC BY 4.0	https://creativecommons.org/licenses/by/4.0	Diario de Madrid		Diario de Madrid / Wikimedia Commons, CC BY 4.0	543	610	image/jpeg	2026-12-11
+Q19867131	person	Will Ryder		people	composer	Will_Ryder_AVN_Expo_2007.jpg	accepted		CC BY-SA 2.5	https://creativecommons.org/licenses/by-sa/2.5	Jeff Mullen, Scott David at AEE 2007.jpg : Lukeisback.com ( permission here ) *derivative work: 1990Rebecca		Jeff Mullen, Scott David at AEE 2007.jpg : Lukeisback.com ( permission here ) *derivative work: 1990Rebecca / Wikimedia Commons, CC BY-SA 2.5	260	397	image/jpeg	2026-12-11
+Q40096	person	Will Smith		people	composer	TechCrunch_Disrupt_2019_(48834434641)_(cropped).jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	TechCrunch		TechCrunch / Wikimedia Commons, CC BY 2.0	941	1397	image/jpeg	2026-12-11
+Q1348460	person	William Billings		people	composer	William_Billings_grave_memorial.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Swampyank at en.wikipedia		Swampyank at en.wikipedia / Wikimedia Commons, CC BY-SA 3.0	2304	1728	image/jpeg	2026-12-11
+Q710714	person	William Bolcom		people	composer	William_Bolcom_at_Town_Hall_(cropped).jpg	accepted		Public domain		.mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;color:inherit}.mw-parser-output .commons-creator-table>tbody>tr{vertical-align:top}.mw-parser-output .commons-creator-table>tbody>tr>th{background-color:var(--background-color-neutr		.mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;color:inherit}.mw-parser-output .commons- / Wikimedia Commons, Public domain	1201	1601	image/jpeg	2026-12-11
+Q710714	person	William Bolcom		people	composer	William_bolcom_(cropped).jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	Steven Damron		Steven Damron / Wikimedia Commons, CC BY 2.0	277	268	image/jpeg	2026-12-11
+Q8009056	person	William Finn		people	composer	William_Finn.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	ElfLady64		ElfLady64 / Wikimedia Commons, CC BY-SA 4.0	631	809	image/jpeg	2026-12-11
+Q3568658	person	William Goldstein		people	composer	Composer_William_Goldstein.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Sirbil		Sirbil / Wikimedia Commons, CC BY-SA 4.0	1778	1333	image/jpeg	2026-12-11
+Q1397729	person	William Grant Still		people	composer	William_Grant_Still_by_Carl_Van_Vechten.jpg	accepted		Public domain		.mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;color:inherit}.mw-parser-output .commons-creator-table>tbody>tr{vertical-align:top}.mw-parser-output .commons-creator-table>tbody>tr>th{background-color:var(--background-color-neutr		.mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;color:inherit}.mw-parser-output .commons- / Wikimedia Commons, Public domain	2470	3746	image/jpeg	2026-12-11
+Q26558	person	William Kidd		people	composer	William_Kidd.jpg	accepted		Public domain	https://creativecommons.org/publicdomain/mark/1.0/	.mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;color:inherit}.mw-parser-output .commons-creator-table>tbody>tr{vertical-align:top}.mw-parser-output .commons-creator-table>tbody>tr>th{background-color:var(--background-color-neutr		.mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;color:inherit}.mw-parser-output .commons- / Wikimedia Commons, Public domain	882	1183	image/jpeg	2026-12-11
+Q2621011	person	William Lava		people	composer	Composer_William_Lava_Headshot.jpg	accepted		Public domain		Irene Lava		Irene Lava / Wikimedia Commons, Public domain	1855	2390	image/jpeg	2026-12-11
+Q2579797	person	William M. Bass		people	composer	BillBass_cropped.png	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	TKincade		TKincade / Wikimedia Commons, CC BY-SA 4.0	1032	900	image/png	2026-12-11
+Q209152	person	William Penn		people	composer	William_Penn_at_22_1666.jpg	accepted		Public domain	https://creativecommons.org/publicdomain/mark/1.0/	possibly .mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;color:inherit}.mw-parser-output .commons-creator-table>tbody>tr{vertical-align:top}.mw-parser-output .commons-creator-table>tbody>tr>th{background-color:var(--background-co		possibly .mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;color:inherit}.mw-parser-output  / Wikimedia Commons, Public domain	650	750	image/jpeg	2026-12-11
+Q26689608	person	William Susman		people	composer	William_Susman.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	William Susman (copyright holder)		William Susman (copyright holder) / Wikimedia Commons, CC BY-SA 3.0	759	927	image/jpeg	2026-12-11
+Q16218886	person	William Tyler		people	composer	WilliamTyler.jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	deargdoom57		deargdoom57 / Wikimedia Commons, CC BY 2.0	1065	1617	image/jpeg	2026-12-11
+Q310939	person	William Walton		people	composer	William_Walton_(1976).jpg	accepted		Public domain		AP Wirephoto		AP Wirephoto / Wikimedia Commons, Public domain	677	973	image/jpeg	2026-12-11
+Q1388336	person	Willie Colón		people	composer	Willie_Colon_2017_(cropped).jpg	accepted		CC BY 3.0	https://creativecommons.org/licenses/by/3.0	latinustv		latinustv / Wikimedia Commons, CC BY 3.0	667	862	image/jpeg	2026-12-11
+Q204092	person	Willie Dixon		people	composer	Willie_Dixon.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Brianmcmillen		Brianmcmillen / Wikimedia Commons, CC BY-SA 3.0	461	684	image/jpeg	2026-12-11
+Q206112	person	Willie Nelson		people	composer	Willie_Nelson_in_Redmond,_Washington_2008.jpg	accepted		CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	Minette Layne		Minette Layne / Wikimedia Commons, CC BY-SA 2.0	1997	1997	image/jpeg	2026-12-11
+Q206112	person	Willie Nelson		people	composer	Willie_UK2K7_2.JPG	accepted		CC BY-SA 3.0	http://www.gnu.org/copyleft/fdl.html	Robbiework at English Wikipedia ( Original text: Robbiework ( talk ) )		Robbiework at English Wikipedia ( Original text: Robbiework ( talk ) ) / Wikimedia Commons, CC BY-SA 3.0	609	716	image/jpeg	2026-12-11
+Q4020211	person	Willie Nile		people	composer	Willie-Nile.jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	Kubacheck		Kubacheck / Wikimedia Commons, CC BY 2.0	1280	960	image/jpeg	2026-12-11
+Q8022017	person	Willis Alan Ramsey		people	composer	Willis_Alan_Ramsey_by_Ron_Baker.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Ron Baker ( https://www.flickr.com/photos/kingsnake )		Ron Baker ( https://www.flickr.com/photos/kingsnake ) / Wikimedia Commons, CC BY-SA 3.0	360	480	image/jpeg	2026-12-11
+Q312270	person	Wilson Pickett		people	composer	Wilson_Pickett_1970s_press_photo.jpg	accepted		Public domain		Unknown author Unknown author		Unknown author Unknown author / Wikimedia Commons, Public domain	640	1116	image/jpeg	2026-12-11
+Q526885	person	Wim Mertens		people	composer	WimMertens1990.jpg	accepted		CC BY 4.0	https://creativecommons.org/licenses/by/4.0	de Singel		de Singel / Wikimedia Commons, CC BY 4.0	1180	1191	image/jpeg	2026-12-11
+Q1349573	person	Win Butler		people	composer	WinButlerArcadeFireIreland.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Thejanebradfords		Thejanebradfords / Wikimedia Commons, CC BY-SA 3.0	478	720	image/jpeg	2026-12-11
+Q622988	person	Wings		people	composer	Paul_McCartney_with_Linda_McCartney_-_Wings_-_1976.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Jim Summaria		Jim Summaria / Wikimedia Commons, CC BY-SA 3.0	2968	2000	image/jpeg	2026-12-11
+Q3569394	person	Winston Sharples		people	composer	Burneyboysorchestrasepia.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Hadleysharples		Hadleysharples / Wikimedia Commons, CC BY-SA 4.0	1972	1381	image/jpeg	2026-12-11
+Q319777	person	Wojciech Kilar		people	composer	Wojciech_Kilar_2.jpg	accepted		CC BY-SA 4.0	http://www.gnu.org/copyleft/fdl.html	Cezary Piwowarski		Cezary Piwowarski / Wikimedia Commons, CC BY-SA 4.0	2166	2707	image/jpeg	2026-12-11
+Q254	person	Wolfgang Amadeus Mozart		people	composer	Wolfgang-amadeus-mozart_1.jpg	accepted		Public domain	https://creativecommons.org/publicdomain/mark/1.0/	.mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;color:inherit}.mw-parser-output .commons-creator-table>tbody>tr{vertical-align:top}.mw-parser-output .commons-creator-table>tbody>tr>th{background-color:var(--background-color-neutr		.mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;color:inherit}.mw-parser-output .commons- / Wikimedia Commons, Public domain	2996	3840	image/jpeg	2026-12-11
+Q25089	person	Woody Allen		people	composer	Woody_Allen_Cannes_2011.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Georges Biard		Georges Biard / Wikimedia Commons, CC BY-SA 3.0	423	600	image/jpeg	2026-12-11
+Q55637894	person	Woody Jackson		people	composer	Woody_Jackson,_IndieCade_2012.jpg	accepted		CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	Jeriaska		Jeriaska / Wikimedia Commons, CC BY-SA 2.0	5120	2700	image/jpeg	2026-12-11
+Q273076	person	Wynton Marsalis		people	composer	Wynton_Marsalis_2009_09_13.jpg	accepted		Public domain		Eric Delmar		Eric Delmar / Wikimedia Commons, Public domain	1200	867	image/jpeg	2026-12-11
+Q334180	person	Xavier Cugat		people	composer	Xavier_Cugat_(Gottlieb_10661).jpg	accepted		Public domain		.mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;color:inherit}.mw-parser-output .commons-creator-table>tbody>tr{vertical-align:top}.mw-parser-output .commons-creator-table>tbody>tr>th{background-color:var(--background-color-neutr		.mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;color:inherit}.mw-parser-output .commons- / Wikimedia Commons, Public domain	916	1184	image/jpeg	2026-12-11
+Q536198	person	Xena		people	singer	Lisa_Fischer_Cosmopolite_(213155).jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Tore Sætre		Tore Sætre / Wikimedia Commons, CC BY-SA 4.0	722	758	image/jpeg	2026-12-11
+Q98831670	person	Yair Elazar Glotman		people	composer	YEG_1323.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Jazz19877		Jazz19877 / Wikimedia Commons, CC BY-SA 4.0	3726	4694	image/jpeg	2026-12-11
+Q234716	person	Yanni		people	composer	YanniPressPhoto.jpg	accepted		CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	Yanni		Yanni / Wikimedia Commons, CC BY-SA 2.0	2584	2592	image/jpeg	2026-12-11
+Q38875	person	Yasiin Bey		people	composer	Mos_Def_-_Ilosaarirock_2012.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Tuomas Vitikainen		Tuomas Vitikainen / Wikimedia Commons, CC BY-SA 3.0	1630	2453	image/jpeg	2026-12-11
+Q8049939	person	Yasuaki Shimizu		people	composer	Yasuaki_Shimizu.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Fabian Monheim		Fabian Monheim / Wikimedia Commons, CC BY-SA 4.0	1378	1033	image/jpeg	2026-12-11
+Q639301	person	Yello		people	composer	Dieter_Meier_and_Boris_Blank.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Trivialist		Trivialist / Wikimedia Commons, CC BY-SA 4.0	1198	531	image/jpeg	2026-12-11
+Q1273621	person	Yip Harburg		people	composer	Yip_Harburg_passport_photo_(1920)_(cropped).jpg	accepted		Public domain		Unknown author Unknown author		Unknown author Unknown author / Wikimedia Commons, Public domain	341	454	image/jpeg	2026-12-11
+Q221021	person	Yo La Tengo		people	composer	Yo_La_Tengo.jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	Zach Klein from New York, New York, USA		Zach Klein from New York, New York, USA / Wikimedia Commons, CC BY 2.0	800	532	image/jpeg	2026-12-11
+Q2679233	person	Yo Yo Honey Singh		people	composer	Yo_Yo_Honey_Singh_(2014)_04.jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	Laura Lee Dooley		Laura Lee Dooley / Wikimedia Commons, CC BY 2.0	740	839	image/jpeg	2026-12-11
+Q8054368	person	Yogesh Gaur		people	lyricist	Hindi_Film_Movies_Cinema_Lyricist_Yogesh_by_Camaal_Mustafa_Sikander_aka_Lens_Naayak.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Lens Naayak Camaal Mustafa Sikander		Lens Naayak Camaal Mustafa Sikander / Wikimedia Commons, CC BY-SA 4.0	1000	1500	image/jpeg	2026-12-11
+Q117012	person	Yoko Ono		people	composer	MX_MM_YOKO_ONO_VISITANTE_DISTINGUIDA_CDMX.jpg	accepted		CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	Secretaría de Cultura de la Ciudad de México		Secretaría de Cultura de la Ciudad de México / Wikimedia Commons, CC BY-SA 2.0	2200	3300	image/jpeg	2026-12-11
+Q311193	person	Yoshiki		people	composer	Yoshiki_Hayashi.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Hannah Wilcox		Hannah Wilcox / Wikimedia Commons, CC BY-SA 3.0	2625	2427	image/jpeg	2026-12-11
+Q311193	person	Yoshiki		people	composer	Yoshiki_at_Hollywood_TCL_Theatre_on_January_9,_2024.png	accepted		CC0	http://creativecommons.org/publicdomain/zero/1.0/deed.en	Jimmy Pepe		Jimmy Pepe / Wikimedia Commons, CC0	2210	1872	image/png	2026-12-11
+Q8058113	person	Young Fathers		people	composer	Young_Fathers_Melt!_2015_05.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	S. Bollmann		S. Bollmann / Wikimedia Commons, CC BY-SA 4.0	5472	3648	image/jpeg	2026-12-11
+Q25190536	person	Youssef Guezoum		people	composer	Youssef1.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	NickAspire60		NickAspire60 / Wikimedia Commons, CC BY-SA 4.0	793	832	image/jpeg	2026-12-11
+Q3573298	person	Yugo Kanno		people	composer	Yokohama_International_Film_Festival_2023_Kanno_Yugo_(53090021122).jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	Dick Thomas Johnson from Tokyo, Japan		Dick Thomas Johnson from Tokyo, Japan / Wikimedia Commons, CC BY 2.0	4000	6000	image/jpeg	2026-12-11
+Q4513308	person	Yury Chernavsky		people	composer	Yury_G._Chernavsky.jpg	accepted		Public domain		Yury Chernavsky		Yury Chernavsky / Wikimedia Commons, Public domain	200	251	image/jpeg	2026-12-11
+Q1387724	person	Yuvan Shankar Raja		people	composer	Yuvan_Shankar_Raja_exclusive_HQ_Photos_Silverscreen.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	https://silverscreen.in		https://silverscreen.in / Wikimedia Commons, CC BY-SA 3.0	800	1200	image/jpeg	2026-12-11
+Q2353570	person	Zac Hanson		people	composer	Zac_Hanson_live_in_Paris.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Tulipe		Tulipe / Wikimedia Commons, CC BY-SA 3.0	2304	1704	image/jpeg	2026-12-11
+Q3574497	person	Zach Cregger		people	composer	Zach_Cregger_at_San_Diego_Comic_Con_2026-2.jpg	accepted		CC BY 4.0	https://creativecommons.org/licenses/by/4.0	Kevin Paul		Kevin Paul / Wikimedia Commons, CC BY 4.0	1600	2000	image/jpeg	2026-12-11
+Q22277528	person	Zach Dawes		people	composer	2016-07-01_20-38-02_eurockeenes.jpg	accepted		CC BY 4.0	https://creativecommons.org/licenses/by/4.0	.mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;color:inherit}.mw-parser-output .commons-creator-table>tbody>tr{vertical-align:top}.mw-parser-output .commons-creator-table>tbody>tr>th{background-color:var(--background-color-neutr		.mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;color:inherit}.mw-parser-output .commons- / Wikimedia Commons, CC BY 4.0	1252	1391	image/jpeg	2026-12-11
+Q429735	person	Zach Myers		people	composer	Shinedown_-_2022156165721_2022-06-05_Rock_am_Ring_-_Sven_-_1D_X_MK_II_-_0977_-_AK8I4615_(cropped).jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Sven Mandel		Sven Mandel / Wikimedia Commons, CC BY-SA 4.0	1331	1770	image/jpeg	2026-12-11
+Q144719	person	Zakir Hussain		people	composer	Ustad_Zakir_Hussain_1.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Krupasindhu Muduli		Krupasindhu Muduli / Wikimedia Commons, CC BY-SA 3.0	3000	4000	image/jpeg	2026-12-11
+Q9387922	person	Zbigniew Górny		people	composer	Zbigniew_Górny.jpg	accepted		CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	Slawek		Slawek / Wikimedia Commons, CC BY-SA 2.0	336	414	image/jpeg	2026-12-11
+Q168155	person	Zbigniew Preisner		people	composer	Zbigniew_Preisner_(cropped).JPG	accepted		CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	Sławek		Sławek / Wikimedia Commons, CC BY-SA 2.0	330	455	image/jpeg	2026-12-11
+Q17649109	person	Zhu		people	composer	ZHU_(29357096668)_(cropped).jpg	accepted		CC BY 2.0	https://creativecommons.org/licenses/by/2.0	FifthLegend from Eagan, Minnesota, United States of America		FifthLegend from Eagan, Minnesota, United States of America / Wikimedia Commons, CC BY 2.0	869	521	image/jpeg	2026-12-11
+Q2606202	person	Zola Jesus		people	composer	Zola_Jesus_-_WAVES_VIENNA2011_d.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Manfred Werner - Tsui		Manfred Werner - Tsui / Wikimedia Commons, CC BY-SA 3.0	770	1056	image/jpeg	2026-12-11
+Q227121	person	Zoë Keating		people	composer	Zoe_Keating_-_Pop!Tech_2009_-_Camden,_ME.jpg	accepted		CC BY-SA 2.0	https://creativecommons.org/licenses/by-sa/2.0	PopTech from Camden, Maine and Brooklyn, NY, USA		PopTech from Camden, Maine and Brooklyn, NY, USA / Wikimedia Commons, CC BY-SA 2.0	3744	5616	image/jpeg	2026-12-11
+Q3595893	person	Zubeen Garg		people	composer	"Zubeen_Garg_in_Audio_Release_of_""Zindagi"".jpg"	accepted		CC BY 3.0	https://creativecommons.org/licenses/by/3.0	Bollywood Hungama		Bollywood Hungama / Wikimedia Commons, CC BY 3.0	585	439	image/jpeg	2026-12-11
+Q3595893	person	Zubeen Garg		people	composer	Zubeen_Garg_in_Edufest_2016.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Gitartha.bordoloi		Gitartha.bordoloi / Wikimedia Commons, CC BY-SA 4.0	1084	897	image/jpeg	2026-12-11
+Q28762529	person	Ádám Balázs		people	composer	Balázs_Ádám_zeneszerző_(2017).png	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Csillag Manó, Los Angeles		Csillag Manó, Los Angeles / Wikimedia Commons, CC BY-SA 4.0	989	1759	image/png	2026-12-11
+Q234737	person	Émilie Simon		people	composer	Emilie_Simon_2012.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Georges Biard		Georges Biard / Wikimedia Commons, CC BY-SA 3.0	566	800	image/jpeg	2026-12-11
+Q288120	person	Éric Demarsan		people	composer	Mosma_2025_-_Éric_Demarsan-1_(cropped).jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Pedro J Pacheco		Pedro J Pacheco / Wikimedia Commons, CC BY-SA 4.0	2269	3036	image/jpeg	2026-12-11
+Q3591294	person	Éric Neveux		people	composer	Éric_Neveux.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Boungawa		Boungawa / Wikimedia Commons, CC BY-SA 4.0	1257	1460	image/jpeg	2026-12-11
+Q63987	person	Éric Serra		people	composer	Eric_Serra_Césars_2016.jpg	accepted		CC BY-SA 3.0	https://creativecommons.org/licenses/by-sa/3.0	Georges Biard		Georges Biard / Wikimedia Commons, CC BY-SA 3.0	313	647	image/jpeg	2026-12-11
+Q132098151	person	Òscar Senén		people	composer	Mosma_2025_-_Òscar_Senén.jpg	accepted		CC BY-SA 4.0	https://creativecommons.org/licenses/by-sa/4.0	Pedro J Pacheco		Pedro J Pacheco / Wikimedia Commons, CC BY-SA 4.0	6000	4000	image/jpeg	2026-12-11
+Q292972	person	Ólafur Arnalds		people	composer	Olafur_Arnalds.jpg	accepted		Public domain		theorb ( talk )		theorb ( talk ) / Wikimedia Commons, Public domain	480	720	image/jpeg	2026-12-11
