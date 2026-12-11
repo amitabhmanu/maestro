@@ -589,8 +589,10 @@ def load_decisions(store: Store) -> dict[int, dict[str, dict[str, Any]]]:
 
 def resolve_flags(film: Film, flags: list[dict[str, Any]], norm: Normaliser,
                   decisions: dict[str, dict[str, Any]] | None = None,
-                  era: tuple[int, int] | None = None) -> list[dict[str, Any]]:
-    """Add `status`, `rule` and (where it settles a value) `value` to each flag, in place."""
+                  era: tuple[int, int] | None = None,
+                  composer_roles: dict[str, str] | None = None) -> list[dict[str, Any]]:
+    """Add `status`, `rule` and (where it settles a value) `value` to each flag, in place.
+    `composer_roles` (the pack's `film_register.composer_roles`) names what each source's composer is."""
     decisions = decisions or {}
     years = {m.source: m.year for m in film.members if m.year and m.source}
     composers = {m.source: m.composers for m in film.members if m.composers and m.source}
@@ -608,7 +610,7 @@ def resolve_flags(film: Film, flags: list[dict[str, Any]], norm: Normaliser,
         elif kind == "year_mismatch":
             _resolve_year(f, years)
         elif kind == "composer_mismatch":
-            _resolve_composer(f, composers, years, norm)
+            _resolve_composer(f, composers, years, norm, composer_roles or {})
         elif kind == "title_spelling":
             _resolve_title(f, film, norm)
         elif kind == "not_in_hfgk" and not in_era:
@@ -651,7 +653,13 @@ def _resolve_year(f: dict[str, Any], years: dict[str, int]) -> None:
 
 
 def _resolve_composer(f: dict[str, Any], composers: dict[str, list[str]], years: dict[str, int],
-                      norm: Normaliser) -> None:
+                      norm: Normaliser, roles: dict[str, str] | None = None) -> None:
+    named = {roles[s] for s in composers if s in (roles or {})}
+    if len(named) > 1 and all(s in roles for s in composers):
+        # Two roles, not a disagreement (Amitabh, R3b, 11 Dec 2026): each source's name kept in its role.
+        f.update(status="resolved", rule="each in its role: " + ", ".join(
+            f"{SOURCE_WORDS.get(s, s)} names the {roles[s]} composer" for s in sorted(composers)))
+        return
     if "hfgk_online" not in composers:
         return  # Wikidata against Wikipedia, neither a register: a person decides
     h = composers["hfgk_online"]
@@ -763,7 +771,7 @@ def report(store: Store, out: Path) -> dict[str, Any]:
                        | {i for m in film.members for i in open_matches.get(m.id, [])})
         if items:
             flags.append({"kind": "match_review", "detail": f"review items {items}"})
-        resolve_flags(film, flags, norm, decisions.get(film.id), era)
+        resolve_flags(film, flags, norm, decisions.get(film.id), era, _register_opts(store).get("composer_roles"))
         apply_resolutions(row, flags)
         row["flags"] = "; ".join(sorted({f["kind"] for f in flags if f["status"] == "open"}))
         rows.append(row)
@@ -812,6 +820,7 @@ def report(store: Store, out: Path) -> dict[str, Any]:
         "songs_listed_after_hfgk": sum(int(r["song_count"] or 0) for r in rows if not r["hfgk_id"]),
         "new_songs": sum(int(r["new_songs"] or 0) for r in rows),
         "reused_songs": sum(int(r["reused_songs"] or 0) for r in rows),
+        "soundtrack_songs": sum(int(r.get("soundtrack_songs") or 0) for r in rows),
         "films_with_credits": sum(1 for r in rows if r["cast"] or r["producers"]),
         "films_with_awards": sum(1 for r in rows if r["awards_won"] or r["awards_nominated"]),
         "remakes": sum(1 for r in rows if r["based_on"]),
@@ -931,12 +940,15 @@ def _add_details_and_songs(store: Store, films: list[Film], rows: list[dict[str,
             "remade_as": "; ".join(b.get("label") or b["qid"] for b in d.get("remade_as", [])),
             "languages": "; ".join(d.get("lang", [])),
             **{f"{k}_id": (d.get("links") or {}).get(k, "") for k in ("tmdb", "letterboxd", "indiancine")},
-            "new_songs": "", "reused_songs": "",
+            "new_songs": "", "reused_songs": "", "soundtrack_songs": "",
         })
-    songs = filmsongs.load_songs(store)
+    groups = Groups(store)
+    songs = filmsongs.load_songs(store, groups)
     years = {r["film_id"]: r["year"] for r in rows}
     titles = {r["film_id"]: r["title"] for r in rows}
     filmsongs.mark_reuse(songs, years, titles)
+    filmsongs.mark_soundtrack(songs, years, filmsongs.film_articles(store, groups),
+                              _register_opts(store).get("soundtrack_only_from"))
     # A song no source credits keeps no writer: a film's credited composer is mostly its score composer or
     # music director, not its songwriter (1940s pilot; Amitabh, 28 Nov 2026).
     out = []
@@ -946,10 +958,12 @@ def _add_details_and_songs(store: Store, films: list[Film], rows: list[dict[str,
             continue
         if any(x["src"] == "hfgk_online" for x in fs):
             fs = [x for x in fs if x["src"] == "hfgk_online"]
+        on_album = sum(1 for x in fs if filmsongs.is_soundtrack_only(x))
         if not r["song_count"]:
-            r["song_count"] = len(fs)
+            r["song_count"] = len(fs) - on_album
+        r["soundtrack_songs"] = on_album or ""
         r["new_songs"] = sum(1 for x in fs if filmsongs.is_new_composition(x))
-        r["reused_songs"] = sum(1 for x in fs if x.get("reuse")) or ""
+        r["reused_songs"] = sum(1 for x in fs if x.get("reuse") and not filmsongs.is_soundtrack_only(x)) or ""
         for x in fs:
             role = filmsongs.roles(x["sing"])
             u = x.get("reuse") or {}
@@ -960,7 +974,8 @@ def _add_details_and_songs(store: Store, films: list[Film], rows: list[dict[str,
                                                                                  and role["kind"] != "chorus" else ""),
                         "version": x["ver"] or "", "duration": x["dur"] or "",
                         "reuse": u.get("kind", ""), "reuse_of": f"{u.get('title') or ''} ({u.get('year') or ''})"
-                        if u.get("title") else "", "source": x["src"], "credit_basis": x.get("basis") or ""})
+                        if u.get("title") else "", "source": x["src"], "credit_basis": x.get("basis") or "",
+                        "placement": x.get("placement") or "film"})
     out.sort(key=lambda r: (r["year"] or 9999, r["film"] or "", r["n"] or 0))
     return out
 
@@ -985,7 +1000,8 @@ def films_snapshot(store: Store, with_songs: bool = True) -> dict[str, Any]:
     decisions = load_decisions(store)
     for film in films:
         row = film_row(film)
-        flags = resolve_flags(film, film_flags(film, era, norm), norm, decisions.get(film.id), era)
+        flags = resolve_flags(film, film_flags(film, era, norm), norm, decisions.get(film.id), era,
+                              _register_opts(store).get("composer_roles"))
         apply_resolutions(row, flags)
         hfgk = film.one("hfgk_online")
         out.append({
@@ -1006,6 +1022,8 @@ def films_snapshot(store: Store, with_songs: bool = True) -> dict[str, Any]:
     years = {f["id"]: f["year"] for f in out}
     titles = {f["id"]: f["title"] for f in out}
     filmsongs.mark_reuse(songs, years, titles)
+    filmsongs.mark_soundtrack(songs, years, filmsongs.film_articles(store, groups),
+                              _register_opts(store).get("soundtrack_only_from"))
     by_decade: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for f in out:
         fs = songs.get(f["id"], [])
@@ -1014,8 +1032,11 @@ def films_snapshot(store: Store, with_songs: bool = True) -> dict[str, Any]:
         # Songs from Wikipedia are only used where HFGK has none (HFGK lists every song 1931-1985).
         if any(x["src"] == "hfgk_online" for x in fs):
             fs = [x for x in fs if x["src"] == "hfgk_online"]
+        on_album = sum(1 for x in fs if filmsongs.is_soundtrack_only(x))
+        if on_album:
+            f["soundtrack_songs"] = on_album
         if f["songs"] is None:
-            f["songs"] = len(fs)
+            f["songs"] = len(fs) - on_album
             if not f["md"]:
                 f["md"] = list(dict.fromkeys(n for x in fs for n in x["md"]))
             if not f["lyr"]:
@@ -1024,7 +1045,7 @@ def films_snapshot(store: Store, with_songs: bool = True) -> dict[str, Any]:
                 count = Counter(n for x in fs for n in x["sing"])
                 f["sing"] = [n for n, _ in count.most_common()]
         f["new_songs"] = sum(1 for x in fs if filmsongs.is_new_composition(x))
-        reused = [x for x in fs if x.get("reuse")]
+        reused = [x for x in fs if x.get("reuse") and not filmsongs.is_soundtrack_only(x)]
         if reused:
             f["reused_songs"] = len(reused)
         f["song_src"] = "hfgk_online" if fs[0]["src"] == "hfgk_online" else fs[0]["src"]
@@ -1049,7 +1070,8 @@ def _song_out(film_id: int, x: dict[str, Any]) -> dict[str, Any]:
     out = {"id": x["id"], "f": film_id, "n": x["n"], "t": x["title"], "s": x["sing"], "l": x["lyr"], "m": x["md"],
            "sc": x["screen"], "r": x["raga"], "d": x["dur"], "v": x["ver"], "k": r["kind"],
            "ch": r["chorus"], "u": x.get("reuse"), "p": x["part"], "src": x["src"],
-           "b": x.get("basis") if x.get("basis") not in (None, "song") else None}
+           "b": x.get("basis") if x.get("basis") not in (None, "song") else None,
+           "on": "soundtrack" if filmsongs.is_soundtrack_only(x) else None}
     return {k: v for k, v in out.items() if v not in (None, [], "", False)}
 
 
@@ -1064,10 +1086,17 @@ def _summary_md(s: dict[str, Any], name: str = "Hindi film register") -> str:
                   else "- Songs: none from HFGK yet"]
     else:
         lines.append(f"- Songs: {s['songs']:,}")
+    if s.get("soundtrack_songs"):
+        lines.append(f"- Also on soundtrack albums only (not counted as the films' songs): {s['soundtrack_songs']:,}")
     lines += [f"- Open match reviews: {s['open_match_reviews']:,}", "", "## Flags", ""]
     lines += [f"- {k}: {v:,}" for k, v in s["flags"].items()]
     lines += ["", "## Films by decade", ""] + [f"- {k}: {v:,}" for k, v in s["by_decade"].items()]
     return "\n".join(lines) + "\n"
+
+
+def _register_opts(store: Store) -> dict[str, Any]:
+    """The pack's `film_register` options (how this register counts songs and reads composers)."""
+    return store.pack.data.get("film_register") or {}
 
 
 def _write_csv(path: Path, rows: list[dict[str, Any]]) -> None:

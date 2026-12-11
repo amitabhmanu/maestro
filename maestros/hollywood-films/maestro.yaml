@@ -67,6 +67,13 @@ legal:
   lyrics: first_line_only
   lyric_fields: [title]
   audio: none
+film_register:
+  # Amitabh, R3b (11 Dec 2026): from 1980, modern soundtrack albums mix the film's songs with licensed records,
+  # so a track only on the album's page is "on the soundtrack", not one of the film's songs.
+  soundtrack_only_from: 1980
+  # Wikidata's composer (P86) is the score composer; Wikipedia's track listings name the songwriters.
+  # Both are kept, each in its role, and not flagged as a disagreement.
+  composer_roles: {wikidata: score, wikipedia: song}
 budget:
   crawl_requests_per_round: 8000
   per_domain_rps: 0.5

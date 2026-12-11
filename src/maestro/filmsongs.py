@@ -60,14 +60,14 @@ def load_songs(store, groups: Groups | None = None) -> dict[int, list[dict[str, 
                             "n": int(r["pos"]) if (r["pos"] or "").isdigit() else None, "src": r["source_id"],
                             "title": None, "first_line": None, "sing": [], "lyr": [], "md": [], "screen": [],
                             "raga": [], "dur": None, "ver": None, "note": None, "part": None,
-                            "sec_lyr": [], "sec_md": [], "basis": None}
+                            "sec_lyr": [], "sec_md": [], "basis": None, "page": None}
     rows = store.conn.execute(
         """SELECT c.entity_id, c.field, c.value, p.label AS person FROM claim c
            JOIN entity e ON e.id = c.entity_id AND e.type = 'song'
            LEFT JOIN entity p ON p.id = c.ref_entity_id
            WHERE c.status = 'active' AND c.visibility = 'publishable'
              AND c.field IN ('title', 'first_line', 'credit', 'credit_unlinked', 'on_screen', 'raga', 'duration',
-                             'version', 'note', 'album_part')
+                             'version', 'note', 'album_part', 'xref')
            ORDER BY c.id""").fetchall()
     roles = {"singer": "sing", "lyricist": "lyr", "composer": "md"}
     for r in rows:
@@ -75,7 +75,10 @@ def load_songs(store, groups: Groups | None = None) -> dict[int, list[dict[str, 
         if s is None:
             continue
         f, v = r["field"], r["value"]
-        if f in ("title", "first_line") and s[f] is None and isinstance(v, str):
+        if f == "xref":
+            if s["page"] is None and isinstance(v, str) and "#" in v:
+                s["page"] = v.rsplit("#", 1)[0]  # the article that lists the song ("Film X (soundtrack)#3")
+        elif f in ("title", "first_line") and s[f] is None and isinstance(v, str):
             s[f] = v
         elif f in ("credit", "credit_unlinked") and isinstance(v, dict):
             name = r["person"] or v.get("name")
@@ -180,4 +183,41 @@ def mark_reuse(by_film: dict[int, list[dict[str, Any]]], years: dict[int, int | 
 
 
 def is_new_composition(s: dict[str, Any]) -> bool:
-    return not s.get("reuse") and (s.get("ver") or "").lower() not in SAME_COMPOSITION
+    return not s.get("reuse") and not is_soundtrack_only(s) and (s.get("ver") or "").lower() not in SAME_COMPOSITION
+
+
+def is_soundtrack_only(s: dict[str, Any]) -> bool:
+    return s.get("placement") == "soundtrack"
+
+
+def film_articles(store, groups: Groups | None = None) -> dict[int, set[str]]:
+    """Each film's own Wikipedia articles (merged records as one film)."""
+    groups = groups or Groups(store)
+    out: dict[int, set[str]] = defaultdict(set)
+    for r in store.conn.execute(
+            """SELECT c.entity_id, c.value FROM claim c JOIN entity e ON e.id = c.entity_id AND e.type = 'container'
+               WHERE c.field = 'wikipedia' AND c.status = 'active'""").fetchall():
+        if isinstance(r["value"], str):
+            out[groups.find(r["entity_id"])].add(r["value"].replace("_", " "))
+    return out
+
+
+def mark_soundtrack(by_film: dict[int, list[dict[str, Any]]], years: dict[int, int | None],
+                    articles: dict[int, set[str]], from_year: int | None) -> int:
+    """From `from_year` on, a track found only on a soundtrack album's page (not the film's own article) is
+    "on the soundtrack", not one of the film's songs: modern albums mix the film's songs with licensed records
+    (Amitabh, R3b, 11 Dec 2026). The track is kept and shown, but counts neither as a film song nor as a new
+    composition. Returns how many were marked."""
+    if from_year is None:
+        return 0
+    marked = 0
+    for film, songs in by_film.items():
+        y = years.get(film)
+        if y is None or y < from_year:
+            continue
+        own = articles.get(film, set())
+        for s in songs:
+            if s.get("page") and s["page"].replace("_", " ") not in own:
+                s["placement"] = "soundtrack"
+                marked += 1
+    return marked

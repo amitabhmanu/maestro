@@ -259,3 +259,18 @@ def test_wikipedia_film_songs_one_listing_per_film(store_for):
     # Reading the same page again adds nothing.
     wfs.extract(ctx)
     assert len(filmsongs.load_songs(s)[fid]) == 4
+
+
+def test_soundtrack_only_tracks_and_composer_roles():
+    def song(i, page, **kw):
+        return {"id": i, "film": 1, "title": f"Song {i}", "page": page, "ver": None, **kw}
+    by = {1: [song(1, "Film Y"), song(2, "Film Y (soundtrack)"), song(3, None)],
+          2: [{**song(4, "Old Film (soundtrack)"), "film": 2}]}
+    n = filmsongs.mark_soundtrack(by, {1: 2015, 2: 1975}, {1: {"Film Y"}, 2: {"Old Film"}}, 1980)
+    assert n == 1 and filmsongs.is_soundtrack_only(by[1][1]) and not filmsongs.is_new_composition(by[1][1])
+    assert not filmsongs.is_soundtrack_only(by[1][0]) and not filmsongs.is_soundtrack_only(by[2][0])  # before 1980
+    assert filmsongs.mark_soundtrack(by, {1: 2015}, {}, None) == 0  # a register without the rule
+    f = {"kind": "composer_mismatch", "detail": "x"}
+    films._resolve_composer(f, {"wikidata": ["Carl W. Stalling"], "wikipedia": ["Edgar M. Sampson"]}, {}, None,
+                            {"wikidata": "score", "wikipedia": "song"})
+    assert f["status"] == "resolved" and "Wikidata names the score composer" in f["rule"]
