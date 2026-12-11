@@ -95,3 +95,27 @@ def test_site_writes_portraits_and_credits(tmp_path):
     assert list(imgs) == ["Q1"] and imgs["Q1"]["thumb"].endswith("/250px-A.jpg")
     page = (tmp_path / "credits.html").read_text()
     assert "F &lt;b&gt;" in page and "C.jpg" not in page and page.index("Maestros") < page.index("Hindi films")
+
+
+CREATOR_PAGE = """<link rel="canonical" href="https://commons.wikimedia.org/wiki/File:Bach_portrait.jpg">
+<table><tr><td id="fileinfotpl_aut" class="fileinfo-paramfield">Author</td>
+<td><div class="commons-creator vcard"><style>.mw-parser-output .commons-creator-table{color:inherit}</style>
+<table class="commons-creator-table"><tr><th><span class="fn" id="creator"><bdi><a href="x"><span title="painter">Elias Gottlob Haussmann</span></a></bdi></span>&#160;(1695&#8211;1774)</th></tr>
+<tr><td>Description</td><td>German painter</td></tr></table></div></td></tr>
+<tr><td id="fileinfotpl_src">Source</td><td>somewhere</td></tr></table>
+<span class="licensetpl_short">Public domain</span>"""
+
+
+def test_creator_template_gives_the_name_and_styles_are_not_text(tmp_path):
+    info = I.parse_file_page(CREATOR_PAGE)
+    assert info["author"] == "Elias Gottlob Haussmann"
+    assert I._text("<style>.a{b:c}</style>Ann <b>Lee</b>") == "Ann Lee"
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    (raw / "p.html").write_text(CREATOR_PAGE, "utf-8")
+    rows = [{"file": "Bach_portrait.jpg", "status": "accepted", "reason": "", "author": ".mw-parser-output x",
+             "credit_line": ".mw-parser-output x / Wikimedia Commons, Public domain", "checked": "2026-12-11"},
+            {"file": "Gone.jpg", "status": "rejected", "reason": "file not on Commons", "checked": "2026-12-11"}]
+    assert I.reparse(rows, raw) == 1
+    assert rows[0]["credit_line"] == "Elias Gottlob Haussmann / Wikimedia Commons, Public domain"
+    assert rows[1]["reason"] == "file not on Commons"

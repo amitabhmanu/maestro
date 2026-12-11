@@ -86,12 +86,28 @@ def _spans(page: str, cls: str) -> list[str]:
 
 
 def _text(s: str) -> str:
+    s = re.sub(r"<(style|script)\b.*?</\1>", " ", s, flags=re.DOTALL)  # template styles are not text
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
 
 
 def _cell(page: str, tid: str) -> str:
     m = re.search(rf'id="{tid}"[^>]*>.*?</td>\s*<td[^>]*>(.*?)</td>', page, re.DOTALL)
     return _text(m.group(1)) if m else ""
+
+
+def _author(page: str) -> str:
+    """The Author field; a Creator template (a table of its own) gives just the creator's name."""
+    m = re.search(r'id="fileinfotpl_aut"[^>]*>.*?</td>\s*<td[^>]*>(.*?)(?=<td id="fileinfotpl_|</table>\s*</div>\s*</div>|$)',
+                  page, re.DOTALL)
+    if not m:
+        return ""
+    cell = m.group(1)
+    if "commons-creator" in cell:
+        names = [_text(x) for x in re.findall(r'<span class="fn"[^>]*>(.*?)</span>\s*(?:&#160;|<|$)', cell, re.DOTALL)]
+        names = [n for n in names if n]
+        if names:
+            return ", ".join(dict.fromkeys(names))
+    return _cell(page, "fileinfotpl_aut")
 
 
 def parse_file_page(raw: str) -> dict[str, Any]:
@@ -112,7 +128,7 @@ def parse_file_page(raw: str) -> dict[str, Any]:
         "links": list(dict.fromkeys(x for x in links if x.startswith("http"))),
         "attribution_required": attr_req,
         "attribution": attr[0] if attr else "",
-        "author": _cell(page, "fileinfotpl_aut")[:300],
+        "author": _author(page)[:300],
         "source": _cell(page, "fileinfotpl_src")[:300],
         "width": int(size.group(1).replace(",", "")) if size else None,
         "height": int(size.group(2).replace(",", "")) if size else None,
@@ -302,15 +318,7 @@ def check(rows: list[dict[str, Any]], fetcher, limit: int | None = None, save=No
             continue
         else:
             info = parse_file_page(page.text)
-        status, reason, lic = verdict(info)
-        stamp = time.strftime("%Y-%m-%d")
-        for r in by_file[f]:
-            r.update({"status": status, "reason": reason, "licence": lic,
-                      "licence_url": (info.get("links") or [""])[0], "author": info.get("author", ""),
-                      "attribution": info.get("attribution", ""),
-                      "credit_line": credit_line(info, lic) if status == "accepted" else "",
-                      "width": info.get("width") or "", "height": info.get("height") or "",
-                      "mime": info.get("mime", ""), "checked": stamp})
+        _apply(by_file[f], info, time.strftime("%Y-%m-%d"))
         done += 1
         if save and done % every == 0:
             save()
@@ -318,6 +326,41 @@ def check(rows: list[dict[str, Any]], fetcher, limit: int | None = None, save=No
     if save:
         save()
     return done
+
+
+def _apply(rows: list[dict[str, Any]], info: dict[str, Any], stamp: str) -> None:
+    status, reason, lic = verdict(info)
+    for r in rows:
+        r.update({"status": status, "reason": reason, "licence": lic,
+                  "licence_url": (info.get("links") or [""])[0], "author": info.get("author", ""),
+                  "attribution": info.get("attribution", ""),
+                  "credit_line": credit_line(info, lic) if status == "accepted" else "",
+                  "width": info.get("width") or "", "height": info.get("height") or "",
+                  "mime": info.get("mime", ""), "checked": stamp})
+
+
+def reparse(rows: list[dict[str, Any]], raw_dir: Path) -> int:
+    """Read the cached file pages again (after a parser fix) without fetching: a page is found by its
+    canonical File: link, the newest copy wins. Returns how many rows changed."""
+    pages: dict[str, Path] = {}
+    for path in sorted(raw_dir.glob("*"), key=lambda p: p.stat().st_mtime):
+        head = path.read_text("utf-8", errors="replace")[:100000]
+        m = re.search(r'<link rel="canonical" href="https://commons\.wikimedia\.org/wiki/File:([^"]+)"', head)
+        if m:
+            pages[urllib.parse.unquote(html.unescape(m.group(1))).replace(" ", "_")] = path
+    by_file: dict[str, list[dict[str, Any]]] = {}
+    for r in rows:
+        if r.get("status") not in ("", "unchecked", None) and r.get("reason") != "file not on Commons":  # a 404
+            by_file.setdefault(r["file"], []).append(r)
+    changed = 0
+    for f, rs in by_file.items():
+        path = pages.get(f)
+        if not path:
+            continue
+        before = [dict(r) for r in rs]
+        _apply(rs, parse_file_page(path.read_text("utf-8", errors="replace")), rs[0].get("checked", ""))
+        changed += sum(a != b for a, b in zip(before, rs))
+    return changed
 
 
 def report(rows: list[dict[str, Any]], out: Path, sample: int = 24, seed: int = 5) -> dict[str, Any]:
@@ -431,7 +474,7 @@ def main(argv: list[str] | None = None) -> int:
     from maestro.crawl.fetcher import USER_AGENT, Fetcher
 
     ap = argparse.ArgumentParser(prog="maestro-images", description=__doc__.split("\n\n")[0])
-    ap.add_argument("command", choices=["collect", "check", "report", "site"])
+    ap.add_argument("command", choices=["collect", "check", "reparse", "report", "site"])
     ap.add_argument("--ledger", type=Path, default=DEFAULT_LEDGER)
     ap.add_argument("--catalogue", type=Path, default=Path("src/maestro/explorer/catalogue.json"))
     ap.add_argument("--register", action="append", default=[], metavar="SLUG=FILE",
@@ -457,6 +500,11 @@ def main(argv: list[str] | None = None) -> int:
         n = check(ledger, f, a.limit, save=lambda: write_ledger(a.ledger, ledger),
                   log=lambda m: print(m, file=sys.stderr))
         print(json.dumps({"checked": n}))
+        return 0
+    if a.command == "reparse":
+        n = reparse(ledger, data_dir() / "atlas" / "raw")
+        write_ledger(a.ledger, ledger)
+        print(json.dumps({"changed": n}))
         return 0
     if a.command == "site":
         print(json.dumps(site(ledger, a.out or Path("web"))))
