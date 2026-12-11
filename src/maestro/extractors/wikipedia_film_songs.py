@@ -12,6 +12,13 @@
     queued (the film records it as `soundtrack_article`) and read the same way, with its album infobox
     (`record_company` label, `album_release` date).
 
+A film score is not a song list: a track listing whose heading or caption names a score ("Original Motion
+Picture Score", "Complete score"), that follows a "Film score by ..." album infobox, or that comes after a
+lead naming only the score is left out, and the film gets a `score_tracks` count instead. A song already
+listed for the film (another edition of the album, or the film and its soundtrack page) is not listed again.
+Franchise pages ("Music of Superman", "Superman music", "List of ... albums") are not followed: they mix
+many films.
+
 Song titles go through the pack's lyrics policy like any title. The film is the container whose
 `wikipedia` claim names this article (or whose `soundtrack_article` names the soundtrack page); a page
 that matches no register film writes nothing.
@@ -26,9 +33,9 @@ from urllib.parse import quote, unquote, urlsplit
 from maestro.wikitable import Table, read_tables
 
 SOURCE = "wikipedia"
-VERSION = "1"
+VERSION = "4"
 BASE = "https://en.wikipedia.org/wiki/"
-MUSIC_HEADINGS = re.compile(r"\b(soundtrack|music|songs?|track ?list(?:ing)?|album)\b", re.I)
+MUSIC_HEADINGS = re.compile(r"\b(soundtrack|music|songs?|track ?list(?:ing)?|album|musical numbers?)\b", re.I)
 _SPLIT = re.compile(r"\s*(?:,|;|\band\b|&|/|\n)\s*")
 _VERSION = re.compile(r"\((?:[^()]*\b)?(reprise|remix|remixed|unplugged|female|male|duet|sad|version|club mix|"
                       r"lounge|instrumental|theme|redux|reloaded|lofi|lo-fi|acoustic|recreated|revisited|"
@@ -100,9 +107,14 @@ def song_tables(page_html: str, whole_page: bool = False) -> list[tuple[Table, d
     """Track listings and song tables, each with the credits its listing gives every song ("All lyrics
     are written by ..."): in music sections, or anywhere on a soundtrack's own page."""
     out = []
+    boxes = [(m.start(), _album_type(page_html, m.start())) for m in _INFOBOX.finditer(page_html)]
+    sections = [m.start() for m in re.finditer(r"<h2\b", page_html)]
     for pos, block in _blocks(page_html):
         heading = _heading_at(page_html, pos)
         if not (whole_page or MUSIC_HEADINGS.search(heading)):
+            continue
+        if _is_score(page_html, pos, block, heading, boxes, sections, whole_page):
+            out.append((None, {"score": len(re.findall(r"<tr\b", block)) - 1}))
             continue
         text = _plain(block.split("<table", 1)[0])
         common = {}
@@ -126,9 +138,51 @@ def song_tables(page_html: str, whole_page: bool = False) -> list[tuple[Table, d
     return out
 
 
+_INFOBOX = re.compile(r'<table class="infobox')
+_ALBUM_TYPE = re.compile(r"\b(film score|score album|soundtrack album|studio album|compilation album|cast recording|"
+                         r"live album|remix album|extended play|single)\b\s*(?:/\s*[a-z ]+?\s*)?by\b", re.I)
+
+
+def _album_type(page_html: str, pos: int) -> str | None:
+    """An album infobox's kind ("Film score by John Williams" -> "film score")."""
+    m = _ALBUM_TYPE.search(_plain(page_html[pos:pos + 6000].replace("<", " <")))
+    return m.group(1).lower() if m else None
+
+
+def _is_score(page_html, pos, block, heading, boxes, sections, whole_page) -> bool:
+    """A track listing of the film's score, not its songs."""
+    cap = re.search(r"<caption.*?</caption>", block, re.S)
+    named = f"{heading} {_plain(cap.group(0)) if cap else ''}".lower()
+    columns = " ".join(_plain(h) for h in re.findall(r"<th\b[^>]*>(.*?)</th>", block, re.S)[:8]).lower()
+    if re.search(r"\bsongs?\b|musical numbers?|soundtrack album", named) or re.search(r"lyric|words", columns):
+        return False
+    if re.search(r"\bscore\b", named):
+        return True
+    if re.search(r"perform|artist|vocal|singer|extra|writer", columns):
+        return False
+    start = max([h for h in sections if h < pos], default=0)
+    kinds = [k for i, k in boxes if start <= i < pos and k] or \
+        ([k for i, k in boxes if i < pos and k][:1] if whole_page else [])
+    if kinds:
+        return kinds[-1] in ("film score", "score album")
+    lead = _plain(page_html[max(start, pos - 1500):pos].replace("</", " </")).lower()
+    return bool(re.search(r"\bscore\b", lead) and not re.search(r"\bsongs?\b", lead))
+
+
+def score_tracks(page_html: str, whole_page: bool = False) -> int:
+    return sum(c.get("score", 0) for t, c in song_tables(page_html, whole_page) if t is None)
+
+
+def title_key(title: str) -> str:
+    """The same track on two editions: same title, versions ("Reprise") kept apart."""
+    return re.sub(r"[^a-z0-9]", "", re.sub(r"\[.*?\]", "", (title or "").lower()))
+
+
 def parse_songs(page_html: str, whole_page: bool = False) -> list[dict]:
     songs = []
     for t, common in song_tables(page_html, whole_page):
+        if t is None:
+            continue
         headers = [h.lower() for h in t.header_texts()]
         ti = _col(headers, "title", "song", "track")
         si = _col(headers, "singer", "artist", "vocal", "performer", "playback", "extra")
@@ -162,6 +216,180 @@ def parse_songs(page_html: str, whole_page: bool = False) -> list[dict]:
     return songs
 
 
+# Song lists: older Hollywood articles list the musical numbers as bullets, not tables:
+#   "The Boy Next Door", Hugh Martin and Ralph Blane, 1944, performed by Judy Garland.
+#   "Over the Rainbow" – music by Harold Arlen, lyrics by E. Y. Harburg; sung by Judy Garland
+_LI = re.compile(r"<li\b[^>]*>(.*?)</li>", re.S)
+_QUOTED = re.compile(r'^\s*["\u201c](.+?)["\u201d]\s*(.*)$', re.S)
+_PERFORMED = re.compile(r"\b(?:performed|sung|reprised|danced|played)\s+(?:by|with)\s+", re.I)
+_ROLE = re.compile(r"\b(words and music|music and lyrics|music|lyrics|words|composed)\s+by\s+", re.I)
+_YEAR = re.compile(r"\b(1[89]\d\d|20\d\d)\b")
+
+
+def _upto(text: str) -> str:
+    """Names up to where the next clause starts."""
+    return re.split(r"\s*(?:;|(?<!\b[A-Z])(?<!Bros)(?<!Jr)(?<!Sr)\.\s|\(|\bwith sections\b|\bperformed\b|\bsung\b|\bmusic by\b|\blyrics by\b|"
+                    r"\bwords by\b|\bvoices?\b|\b(?:1[89]|20)\d\d\b)", text, maxsplit=1)[0]
+
+
+def _people(text: str) -> list[str]:
+    """Names in a clause; descriptions ("the film's producer", "melody adapted by ...") are dropped."""
+    return [n for n in _names(_upto(text)) if n[:1].isupper() and " by " not in n and len(n.split()) <= 5
+            and not any(w[:1].islower() and w not in _PARTICLES for w in n.split())
+            and not re.search(r"\b(?:orchestra|band|chorus|sung|instrumental|reprise|ensemble|unknown)\b", n, re.I)]
+
+
+_PARTICLES = {"de", "da", "del", "della", "di", "du", "van", "von", "der", "den", "la", "le", "y", "e", "al", "bin", "ibn"}
+
+
+_VOICE = re.compile(r"([^,;()]+?)\s*\((?:singing\s+)?(?:voice|vocals?|dubbed)(?:\s+by)?:?\s*([^)]+)\)", re.I)
+_NOT_SINGER = re.compile(r"\b(?:studio|cast|company)\b", re.I)
+_PAREN_SKIP = re.compile(r"instrumental|reprise|uncredited|traditional|\bfrom\b|\bscore\b", re.I)
+
+
+def _performers(text: str) -> tuple[list[str], list[str]]:
+    """Singers after a dash ("– Judy Garland, Virginia O'Brien"); an actor whose singing was dubbed
+    ("Angela Lansbury (voice: Virginia Rees)") counts as on screen, the voice as the singer."""
+    on_screen = []
+
+    def voice(m: re.Match) -> str:
+        on_screen.append(m.group(1).strip())
+        return m.group(2)
+    text = _VOICE.sub(voice, text)
+    text = re.sub(r"\([^)]*\)", "", text)
+    text = re.split(r"(?<!\b[A-Z])\.\s", text, maxsplit=1)[0]
+    singers = [n for n in _people(text) if not _NOT_SINGER.search(n)]
+    return singers, [n for n in on_screen if n[:1].isupper()]
+
+
+def _roles(text: str, out: dict) -> bool:
+    """Names after "music by", "lyrics by" and "words and music by" in text; True if any role was named."""
+    roles = list(_ROLE.finditer(text))
+    for rm in roles:
+        names = _people(text[rm.end():])
+        kind = rm.group(1).lower()
+        if kind in ("words and music", "music and lyrics"):
+            out["composers"] += names
+            out["lyricists"] += names
+        elif kind in ("music", "composed"):
+            out["composers"] += names
+        else:
+            out["lyricists"] += names
+    return bool(roles)
+
+
+def section_credit(lead: str) -> dict[str, list[str]]:
+    """The writers a music section names for all its songs ("The songs were all written by Harry Warren
+    (music) and Johnny Mercer (lyrics)", "Songs by Jule Styne and Sammy Cahn except where noted")."""
+    out: dict[str, list[str]] = {"composers": [], "lyricists": [], "songwriters": []}
+    lead = re.sub(r"\s+", " ", lead)
+    m = re.search(r"\bby\s+(.+?)\s*\(music\)\s*(?:,|and|&)\s*(.+?)\s*\((?:lyrics|words)\)", lead, re.I)
+    r = re.search(r"\bby\s+(.+?)\s*\((?:lyrics|words)\)\s*(?:,|and|&)\s*(.+?)\s*\(music\)", lead, re.I)
+    if m:
+        out["composers"], out["lyricists"] = _people(m.group(1)), _people(m.group(2))
+    elif r:
+        out["lyricists"], out["composers"] = _people(r.group(1)), _people(r.group(2))
+    elif not _roles(lead, out):
+        w = re.search(r"\b(?:songs?|numbers?)\b[^.:]{0,60}?\b(?:written\s+|composed\s+)?by\s+([^.:;]+)", lead, re.I)
+        if w and not re.search(r"\b(?:sung|performed|vocals?|voiced|danced|played)\b", lead[w.start():w.start(1)], re.I):
+            out["songwriters"] = _people(re.split(r"\s+except\b|,\s+unless\b", w.group(1))[0])
+    return out
+
+
+def parse_list_item(text: str) -> dict | None:
+    """One bullet of a song list, or None when the bullet does not start with a quoted title."""
+    m = _QUOTED.match(text)
+    if not m or len(m.group(1)) > 120:
+        return None
+    raw = m.group(2).strip()
+    paren = None
+    if raw.startswith("("):
+        depth = 0
+        for i, ch in enumerate(raw):
+            depth += {"(": 1, ")": -1}.get(ch, 0)
+            if depth == 0:
+                paren, raw = raw[1:i], raw[i + 1:].strip()
+                break
+    dash = re.match(r"^[\u2013\u2014-]\s*(.*)$", raw, re.S)
+    if not dash and paren and (m_by := re.match(r"^by\s+(.*)$", raw, re.S | re.I)):
+        dash = m_by  # "(Gene Autry, Fred Rose) by Gene Autry": writers, then performers
+    colon = re.match(r"^:\s*([^.]*)", raw)
+    if not dash and colon and not re.search(r"\b(?!and\b|with\b)[a-z]+\b", colon.group(1)):
+        dash = colon  # "Sing While You Sell": Groucho, Harpo and Virginia O'Brien
+    title, rest = m.group(1).strip().rstrip(","), raw.strip(" ,.\u2013\u2014-:")
+    out = {"title": title, "singers": [], "on_screen": [], "lyricists": [], "composers": [], "songwriters": [],
+           "written": None, "note": (f"({paren}) " if paren else "") + rest[:300] or None}
+    performed = _PERFORMED.search(rest)
+    if performed:
+        out["singers"] = _people(rest[performed.end():])
+    roles = _roles(rest, out)
+    if dash and not performed and (not roles or dash.re.pattern.startswith("^by")):
+        out["singers"], out["on_screen"] = _performers(_ROLE.split(dash.group(1), maxsplit=1)[0])
+    elif not roles:
+        head = rest[:performed.start()] if performed else rest
+        head = re.sub(r"^(?:by|written by|composed by)\s+", "", head.strip(" ,"), flags=re.I)
+        if head and not re.match(r"(?:traditional|instrumental|uncredited|reprise)", head, re.I):
+            out["songwriters"] = _people(head)
+    if paren and not _roles(paren, out) and not _PAREN_SKIP.search(paren):
+        # "(DeSylva, Meyer) – Frank Sinatra": writers before the dash; "(Fred Astaire)" or "(with X & Y)"
+        # with no dash after it names the performers.
+        if dash and not (out["lyricists"] or out["songwriters"]) \
+                and not re.match(r"\s*with\b", paren, re.I):
+            out["songwriters"] = _people(re.sub(r"^\s*by\s+", "", paren.replace("(", " "), flags=re.I))
+        elif not dash and not out["singers"]:
+            out["singers"], out["on_screen"] = _performers(re.sub(r"^\s*with\s+", "", paren, flags=re.I))
+    if y := _YEAR.search(rest):
+        out["written"] = int(y.group(1))
+    return out
+
+
+def cast_roles(page_html: str) -> dict[str, str]:
+    """Character name -> actor, from the Cast section's "Gene Kelly as Gabey" bullets (full name and first word)."""
+    marks = [(m.start(), m.group(2)) for m in _HEADING.finditer(page_html)]
+    out: dict[str, str] = {}
+    for i, (pos, hid) in enumerate(marks):
+        if not re.match(r"cast\b", hid, re.I):
+            continue
+        end = marks[i + 1][0] if i + 1 < len(marks) else len(page_html)
+        for li in _LI.finditer(page_html[pos:end]):
+            m = re.match(r"^\s*([^,;()]+?)\s+as\s+([^,;()]+)", _plain(li.group(1)))
+            if m:
+                actor, role = m.group(1).strip(), re.sub(r"\s*\[.*$", "", m.group(2)).strip(" .")
+                if not role or not actor[:1].isupper():
+                    continue
+                out.setdefault(role, actor)
+                out.setdefault(role.split()[0].strip('"'), actor)
+    return out
+
+
+def song_lists(page_html: str) -> list[dict]:
+    """Songs listed as bullets in the article's music sections (h2/h3 whose title names music or songs).
+    A singer named by the character played ("Gabey") becomes the actor of the Cast section."""
+    marks = [(m.start(), m.group(2)) for m in _HEADING.finditer(page_html)]
+    cast = cast_roles(page_html)
+    out = []
+    for i, (pos, hid) in enumerate(marks):
+        if not MUSIC_HEADINGS.search(hid.replace("_", " ")):
+            continue
+        end = marks[i + 1][0] if i + 1 < len(marks) else len(page_html)
+        section = re.sub(r"<(?:ul|ol)\b[^>]*>.*?</(?:ul|ol)>(?=\s*</li>)", "", page_html[pos:end], flags=re.S)
+        first = re.search(r"<(?:ul|ol)\b", section)
+        lead = re.sub(r"\[\d+\]|\[[a-z]\]", "", _plain(section[:first.start()].replace("</", " </"))) if first else ""
+        default = section_credit(lead)
+        for li in _LI.finditer(section):
+            text = re.sub(r"\[\d+\]|\[[a-z]\]", "", _plain(li.group(1)))
+            song = parse_list_item(text)
+            if song:
+                song["part"] = hid.replace("_", " ")
+                song["singers"] = list(dict.fromkeys(cast.get(n, n) for n in song["singers"]))
+                if not (song["composers"] or song["lyricists"] or song["songwriters"]) and any(default.values()):
+                    for k, v in default.items():
+                        song[k] = list(v)
+                    song["credit_scope"] = "section"
+                out.append(song)
+    return out
+
+
 _MAIN = re.compile(r'(?:Main article|Main articles|Further information|See also):\s*<a[^>]*href="(?:https://en\.wikipedia\.org)?/wiki/([^"#?]+)"')
 _HEADING = re.compile(r'<h([23])[^>]*id="([^"]+)"')
 
@@ -176,6 +404,8 @@ def soundtrack_articles(page_html: str) -> list[str]:
         end = marks[i + 1][0] if i + 1 < len(marks) else len(page_html)
         for target in _MAIN.findall(page_html[pos:end]):
             title = unquote(html.unescape(target)).replace("_", " ")
+            if re.search(r"^(?:music of|list of)\b|\bmusic$|discography", title, re.I):
+                continue  # a franchise's music page mixes many films
             if re.search(r"soundtrack|album|music", title, re.I) and title not in out:
                 out.append(title)
     return out
@@ -226,7 +456,25 @@ def extract(ctx) -> None:
             ctx.enqueue(film_url(st), "wikipedia_film_songs", "enrich", priority=20)
     for k, v in album_details(page).items() if is_soundtrack else ():
         claim(film, k, v)
+    if scored := score_tracks(page, whole_page=is_soundtrack):
+        claim(film, "score_tracks", scored)
     songs = parse_songs(page, whole_page=is_soundtrack)
+    if not songs and not is_soundtrack:
+        songs = [{**s, "duration": None, "version": None} for s in song_lists(page)]
+    # one song once per film: other editions of the album, or the film page and its soundtrack page
+    seen = {title_key(r["t"]) for r in store.conn.execute(
+        """SELECT t.value #>> '{}' AS t FROM claim m
+           JOIN claim t ON t.entity_id = m.entity_id AND t.field = 'title' AND t.status = 'active'
+           JOIN claim x ON x.entity_id = m.entity_id AND x.field = 'xref' AND x.source_id = %s
+           WHERE m.field = 'part_of' AND m.ref_entity_id = %s AND m.status = 'active'
+             AND NOT (x.value #>> '{}') LIKE %s""", (SOURCE, film, article.replace("%", r"\%") + "#%")).fetchall()}
+    kept = []
+    for s in songs:
+        k = title_key(s["title"])
+        if k and k not in seen:
+            seen.add(k)
+            kept.append(s)
+    songs = kept
     if not songs:
         return
     year = store.conn.execute(
@@ -242,11 +490,13 @@ def extract(ctx) -> None:
         claim(song, "title", s["title"])
         claim(song, "part_of", {"position": n}, ref=film)
         claim(song, "work_kind", "film_song")
-        for role, key in (("singer", "singers"), ("lyricist", "lyricists"), ("composer", "composers")):
-            for name in s[key]:
-                claim(song, "credit_unlinked", {"role": role, "name": name})
-        for field in ("duration", "version", "note"):
-            if s[field]:
+        for role, key in (("singer", "singers"), ("lyricist", "lyricists"), ("composer", "composers"),
+                          ("songwriter", "songwriters"), ("on_screen", "on_screen")):
+            scope = {"scope": "section"} if s.get("credit_scope") and role != "singer" and role != "on_screen" else {}
+            for name in s.get(key, []):
+                claim(song, "credit_unlinked", {"role": role, "name": name, **scope})
+        for field in ("duration", "version", "note", "written"):
+            if s.get(field):
                 claim(song, field, s[field])
         if s["part"] and not MUSIC_HEADINGS.fullmatch(s["part"].strip()):
             claim(song, "album_part", s["part"])

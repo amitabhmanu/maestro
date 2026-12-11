@@ -961,6 +961,7 @@ def resolve_units(store: Store, norm: Normaliser, stats: ResolveStats) -> None:
 
     if store.pack.data["canon_model"].get("match_titles_across_containers"):
         if _has_kind_containers(store):
+            _match_works_across_containers(store, norm, groups, distinct, stats, unit_recs, container_of)
             _match_floating_by_title(store, norm, groups, distinct, stats, unit_recs, container_of)
         else:
             _match_uncontained_by_title(store, norm, groups, distinct, stats, unit_recs)
@@ -1070,6 +1071,61 @@ def _match_reused(store, norm, groups, distinct, stats, unit_recs, container_of)
                                 {"labels": [key, early[c]], "similarity": round(sim, 3),
                                  "candidates": len(cands), "reissues_after": cutoff}, priority=1):
                     stats.queued["unit"] += 1
+
+
+WRITER_ROLES = ("composer", "lyricist", "songwriter")
+
+
+def _match_works_across_containers(store, norm, groups, distinct, stats, unit_recs, container_of) -> None:
+    """A canon of works (`canon_model.unit: work`, a lyricist's songs): one song placed in two films by
+    different sources (its first film by one, a later film that reused it by another) is one work.
+    Units in containers of the canon's kind, each credited to the maestro as a writer (or placed by
+    `maestro-films place`), with the same
+    title, merge when no source holds both and the co-writers they name agree (or one names none);
+    the earliest film stays the container. Co-writers that disagree send the pair to review."""
+    if store.pack.data["canon_model"]["unit"] != "work":
+        return
+    from maestro.films import names_agree
+
+    kind = store.pack.data["canon_model"]["container"]
+    of_kind = {r["entity_id"] for r in store.conn.execute(
+        """SELECT entity_id FROM claim WHERE field = 'container_kind' AND status = 'active'
+             AND value #>> '{}' = %s""", (kind,)).fetchall()}
+    # Credited to the maestro as a writer, or placed in its film by `maestro-films place` (a register song
+    # of the same title as one of the canon's, in a film the rules tie to the maestro).
+    credited = {r["entity_id"] for r in store.conn.execute(
+        """SELECT entity_id FROM claim WHERE status = 'active' AND (field = 'placement'
+             OR (field = 'credit' AND ref_entity_id = %s AND value ->> 'role' = ANY(%s)))""",
+        (store.maestro_entity(), list(WRITER_ROLES))).fetchall()}
+    cowriters: dict[int, list[str]] = defaultdict(list)
+    for r in store.conn.execute(
+            """SELECT entity_id, value ->> 'name' AS name FROM claim WHERE field = 'credit_unlinked'
+                 AND status = 'active' AND value ->> 'role' = ANY(%s)""", (list(WRITER_ROLES),)).fetchall():
+        cowriters[r["entity_id"]].append(r["name"])
+    by_key: dict[str, list[int]] = defaultdict(list)
+    for r in unit_recs:
+        key = norm.title(r["label"])
+        if key and container_of.get(r["id"]) in of_kind:
+            by_key[key].append(r["id"])
+    for key, ids in sorted(by_key.items()):
+        members = groups.members(ids)
+        gs = sorted(g for g, ms in members.items() if any(m in credited for m in ms))
+        if len(gs) < 2:
+            continue
+        names = {g: [n for m in members[g] for n in cowriters.get(m, [])] for g in gs}
+        for g in gs[1:]:
+            a, b = groups.find(gs[0]), groups.find(g)
+            if a == b or tuple(sorted((a, b))) in distinct or not groups.can_join(a, b):
+                continue
+            if names_agree(names[gs[0]], names[g]) is False:
+                if queue_review(store, "unit_same_title", [a, b],
+                                {"labels": [key, key], "cowriters": [names[gs[0]], names[g]]}, priority=0):
+                    stats.queued["unit"] += 1
+                continue
+            keep, other = sorted((a, b))
+            store.merge_entities(keep, other, f"title {key!r}: one work, placed in two films by different sources")
+            groups.union(keep, other)
+            stats.merged["unit"] += 1
 
 
 def _has_kind_containers(store: Store) -> bool:

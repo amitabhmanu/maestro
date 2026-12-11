@@ -126,6 +126,20 @@ def run_jobs(store: Store, fetcher: Fetcher, *, max_jobs: int, options: dict[str
     return stats
 
 
+def _replayed(target: Store) -> tuple[dict[tuple[str, str, str], int], int | None]:
+    """The pages a target already holds from an earlier replay, keyed as `replay` keys them, and the
+    raw page id of the last one recorded."""
+    rows = target.conn.execute(
+        """SELECT j.url, j.extractor, '' AS part, j.raw_page_id FROM job j
+           WHERE j.status = 'done' AND j.raw_page_id IS NOT NULL
+           UNION ALL
+           SELECT r.url, i.extractor, r.sha256, r.id FROM import_log i JOIN raw_page r ON r.id = i.raw_page_id"""
+    ).fetchall()
+    held = {(r["url"], r["extractor"], r["part"]): r["raw_page_id"] for r in rows}
+    last = target.conn.execute("SELECT max(id) AS id FROM raw_page").fetchone()["id"]
+    return held, last
+
+
 def _replay_body(source: Store, raw: RawStore, r: dict[str, Any], root: Path | None) -> tuple[bytes, str, Path]:
     """The page for a replayed row: by hash, else (when it was fetched again and had changed) the newest
     copy of the same URL that is on disk. Returns body, hash and path."""
@@ -142,7 +156,7 @@ def _replay_body(source: Store, raw: RawStore, r: dict[str, Any], root: Path | N
 
 
 def replay(source: Store, target: Store, *, root: Path | None = None, raw: RawStore | None = None,
-           only: set[str] | None = None) -> RunStats:
+           only: set[str] | None = None, resume: bool = False) -> RunStats:
     """Re-run extractors over every page `source` has already fetched or imported, writing into `target`.
 
     Use it after an extractor or core fix: the raw cache is re-read, nothing is fetched. Only the latest
@@ -151,6 +165,8 @@ def replay(source: Store, target: Store, *, root: Path | None = None, raw: RawSt
     Pages are looked up by hash in `raw` (default: the target maestro's raw folder) before their recorded path.
     With `only`, just those extractors' pages are replayed (the target may then be a live store: e.g.
     one source's pages from a rolled-back run, re-read by its revised extractor).
+    With `resume`, pages the target already holds are skipped, except the last one it recorded, which is
+    read again in case the earlier replay stopped part way through it (extractors are idempotent).
     """
     raw = raw or RawStore.for_slug(target.pack.slug)
     rows = source.conn.execute(
@@ -166,6 +182,7 @@ def replay(source: Store, target: Store, *, root: Path | None = None, raw: RawSt
     if only:
         rows = [r for r in rows if r["extractor"] in only]
     rows.sort(key=lambda r: r["raw_page_id"])
+    held, last = _replayed(target) if resume else ({}, None)
     pack_dir = target.pack.path.parent
     extractors: dict[str, ModuleType] = {}
     stats = RunStats()
@@ -173,10 +190,20 @@ def replay(source: Store, target: Store, *, root: Path | None = None, raw: RawSt
         try:
             module = extractors.get(r["extractor"]) or load_extractor(pack_dir, r["extractor"])
             extractors[r["extractor"]] = module
+            key = (r["url"], r["extractor"], r["part"])
+            if key in held and held[key] != last:
+                stats.skipped += 1
+                continue
             body, sha, path = _replay_body(source, raw, r, root)
             page = Page(url=r["url"], status=r["http_status"] or 200, body=body, sha256=sha, path=path)
-            raw_id = target.record_raw_page(r["url"], page.status, sha, str(path) if sha != r["sha256"] else r["path"])
-            if r["purpose"] == "import":
+            if key in held:  # the page an interrupted replay may have left half read
+                raw_id = held[key]
+            else:
+                raw_id = target.record_raw_page(r["url"], page.status, sha,
+                                                str(path) if sha != r["sha256"] else r["path"])
+            if key in held:
+                pass  # recorded the first time
+            elif r["purpose"] == "import":
                 target.conn.execute("INSERT INTO import_log (raw_page_id, extractor, options) VALUES (%s, %s, %s)",
                                     (raw_id, r["extractor"], Jsonb(r["options"])))
             else:  # keep the target replayable in turn

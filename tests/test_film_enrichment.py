@@ -43,6 +43,9 @@ def test_wikidata_details_parse_and_extract(store_for):
         _b(film=E + "Q1", prop=E + "P577", v="+1949-04-21T00:00:00Z", prec="11", placel="India"),
         _b(film=E + "Q1", prop=E + "P577", v="+1949-01-01T00:00:00Z", prec="9"),
         _b(film=E + "Q1", prop=E + "P4969", v=E + "Q2", vl="Barsaat Remake"),
+        _b(film=E + "Q1", prop=E + "P136", v=E + "Q1054574", vl="romance film"),
+        _b(film=E + "Q1", prop=E + "P135", v=E + "Q7134948", vl="parallel cinema"),
+        _b(film=E + "Q1", prop=E + "P449", v=E + "Q907311", vl="Netflix"),
         _b(film=E + "Q9", prop=E + "P57", v=E + "Q10", vl="Raj Kapoor"),  # not in the register
     ]}}
     parsed = wfd.parse(data)
@@ -56,6 +59,9 @@ def test_wikidata_details_parse_and_extract(store_for):
     assert any(a["status"] == "nominated" and a["to"] == "Shankar–Jaikishan" for a in awards)
     assert any(a["status"] == "won" and a["year"] == 1950 for a in awards)
     assert {"site": "hiwiki", "id": "बरसात (1949 फ़िल्म)"} in [v for k, v in q1["fields"] if k == "link"]
+    assert ("film_genre", {"qid": "Q1054574", "label": "romance film"}) in q1["fields"]
+    assert ("movement", {"qid": "Q7134948", "label": "parallel cinema"}) in q1["fields"]
+    assert ("broadcaster", "Netflix") in q1["fields"]
     assert "Q1" in wfd.details_url(["Q1", "Q2"]) or "wd%3AQ1" in wfd.details_url(["Q1", "Q2"])
 
     s = store_for("hindi-films")
@@ -201,3 +207,70 @@ def test_raga_list(store_for):
     assert s.conn.execute("SELECT value FROM claim WHERE entity_id = %s AND field = 'raga'", (song,)).fetchone()["value"] == "Bhairavi"
     gaps = s.conn.execute("SELECT count(*) AS n FROM claim WHERE field = 'listing_gap' AND status = 'active'").fetchone()
     assert gaps["n"] == 1
+
+
+def _listing(heading, rows, columns="<th>No.</th><th>Title</th><th>Length</th>", caption=""):
+    body = "".join(f"<tr><th>{i}.</th><td>\"{t}\"</td><td>2:00</td></tr>" for i, t in enumerate(rows, 1))
+    return (f'<div class="mw-heading mw-heading2"><h2 id="{heading}">{heading}</h2></div>'
+            f'<div class="track-listing"><table class="tracklist">{caption}<tbody><tr>{columns}</tr>{body}'
+            '</tbody></table></div>')
+
+
+def test_wikipedia_film_songs_score_left_out():
+    # A soundtrack page with a film score infobox: its cues are counted, not listed as songs.
+    score_box = ('<table class="infobox vevent haudio"><tr><th>Film score by John Williams</th></tr>'
+                 '<tr><th>Released</th><td>1975</td></tr></table>')
+    page = f"<html><body>{score_box}{_listing('Track listing', ['Main Title', 'Shark Cage Fugue'])}</body></html>"
+    assert wfs.parse_songs(page, whole_page=True) == [] and wfs.score_tracks(page, whole_page=True) == 2
+    # The same infobox, but the listing names lyricists: songs after all (a musical's "film score").
+    lyrics = "<th>No.</th><th>Title</th><th>Lyrics</th><th>Length</th>"
+    page = f"<html><body>{score_box}{_listing('Track listing', ['On the Open Road'], lyrics)}</body></html>"
+    assert [s["title"] for s in wfs.parse_songs(page, whole_page=True)] == ["On the Open Road"]
+    # A film page with both: the caption names the score.
+    page = ("<html><body>" + _listing("Soundtrack", ["Little Light of Mine"],
+                                      "<th>No.</th><th>Title</th><th>Performer(s)</th><th>Length</th>")
+            + _listing("Music", ["Cue One", "Cue Two", "Cue Three"], caption="<caption>Score</caption>")
+            + "</body></html>")
+    assert [s["title"] for s in wfs.parse_songs(page)] == ["Little Light of Mine"] and wfs.score_tracks(page) == 3
+
+
+def test_wikipedia_film_songs_franchise_pages_not_followed():
+    page = """<html><body><div class="mw-heading mw-heading2"><h2 id="Music">Music</h2></div>
+<div role="note" class="hatnote">Main articles: <a href="https://en.wikipedia.org/wiki/Superman_II_(soundtrack)">Superman II (soundtrack)</a>
+and <a href="https://en.wikipedia.org/wiki/Superman_music">Superman music</a>
+and <a href="https://en.wikipedia.org/wiki/Music_of_the_DC_Universe">Music of the DC Universe</a></div></body></html>"""
+    assert wfs.soundtrack_articles(page) == ["Superman II (soundtrack)"]
+
+
+def test_wikipedia_film_songs_one_listing_per_film(store_for):
+    s = store_for("hindi-films")
+    fid = s.find_or_create_by_xref("container", "wikidata", "Q5", "Film X")
+    s.upsert_claim(fid, "wikipedia", value="Film X", source_id="wikidata")
+    ctx, _ = _ctx(s, "https://en.wikipedia.org/wiki/Film_X", TRACKS)
+    wfs.extract(ctx)
+    # The soundtrack page lists the same songs again, plus one more: only the new one is added.
+    extra = TRACKS.replace('<tr class="tracklist-total-length">',
+                           '<tr><th>4.</th><td>"Bonus Song"</td><td>Shaan</td><td>3:00</td></tr>'
+                           '<tr class="tracklist-total-length">').split('<table class="wikitable">')[0]
+    ctx, _ = _ctx(s, "https://en.wikipedia.org/wiki/Film_X_(soundtrack)", extra)
+    wfs.extract(ctx)
+    titles = [x["title"] for x in filmsongs.load_songs(s)[fid]]
+    assert sorted(titles) == ["Bonus Song", "Koi Kahe", "Koi Kahe (Reprise)", "Tamma Tamma (Recreated)"]
+    # Reading the same page again adds nothing.
+    wfs.extract(ctx)
+    assert len(filmsongs.load_songs(s)[fid]) == 4
+
+
+def test_soundtrack_only_tracks_and_composer_roles():
+    def song(i, page, **kw):
+        return {"id": i, "film": 1, "title": f"Song {i}", "page": page, "ver": None, **kw}
+    by = {1: [song(1, "Film Y"), song(2, "Film Y (soundtrack)"), song(3, None)],
+          2: [{**song(4, "Old Film (soundtrack)"), "film": 2}]}
+    n = filmsongs.mark_soundtrack(by, {1: 2015, 2: 1975}, {1: {"Film Y"}, 2: {"Old Film"}}, 1980)
+    assert n == 1 and filmsongs.is_soundtrack_only(by[1][1]) and not filmsongs.is_new_composition(by[1][1])
+    assert not filmsongs.is_soundtrack_only(by[1][0]) and not filmsongs.is_soundtrack_only(by[2][0])  # before 1980
+    assert filmsongs.mark_soundtrack(by, {1: 2015}, {}, None) == 0  # a register without the rule
+    f = {"kind": "composer_mismatch", "detail": "x"}
+    films._resolve_composer(f, {"wikidata": ["Carl W. Stalling"], "wikipedia": ["Edgar M. Sampson"]}, {}, None,
+                            {"wikidata": "score", "wikipedia": "song"})
+    assert f["status"] == "resolved" and "Wikidata names the score composer" in f["rule"]

@@ -289,6 +289,15 @@
         "review_hours_per_week": {"type": ["number", "null"]}
       }
     },
+    "film_register": {
+      "type": "object", "additionalProperties": false,
+      "description": "How a film register (identity.kind: register) counts its songs and reads its sources.",
+      "properties": {
+        "soundtrack_only_from": {"type": "integer", "description": "From this year on, a track listed only on a soundtrack album's own Wikipedia page (not the film's article) is shown as on the soundtrack, not counted as one of the film's songs."},
+        "composer_roles": {"type": "object", "additionalProperties": {"type": "string", "enum": ["score", "song", "music director"]},
+                           "description": "What each source's film composer is (e.g. wikidata: score, wikipedia: song); sources naming different roles do not disagree."}
+      }
+    },
     "open_questions": {"type": "array", "items": {"type": "string"}}
   }
 }

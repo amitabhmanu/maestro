@@ -528,6 +528,7 @@ async function boot() {
   const [idx, cat] = await Promise.all([getJson("canon/index.json").catch(() => ({})), getJson("catalogue.json").catch(() => ({}))]);
   S.index = idx.maestros || [];
   S.registers = idx.registers || [];
+  { const i = S.registers.findIndex(r => r.slug === lsGet("filmReg")); if (i > 0) FS.ri = i; }
   S.cat = cat.maestros || [];
   S.collections = cat.collections || {};
   document.getElementById("v-films").hidden = !S.registers.length;
@@ -2052,9 +2053,9 @@ function readyCard(x) {
     <div style="min-width:0"><h3>${esc(m.name)}</h3><div class="m">${esc([x.genre, x.country, yrs].filter(Boolean).join(" · "))}</div>
     <div class="n">${m.units.toLocaleString()} ${esc(m.unit)}s →</div></div></button>`;
 }
-function filmsCard(r) {
-  return `<a class="rcard" href="#films"><span class="disc" style="--h:28" aria-hidden="true"><b>FILM</b></span>
-    <div style="min-width:0"><h3>${esc(r.name)}</h3><div class="m">Every film, matched across Wikidata, Wikipedia and HFGK. Separate from any maestro.</div>
+function filmsCard(r, i) {
+  return `<a class="rcard" href="#films" onclick="setReg(${+i})"><span class="disc" style="--h:28" aria-hidden="true"><b>FILM</b></span>
+    <div style="min-width:0"><h3>${esc(r.name)}</h3><div class="m">Every film, matched film by film across its sources. Separate from any maestro.</div>
     <div class="n">${r.films.toLocaleString()} films →</div></div></a>`;
 }
 function maestroCard(x, withNote = false) {
@@ -2274,7 +2275,10 @@ function renderDock() {
 addEventListener("resize", () => { const el = document.getElementById("dock"); document.documentElement.style.setProperty("--dock-h", (el.hidden ? 0 : el.offsetHeight) + "px"); });
 
 // ---------------------------------------------------------------- films (a film register: every film, apart from any maestro)
-const FS = { d: null, loading: null, q: "", flag: "", src: "", yFrom: "", yTo: "", sort: "year", limit: 200, sel: null };
+const FS = { d: null, loading: null, q: "", flag: "", src: "", yFrom: "", yTo: "", sort: "year", limit: 200, sel: null, ri: 0 };
+// Which register the Films view shows (Hindi films, American films...): one at a time, chosen in the view.
+const curReg = () => S.registers[FS.ri] || S.registers[0] || {};
+function setReg(i) { if (i === FS.ri || !S.registers[i]) return; Object.assign(FS, { ri: i, d: null, loading: null, err: null, sel: null, q: "", flag: "", src: "", limit: 200 }); FS.songs = {}; FS.songsLoading = {}; lsSet("filmReg", S.registers[i].slug); }
 // The film panel's width (px) on wide screens: twice the old 420px by default, set by dragging the splitter.
 const FILM_W = 840, FILM_W_MIN = 320, FILM_LIST_MIN = 360;
 FS.w = +lsGet("filmPanelW") || FILM_W;
@@ -2283,7 +2287,7 @@ const filmPanelW = () => Math.round(Math.max(FILM_W_MIN, Math.min(FS.w, innerWid
 // register's own: maestro = the register's slug, unit = the song's id in the register store (the snapshot's
 // song "id"), with the film's title as container. They sit in the same gem_tags store, ledger and exports as
 // canon tags; a canon's own tags (on its units) are separate and unchanged.
-const regSlug = () => (FS.d && FS.d.register && FS.d.register.slug) || (S.registers[0] || {}).slug;
+const regSlug = () => (FS.d && FS.d.register && FS.d.register.slug) || curReg().slug;
 const songTagId = x => tagDocId(regSlug(), x.id);
 function songTagRecord(x, f) { return { maestro: regSlug(), unit: x.id, title: x.t, year: f.year || null, container: f.title, film: f.id, singers: (x.s || []).slice(0, 12), tagged_at: new Date().toISOString() }; }
 function regTagged() { const slug = regSlug(), out = new Map(); for (const t of TAGS.map.values()) if (t.maestro === slug && t.film != null) out.set(+t.film, (out.get(+t.film) || 0) + 1); return out; }
@@ -2323,7 +2327,7 @@ const SRC_WORDS = { hfgk_online: "HFGK", wikidata: "Wikidata", wikipedia: "Wikip
 const flagWord = k => (FLAG_WORDS[k] || [roleName(k)])[0];
 async function loadFilms() {
   if (FS.d || FS.loading) return FS.loading;
-  const reg = S.registers[0];
+  const reg = curReg();
   FS.loading = (async () => {
     const r = await fetch(reg.file);
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
@@ -2379,7 +2383,8 @@ function filmSongs(f) {
   const nTagged = xs.filter(x => x.id != null && TAGS.map.has(songTagId(x))).length;
   const tagNote = canTag ? `<div class="medianote" style="margin:0 0 8px">${nTagged ? `${plural(nTagged, "song")} tagged as gems by you. ` : ""}Tag any song as a gem with ☆. ${esc(tagStoreNote())}${TAGS.msg ? ` ${esc(TAGS.msg)}` : ""}${TAGS.map.size ? ` <button class="linklike" type="button" data-tagx="export">Export tags</button>` : ""}</div>`
     : `<div class="medianote" style="margin:0 0 8px">Gem tags need a newer film snapshot (run maestro-explore with the register again).</div>`;
-  return `<h4>Songs <span class="muted" style="font-weight:400">(${xs.length}, from ${src}${f.new_songs != null && f.new_songs !== xs.length ? `; ${plural(f.new_songs, "new composition")}` : ""})</span></h4>
+  const albumOnly = xs.filter(x => x.on === "soundtrack").length;
+  return `<h4>Songs <span class="muted" style="font-weight:400">(${xs.length - albumOnly}${albumOnly ? ` in the film, ${albumOnly} more on the soundtrack album` : ""}, from ${src}${f.new_songs != null && f.new_songs !== xs.length - albumOnly ? `; ${plural(f.new_songs, "new composition")}` : ""})</span></h4>
     ${tagNote}<ol class="songlist">${xs.map(x => {
       const q = `${x.t} ${f.title} ${f.year || ""}`;
       const tags = [x.k ? SONG_KIND[x.k] + (x.ch && x.k !== "chorus" ? " + chorus" : "") : "", x.v || "", ...(x.r || []).map(r => `raga ${r}`)].filter(Boolean);
@@ -2389,7 +2394,7 @@ function filmSongs(f) {
       return `<li class="${[x.u ? "reused" : "", on ? "gemmed" : ""].filter(Boolean).join(" ")}">${tagBtn}<div class="st">${esc(x.t)}${x.d ? ` <span class="muted mono">${esc(x.d)}</span>` : ""}</div>
         <div class="sm">${x.s && x.s.length ? names(x.s) : `<span class="muted">singer not listed</span>`}${x.l && x.l.length && !same(x.l, f.lyr) ? ` · <span class="muted">lyrics</span> ${names(x.l)}` : ""}${x.m && x.m.length && !same(x.m, f.md) ? ` · <span class="muted">music</span> ${names(x.m)}` : ""}</div>
         ${x.sc && x.sc.length ? `<div class="sm"><span class="muted">on screen</span> ${names(x.sc)}</div>` : ""}
-        ${tags.length ? `<div class="sm muted">${esc(tags.join(" · "))}</div>` : ""}${reuse}
+        ${tags.length ? `<div class="sm muted">${esc(tags.join(" · "))}</div>` : ""}${reuse}${x.on === "soundtrack" ? `<div class="sm muted">On the soundtrack album, not listed as one of the film's songs</div>` : ""}
         <div class="sm"><a class="mlink search" href="${esc(ytSearch(q))}" target="_blank" rel="noopener noreferrer" title="A YouTube search, not a known video">▶ YouTube <span class="k">search</span></a> <a class="mlink search" href="${esc(lyricsSearch(x.t + " " + f.title))}" target="_blank" rel="noopener noreferrer" title="A web search, not a known page">✎ Lyrics <span class="k">search</span></a></div></li>`;
     }).join("")}</ol>`;
 }
@@ -2466,6 +2471,7 @@ function renderFilms() {
   const withSongs = res.filter(f => f.songs != null).length, songs = res.reduce((n, f) => n + (f.songs || 0), 0);
   const reusedN = res.reduce((n, f) => n + (f.reused_songs || 0), 0);
   const [y0, y1] = d.hfgk_years || [];
+  const albumN = d.films.reduce((a, f) => a + (f.soundtrack_songs || 0), 0);
   const rows = res.slice(0, FS.limit).map(f => `<div class="row" tabindex="0" data-film="${f.id}">
       <div class="yr mono">${f.year || "—"}</div>
       <div class="mainc"><div class="t">${esc(f.title)}${f.title_hi ? ` <span class="muted">${esc(f.title_hi)}</span>` : ""}</div>
@@ -2478,13 +2484,14 @@ function renderFilms() {
   FS.shown = sel ? sel.id : null;
   main.innerHTML = `<div class="browse${sel ? " has-detail" : ""}" id="fbrowse" style="grid-template-columns:minmax(0,1fr)${wide ? ` 10px ${fw}px;column-gap:5px` : ""};--fw:${fw}px">
     <section style="min-width:0">
-      <div class="panel"><h2>${esc(S.registers[0].name)}: every film</h2>
-        <div class="sub">Films from Wikidata, Wikipedia's yearly lists and HFGK${y0 ? ` (songs and credits for ${y0}–${y1})` : ""}, with songs after ${y1 || 1985} from Wikipedia's soundtrack listings, matched film by film. Separate from any maestro's canon.</div>
+      <div class="panel"><h2>${S.registers.length > 1 ? `<select id="freg" aria-label="Which films">${S.registers.map((r, i) => opt(String(i), r.name, String(FS.ri))).join("")}</select>` : esc(curReg().name)}: every film</h2>
+        <div class="sub">${y0 ? `Films from Wikidata, Wikipedia's yearly lists and HFGK (songs and credits for ${y0}–${y1}), with songs after ${y1} from Wikipedia's soundtrack listings` : `Films from Wikidata and Wikipedia's yearly lists, with songs from Wikipedia's film and soundtrack listings${albumN ? `; from 1980, tracks found only on a soundtrack album are shown apart, as on the soundtrack` : ""}`}, matched film by film. Separate from any maestro's canon.</div>
         <div class="stats" style="display:flex;gap:18px;flex-wrap:wrap;margin-top:10px">
           <div><b class="mono">${res.length.toLocaleString()}</b> <span class="muted">films${res.length !== all.length ? ` of ${all.length.toLocaleString()}` : ""}</span></div>
           <div><b class="mono">${withSongs.toLocaleString()}</b> <span class="muted">with song lists</span></div>
           <div><b class="mono">${songs.toLocaleString()}</b> <span class="muted">songs</span></div>
           ${reusedN ? `<div><b class="mono">${reusedN.toLocaleString()}</b> <span class="muted">songs reused from earlier films</span></div>` : ""}
+          ${albumN ? `<div><b class="mono">${albumN.toLocaleString()}</b> <span class="muted">more on soundtrack albums only</span></div>` : ""}
           <div><b class="mono">${res.filter(f => f._open.length).length.toLocaleString()}</b> <span class="muted">to check</span></div>
           ${FS.tagged.size ? (n => `<div><b class="mono">${n.toLocaleString()}</b> <span class="muted">${n === 1 ? "song" : "songs"} you tagged as gems</span></div>`)([...FS.tagged.values()].reduce((a, b) => a + b, 0)) : ""}
         </div></div>
@@ -2507,6 +2514,7 @@ function renderFilms() {
   let t; q.oninput = () => { clearTimeout(t); t = setTimeout(() => { FS.q = q.value; FS.limit = 200; renderFilms(); const n = document.getElementById("fq"); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 180); };
   const bind = (id, key) => { document.getElementById(id).onchange = e => { FS[key] = e.target.value.trim(); FS.limit = 200; renderFilms(); }; };
   bind("fy0", "yFrom"); bind("fy1", "yTo"); bind("fflag", "flag"); bind("fsrc", "src"); bind("fsort", "sort");
+  const freg = document.getElementById("freg"); if (freg) freg.onchange = e => { setReg(+e.target.value); loadFilms(); render(); };
   const more = document.getElementById("fmore"); if (more) more.onclick = () => { FS.limit += 400; renderFilms(); };
   main.querySelectorAll("[data-film]").forEach(r => { const open = () => { FS.sel = +r.dataset.film; render(); const el = document.getElementById("detail"); if (el) el.scrollTop = 0; }; r.onclick = open; r.onkeydown = e => { if (e.key === "Enter") open(); }; });
   main.querySelectorAll("[data-fq]").forEach(b => b.onclick = () => { FS.q = b.dataset.fq; FS.sel = null; FS.limit = 200; render(); });

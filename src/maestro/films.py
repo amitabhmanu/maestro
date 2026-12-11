@@ -19,6 +19,10 @@ differently, song counts that differ) and a summary (summary.json, summary.md).
   maestro-films match --pack maestros/hindi-films [--dsn DSN]
   maestro-films report --pack maestros/hindi-films --out data/films
   maestro-films check-canon --pack maestros/hindi-films --canon maestros/rafi=DSN --out data/films
+  maestro-films place --pack maestros/hollywood-films --canon maestros/johnny-mercer=DSN [--source hollywood_films]
+
+`place` puts a work-level canon's songs (a lyricist's, whose other sources name no films) in the
+register's films: see `place_canon`.
 """
 
 from __future__ import annotations
@@ -36,7 +40,7 @@ from typing import Any, Iterable
 from maestro import config
 from maestro.pack import load_pack
 from maestro.resolve import Groups, Normaliser, _distinct_pairs, _squash_container, fold, queue_review, skeleton  # noqa: F401  (skeleton is re-exported)
-from maestro.store import Store
+from maestro.store import Store, StoreError
 
 ANCHOR_SOURCES = ("wikidata", "wikipedia")  # sources other records are matched to, best first
 FILM_ROLES = ("composer", "lyricist", "director", "producer", "actor", "screenwriter", "cinematographer", "editor",
@@ -44,7 +48,7 @@ FILM_ROLES = ("composer", "lyricist", "director", "producer", "actor", "screenwr
 # Film facts kept as they come, for the explorer's film page (see `film_details`).
 EXTRA_FIELDS = ("banner", "distributor", "record_company", "subject", "release", "censor", "box_office", "budget",
                 "award", "based_on", "remade_as", "soundtrack", "soundtrack_article", "album_release", "language",
-                "country", "link", "alt_title")
+                "country", "link", "alt_title", "film_genre", "movement", "broadcaster", "work_kind")
 
 
 # ---- names ---------------------------------------------------------------------
@@ -589,8 +593,10 @@ def load_decisions(store: Store) -> dict[int, dict[str, dict[str, Any]]]:
 
 def resolve_flags(film: Film, flags: list[dict[str, Any]], norm: Normaliser,
                   decisions: dict[str, dict[str, Any]] | None = None,
-                  era: tuple[int, int] | None = None) -> list[dict[str, Any]]:
-    """Add `status`, `rule` and (where it settles a value) `value` to each flag, in place."""
+                  era: tuple[int, int] | None = None,
+                  composer_roles: dict[str, str] | None = None) -> list[dict[str, Any]]:
+    """Add `status`, `rule` and (where it settles a value) `value` to each flag, in place.
+    `composer_roles` (the pack's `film_register.composer_roles`) names what each source's composer is."""
     decisions = decisions or {}
     years = {m.source: m.year for m in film.members if m.year and m.source}
     composers = {m.source: m.composers for m in film.members if m.composers and m.source}
@@ -608,7 +614,7 @@ def resolve_flags(film: Film, flags: list[dict[str, Any]], norm: Normaliser,
         elif kind == "year_mismatch":
             _resolve_year(f, years)
         elif kind == "composer_mismatch":
-            _resolve_composer(f, composers, years, norm)
+            _resolve_composer(f, composers, years, norm, composer_roles or {})
         elif kind == "title_spelling":
             _resolve_title(f, film, norm)
         elif kind == "not_in_hfgk" and not in_era:
@@ -644,14 +650,20 @@ def _resolve_year(f: dict[str, Any], years: dict[str, int]) -> None:
     if wd is not None and wp is not None:
         if wd < wp or abs(wd - wp) == 1:
             f.update(status="resolved", value=wp,
-                     rule="Wikipedia's year list (the Indian release); Wikidata's earliest date is often a "
+                     rule="Wikipedia's year list (the home-country release); Wikidata's earliest date is often a "
                           "festival premiere or an earlier release")
         else:  # the user's rule (19 Nov 2026): Wikipedia's year wins over Wikidata's
             f.update(status="resolved", value=wp, rule="Wikipedia's year list, as you chose over Wikidata")
 
 
 def _resolve_composer(f: dict[str, Any], composers: dict[str, list[str]], years: dict[str, int],
-                      norm: Normaliser) -> None:
+                      norm: Normaliser, roles: dict[str, str] | None = None) -> None:
+    named = {roles[s] for s in composers if s in (roles or {})}
+    if len(named) > 1 and all(s in roles for s in composers):
+        # Two roles, not a disagreement (Amitabh, R3b, 11 Dec 2026): each source's name kept in its role.
+        f.update(status="resolved", rule="each in its role: " + ", ".join(
+            f"{SOURCE_WORDS.get(s, s)} names the {roles[s]} composer" for s in sorted(composers)))
+        return
     if "hfgk_online" not in composers:
         return  # Wikidata against Wikipedia, neither a register: a person decides
     h = composers["hfgk_online"]
@@ -763,7 +775,7 @@ def report(store: Store, out: Path) -> dict[str, Any]:
                        | {i for m in film.members for i in open_matches.get(m.id, [])})
         if items:
             flags.append({"kind": "match_review", "detail": f"review items {items}"})
-        resolve_flags(film, flags, norm, decisions.get(film.id), era)
+        resolve_flags(film, flags, norm, decisions.get(film.id), era, _register_opts(store).get("composer_roles"))
         apply_resolutions(row, flags)
         row["flags"] = "; ".join(sorted({f["kind"] for f in flags if f["status"] == "open"}))
         rows.append(row)
@@ -780,6 +792,13 @@ def report(store: Store, out: Path) -> dict[str, Any]:
                            "severity": f.get("severity", ""), "detail": f["detail"], "status": f["status"],
                            "rule": f["rule"], "value": _cell(f.get("value"))})
     song_rows = _add_details_and_songs(store, films, rows)
+    # Short films stay only when they have songs (Amitabh, 28 Nov 2026): a register lists feature films.
+    shorts = {f.id for f in films if any("short_film" in m.extra.get("work_kind", []) for m in f.members)}
+    left_out = [r for r in rows if r["film_id"] in shorts and not int(r["song_count"] or 0)]
+    if left_out:
+        gone = {r["film_id"] for r in left_out}
+        rows = [r for r in rows if r["film_id"] not in gone]
+        review = [r for r in review if r["film_id"] not in gone]
     rows.sort(key=lambda r: (r["year"] or 9999, (r["title"] or "").casefold()))
     review.sort(key=lambda r: (r["flag"], r["year"] or 9999, (r["title"] or "").casefold()))
     _write_csv(out / "films.csv", rows)
@@ -794,7 +813,8 @@ def report(store: Store, out: Path) -> dict[str, Any]:
     songs = sum(int(r["song_count"] or 0) for r in rows)
     hfgk_films = sum(1 for f in films if f.by_source("hfgk_online"))
     summary = {
-        "films": len(films),
+        "films": len(rows),
+        "shorts_left_out": len(left_out),
         "films_with_wikidata": sum(1 for f in films if f.by_source("wikidata")),
         "films_with_hfgk": hfgk_films,
         "hfgk_matched_to_wikidata": sum(1 for f in films if f.by_source("hfgk_online") and f.by_source("wikidata")),
@@ -804,6 +824,7 @@ def report(store: Store, out: Path) -> dict[str, Any]:
         "songs_listed_after_hfgk": sum(int(r["song_count"] or 0) for r in rows if not r["hfgk_id"]),
         "new_songs": sum(int(r["new_songs"] or 0) for r in rows),
         "reused_songs": sum(int(r["reused_songs"] or 0) for r in rows),
+        "soundtrack_songs": sum(int(r.get("soundtrack_songs") or 0) for r in rows),
         "films_with_credits": sum(1 for r in rows if r["cast"] or r["producers"]),
         "films_with_awards": sum(1 for r in rows if r["awards_won"] or r["awards_nominated"]),
         "remakes": sum(1 for r in rows if r["based_on"]),
@@ -818,7 +839,7 @@ def report(store: Store, out: Path) -> dict[str, Any]:
             "SELECT count(*) AS n FROM review_item WHERE status = 'open' AND kind = 'film_match'").fetchone()["n"],
     }
     (out / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), "utf-8")
-    (out / "summary.md").write_text(_summary_md(summary), "utf-8")
+    (out / "summary.md").write_text(_summary_md(summary, store.pack.data["identity"]["name"]), "utf-8")
     return summary
 
 
@@ -843,7 +864,7 @@ def film_details(film: Film, by_qid: dict[str, int] | None = None) -> dict[str, 
         if crew.get(role):
             out[key] = crew[role][:15] if role == "actor" else crew[role]
     for k, key in (("banner", "banner"), ("distributor", "dist"), ("record_company", "label"), ("subject", "genre"),
-                   ("language", "lang"), ("alt_title", "aka")):
+                   ("language", "lang"), ("alt_title", "aka"), ("country", "country"), ("broadcaster", "broadcaster")):
         vals = [v for v in extra.get(k, []) if isinstance(v, str)]
         if vals:
             out[key] = vals
@@ -874,6 +895,13 @@ def film_details(film: Film, by_qid: dict[str, int] | None = None) -> dict[str, 
         awards.append({k: a[k] for k in ("award", "year", "status", "to") if a.get(k)})
     if awards:
         out["awards"] = sorted(awards, key=lambda a: (a.get("status") != "won", a.get("year") or 0, a["award"]))
+    for k, key in (("film_genre", "wd_genre"), ("movement", "movement")):
+        vals = []
+        for v in extra.get(k, []):
+            if isinstance(v, dict) and v.get("qid") and all(x["qid"] != v["qid"] for x in vals):
+                vals.append({"qid": v["qid"], "label": v.get("label")})
+        if vals:
+            out[key] = vals
     for k, key in (("based_on", "based_on"), ("remade_as", "remade_as")):
         vals = []
         for v in extra.get(k, []):
@@ -916,12 +944,17 @@ def _add_details_and_songs(store: Store, films: list[Film], rows: list[dict[str,
             "remade_as": "; ".join(b.get("label") or b["qid"] for b in d.get("remade_as", [])),
             "languages": "; ".join(d.get("lang", [])),
             **{f"{k}_id": (d.get("links") or {}).get(k, "") for k in ("tmdb", "letterboxd", "indiancine")},
-            "new_songs": "", "reused_songs": "",
+            "new_songs": "", "reused_songs": "", "soundtrack_songs": "",
         })
-    songs = filmsongs.load_songs(store)
+    groups = Groups(store)
+    songs = filmsongs.load_songs(store, groups)
     years = {r["film_id"]: r["year"] for r in rows}
     titles = {r["film_id"]: r["title"] for r in rows}
     filmsongs.mark_reuse(songs, years, titles)
+    filmsongs.mark_soundtrack(songs, years, filmsongs.film_articles(store, groups),
+                              _register_opts(store).get("soundtrack_only_from"))
+    # A song no source credits keeps no writer: a film's credited composer is mostly its score composer or
+    # music director, not its songwriter (1940s pilot; Amitabh, 28 Nov 2026).
     out = []
     for fid, fs in songs.items():
         r = by_id.get(fid)
@@ -929,10 +962,12 @@ def _add_details_and_songs(store: Store, films: list[Film], rows: list[dict[str,
             continue
         if any(x["src"] == "hfgk_online" for x in fs):
             fs = [x for x in fs if x["src"] == "hfgk_online"]
+        on_album = sum(1 for x in fs if filmsongs.is_soundtrack_only(x))
         if not r["song_count"]:
-            r["song_count"] = len(fs)
+            r["song_count"] = len(fs) - on_album
+        r["soundtrack_songs"] = on_album or ""
         r["new_songs"] = sum(1 for x in fs if filmsongs.is_new_composition(x))
-        r["reused_songs"] = sum(1 for x in fs if x.get("reuse")) or ""
+        r["reused_songs"] = sum(1 for x in fs if x.get("reuse") and not filmsongs.is_soundtrack_only(x)) or ""
         for x in fs:
             role = filmsongs.roles(x["sing"])
             u = x.get("reuse") or {}
@@ -943,7 +978,8 @@ def _add_details_and_songs(store: Store, films: list[Film], rows: list[dict[str,
                                                                                  and role["kind"] != "chorus" else ""),
                         "version": x["ver"] or "", "duration": x["dur"] or "",
                         "reuse": u.get("kind", ""), "reuse_of": f"{u.get('title') or ''} ({u.get('year') or ''})"
-                        if u.get("title") else "", "source": x["src"]})
+                        if u.get("title") else "", "source": x["src"], "credit_basis": x.get("basis") or "",
+                        "placement": x.get("placement") or "film"})
     out.sort(key=lambda r: (r["year"] or 9999, r["film"] or "", r["n"] or 0))
     return out
 
@@ -968,7 +1004,8 @@ def films_snapshot(store: Store, with_songs: bool = True) -> dict[str, Any]:
     decisions = load_decisions(store)
     for film in films:
         row = film_row(film)
-        flags = resolve_flags(film, film_flags(film, era, norm), norm, decisions.get(film.id), era)
+        flags = resolve_flags(film, film_flags(film, era, norm), norm, decisions.get(film.id), era,
+                              _register_opts(store).get("composer_roles"))
         apply_resolutions(row, flags)
         hfgk = film.one("hfgk_online")
         out.append({
@@ -989,6 +1026,8 @@ def films_snapshot(store: Store, with_songs: bool = True) -> dict[str, Any]:
     years = {f["id"]: f["year"] for f in out}
     titles = {f["id"]: f["title"] for f in out}
     filmsongs.mark_reuse(songs, years, titles)
+    filmsongs.mark_soundtrack(songs, years, filmsongs.film_articles(store, groups),
+                              _register_opts(store).get("soundtrack_only_from"))
     by_decade: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for f in out:
         fs = songs.get(f["id"], [])
@@ -997,8 +1036,11 @@ def films_snapshot(store: Store, with_songs: bool = True) -> dict[str, Any]:
         # Songs from Wikipedia are only used where HFGK has none (HFGK lists every song 1931-1985).
         if any(x["src"] == "hfgk_online" for x in fs):
             fs = [x for x in fs if x["src"] == "hfgk_online"]
+        on_album = sum(1 for x in fs if filmsongs.is_soundtrack_only(x))
+        if on_album:
+            f["soundtrack_songs"] = on_album
         if f["songs"] is None:
-            f["songs"] = len(fs)
+            f["songs"] = len(fs) - on_album
             if not f["md"]:
                 f["md"] = list(dict.fromkeys(n for x in fs for n in x["md"]))
             if not f["lyr"]:
@@ -1007,7 +1049,7 @@ def films_snapshot(store: Store, with_songs: bool = True) -> dict[str, Any]:
                 count = Counter(n for x in fs for n in x["sing"])
                 f["sing"] = [n for n, _ in count.most_common()]
         f["new_songs"] = sum(1 for x in fs if filmsongs.is_new_composition(x))
-        reused = [x for x in fs if x.get("reuse")]
+        reused = [x for x in fs if x.get("reuse") and not filmsongs.is_soundtrack_only(x)]
         if reused:
             f["reused_songs"] = len(reused)
         f["song_src"] = "hfgk_online" if fs[0]["src"] == "hfgk_online" else fs[0]["src"]
@@ -1015,6 +1057,8 @@ def films_snapshot(store: Store, with_songs: bool = True) -> dict[str, Any]:
         f["song_file"] = decade
         for x in fs:
             by_decade[decade].append(_song_out(f["id"], x))
+    shorts = {f.id for f in films if any("short_film" in m.extra.get("work_kind", []) for m in f.members)}
+    out = [f for f in out if f["id"] not in shorts or f.get("songs")]  # shorts only with songs
     out.sort(key=lambda r: (r["year"] or 9999, (r["title"] or "").casefold()))
     d = store.pack.data["identity"]
     return {"format": 2, "register": {"slug": d["slug"], "name": d["name"]},
@@ -1029,21 +1073,34 @@ def _song_out(film_id: int, x: dict[str, Any]) -> dict[str, Any]:
     # "id" is the song's entity id in the register store: gem tags on register songs key on it.
     out = {"id": x["id"], "f": film_id, "n": x["n"], "t": x["title"], "s": x["sing"], "l": x["lyr"], "m": x["md"],
            "sc": x["screen"], "r": x["raga"], "d": x["dur"], "v": x["ver"], "k": r["kind"],
-           "ch": r["chorus"], "u": x.get("reuse"), "p": x["part"], "src": x["src"]}
+           "ch": r["chorus"], "u": x.get("reuse"), "p": x["part"], "src": x["src"],
+           "b": x.get("basis") if x.get("basis") not in (None, "song") else None,
+           "on": "soundtrack" if filmsongs.is_soundtrack_only(x) else None}
     return {k: v for k, v in out.items() if v not in (None, [], "", False)}
 
 
-def _summary_md(s: dict[str, Any]) -> str:
-    lines = ["# Hindi film register: summary", "",
-             f"- Films: {s['films']:,} ({s['films_with_wikidata']:,} with a Wikidata item, "
-             f"{s['films_with_hfgk']:,} in HFGK)",
-             f"- HFGK films matched to Wikidata: {s['hfgk_matched_to_wikidata']:,} of {s['films_with_hfgk']:,}",
-             f"- Songs (HFGK, {s['hfgk_years'][0]}-{s['hfgk_years'][1]}): {s['songs_hfgk']:,}" if s["hfgk_years"]
-             else "- Songs: none from HFGK yet",
-             f"- Open match reviews: {s['open_match_reviews']:,}", "", "## Flags", ""]
+def _summary_md(s: dict[str, Any], name: str = "Hindi film register") -> str:
+    hfgk = bool(s["films_with_hfgk"])
+    lines = [f"# {name}: summary", "",
+             f"- Films: {s['films']:,} ({s['films_with_wikidata']:,} with a Wikidata item"
+             + (f", {s['films_with_hfgk']:,} in HFGK)" if hfgk else ")")]
+    if hfgk:
+        lines += [f"- HFGK films matched to Wikidata: {s['hfgk_matched_to_wikidata']:,} of {s['films_with_hfgk']:,}",
+                  f"- Songs (HFGK, {s['hfgk_years'][0]}-{s['hfgk_years'][1]}): {s['songs_hfgk']:,}" if s["hfgk_years"]
+                  else "- Songs: none from HFGK yet"]
+    else:
+        lines.append(f"- Songs: {s['songs']:,}")
+    if s.get("soundtrack_songs"):
+        lines.append(f"- Also on soundtrack albums only (not counted as the films' songs): {s['soundtrack_songs']:,}")
+    lines += [f"- Open match reviews: {s['open_match_reviews']:,}", "", "## Flags", ""]
     lines += [f"- {k}: {v:,}" for k, v in s["flags"].items()]
     lines += ["", "## Films by decade", ""] + [f"- {k}: {v:,}" for k, v in s["by_decade"].items()]
     return "\n".join(lines) + "\n"
+
+
+def _register_opts(store: Store) -> dict[str, Any]:
+    """The pack's `film_register` options (how this register counts songs and reads composers)."""
+    return store.pack.data.get("film_register") or {}
 
 
 def _write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
@@ -1098,6 +1155,175 @@ def canon_films(canon: Store) -> list[Film]:
     for f in records.values():
         out[groups.find(f.id)].append(f)
     return [Film(root, ms) for root, ms in sorted(out.items())]
+
+
+# Section titles of a score or stage film, never one song: not matched by title alone.
+GENERIC_TITLES = {"finale", "prologue", "epilogue", "overture", "main title", "end title", "end titles", "intro",
+                  "introduction", "entracte", "intermission", "exit music", "reprise", "medley", "opening", "theme",
+                  "main theme", "love theme", "lullaby"}
+
+
+def place_canon(register: Store, canon: Store, source_id: str, out: Path | None = None,
+                accepted: set[tuple[str, int, str]] | None = None) -> dict[str, Any]:
+    """Place a maestro's songs in the register's films (a canon whose unit is the work, such as a
+    lyricist's: its other sources list songs without films).
+
+    A register song becomes a canon unit in its film (kind `film_song`, which the pack's
+    `canon_model.kind_tiers` tiers, and a `part_of` claim on a film container
+    keyed by the film's Wikidata id) when its listing credits the maestro as a writer, or when the canon
+    already holds a song of the same title and the film is the maestro's (another of its songs credits
+    the maestro as a writer) or the listing names a co-writer the canon gives that song. A song the
+    register marks as an earlier film's, reused, joins that film's unit as a later appearance, not a new
+    song. The register source is `source_id`, one of the canon pack's sources. Matches the rules cannot
+    confirm are written to `possible-placements.csv` for review; nothing is placed by year alone. The
+    user's answers to that review, `accepted` (film, year, song), are placed with the basis "user".
+    """
+    from maestro import filmsongs
+
+    pack = canon.pack.data
+    ident = pack["identity"]
+    me = [ident["name"], *ident.get("variants", [])]
+    span = ident.get("active") or [None, None]
+    lo = (span[0] or 0) - 1
+    hi = (span[1] or 9999) + 1
+    norm = Normaliser.for_store(register)
+    groups = Groups(register)
+    films = {f.id: f for f in films_in_groups(register)}
+    songs = filmsongs.load_songs(register, groups)
+    years = {fid: f.pick("year") for fid, f in films.items()}
+    titles = {fid: f.pick("title") for fid, f in films.items()}
+    filmsongs.mark_reuse(songs, years, titles)
+
+    def is_me(names: list[str]) -> bool:
+        return any(names_agree([n], [m], norm) for n in names for m in me)
+
+    # The canon's own songs by title, with the co-writers and years its sources give them. Titles are
+    # compared word for word (English titles: a consonant skeleton would join "Baía" and "Baby-O").
+    def words(t: str) -> str:
+        return norm.title(re.sub(r"[()\[\]]", " ", fold(t or "").replace("’", "'").replace("'", "")))
+
+    known: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    cowriters: dict[int, list[str]] = defaultdict(list)
+    unit_years: dict[int, set[int]] = defaultdict(set)
+    for r in canon.conn.execute(
+            """SELECT c.entity_id, c.field, c.value FROM claim c WHERE c.status = 'active' AND (c.field = 'year'
+                 OR (c.field = 'credit_unlinked' AND c.value ->> 'role' IN ('composer', 'lyricist', 'songwriter')))"""
+    ).fetchall():
+        if r["field"] == "year" and isinstance(r["value"], int):
+            unit_years[r["entity_id"]].add(r["value"])
+        elif r["field"] == "credit_unlinked":
+            cowriters[r["entity_id"]].append(r["value"]["name"])
+    for r in canon.conn.execute(canon._canon_units_sql(), canon._canon_params()).fetchall():
+        k = words(r["label"])
+        if k:
+            known[k].append({"id": r["id"], "title": r["label"], "cowriters": cowriters.get(r["id"], []),
+                             "years": unit_years.get(r["id"], set())})
+
+    def same_title(t: str) -> list[dict[str, Any]]:
+        k = words(t)
+        if not k or k in GENERIC_TITLES:
+            return []
+        got = list(known.get(k, []))
+        if len(k.split()) >= 3:  # "I'm an Old Cowhand" / "I'm an Old Cowhand (From the Rio Grande)"
+            got += [c for kk, cs in known.items() if kk != k and len(kk.split()) >= 3
+                    and (kk.startswith(k + " ") or k.startswith(kk + " ")) for c in cs]
+        return got
+
+    maestro = canon.maestro_entity()
+    def writer(s: dict[str, Any]) -> bool:
+        return is_me(s["lyr"]) or is_me(s["md"])
+
+    my_films = {fid for fid, ss in songs.items() if any(writer(s) and not s.get("reuse") for s in ss)}
+    # A film where two or more different songs carry titles of the canon's songs is the maestro's too.
+    for fid, ss in songs.items():
+        if len({words(s["title"]) for s in ss if same_title(s["title"])}) >= 2:
+            my_films.add(fid)
+    placed: dict[str, int] = {}  # title words -> canon unit
+    stats: Counter = Counter()
+    possible: list[dict[str, Any]] = []
+    placed_films: list[int] = []
+
+    def claim(eid, fld, value=None, ref=None):
+        canon.upsert_claim(eid, fld, value=value, ref_entity_id=ref, source_id=source_id,
+                           extractor="maestro-films place", extractor_version="1")
+
+    def film_container(fid: int) -> int:
+        f = films[fid]
+        qid = f.pick("qid")
+        key = f"film:{qid}" if qid else f"film:{titles[fid]}|{years[fid]}"
+        cid = canon.find_or_create_by_xref("container", source_id, key, titles[fid] or key)
+        claim(cid, "title", titles[fid] or key)
+        claim(cid, "container_kind", "film")
+        if years[fid]:
+            claim(cid, "year", years[fid])
+        if qid:
+            claim(cid, "wikidata", qid)
+        return cid
+
+    order = sorted(songs, key=lambda fid: (years.get(fid) or 9999, fid))
+    for fid in order:
+        y = years.get(fid)
+        if fid not in films or y is None or not lo <= y <= hi:
+            continue
+        for s in songs[fid]:
+            same = same_title(s["title"])
+            basis = None
+            if writer(s):
+                basis = "credited"
+            elif not same:
+                continue
+            elif fid in my_films:
+                basis = "title in the maestro's film"
+            elif any(names_agree(s["lyr"] + s["md"], c["cowriters"], norm) for c in same):
+                basis = "title and co-writer"
+            elif not (s["lyr"] + s["md"]) and any(abs(y - cy) <= 1 for c in same for cy in c["years"]):
+                basis = "title and year"
+            elif (titles[fid], y, s["title"]) in (accepted or set()):
+                basis = "user"
+            else:
+                possible.append({"film": titles[fid], "year": y, "wikidata": films[fid].pick("qid") or "",
+                                 "song": s["title"], "writers": "; ".join(s["lyr"] + s["md"]),
+                                 "singers": "; ".join(s["sing"]), "canon_songs": "; ".join(c["title"] for c in same),
+                                 "canon_years": "; ".join(str(x) for c in same for x in sorted(c["years"]))})
+                continue
+            # One song, one unit: a reprise, another version in the same film, or the song again in a later
+            # film (the register's reuse mark, or the same title already placed) joins the first one.
+            base = norm.title(re.sub(r"(\s*[(\[][^)\]]*[)\]])+\s*$", "", s["title"] or "").replace("’", "").replace("'", ""))
+            earlier = next((u for kk, u in placed.items() if kk == base or (
+                min(len(kk.split()), len(base.split())) >= 3 and (kk.startswith(base + " ") or base.startswith(kk + " ")))),
+                None)
+            cid = film_container(fid)
+            if earlier is not None:
+                kind = (s.get("reuse") or {}).get("kind") or "same title, placed earlier"
+                claim(earlier, "part_of", {"reuse": kind}, ref=cid)  # the earliest film stays its container
+                stats["reused"] += 1
+                continue
+            uid = canon.find_or_create_by_xref(canon.pack.unit, source_id, f"song:{s['id']}", s["title"])
+            placed[base] = uid
+            claim(uid, "title", s["title"])
+            claim(uid, "part_of", {"position": s["n"]} if s["n"] else {}, ref=cid)
+            claim(uid, "work_kind", "film_song")  # the pack's canon_model.kind_tiers gives its tier
+            claim(uid, "placement", {"basis": basis, "film": titles[fid], "year": y})
+            for role, names in (("lyricist", s["lyr"]), ("composer", s["md"]), ("singer", s["sing"])):
+                for n in names:
+                    if is_me([n]):
+                        claim(uid, "credit", {"role": role}, ref=maestro)
+                    else:
+                        claim(uid, "credit_unlinked", {"role": role, "name": n})
+            placed_films.append(fid)
+            stats[basis] += 1
+    result = {"placed": sum(v for k, v in stats.items() if k != "reused"), **stats,
+              "films": len(set(placed_films)), "possible": len(possible)}
+    if out is not None:
+        out.mkdir(parents=True, exist_ok=True)
+        path = out / "possible-placements.csv"
+        with path.open("w", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, fieldnames=["film", "year", "wikidata", "song", "writers", "singers", "canon_songs",
+                                               "canon_years"])
+            w.writeheader()
+            w.writerows(possible)
+        result["possible_file"] = str(path)
+    return result
 
 
 def check_canon(register: Store, canon: Store, out: Path) -> dict[str, Any]:
@@ -1190,20 +1416,44 @@ def _song_pages(store: Store, size: int) -> list[str]:
     return out
 
 
+def _article_batches(store: Store, size: int) -> list[str]:
+    """Films the register knows only from Wikipedia: ask Wikidata for the item of each one's article, so the
+    next `match` joins them by article (Amitabh, 28 Nov 2026: Wikidata often lacks their country of origin)."""
+    from maestro.extractors.wikidata_language_films import article_films_url
+
+    articles = sorted({a for f in films_in_groups(store) if not f.by_source("wikidata")
+                       for a in [f.pick("article", ("wikipedia",))] if a})
+    return [article_films_url(articles[i:i + size]) for i in range(0, len(articles), size)]
+
+
 PLANS: dict[str, tuple[str, int, Any]] = {
+    "wikidata_ids": ("wikidata_language_films", 50, _article_batches),
     "wikidata": ("wikidata_film_details", 80, _wikidata_batches),
     "wikipedia_songs": ("wikipedia_film_songs", 1, _song_pages),
 }
 
 
 def plan(store: Store, what: str, batch: int | None = None) -> dict[str, Any]:
+    """Queue an enrichment's jobs. A URL this store already fetched with that extractor is skipped, and
+    planning stops at the pack's per-round crawl budget, so plan and crawl can alternate until done."""
     extractor, default, urls = PLANS[what]
-    queued = 0
+    done = {r["url"] for r in store.conn.execute(
+        "SELECT url FROM job WHERE extractor = %s AND status = 'done'", (extractor,)).fetchall()}
+    queued = left = 0
     with store.conn.transaction():
         for url in urls(store, batch or default):
-            job = store.enqueue_crawl(url, extractor, "enrich", priority=10 if what == "wikidata" else 5)
+            if url in done:
+                continue
+            if left:
+                left += 1
+                continue
+            try:
+                job = store.enqueue_crawl(url, extractor, "enrich", priority=5 if what == "wikipedia_songs" else 10)
+            except StoreError:  # the round's budget is full: the rest waits for the next plan
+                left = 1
+                continue
             queued += 0 if job.get("already_queued") else 1
-    return {"what": what, "extractor": extractor, "queued": queued}
+    return {"what": what, "extractor": extractor, "queued": queued, "left_for_next_round": left}
 
 
 # ---- command line ---------------------------------------------------------------------
@@ -1211,7 +1461,7 @@ def plan(store: Store, what: str, batch: int | None = None) -> dict[str, Any]:
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="maestro-films", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("command", choices=["match", "report", "check-canon", "decide", "plan"])
+    p.add_argument("command", choices=["match", "report", "check-canon", "place", "decide", "plan"])
     p.add_argument("--what", choices=list(PLANS), help="plan: which enrichment to queue (then run maestro-crawl "
                                                         "with no --seed)")
     p.add_argument("--batch", type=int, default=0, help="plan: films per request (default per source)")
@@ -1221,7 +1471,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--pack", required=True, help="a register pack, e.g. maestros/hindi-films")
     p.add_argument("--dsn", help="register store (default $MAESTRO_DSN_<SLUG>)")
     p.add_argument("--out", type=Path, help="folder for report files (default <data dir>/<slug>/report)")
-    p.add_argument("--canon", action="append", default=[], help="check-canon: maestros/<slug>=<dsn> (repeatable)")
+    p.add_argument("--canon", action="append", default=[], help="check-canon, place: maestros/<slug>=<dsn> (repeatable)")
+    p.add_argument("--accept", type=Path, help="place: TSV of the user's accepted possible placements "
+                                               "(film, year, song)")
+    p.add_argument("--source", help="place: the canon pack's source id for this register (default: the register's "
+                                    "slug with underscores)")
     args = p.parse_args(argv)
     pack = load_pack(args.pack)
     if pack.data["identity"].get("kind") != "register":
@@ -1246,6 +1500,24 @@ def main(argv: list[str] | None = None) -> int:
             p.error("decide needs FILM_ID FLAG VALUE")
         fid, flag, value = args.decision
         result = decide(store, int(fid), flag, value, args.note)
+    elif args.command == "place":
+        if len(args.canon) != 1:
+            p.error("place needs one --canon maestros/<slug>=<dsn>")
+        folder, _, cdsn = args.canon[0].partition("=")
+        cpack = load_pack(folder)
+        canon = Store.connect(config.dsn_for(cpack.slug, cdsn or None), cpack)
+        canon.migrate()
+        canon.sync_sources()
+        sid = args.source or pack.slug.replace("-", "_")
+        if sid not in {x["id"] for x in cpack.data["sources"]}:
+            p.error(f"{folder} has no source {sid!r} (pass --source)")
+        with canon.conn.transaction():
+            accepted = None
+            if args.accept:
+                with args.accept.open(encoding="utf-8") as fh:
+                    accepted = {(r["film"], int(r["year"]), r["song"]) for r in csv.DictReader(fh, delimiter="\t")}
+            result = place_canon(store, canon, sid, out / cpack.slug, accepted)
+        canon.close()
     else:
         if not args.canon:
             p.error("check-canon needs --canon maestros/<slug>=<dsn>")
