@@ -925,7 +925,7 @@ const ATLAS = (() => {
     const sx = X(12), mx = X(0);
     const hills = (() => { let d = `M0 ${ground}`; const r = rnd(42); for (let x = 0; x <= W2; x += 60) d += `L${x} ${(ground - 6 - r() * 16).toFixed(1)}`; return d + `L${W2} ${ground}Z`; })();
     const any = (by.any || []).sort((a, b) => tot[b] - tot[a]);
-    const clouds = any.length ? `<div class="at-clouds" role="list" aria-label="Ragas with no fixed time">${any.map(r => `<a role="listitem" href="${ragaHref(r)}" class="cloud${/malhar/i.test(r) ? " rain" : ""}${r === cur ? " cur" : ""}"${r === cur ? ' aria-current="page"' : ""} title="${esc(tip(r))}"><span>${esc(r)}</span><span class="mono">${fmt(tot[r])}</span></a>`).join("")}</div>` : "";
+    const clouds = any.length ? `<ul class="at-clouds" aria-label="Ragas with no fixed time">${any.map(r => `<li><a href="${ragaHref(r)}" class="cloud${/malhar/i.test(r) ? " rain" : ""}${r === cur ? " cur" : ""}"${r === cur ? ' aria-current="page"' : ""} title="${esc(tip(r))}"><span>${esc(r)}</span><span class="mono">${fmt(tot[r])}</span></a></li>`).join("")}</ul>` : "";
     const ci = cur && info[cur], tops = (by[np] || []).sort((a, b) => tot[b] - tot[a]).slice(0, 2);
     const say = cur
       ? `${cur} in the day: ${ci && ci.time ? `sung ${String(times[ci.time] || ci.time).toLowerCase()}` : "no fixed time of day, so it drifts in the clouds"}${ci && ci.thaat ? `, ${ci.thaat} thaat` : ""}${ci && ci.season ? `, ${ci.season}` : ""}${ci && ci.mood ? `, mood ${ci.mood}` : ""}. The canons hold ${fmt(tot[cur] || 0)} songs in it. Scroll sideways through the day.`

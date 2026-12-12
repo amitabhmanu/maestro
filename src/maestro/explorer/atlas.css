@@ -523,7 +523,8 @@ button.at-badge { border: 0; cursor: pointer; }
 .at-dayscroll .rg.cur circle { fill: #ffd76a; stroke: #fff; stroke-width: 3; filter: drop-shadow(0 0 16px rgba(255, 215, 106, 1)); }
 .at-dayscroll .rg.cur text { font-size: 15px; }
 .at-scene[data-id]:not([data-id=""]) .at-dayscroll .rg:not(.cur) circle { fill: rgba(255, 255, 255, .35); }
-.at-clouds { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 4px; }
+.at-clouds { display: flex; flex-wrap: wrap; gap: 10px; padding: 4px 0 0; margin: 0; list-style: none; }
+.at-playrow .muted { color: var(--stage-2); }
 .at-clouds .cloud { position: relative; display: inline-flex; gap: 8px; align-items: baseline; padding: 8px 18px; border-radius: 999px; background: rgba(230, 230, 250, .14); color: var(--stage-ink) !important; text-decoration: none; font-weight: 600; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2); }
 .at-clouds .cloud .mono { color: var(--stage-2); font-weight: 400; font-size: 12px; }
 .at-clouds .cloud:hover, .at-clouds .cloud.cur { background: rgba(255, 215, 106, .3); }
