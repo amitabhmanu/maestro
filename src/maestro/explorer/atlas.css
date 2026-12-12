@@ -294,6 +294,20 @@ button.at-badge { border: 0; cursor: pointer; }
   .at-art .lead { animation: at-fade-in .5s ease backwards; }
 }
 
+/* ---------------------------------------------------------------- sound */
+.at-soundbtn[aria-pressed="true"] { border-color: #e2b75a; color: #e2b75a; }
+.at-soundchip { position: fixed; z-index: 39; left: 16px; bottom: 16px; max-width: min(520px, calc(100vw - 32px)); display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 14px; border-radius: 12px; background: var(--stage); color: var(--stage-ink); box-shadow: 0 10px 30px rgba(0, 0, 0, .3); font-size: 13px; transform: translateY(140%); opacity: 0; pointer-events: none; transition: transform .35s cubic-bezier(.2, .7, .2, 1), opacity .3s ease; }
+.at-soundchip.on { transform: none; opacity: 1; pointer-events: auto; }
+.at-soundchip .note { color: #e2b75a; font-size: 18px; }
+.at-soundchip .txt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.at-soundchip .txt span { color: var(--stage-2); }
+.at-soundchip a { color: #e2b75a; font-size: 12px; white-space: nowrap; }
+.at-soundchip button { background: transparent; border: 1px solid rgba(255, 255, 255, .2); color: var(--stage-ink); border-radius: 8px; min-width: 30px; min-height: 30px; cursor: pointer; }
+@media (prefers-reduced-motion: no-preference) {
+  .at-soundchip.on .note { animation: at-pulse 1.6s ease-in-out infinite; }
+}
+@keyframes at-pulse { 50% { opacity: .45; } }
+
 /* ---------------------------------------------------------------- motion (none for reduced motion) */
 .at-top { view-transition-name: at-top; }
 .at-dock { view-transition-name: at-dock; }

@@ -42,6 +42,7 @@ const ATLAS = (() => {
   function navigate(draw) {
     const h = (location.hash || "").slice(1), root = document.documentElement;
     const run = () => { const out = draw(); return out && typeof out.then === "function" ? Promise.race([out, new Promise(r => setTimeout(r, 900))]) : out; };
+    if (h !== lastHash) setTimeout(() => soundUpdate(h), 0);
     if (h === lastHash || !motionOK() || !document.startViewTransition) { lastHash = h; return run(); }
     root.dataset.nav = depth(h) > depth(lastHash) ? "in" : depth(h) < depth(lastHash) ? "out" : "side";
     lastHash = h;
@@ -56,6 +57,82 @@ const ATLAS = (() => {
     const img = a.querySelector("img"); if (!img || !motionOK()) return;
     img.style.viewTransitionName = "film-pic"; img.dataset.vtPic = "";
   }, true);
+  // ---------------------------------------------------------------- sound
+  // With sound on (off by default, kept in the browser), each page plays a short stretch of a song that fits it:
+  // the place, genre, wave, decade, raga or maestro's best-known songs with a free recording on the Internet
+  // Archive (sound.json). It streams from archive.org; nothing is copied. A film playing in the dock wins.
+  const SND = { on: lsGet("atlasSound") === "on", key: null, el: null, data: null, last: null, timer: 0, fade: 0 };
+  const CLIP_SECONDS = 28;
+  function soundKeys(h) {
+    const p = h.split("/"), m = h.match(/^([a-z0-9-]+)\/[a-z]+$/);
+    if (m && !h.startsWith("atlas")) return [`maestro:${m[1]}`];
+    if (p[0] !== "atlas" && h) return [];
+    if (p[1] === "maestro" && p[2]) return [`maestro:${p[2]}`];
+    if (p[1] === "maestros") return ["all"];
+    if (p[1] === "film") return [];  // the film page has the film itself
+    const up = (table, id) => { const out = []; let k = id; while (k && table[k] && !out.includes(k)) { out.push(k); k = table[k].parent; } return out; };
+    if (p[1] === "place" && p[2]) return up(L().places, p[2]).filter(k => !["world", "region"].includes(L().places[k].kind)).map(k => "place:" + k);
+    if (p[1] === "genre" && p[2]) return up(L().genres, p[2]).filter(k => L().genres[k].parent).map(k => "genre:" + k);
+    if (["wave", "decade", "lens"].includes(p[1]) && p[2]) return [`${p[1]}:${p[2]}`];
+    return ["all"];
+  }
+  function soundBtn() {
+    return `<button type="button" class="at-theme at-soundbtn" data-sound-btn aria-pressed="${SND.on}" aria-label="Music on page changes: ${SND.on ? "on" : "off"}. Change"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/>${SND.on ? '<path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.6a6 6 0 0 1 0 8.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>' : '<path d="M11 6l4 4M15 6l-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>'}</svg><span>${SND.on ? "Sound" : "Sound off"}</span></button>`;
+  }
+  function soundChip() {
+    let c = document.getElementById("at-soundchip");
+    if (!c) { c = document.createElement("div"); c.id = "at-soundchip"; c.className = "at-soundchip"; c.setAttribute("aria-live", "polite"); document.body.appendChild(c); }
+    return c;
+  }
+  function fadeTo(target, ms, then) {
+    const a = SND.el; if (!a) return then && then();
+    cancelAnimationFrame(SND.fade);
+    const from = a.volume, t0 = performance.now();
+    const step = now => { const t = Math.min(1, (now - t0) / ms); a.volume = Math.max(0, Math.min(1, from + (target - from) * t));
+      if (t < 1) SND.fade = requestAnimationFrame(step); else if (then) then(); };
+    SND.fade = requestAnimationFrame(step);
+  }
+  function soundStop(hideChip = true) {
+    clearTimeout(SND.timer);
+    if (SND.el && !SND.el.paused) fadeTo(0, 500, () => SND.el.pause());
+    if (hideChip) soundChip().classList.remove("on");
+    SND.key = null;
+  }
+  async function soundUpdate(h) {
+    if (!SND.on) return;
+    if (typeof D !== "undefined" && D.cur) return soundStop();
+    const keys = soundKeys(h);
+    if (!keys.length) return soundStop();
+    try { SND.data ??= (await shard("canon/atlas/sound.json")).sound || {}; } catch { return; }
+    const key = keys.find(k => (SND.data[k] || []).length);
+    if (!key) return soundStop();
+    if (key === SND.key && SND.el && !SND.el.paused) return;
+    const list = SND.data[key].filter(c => /^https:\/\/archive\.org\/download\//.test(c.a));
+    const pool = list.length > 1 ? list.filter(c => c.a !== SND.last) : list;
+    const clip = pool[Math.floor(Math.random() * pool.length)]; if (!clip) return;
+    SND.key = key; SND.last = clip.a;
+    const start = () => {
+      const a = SND.el || (SND.el = new Audio());
+      a.preload = "auto"; a.volume = 0; a.src = clip.a;
+      a.onloadedmetadata = () => { if (isFinite(a.duration) && a.duration > 60) a.currentTime = Math.min(35, a.duration * .2); };
+      a.play().then(() => {
+        fadeTo(.7, 900);
+        clearTimeout(SND.timer); SND.timer = setTimeout(() => fadeTo(0, 2500, () => a.pause()), CLIP_SECONDS * 1000);
+      }).catch(() => {});
+      const c = soundChip();
+      c.innerHTML = `<span class="note" aria-hidden="true">♪</span><span class="txt"><b>${esc(clip.t)}</b> <span>${esc(clip.m)}${clip.f ? " · " + esc(clip.f) : ""}${clip.y ? " (" + clip.y + ")" : ""}${clip.r ? " · raga " + esc(clip.r) : ""}</span></span><a href="${esc(clip.p)}" rel="noopener" title="The recording on the Internet Archive">archive.org</a><button type="button" data-sound-off aria-label="Turn music off">✕</button>`;
+      c.classList.add("on");
+    };
+    if (SND.el && !SND.el.paused) fadeTo(0, 450, () => { SND.el.pause(); start(); }); else start();
+  }
+  document.addEventListener("click", ev => {
+    const b = ev.target.closest("[data-sound-btn], [data-sound-off]"); if (!b) return;
+    SND.on = b.hasAttribute("data-sound-btn") ? !SND.on : false;
+    lsSet("atlasSound", SND.on ? "on" : "off");
+    document.querySelectorAll("[data-sound-btn]").forEach(x => x.outerHTML = soundBtn());
+    if (SND.on) soundUpdate((location.hash || "").slice(1)); else soundStop();
+  });
+
   function stagger(root) {
     if (!motionOK()) return;
     root.querySelectorAll(".at-grid2, .at-grid3, .at-grid4, .at-wall, .at-decades, .at-regs, .at-bars, .at-chart, .at-art .strip").forEach(g => {
@@ -129,7 +206,7 @@ const ATLAS = (() => {
       <div class="at-search"><label class="sr" for="at-q">Search the atlas</label>
         <input id="at-q" type="search" autocomplete="off" placeholder="A place, genre, wave or maestro" aria-controls="at-qres">
         <div id="at-qres" class="at-qres" role="listbox" hidden></div></div>
-      ${themeBtn()}
+      ${soundBtn()}${themeBtn()}
     </div></header>`;
   }
   function footer() {
@@ -957,7 +1034,7 @@ const ATLAS = (() => {
     }
     function queue() { return D.q.map((x, i) => `<li><a href="${esc(x.h)}">${esc(x.t)}</a><button type="button" data-dk="play" data-i="${i}">Play</button><button type="button" data-dk="rm" data-i="${i}" aria-label="Remove ${esc(x.t)}">✕</button></li>`).join("") || `<li class="muted">Nothing queued. Add a free film from its page.</li>`; }
   }
-  function dockPlay(item) { if (!okEmbed(item.e)) return; D.cur = item; drawDock(); }
+  function dockPlay(item) { if (!okEmbed(item.e)) return; soundStop(); D.cur = item; drawDock(); }
   function dockClick(ev) {
     const b = ev.target.closest("[data-dk]"); if (!b) return;
     const k = b.dataset.dk, i = +b.dataset.i;

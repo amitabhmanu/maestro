@@ -156,3 +156,25 @@ def test_build_art_ranks_posters_and_rolls_up_places():
     assert art["decade:1950s"]["films"][0]["r"] == "hindi-films" and "place:calcutta" not in art
     assert art["lens:ragas"] == art["reg:hindi-films"]
     assert art["place:bombay"]["img"]["thumb"] == "t"
+
+
+def test_build_sound_files_clips_under_each_tag_best_known_first():
+    from maestro import atlas as A
+    from maestro.atlasbuild import build_sound
+
+    at = A.load()
+    snaps = {"rafi": {"units": [
+        {"id": 1, "title": "Known", "year": 1960, "container": 9, "pop": {"reach": 90}, "styles": [{"n": "Yaman", "st": "sourced"}]},
+        {"id": 2, "title": "Rare", "year": 1955, "container": 9, "pop": {"reach": 10}}],
+        "containers": {"9": {"title": "Film", "year": 1960}}}}
+    shards = {"rafi": {"industry": "bollywood", "units": {"1": [["bombay"], ["filmi-qawwali"], ["bw-golden-age"]],
+                                                          "2": [["bombay"], [], []]}}}
+    rows = [{"maestro": "rafi", "unit": "1", "identifier": "a b", "file": "x y.mp3"},
+            {"maestro": "rafi", "unit": "2", "identifier": "c", "file": "z.mp3"},
+            {"maestro": "rafi", "unit": "3", "identifier": "d", "file": "w.mp3"}]
+    snd = build_sound(at, snaps, shards, rows, {"rafi": "Mohammed Rafi"})
+    assert [c["t"] for c in snd["place:bombay"]] == ["Known", "Rare"] and "place:ind" in snd
+    assert snd["raga:Yaman"][0]["a"] == "https://archive.org/download/a%20b/x%20y.mp3"
+    assert snd["lens:ragas"] == snd["raga"] and snd["maestro:rafi"][0]["m"] == "Mohammed Rafi"
+    assert "genre:filmi-qawwali" in snd and "wave:bw-golden-age" in snd and "decade:1950s" in snd
+    assert snd["reg:hindi-films"] and len(snd["all"]) == 2

@@ -27,6 +27,7 @@ import csv
 import gzip
 import hashlib
 import json
+import urllib.parse
 import re
 from difflib import SequenceMatcher
 from pathlib import Path
@@ -291,6 +292,63 @@ def build_art(at: A.Atlas, reg_shards: dict[str, dict[str, list[dict[str, Any]]]
             if q and q in lex_images:
                 out.setdefault(f"{kind}:{i}", {"films": []})["img"] = lex_images[q]
     for lens, key in LENS_ART.items():
+        if key in out:
+            out[f"lens:{lens}"] = out[key]
+    return out
+
+
+# ---- sound ---------------------------------------------------------------------
+
+SOUND_CLIPS = 6
+LENS_SOUND = {"ragas": "raga", "borrowed-tunes": "reg:hindi-films", "languages": "reg:hindi-films",
+              "teams": "reg:hindi-films", "studios": "reg:hindi-films"}
+
+
+def build_sound(at: A.Atlas, snaps: dict[str, dict[str, Any]], shards: dict[str, dict[str, Any]],
+                rows: list[dict[str, str]], names: dict[str, str]) -> dict[str, Any]:
+    """Clips for the pages (`sound.json`): the canons' song recordings on the Internet Archive (the recordings
+    ledger), each under the places, genres (with their parents), waves, decade, raga and maestro its song is
+    tagged with, the best-known songs first (reach), at most `SOUND_CLIPS` a page. The site streams a short
+    stretch from archive.org when a visitor turns sound on; nothing is copied."""
+    def up(table: dict[str, dict[str, Any]], i: str) -> list[str]:
+        out, cur = [i], table.get(i, {}).get("parent")
+        while cur and cur not in out:
+            out.append(cur)
+            cur = table.get(cur, {}).get("parent")
+        return out
+
+    units = {slug: {str(u["id"]): u for u in snap.get("units", [])} for slug, snap in snaps.items()}
+    cands: dict[str, list[tuple]] = {}
+    for r in rows:
+        slug, u = r.get("maestro"), units.get(r.get("maestro"), {}).get(str(r.get("unit")))
+        if not u or not r.get("identifier") or not r.get("file"):
+            continue
+        conts = snaps[slug].get("containers") or {}
+        c = conts.get(str(u.get("container"))) or {}
+        y = u.get("year") if isinstance(u.get("year"), int) else c.get("year") if isinstance(c.get("year"), int) else None
+        tags = (shards.get(slug) or {}).get("units", {}).get(str(u["id"])) or [[], [], []]
+        ragas = [x["n"] for x in u.get("styles") or [] if x.get("st") in ("confirmed", "sourced")]
+        item = {"a": f"https://archive.org/download/{urllib.parse.quote(r['identifier'])}/{urllib.parse.quote(r['file'])}",
+                "p": r.get("page") or f"https://archive.org/details/{r['identifier']}", "t": u.get("title") or r.get("title", ""),
+                "m": names.get(slug, slug), "s": slug, "f": c.get("title") or "", "y": y}
+        if ragas:
+            item["r"] = ragas[0]
+        keys = {"all", f"maestro:{slug}"} | ({f"decade:{_dec(y)}"} if y else set())
+        keys |= {f"place:{x}" for pid in tags[0] for x in up(at.places.rows, pid)}
+        keys |= {f"genre:{x}" for gid in tags[1] for x in up(at.genres.rows, gid)}
+        keys |= {f"wave:{w}" for w in tags[2]}
+        keys |= {f"raga:{x}" for x in ragas} | ({"raga"} if ragas else set())
+        reg = at.industries.get((shards.get(slug) or {}).get("industry") or "", {}).get("register")
+        if reg:
+            keys.add(f"reg:{reg}")
+        reach = (u.get("pop") or {}).get("reach") or 0
+        for k in keys:
+            cands.setdefault(k, []).append((-reach, item["t"], item))
+    out: dict[str, Any] = {}
+    for k, xs in cands.items():
+        xs.sort(key=lambda x: (x[0], x[1]))
+        out[k] = [x[2] for x in xs[:SOUND_CLIPS]]
+    for lens, key in LENS_SOUND.items():
         if key in out:
             out[f"lens:{lens}"] = out[key]
     return out
@@ -823,6 +881,10 @@ def build(web: Path, atlas_dir: Path = A.DEFAULT_DIR, catalogue: Path | None = N
     reg_of = {agg["industry"]: slug for slug, agg in reg_aggs.items()}
     wrote(p, "art", _dump(p, {"format": "maestro-atlas-art/1",
                                "art": build_art(at, reg_shards, lex_img, snaps, reg_of)}))
+    # clips for the pages
+    rec_rows = _rows(recordings or M.RECORDINGS)
+    p = out / "sound.json"
+    wrote(p, "sound", _dump(p, {"format": "maestro-atlas-sound/1", "sound": build_sound(at, snaps, canon_shards, rec_rows, names)}))
     # observations
     obs = apply_decisions(observations(at, reg_aggs, canon_aggs, lenses, names))
     p = out / "observations.json"
