@@ -2,10 +2,10 @@
 inside the site, each with the reason it may be shown.
 
 - `films`: for every register film with a Wikidata id, Wikidata's Internet Archive item (P724), YouTube
-  video (P1651) and Commons video (P10), with its copyright status (P6216). An Internet Archive film is
-  offered only when Wikidata says the film is in the public domain (uploaders' own licence notes on
-  archive.org are not trusted: many are wrong) or it was released before 1931 (public domain in the United
-  States by date). A Commons video is free by Commons' rules. A YouTube video Wikidata names is listed
+  video (P1651) and Commons video (P10), with its copyright status (P6216). Whatever a site lets us embed is
+  shown (Amitabh, 12 Dec 2026), each row with its `rights`: public domain (Wikidata says so, or released before
+  1931; uploaders' own licence notes on archive.org are not trusted), free licence (Commons), rights holder
+  (a channel in `youtube_channels.tsv`) or unconfirmed, when the page names the site, uploader and link. A YouTube video Wikidata names is listed
   as a link; whether it may be embedded is checked where a YouTube key is (the PC).
 - `recordings`: song recordings found on the Internet Archive by a canon's recordings search (rows marked
   new, same as before or better than before, piracy rips and covers already left out), as listen links
@@ -41,10 +41,13 @@ from maestro.images import _q, sparql
 DEFAULT_LEDGER = Path("maestros/atlas/media.tsv")
 RECORDINGS = Path("maestros/atlas/recordings.tsv")
 REC_COLUMNS = ["maestro", "unit", "title", "year", "identifier", "file", "page", "embed", "licence", "note"]
-COLUMNS = ["subject", "register", "title", "year", "kind", "id", "embed", "status", "basis"]
+COLUMNS = ["subject", "register", "title", "year", "kind", "id", "embed", "status", "rights", "source", "channel", "basis"]
 PD = "Q19652"  # public domain
 PD_BY_DATE_BEFORE = 1931  # US: works published before 1931 are in the public domain as of 2026
 CLEAN = {"new", "same as before", "better than before"}
+# Amitabh, 12 Dec 2026: whatever a site lets us embed is shown; where the rights are not clear, the page says
+# where it came from (site, uploader, link).
+IA_UNCONFIRMED = "uploaded to the Internet Archive; rights not confirmed, the Internet Archive allows embedding"
 YT_LEDGER = Path("maestros/atlas/youtube.tsv")
 YT_COLUMNS = ["id", "found", "privacy", "upload", "embeddable", "blocked", "allowed", "seconds", "channel", "checked"]
 YT_API = "https://www.googleapis.com/youtube/v3/videos"
@@ -89,15 +92,17 @@ def film_media(registers: dict[str, dict[str, Any]], user_agent: str, chunk: int
                     st, why = "playable", "Wikidata: public domain"
                 elif year and year < PD_BY_DATE_BEFORE:
                     st, why = "playable", f"released {year}: public domain in the US by date"
-                else:
-                    st, why = "link", "no public domain statement: link only"
-                rows.append({**base, "kind": "internet_archive", "id": ident,
-                             "embed": ia_embed(ident) if st == "playable" else "", "status": st, "basis": why})
+                else:  # the Internet Archive lets anyone embed its items: shown, with where it came from
+                    st, why = "playable", IA_UNCONFIRMED
+                rows.append({**base, "kind": "internet_archive", "id": ident, "embed": ia_embed(ident), "status": st,
+                             "rights": "unconfirmed" if why == IA_UNCONFIRMED else "public domain",
+                             "source": f"https://archive.org/details/{ident}", "basis": why})
             for vid in sorted(d["vid"]):
                 name = urllib.parse.unquote(vid.rsplit("/", 1)[-1]).replace(" ", "_")
                 rows.append({**base, "kind": "commons_video", "id": name,
                              "embed": f"https://commons.wikimedia.org/wiki/File:{urllib.parse.quote(name)}?embedplayer=yes",
-                             "status": "playable", "basis": "Wikimedia Commons file (free by Commons' rules)"})
+                             "status": "playable", "rights": "free licence", "source": f"https://commons.wikimedia.org/wiki/File:{urllib.parse.quote(name)}",
+                             "basis": "Wikimedia Commons file (free by Commons' rules)"})
             for yt in sorted(d["yt"]):
                 rows.append({**base, "kind": "youtube", "id": yt, "embed": "", "status": "unchecked",
                              "basis": "named on Wikidata; embedding to check with the YouTube key"})
@@ -234,6 +239,15 @@ def apply_youtube(film_rows: list[dict[str, Any]], yt: dict[str, dict[str, str]]
     channels = rights_channels() if channels is None else channels
     pd = {r["subject"] for r in film_rows if r.get("basis") == "Wikidata: public domain"}
     for r in film_rows:
+        if r.get("kind") == "internet_archive":  # rows written before the 12 Dec rule
+            if r.get("status") == "link" or r.get("basis", "").startswith("no public domain statement"):
+                r.update(status="playable", embed=ia_embed(r["id"]), basis=IA_UNCONFIRMED)
+            r["rights"] = "unconfirmed" if r.get("basis") == IA_UNCONFIRMED else "public domain"
+            r["source"] = f"https://archive.org/details/{r['id']}"
+            continue
+        if r.get("kind") == "commons_video":
+            r.update(rights="free licence", source=f"https://commons.wikimedia.org/wiki/File:{urllib.parse.quote(r['id'])}")
+            continue
         if r.get("kind") != "youtube":
             continue
         y = yt.get(r["id"])
@@ -246,18 +260,16 @@ def apply_youtube(film_rows: list[dict[str, Any]], yt: dict[str, dict[str, str]]
         year = int(r["year"]) if str(r.get("year") or "").isdigit() else None
         free = r["subject"] in pd or (year is not None and year < PD_BY_DATE_BEFORE)
         rights = y.get("channel") in channels
-        if ok and secs >= FULL_FILM_SECONDS and (free or rights):
-            whose = "public domain" if free else "the channel holds its rights"
-            r.update(status="playable", embed=nocookie(r["id"]),
-                     basis=f"named on Wikidata; a {secs // 60}-minute upload{by} ({whose}); {why}")
-        elif ok and secs >= FULL_FILM_SECONDS:
-            r.update(status="link", embed="",
-                     basis=f"named on Wikidata; a {secs // 60}-minute upload{by}; whose rights are not confirmed, so link only")
+        right = "public domain" if free else "rights holder" if rights else "unconfirmed"
+        src = {"source": f"https://www.youtube.com/watch?v={r['id']}", "channel": y.get("channel", "")}
+        if ok and secs >= FULL_FILM_SECONDS:
+            r.update(status="playable", embed=nocookie(r["id"]), rights=right, **src,
+                     basis=f"named on Wikidata; a {secs // 60}-minute upload{by}; {why}")
         elif ok:
-            r.update(status="clip", embed=nocookie(r["id"]),
+            r.update(status="clip", embed=nocookie(r["id"]), rights=right, **src,
                      basis=f"named on Wikidata; a {max(secs // 60, 1)}-minute clip or trailer{by}; {why}")
         else:
-            r.update(status="link", embed="", basis=f"named on Wikidata; {why}")
+            r.update(status="link", embed="", rights="", **src, basis=f"named on Wikidata; {why}")
     return film_rows
 
 
@@ -265,9 +277,10 @@ def write_ledger(path: Path, rows: list[dict[str, Any]]) -> None:
     rows = sorted(rows, key=lambda r: (r["register"], str(r["year"]), r["title"].lower(), r["kind"], r["id"]))
     with path.open("w", encoding="utf-8", newline="") as f:
         f.write("# Atlas film media (maestro-media films): Wikidata's Internet Archive items, Commons videos and YouTube\n"
-                "# videos for register films. status: playable (embed allowed, basis says why), clip (YouTube: a trailer\n"
-                "# or clip that may be embedded), link (link out only), unchecked (YouTube: embedding not yet checked).\n")
-        w = csv.DictWriter(f, COLUMNS, delimiter="\t", extrasaction="ignore", lineterminator="\n")
+                "# videos for register films. status: playable (the site lets us embed it), clip (YouTube: a trailer or clip\n"
+                "# that may be embedded), link (link out only), unchecked (YouTube: embedding not yet checked). rights: public\n"
+                "# domain, free licence, rights holder or unconfirmed (the page then names the source and uploader).\n")
+        w = csv.DictWriter(f, COLUMNS, delimiter="\t", extrasaction="ignore", lineterminator="\n", restval="")
         w.writeheader()
         w.writerows(rows)
 

@@ -116,13 +116,31 @@ def _images_by_subject(rows: list[dict[str, str]]) -> dict[str, dict[str, str]]:
 
 
 def _film_media(rows: list[dict[str, str]]) -> dict[str, dict[str, str]]:
-    """A whole film to watch inside the site, per Wikidata id (playable rows only; Commons, then archive.org,
-    then a YouTube upload checked to allow embedding)."""
-    order = {"commons_video": 0, "internet_archive": 1, "youtube": 2}
+    """A film to watch inside the site, per Wikidata id: every row the site lets us embed (Amitabh, 12 Dec 2026),
+    those with known rights first (Commons, then archive.org, then YouTube), then YouTube and archive.org uploads
+    whose rights are not confirmed (the page names the source and uploader); a YouTube trailer or clip only when
+    there is no whole film (`clip`)."""
+    kinds = {"commons_video": 0, "internet_archive": 1, "youtube": 2}
+    unconfirmed = {"youtube": 3, "internet_archive": 4}
+
+    def rank(r):
+        k = r.get("kind", "")
+        return unconfirmed.get(k, 5) if r.get("rights") == "unconfirmed" else kinds.get(k, 5)
+
     out: dict[str, dict[str, str]] = {}
-    for r in sorted(rows, key=lambda r: order.get(r.get("kind", ""), 3)):
-        if r.get("status") == "playable" and r.get("embed") and r["subject"] not in out:
-            out[r["subject"]] = {"kind": r["kind"], "embed": r["embed"], "basis": r.get("basis", "")}
+    for r in sorted(rows, key=rank):
+        if r.get("status") not in ("playable", "clip") or not r.get("embed"):
+            continue
+        cur = out.get(r["subject"])
+        if cur and not (cur.get("clip") and r["status"] == "playable"):
+            continue
+        rec = {"kind": r["kind"], "embed": r["embed"], "basis": r.get("basis", "")}
+        for k in ("rights", "source", "channel"):
+            if r.get(k):
+                rec[k] = r[k]
+        if r["status"] == "clip":
+            rec["clip"] = True
+        out[r["subject"]] = rec
     return out
 
 
@@ -179,7 +197,7 @@ def build_register(at: A.Atlas, snap: dict[str, Any], industry: str, images: dic
                 agg["images"] += 1
             if f["wikidata"] in media:
                 rec["watch"] = media[f["wikidata"]]
-                agg["watch"] += 1
+                agg["watch"] += not media[f["wikidata"]].get("clip")
         shards.setdefault(d, []).append(rec)
         _bump(agg["films"], d)
         _bump(agg["songs"], d, n=new or 0)

@@ -408,7 +408,7 @@ const ATLAS = (() => {
         <div class="at-toggle" role="group" aria-label="Size the pins by"><span class="mono">SIZE BY</span>${toggle("films", "Films")}${toggle("songs", "Canon songs")}</div>
         <div id="at-map" class="at-map"><p class="muted">Drawing the map…</p></div></div>
       <div class="at-regs"><span class="mono k">REGISTERS</span>
-        ${regs.map(([slug, r]) => `<a class="at-reg" href="#films" data-reg="${esc(slug)}"><b>${esc(regName(slug))}</b><span class="mono big">${fmt(sum(r.films))} films</span><span>${fmt(sum(r.songs))} songs · ${fmt(r.watch || 0)} free films to watch</span></a>`).join("")}
+        ${regs.map(([slug, r]) => `<a class="at-reg" href="#films" data-reg="${esc(slug)}"><b>${esc(regName(slug))}</b><span class="mono big">${fmt(sum(r.films))} films</span><span>${fmt(sum(r.songs))} songs · ${fmt(r.watch || 0)} films to watch</span></a>`).join("")}
         <div class="at-reg muted">Pakistani and Malayalam cinema: canons only for now, no register yet.</div></div>
     </div></section>
     <div class="at-wrap at-body">
@@ -633,6 +633,18 @@ const ATLAS = (() => {
     if (hero) hero.appendChild(box); else lede.after(box);
     stagger(box);
   }
+  // Where a film to watch comes from. Whatever a site lets us embed is shown; when its rights are not
+  // confirmed the page names the site, the uploader and the link (Amitabh, 12 Dec 2026).
+  function watchSource(w, plain) {
+    const site = ({ commons_video: "Wikimedia Commons", youtube: "YouTube", internet_archive: "the Internet Archive" })[w.kind] || "its site";
+    const src = w.source && /^https:\/\//.test(w.source) ? w.source : "";
+    const by = w.channel ? `, uploaded by ${w.channel}` : "";
+    const rights = w.rights === "unconfirmed" ? `Its rights are not confirmed; ${site} allows it to be shown here.`
+      : w.rights === "public domain" ? "In the public domain." : w.rights === "free licence" ? "Under a free licence."
+      : w.rights === "rights holder" ? "Uploaded by the rights holder." : "";
+    const text = `Sourced from ${site}${by}. ${rights} It plays from ${site}; nothing is copied.`;
+    return plain ? text : `Sourced from ${src ? `<a href="${esc(src)}" rel="noopener">${esc(site)}</a>` : esc(site)}${esc(by)}. ${esc(rights)} It plays from ${esc(site)}${w.kind === "youtube" ? " in its privacy-enhanced mode" : ""}; nothing is copied.`;
+  }
   const creditNote = anchor => `<p class="small muted">Pictures from Wikimedia Commons, each under a free licence; authors and licences are on the <a href="credits.html${anchor ? "#" + anchor : ""}">image credits</a> page.</p>`;
   function maestrosPage() {
     const all = Object.entries(A.d.canons).filter(([s]) => S.index.some(m => m.slug === s));
@@ -690,7 +702,7 @@ const ATLAS = (() => {
     box.innerHTML = toggle + groups.map(([reg, d, films], gi) => `<details class="at-dec"${(open.length ? open[gi] : groups.length < 3) ? " open" : ""}><summary><b>${esc(d)}</b> <span class="muted">${esc(regName(reg))} · ${fmt(films.length)} films</span></summary>
       ${wall ? (() => { const w = films.filter(f => f.img && okImg(f.img.thumb)).sort((a, b) => (a.y || 0) - (b.y || 0) || String(a.t).localeCompare(b.t));
         return w.length ? `<div class="at-wall">${w.map(f => filmTile(reg, d, f)).join("")}</div>${w.length < films.length ? `<p class="small muted">${fmt(films.length - w.length)} more without a free picture: switch to the list.</p>` : ""}` : `<p class="small muted">None of these films has a free picture.</p>`; })() : `<ul class="at-films">${films.sort((a, b) => (a.y || 0) - (b.y || 0) || String(a.t).localeCompare(b.t)).map(f => `<li><a class="t" href="#atlas/film/${esc(reg)}/${esc(d)}/${f.id}">${esc(f.t)}</a><span class="mono muted">${f.y || ""}${f.n ? " · " + plural(f.n, "song") : ""}</span>
-        ${f.watch ? `<button type="button" class="at-badge" data-dock="${esc(JSON.stringify({ t: f.t + (f.y ? ` (${f.y})` : ""), e: f.watch.embed, h: `#atlas/film/${reg}/${d}/${f.id}` }))}" title="${esc(f.watch.basis || "")}">▶ Watch free</button>` : ""}${f.q ? `<a class="muted small" href="https://www.wikidata.org/wiki/${esc(f.q)}">Wikidata</a>` : ""}</li>`).join("")}</ul>`}</details>`).join("") + (wall && pics ? creditNote() : "") || `<p class="muted">No films found.</p>`;
+        ${f.watch ? `<button type="button" class="at-badge" data-dock="${esc(JSON.stringify({ t: f.t + (f.y ? ` (${f.y})` : ""), e: f.watch.embed, h: `#atlas/film/${reg}/${d}/${f.id}` }))}" title="${esc(f.watch.clip ? "A clip or trailer" : watchSource(f.watch, true))}">${f.watch.clip ? "▶ Clip" : "▶ Watch"}</button>` : ""}${f.q ? `<a class="muted small" href="https://www.wikidata.org/wiki/${esc(f.q)}">Wikidata</a>` : ""}</li>`).join("")}</ul>`}</details>`).join("") + (wall && pics ? creditNote() : "") || `<p class="muted">No films found.</p>`;
     box.querySelectorAll("[data-fview]").forEach(b => b.onclick = () => { A.filmView = b.dataset.fview; lsSet("atlasFilmView", A.filmView); drawFilms(box); box.querySelector(`[data-fview="${A.filmView}"]`)?.focus(); });    stagger(box);
   }
 
@@ -750,9 +762,9 @@ const ATLAS = (() => {
           ${chips(tagChips)}
           ${dl ? `<dl class="at-credits">${dl}</dl>` : ""}</div></div></div></section>
     <div class="at-wrap at-body">
-      ${watch ? `<section class="at-sec at-watch" aria-labelledby="w-h"><h2 id="w-h">Watch the film</h2><div class="at-player" id="at-player"><button type="button" class="at-btn" data-play="${esc(watch.embed)}">▶ Play on the page</button></div>
+      ${watch ? `<section class="at-sec at-watch" aria-labelledby="w-h"><h2 id="w-h">${watch.clip ? "Watch a clip" : "Watch the film"}</h2><div class="at-player" id="at-player"><button type="button" class="at-btn" data-play="${esc(watch.embed)}">▶ Play on the page</button></div>
         <p><button type="button" class="at-btn ghost" data-queue="${esc(JSON.stringify({ t: f.t + (f.y ? ` (${f.y})` : ""), e: watch.embed, h: location.hash }))}">＋ Add to the queue</button></p>
-        <p class="small muted">${esc(({ commons_video: "A Wikimedia Commons video", youtube: "A YouTube upload" })[watch.kind] || "An Internet Archive film")}: ${esc(watch.basis)}. It plays from ${({ commons_video: "Commons", youtube: "YouTube, in its privacy-enhanced mode" })[watch.kind] || "archive.org"}; nothing is copied.</p></section>` : ""}
+        <p class="small muted at-source">${watchSource(watch)}</p></section>` : ""}
       ${section("Songs", songs.length ? `<p class="small muted">${plural(nAll, "song")} from ${reg_t}${reused ? `, ${reused} reused from earlier films and not counted as new` : ""}. Tag any song as a gem with ☆.</p>
         <div class="at-tablebox" tabindex="0" role="region" aria-label="Table (scrolls sideways on narrow screens)"><table class="at-table at-songs"><thead><tr><th scope="col">#</th><th scope="col">Song</th><th scope="col">Singers</th><th scope="col">Lyrics</th><th scope="col">On screen</th><th scope="col"><span class="sr">Actions</span></th></tr></thead>
         <tbody>${songs.map(row).join("")}</tbody></table></div>` : `<p class="muted">${nNew ? `${plural(nNew, "song")}, not listed one by one yet.` : "No song list yet."}</p>`, "s-h")}
@@ -794,7 +806,7 @@ const ATLAS = (() => {
     const total = sum(byDec);
     return `<section class="at-hero"><div class="at-wrap"><nav class="at-crumbs mono" aria-label="Breadcrumb"><a href="#atlas/maestros">Maestros</a><span aria-hidden="true">/</span><span aria-current="page">${esc(c.name)}</span></nav>
       <div class="at-titlerow"><div class="at-mhead">${disc(c.name, slug, c.portrait)}<div><h1>${esc(c.name)}</h1><p class="lede">${esc([c.industry ? ((L().industries[c.industry] || {}).name || "") : "", c.home && c.home.place ? placeName(c.home.place) : "", ...((c.home && c.home.genres) || []).map(genreName)].filter(Boolean).join(" · "))}</p></div></div>
-      <dl class="at-stats"><div><dt>SONGS PLACED</dt><dd>${fmt(total)}</dd></div>${c.film != null ? `<div><dt>FILM SONGS</dt><dd>${fmt(c.film)}</dd></div>` : ""}${c.coverage ? `<div><dt>IN A FREE FILM</dt><dd>${fmt(c.coverage.in_watchable_film || 0)}</dd></div>` : ""}</dl></div></div></section>
+      <dl class="at-stats"><div><dt>SONGS PLACED</dt><dd>${fmt(total)}</dd></div>${c.film != null ? `<div><dt>FILM SONGS</dt><dd>${fmt(c.film)}</dd></div>` : ""}${c.coverage ? `<div><dt>IN A FILM TO WATCH</dt><dd>${fmt(c.coverage.in_watchable_film || 0)}</dd></div>` : ""}</dl></div></div></section>
     <div class="at-wrap at-body">
       ${section("Lenses", `<div class="at-grid4">${lenses.map(([v, n, t]) => `<a class="at-card" href="#${esc(slug)}/${v}"><span class="k mono">${esc(n)}</span><p class="small">${esc(t)}</p></a>`).join("")}</div>`, "l-h")}
       <div class="at-split">
