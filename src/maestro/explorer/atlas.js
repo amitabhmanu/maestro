@@ -829,6 +829,79 @@ const ATLAS = (() => {
     return { say, svg: `<svg class="river" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${paths}<g class="tags" aria-hidden="true">${tags.join("")}</g>${labs}</svg>` };
   }
 
+  // A genre's scene follows the genre (Amitabh, 12 Dec 2026): lamps for ghazal and bhajan, a mehfil for qawwali,
+  // a stage of spotlights for dance, rain for sad songs, a night sky for lullabies and love songs, a desert for
+  // westerns, a marquee for musicals; every other genre keeps the river of voices. All read the same counts.
+  const MOTIF = { lamps: ["ghazal", "filmi-ghazal", "filmi-bhajan", "theme-praise", "film-devotional", "film-mythological", "sa-light-song"],
+    mehfil: ["qawwali", "filmi-qawwali", "sufi", "filmi-mujra"], stage: ["filmi-dance", "filmi-item", "filmi-disco", "filmi-rock", "theme-party", "theme-wedding", "theme-festivals"],
+    rain: ["theme-sad", "theme-rain", "theme-complaint", "theme-waiting"], night: ["filmi-lori", "theme-moon", "theme-dream", "theme-romantic", "theme-haunting", "theme-eyes"],
+    desert: ["film-western"], marquee: ["film-musical", "film-music-film", "great-american-songbook", "hollywood-film-song"] };
+  const motifOf = id => { for (const k of chain(L().genres, id).reverse()) for (const [m, ids] of Object.entries(MOTIF)) if (ids.includes(k)) return m; return null; };
+  function gSeries(id) {
+    const e = entry("genre", id), bySongs = songsTotal(e) >= Math.max(1, filmsTotal(e) ? 12 : 1);
+    const V = flat(bySongs ? e.songs : e.films), D = decRange(Object.keys(V));
+    const voices = Object.entries(e.songs || {}).map(([c, by]) => [c, sum(by), by]).filter(r => r[1]).sort((a, b) => b[1] - a[1]);
+    return { D, V, unit: bySongs ? "songs" : "films", voices, max: Math.max(1, ...D.map(d => V[d] || 0)), name: genreName(id) };
+  }
+  const peakOf = (D, V) => D.reduce((a, d) => (V[d] || 0) > (V[a] || 0) ? d : a, D[0]);
+  const vLink = (c, inner, extra = "") => `<a href="#atlas/maestro/${esc(c)}" ${extra}>${inner}</a>`;
+  function vizMotif(id, w, h) {
+    const m = motifOf(id); if (!m) return null;
+    const G = gSeries(id), { D, V, max } = G; if (D.length < 2) return null;
+    const pad = 30, n = D.length, X = i => pad + (i + .5) * (w - 2 * pad) / n, col = (w - 2 * pad) / n, r = rnd(hueOf(id) + 3), ground = h - 26;
+    const labs = D.map((d, i) => `<text x="${X(i).toFixed(1)}" y="${h - 6}" text-anchor="middle" class="lab">${decLabel(d, col)}</text>`).join("");
+    const tip = d => `${d}: ${fmt(V[d] || 0)} ${G.unit}`, f = d => Math.sqrt((V[d] || 0) / max), pk = peakOf(D, V);
+    const top3 = G.voices.slice(0, 3).map(([c, t]) => `${canonName(c)} (${fmt(t)})`).join(", ");
+    let svg = "", say = "", extra = "";
+    if (m === "lamps") {
+      const lamps = D.map((d, i) => { const x = X(i), fh = 8 + f(d) * Math.min(150, (ground - 110) * .75), by = ground - 30;
+        return `<g class="lamp" style="--i:${i}"><title>${esc(tip(d))}</title><ellipse cx="${x.toFixed(1)}" cy="${by - fh * .45}" rx="${(8 + fh * .35).toFixed(1)}" ry="${(fh * .6 + 8).toFixed(1)}" class="halo" style="opacity:${(.15 + .6 * f(d)).toFixed(2)}"></ellipse>
+          <path d="M${x - 20} ${by}Q${x} ${by + 22} ${x + 20} ${by}Z" class="diya"></path><line x1="${x}" x2="${x}" y1="${by}" y2="${by - 6}" class="wick"></line>
+          <path d="M${x} ${by - 6 - fh}C${x + fh * .2} ${by - 6 - fh * .45} ${x + fh * .16} ${by - 4} ${x} ${by - 4}C${x - fh * .16} ${by - 4} ${x - fh * .2} ${by - 6 - fh * .45} ${x} ${by - 6 - fh}Z" class="flame" style="--d:${(r() * 2).toFixed(2)}s"></path></g>`; }).join("");
+      const moths = G.voices.slice(0, 6).map(([c, t, by], k) => { const pd = peakOf(D, by), i = D.indexOf(pd); if (i < 0) return ""; const x = X(i), y = ground - 30 - 10 - f(pd) * (ground - 120) * .6, rr = 26 + k * 9;
+        return vLink(c, `<g class="moth" style="transform-origin:${x.toFixed(1)}px ${y.toFixed(1)}px;--t:${(5 + k * 1.3).toFixed(1)}s;--d:${(-r() * 6).toFixed(1)}s"><circle cx="${(x + rr).toFixed(1)}" cy="${y.toFixed(1)}" r="4"><title>${esc(canonName(c))}</title></circle></g>`, `aria-label="${esc(canonName(c))}: ${fmt(t)} songs, most in the ${pd}"`); }).join("");
+      extra = G.voices.length ? `<div class="at-mothlist"><span class="k mono">MOTHS TO THE FLAME</span>${G.voices.slice(0, 6).map(([c, t]) => vLink(c, `${esc(canonName(c))} <span class="mono">${fmt(t)}</span>`)).join("")}</div>` : "";
+      svg = lamps + moths; say = `${G.name} as a row of lamps, one per decade, each flame as tall as that decade's ${G.unit}; the brightest burns in the ${pk} (${fmt(V[pk])}). Its voices circle like moths${top3 ? ": " + top3 : ""}.`;
+    } else if (m === "mehfil") {
+      const vs = G.voices.slice(0, 9), cx = w / 2, cy = ground - 20, R = Math.min(w * .42, (ground - 40) * 1.25), vmax = Math.max(1, ...vs.map(v => v[1]));
+      const rings = [0, 1, 2].map(k => `<circle cx="${cx}" cy="${cy}" r="30" class="clap" style="--d:${k * .9}s"></circle>`).join("");
+      const seats = vs.map(([c, t], k) => { const a = Math.PI + (k + .5) / vs.length * Math.PI, x = cx + R * Math.cos(a), y = cy + R * .62 * Math.sin(a), rr = 14 + 22 * Math.sqrt(t / vmax);
+        return vLink(c, `<g class="seat" style="--i:${k}"><ellipse cx="${x.toFixed(1)}" cy="${(y + rr * .8).toFixed(1)}" rx="${(rr * 1.4).toFixed(1)}" ry="${(rr * .45).toFixed(1)}" class="cushion"></ellipse><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr.toFixed(1)}"></circle>${okImg((A.d.canons[c] || {}).portrait) ? `<clipPath id="mf${k}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(rr - 1.5).toFixed(1)}"></circle></clipPath><image href="${esc(A.d.canons[c].portrait)}" x="${(x - rr).toFixed(1)}" y="${(y - rr).toFixed(1)}" width="${(2 * rr).toFixed(1)}" height="${(2 * rr).toFixed(1)}" preserveAspectRatio="xMidYMid slice" clip-path="url(#mf${k})"></image>` : ""}<text x="${x.toFixed(1)}" y="${(y - rr - 6).toFixed(1)}" text-anchor="middle">${esc(canonName(c))}</text></g>`, `aria-label="${esc(canonName(c))}: ${fmt(t)} songs"`); }).join("");
+      const rug = D.map((d, i) => `<rect x="${(X(i) - col / 2 + 2).toFixed(1)}" y="${ground - 8}" width="${(col - 4).toFixed(1)}" height="10" rx="3" class="rug" style="opacity:${(.15 + .85 * f(d)).toFixed(2)}"><title>${esc(tip(d))}</title></rect>`).join("");
+      svg = `<ellipse cx="${cx}" cy="${cy - 4}" rx="${(R * .8).toFixed(1)}" ry="${(R * .2).toFixed(1)}" class="carpet"></ellipse>${rings}<circle cx="${cx}" cy="${cy}" r="9" class="lampc"></circle>${seats}${rug}`;
+      say = `${G.name} as a mehfil: its voices seated in a half circle, each as large as their songs${top3 ? " (" + top3 + ")" : ""}. The rug below glows by decade, brightest in the ${pk}.`;
+    } else if (m === "stage") {
+      const beams = D.map((d, i) => { const x = X(i), bw = 6 + f(d) * col * .9, hue = (hueOf(id) + i * 37) % 360;
+        return `<g class="spot" style="--i:${i};transform-origin:${x.toFixed(1)}px 0px;--sw:${(r() * 4 + 2).toFixed(1)}deg"><title>${esc(tip(d))}</title><path d="M${x - 4} 0L${x + 4} 0L${x + bw / 2} ${ground}L${x - bw / 2} ${ground}Z" style="fill:hsl(${hue} 90% 70% / ${(.12 + .35 * f(d)).toFixed(2)})"></path>
+          <ellipse cx="${x.toFixed(1)}" cy="${ground}" rx="${(bw / 2).toFixed(1)}" ry="6" style="fill:hsl(${hue} 90% 75% / ${(.3 + .5 * f(d)).toFixed(2)})"></ellipse><circle cx="${x.toFixed(1)}" cy="4" r="5" class="can"></circle></g>`; }).join("");
+      const ball = /disco/.test(id) ? `<circle cx="${w / 2}" cy="38" r="22" class="ball"></circle>` : "";
+      svg = `<rect y="${ground}" width="${w}" height="6" class="floor"></rect>${beams}${ball}`;
+      say = `${G.name} on a stage: one spotlight per decade, as wide as that decade's ${G.unit}; the widest falls on the ${pk} (${fmt(V[pk])})${top3 ? ". Most heard: " + top3 : ""}.`;
+    } else if (m === "rain") {
+      const drops = D.map((d, i) => { const x = X(i), k = Math.round(4 + f(d) * 34);
+        return `<g style="--i:${i}"><title>${esc(tip(d))}</title><ellipse cx="${x.toFixed(1)}" cy="34" rx="${(col * .42).toFixed(1)}" ry="${(12 + f(d) * 14).toFixed(1)}" class="cl" style="opacity:${(.35 + .6 * f(d)).toFixed(2)}"></ellipse>
+          ${Array.from({ length: k }, () => { const dx = (r() - .5) * col * .8, y0 = 50 + r() * (ground - 80); return `<line x1="${(x + dx).toFixed(1)}" x2="${(x + dx - 3).toFixed(1)}" y1="${y0.toFixed(0)}" y2="${(y0 + 12).toFixed(0)}" class="drop" style="--d:${(-r() * 1.2).toFixed(2)}s;--t:${(.8 + r() * .5).toFixed(2)}s"></line>`; }).join("")}
+          <ellipse cx="${x.toFixed(1)}" cy="${ground}" rx="${(4 + f(d) * col * .35).toFixed(1)}" ry="3" class="pud"></ellipse></g>`; }).join("");
+      svg = drops; say = `${G.name} as rain: each decade a cloud, the rain as heavy as its ${G.unit}; it pours hardest in the ${pk} (${fmt(V[pk])})${top3 ? ". Most heard: " + top3 : ""}.`;
+    } else if (m === "night") {
+      const stars = D.map((d, i) => { const x = X(i), k = Math.round(2 + f(d) * 40);
+        return `<g><title>${esc(tip(d))}</title>${Array.from({ length: k }, () => `<circle cx="${(x + (r() - .5) * col * .9).toFixed(1)}" cy="${(30 + r() * (ground - 60)).toFixed(1)}" r="${(r() * 1.6 + .6).toFixed(1)}" class="st" style="--d:${(r() * 4).toFixed(1)}s"></circle>`).join("")}</g>`; }).join("");
+      const pi = D.indexOf(pk);
+      svg = `${stars}<circle cx="${X(pi).toFixed(1)}" cy="${(ground * .28).toFixed(0)}" r="26" class="moonn"></circle><path d="M0 ${ground}${Array.from({ length: 12 }, (_, k) => `L${(k + 1) * w / 12} ${(ground - 8 - r() * 14).toFixed(0)}`).join("")}L${w} ${ground}Z" class="hill"></path>`;
+      say = `${G.name} as a night sky: each decade a field of stars, one star for roughly every ${Math.max(1, Math.round(max / 40))} ${G.unit}; the moon hangs over the ${pk}, when there were most (${fmt(V[pk])})${top3 ? ". Most heard: " + top3 : ""}.`;
+    } else if (m === "desert") {
+      const mesas = D.map((d, i) => { const x = X(i), mh = 8 + f(d) * (ground - 90), bw2 = col * .8;
+        return `<path d="M${x - bw2 / 2} ${ground}L${x - bw2 * .32} ${ground - mh}L${x + bw2 * .32} ${ground - mh}L${x + bw2 / 2} ${ground}Z" class="mesa" style="--i:${i}"><title>${esc(tip(d))}</title></path>`; }).join("");
+      svg = `<circle cx="${w * .78}" cy="${ground - 40}" r="46" class="dsun"></circle>${mesas}<rect y="${ground}" width="${w}" height="4" class="sand"></rect>`;
+      say = `${G.name} as a desert skyline: each decade a mesa as tall as its films; the highest stands in the ${pk} (${fmt(V[pk])}).`;
+    } else if (m === "marquee") {
+      const rows = 12, bulbs = D.map((d, i) => { const x = X(i), k = Math.round(f(d) * rows);
+        return `<g><title>${esc(tip(d))}</title>${Array.from({ length: rows }, (_, j) => `<circle cx="${x.toFixed(1)}" cy="${(ground - 14 - j * (ground - 90) / rows).toFixed(1)}" r="${Math.min(7, col * .2).toFixed(1)}" class="bulb${j < k ? " on" : ""}" style="--d:${((i + j) * .08).toFixed(2)}s"></circle>`).join("")}</g>`; }).join("");
+      svg = `<rect x="${pad - 10}" y="8" width="${w - 2 * pad + 20}" height="44" rx="8" class="board"></rect><text x="${w / 2}" y="40" text-anchor="middle" class="mq">${esc(G.name.toUpperCase())}</text>${bulbs}`;
+      say = `${G.name} in lights: each decade a column of bulbs, lit as far as its ${G.unit} go; the brightest is the ${pk} (${fmt(V[pk])}).`;
+    }
+    return { say, cls: "motif m-" + m, svg: `<svg class="motif-svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${svg}${labs}</svg>${extra}` };
+  }
   // A wave: its years lit as a beam across the century, its films rising against all of its industry's films.
   function vizBeam(id, w, h) {
     const wv = L().waves[id], ind = L().industries[wv.industry] || {}, reg = A.d.registers[ind.register] || {}, e = entry("wave", id);
@@ -976,7 +1049,7 @@ const ATLAS = (() => {
     const w = Math.max(280, Math.round(box.clientWidth || 900)), hh = Math.round(Math.max(200, Math.min(380, innerHeight * (innerWidth < 700 ? .34 : .42))));
     let art = {};
     if (kind === "decade") { try { art = (await shard("canon/atlas/art.json")).art || {}; } catch { /* no pictures */ } if (route() !== h) return; }
-    const out = kind === "place" ? vizSkyline(id, w, hh) : kind === "genre" ? vizRiver("genre", id, w, hh) : kind === "wave" ? vizBeam(id, w, hh)
+    const out = kind === "place" ? vizSkyline(id, w, hh) : kind === "genre" ? (vizMotif(id, w, hh) || vizRiver("genre", id, w, hh)) : kind === "wave" ? vizBeam(id, w, hh)
       : kind === "maestro" ? vizRecord(id, w, hh + 60) : kind === "decade" ? vizReel(id, w, hh, art) : kind === "raga" ? vizDay(id, w, hh + 40) : null;
     if (!out) { fig.remove(); return; }
     box.innerHTML = out.svg; box.className = "at-vizbox " + (out.cls || kind);
