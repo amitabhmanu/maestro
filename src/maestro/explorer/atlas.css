@@ -1,4 +1,8 @@
 /* The atlas pages (atlas.js). Same tokens as the explorer: indigo stage, brass accents, poster type for names. */
+/* heat-table text on the two darkest shades: whichever of ink or white reads at 4.5:1 in each theme */
+:root { --h4-ink: #1b1730; --h5-ink: #fff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --h4-ink: #fff; --h5-ink: #0e0c16; } }
+:root[data-theme="dark"] { --h4-ink: #fff; --h5-ink: #0e0c16; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .at-main { padding-bottom: var(--dock-h); }
 .at-main .small { font-size: 13px; }
@@ -53,6 +57,7 @@ a.at-reg:hover { background: rgba(255, 255, 255, .12); }
 .at-card { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; color: var(--ink); text-decoration: none; }
 a.at-card:hover { border-color: var(--accent); }
 .at-card .k, .k.mono { display: block; font-size: 11px; color: var(--brass); letter-spacing: .04em; text-transform: uppercase; }
+.at-hero .k, .at-hero .k.mono, .at-regs .k.mono { color: #e2b75a; }
 .at-way b { display: block; font-size: 19px; margin: 6px 0; }
 .at-way > span:last-child { color: var(--ink-2); }
 .at-obs p { margin: 8px 0 0; font-size: 16px; line-height: 1.45; }
@@ -77,7 +82,7 @@ a.at-card:hover { border-color: var(--accent); }
 .at-strip { display: flex; height: 54px; border-radius: 12px; overflow: hidden; margin-top: 12px; }
 .at-strip a { min-width: 0; padding: 8px; font-size: 12px; font-weight: 600; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .e0 { background: #d8d3ea; color: #1b1730; } .e1 { background: #b9b0e3; color: #1b1730; } .e2 { background: #4f3fd0; color: #fff; }
-.e3 { background: #7b6fe0; color: #fff; } .e4 { background: #9a6a12; color: #fff; } .e5 { background: #1b1730; color: #fff; }
+.e3 { background: #2f2766; color: #fff; } .e4 { background: #9a6a12; color: #fff; } .e5 { background: #1b1730; color: #fff; }
 .hw.e0 { background: #c7d9d2; color: #1b1730; } .hw.e1 { background: #7fb3a2; color: #1b1730; } .hw.e2 { background: #2e7d6b; color: #fff; } .hw.e3 { background: #1d4f44; color: #fff; }
 .at-axis { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 6px; }
 
@@ -128,7 +133,7 @@ a.at-card:hover { border-color: var(--accent); }
 .at-table th[scope="row"] a { text-decoration: none; font-weight: 600; }
 .at-table tbody tr:last-child > * { border-bottom: 0; }
 .at-table .h1 { background: var(--seq-0); } .at-table .h2 { background: var(--seq-1); } .at-table .h3 { background: var(--seq-2); }
-.at-table .h4 { background: var(--seq-3); color: #fff; } .at-table .h5 { background: var(--seq-4); color: #fff; }
+.at-table .h4 { background: var(--seq-3); color: var(--h4-ink); } .at-table .h5 { background: var(--seq-4); color: var(--h5-ink); }
 
 .at-tree, .at-tree ul { list-style: none; margin: 0; padding: 0; }
 .at-tree ul { padding-left: 18px; border-left: 1px solid var(--line); margin-left: 8px; }
@@ -229,3 +234,26 @@ button.at-badge { border: 0; cursor: pointer; }
 .at-dock.open .at-dockq { display: block; }
 .at-dockq li { display: flex; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid rgba(255, 255, 255, .1); font-size: 13px; }
 .at-dockq li a { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* theme switch (auto follows the system; the choice is kept in this browser) */
+.at-theme { display: inline-flex; align-items: center; gap: 6px; min-height: 42px; min-width: 42px; padding: 0 12px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .15); background: transparent; color: var(--stage-ink); font-weight: 600; white-space: nowrap; }
+.at-theme:hover { background: rgba(255, 255, 255, .08); }
+@media (max-width: 520px) { .at-theme span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
+
+/* image walls: films (posters and stills) and maestro portraits */
+.at-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 16px 14px; margin-block: 12px; }
+.at-tile { display: flex; flex-direction: column; gap: 4px; min-width: 0; color: var(--ink); text-decoration: none; border-radius: 10px; }
+.at-tile .ph { position: relative; aspect-ratio: 3 / 4; border-radius: 10px; overflow: hidden; background: var(--hover); border: 1px solid var(--line); display: grid; place-items: center; font: 800 30px/1 var(--f-display); color: var(--muted); }
+.at-tile .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.at-faces .ph { aspect-ratio: 1; border-radius: 50%; width: 100%; max-width: 132px; }
+.at-faces .at-tile { text-align: center; align-items: center; }
+.at-tile b { font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.at-tile .mono { font-size: 12px; color: var(--muted); }
+.at-tile:hover b { text-decoration: underline; }
+.at-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.at-tile:focus-visible .ph { border-color: var(--accent); }
+.at-pair { display: flex; margin: 0 0 4px; }
+.at-face { position: relative; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; overflow: hidden; background: var(--hover); border: 2px solid var(--panel); color: var(--muted); font: 600 11px/1 var(--f-body); }
+.at-face + .at-face { margin-left: -8px; }
+.at-face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.at-tablebox:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

@@ -363,6 +363,31 @@ def films_lens(regs: dict[str, dict[str, Any]], songs: dict[str, dict[int, list[
     return out
 
 
+def team_faces(lens: dict[str, Any], rows: list[dict[str, str]], width: int = 120) -> dict[str, dict[str, str]]:
+    """Portraits for the teams lens: a composer or lyricist whose name is exactly (folded) the label of an
+    accepted Commons image of a person credited in that role (or a catalogue maestro). Names nobody matches
+    keep their initials; a name two people share is left out."""
+    from maestro.images import file_page, thumb_url
+
+    key = lambda s: re.sub(r"[^a-z]", "", fold(s or ""))
+    by: dict[str, list[dict[str, str]]] = {}
+    for r in rows:
+        if r.get("status") == "accepted" and r.get("kind") in ("person", "maestro") and r.get("file"):
+            by.setdefault(key(r.get("label", "")), []).append(r)
+    out: dict[str, dict[str, str]] = {}
+    for reg in lens.get("registers", {}).values():
+        for t in reg.get("teams", []):
+            for name, role in ((t["composer"], "composer"), (t["lyricist"], "lyricist")):
+                cands = [r for r in by.get(key(name), [])
+                         if r["kind"] == "maestro" or role in r.get("role", "").split("+")]
+                if len({r["subject"] for r in cands}) != 1:
+                    continue
+                r = cands[0]
+                out[name] = {"thumb": thumb_url(r["file"], width), "page": file_page(r["file"]),
+                             "credit": r.get("credit_line", "")}
+    return out
+
+
 def words_lens(words: dict[str, dict[str, Any]]) -> dict[str, Any]:
     """Each canon's rise-and-fade words (counts only, never lyric text)."""
     return {"format": "maestro-atlas-words/1",
@@ -676,6 +701,7 @@ def build(web: Path, atlas_dir: Path = A.DEFAULT_DIR, catalogue: Path | None = N
     if tune_rows and "hindi-films" in reg_aggs:
         lenses["tunes"] = tune_lens(tune_rows, reg_snaps["bollywood"], reg_songs["hindi-films"])
     lenses["films"] = films_lens({slug: reg_snaps[agg["industry"]] for slug, agg in reg_aggs.items()}, reg_songs)
+    lenses["films"]["faces"] = team_faces(lenses["films"], img_rows)
     lens_names = {"gems": "gems", "words": "words", "ragas": "ragas", "coverage": "coverage", "shelves": "shelves",
                   "tunes": "copied-tunes", "films": "films"}
     for k, data in lenses.items():

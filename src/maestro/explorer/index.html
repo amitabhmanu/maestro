@@ -9,9 +9,9 @@
    (facets left, ledger middle, liner notes right) and a player dock along the bottom.
    Indigo for the stage lights, brass for gems. Condensed poster type for names, mono for matrices and years. */
 :root {
-  --bg: #f5f4f8; --panel: #ffffff; --ink: #1b1730; --ink-2: #4a4560; --muted: #767190; --line: #e3e0ec;
+  --bg: #f5f4f8; --panel: #ffffff; --ink: #1b1730; --ink-2: #4a4560; --muted: #66607f; --line: #e3e0ec;
   --accent: #4f3fd0; --accent-ink: #ffffff; --accent-soft: #ebe8fb; --hover: #f0eef6;
-  --brass: #9a6a12; --brass-soft: #f6ecd8; --stage: #1b1730; --stage-ink: #f3f0ff; --stage-2: #b9b1e6;
+  --brass: #87590b; --brass-soft: #f6ecd8; --stage: #1b1730; --stage-ink: #f3f0ff; --stage-2: #b9b1e6;
   --good: #2e7d32; --warn: #9a6a12; --bad: #c0392b;
   --t-A: #2a78d6; --t-B: #eb6834; --t-C: #1baf7a; --t-D: #eda100; --t-none: #9a98aa;
   --seq-0: #f0eef8; --seq-1: #d8d2f7; --seq-2: #b2a8ef; --seq-3: #8475e2; --seq-4: #5a49cf; --seq-5: #362a95;
@@ -23,7 +23,7 @@
   --c1: #257de0; --c2: #f47230; --c3: #00b894; --c4: #f2a600; --c5: #ee7fac; --c6: #008a17; --c7: #6a4ce2; --c8: #ec4647;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0e0c16; --panel: #17141f; --ink: #ece9f5; --ink-2: #bdb7d0; --muted: #8d87a3; --line: #2a2638;
+  --bg: #0e0c16; --panel: #17141f; --ink: #ece9f5; --ink-2: #bdb7d0; --muted: #958fab; --line: #2a2638;
   --accent: #a99cff; --accent-ink: #140f2b; --accent-soft: #262046; --hover: #1f1b2b;
   --brass: #e2b45a; --brass-soft: #33281a; --stage: #07060c; --stage-ink: #f3f0ff; --stage-2: #a99cff;
   --good: #6bbf6f; --warn: #e2b45a; --bad: #ef6c6c;
@@ -33,7 +33,7 @@
   --c1: #338ced; --c2: #e76624; --c3: #00a888; --c4: #d28e05; --c5: #e24d8b; --c6: #0aac23; --c7: #9887ef; --c8: #eb6263;
   color-scheme: dark; } }
 :root[data-theme="dark"] {
-  --bg: #0e0c16; --panel: #17141f; --ink: #ece9f5; --ink-2: #bdb7d0; --muted: #8d87a3; --line: #2a2638;
+  --bg: #0e0c16; --panel: #17141f; --ink: #ece9f5; --ink-2: #bdb7d0; --muted: #958fab; --line: #2a2638;
   --accent: #a99cff; --accent-ink: #140f2b; --accent-soft: #262046; --hover: #1f1b2b;
   --brass: #e2b45a; --brass-soft: #33281a; --stage: #07060c; --stage-ink: #f3f0ff; --stage-2: #a99cff;
   --good: #6bbf6f; --warn: #e2b45a; --bad: #ef6c6c;
@@ -48,6 +48,7 @@ html, body { height: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 var(--f-body); }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--panel); }
 button, input, select { font: inherit; color: inherit; }
+select { background-color: var(--panel); }
 button { cursor: pointer; }
 a { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

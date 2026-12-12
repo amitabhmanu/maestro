@@ -123,3 +123,17 @@ def test_film_about_and_films_lens_use_song_credits():
     assert teams == {("Shankar-Jaikishan", "Shailendra"): {"1950s": 1}, ("Harold Arlen", "Johnny Mercer"): {"1940s": 1}}
     assert [b["films"] for b in lens["banners"] if b["name"] in ("R K Films", "R. K. Films")] == [{"1950s": 1}]
     assert lens["languages"] == [{"language": "Hindi", "films": {"1950s": 1}}]
+
+
+def test_team_faces_match_exact_names_in_role():
+    from maestro.atlasbuild import team_faces
+
+    lens = {"registers": {"r": {"teams": [{"composer": "S D Burman", "lyricist": "Sahir Ludhianvi"},
+                                          {"composer": "Ravi", "lyricist": "Shakeel"}]}}}
+    row = lambda q, label, role, kind="person": {"subject": q, "kind": kind, "label": label, "role": role,
+                                                 "file": label + ".jpg", "status": "accepted", "credit_line": "x"}
+    rows = [row("Q1", "S. D. Burman", "composer"), row("Q2", "Sahir Ludhianvi", "singer"),
+            row("Q3", "Ravi", "composer"), row("Q4", "Ravi", "composer"), row("Q5", "Shakeel", "lyricist")]
+    faces = team_faces(lens, rows)
+    assert set(faces) == {"S D Burman", "Shakeel"}  # Sahir only as a singer; two Ravis share the name
+    assert faces["S D Burman"]["thumb"].startswith("https://upload.wikimedia.org/") and "/120px-" in faces["S D Burman"]["thumb"]
