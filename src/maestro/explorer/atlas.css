@@ -46,11 +46,21 @@ a.at-reg:hover { background: rgba(255, 255, 255, .12); }
 .at-map { border-radius: 16px; background: #221d3d; overflow: hidden; }
 .at-map.small { flex: 1 1 380px; align-self: start; }
 .at-map svg { display: block; width: 100%; height: auto; }
-.at-map .c { fill: #3a3366; stroke: #221d3d; stroke-width: .4; }
+.at-map .c { fill: #3a3366; stroke: #221d3d; stroke-width: .6px; vector-effect: non-scaling-stroke; }
+.at-mapview { position: relative; outline-offset: -3px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.at-mapview.zoomed { touch-action: none; cursor: grab; }
+.at-mapview.dragging { cursor: grabbing; }
+.at-mapview.dragging a { pointer-events: none; }
+.at-zoom { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 4px; }
+.at-zoom button { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 9px; border: 1px solid rgba(255, 255, 255, .22); background: rgba(34, 29, 61, .85); color: #f3f0ff; font: 600 18px/1 var(--f-body); cursor: pointer; }
+.at-zoom button:hover:not(:disabled) { background: #3a3366; }
+.at-zoom button:disabled { opacity: .4; cursor: default; }
+.at-maphint { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); margin: 0; padding: 6px 12px; border-radius: 8px; background: rgba(15, 12, 35, .85); color: #f3f0ff; font-size: 13px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+.at-mapview.hint .at-maphint { opacity: 1; }
 .at-map .c.on { fill: #5a4fa0; }
 .at-map a:hover .c.on, .at-map a:focus .c.on { fill: #7b6fe0; }
-.at-map .pin circle { fill: rgba(226, 183, 90, .85); stroke: #f3f0ff; stroke-width: 1.2; }
-.at-map .pin text { fill: #f3f0ff; font: 600 13px var(--f-body); paint-order: stroke; stroke: #221d3d; stroke-width: 3px; }
+.at-map .pin circle { fill: rgba(226, 183, 90, .85); stroke: #f3f0ff; }
+.at-map .pin text { fill: #f3f0ff; font-family: var(--f-body); font-weight: 600; paint-order: stroke; stroke: #221d3d; }
 .at-map .pin:hover circle, .at-map .pin:focus circle { fill: #e2b75a; }
 .at-map > p { padding: 16px; margin: 0; }
 
@@ -277,8 +287,8 @@ button.at-badge { border: 0; cursor: pointer; }
   .at-bars .b i { transform-origin: left center; animation: at-grow-x .7s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--i, 0) * 30ms + 80ms); }
   .at-chart.at-anim > * { animation: none; }
   .at-chart.at-anim .col i { transform-origin: center bottom; animation: at-grow-y .7s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--i, 0) * 35ms); }
-  .at-map .pin circle { transform-box: fill-box; transform-origin: center; animation: at-pop .5s cubic-bezier(.3, 1.4, .5, 1) backwards; animation-delay: calc(var(--i, 0) * 45ms + 150ms); }
-  .at-map .pin text { animation: at-fade-in .4s ease backwards; animation-delay: calc(var(--i, 0) * 45ms + 400ms); }
+  .at-map .ps.first .pin circle { transform-box: fill-box; transform-origin: center; animation: at-pop .5s cubic-bezier(.3, 1.4, .5, 1) backwards; animation-delay: calc(var(--i, 0) * 45ms + 150ms); }
+  .at-map .ps.first .pin text { animation: at-fade-in .4s ease backwards; animation-delay: calc(var(--i, 0) * 45ms + 400ms); }
   .at-hero h1, .at-h1 { animation: at-rise .5s cubic-bezier(.2, .7, .2, 1) backwards; }
   .at-dock:not([hidden]) { animation: at-up .35s cubic-bezier(.2, .7, .2, 1) backwards; }
 
@@ -288,7 +298,7 @@ button.at-badge { border: 0; cursor: pointer; }
   .at-tile .ph { overflow: hidden; }
   .at-tile .ph img { transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
   .at-tile:hover .ph img, .at-tile:focus-visible .ph img { transform: scale(1.06); }
-  .at-map .pin circle { transition: r .2s ease, fill .2s ease; }
+  .at-map .pin circle { transition: fill .2s ease; }
   .at-bars a .b i { transition: filter .2s ease; }
   .at-bars a:hover .b i { filter: brightness(1.15); }
 }

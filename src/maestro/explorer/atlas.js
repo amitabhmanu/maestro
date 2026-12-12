@@ -257,40 +257,137 @@ const ATLAS = (() => {
       iso: g.properties.ADM0_A3, name: g.properties.NAME,
       d: (g.type === "Polygon" ? [g.arcs] : g.arcs).map(poly => poly.map(ring).join("")).join("") }));
   }
-  function pins() {
+  function pins(near = 1.3) {
     const P = L().places, isCity = k => P[k].kind === "city";
     const roots = Object.keys(P).filter(k => isCity(k) && !(P[P[k].parent] && isCity(P[k].parent)));
     const val = k => { const e = placeEntry(k); return A.by === "films" ? filmsTotal(e) : songsTotal(e); };
     const list = roots.map(k => ({ id: k, v: val(k), lat: +P[k].lat, lon: +P[k].lon, with: [] })).filter(p => p.v > 0).sort((a, b) => b.v - a.v);
     const out = [];
     for (const p of list) {
-      const near = out.find(q => Math.hypot(q.lat - p.lat, q.lon - p.lon) < 1.3);
-      if (near) { near.v += p.v; near.with.push(p.id); } else out.push(p);
+      const q = out.find(o => Math.hypot(o.lat - p.lat, o.lon - p.lon) < near);
+      if (q) { q.v += p.v; q.with.push(p.id); } else out.push(p);
     }
     return out;
   }
+  // Zoom: Ctrl (or Cmd) + scroll, a trackpad or touch pinch, double-click, the + and - buttons or keys; drag to
+  // move once zoomed in. Plain scrolling still scrolls the page. Pins keep their size on screen and split
+  // into their cities as the map zooms in.
+  const ZMAX = 12;
   async function drawMap() {
     const box = document.getElementById("at-map"); if (!box) return;
     const topo = await geo();
     const have = new Set(Object.keys(L().places).filter(k => L().places[k].kind === "country" && (filmsTotal(placeEntry(k)) || songsTotal(placeEntry(k)))));
     const countries = topo ? topoPaths(topo) : [];
-    const ps = pins(), top = Math.max(1, ...ps.map(p => p.v));
-    const r = v => (3 + 22 * Math.sqrt(v / top)).toFixed(1);
+    if (!A.mapView || A.mapView.hash !== location.hash) A.mapView = { hash: location.hash, x: 0, y: 0, w: W };
+    const v = A.mapView;
+    box.innerHTML = `<div class="at-mapview" tabindex="0" role="group" aria-label="Map. Plus and minus zoom, arrow keys move, 0 shows the whole map.">
+      <svg viewBox="${v.x} ${v.y} ${v.w} ${v.w * H / W}" role="group" aria-labelledby="at-map-t"><title id="at-map-t"></title>
+      <g class="cs">${countries.map(c => { const id = c.iso.toLowerCase(); return have.has(id)
+        ? `<a href="#atlas/place/${id}" aria-label="${esc(placeName(id))}"><path class="c on" d="${c.d}"><title>${esc(placeName(id))}</title></path></a>`
+        : `<path class="c" d="${c.d}"></path>`; }).join("")}</g><g class="ps first"></g></svg>
+      <div class="at-zoom" role="group" aria-label="Zoom the map"><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">−</button><button type="button" data-z="reset" aria-label="Show the whole map" title="Show the whole map"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
+      <p class="at-maphint" aria-hidden="true">Hold Ctrl (⌘ on a Mac) and scroll to zoom</p></div>${topo ? "" : `<p class="muted">The map shapes did not load.</p>`}`;
+    drawPins(box);
+    wireZoom(box);
+  }
+  function drawPins(box) {
+    const svg = box.querySelector("svg"), g = svg && svg.querySelector(".ps"); if (!g) return;
+    const v = A.mapView, k = W / v.w, h = v.w * H / W;
+    const ps = pins(1.3 / k), top = Math.max(1, ...ps.map(p => p.v));
+    const r = val => (3 + 22 * Math.sqrt(val / top)) / k;
     const unit = A.by === "films" ? "films" : "canon songs";
-    const placed = [], label = p => {
-      const [x, y] = px(p.lon, p.lat), rr = +r(p.v), t = placeName(p.id) + (p.with.length ? " +" + p.with.length : "");
-      const b = [x + rr + 2, y - 9, x + rr + 8 + t.length * 7.2, y + 7];
-      if (placed.length >= 6 || placed.some(q => b[0] < q[2] && q[0] < b[2] && b[1] < q[3] && q[1] < b[3])) return "";
+    const inView = ([x, y]) => x >= v.x && x <= v.x + v.w && y >= v.y && y <= v.y + h;
+    const placed = [], most = Math.min(30, Math.round(6 * Math.sqrt(k))), label = (p, x, y, rr) => {
+      const t = placeName(p.id) + (p.with.length ? " +" + p.with.length : "");
+      const b = [x + rr + 2 / k, y - 9 / k, x + rr + (8 + t.length * 7.2) / k, y + 7 / k];
+      if (!inView([x, y]) || placed.length >= most || placed.some(q => b[0] < q[2] && q[0] < b[2] && b[1] < q[3] && q[1] < b[3])) return "";
       placed.push(b); return t;
     };
-    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="group" aria-labelledby="at-map-t"><title id="at-map-t">World map, India's official view: ${ps.map(p => `${placeName(p.id)} ${fmt(p.v)} ${unit}`).join(", ")}</title>
-      ${countries.map(c => { const id = c.iso.toLowerCase(); return have.has(id)
-        ? `<a href="#atlas/place/${id}" aria-label="${esc(placeName(id))}"><path class="c on" d="${c.d}"><title>${esc(placeName(id))}</title></path></a>`
-        : `<path class="c" d="${c.d}"></path>`; }).join("")}
-      ${ps.map((p, i) => { const [x, y] = px(p.lon, p.lat), rr = r(p.v), names = [p.id, ...p.with].map(placeName);
-        return `<a href="#atlas/place/${p.id}" class="pin" style="--i:${Math.min(i, 20)}" aria-label="${esc(names.join(", "))}: ${fmt(p.v)} ${unit}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr}"></circle>
-<title>${esc(names.join(", "))}: ${fmt(p.v)} ${unit}</title>${(t => t ? `<text x="${(x + +rr + 4).toFixed(1)}" y="${(y + 4).toFixed(1)}">${esc(t)}</text>` : "")(label(p))}</a>`; }).join("")}
-    </svg>${topo ? "" : `<p class="muted">The map shapes did not load.</p>`}`;
+    svg.querySelector("title").textContent = `World map, India's official view: ${ps.map(p => `${placeName(p.id)} ${fmt(p.v)} ${unit}`).join(", ")}`;
+    g.innerHTML = ps.map((p, i) => { const [x, y] = px(p.lon, p.lat), rr = r(p.v), names = [p.id, ...p.with].map(placeName), t = label(p, x, y, rr);
+      return `<a href="#atlas/place/${p.id}" class="pin" style="--i:${Math.min(i, 20)}" aria-label="${esc(names.join(", "))}: ${fmt(p.v)} ${unit}"><circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${rr.toFixed(2)}" stroke-width="${(1.2 / k).toFixed(3)}"></circle>
+<title>${esc(names.join(", "))}: ${fmt(p.v)} ${unit}</title>${t ? `<text x="${(x + rr + 4 / k).toFixed(2)}" y="${(y + 4 / k).toFixed(2)}" font-size="${(13 / k).toFixed(2)}" stroke-width="${(3 / k).toFixed(2)}">${esc(t)}</text>` : ""}</a>`; }).join("");
+    box.querySelector(".at-mapview").classList.toggle("zoomed", k > 1.01);
+    box.querySelector('[data-z="out"]').disabled = k <= 1.01;
+    box.querySelector('[data-z="reset"]').disabled = k <= 1.01;
+    box.querySelector('[data-z="in"]').disabled = k >= ZMAX - .01;
+  }
+  function wireZoom(box) {
+    const view = box.querySelector(".at-mapview"), svg = view && view.querySelector("svg"); if (!svg) return;
+    let raf = 0;
+    const apply = () => {
+      const v = A.mapView;
+      svg.setAttribute("viewBox", `${v.x} ${v.y} ${v.w} ${v.w * H / W}`);
+      if (!raf) raf = requestAnimationFrame(() => { raf = 0; svg.querySelector(".ps").classList.remove("first"); drawPins(box); });
+    };
+    const clampView = () => {
+      const v = A.mapView; v.w = Math.min(W, Math.max(W / ZMAX, v.w));
+      v.x = Math.min(W - v.w, Math.max(0, v.x)); v.y = Math.min(H - v.w * H / W, Math.max(0, v.y));
+    };
+    const toMap = (cx, cy) => { const b = svg.getBoundingClientRect(), v = A.mapView; return [v.x + (cx - b.left) / b.width * v.w, v.y + (cy - b.top) / b.height * v.w * H / W]; };
+    const zoomAt = (mx, my, f) => {
+      const v = A.mapView, w = Math.min(W, Math.max(W / ZMAX, v.w / f)), s = w / v.w;
+      v.x = mx - (mx - v.x) * s; v.y = my - (my - v.y) * s; v.w = w; clampView(); apply();
+    };
+    let anim = 0;
+    const animateTo = (target, ms = 260) => {
+      if (!motionOK()) { Object.assign(A.mapView, target); clampView(); return apply(); }
+      const from = { ...A.mapView }, t0 = performance.now(); cancelAnimationFrame(anim);
+      const step = now => { const t = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - t, 3);
+        for (const key of ["x", "y", "w"]) A.mapView[key] = from[key] + (target[key] - from[key]) * e;
+        clampView(); apply(); if (t < 1) anim = requestAnimationFrame(step); };
+      anim = requestAnimationFrame(step);
+    };
+    const zoomCentre = f => { const v = A.mapView, w = Math.min(W, Math.max(W / ZMAX, v.w / f)), cx = v.x + v.w / 2, cy = v.y + v.w * H / W / 2;
+      animateTo({ x: cx - w / 2, y: cy - w * H / W / 2, w }); };
+    box.querySelectorAll("[data-z]").forEach(b => b.onclick = () => b.dataset.z === "reset" ? animateTo({ x: 0, y: 0, w: W }) : zoomCentre(b.dataset.z === "in" ? 2 : .5));
+    let hintT = 0;
+    view.addEventListener("wheel", e => {
+      if (e.ctrlKey || e.metaKey) { e.preventDefault(); const [mx, my] = toMap(e.clientX, e.clientY); zoomAt(mx, my, Math.exp(-e.deltaY * (e.deltaMode ? .05 : .0025))); return; }
+      view.classList.add("hint"); clearTimeout(hintT); hintT = setTimeout(() => view.classList.remove("hint"), 1400);
+    }, { passive: false });
+    view.addEventListener("dblclick", e => { e.preventDefault(); const [mx, my] = toMap(e.clientX, e.clientY); const v = A.mapView, w = Math.max(W / ZMAX, v.w / 2);
+      animateTo({ x: mx - (mx - v.x) * w / v.w, y: my - (my - v.y) * w / v.w, w }); });
+    view.addEventListener("keydown", e => {
+      if (e.target !== view) return;
+      const v = A.mapView, step = v.w * .15;
+      const moves = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+      if (e.key === "+" || e.key === "=") zoomCentre(2);
+      else if (e.key === "-" || e.key === "_") zoomCentre(.5);
+      else if (e.key === "0") animateTo({ x: 0, y: 0, w: W });
+      else if (moves[e.key] && v.w < W) animateTo({ x: v.x + moves[e.key][0], y: v.y + moves[e.key][1], w: v.w }, 160);
+      else return;
+      e.preventDefault();
+    });
+    // drag to move, two fingers to pinch
+    const pts = new Map(); let start = null, moved = false;
+    view.addEventListener("pointerdown", e => {
+      if (e.button || e.target.closest(".at-zoom")) return;
+      pts.set(e.pointerId, [e.clientX, e.clientY]);
+      start = { pts: new Map(pts), v: { ...A.mapView } }; moved = false;
+    });
+    view.addEventListener("pointermove", e => {
+      if (!pts.has(e.pointerId) || !start) return;
+      pts.set(e.pointerId, [e.clientX, e.clientY]);
+      const b = svg.getBoundingClientRect(), per = start.v.w / b.width;
+      if (pts.size === 1 && start.pts.size === 1) {
+        const [sx, sy] = start.pts.get(e.pointerId) || [e.clientX, e.clientY], dx = e.clientX - sx, dy = e.clientY - sy;
+        if (!moved && Math.hypot(dx, dy) < 5) return;
+        if (start.v.w >= W && e.pointerType !== "mouse") return;  // the whole map: let the finger scroll the page
+        moved = true; view.setPointerCapture(e.pointerId); view.classList.add("dragging");
+        Object.assign(A.mapView, { x: start.v.x - dx * per, y: start.v.y - dy * per, w: start.v.w }); clampView(); apply();
+      } else if (pts.size === 2 && start.pts.size === 2) {
+        const [a0, b0] = [...start.pts.values()], [a1, b1] = [...pts.values()];
+        const d0 = Math.hypot(a0[0] - b0[0], a0[1] - b0[1]), d1 = Math.hypot(a1[0] - b1[0], a1[1] - b1[1]); if (!d0) return;
+        moved = true;
+        const m0 = [(a0[0] + b0[0]) / 2 - b.left, (a0[1] + b0[1]) / 2 - b.top], m1 = [(a1[0] + b1[0]) / 2 - b.left, (a1[1] + b1[1]) / 2 - b.top];
+        const w = Math.min(W, Math.max(W / ZMAX, start.v.w * d0 / d1)), mx = start.v.x + m0[0] * per, my = start.v.y + m0[1] * per;
+        Object.assign(A.mapView, { w, x: mx - m1[0] * w / b.width, y: my - m1[1] * w / b.width }); clampView(); apply();
+      }
+    });
+    const end = e => { pts.delete(e.pointerId); view.classList.remove("dragging"); start = pts.size ? { pts: new Map(pts), v: { ...A.mapView } } : null; };
+    view.addEventListener("pointerup", end); view.addEventListener("pointercancel", end);
+    view.addEventListener("click", e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
   }
 
   // ---------------------------------------------------------------- home
