@@ -195,6 +195,89 @@ def build_register(at: A.Atlas, snap: dict[str, Any], industry: str, images: dic
     return shards, agg
 
 
+# ---- art -------------------------------------------------------------------------
+
+ART_FILMS = 8
+LENS_ART = {"borrowed-tunes": "reg:hindi-films", "ragas": "reg:hindi-films", "languages": "reg:hindi-films",
+            "teams": "all", "studios": "all"}
+
+
+def build_art(at: A.Atlas, reg_shards: dict[str, dict[str, list[dict[str, Any]]]],
+              lex_images: dict[str, dict[str, str]], canons: dict[str, dict[str, Any]] | None = None,
+              reg_of: dict[str, str] | None = None) -> dict[str, Any]:
+    """Pictures for every page (`art.json`): per place, genre and wave its own Commons picture where Wikidata
+    names one, and the free pictures of its films (posters first, then stills, then frames; films with the most
+    new songs first), rolled up to parent places and genres; the same for each decade, register and all films.
+    Song genres and themes (tagged on canon songs, not films) take the films holding most of the canons' songs
+    of that genre. Lens pages use a register's or all films' pictures (`LENS_ART`)."""
+    from maestro.images import ROLE_RANK
+
+    def up(rows: dict[str, dict[str, Any]], i: str) -> list[str]:
+        out, cur = [i], rows.get(i, {}).get("parent")
+        while cur and cur not in out:
+            out.append(cur)
+            cur = rows.get(cur, {}).get("parent")
+        return out
+
+    cands: dict[str, list[tuple]] = {}
+    for slug, sh in reg_shards.items():
+        for d, films in sh.items():
+            for f in films:
+                im = f.get("img")
+                if not im:
+                    continue
+                key = (ROLE_RANK.get(im.get("role", ""), 3), -(f.get("n") or 0), f.get("y") or 9999, f["id"])
+                item = {"r": slug, "d": d, "id": f["id"], "t": f.get("t", ""), "y": f.get("y"),
+                        "thumb": im["thumb"], "credit": im.get("credit", ""), "role": im.get("role", "")}
+                keys = {"all", f"reg:{slug}"} | ({f"decade:{d}"} if d != "undated" else set())
+                for pid in f.get("p", []):
+                    keys |= {f"place:{x}" for x in up(at.places.rows, pid)}
+                for gid in f.get("g", []):
+                    keys |= {f"genre:{x}" for x in up(at.genres.rows, gid)}
+                keys |= {f"wave:{w}" for w in f.get("w", [])}
+                for k in keys:
+                    cands.setdefault(k, []).append((key, item))
+    # song genres, themes and waves from the canons' songs, through each song's register film
+    films_by = {(slug, f["id"]): (d, f) for slug, sh in reg_shards.items() for d, fs in sh.items() for f in fs if f.get("img")}
+    song_hits: dict[str, dict[tuple[str, int], int]] = {}
+    for snap in (canons or {}).values():
+        conts = snap.get("containers") or {}
+        for u in snap.get("units", []):
+            t = u.get("atlas")
+            c = conts.get(str(u.get("container"))) if t and u.get("container") is not None else None
+            ca = (c or {}).get("atlas") or {}
+            slug = (reg_of or {}).get(ca.get("industry") or "")
+            if not slug or ca.get("register_film") is None or (slug, ca["register_film"]) not in films_by:
+                continue
+            keys = {f"genre:{x}" for g in _ids(t["genre"]) for x in up(at.genres.rows, g)} | {f"wave:{w}" for w in _ids(t["wave"])}
+            for k in keys:
+                hit = song_hits.setdefault(k, {})
+                hit[(slug, ca["register_film"])] = hit.get((slug, ca["register_film"]), 0) + 1
+    for k, hits in song_hits.items():
+        if k in cands:  # films tagged with it directly come first
+            continue
+        for (slug, fid), n in hits.items():
+            d, f = films_by[(slug, fid)]
+            im = f["img"]
+            cands.setdefault(k, []).append(((ROLE_RANK.get(im.get("role", ""), 3), -n, -(f.get("n") or 0), f["id"]),
+                                            {"r": slug, "d": d, "id": f["id"], "t": f.get("t", ""), "y": f.get("y"),
+                                             "thumb": im["thumb"], "credit": im.get("credit", ""), "role": im.get("role", "")}))
+    out: dict[str, Any] = {}
+    for k, xs in cands.items():
+        xs.sort(key=lambda x: x[0])
+        out[k] = {"films": [x[1] for x in xs[:ART_FILMS]]}
+    lex = {"place": at.places.rows, "genre": at.genres.rows, "wave": at.waves}
+    for kind, rows in lex.items():
+        for i, r in rows.items():
+            q = r.get("wikidata")
+            if q and q in lex_images:
+                out.setdefault(f"{kind}:{i}", {"films": []})["img"] = lex_images[q]
+    for lens, key in LENS_ART.items():
+        if key in out:
+            out[f"lens:{lens}"] = out[key]
+    return out
+
+
 # ---- canons ----------------------------------------------------------------------
 
 def build_canon(at: A.Atlas, snap: dict[str, Any], regs: dict[str, A.RegisterIndex], entry: dict[str, Any] | None
@@ -637,6 +720,7 @@ def build(web: Path, atlas_dir: Path = A.DEFAULT_DIR, catalogue: Path | None = N
     reg_snaps: dict[str, dict[str, Any]] = {}
     reg_aggs: dict[str, dict[str, Any]] = {}
     reg_songs: dict[str, dict[int, list[dict[str, Any]]]] = {}
+    reg_shards: dict[str, dict[str, list[dict[str, Any]]]] = {}
     for r in index.get("registers", []):
         slug = r["slug"]
         ind = reg_ind.get(slug)
@@ -648,6 +732,7 @@ def build(web: Path, atlas_dir: Path = A.DEFAULT_DIR, catalogue: Path | None = N
         sh, agg = build_register(at, snap, ind, img, film_media)
         agg["industry"] = ind
         reg_aggs[slug] = agg
+        reg_shards[slug] = sh
         for d, films in sorted(sh.items()):
             p = out / "films" / f"{slug}-{d}.json"
             wrote(p, "films", _dump(p, {"format": "maestro-atlas-films/1", "register": slug, "decade": d, "films": films}))
@@ -713,6 +798,13 @@ def build(web: Path, atlas_dir: Path = A.DEFAULT_DIR, catalogue: Path | None = N
     for k, data in lenses.items():
         p = out / "lenses" / f"{lens_names[k]}.json"
         wrote(p, "lens", _dump(p, data))
+    # pictures for every page
+    lex_img = {r["subject"]: v for r in img_rows if r.get("kind") in ("place", "genre", "wave")
+               for v in [img.get(r["subject"])] if v}
+    p = out / "art.json"
+    reg_of = {agg["industry"]: slug for slug, agg in reg_aggs.items()}
+    wrote(p, "art", _dump(p, {"format": "maestro-atlas-art/1",
+                               "art": build_art(at, reg_shards, lex_img, snaps, reg_of)}))
     # observations
     obs = apply_decisions(observations(at, reg_aggs, canon_aggs, lenses, names))
     p = out / "observations.json"

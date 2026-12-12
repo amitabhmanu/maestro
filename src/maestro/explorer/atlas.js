@@ -58,7 +58,7 @@ const ATLAS = (() => {
   }, true);
   function stagger(root) {
     if (!motionOK()) return;
-    root.querySelectorAll(".at-grid2, .at-grid3, .at-grid4, .at-wall, .at-decades, .at-regs, .at-bars, .at-chart").forEach(g => {
+    root.querySelectorAll(".at-grid2, .at-grid3, .at-grid4, .at-wall, .at-decades, .at-regs, .at-bars, .at-chart, .at-art .strip").forEach(g => {
       g.classList.add("at-anim");
       [...g.children].slice(0, 24).forEach((c, i) => c.style.setProperty("--i", i));
     });
@@ -163,7 +163,7 @@ const ATLAS = (() => {
       active = "more";
       if (!main.querySelector(".at-lens") || A.last !== h) main.innerHTML = header(active) + `<div class="at-wrap at-body at-lens"><p class="muted">Loading…</p></div>` + footer();
       const [page, wireIt] = LENSES[p[1]];
-      return page().then(html => { if (route() !== h) return; main.innerHTML = header(active) + html + footer(); wire(main); wireIt && wireIt(main); if (A.last !== h) { A.last = h; scrollTo(0, 0); } })
+      return page().then(html => { if (route() !== h) return; main.innerHTML = header(active) + html + footer(); wire(main); wireIt && wireIt(main); paintArt(main, h); if (A.last !== h) { A.last = h; scrollTo(0, 0); } })
         .catch(() => { if (route() === h) main.innerHTML = header(active) + `<div class="at-wrap at-body"><p class="muted">This lens could not be loaded.</p></div>` + footer(); });
     }
     else if (p[0] === "film" && p[1] && /^(\d{4}s|undated)$/.test(p[2] || "") && /^\d+$/.test(p[3] || "")) {
@@ -177,6 +177,7 @@ const ATLAS = (() => {
     else { body = homePage(); if (h !== "" && h !== "atlas") { history.replaceState(null, "", "#atlas"); A.last = "atlas"; } }
     main.innerHTML = header(active) + body + footer();
     wire(main);
+    paintArt(main, h);
     if (A.last !== h) { A.last = h; scrollTo(0, 0); }
   }
   function leave() {
@@ -602,6 +603,36 @@ const ATLAS = (() => {
     return `<a class="at-tile${cls}" href="${esc(href)}"${credit ? ` title="${esc(credit)}"` : ""}><span class="ph" aria-hidden="true">${esc(initials(name))}${okImg(src) ? `<img src="${esc(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}</span><b>${esc(name)}</b>${sub ? `<span class="mono">${esc(sub)}</span>` : ""}</a>`;
   }
   const filmTile = (reg, d, f) => tile(`#atlas/film/${reg}/${d}/${f.id}`, f.t, [f.y, f.n ? plural(f.n, "song") : ""].filter(Boolean).join(" · "), f.img && f.img.thumb, f.img && f.img.credit);
+  // Every page's pictures (art.json): the place, genre or wave's own Commons picture and its films' free pictures.
+  // A page with no pictures of its own borrows its parent's (a city its state's, a song genre its family's, a
+  // wave its industry's films), else all films'.
+  function artKeys(h) {
+    const p = h.split("/").slice(1), up = (table, id) => { const out = []; let k = id; while (k && table[k] && !out.includes(k)) { out.push(k); k = table[k].parent; } return out; };
+    if (p[0] === "place" && p[1]) return [...up(L().places, p[1]).map(k => "place:" + k), "all"];
+    if (p[0] === "genre" && p[1]) return [...up(L().genres, p[1]).map(k => "genre:" + k), "all"];
+    if (p[0] === "wave" && p[1]) { const w = L().waves[p[1]] || {}, reg = ((L().industries || {})[w.industry] || {}).register; return [`wave:${p[1]}`, ...(reg ? [`reg:${reg}`] : []), "all"]; }
+    if (["decade", "lens"].includes(p[0]) && p[1]) return [`${p[0]}:${p[1]}`, "all"];
+    if (p[0] === "places") return ["place:world", "all"];
+    if (["genres", "waves", "more"].includes(p[0]) || h === "atlas" || h === "") return ["all"];
+    return [];
+  }
+  async function paintArt(main, h) {
+    const keys = artKeys(h), hero = main.querySelector(".at-hero > .at-wrap"), lede = !hero && (main.querySelector(".at-body > .at-titlerow") || main.querySelector(".at-body > .at-h1 + .lede") || main.querySelector(".at-body > .at-h1"));
+    if (!keys.length || (!hero && !lede) || main.querySelector(".at-art")) return;
+    let art;
+    try { art = (await shard("canon/atlas/art.json")).art || {}; } catch { return; }
+    if (route() !== h || !main.contains(hero || lede)) return;
+    const own = art[keys[0]] || {}, lead = own.img && okImg(own.img.thumb) ? own.img : null;
+    const films = ((keys.map(k => art[k]).find(a => a && (a.films || []).length) || {}).films || []).filter(f => okImg(f.thumb));
+    if (!films.length && !lead) return;
+    const box = document.createElement("div");
+    box.className = "at-art" + (lead ? " has-lead" : "") + (hero ? "" : " on-page");
+    box.innerHTML = `${lead ? `<figure class="lead"><a href="${esc(lead.page)}"><img src="${esc(lead.thumb.replace(/\/250px-/, "/500px-"))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="if (this.src.includes('/500px-')) this.src = this.src.replace('/500px-', '/250px-'); else this.closest('figure').remove()"></a><figcaption>${esc(lead.credit)}</figcaption></figure>` : ""}
+      ${films.length ? `<div class="strip">${films.map(f => `<a class="frame" href="#atlas/film/${esc(f.r)}/${esc(f.d)}/${f.id}" title="${esc(f.t + (f.y ? ` (${f.y})` : "") + ". " + f.credit)}"><img src="${esc(f.thumb)}" alt="${esc(f.t)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>`).join("")}</div>` : ""}
+      <p class="cap">Pictures from Wikimedia Commons under free licences · <a href="credits.html">credits</a></p>`;
+    if (hero) hero.appendChild(box); else lede.after(box);
+    stagger(box);
+  }
   const creditNote = anchor => `<p class="small muted">Pictures from Wikimedia Commons, each under a free licence; authors and licences are on the <a href="credits.html${anchor ? "#" + anchor : ""}">image credits</a> page.</p>`;
   function maestrosPage() {
     const all = Object.entries(A.d.canons).filter(([s]) => S.index.some(m => m.slug === s));

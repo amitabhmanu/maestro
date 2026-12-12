@@ -69,6 +69,7 @@ IMAGE_EXTS = ("jpg", "jpeg", "png", "gif", "tif", "tiff", "webp", "svg")
 POSTER_NAME = re.compile(r"(poster|one[-_ ]sheet|window[-_ ]card|affiche|plakat|cartel)", re.IGNORECASE)
 LOBBY_NAME = re.compile(r"lobby[-_ ]?card", re.IGNORECASE)
 ROLE_RANK = {"poster": 0, "still": 1, "frame": 2}
+NOT_ART = re.compile(r"(\.svg$|locator|location[_ ]map|satellite|^ISS\d|_map_|blank)", re.IGNORECASE)
 
 
 def thumb_url(file: str, width: int = 250) -> str:
@@ -364,6 +365,31 @@ def film_extras(registers: dict[str, dict[str, Any]], media_rows: list[dict[str,
     return rows
 
 
+def lexicon_images(atlas_dir: Path, user_agent: str) -> list[dict[str, Any]]:
+    """The Commons image (P18) Wikidata names for each place, genre and wave of the atlas lexicons."""
+    from maestro import atlas as A
+
+    at = A.load(atlas_dir)
+    subj: dict[str, tuple[str, str]] = {}
+    for kind, rows in (("place", at.places.rows), ("genre", at.genres.rows), ("wave", at.waves)):
+        for r in rows.values():
+            if r.get("wikidata"):
+                subj.setdefault(r["wikidata"], (kind, r.get("name") or ""))
+    rows_out: list[dict[str, Any]] = []
+    v = " ".join("wd:" + q for q in subj)
+    seen: set[str] = set()
+    for b in sparql(f"SELECT ?i ?img WHERE {{ VALUES ?i {{{v}}} ?i wdt:P18 ?img }}", user_agent):
+        q = _q(b["i"]["value"])
+        f = norm_file(b["img"]["value"])
+        if q in seen or NOT_ART.search(f):  # one picture per subject; maps and satellite views are not art
+            continue
+        seen.add(q)
+        kind, name = subj[q]
+        rows_out.append({"subject": q, "kind": kind, "label": name, "year": "", "group": f"lexicon {kind}s",
+                         "role": "image", "file": f})
+    return rows_out
+
+
 def merge(ledger: list[dict[str, Any]], found: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Add newly found subject files; keep every checked row (the ledger only grows)."""
     have = {(r["subject"], r["file"]): r for r in ledger}
@@ -558,7 +584,7 @@ def main(argv: list[str] | None = None) -> int:
     from maestro.crawl.fetcher import USER_AGENT, Fetcher
 
     ap = argparse.ArgumentParser(prog="maestro-images", description=__doc__.split("\n\n")[0])
-    ap.add_argument("command", choices=["collect", "posters", "check", "reparse", "report", "site"])
+    ap.add_argument("command", choices=["collect", "posters", "lexicon", "check", "reparse", "report", "site"])
     ap.add_argument("--media", type=Path, default=Path("maestros/atlas/media.tsv"),
                     help="posters: the film media ledger (films that play from Commons get a frame)")
     ap.add_argument("--ledger", type=Path, default=DEFAULT_LEDGER)
@@ -580,6 +606,14 @@ def main(argv: list[str] | None = None) -> int:
         rows = merge(ledger, found)
         write_ledger(a.ledger, rows)
         print(json.dumps({"subject_files": len(rows), "files": len({r["file"] for r in rows})}))
+        return 0
+    if a.command == "lexicon":
+        from maestro import atlas as A
+
+        found = lexicon_images(A.DEFAULT_DIR, USER_AGENT)
+        rows = merge(ledger, found)
+        write_ledger(a.ledger, rows)
+        print(json.dumps({"found": len(found), "subject_files": len(rows)}))
         return 0
     if a.command == "posters":
         from maestro.media import read_rows
