@@ -362,15 +362,10 @@ def main(argv: list[str] | None = None) -> int:
         snaps = [json.loads(p.read_text(encoding="utf-8")) for p in a.canon]
         done = {} if a.recheck else read_youtube(a.youtube_ledger)
         if not a.apply_only:
-            key = os.environ.get("YOUTUBE_API_KEY")
-            if not key:
-                try:
-                    from maestro.config import load_env
+            from maestro.config import load_env
 
-                    load_env()
-                except Exception:  # noqa: BLE001
-                    pass
-                key = os.environ.get("YOUTUBE_API_KEY")
+            load_env()
+            key = os.environ.get("YOUTUBE_API_KEY")
             if not key:
                 ap.error("YOUTUBE_API_KEY is not set (put it in .env)")
             ids = youtube_ids(film_rows, snaps)
