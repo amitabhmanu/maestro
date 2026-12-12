@@ -305,6 +305,40 @@ LENS_SOUND = {"ragas": "raga", "borrowed-tunes": "reg:hindi-films", "languages":
               "teams": "reg:hindi-films", "studios": "reg:hindi-films"}
 
 
+YEAR_PICS = 4
+YEAR_TOP = 3
+
+
+def build_years(reg_shards: dict[str, dict[str, list[dict[str, Any]]]]) -> dict[str, Any]:
+    """The year-by-year index the waves page plays (`years.json`): per register and release year, how many films,
+    how many in each wave, the films with most new songs (`top`) and up to four with a free picture (`pics`,
+    posters first). Undated films are left out."""
+    from maestro.images import ROLE_RANK
+
+    out: dict[str, dict[str, Any]] = {}
+    for slug, sh in reg_shards.items():
+        years: dict[str, Any] = {}
+        by: dict[int, list[tuple[str, dict[str, Any]]]] = {}
+        for d, films in sh.items():
+            for f in films:
+                if isinstance(f.get("y"), int):
+                    by.setdefault(f["y"], []).append((d, f))
+        for y, rows in sorted(by.items()):
+            waves: dict[str, int] = {}
+            for _, f in rows:
+                for w in f.get("w", []):
+                    waves[w] = waves.get(w, 0) + 1
+            top = sorted((r for r in rows if r[1].get("n")), key=lambda r: (-r[1]["n"], r[1]["id"]))[:YEAR_TOP]
+            pics = sorted((r for r in rows if r[1].get("img")),
+                          key=lambda r: (ROLE_RANK.get(r[1]["img"].get("role", ""), 3), -(r[1].get("n") or 0), r[1]["id"]))[:YEAR_PICS]
+            years[str(y)] = {"n": len(rows), "w": waves,
+                             "top": [{"d": d, "id": f["id"], "t": f.get("t", ""), "n": f["n"]} for d, f in top],
+                             "pics": [{"d": d, "id": f["id"], "t": f.get("t", ""), "thumb": f["img"]["thumb"],
+                                       "credit": f["img"].get("credit", "")} for d, f in pics]}
+        out[slug] = years
+    return out
+
+
 def build_sound(at: A.Atlas, snaps: dict[str, dict[str, Any]], shards: dict[str, dict[str, Any]],
                 rows: list[dict[str, str]], names: dict[str, str]) -> dict[str, Any]:
     """Clips for the pages (`sound.json`): the canons' song recordings on the Internet Archive (the recordings
@@ -893,6 +927,9 @@ def build(web: Path, atlas_dir: Path = A.DEFAULT_DIR, catalogue: Path | None = N
     reg_of = {agg["industry"]: slug for slug, agg in reg_aggs.items()}
     wrote(p, "art", _dump(p, {"format": "maestro-atlas-art/1",
                                "art": build_art(at, reg_shards, lex_img, snaps, reg_of)}))
+    # the year-by-year index the waves page plays
+    p = out / "years.json"
+    wrote(p, "years", _dump(p, {"format": "maestro-atlas-years/1", "years": build_years(reg_shards)}))
     # clips for the pages
     rec_rows = _rows(recordings or M.RECORDINGS)
     p = out / "sound.json"
@@ -935,6 +972,7 @@ def build(web: Path, atlas_dir: Path = A.DEFAULT_DIR, catalogue: Path | None = N
         "canons": {slug: {"name": names[slug], "industry": c["industry"], "home": c["home"], "songs": c["songs"],
                           "film": c["film"], "portrait": portraits.get((snaps[slug].get("maestro") or {}).get("ids", {})
                                                                      .get("wikidata") or "", {}).get("thumb"),
+                          "role": (((snaps[slug].get("maestro") or {}).get("roles") or {}).get("primary")),
                           "coverage": lenses["coverage"]["canons"].get(slug)}
                    for slug, c in canon_aggs.items()},
         "shelves": [{"id": s["id"], "name": s["name"], "members": len(s["members"])} for s in lenses["shelves"]["shelves"]],

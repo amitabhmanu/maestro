@@ -182,3 +182,17 @@ def test_build_sound_files_clips_under_each_tag_best_known_first():
     assert snd["lens:ragas"] == snd["raga"] and snd["maestro:rafi"][0]["m"] == "Mohammed Rafi"
     assert "genre:filmi-qawwali" in snd and "wave:bw-golden-age" in snd and "decade:1950s" in snd
     assert snd["reg:hindi-films"] and len(snd["all"]) == 2
+
+
+def test_build_years_counts_films_and_waves_per_year():
+    from maestro.atlasbuild import build_years
+    sh = {"hindi-films": {"1950s": [
+        {"id": 1, "t": "A", "y": 1951, "w": ["bw-golden-age"], "n": 9, "img": {"role": "still", "thumb": "s.jpg", "credit": "c"}},
+        {"id": 2, "t": "B", "y": 1951, "w": ["bw-golden-age", "bw-parallel"], "n": 0, "img": {"role": "poster", "thumb": "p.jpg"}},
+        {"id": 3, "t": "C", "y": 1952, "w": [], "n": 4}], "undated": [{"id": 4, "t": "D", "y": None, "w": [], "n": 1}]}}
+    ys = build_years(sh)["hindi-films"]
+    assert sorted(ys) == ["1951", "1952"]
+    assert ys["1951"]["n"] == 2 and ys["1951"]["w"] == {"bw-golden-age": 2, "bw-parallel": 1}
+    assert [f["id"] for f in ys["1951"]["top"]] == [1]
+    assert [f["id"] for f in ys["1951"]["pics"]] == [2, 1]
+    assert ys["1952"]["pics"] == []
