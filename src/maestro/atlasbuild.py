@@ -96,15 +96,19 @@ def _rows(path: Path) -> list[dict[str, str]]:
 # ---- registers -------------------------------------------------------------------
 
 def _images_by_subject(rows: list[dict[str, str]]) -> dict[str, dict[str, str]]:
-    """The image a subject shows: its accepted poster, else its first accepted image."""
-    from maestro.images import file_page, thumb_url
+    """The image a subject shows: its accepted poster, else a still, else a frame of the film, else its first
+    accepted image."""
+    from maestro.images import ROLE_RANK, file_page, thumb_url
+
+    def rank(role):
+        return ROLE_RANK.get(role or "", len(ROLE_RANK))
 
     out: dict[str, dict[str, str]] = {}
     for r in rows:
         if r.get("status") != "accepted":
             continue
         cur = out.get(r["subject"])
-        if cur and not (r.get("role") == "poster" and cur.get("role") != "poster"):
+        if cur and rank(r.get("role")) >= rank(cur.get("role")):
             continue
         out[r["subject"]] = {"role": r.get("role", ""), "thumb": thumb_url(r["file"], 250),
                              "page": file_page(r["file"]), "credit": r.get("credit_line", "")}
