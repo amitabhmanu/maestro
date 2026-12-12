@@ -174,7 +174,7 @@ const ATLAS = (() => {
     const undated = regs.reduce((a, r) => a + (byReg[r].undated || 0), 0);
     return `<div class="at-chart" role="group" aria-label="${esc(label)}: ${all.map(d => `${fmt(tot(d))} in the ${d}`).join(", ")}">
       ${all.map(d => `<div class="col"><span class="n mono">${tot(d) ? fmt(tot(d)) : ""}</span>${regs.map((r, i) =>
-        `<i class="s${i}" style="height:${(150 * (byReg[r][d] || 0) / top).toFixed(1)}px" title="${esc(regName(r))}, ${d}: ${fmt(byReg[r][d] || 0)}"></i>`).join("")}<a class="d mono" href="#atlas/decade/${d}" aria-label="The ${d}: ${fmt(tot(d))}">${d.slice(2)}</a></div>`).join("")}
+        `<i class="s${i}" style="height:${(150 * (byReg[r][d] || 0) / top).toFixed(1)}px" title="${esc(regName(r))}, ${d}: ${fmt(byReg[r][d] || 0)}"></i>`).join("")}${tot(d) ? `<a class="d mono" href="#atlas/decade/${d}" aria-label="The ${d}: ${fmt(tot(d))}">${d.slice(2)}</a>` : `<span class="d mono" aria-label="The ${d}: none">${d.slice(2)}</span>`}</div>`).join("")}
     </div>${regs.length > 1 ? `<p class="at-legend">${regs.map((r, i) => `<span><i class="s${i}"></i>${esc(regName(r))}</span>`).join("")}</p>` : ""}
     ${undated ? `<p class="muted small">${fmt(undated)} undated.</p>` : ""}`;
   }
@@ -418,9 +418,15 @@ const ATLAS = (() => {
   const cap2 = s => s ? s[0].toUpperCase() + s.slice(1) : s;
 
   // ---------------------------------------------------------------- more and decades
-  function knownDecades() { const ds = new Set(); for (const r of Object.values(A.d.registers)) for (const d of Object.keys(r.films)) if (/^\d{4}s$/.test(d)) ds.add(d); return [...ds].sort(); }
+  // decades with a register film or a canon song: the decade pages that exist
+  function knownDecades() {
+    const ds = new Set(), add = by => { for (const d of Object.keys(by || {})) if (/^\d{4}s$/.test(d)) ds.add(d); };
+    for (const r of Object.values(A.d.registers)) add(r.films);
+    for (const c of Object.values(A.d.canons)) add(c.songs);
+    return [...ds].sort();
+  }
   function morePage() {
-    const list = knownDecades();
+    const list = knownDecades().filter(d => Object.values(A.d.registers).some(r => r.films[d]));
     const tot = d => Object.values(A.d.registers).reduce((a, r) => a + (r.films[d] || 0), 0);
     return `<div class="at-wrap at-body"><h1 class="at-h1">More ways in</h1>
       ${section("Decades", `<div class="at-decades">${list.map(d => `<a class="at-card" href="#atlas/decade/${d}"><b>${d}</b><span class="mono muted">${fmt(tot(d))} films</span></a>`).join("")}</div>`, "d-h")}
