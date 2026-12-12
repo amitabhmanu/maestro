@@ -2708,6 +2708,10 @@ function drawConcept(wd, c, unitWord) {
   hit.onmouseleave = () => { cx.setAttribute("visibility", "hidden"); hideTip(); };
 }
 initTags();
-addEventListener("DOMContentLoaded", boot);
+// Start once the page and atlas.js are in. Inside an Artifact the page may arrive after DOMContentLoaded,
+// so then wait (briefly) for atlas.js instead; the explorer runs without it.
+function start() { if (typeof ATLAS !== "undefined" || start.n++ > 40) return boot(); setTimeout(start, 50); }
+start.n = 0;
+if (document.readyState === "loading") addEventListener("DOMContentLoaded", boot); else start();
 </script>
 <script src="atlas.js"></script>
