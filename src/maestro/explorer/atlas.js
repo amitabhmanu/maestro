@@ -996,7 +996,33 @@ const ATLAS = (() => {
   }
   function vizMaestro(slug, w, h) {
     const role = (A.d.canons[slug] || {}).role;
-    return role === "composer" ? vizHarmonium(slug, w, h) : role === "lyricist" ? vizNotebook(slug, w, h) : vizRecord(slug, w, h);
+    return role === "composer" ? vizHarmonium(slug, w, h) : role === "lyricist" ? vizNotebook(slug, w, h) : vizMic(slug, w, h);
+  }
+  // A singer: a studio microphone with their portrait behind the grille, their voice going out as waves, one
+  // ring per decade (earliest nearest), brighter where they sang more; genres beside it. The waves pulse while
+  // music plays.
+  function vizMic(slug, w, h) {
+    const c = A.d.canons[slug], by = c.songs || {}, D = decRange(Object.keys(by)).filter(d => /^\d{4}s$/.test(d));
+    if (!D.length) return null;
+    const hue = hueOf(slug), maxV = Math.max(1, ...D.map(d => by[d] || 0)), G = canonGenres(slug, 6);
+    const W2 = Math.min(w - (w > 900 ? 260 : 0), 640), H2 = h, cx = W2 / 2, cy = H2 * .42, mr = Math.min(62, H2 * .17);
+    const step = Math.min(30, (Math.min(cx, H2 * .9) - mr - 14) / D.length);
+    const arc = (r, side) => { const a = .62; const x1 = cx + side * r * Math.cos(a), y1 = cy - r * Math.sin(a), x2 = cx + side * r * Math.cos(a), y2 = cy + r * Math.sin(a);
+      return `M${x1.toFixed(1)} ${y1.toFixed(1)}A${r.toFixed(1)} ${r.toFixed(1)} 0 0 ${side > 0 ? 1 : 0} ${x2.toFixed(1)} ${y2.toFixed(1)}`; };
+    const waves = D.map((d, i) => { const v = (by[d] || 0) / maxV, r = mr + 22 + i * step, sw = 2 + 7 * v, col = `hsl(${hue} ${30 + 55 * v}% ${30 + 45 * v}%)`;
+      return `<a href="#atlas/decade/${d}" aria-label="${esc(d)}: ${fmt(by[d] || 0)} songs" class="wv" style="--i:${i}">${[1, -1].map(sd => `<path d="${arc(r, sd)}" stroke-width="${sw.toFixed(1)}" style="stroke:${col}"/>`).join("")}<title>${esc(`${d}: ${fmt(by[d] || 0)} songs`)}</title>${i === 0 || i === D.length - 1 ? `<text x="${(cx + r * Math.cos(.62)).toFixed(1)}" y="${(cy + r * Math.sin(.62) + 16).toFixed(1)}" text-anchor="middle" class="lab">${esc(d)}</text>` : ""}</a>`; }).join("");
+    const grille = Array.from({ length: 9 }, (_, i) => `<line x1="${(cx - mr).toFixed(1)}" x2="${(cx + mr).toFixed(1)}" y1="${(cy - mr * 1.25 + i * mr * 2.5 / 8).toFixed(1)}" y2="${(cy - mr * 1.25 + i * mr * 2.5 / 8).toFixed(1)}"/>`).join("") + Array.from({ length: 7 }, (_, i) => `<line y1="${(cy - mr * 1.3).toFixed(1)}" y2="${(cy + mr * 1.3).toFixed(1)}" x1="${(cx - mr + i * mr * 2 / 6).toFixed(1)}" x2="${(cx - mr + i * mr * 2 / 6).toFixed(1)}"/>`).join("");
+    const pic = okImg(c.portrait) ? `<image href="${esc(c.portrait)}" x="${(cx - mr).toFixed(1)}" y="${(cy - mr * 1.3).toFixed(1)}" width="${(mr * 2).toFixed(1)}" height="${(mr * 2.6).toFixed(1)}" preserveAspectRatio="xMidYMid slice" clip-path="url(#micclip)"/>` : "";
+    const head = `<defs><clipPath id="micclip"><rect x="${(cx - mr).toFixed(1)}" y="${(cy - mr * 1.3).toFixed(1)}" width="${(mr * 2).toFixed(1)}" height="${(mr * 2.6).toFixed(1)}" rx="${mr.toFixed(1)}"/></clipPath></defs>
+      <rect x="${(cx - mr).toFixed(1)}" y="${(cy - mr * 1.3).toFixed(1)}" width="${(mr * 2).toFixed(1)}" height="${(mr * 2.6).toFixed(1)}" rx="${mr.toFixed(1)}" class="capsule" style="fill:hsl(${hue} 40% 22%)"/>${pic}
+      <g clip-path="url(#micclip)" class="grille">${grille}</g><rect x="${(cx - mr).toFixed(1)}" y="${(cy - mr * 1.3).toFixed(1)}" width="${(mr * 2).toFixed(1)}" height="${(mr * 2.6).toFixed(1)}" rx="${mr.toFixed(1)}" class="rim"/>
+      <rect x="${(cx - mr * .7).toFixed(1)}" y="${(cy + mr * 1.3 - 2).toFixed(1)}" width="${(mr * 1.4).toFixed(1)}" height="10" rx="5" class="band"/>
+      <path d="M${(cx - mr * .8).toFixed(1)} ${(cy + mr * 1.3 + 6).toFixed(1)} Q${cx} ${(cy + mr * 1.3 + 36).toFixed(1)} ${(cx + mr * .8).toFixed(1)} ${(cy + mr * 1.3 + 6).toFixed(1)}" class="yoke"/>
+      <rect x="${(cx - 4).toFixed(1)}" y="${(cy + mr * 1.3 + 24).toFixed(1)}" width="8" height="${Math.max(10, H2 - (cy + mr * 1.3 + 24) - 22).toFixed(1)}" class="stand"/><ellipse cx="${cx}" cy="${(H2 - 16).toFixed(1)}" rx="${(mr * 1.1).toFixed(1)}" ry="9" class="base"/>`;
+    const legend = G.map(([k, n], i) => `<a href="#atlas/genre/${esc(k)}"><i style="background:hsl(${(hue + 40 + i * 53) % 360} 60% 62%)"></i>${esc(genreName(k))} <span class="mono">${fmt(n)}</span></a>`).join("");
+    const pk = D.reduce((a, d) => (by[d] || 0) > (by[a] || 0) ? d : a, D[0]);
+    const say = `${c.name} at the microphone: each wave of sound is a decade, from the ${D[0]} nearest to the ${D[D.length - 1]} furthest out, brighter and wider where there were more songs. The strongest is the ${pk} (${fmt(by[pk])} songs).${G.length ? ` Most sung: ${genreName(G[0][0])}.` : ""}`;
+    return { say, cls: "rec", svg: `<div class="at-mic"><svg viewBox="0 0 ${W2} ${H2}" width="${W2}" height="${H2}">${waves}${head}</svg></div>${legend ? `<div class="at-reclegend">${legend}</div>` : ""}` };
   }
   function vizHarmonium(slug, w, h) {
     const c = A.d.canons[slug], by = c.songs || {}, D = decRange(Object.keys(by)).filter(d => /^\d{4}s$/.test(d));

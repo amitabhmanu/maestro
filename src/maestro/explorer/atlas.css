@@ -739,3 +739,19 @@ button.at-badge { border: 0; cursor: pointer; }
 @keyframes at-penbob { 50% { transform: translateY(-4px); } }
 .at-harm .sill { stroke: #2a160b; stroke-width: 3; }
 .at-harm .slab { font-size: 12px; }
+/* a singer's microphone */
+.at-mic { flex: none; max-width: 100%; }
+.at-mic svg { display: block; max-width: 100%; height: auto; overflow: visible; }
+.at-mic .wv path { fill: none; stroke-linecap: round; }
+.at-mic .wv .lab { fill: var(--stage-2); font: 600 11px var(--f-mono); }
+.at-mic .wv:hover path, .at-mic .wv:focus-visible path { stroke: #e2b75a !important; }
+.at-mic .grille line { stroke: rgba(220, 220, 230, .3); stroke-width: 1; }
+.at-mic .rim { fill: none; stroke: #c9c9d2; stroke-width: 4; }
+.at-mic .band { fill: #b5952f; }
+.at-mic .yoke { fill: none; stroke: #9a9aa6; stroke-width: 5; stroke-linecap: round; }
+.at-mic .stand { fill: #6f6f7a; } .at-mic .base { fill: #3d3d46; }
+@media (prefers-reduced-motion: no-preference) {
+  .at-mic .wv { animation: at-tile .6s ease-out backwards; animation-delay: calc(var(--i) * 90ms + .2s); }
+  .at-playing .at-mic .wv path { animation: at-voice 1.6s ease-in-out infinite; animation-delay: calc(var(--i) * .16s); }
+}
+@keyframes at-voice { 50% { opacity: .35; } }
