@@ -26,6 +26,8 @@ def test_verdicts_for_unfree_unknown_and_flagged_files():
     assert I.verdict({**base, "licences": ["GFDL"]})[0] == "rejected"
     assert I.verdict({**base, "licences": ["GFDL", "CC BY 3.0"]}) == ("accepted", "", "CC BY 3.0")
     assert I.verdict({**base, "licences": ["CC BY-NC 2.0"]})[0] == "review"
+    assert I.verdict({**base, "licences": ["GPL"]})[0] == "rejected"
+    assert I.verdict({**base, "licences": ["GPL", "CC BY-SA 4.0"]})[0] == "accepted"
     assert I.verdict(base) == ("rejected", "no machine-readable licence", "")
     assert I.verdict({**base, "licences": ["CC0"], "trouble": "Nominated for deletion"})[0] == "rejected"
     assert I.verdict({"missing": True})[0] == "rejected"

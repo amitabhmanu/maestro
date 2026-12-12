@@ -153,6 +153,9 @@ def verdict(info: dict[str, Any]) -> tuple[str, str, str]:
         return "accepted", "", free[0]
     if all(x.lower().startswith("gfdl") for x in lic):
         return "rejected", "GFDL only (needs the full licence text beside every copy)", lic[0]
+    if all(re.match(r"(l?gpl|gnu (lesser )?general public)", x.lower()) for x in lic):
+        # a software licence; Amitabh, R5 (12 Dec 2026): not used for images
+        return "rejected", "GPL only (a software licence, not used for images)", " | ".join(lic)
     return "review", "licence not on the accepted list", " | ".join(lic)
 
 
