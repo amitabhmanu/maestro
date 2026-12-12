@@ -532,6 +532,11 @@ def person_summary(g: Graph, k: str, centre: str, top: int = 6) -> dict[str, Any
     """One person's place in the network: degree and chain from the centre, partners by their main role."""
     ck = find(g, centre)
     out = g.person(k, collaborators=len(g.adj[k]), graph_name=g.names.name(k))
+    own, _ = g.bfs(k)  # the person's own rings: how many people at each degree from them
+    hist = Counter(own.values())
+    out["rings"] = {str(d): hist[d] for d in sorted(hist) if d}
+    out["mean"] = round(sum(own.values()) / max(1, len(own) - 1), 3)
+    out["unreachable"] = len(g.people) - len(own)
     if ck:
         dist, parent = g.bfs(ck)
         if k in dist:
