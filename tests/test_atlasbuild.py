@@ -156,6 +156,10 @@ def test_build_art_ranks_posters_and_rolls_up_places():
     assert art["decade:1950s"]["films"][0]["r"] == "hindi-films" and "place:calcutta" not in art
     assert art["lens:ragas"] == art["reg:hindi-films"]
     assert art["place:bombay"]["img"]["thumb"] == "t"
+    canon = {"rafi": {"slug": "rafi", "units": [{"id": 5, "container": 9, "atlas": {"genre": [{"id": "filmi-qawwali"}], "wave": []}}],
+                      "containers": {"9": {"atlas": {"industry": "bollywood", "register_film": 1}}}}}
+    art = build_art(at, sh, {}, canon, {"bollywood": "hindi-films"})
+    assert [f["id"] for f in art["maestro:rafi"]["films"]] == [1]  # the films holding the maestro's songs
 
 
 def test_build_sound_files_clips_under_each_tag_best_known_first():

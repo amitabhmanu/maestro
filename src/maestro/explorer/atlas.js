@@ -114,6 +114,8 @@ const ATLAS = (() => {
     const start = () => {
       const a = SND.el || (SND.el = new Audio());
       a.preload = "auto"; a.volume = 0; a.src = clip.a;
+      a.onplay = () => document.documentElement.classList.add("at-playing");
+      a.onpause = a.onended = () => document.documentElement.classList.remove("at-playing");
       a.onloadedmetadata = () => { if (isFinite(a.duration) && a.duration > 60) a.currentTime = Math.min(35, a.duration * .2); };
       a.play().then(() => {
         fadeTo(.7, 900);
@@ -254,6 +256,7 @@ const ATLAS = (() => {
     else { body = homePage(); if (h !== "" && h !== "atlas") { history.replaceState(null, "", "#atlas"); A.last = "atlas"; } }
     main.innerHTML = header(active) + body + footer();
     wire(main);
+    paintScene(main, h);
     paintArt(main, h);
     if (A.last !== h) { A.last = h; scrollTo(0, 0); }
   }
@@ -338,7 +341,8 @@ const ATLAS = (() => {
   function pins(near = 1.3) {
     const P = L().places, isCity = k => P[k].kind === "city";
     const roots = Object.keys(P).filter(k => isCity(k) && !(P[P[k].parent] && isCity(P[k].parent)));
-    const val = k => { const e = placeEntry(k); return A.by === "films" ? filmsTotal(e) : songsTotal(e); };
+    const val = k => { const e = placeEntry(k), d = A.mapDec, m = A.by === "films" ? e.films : e.songs;
+      return d ? Object.values(m).reduce((a, by) => a + (by[d] || 0), 0) : A.by === "films" ? filmsTotal(e) : songsTotal(e); };
     const list = roots.map(k => ({ id: k, v: val(k), lat: +P[k].lat, lon: +P[k].lon, with: [] })).filter(p => p.v > 0).sort((a, b) => b.v - a.v);
     const out = [];
     for (const p of list) {
@@ -371,9 +375,9 @@ const ATLAS = (() => {
   function drawPins(box) {
     const svg = box.querySelector("svg"), g = svg && svg.querySelector(".ps"); if (!g) return;
     const v = A.mapView, k = W / v.w, h = v.w * H / W;
-    const ps = pins(1.3 / k), top = Math.max(1, ...ps.map(p => p.v));
+    const ps = pins(1.3 / k), top = A.mapDec && A.mapTop ? A.mapTop : Math.max(1, ...ps.map(p => p.v));
     const r = val => (3 + 22 * Math.sqrt(val / top)) / k;
-    const unit = A.by === "films" ? "films" : "canon songs";
+    const unit = (A.by === "films" ? "films" : "canon songs") + (A.mapDec ? " in the " + A.mapDec : "");
     const inView = ([x, y]) => x >= v.x && x <= v.x + v.w && y >= v.y && y <= v.y + h;
     const placed = [], most = Math.min(30, Math.round(6 * Math.sqrt(k))), label = (p, x, y, rr) => {
       const t = placeName(p.id) + (p.with.length ? " +" + p.with.length : "");
@@ -479,10 +483,10 @@ const ATLAS = (() => {
     const eras = Object.entries(L().waves).filter(([, w]) => w.industry === "bollywood" && w.kind === "era").sort((a, b) => a[1].start - b[1].start);
     const y0 = eras.length ? eras[0][1].start : 1913, y1 = new Date().getFullYear();
     const toggle = (k, label) => `<button type="button" data-by="${k}" aria-pressed="${A.by === k}">${label}</button>`;
-    return `<section class="at-hero"><div class="at-wrap at-herogrid">
+    return `<section class="at-hero at-home at-scene" data-scene="home"><div class="at-scene-bg" aria-hidden="true"></div><div class="at-wrap at-herogrid">
       <div class="at-mapcol"><h1>Where the songs came from</h1>
         <p class="lede">Every film song of two cinemas, placed on the map, sorted into genres and set against the waves of their industries. Pick a place to begin.</p>
-        <div class="at-toggle" role="group" aria-label="Size the pins by"><span class="mono">SIZE BY</span>${toggle("films", "Films")}${toggle("songs", "Canon songs")}</div>
+        <div class="at-toggle" role="group" aria-label="Size the pins by"><span class="mono">SIZE BY</span>${toggle("films", "Films")}${toggle("songs", "Canon songs")}<button type="button" class="at-play" data-play-century aria-pressed="false">▶ Play the century</button></div>
         <div id="at-map" class="at-map"><p class="muted">Drawing the map…</p></div></div>
       <div class="at-regs"><span class="mono k">REGISTERS</span>
         ${regs.map(([slug, r]) => `<a class="at-reg" href="#films" data-reg="${esc(slug)}"><b>${esc(regName(slug))}</b><span class="mono big">${fmt(sum(r.films))} films</span><span>${fmt(sum(r.songs))} songs · ${fmt(r.watch || 0)} films to watch</span></a>`).join("")}
@@ -529,9 +533,9 @@ const ATLAS = (() => {
     const waves = Object.entries(L().waves).filter(([, w]) => ind.some(([k]) => k === w.industry)).sort((a, b) => a[1].start - b[1].start);
     const lastCity = p.kind === "city" ? Object.values(e.films).flatMap(by => Object.keys(by)).filter(d => /^\d/.test(d)).sort().pop() : null;
     const obs = obsFor("#atlas/place/" + id);
-    return `<section class="at-hero"><div class="at-wrap">${crumbs(P, id, "place")}
+    return `${sceneHead("place", id)}<div class="at-wrap">${crumbs(P, id, "place")}
       <div class="at-titlerow"><div><h1>${esc(p.name)}</h1><p class="lede">${esc(p.kind === "city" ? "City" : p.kind === "country" ? "Country" : p.kind === "state" ? "State or province" : p.kind === "region" ? "Region" : "Place")}${ind.length ? " · " + ind.map(([, x]) => esc(x.name)).join(", ") : ""}${p.wikidata ? ` · <a href="https://www.wikidata.org/wiki/${esc(p.wikidata)}">Wikidata</a>` : ""}</p></div>
-      <dl class="at-stats"><div><dt>FILMS</dt><dd>${fmt(f)}</dd></div><div><dt>FILM SONGS</dt><dd>${fmt(fs)}</dd></div><div><dt>CANON SONGS</dt><dd>${fmt(s)}</dd></div></dl></div></div></section>
+      <dl class="at-stats"><div><dt>FILMS</dt><dd>${fmt(f)}</dd></div><div><dt>FILM SONGS</dt><dd>${fmt(fs)}</dd></div><div><dt>CANON SONGS</dt><dd>${fmt(s)}</dd></div></dl></div></div>${sceneTail()}
     <div class="at-wrap at-body">
       ${lastCity && lastCity < "1990s" ? `<p class="at-note">The register gives a film's city only to the ${esc(lastCity)}. Later films are placed in the country.</p>` : ""}
       <div class="at-split">
@@ -567,9 +571,9 @@ const ATLAS = (() => {
     const sibs = g.parent ? kids(G, g.parent).filter(k => k !== id && genreCount(k).some(Boolean)) : [];
     const obs = obsFor("#atlas/genre/" + id);
     const same = g.wikidata ? Object.keys(G).filter(k => k !== id && G[k].wikidata === g.wikidata && genreCount(k).some(Boolean)) : [];
-    return `<section class="at-hero"><div class="at-wrap">${crumbs(G, id, "genre")}
+    return `${sceneHead("genre", id)}<div class="at-wrap">${crumbs(G, id, "genre")}
       <div class="at-titlerow"><div><h1>${esc(g.name)}</h1><p class="lede">${esc({ music: "Music genre", film: "Film genre", theme: "Theme" }[g.kind] || "Genre")}${g.wikidata ? ` · <a href="https://www.wikidata.org/wiki/${esc(g.wikidata)}">Wikidata ${esc(g.wikidata)}</a>` : ""}</p></div>
-      <dl class="at-stats">${f ? `<div><dt>FILMS</dt><dd>${fmt(f)}</dd></div>` : ""}<div><dt>CANON SONGS</dt><dd>${fmt(s)}</dd></div></dl></div></div></section>
+      <dl class="at-stats">${f ? `<div><dt>FILMS</dt><dd>${fmt(f)}</dd></div>` : ""}<div><dt>CANON SONGS</dt><dd>${fmt(s)}</dd></div></dl></div></div>${sceneTail()}
     <div class="at-wrap at-body">
       ${same.length ? section("The same form elsewhere", chips(same.map(k => ["#atlas/genre/" + k, `${G[k].name} (${chain(G, k).slice(-2, -1).map(x => G[x].name).join("")})`])), "same-h") : ""}
       ${ks.length ? section("Kinds of " + g.name.toLowerCase(), chips(ks.map(k => ["#atlas/genre/" + k, G[k].name])), "k-h") : ""}
@@ -617,9 +621,9 @@ const ATLAS = (() => {
   function wavePage(id) {
     const w = L().waves[id], e = entry("wave", id), host = s => { try { return new URL(s).hostname.replace(/^www\./, ""); } catch { return s; } };
     const ind = L().industries[w.industry] || {};
-    return `<section class="at-hero"><div class="at-wrap"><nav class="at-crumbs mono" aria-label="Breadcrumb"><a href="#atlas/waves">Waves</a><span aria-hidden="true">/</span><span>${esc(ind.name || w.industry)}</span></nav>
+    return `${sceneHead("wave", id)}<div class="at-wrap"><nav class="at-crumbs mono" aria-label="Breadcrumb"><a href="#atlas/waves">Waves</a><span aria-hidden="true">/</span><span>${esc(ind.name || w.industry)}</span></nav>
       <div class="at-titlerow"><div><h1>${esc(w.name)}</h1><p class="lede">${esc(cap2(w.kind))} of ${esc(ind.name || w.industry)}, ${w.start} to ${w.end || "today"}</p></div>
-      <dl class="at-stats"><div><dt>FILMS</dt><dd>${fmt(filmsTotal(e))}</dd></div><div><dt>FILM SONGS</dt><dd>${fmt(sum(e.film_songs))}</dd></div><div><dt>CANON SONGS</dt><dd>${fmt(songsTotal(e))}</dd></div></dl></div></div></section>
+      <dl class="at-stats"><div><dt>FILMS</dt><dd>${fmt(filmsTotal(e))}</dd></div><div><dt>FILM SONGS</dt><dd>${fmt(sum(e.film_songs))}</dd></div><div><dt>CANON SONGS</dt><dd>${fmt(songsTotal(e))}</dd></div></dl></div></div>${sceneTail()}
     <div class="at-wrap at-body">
       <section class="at-sec"><p class="at-def">${esc(w.definition || "")}</p>${(w.sources || []).length ? `<p class="muted small">Sources: ${w.sources.map(s => `<a href="${esc(s)}">${esc(host(s))}</a>`).join(" · ")}</p>` : ""}</section>
       ${filmsTotal(e) ? section("Films, by decade", decadeChart(e.films, w.name + " films"), "fd-h") : ""}
@@ -661,9 +665,9 @@ const ATLAS = (() => {
     const canons = Object.entries(A.d.canons).map(([s, c]) => [c.name, (c.songs || {})[d] || 0, s]).filter(r => r[1]).sort((a, b) => b[1] - a[1]).slice(0, 10);
     const y = DEC(d), waves = Object.entries(L().waves).filter(([, w]) => w.start <= y + 9 && (w.end || 9999) >= y).sort((a, b) => a[1].start - b[1].start);
     const prev = (y - 10) + "s", next = (y + 10) + "s", known = knownDecades();
-    return `<section class="at-hero"><div class="at-wrap"><nav class="at-crumbs mono" aria-label="Breadcrumb"><a href="#atlas/more">More</a><span aria-hidden="true">/</span><span>Decades</span></nav>
+    return `${sceneHead("decade", d)}<div class="at-wrap"><nav class="at-crumbs mono" aria-label="Breadcrumb"><a href="#atlas/more">More</a><span aria-hidden="true">/</span><span>Decades</span></nav>
       <div class="at-titlerow"><div><h1>The ${esc(d)}</h1><p class="lede">${[known.includes(prev) ? `<a href="#atlas/decade/${prev}">← ${prev}</a>` : "", known.includes(next) ? `<a href="#atlas/decade/${next}">${next} →</a>` : ""].filter(Boolean).join(" · ")}</p></div>
-      <dl class="at-stats">${regs.map(([s, r]) => `<div><dt>${esc(r.name.toUpperCase())} FILMS</dt><dd>${fmt(r.films[d])}</dd></div>`).join("")}</dl></div></div></section>
+      <dl class="at-stats">${regs.map(([s, r]) => `<div><dt>${esc(r.name.toUpperCase())} FILMS</dt><dd>${fmt(r.films[d])}</dd></div>`).join("")}</dl></div></div>${sceneTail()}
     <div class="at-wrap at-body">
       ${waves.length ? section("Waves", chips(waves.map(([k, w]) => ["#atlas/wave/" + k, `${w.name} ${w.start}–${w.end || ""}`])), "w-h") : ""}
       <div class="at-split">${section("Countries", placeBars(k => P[k].kind === "country"), "c-h")}
@@ -690,6 +694,7 @@ const ATLAS = (() => {
     if (p[0] === "wave" && p[1]) { const w = L().waves[p[1]] || {}, reg = ((L().industries || {})[w.industry] || {}).register; return [`wave:${p[1]}`, ...(reg ? [`reg:${reg}`] : []), "all"]; }
     if (["decade", "lens"].includes(p[0]) && p[1]) return [`${p[0]}:${p[1]}`, "all"];
     if (p[0] === "places") return ["place:world", "all"];
+    if (p[0] === "maestro" && p[1]) { const c = A.d.canons[p[1]] || {}; return [`maestro:${p[1]}`, ...(c.home && c.home.place ? [`place:${c.home.place}`] : []), "all"]; }
     if (["genres", "waves", "more"].includes(p[0]) || h === "atlas" || h === "") return ["all"];
     return [];
   }
@@ -702,6 +707,14 @@ const ATLAS = (() => {
     const own = art[keys[0]] || {}, lead = own.img && okImg(own.img.thumb) ? own.img : null;
     const films = ((keys.map(k => art[k]).find(a => a && (a.films || []).length) || {}).films || []).filter(f => okImg(f.thumb));
     if (!films.length && !lead) return;
+    const sc = main.querySelector(".at-scene");
+    if (sc) {
+      sceneBg(sc, lead, films);
+      const cap = document.createElement("p"); cap.className = "at-scene-cred";
+      cap.innerHTML = `${lead ? esc(lead.credit) + " · " : ""}Pictures from Wikimedia Commons under free licences · <a href="credits.html">credits</a>`;
+      (sc.querySelector(".at-downrow") || sc.querySelector(".at-herogrid"))?.appendChild(cap);
+      return;
+    }
     const box = document.createElement("div");
     box.className = "at-art" + (lead ? " has-lead" : "") + (hero ? "" : " on-page");
     box.innerHTML = `${lead ? `<figure class="lead"><a href="${esc(lead.page)}"><img src="${esc(lead.thumb.replace(/\/250px-/, "/500px-"))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="if (this.src.includes('/500px-')) this.src = this.src.replace('/500px-', '/250px-'); else this.closest('figure').remove()"></a><figcaption>${esc(lead.credit)}</figcaption></figure>` : ""}
@@ -710,6 +723,202 @@ const ATLAS = (() => {
     if (hero) hero.appendChild(box); else lede.after(box);
     stagger(box);
   }
+  // ---------------------------------------------------------------- scenes
+  // Each page opens on a full-screen scene (Amitabh, 12 Dec 2026): its films' free pictures drifting behind, one
+  // picture of what the page holds in front (a place's skyline, a genre's river of voices, a wave's beam across the
+  // century, a maestro's record, a decade's reel), and a sentence that says the same in words. The lists and
+  // tables follow below it. Drawn after the page, sized to the screen; nothing moves under reduced motion.
+  const hueOf = s => { let h = 7; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) % 360; return h; };
+  const decRange = keys => { const ds = keys.filter(d => /^\d{4}s$/.test(d)).map(DEC).sort((a, b) => a - b); if (!ds.length) return [];
+    const out = []; for (let y = ds[0]; y <= ds[ds.length - 1]; y += 10) out.push(y + "s"); return out; };
+  const flat = map => { const out = {}; for (const by of Object.values(map || {})) for (const [d, n] of Object.entries(by)) out[d] = (out[d] || 0) + n; return out; };
+  const rnd = seed => () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  const sceneHead = (kind, id) => `<section class="at-hero at-scene" data-scene="${kind}" data-id="${esc(id)}" style="--sh:${hueOf(kind + id)}"><div class="at-scene-bg" aria-hidden="true"></div>`;
+  const sceneTail = () => `<figure class="at-viz at-wrap" data-viz><div class="at-vizbox"></div><figcaption class="at-scene-sum"></figcaption></figure>
+    <div class="at-wrap at-downrow"><button type="button" class="at-down" data-down>Lists, tables and films below <span aria-hidden="true">↓</span></button></div></section>`;
+  // a smooth line through points (Catmull-Rom as cubic Béziers)
+  function smooth(pts) {
+    if (pts.length < 3) return pts.map(([x, y], i) => (i ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1)).join("");
+    let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+      const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+      d += `C${c1.map(v => v.toFixed(1)).join(" ")} ${c2.map(v => v.toFixed(1)).join(" ")} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+    }
+    return d;
+  }
+  const decLabel = (d, per) => per < 48 ? "’" + d.slice(2) : d;
+
+  // A place: each decade a building as tall as the films made there; its lit windows are canon songs.
+  function vizSkyline(id, w, h) {
+    const e = placeEntry(id), F = flat(e.films), S2 = flat(e.songs), D = decRange([...Object.keys(F), ...Object.keys(S2)]);
+    if (!D.length) return null;
+    const useF = Object.values(F).some(Boolean), V = useF ? F : S2, maxV = Math.max(1, ...D.map(d => V[d] || 0)), maxS = Math.max(1, ...D.map(d => S2[d] || 0));
+    const ground = h - 26, bw = w / D.length, r = rnd(hueOf(id) + 11);
+    const stars = Array.from({ length: 40 }, () => `<circle cx="${(r() * w).toFixed(0)}" cy="${(r() * ground * .55).toFixed(0)}" r="${(r() * 1.2 + .3).toFixed(1)}" class="star" style="--d:${(r() * 4).toFixed(1)}s"></circle>`).join("");
+    let lit = 0;
+    const blds = D.map((d, i) => {
+      const v = V[d] || 0, bh = v ? 18 + (ground - 70) * Math.sqrt(v / maxV) : 4, x = i * bw + bw * .12, bwid = bw * .76, y = ground - bh;
+      const cols = Math.max(1, Math.floor((bwid - 6) / 11)), rows = Math.max(0, Math.floor((bh - 10) / 14)), slots = cols * rows;
+      const on = Math.round(slots * Math.min(1, (S2[d] || 0) / maxS)), pick = new Set(); const rr = rnd(i * 97 + 5);
+      while (pick.size < on) pick.add(Math.floor(rr() * slots));
+      const gx = (bwid - cols * 11 + 5) / 2;
+      const wins = [...pick].map(k => { lit++; const cx = x + gx + (k % cols) * 11, cy = y + 8 + Math.floor(k / cols) * 14;
+        return `<rect x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" width="6" height="8" rx="1" class="win${lit % 7 === 0 ? " tw" : ""}" style="--d:${(rr() * 5).toFixed(1)}s"></rect>`; }).join("");
+      const tip = `${d}: ${fmt(F[d] || 0)} films, ${fmt(S2[d] || 0)} canon songs`;
+      return `<g class="bld" style="--i:${i}"><title>${esc(tip)}</title><rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bwid.toFixed(1)}" height="${bh.toFixed(1)}" rx="2" class="body"></rect>${wins}
+        <text x="${(x + bwid / 2).toFixed(1)}" y="${h - 8}" text-anchor="middle" class="lab">${decLabel(d, bw)}</text></g>`;
+    }).join("");
+    const peak = D.reduce((a, d) => (V[d] || 0) > (V[a] || 0) ? d : a, D[0]), speak = D.reduce((a, d) => (S2[d] || 0) > (S2[a] || 0) ? d : a, D[0]);
+    const say = `${placeName(id)} as a skyline, one building per decade from the ${D[0]} to the ${D[D.length - 1]}: ${useF ? "height is films made there" : "height is canon songs"}, lit windows are canon songs. The tallest is the ${peak} (${fmt(V[peak])} ${useF ? "films" : "songs"})${Object.keys(S2).length && useF ? `; most canon songs came in the ${speak} (${fmt(S2[speak])})` : ""}.`;
+    return { say, svg: `<svg class="sky" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><defs><linearGradient id="skyb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="b1"/><stop offset="1" class="b2"/></linearGradient></defs>
+      ${stars}<circle cx="${w - 60}" cy="46" r="22" class="moon"></circle><line x1="0" x2="${w}" y1="${ground}" y2="${ground}" class="gnd"></line>${blds}</svg>` };
+  }
+
+  // A genre: each voice's songs of it flow through the decades as one stream (films by register when no canon sings it).
+  function vizRiver(kind, id, w, h) {
+    const e = entry(kind, id), bySongs = songsTotal(e) >= 12, src = bySongs ? e.songs : e.films;
+    const layers = Object.entries(src).map(([k, by]) => [k, by, sum(by)]).filter(r => r[2]).sort((a, b) => b[2] - a[2]);
+    if (!layers.length) return null;
+    const keep = layers.slice(0, 7), rest = layers.slice(7), L2 = keep.map(([k, by]) => [k, by]);
+    if (rest.length) L2.push(["~", flat(Object.fromEntries(rest.map(([k, by]) => [k, by])))]);
+    const D = decRange(L2.flatMap(([, by]) => Object.keys(by)));
+    if (D.length < 2) return null;
+    const pad = 28, x = i => pad + i * (w - 2 * pad) / (D.length - 1), T = D.map(d => L2.reduce((a, [, by]) => a + (by[d] || 0), 0)), maxT = Math.max(1, ...T);
+    const sc = (h - 56) / maxT, mid = (h - 22) / 2, base = D.map((d, i) => mid - T[i] * sc / 2), acc = D.map(() => 0);
+    const tags = [], hue = hueOf(id), name = k => k === "~" ? `${rest.length} more` : bySongs ? canonName(k) : regName(k) + "s";
+    const paths = L2.map(([k, by], li) => {
+      const top = D.map((d, i) => [x(i), base[i] + acc[i] * sc]); D.forEach((d, i) => acc[i] += by[d] || 0);
+      const bot = D.map((d, i) => [x(i), base[i] + acc[i] * sc]);
+      const p = smooth(top) + "L" + smooth(bot.slice().reverse()).slice(1) + "Z";
+      let bi = 0; D.forEach((d, i) => { if ((by[d] || 0) > (by[D[bi]] || 0)) bi = i; });
+      const thick = (by[D[bi]] || 0) * sc, lx = Math.min(w - pad - 40, Math.max(pad + 40, x(bi))), ly = (top[bi][1] + bot[bi][1]) / 2 + 5;
+      const tip = `${name(k)}: ${fmt(sum(by))} ${bySongs ? "songs" : "films"}, most in the ${D[bi]}`;
+      const fill = `hsl(${(hue + li * 47) % 360} 62% ${58 + (li % 2) * 10}%)`;
+      if (thick > 15) tags.push(`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle">${esc(name(k))}</text>`);
+      const body = `<path d="${p}" style="fill:${fill}"><title>${esc(tip)}</title></path>`;
+      return k !== "~" && bySongs ? `<a href="#atlas/maestro/${esc(k)}" class="lay" aria-label="${esc(tip)}">${body}</a>` : `<g class="lay">${body}</g>`;
+    }).join("");
+    const labs = D.map((d, i) => `<text x="${x(i).toFixed(1)}" y="${h - 6}" text-anchor="middle" class="lab">${decLabel(d, (w - 2 * pad) / (D.length - 1))}</text>`).join("");
+    const pk = D[T.indexOf(Math.max(...T))], g = (kind === "genre" ? genreName(id) : id);
+    const say = `${g} as a river through the decades: each stream is ${bySongs ? "one voice's songs of it" : "one register's films"}, as wide as how many. It runs widest in the ${pk}; ${name(L2[0][0])} carries most (${fmt(sum(L2[0][1]))}).`;
+    return { say, svg: `<svg class="river" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${paths}<g class="tags" aria-hidden="true">${tags.join("")}</g>${labs}</svg>` };
+  }
+
+  // A wave: its years lit as a beam across the century, its films rising against all of its industry's films.
+  function vizBeam(id, w, h) {
+    const wv = L().waves[id], ind = L().industries[wv.industry] || {}, reg = A.d.registers[ind.register] || {}, e = entry("wave", id);
+    const all = reg.films || {}, mine = flat(e.films), now = new Date().getFullYear();
+    const y0 = Math.min(1910, wv.start - (wv.start % 10)), y1 = Math.max(now + 4, 2030), pad = 24, ground = h - 30;
+    const X = y => pad + (y - y0) / (y1 - y0) * (w - 2 * pad), bw = (X(1920) - X(1910)) * .7;
+    const D = decRange(Object.keys(all)), maxA = Math.max(1, ...D.map(d => all[d] || 0)), H2 = ground - 50;
+    const hgt = n => n ? 4 + H2 * Math.sqrt(n / maxA) : 0;
+    const barsA = D.map((d, i) => { const n = all[d] || 0, bh = hgt(n), x = X(DEC(d) + 5) - bw / 2;
+      return `<rect x="${x.toFixed(1)}" y="${(ground - bh).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" class="all" style="--i:${i}"><title>${esc(`${d}: ${fmt(n)} ${ind.name || ""} films`)}</title></rect>`; }).join("");
+    const barsM = D.filter(d => mine[d]).map((d, i) => { const n = mine[d], bh = hgt(n), x = X(DEC(d) + 5) - bw / 2;
+      return `<rect x="${x.toFixed(1)}" y="${(ground - bh).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" class="mine" style="--i:${i + 3}"><title>${esc(`${d}: ${fmt(n)} films of the ${wv.name}`)}</title></rect>`; }).join("");
+    const bx0 = X(wv.start), bx1 = X((wv.end || now) + 1), r = rnd(hueOf(id));
+    const sparks = Array.from({ length: 26 }, () => `<circle cx="${(bx0 + r() * (bx1 - bx0)).toFixed(1)}" cy="${(ground - 4).toFixed(1)}" r="${(r() * 1.8 + .8).toFixed(1)}" class="spark" style="--d:${(r() * 6).toFixed(1)}s;--t:${(4 + r() * 4).toFixed(1)}s;--x:${((r() - .5) * 30).toFixed(0)}px"></circle>`).join("");
+    const ticks = []; for (let y = Math.ceil(y0 / 20) * 20; y <= y1; y += 20) ticks.push(`<text x="${X(y).toFixed(1)}" y="${h - 8}" text-anchor="middle" class="lab">${y}</text>`);
+    const tot = sum(mine), inAll = D.filter(d => DEC(d) + 9 >= wv.start && DEC(d) <= (wv.end || now)).reduce((a, d) => a + (all[d] || 0), 0);
+    const say = `${wv.name} lit across the century, ${wv.start} to ${wv.end || "today"}. Faint bars are all ${ind.name || ""} films by decade; bright bars are the ${fmt(tot)} films of the wave${inAll ? `, about ${Math.max(1, Math.round(tot / inAll * 100))} in every 100 of its decades' films` : ""}.`;
+    return { say, svg: `<svg class="beam" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><defs><linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="g0"/><stop offset=".7" class="g1"/><stop offset="1" class="g2"/></linearGradient></defs>
+      <rect x="${bx0.toFixed(1)}" y="0" width="${Math.max(3, bx1 - bx0).toFixed(1)}" height="${ground}" class="light"></rect><line x1="${bx0.toFixed(1)}" x2="${bx0.toFixed(1)}" y1="0" y2="${ground}" class="edge"></line><line x1="${bx1.toFixed(1)}" x2="${bx1.toFixed(1)}" y1="0" y2="${ground}" class="edge"></line>
+      ${barsA}${barsM}${sparks}<line x1="0" x2="${w}" y1="${ground}" y2="${ground}" class="gnd"></line>${ticks.join("")}
+      <text x="${(bx0 - 8).toFixed(1)}" y="40" text-anchor="end" class="yr">${wv.start}</text><text x="${(bx1 + 8).toFixed(1)}" y="40" class="yr">${wv.end || "now"}</text></svg>` };
+  }
+
+  // A maestro: their portrait as the label of a record; each groove a decade, brighter where they sang more,
+  // and the outer ring their genres. The label turns while music plays.
+  function vizRecord(slug, w, h) {
+    const c = A.d.canons[slug], by = c.songs || {}, D = decRange(Object.keys(by));
+    if (!D.length) return null;
+    const s = Math.min(h, w - 8, 460), R = s / 2 - 16, r0 = s * .2, cx = s / 2, maxV = Math.max(1, ...D.map(d => by[d] || 0)), band = (R - r0 - 14) / D.length, hue = hueOf(slug);
+    const grooves = D.map((d, i) => { const v = (by[d] || 0) / maxV, rr = r0 + 10 + (i + .5) * band;
+      return `<circle cx="${cx}" cy="${cx}" r="${rr.toFixed(1)}" stroke-width="${(band * .86).toFixed(1)}" class="gr" style="stroke:hsl(${hue} ${30 + 50 * v}% ${16 + 52 * v}%)"><title>${esc(`${d}: ${fmt(by[d] || 0)} songs`)}</title></circle>`; }).join("");
+    const fine = []; for (let rr = r0 + 8; rr < R; rr += 3.2) fine.push(`<circle cx="${cx}" cy="${cx}" r="${rr.toFixed(1)}" class="fine"></circle>`);
+    const labs = D.map((d, i) => { const rr = r0 + 10 + (i + .5) * band; return band > 11 ? `<text x="${cx}" y="${(cx - rr + 3.5).toFixed(1)}" text-anchor="middle" class="lab">${decLabel(d, 99)}</text>` : ""; }).join("");
+    const G = Object.entries(A.d.entries.genre).map(([k, e]) => [k, sum((e.songs || {})[slug])]).filter(([k, n]) => n && L().genres[k] && L().genres[k].parent).sort((a, b) => b[1] - a[1]).slice(0, 6);
+    const gt = Math.max(1, G.reduce((a, [, n]) => a + n, 0)); let a0 = -Math.PI / 2;
+    const arc = (a, b, rr) => `M${(cx + rr * Math.cos(a)).toFixed(1)} ${(cx + rr * Math.sin(a)).toFixed(1)}A${rr} ${rr} 0 ${b - a > Math.PI ? 1 : 0} 1 ${(cx + rr * Math.cos(b)).toFixed(1)} ${(cx + rr * Math.sin(b)).toFixed(1)}`;
+    const ring = G.map(([k, n], i) => { const a1 = a0 + 2 * Math.PI * n / gt, p = arc(a0 + .02, a1 - .02, R + 8), col = `hsl(${(hue + 40 + i * 53) % 360} 60% 62%)`; a0 = a1;
+      return `<a href="#atlas/genre/${esc(k)}" aria-label="${esc(genreName(k))}: ${fmt(n)} songs"><path d="${p}" class="gn" style="stroke:${col}"><title>${esc(genreName(k))}: ${fmt(n)} songs</title></path></a>`; }).join("");
+    const legend = G.map(([k, n], i) => `<a href="#atlas/genre/${esc(k)}"><i style="background:hsl(${(hue + 40 + i * 53) % 360} 60% 62%)"></i>${esc(genreName(k))} <span class="mono">${fmt(n)}</span></a>`).join("");
+    const pk = D.reduce((a, d) => (by[d] || 0) > (by[a] || 0) ? d : a, D[0]);
+    const say = `${c.name}'s songs as a record: each groove is a decade from the ${D[0]} (inside) to the ${D[D.length - 1]} (outside), brighter where there were more songs. The brightest is the ${pk} (${fmt(by[pk])} songs). The outer ring shows their genres${G.length ? `, ${genreName(G[0][0])} most` : ""}.`;
+    const label = okImg(c.portrait) ? `<img class="label" src="${esc(c.portrait)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
+    return { say, cls: "rec", svg: `<div class="at-record" style="--s:${s}px"><div class="spin"><svg viewBox="0 0 ${s} ${s}" width="${s}" height="${s}"><circle cx="${cx}" cy="${cx}" r="${R}" class="vinyl"></circle>${fine.join("")}${grooves}${labs}<circle cx="${cx}" cy="${cx}" r="${r0}" class="rlbl" style="fill:hsl(${hue} 55% 45%)"></circle></svg>${label}<span class="hole"></span></div>
+      <svg class="ring" viewBox="0 0 ${s} ${s}" width="${s}" height="${s}">${ring}</svg><span class="sheen" aria-hidden="true"></span></div>${legend ? `<div class="at-reclegend">${legend}</div>` : ""}` };
+  }
+
+  // A decade: a film reel of its posters running past, and the pulse of its busiest voices.
+  function vizReel(d, w, h, art) {
+    const films = ((art[`decade:${d}`] || {}).films || []).filter(f => okImg(f.thumb));
+    const canons = Object.entries(A.d.canons).map(([s, c]) => [s, c.name, (c.songs || {})[d] || 0]).filter(r => r[2]).sort((a, b) => b[2] - a[2]).slice(0, 10);
+    if (!films.length && !canons.length) return null;
+    const max = Math.max(1, ...canons.map(r => r[2])), fh = Math.round(Math.min(220, h * .58));
+    const frames = films.map(f => `<a class="rf" href="#atlas/film/${esc(f.r)}/${esc(f.d)}/${f.id}" title="${esc(f.t + (f.y ? ` (${f.y})` : "") + ". " + f.credit)}" tabindex="-1"><img src="${esc(f.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>`).join("");
+    const reel = films.length ? `<div class="at-reel" style="--fh:${fh}px"><div class="reeltrack">${frames}${frames}</div></div>` : "";
+    const eq = canons.length ? `<div class="at-eq">${canons.map(([s, n, v], i) => `<a href="#atlas/maestro/${esc(s)}" style="--v:${(v / max).toFixed(3)};--i:${i};--hue:${hueOf(s)}" aria-label="${esc(n)}: ${fmt(v)} songs"><span class="bar"></span><b>${esc(n)}</b><span class="mono">${fmt(v)}</span></a>`).join("")}</div>` : "";
+    const regs = Object.values(A.d.registers).filter(r => r.films[d]).map(r => `${fmt(r.films[d])} ${r.name} films`);
+    const say = `The ${d} in one reel: ${regs.join(" and ") || "no register films"}${canons.length ? `. Busiest voices: ${canons.slice(0, 3).map(([, n, v]) => `${n} (${fmt(v)})`).join(", ")}` : ""}.`;
+    return { say, cls: "reelbox", svg: reel + eq };
+  }
+
+  async function paintScene(main, h) {
+    const sc = main.querySelector(".at-scene"); if (!sc) return;
+    const top = main.querySelector(".at-top"); if (top) document.documentElement.style.setProperty("--top-h", top.offsetHeight + "px");
+    if (!sc.querySelector("[data-viz]")) return;
+    const box = sc.querySelector(".at-vizbox"), cap = sc.querySelector(".at-scene-sum"), fig = sc.querySelector("[data-viz]");
+    const kind = sc.dataset.scene, id = sc.dataset.id;
+    const w = Math.max(280, Math.round(box.clientWidth || 900)), hh = Math.round(Math.max(200, Math.min(380, innerHeight * (innerWidth < 700 ? .34 : .42))));
+    let art = {};
+    if (kind === "decade") { try { art = (await shard("canon/atlas/art.json")).art || {}; } catch { /* no pictures */ } if (route() !== h) return; }
+    const out = kind === "place" ? vizSkyline(id, w, hh) : kind === "genre" ? vizRiver("genre", id, w, hh) : kind === "wave" ? vizBeam(id, w, hh)
+      : kind === "maestro" ? vizRecord(id, w, hh + 60) : kind === "decade" ? vizReel(id, w, hh, art) : null;
+    if (!out) { fig.remove(); return; }
+    box.innerHTML = out.svg; box.className = "at-vizbox " + (out.cls || kind);
+    cap.textContent = out.say;
+    fig.classList.add("on");
+  }
+  // the scene's backdrop: its pictures in two slowly drifting rows, tinted in the page's colour
+  function sceneBg(sc, lead, films) {
+    const bg = sc.querySelector(".at-scene-bg"); if (!bg) return;
+    const pics = [...(lead ? [lead.thumb] : []), ...films.map(f => f.thumb)].filter(okImg);
+    if (!pics.length) return;
+    while (pics.length < 10) pics.push(...pics.slice(0, 10 - pics.length));
+    const row = (list, k) => { const im = list.map(u => `<img src="${esc(u)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`).join("");
+      return `<div class="bgrow r${k}"><div class="run">${im}${im}</div></div>`; };
+    const half = Math.ceil(pics.length / 2);
+    bg.innerHTML = row(pics, 0) + row(pics.slice(half).concat(pics.slice(0, half)).reverse(), 1);
+    requestAnimationFrame(() => bg.classList.add("on"));
+  }
+  document.addEventListener("click", ev => {
+    const b = ev.target.closest("[data-down]"); if (!b) return;
+    const body = document.querySelector(".at-scene + .at-body"); if (!body) return;
+    body.scrollIntoView({ behavior: motionOK() ? "smooth" : "auto", block: "start" });
+    const h2 = body.querySelector("h2"); if (h2) { h2.tabIndex = -1; h2.focus({ preventScroll: true }); }
+  });
+
+  // Home: play the century. Each decade's films (or canon songs) swell the pins, from the first decade to today.
+  const CENTURY_STEP = 1200;
+  function centuryDecades() { return decRange(Object.values(A.d.registers).flatMap(r => Object.keys(r.films || {}))); }
+  function playCentury(btn) {
+    const box = document.getElementById("at-map"); if (!box) return;
+    if (A.century) { clearInterval(A.century); A.century = 0; A.mapDec = null; btn.setAttribute("aria-pressed", "false"); btn.innerHTML = "▶ Play the century"; box.querySelector(".at-yearbig")?.remove(); drawPins(box); return; }
+    const D = centuryDecades(); if (!D.length) return;
+    A.mapTop = Math.max(...D.map(d => { A.mapDec = d; return Math.max(0, ...pins(1.3).map(p => p.v)); }));
+    let i = 0, h = route();
+    const big = document.createElement("div"); big.className = "at-yearbig"; big.setAttribute("aria-hidden", "true"); box.querySelector(".at-mapview")?.appendChild(big);
+    const step = () => {
+      if (route() !== h || !document.body.contains(box)) { clearInterval(A.century); A.century = 0; A.mapDec = null; return; }
+      if (i >= D.length) { clearInterval(A.century); A.century = 0; A.mapDec = null; btn.setAttribute("aria-pressed", "false"); btn.innerHTML = "↻ Play the century again"; big.remove(); drawPins(box); return; }
+      A.mapDec = D[i++]; big.textContent = A.mapDec; big.classList.remove("tick"); void big.offsetWidth; big.classList.add("tick"); drawPins(box);
+    };
+    btn.setAttribute("aria-pressed", "true"); btn.innerHTML = "❚❚ Stop";
+    step(); A.century = setInterval(step, motionOK() ? CENTURY_STEP : CENTURY_STEP * 1.5);
+  }
+
   // Where a film to watch comes from. Whatever a site lets us embed is shown; when its rights are not
   // confirmed the page names the site, the uploader and the link (Amitabh, 12 Dec 2026).
   function watchSource(w, plain) {
@@ -881,9 +1090,9 @@ const ATLAS = (() => {
       ["words", "Words", "Lyric words that rose and faded (counts only)"], ["coverage", "Coverage", "How complete the canon is"]];
     const obs = (A.d.observations || []).filter(o => String(o.view || "").startsWith("#" + slug + "/") || (o.evidence && (o.evidence.canon === slug || (o.evidence.canons || []).includes?.(slug))));
     const total = sum(byDec);
-    return `<section class="at-hero"><div class="at-wrap"><nav class="at-crumbs mono" aria-label="Breadcrumb"><a href="#atlas/maestros">Maestros</a><span aria-hidden="true">/</span><span aria-current="page">${esc(c.name)}</span></nav>
+    return `${sceneHead("maestro", slug)}<div class="at-wrap"><nav class="at-crumbs mono" aria-label="Breadcrumb"><a href="#atlas/maestros">Maestros</a><span aria-hidden="true">/</span><span aria-current="page">${esc(c.name)}</span></nav>
       <div class="at-titlerow"><div class="at-mhead">${disc(c.name, slug, c.portrait)}<div><h1>${esc(c.name)}</h1><p class="lede">${esc([c.industry ? ((L().industries[c.industry] || {}).name || "") : "", c.home && c.home.place ? placeName(c.home.place) : "", ...((c.home && c.home.genres) || []).map(genreName)].filter(Boolean).join(" · "))}</p></div></div>
-      <dl class="at-stats"><div><dt>SONGS PLACED</dt><dd>${fmt(total)}</dd></div>${c.film != null ? `<div><dt>FILM SONGS</dt><dd>${fmt(c.film)}</dd></div>` : ""}${c.coverage ? `<div><dt>IN A FILM TO WATCH</dt><dd>${fmt(c.coverage.in_watchable_film || 0)}</dd></div>` : ""}</dl></div></div></section>
+      <dl class="at-stats"><div><dt>SONGS PLACED</dt><dd>${fmt(total)}</dd></div>${c.film != null ? `<div><dt>FILM SONGS</dt><dd>${fmt(c.film)}</dd></div>` : ""}${c.coverage ? `<div><dt>IN A FILM TO WATCH</dt><dd>${fmt(c.coverage.in_watchable_film || 0)}</dd></div>` : ""}</dl></div></div>${sceneTail()}
     <div class="at-wrap at-body">
       ${section("Lenses", `<div class="at-grid4">${lenses.map(([v, n, t]) => `<a class="at-card" href="#${esc(slug)}/${v}"><span class="k mono">${esc(n)}</span><p class="small">${esc(t)}</p></a>`).join("")}</div>`, "l-h")}
       <div class="at-split">
@@ -1066,7 +1275,8 @@ const ATLAS = (() => {
     return out.sort((a, b) => f(a[1]).indexOf(q) - f(b[1]).indexOf(q)).slice(0, 8);
   }
   function wire(main) {
-    main.querySelectorAll("[data-by]").forEach(b => b.onclick = () => { A.by = b.dataset.by; lsSet("atlasBy", A.by); main.querySelectorAll("[data-by]").forEach(x => x.setAttribute("aria-pressed", x.dataset.by === A.by)); drawMap(); });
+    main.querySelectorAll("[data-play-century]").forEach(b => b.onclick = () => playCentury(b));
+    main.querySelectorAll("[data-by]").forEach(b => b.onclick = () => { if (A.century) playCentury(main.querySelector("[data-play-century]")); A.by = b.dataset.by; lsSet("atlasBy", A.by); main.querySelectorAll("[data-by]").forEach(x => x.setAttribute("aria-pressed", x.dataset.by === A.by)); drawMap(); });
     main.querySelectorAll("[data-ind]").forEach(b => b.onclick = () => { A.ind = b.dataset.ind; render(); main.querySelector(`[data-ind="${A.ind}"]`)?.focus(); });
     main.querySelectorAll("[data-wave]").forEach(b => b.onclick = () => { A.wave = b.dataset.wave; render(); main.querySelector(`[data-wave="${A.wave}"]`)?.focus(); });
     main.querySelectorAll("[data-reg]").forEach(a => a.onclick = () => { const i = S.registers.findIndex(r => r.slug === a.dataset.reg); if (i >= 0 && typeof FS !== "undefined") { FS.ri = i; lsSet("filmReg", a.dataset.reg); } });

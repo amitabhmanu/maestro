@@ -216,7 +216,7 @@ def build_register(at: A.Atlas, snap: dict[str, Any], industry: str, images: dic
 
 # ---- art -------------------------------------------------------------------------
 
-ART_FILMS = 8
+ART_FILMS = 12
 LENS_ART = {"borrowed-tunes": "reg:hindi-films", "ragas": "reg:hindi-films", "languages": "reg:hindi-films",
             "teams": "all", "studios": "all"}
 
@@ -228,7 +228,7 @@ def build_art(at: A.Atlas, reg_shards: dict[str, dict[str, list[dict[str, Any]]]
     names one, and the free pictures of its films (posters first, then stills, then frames; films with the most
     new songs first), rolled up to parent places and genres; the same for each decade, register and all films.
     Song genres and themes (tagged on canon songs, not films) take the films holding most of the canons' songs
-    of that genre. Lens pages use a register's or all films' pictures (`LENS_ART`)."""
+    of that genre; a maestro (`maestro:<slug>`) the films holding most of their songs. Lens pages use a register's or all films' pictures (`LENS_ART`)."""
     from maestro.images import ROLE_RANK
 
     def up(rows: dict[str, dict[str, Any]], i: str) -> list[str]:
@@ -259,7 +259,7 @@ def build_art(at: A.Atlas, reg_shards: dict[str, dict[str, list[dict[str, Any]]]
     # song genres, themes and waves from the canons' songs, through each song's register film
     films_by = {(slug, f["id"]): (d, f) for slug, sh in reg_shards.items() for d, fs in sh.items() for f in fs if f.get("img")}
     song_hits: dict[str, dict[tuple[str, int], int]] = {}
-    for snap in (canons or {}).values():
+    for cslug, snap in (canons or {}).items():
         conts = snap.get("containers") or {}
         for u in snap.get("units", []):
             t = u.get("atlas")
@@ -269,6 +269,7 @@ def build_art(at: A.Atlas, reg_shards: dict[str, dict[str, list[dict[str, Any]]]
             if not slug or ca.get("register_film") is None or (slug, ca["register_film"]) not in films_by:
                 continue
             keys = {f"genre:{x}" for g in _ids(t["genre"]) for x in up(at.genres.rows, g)} | {f"wave:{w}" for w in _ids(t["wave"])}
+            keys.add(f"maestro:{snap.get('slug') or cslug}")
             for k in keys:
                 hit = song_hits.setdefault(k, {})
                 hit[(slug, ca["register_film"])] = hit.get((slug, ca["register_film"]), 0) + 1
