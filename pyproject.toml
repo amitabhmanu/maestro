@@ -41,6 +41,7 @@ maestro-review-desk = "maestro.review_desk:main"
 maestro-atlas = "maestro.atlas:main"
 maestro-images = "maestro.images:main"
 maestro-media = "maestro.media:main"
+maestro-network = "maestro.network:main"
 
 [build-system]
 requires = ["hatchling>=1.25"]
