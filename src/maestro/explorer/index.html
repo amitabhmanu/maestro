@@ -2024,7 +2024,7 @@ document.getElementById("askbtn").onclick = askClaude;
 document.getElementById("clearbtn").onclick = () => { document.getElementById("q").value = ""; S.f = blank(); S.answer = null; S.sel = null; render(); };
 document.getElementById("backdrop").onclick = () => { S.sel = null; FS.sel = null; render(); };
 document.addEventListener("keydown", e => { if (e.key === "Escape" && S.view === "films" && FS.sel != null) { FS.sel = null; render(); return; } if (e.key === "Escape" && S.sel != null) { S.sel = null; render(); } if (e.key === "/" && document.activeElement.tagName !== "INPUT") { e.preventDefault(); document.getElementById(S.view === "home" ? "hq" : S.view === "films" ? "fq" : "q")?.focus(); } });
-addEventListener("hashchange", render);
+addEventListener("hashchange", () => typeof ATLAS !== "undefined" ? ATLAS.navigate(render) : render());
 let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(render, 200); });
 document.getElementById("file").onchange = async e => { const f = e.target.files[0]; if (!f) return; try { addSnapshot(JSON.parse(await f.text())); } catch (err) { alertBox(`That file is not a canon snapshot (${err.message}).`); } };
 addEventListener("dragover", e => e.preventDefault());
@@ -2220,7 +2220,7 @@ function drawWave(units) {
 const PL = { q: [], i: -1, d: null, small: false, embed: !(window.claude && typeof window.claude.use === "function") && /^https?:$/.test(location.protocol) && !/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname) };
 function ytId(url) { const m = String(url).match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/)([\w-]{11})/); return m ? m[1] : null; }
 function videoOf(u) {
-  for (const m of u.media || []) if (m.kind === "watch") { const id = ytId(m.url); if (id) return { kind: "youtube", id, url: m.url, note: m.note, site: "YouTube" }; }
+  for (const m of u.media || []) if (m.kind === "watch" && !m.noembed) { const id = ytId(m.url); if (id) return { kind: "youtube", id, url: m.url, note: m.note, site: "YouTube" }; }
   for (const m of u.media || []) {
     const a = String(m.url).match(/archive\.org\/details\/([^/?#]+)/); if (!a) continue;
     const e = String(m.embed || "").match(/^https:\/\/archive\.org\/embed\/([\w.%\-\/]+)$/);  // one track of the item

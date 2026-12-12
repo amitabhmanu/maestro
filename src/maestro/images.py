@@ -2,7 +2,8 @@
 composers, lyricists and singers the registers credit (`maestro-images`).
 
 Images come only from Wikimedia Commons, named by Wikidata: image (P18) for people and films, film poster
-(P3383) for films. Each Commons file's licence is read from its file page (the machine-readable
+(P3383) for films; `posters` adds a frame of each film that plays from Commons and the posters (by file
+name) in each film's Commons category (P373). Each Commons file's licence is read from its file page (the machine-readable
 `licensetpl_*` and `fileinfotpl_*` markup that every Commons licence template carries; file pages are open
 to crawlers, the API is not), and only public domain files and free licences are accepted. The ledger
 (`maestros/atlas/images.tsv`, one row per subject and file) keeps file, licence, author, the attribution
@@ -62,6 +63,13 @@ def norm_file(name: str) -> str:
 
 # Wikimedia serves thumbnails only at its standard widths (https://w.wiki/GHai); others answer 400.
 THUMB_WIDTHS = (20, 40, 60, 120, 250, 330, 500, 960, 1280)
+VIDEO_EXTS = ("webm", "ogv", "mpg", "mpeg")
+IMAGE_EXTS = ("jpg", "jpeg", "png", "gif", "tif", "tiff", "webp", "svg")
+# a file in a film's Commons category is taken as its poster only when its name says so
+POSTER_NAME = re.compile(r"(poster|one[-_ ]sheet|window[-_ ]card|affiche|plakat|cartel)", re.IGNORECASE)
+LOBBY_NAME = re.compile(r"lobby[-_ ]?card", re.IGNORECASE)
+ROLE_RANK = {"poster": 0, "still": 1, "frame": 2}
+NOT_ART = re.compile(r"(\.svg$|locator|location[_ ]map|satellite|^ISS\d|_map_|blank)", re.IGNORECASE)
 
 
 def thumb_url(file: str, width: int = 250) -> str:
@@ -70,6 +78,8 @@ def thumb_url(file: str, width: int = 250) -> str:
     h = hashlib.md5(f.encode("utf-8")).hexdigest()
     q = urllib.parse.quote(f)
     ext = f.rsplit(".", 1)[-1].lower()
+    if ext in VIDEO_EXTS:  # a still frame Commons draws from the video
+        return f"https://upload.wikimedia.org/wikipedia/commons/thumb/{h[0]}/{h[:2]}/{q}/{width}px--{q}.jpg"
     suffix = ".png" if ext == "svg" else ".jpg" if ext in ("tif", "tiff", "pdf", "djvu") else ""
     lead = "page1-" if ext in ("pdf", "djvu", "tif", "tiff") else ""
     return f"https://upload.wikimedia.org/wikipedia/commons/thumb/{h[0]}/{h[:2]}/{q}/{lead}{width}px-{q}{suffix}"
@@ -288,6 +298,98 @@ def write_ledger(path: Path, rows: list[dict[str, Any]]) -> None:
                         for k in COLUMNS})
 
 
+def category_files(page: str) -> tuple[list[str], list[str]]:
+    """(files, subcategories) listed on a Commons category page (its own media and subcategory sections)."""
+    def section(i):
+        m = re.search(rf'<div id="{i}"(.*?)(?=<div id="mw-(?:pages|category-media|subcategories)"|<div class="printfooter"|$)',
+                      page, re.DOTALL)
+        return m.group(1) if m else ""
+    files = [norm_file(urllib.parse.unquote(x)) for x in re.findall(r'href="/wiki/File:([^"#?]+)"', section("mw-category-media"))]
+    cats = [urllib.parse.unquote(x) for x in re.findall(r'href="/wiki/Category:([^"#?]+)"', section("mw-subcategories"))]
+    return list(dict.fromkeys(files)), list(dict.fromkeys(cats))
+
+
+def film_extras(registers: dict[str, dict[str, Any]], media_rows: list[dict[str, str]], ledger: list[dict[str, Any]],
+                fetcher, user_agent: str, chunk: int = 300, limit: int | None = None,
+                log=print) -> list[dict[str, Any]]:
+    """More free pictures for register films, beyond what Wikidata names: a frame of each film that plays from
+    Commons (role frame), and posters (by file name; lobby cards as stills) found in the film's Commons
+    category (Wikidata P373) and its poster subcategories. Films that already have a poster in the ledger
+    are not searched. Every file still goes through `check` before the site shows it."""
+    films: dict[str, tuple[str, dict[str, Any]]] = {}
+    for slug, reg in registers.items():
+        for f in reg.get("films", []):
+            if f.get("wikidata"):
+                films.setdefault(f["wikidata"], (slug, f))
+    rows: list[dict[str, Any]] = []
+
+    def add(qid, role, file):
+        slug, f = films[qid]
+        dec = f"{f['year'] // 10 * 10}s" if isinstance(f.get("year"), int) else "undated"
+        rows.append({"subject": qid, "kind": "film", "label": f.get("title") or "", "year": f.get("year") or "",
+                     "group": f"{slug} {dec}", "role": role, "file": norm_file(file)})
+
+    for r in media_rows:
+        if r.get("kind") == "commons_video" and r.get("status") == "playable" and r.get("subject") in films:
+            add(r["subject"], "frame", r["id"])
+    log(f"frames: {len(rows)} films that play from Commons")
+    has_poster = {r["subject"] for r in ledger if r.get("role") == "poster" and r.get("status") != "rejected"}
+    qs = [q for q in films if q not in has_poster]
+    cats: dict[str, str] = {}
+    for i in range(0, len(qs), chunk):
+        v = " ".join("wd:" + q for q in qs[i:i + chunk])
+        for b in sparql(f"SELECT ?i ?c WHERE {{ VALUES ?i {{{v}}} ?i wdt:P373 ?c }}", user_agent):
+            cats.setdefault(_q(b["i"]["value"]), b["c"]["value"])
+    log(f"categories: {len(cats)} films without a poster have a Commons category")
+    url = "https://commons.wikimedia.org/wiki/Category:"
+    for n, (qid, cat) in enumerate(sorted(cats.items())[:limit], 1):
+        def read(name):
+            page = fetcher.fetch(url + urllib.parse.quote(name.replace(" ", "_")))
+            return category_files(page.text) if page.status == 200 else ([], [])
+        files, subs = read(cat)
+        for sub in subs:
+            if POSTER_NAME.search(sub) or LOBBY_NAME.search(sub):
+                more, _ = read(sub)
+                files += [f for f in more if f not in files]
+        posters = 0
+        for f in files:
+            if f.rsplit(".", 1)[-1].lower() not in IMAGE_EXTS:
+                continue
+            if POSTER_NAME.search(f) and posters < 2:
+                add(qid, "poster", f)
+                posters += 1
+            elif LOBBY_NAME.search(f):
+                add(qid, "still", f)
+        if n % 200 == 0:
+            log(f"categories {n}/{min(len(cats), limit or len(cats))}: {len(rows)} files so far")
+    return rows
+
+
+def lexicon_images(atlas_dir: Path, user_agent: str) -> list[dict[str, Any]]:
+    """The Commons image (P18) Wikidata names for each place, genre and wave of the atlas lexicons."""
+    from maestro import atlas as A
+
+    at = A.load(atlas_dir)
+    subj: dict[str, tuple[str, str]] = {}
+    for kind, rows in (("place", at.places.rows), ("genre", at.genres.rows), ("wave", at.waves)):
+        for r in rows.values():
+            if r.get("wikidata"):
+                subj.setdefault(r["wikidata"], (kind, r.get("name") or ""))
+    rows_out: list[dict[str, Any]] = []
+    v = " ".join("wd:" + q for q in subj)
+    seen: set[str] = set()
+    for b in sparql(f"SELECT ?i ?img WHERE {{ VALUES ?i {{{v}}} ?i wdt:P18 ?img }}", user_agent):
+        q = _q(b["i"]["value"])
+        f = norm_file(b["img"]["value"])
+        if q in seen or NOT_ART.search(f):  # one picture per subject; maps and satellite views are not art
+            continue
+        seen.add(q)
+        kind, name = subj[q]
+        rows_out.append({"subject": q, "kind": kind, "label": name, "year": "", "group": f"lexicon {kind}s",
+                         "role": "image", "file": f})
+    return rows_out
+
+
 def merge(ledger: list[dict[str, Any]], found: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Add newly found subject files; keep every checked row (the ledger only grows)."""
     have = {(r["subject"], r["file"]): r for r in ledger}
@@ -482,7 +584,9 @@ def main(argv: list[str] | None = None) -> int:
     from maestro.crawl.fetcher import USER_AGENT, Fetcher
 
     ap = argparse.ArgumentParser(prog="maestro-images", description=__doc__.split("\n\n")[0])
-    ap.add_argument("command", choices=["collect", "check", "reparse", "report", "site"])
+    ap.add_argument("command", choices=["collect", "posters", "lexicon", "check", "reparse", "report", "site"])
+    ap.add_argument("--media", type=Path, default=Path("maestros/atlas/media.tsv"),
+                    help="posters: the film media ledger (films that play from Commons get a frame)")
     ap.add_argument("--ledger", type=Path, default=DEFAULT_LEDGER)
     ap.add_argument("--catalogue", type=Path, default=Path("src/maestro/explorer/catalogue.json"))
     ap.add_argument("--register", action="append", default=[], metavar="SLUG=FILE",
@@ -502,6 +606,31 @@ def main(argv: list[str] | None = None) -> int:
         rows = merge(ledger, found)
         write_ledger(a.ledger, rows)
         print(json.dumps({"subject_files": len(rows), "files": len({r["file"] for r in rows})}))
+        return 0
+    if a.command == "lexicon":
+        from maestro import atlas as A
+
+        found = lexicon_images(A.DEFAULT_DIR, USER_AGENT)
+        rows = merge(ledger, found)
+        write_ledger(a.ledger, rows)
+        print(json.dumps({"found": len(found), "subject_files": len(rows)}))
+        return 0
+    if a.command == "posters":
+        from maestro.media import read_rows
+
+        regs = {}
+        for pair in a.register:
+            k, _, v = pair.partition("=")
+            regs[k] = json.loads(Path(v).read_text(encoding="utf-8"))
+        f = Fetcher(data_dir() / "atlas" / "raw", a.rps)
+        found = film_extras(regs, read_rows(a.media) if a.media.exists() else [], ledger, f, USER_AGENT,
+                            limit=a.limit, log=lambda m: print(m, file=sys.stderr))
+        rows = merge(ledger, found)
+        write_ledger(a.ledger, rows)
+        by: dict[str, int] = {}
+        for r in found:
+            by[r["role"]] = by.get(r["role"], 0) + 1
+        print(json.dumps({"found": by, "subject_files": len(rows)}))
         return 0
     if a.command == "check":
         f = Fetcher(data_dir() / "atlas" / "raw", a.rps)

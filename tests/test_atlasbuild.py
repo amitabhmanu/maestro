@@ -137,3 +137,48 @@ def test_team_faces_match_exact_names_in_role():
     faces = team_faces(lens, rows)
     assert set(faces) == {"S D Burman", "Shakeel"}  # Sahir only as a singer; two Ravis share the name
     assert faces["S D Burman"]["thumb"].startswith("https://upload.wikimedia.org/") and "/120px-" in faces["S D Burman"]["thumb"]
+
+
+def test_build_art_ranks_posters_and_rolls_up_places():
+    from maestro import atlas as A
+    from maestro.atlasbuild import build_art
+
+    at = A.load()
+    img = lambda role: {"thumb": f"https://upload.wikimedia.org/x/{role}.jpg", "credit": "c", "role": role}
+    sh = {"hindi-films": {"1950s": [
+        {"id": 1, "t": "A", "y": 1951, "p": ["bombay"], "g": [], "w": ["bw-golden-age"], "n": 12, "img": img("frame")},
+        {"id": 2, "t": "B", "y": 1952, "p": ["bombay"], "g": [], "w": [], "n": 2, "img": img("poster")},
+        {"id": 3, "t": "C", "y": 1953, "p": ["calcutta"], "g": [], "w": [], "n": 30},
+    ]}}
+    art = build_art(at, sh, {"Q1156": {"thumb": "t", "page": "p", "credit": "c"}})
+    assert [f["id"] for f in art["place:bombay"]["films"]] == [2, 1]  # a poster before a frame
+    assert [f["id"] for f in art["place:ind"]["films"]] == [2, 1]  # rolled up to the country
+    assert art["decade:1950s"]["films"][0]["r"] == "hindi-films" and "place:calcutta" not in art
+    assert art["lens:ragas"] == art["reg:hindi-films"]
+    assert art["place:bombay"]["img"]["thumb"] == "t"
+    canon = {"rafi": {"slug": "rafi", "units": [{"id": 5, "container": 9, "atlas": {"genre": [{"id": "filmi-qawwali"}], "wave": []}}],
+                      "containers": {"9": {"atlas": {"industry": "bollywood", "register_film": 1}}}}}
+    art = build_art(at, sh, {}, canon, {"bollywood": "hindi-films"})
+    assert [f["id"] for f in art["maestro:rafi"]["films"]] == [1]  # the films holding the maestro's songs
+
+
+def test_build_sound_files_clips_under_each_tag_best_known_first():
+    from maestro import atlas as A
+    from maestro.atlasbuild import build_sound
+
+    at = A.load()
+    snaps = {"rafi": {"units": [
+        {"id": 1, "title": "Known", "year": 1960, "container": 9, "pop": {"reach": 90}, "styles": [{"n": "Yaman", "st": "sourced"}]},
+        {"id": 2, "title": "Rare", "year": 1955, "container": 9, "pop": {"reach": 10}}],
+        "containers": {"9": {"title": "Film", "year": 1960}}}}
+    shards = {"rafi": {"industry": "bollywood", "units": {"1": [["bombay"], ["filmi-qawwali"], ["bw-golden-age"]],
+                                                          "2": [["bombay"], [], []]}}}
+    rows = [{"maestro": "rafi", "unit": "1", "identifier": "a b", "file": "x y.mp3"},
+            {"maestro": "rafi", "unit": "2", "identifier": "c", "file": "z.mp3"},
+            {"maestro": "rafi", "unit": "3", "identifier": "d", "file": "w.mp3"}]
+    snd = build_sound(at, snaps, shards, rows, {"rafi": "Mohammed Rafi"})
+    assert [c["t"] for c in snd["place:bombay"]] == ["Known", "Rare"] and "place:ind" in snd
+    assert snd["raga:Yaman"][0]["a"] == "https://archive.org/download/a%20b/x%20y.mp3"
+    assert snd["lens:ragas"] == snd["raga"] and snd["maestro:rafi"][0]["m"] == "Mohammed Rafi"
+    assert "genre:filmi-qawwali" in snd and "wave:bw-golden-age" in snd and "decade:1950s" in snd
+    assert snd["reg:hindi-films"] and len(snd["all"]) == 2
