@@ -44,6 +44,8 @@ TUNE_ORIGINS = {"western": "Western pop", "latin": "Latin and Caribbean", "midea
                 "asian": "East and Southeast Asian", "pakistani": "Pakistani", "folk": "Folk and traditional",
                 "classical": "Classical and film scores"}
 ONE_HIT = Path("maestros/atlas/one-hit-wonders.csv")
+NETWORK = Path("maestros/atlas/network.tsv")  # register<TAB>centre: registers whose people network the atlas shows
+NETWORK_SAMPLES = 300  # betweenness sources sampled per register
 
 # guardrails: an observation needs at least this much evidence, and an effect at least this large
 MIN_FILMS = 100        # films in a decade before a share is read
@@ -563,6 +565,36 @@ def films_lens(regs: dict[str, dict[str, Any]], songs: dict[str, dict[int, list[
     return out
 
 
+def people_lens(web: Path, index: dict[str, Any], snaps: dict[str, dict[str, Any]], names: dict[str, str],
+                rows: list[dict[str, str]] | None = None) -> tuple[dict[str, Any], dict[str, Any]] | None:
+    """The people lens: for each register `maestros/atlas/network.tsv` names, its people network (`maestro.network`,
+    read with the register pack's lexicon folder) with the findings, and each canon maestro's degree from the
+    register's centre, chain and partners; plus a compact graph per register for the chain finder."""
+    from maestro import network as N
+
+    rows = _rows(NETWORK) if rows is None else rows
+    files = {r["slug"]: r["file"] for r in index.get("registers", [])}
+    out: dict[str, Any] = {"format": "maestro-atlas-people/1", "registers": {}}
+    graphs: dict[str, Any] = {}
+    for row in rows:
+        slug, centre = row.get("register", ""), row.get("centre", "")
+        if slug not in files or not (web / files[slug]).exists():
+            continue
+        try:
+            g, res = N.build(web / files[slug], Path("maestros") / slug / "lexicon", centre, samples=NETWORK_SAMPLES)
+        except ValueError:  # the centre is not in this register (a register without that person)
+            continue
+        res["canons"] = {}
+        for c in snaps:
+            k = N.find(g, names.get(c, ""))
+            if k:
+                res["canons"][c] = N.person_summary(g, k, centre)
+        res["graph"] = f"canon/atlas/lenses/people-{slug}-graph.json"
+        out["registers"][slug] = res
+        graphs[slug] = N.compact(g)
+    return (out, graphs) if out["registers"] else None
+
+
 def team_faces(lens: dict[str, Any], rows: list[dict[str, str]], width: int = 120) -> dict[str, dict[str, str]]:
     """Portraits for the teams lens: a composer or lyricist whose name is exactly (folded) the label of an
     accepted Commons image of a person credited in that role (or a catalogue maestro). Names nobody matches
@@ -915,8 +947,14 @@ def build(web: Path, atlas_dir: Path = A.DEFAULT_DIR, catalogue: Path | None = N
         lenses["tunes"] = tune_lens(tune_rows, reg_snaps["bollywood"], reg_songs["hindi-films"])
     lenses["films"] = films_lens({slug: reg_snaps[agg["industry"]] for slug, agg in reg_aggs.items()}, reg_songs)
     lenses["films"]["faces"] = team_faces(lenses["films"], img_rows)
+    people = people_lens(web, index, snaps, names)
+    if people:
+        lenses["people"], graphs = people
+        for slug, graph in graphs.items():
+            p = out / "lenses" / f"people-{slug}-graph.json"
+            wrote(p, "lens", _dump(p, graph))
     lens_names = {"gems": "gems", "words": "words", "ragas": "ragas", "coverage": "coverage", "shelves": "shelves",
-                  "tunes": "copied-tunes", "films": "films"}
+                  "tunes": "copied-tunes", "films": "films", "people": "people"}
     for k, data in lenses.items():
         p = out / "lenses" / f"{lens_names[k]}.json"
         wrote(p, "lens", _dump(p, data))

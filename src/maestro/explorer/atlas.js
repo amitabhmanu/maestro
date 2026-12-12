@@ -665,6 +665,7 @@ const ATLAS = (() => {
         <a class="at-card at-way" href="#atlas/maestros"><span class="k mono">MAESTROS</span><b>All maestros</b><span>The crate of every canon, with ragas, words and gems inside.</span></a>
         <a class="at-card at-way" href="#atlas/lens/borrowed-tunes"><span class="k mono">LENS · HINDI FILM</span><b>Borrowed tunes</b><span>Songs reported as taken from an earlier tune, from where and when.</span></a>
         <a class="at-card at-way" href="#atlas/lens/ragas"><span class="k mono">LENS · HINDI FILM</span><b>Ragas by decade</b><span>Which ragas each decade's film songs were set in.</span></a>
+        <a class="at-card at-way" href="#atlas/lens/people"><span class="k mono">LENS · PEOPLE</span><b>Degrees of Lata</b><span>Who worked with whom: chains between any two people, most partners, bridges.</span></a>
         <a class="at-card at-way" href="#atlas/lens/teams"><span class="k mono">LENS · FILMS</span><b>Teams</b><span>Composers and lyricists who worked together most, film by film.</span></a>
         <a class="at-card at-way" href="#atlas/lens/studios"><span class="k mono">LENS · FILMS</span><b>Studios and banners</b><span>The banners that made the most films, by decade.</span></a>
         <a class="at-card at-way" href="#atlas/lens/languages"><span class="k mono">LENS · SONGS</span><b>Languages</b><span>The languages each canon sang in.</span></a></div>`, "l-h")}</div>`;
@@ -706,6 +707,7 @@ const ATLAS = (() => {
     if (p[0] === "place" && p[1]) return [...up(L().places, p[1]).map(k => "place:" + k), "all"];
     if (p[0] === "genre" && p[1]) return [...up(L().genres, p[1]).map(k => "genre:" + k), "all"];
     if (p[0] === "wave" && p[1]) { const w = L().waves[p[1]] || {}, reg = ((L().industries || {})[w.industry] || {}).register; return [`wave:${p[1]}`, ...(reg ? [`reg:${reg}`] : []), "all"]; }
+    if (p[0] === "lens" && p[1] === "people" && PP.reg) return ["lens:people", `reg:${PP.reg}`, "all"];
     if (["decade", "lens"].includes(p[0]) && p[1]) return [`${p[0]}:${p[1]}`, "all"];
     if (p[0] === "raga") return ["lens:ragas", "all"];
     if (p[0] === "places") return ["place:world", "all"];
@@ -1449,6 +1451,7 @@ const ATLAS = (() => {
         ${section("Genres", bars(genres.slice(0, 12).map(([k, n]) => [genreName(k), n, k]), { href: k => "#atlas/genre/" + k }), "g-h")}
         ${section("Waves", waves.length ? chips(waves.map(([k, n]) => ["#atlas/wave/" + k, `${L().waves[k].name} · ${fmt(n)}`])) : `<p class="muted">Album and other non-film songs have no wave.</p>`, "w-h")}
       </div>
+      ${section("In the people network", `<div data-people-slug="${esc(slug)}"><p class="muted small">Loading…</p></div>`, "pp-h")}
       ${section("Noticed", obsCards(obs), "o-h")}
     </div>`;
   }
@@ -1557,7 +1560,143 @@ const ATLAS = (() => {
       + `<div class="at-wrap at-body">${films}${canonRows.length ? section("Canon songs in other languages", heat(canonRows, "Genre"), "lc-h") : ""}
       <p class="small muted">The American register has no language field, so it is not shown.</p></div>`;
   }
-  const LENSES = { "borrowed-tunes": [borrowedPage, wireBorrowed], ragas: [ragasPage],
+  // ---------------------------------------------------------------- people lens (#atlas/lens/people)
+  // The register's people network (maestro.network): degrees from a centre drawn as grooves on a record, a chain
+  // finder over the whole graph (loaded on this page only), most partners, the centre, bridges.
+  const PP = { reg: null, graph: null, adj: null, byName: null, centre: null, from: null, to: null, tab: "singers_by_composers" };
+  const PROLE = { s: "singer", c: "music director", l: "lyricist", singer: "singer", composer: "music director", lyricist: "lyricist" };
+  async function peopleLens() { const P = await shard("canon/atlas/lenses/people.json"); const slug = Object.keys(P.registers)[0]; return [slug, P.registers[slug]]; }
+  async function peopleGraph(R) {
+    if (PP.graph) return PP.graph;
+    const G = await shard(R.graph);
+    PP.adj = G.people.map(() => []);
+    for (const [a, b, n, , s] of G.edges) { PP.adj[a].push([b, n, s]); PP.adj[b].push([a, n, s]); }
+    PP.byName = new Map(); G.people.forEach((p, i) => { const k = p[0].toLowerCase(); if (!PP.byName.has(k)) PP.byName.set(k, i); });
+    return (PP.graph = G);
+  }
+  function pBfs(src) {
+    const n = PP.graph.people.length, d = new Int16Array(n).fill(-1), par = new Int32Array(n).fill(-1), q = [src]; d[src] = 0;
+    for (let h = 0; h < q.length; h++) { const v = q[h]; for (const [w] of PP.adj[v]) if (d[w] < 0) { d[w] = d[v] + 1; par[w] = v; q.push(w); } }
+    return { d, par };
+  }
+  const pYears = p => p[3] ? (p[3] === p[4] ? p[3] : `${p[3]}–${p[4]}`) : "undated";
+  const pChain = path => path.map(s => `${esc(s.to)} <span class="muted">(${esc(s.example.film || "")}${s.example.year ? " " + s.example.year : ""})</span>`).join(" → ");
+  // rings: [[degree, count, [names]]], drawn as grooves on a record with the centre on its label
+  function peopleRecord(name, songs, rings, unreach) {
+    const R0 = 92, R1 = 304, total = rings.reduce((a, r) => a + r[1], 0) || 1, wsum = rings.reduce((a, r) => a + Math.sqrt(r[1]), 0) || 1;
+    let r = R0, svg = `<defs><radialGradient id="pp-sheen" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#3a3366"/><stop offset="1" stop-color="#0b0918"/></radialGradient></defs><circle cx="320" cy="320" r="316" fill="url(#pp-sheen)"/>`;
+    rings.forEach(([k, n], ix) => {
+      const w = Math.max(10, (R1 - R0) * Math.sqrt(n) / wsum), mid = r + w / 2;
+      svg += `<circle cx="320" cy="320" r="${mid.toFixed(1)}" fill="none" stroke="${k <= 3 ? "#e2b75a" : "#a99cff"}" stroke-opacity="${(0.18 + 0.5 * Math.sqrt(n / total)).toFixed(2)}" stroke-width="${(w - 2).toFixed(1)}"/>`;
+      for (let t = r + 3; t < r + w - 2; t += 4) svg += `<circle cx="320" cy="320" r="${t.toFixed(1)}" fill="none" stroke="#000" stroke-opacity=".35" stroke-width=".6"/>`;
+      const a = -Math.PI / 2 + ix * 0.62 + 0.3, x = 320 + Math.cos(a) * mid, y = 320 + Math.sin(a) * mid;
+      svg += `<g><rect x="${(x - 40).toFixed(1)}" y="${(y - 12).toFixed(1)}" width="80" height="24" rx="12" fill="#1b1730" stroke="#e2b75a"/><text x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle" font-size="14" fill="#f3f0ff">${k}: ${fmt(n)}</text></g>`;
+      r += w;
+    });
+    const cut = name.length > 14 ? (name.lastIndexOf(" ", 14) > 0 ? name.lastIndexOf(" ", 14) : 14) : -1, parts = cut > 0 ? [name.slice(0, cut), name.slice(cut).trim()] : [name];
+    svg += `<circle cx="320" cy="320" r="${R0 - 4}" fill="#e2b75a"/><circle cx="320" cy="320" r="${R0 - 12}" fill="none" stroke="#1b1206" stroke-opacity=".35"/><circle cx="320" cy="320" r="5" fill="#1b1730"/>`;
+    parts.forEach((t, i) => svg += `<text x="320" y="${(298 + (i - (parts.length - 1) / 2) * 24).toFixed(1)}" text-anchor="middle" font-size="22" font-weight="800" fill="#1b1206" style="font-family:var(--f-display)">${esc(t)}</text>`);
+    svg += `<text x="320" y="352" text-anchor="middle" font-size="13" fill="#1b1206">degree 0 · ${fmt(songs)} songs</text>`;
+    const mean = rings.reduce((a, [k, n]) => a + k * n, 0) / total;
+    return { svg, text: `From the label outwards, the people 1, 2, 3 … links from ${name}: mean degree ${mean.toFixed(2)}. ${fmt(unreach)} people sit in small islands with no chain to the centre. `
+      + rings.slice(0, 3).map(([k, , ns]) => ns && ns.length ? `Degree ${k}: ${ns.slice(0, 3).join(", ")}.` : "").filter(Boolean).join(" ") };
+  }
+  const P_TABS = [["singers_by_composers", "Singers by music directors"], ["composers_by_singers", "Music directors by singers"], ["lyricists_by_composers", "Lyricists by music directors"],
+    ["composers_by_lyricists", "Music directors by lyricists"], ["singers_by_duet_partners", "Singers by duet partners"]];
+  function peopleBars(R) {
+    const rows = (R.most_collaborators[PP.tab] || []).slice(0, 15), top = rows.length ? rows[0].partners : 1;
+    return `<ul class="at-bars pp-bars">${rows.map(r => `<li><span class="r"><span class="l" title="${esc(r.name)}">${esc(r.name)}<small>${r.from ?? ""}–${r.to ?? ""} · most with ${esc(r.most_with.slice(0, 2).map(m => `${m.name} (${m.songs})`).join(", "))}</small></span><span class="b"><i class="pp-all" style="width:${(100 * r.partners / top).toFixed(1)}%"></i><i class="pp-reg" style="width:${(100 * r.regular / top).toFixed(1)}%"></i></span><span class="n mono">${fmt(r.partners)}</span></span></li>`).join("")}</ul>`;
+  }
+  async function peoplePage() {
+    const [slug, R] = await peopleLens(); PP.reg = slug;
+    const D = R.degrees, H = D.histogram, hist = Object.keys(H).filter(k => +k > 0).map(k => [+k, H[k], []]);
+    const rec = peopleRecord(D.centre, D.centre_songs || 0, hist, D.unreachable);
+    const never = D.big_names_at_2_or_more.filter(r => r.songs >= 200).slice(0, 12);
+    const cl = R.closest_to_everyone.slice(0, 10), bt = R.betweenness.slice(0, 10), bmax = bt.length ? bt[0].betweenness : 1;
+    return `<section class="at-hero"><div class="at-wrap"><nav class="at-crumbs mono" aria-label="Breadcrumb"><a href="#atlas/more">More</a><span aria-hidden="true">/</span><span>Lenses</span></nav>
+      <div class="at-herogrid pp-hero"><div class="pp-intro"><span class="k mono">LENS · PEOPLE · ${esc(regName(slug).toUpperCase())}S</span><h1>Degrees of ${esc(D.centre.split(" ")[0])}</h1>
+        <p class="lede">Every singer, music director and lyricist in the register is a person, and two people are linked when a song credits them both. Like Bacon numbers, a person's degree is the fewest links between them and the centre. Almost everyone is two or three songs from ${esc(D.centre)}.</p>
+        <dl class="at-stats"><div><dt>PEOPLE</dt><dd>${fmt(R.people)}</dd></div><div><dt>NEW SONGS</dt><dd>${fmt(R.songs)}</dd></div><div><dt>MEAN DEGREE</dt><dd>${D.mean.toFixed(2)}</dd></div></dl>
+        <label class="pp-lab" for="pp-centre">Centre of the record</label><div class="pp-field"><input id="pp-centre" autocomplete="off" value="${esc(PP.centre || D.centre)}" disabled placeholder="Loading the network…"><div class="pp-sug" hidden></div></div>
+        <p class="small pp-ringtext" id="pp-ringtext">${esc(rec.text)}</p></div>
+        <svg id="pp-disc" class="pp-disc" viewBox="0 0 640 640" role="img" aria-label="People by degree from the centre, as rings">${rec.svg}</svg></div></div></section>
+      <div class="at-wrap at-body">
+      ${section("Find the shortest chain between two people", `<p class="small muted">Each step names one song the two share (the earliest). Type any name.</p>
+        <div class="pp-pick"><div class="pp-field"><label class="pp-lab" for="pp-from">From</label><input id="pp-from" autocomplete="off" value="${esc(PP.from || D.centre)}" disabled><div class="pp-sug" hidden></div></div>
+        <div class="pp-field"><label class="pp-lab" for="pp-to">To</label><input id="pp-to" autocomplete="off" value="${esc(PP.to || "O P Nayyar")}" disabled><div class="pp-sug" hidden></div></div>
+        <button type="button" class="at-btn" id="pp-swap">Swap</button></div><ol class="pp-chain" id="pp-chain"></ol><p class="small muted" id="pp-status" aria-live="polite">Loading the network (about 3 MB)…</p>`, "pc-h")}
+      ${section("Most partners", `<div class="at-toggle light" role="group" aria-label="Pairing">${P_TABS.map(([k, n]) => `<button type="button" data-ptab="${k}" aria-pressed="${k === PP.tab}">${n}</button>`).join("")}</div>
+        <div id="pp-bars">${peopleBars(R)}</div><p class="small muted"><span class="pp-key pp-reg"></span>3 or more songs together <span class="pp-key pp-all"></span>1 or 2 songs. After 1985 the register holds only films whose Wikipedia article lists tracks, many with guest voices, so recent names gather one-song partners: compare the regulars.</p>`, "pm-h")}
+      <div class="at-split">
+        ${section(`Big names who never shared a song with ${esc(D.centre.split(" ")[0])}`, `<ul class="pp-list">${never.map(r => `<li><b>${esc(r.name)}</b> <span class="muted small">${esc(PROLE[r.role] || r.role)}, ${r.from}–${r.to}, ${fmt(r.songs)} songs</span><span class="small">${esc(D.centre)} → ${pChain(r.path)}</span></li>`).join("")}</ul>`, "pn-h")}
+        ${section("The farthest", `<ul class="pp-list">${D.farthest.slice(0, 3).map(r => `<li><b>${esc(r.name)}</b>, degree ${r.degree}<span class="small">${esc(D.centre)} → ${pChain(r.path)}</span></li>`).join("")}
+          <li><b>Duets only</b><span class="small">Counting only singers who sang together, ${fmt(D.duets.reachable)} of ${fmt(D.duets.singers)} singers reach ${esc(D.centre)}, at a mean of ${D.duets.mean.toFixed(2)} duets.</span></li></ul>`, "pf-h")}
+      </div>
+      <div class="at-split">
+        ${section("Closest to everyone", `<p class="small muted">Mean degree to every other person. ${esc(D.centre)} ranks ${R.centre_rank}.</p><ul class="pp-list pp-rank">${cl.map(r => `<li><b>${esc(r.name)}</b><span class="mono">${r.mean_distance.toFixed(2)}</span><span class="muted small">${esc(PROLE[r.role] || r.role)}, ${fmt(r.collaborators)} partners</span></li>`).join("")}</ul>`, "pcl-h")}
+        ${section("Most chains run through", `<p class="small muted">Betweenness, scaled to the first = 100, estimated from ${R.betweenness_samples} random starting people.</p>${bars(bt.map(r => [r.name, Math.round(100 * r.betweenness / bmax)]))}`, "pb-h")}
+      </div>
+      ${section("Bridges between eras", `<p class="small muted">People whose steady partners (songs together in two films or more) began their careers furthest apart.</p><div class="at-tablebox" tabindex="0" role="region" aria-label="Era bridges"><table class="at-table pp-table"><thead><tr><th scope="col">Person</th><th scope="col">Career</th><th scope="col">Earliest partner</th><th scope="col">Newest partner</th></tr></thead><tbody>
+        ${R.era_bridges.slice(0, 12).map(r => `<tr><th scope="row">${esc(r.name)}</th><td>${esc(PROLE[r.role] || r.role)}, ${r.from}–${r.to}</td><td>${esc(r.earliest_partner.name)} (from ${r.earliest_partner.from})</td><td>${esc(r.latest_partner.name)} (from ${r.latest_partner.from})</td></tr>`).join("")}</tbody></table></div>`, "pe-h")}
+      ${section("Small output, big bridge", `<p class="small muted">Fewer than 60 songs, yet high on the chains list (rank among everyone).</p><ul class="pp-list pp-cols">${R.small_bridges.slice(0, 10).map(r => `<li><b>${esc(r.name)}</b><span class="muted small">${esc(PROLE[r.role] || r.role)}, ${r.from}–${r.to}, ${r.songs} songs, ${r.collaborators} partners, rank ${r.rank}</span></li>`).join("")}</ul>`, "ps-h")}
+      <p class="small muted">Counted from the register's own credits. A reused song adds nothing; a film's songs that open alike are one song; a credit on a recreation of the same person's older song, or on a song dated years after the person died beside newcomers, is the old recording and is left out; ${fmt(R.skipped.names_split || 0)} one-word names with a gap of 15 years between credits are taken as two people. The register is complete for 1931 to 1985 only.</p></div>`;
+  }
+  function wirePeople(main) {
+    main.querySelectorAll("[data-ptab]").forEach(b => b.onclick = async () => { PP.tab = b.dataset.ptab; const [, R] = await peopleLens();
+      main.querySelectorAll("[data-ptab]").forEach(x => x.setAttribute("aria-pressed", x.dataset.ptab === PP.tab)); main.querySelector("#pp-bars").innerHTML = peopleBars(R); });
+    peopleLens().then(([, R]) => peopleGraph(R)).then(G => {
+      if (!main.isConnected) return;
+      const inputs = ["#pp-centre", "#pp-from", "#pp-to"].map(s => main.querySelector(s)); inputs.forEach(i => { i.disabled = false; i.placeholder = ""; });
+      const idx = v => PP.byName.get(String(v || "").trim().toLowerCase());
+      const drawRec = i => {
+        const { d } = pBfs(i), max = Math.max(...d), rings = []; let un = 0;
+        for (let k = 1; k <= max; k++) rings.push([k, 0, []]);
+        d.forEach((v, j) => { if (v > 0) { rings[v - 1][1]++; rings[v - 1][2].push(j); } else if (v < 0) un++; });
+        rings.forEach(r => r[2] = r[2].sort((a, b) => G.people[b][2] - G.people[a][2]).slice(0, 3).map(j => G.people[j][0]));
+        const rec = peopleRecord(G.people[i][0], G.people[i][2], rings, un);
+        main.querySelector("#pp-disc").innerHTML = rec.svg; main.querySelector("#pp-ringtext").textContent = rec.text; PP.centre = G.people[i][0];
+      };
+      const showPath = () => {
+        const a = idx(inputs[1].value), b = idx(inputs[2].value), out = main.querySelector("#pp-chain"), st = main.querySelector("#pp-status");
+        if (a == null || b == null) { out.innerHTML = ""; st.textContent = "Pick both names from the suggestions."; return; }
+        PP.from = G.people[a][0]; PP.to = G.people[b][0];
+        const { d, par } = pBfs(a);
+        if (d[b] < 0) { out.innerHTML = ""; st.textContent = `No chain joins ${G.people[a][0]} and ${G.people[b][0]} in this register.`; return; }
+        const seq = [b]; while (seq[seq.length - 1] !== a) seq.push(par[seq[seq.length - 1]]); seq.reverse();
+        out.innerHTML = seq.map((p, i) => { let via = "";
+          if (i < seq.length - 1) { const e = PP.adj[p].find(x => x[0] === seq[i + 1]), s = G.songs[e[2]]; via = `${e[1] > 1 ? fmt(e[1]) + " songs together, first " : "1 song: "}“${esc(s[0])}”, ${esc(s[1] || "")}${s[2] ? " (" + s[2] + ")" : ""}`; }
+          return `<li><span class="dot" aria-hidden="true"></span><div><b>${esc(G.people[p][0])}</b> <span class="muted small">${PROLE[G.people[p][1]] || ""}, ${pYears(G.people[p])}</span><div class="small muted">${via}</div></div></li>`; }).join("");
+        st.textContent = `Degree ${d[b]}.`;
+      };
+      const suggest = (inp, onpick) => {
+        const box = inp.parentNode.querySelector(".pp-sug");
+        const show = () => { const q = inp.value.trim().toLowerCase(); if (q.length < 2) { box.hidden = true; return; }
+          const hits = []; for (let i = 0; i < G.people.length && hits.length < 8; i++) if (G.people[i][0].toLowerCase().includes(q)) hits.push(i);
+          box.innerHTML = hits.map(i => `<button type="button" data-i="${i}"><span>${esc(G.people[i][0])}</span><span class="muted small">${PROLE[G.people[i][1]] || ""}, ${fmt(G.people[i][2])} songs</span></button>`).join(""); box.hidden = !hits.length; };
+        inp.addEventListener("input", show);
+        box.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; inp.value = G.people[+b.dataset.i][0]; box.hidden = true; onpick(+b.dataset.i); });
+        inp.addEventListener("keydown", e => { if (e.key === "Enter") box.querySelector("button")?.click(); if (e.key === "Escape") box.hidden = true; });
+        inp.addEventListener("blur", () => setTimeout(() => { box.hidden = true; }, 150));
+      };
+      suggest(inputs[0], drawRec); suggest(inputs[1], showPath); suggest(inputs[2], showPath);
+      main.querySelector("#pp-swap").onclick = () => { const t = inputs[1].value; inputs[1].value = inputs[2].value; inputs[2].value = t; showPath(); };
+      { const c = idx(inputs[0].value); if (c != null) drawRec(c); }
+      showPath();
+    }).catch(() => { const st = main.querySelector("#pp-status"); if (st) st.textContent = "The network could not be loaded."; });
+  }
+  // a maestro page's place in the network (filled after render, from the people lens)
+  function fillPeople(main) {
+    const el = main.querySelector("[data-people-slug]"); if (!el) return;
+    peopleLens().then(([, R]) => {
+      const p = (R.canons || {})[el.dataset.peopleSlug]; if (!p || !el.isConnected) { el.closest("section")?.remove(); return; }
+      const D = R.degrees, roles = Object.entries(p.partners || {});
+      el.innerHTML = `<p>${p.degree === 0 ? `${esc(p.name)} is the centre of the network.` : p.degree != null ? `${esc(p.name)} is <b>${p.degree}</b> ${p.degree === 1 ? "link" : "links"} from ${esc(D.centre)}: ${esc(D.centre)} → ${pChain(p.path || [])}.` : `No chain joins ${esc(p.name)} to ${esc(D.centre)} in the register.`} ${fmt(p.collaborators)} people shared a song with them in the register.</p>
+        <div class="at-grid3">${roles.map(([role, x]) => `<div class="at-card"><span class="k mono">${esc(PROLE[role] || role)}s · ${fmt(x.count)}</span><ul class="pp-list pp-mini">${x.top.map(t => `<li><span>${esc(t.name)}</span><span class="mono muted">${fmt(t.songs)}</span></li>`).join("")}</ul></div>`).join("")}</div>
+        <p><a href="#atlas/lens/people" data-people-from="${esc(p.graph_name || p.name)}">Find chains from ${esc(p.name)} in the people lens</a></p>`;
+      el.querySelector("[data-people-from]").onclick = e => { PP.from = e.currentTarget.dataset.peopleFrom; PP.centre = PP.from; };
+    }).catch(() => el.closest("section")?.remove());
+  }
+  const LENSES = { "borrowed-tunes": [borrowedPage, wireBorrowed], ragas: [ragasPage], people: [peoplePage, wirePeople],
     teams: [filmsLensPage("teams", "LENS · FILMS", "Teams", "The composer and lyricist pairs who made songs together in the most films, from each song's own credits.",
       (t, F) => [`${t.composer} & ${t.lyricist}`, t.films, null, `<span class="at-pair" aria-hidden="true">${face(F, t.composer)}${face(F, t.lyricist)}</span>`], "Team"), wireLensReg],
     studios: [filmsLensPage("banners", "LENS · FILMS", "Studios and banners", "The banners and studios that made the most films, decade by decade. Spellings of one banner are joined.",
@@ -1639,6 +1778,7 @@ const ATLAS = (() => {
     }
     if (main.querySelector("#at-map")) drawMap();
     if (main.querySelector("[data-play-century]")) wireCentury(main);
+    fillPeople(main);
   }
 
   return { boot, owns, render, leave, navigate, get ok() { return A.ok; } };

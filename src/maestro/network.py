@@ -413,7 +413,7 @@ def analyse(g: Graph, centre: str, top: int = 25, samples: int = 400) -> dict[st
     ck = fold(centre)
     ck = names.alias.get(ck, ck)
     if ck not in g.people:
-        raise SystemExit(f"{centre!r} is not in the network")
+        raise ValueError(f"{centre!r} is not in the network")
     out: dict[str, Any] = {}
 
     def ranked(rows: list[tuple[str, Any]], **kw: Any) -> list[dict[str, Any]]:
@@ -456,7 +456,7 @@ def analyse(g: Graph, centre: str, top: int = 25, samples: int = 400) -> dict[st
     dfar = sorted((k for k in ddist if ddist[k] == max(ddist.values())), key=lambda k: -g.people[k]["songs"])
     famous = sorted(g.people, key=lambda k: -g.people[k]["songs"])[:400]
     out["degrees"] = {
-        "centre": names.name(ck),
+        "centre": names.name(ck), "centre_songs": g.people[ck]["songs"],
         "people": len(g.people), "reachable": len(dist), "unreachable": len(g.people) - len(dist),
         "histogram": {str(d): hist[d] for d in sorted(hist)},
         "mean": round(sum(dist.values()) / max(1, len(dist) - 1), 3),
@@ -521,6 +521,31 @@ def _held(g: Graph, a: str, b: str, ra: str, rb: str) -> int:
     return e["pairs"][(ra, rb) if a < b else (rb, ra)]
 
 
+def find(g: Graph, name: str) -> str | None:
+    """The person key for a name as written (folded, through the lexicon's aliases), or None."""
+    k = fold(name)
+    k = g.names.alias.get(k, k)
+    return k if k in g.people else None
+
+
+def person_summary(g: Graph, k: str, centre: str, top: int = 6) -> dict[str, Any]:
+    """One person's place in the network: degree and chain from the centre, partners by their main role."""
+    ck = find(g, centre)
+    out = g.person(k, collaborators=len(g.adj[k]), graph_name=g.names.name(k))
+    if ck:
+        dist, parent = g.bfs(ck)
+        if k in dist:
+            out["degree"] = dist[k]
+            out["path"] = g.describe_path(g.path(parent, k)[::-1])
+    by: dict[str, list[tuple[str, int]]] = {}
+    for o in g.adj[k]:
+        by.setdefault(g.role(o), []).append((o, g.edge(k, o)["songs"]))
+    out["partners"] = {role: {"count": len(rows), "top": [{"name": g.names.name(o), "songs": n}
+                                                           for o, n in sorted(rows, key=lambda r: (-r[1], g.names.name(r[0])))[:top]]}
+                       for role, rows in sorted(by.items())}
+    return out
+
+
 def compact(g: Graph, min_songs: int = 1) -> dict[str, Any]:
     """The whole graph in a compact form for a path finder: names, roles, songs, years, and per edge
     [a, b, songs, first year, example song index]; example songs as [title, film, year]."""
@@ -570,7 +595,10 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--out", required=True, type=Path, help="findings JSON")
     ap.add_argument("--graph", type=Path, help="also write the compact graph (for a path finder)")
     a = ap.parse_args(argv)
-    g, res = build(a.register, a.lexicon, a.centre, a.samples, a.top)
+    try:
+        g, res = build(a.register, a.lexicon, a.centre, a.samples, a.top)
+    except ValueError as e:
+        raise SystemExit(str(e))
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     if a.graph:

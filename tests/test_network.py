@@ -57,3 +57,13 @@ def test_homonyms_split_and_degrees():
 def test_cut_off_counts_people_behind_a_gate():
     adj = {"a": {"b"}, "b": {"a", "c"}, "c": {"b", "d"}, "d": {"c"}}
     assert N.cut_off(adj, "a") == {"b": 2, "c": 1}
+
+
+def test_person_summary_gives_degree_chain_and_partners():
+    names = _names()
+    recs, _ = N.song_records(FILMS, SONGS, names)
+    g = N.Graph(recs, FILMS, names)
+    k = N.find(g, "Md Rafi")
+    s = N.person_summary(g, k, "Lata Mangeshkar")
+    assert s["name"] == "Mohammed Rafi" and s["degree"] == 1 and s["path"][0]["to"] == "Mohammed Rafi"
+    assert s["partners"]["composer"]["top"][0]["name"] == "Ravi"
