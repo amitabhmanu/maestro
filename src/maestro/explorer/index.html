@@ -2220,7 +2220,7 @@ function drawWave(units) {
 const PL = { q: [], i: -1, d: null, small: false, embed: !(window.claude && typeof window.claude.use === "function") && /^https?:$/.test(location.protocol) && !/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname) };
 function ytId(url) { const m = String(url).match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/)([\w-]{11})/); return m ? m[1] : null; }
 function videoOf(u) {
-  for (const m of u.media || []) if (m.kind === "watch") { const id = ytId(m.url); if (id) return { kind: "youtube", id, url: m.url, note: m.note, site: "YouTube" }; }
+  for (const m of u.media || []) if (m.kind === "watch" && !m.noembed) { const id = ytId(m.url); if (id) return { kind: "youtube", id, url: m.url, note: m.note, site: "YouTube" }; }
   for (const m of u.media || []) {
     const a = String(m.url).match(/archive\.org\/details\/([^/?#]+)/); if (!a) continue;
     const e = String(m.embed || "").match(/^https:\/\/archive\.org\/embed\/([\w.%\-\/]+)$/);  // one track of the item

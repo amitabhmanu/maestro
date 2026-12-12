@@ -131,17 +131,23 @@ def media_search(pack_data: dict[str, Any]) -> dict[str, list[dict[str, str]]]:
 
 
 def add_media(snap: dict[str, Any], pack_data: dict[str, Any],
-              recordings: dict[str, dict[str, str]] | None = None) -> dict[str, Any]:
+              recordings: dict[str, dict[str, str]] | None = None,
+              youtube: dict[str, dict[str, str]] | None = None) -> dict[str, Any]:
     """Give each unit of a snapshot its `media` (where to watch, listen, read) and the snapshot its searches.
 
     Reads only the snapshot (source links and popularity evidence, strongest first), so it also
     refreshes snapshots whose database is gone. One link per site, the best first. `recordings`
     ({unit id: entry}, default the atlas recordings ledger's rows for this maestro) adds a public domain
-    Internet Archive recording as the unit's first listen link, with its archive.org embed."""
-    if recordings is None:
-        from maestro.media import listen_entries
+    Internet Archive recording as the unit's first listen link, with its archive.org embed. `youtube` (default
+    the atlas YouTube ledger, `maestro-media youtube`) settles YouTube watch links: a checked video that may be
+    embedded gets its privacy-enhanced `embed`, one that may not gets `noembed` (the reason) and stays a link,
+    and one YouTube no longer has is left out."""
+    from maestro import media as M
 
-        recordings = listen_entries().get(((snap.get("maestro") or {}).get("slug")) or "", {})
+    if recordings is None:
+        recordings = M.listen_entries().get(((snap.get("maestro") or {}).get("slug")) or "", {})
+    if youtube is None:
+        youtube = M.read_youtube()
     sources = (pack_data.get("media_links") or {}).get("sources") or {}
     names = {}
     for unit in snap["units"]:
@@ -156,9 +162,15 @@ def add_media(snap: dict[str, Any], pack_data: dict[str, Any],
             if not km or km in found:
                 continue
             kind, site = km
+            extra: dict[str, str] = {}
+            if kind == "watch" and (vid := M.yt_id(url)) and vid in youtube:
+                ok, why = M.yt_verdict(youtube[vid])
+                if youtube[vid].get("found") != "yes":
+                    continue
+                extra = {"embed": M.nocookie(vid)} if ok else {"noembed": why}
             if site in sources:  # a source id: show its name as the pack gives it
                 site = names.setdefault(site, _site_name(snap, site))
-            found[km] = {"kind": kind, "site": site, "url": url, **({"note": note} if note else {})}
+            found[km] = {"kind": kind, "site": site, "url": url, **({"note": note} if note else {}), **extra}
         media = sorted(found.values(), key=lambda m: MEDIA_KINDS.index(m["kind"]))
         if media:
             unit["media"] = media

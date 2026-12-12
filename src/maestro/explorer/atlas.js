@@ -559,7 +559,7 @@ const ATLAS = (() => {
     const dl = [["Director", a.d], ["Music", a.m], ["Lyrics", a.l], ["Writer", a.wr], ["Cast", a.c], ["Banner", a.b], ["Remade as", a.r]]
       .filter(([, v]) => v && v.length).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${names(v)}</dd></div>`).join("");
     const img = f.img && /^https:\/\/upload\.wikimedia\.org\//.test(f.img.thumb) ? f.img : null;
-    const watch = f.watch && /^https:\/\/(commons\.wikimedia\.org|archive\.org)\//.test(f.watch.embed || "") ? f.watch : null;
+    const watch = f.watch && /^https:\/\/(commons\.wikimedia\.org|archive\.org|www\.youtube-nocookie\.com\/embed)\//.test(f.watch.embed || "") ? f.watch : null;
     const near = (sh.films || []).filter(x => x.id !== id && x.y === f.y && (x.p || []).some(k => (f.p || []).includes(k))).sort((x, y) => (y.n || 0) - (x.n || 0));
     const src = [];
     if (f.q) src.push(`<a href="https://www.wikidata.org/wiki/${esc(f.q)}">Wikidata</a>`);
@@ -586,7 +586,7 @@ const ATLAS = (() => {
     <div class="at-wrap at-body">
       ${watch ? `<section class="at-sec at-watch" aria-labelledby="w-h"><h2 id="w-h">Watch the film</h2><div class="at-player" id="at-player"><button type="button" class="at-btn" data-play="${esc(watch.embed)}">▶ Play on the page</button></div>
         <p><button type="button" class="at-btn ghost" data-queue="${esc(JSON.stringify({ t: f.t + (f.y ? ` (${f.y})` : ""), e: watch.embed, h: location.hash }))}">＋ Add to the queue</button></p>
-        <p class="small muted">${esc(watch.kind === "commons_video" ? "A Wikimedia Commons video" : "An Internet Archive film")}: ${esc(watch.basis)}. It plays from ${watch.kind === "commons_video" ? "Commons" : "archive.org"}; nothing is copied.</p></section>` : ""}
+        <p class="small muted">${esc(({ commons_video: "A Wikimedia Commons video", youtube: "A YouTube upload" })[watch.kind] || "An Internet Archive film")}: ${esc(watch.basis)}. It plays from ${({ commons_video: "Commons", youtube: "YouTube, in its privacy-enhanced mode" })[watch.kind] || "archive.org"}; nothing is copied.</p></section>` : ""}
       ${section("Songs", songs.length ? `<p class="small muted">${plural(nAll, "song")} from ${reg_t}${reused ? `, ${reused} reused from earlier films and not counted as new` : ""}. Tag any song as a gem with ☆.</p>
         <div class="at-tablebox" tabindex="0" role="region" aria-label="Table (scrolls sideways on narrow screens)"><table class="at-table at-songs"><thead><tr><th scope="col">#</th><th scope="col">Song</th><th scope="col">Singers</th><th scope="col">Lyrics</th><th scope="col">On screen</th><th scope="col"><span class="sr">Actions</span></th></tr></thead>
         <tbody>${songs.map(row).join("")}</tbody></table></div>` : `<p class="muted">${nNew ? `${plural(nNew, "song")}, not listed one by one yet.` : "No song list yet."}</p>`, "s-h")}
@@ -755,7 +755,7 @@ const ATLAS = (() => {
   // ---------------------------------------------------------------- docked player and queue
   // Free films (Commons and archive.org embeds only) play in a dock that stays while you move around the atlas.
   // The queue is this browser's own (localStorage).
-  const okEmbed = u => /^https:\/\/(commons\.wikimedia\.org\/wiki\/File:|archive\.org\/embed\/)/.test(u || "");
+  const okEmbed = u => /^https:\/\/(commons\.wikimedia\.org\/wiki\/File:|archive\.org\/embed\/|www\.youtube-nocookie\.com\/embed\/[\w-]{11}$)/.test(u || "");
   const D = { q: (() => { try { return JSON.parse(lsGet("atlasQueue") || "[]").filter(x => okEmbed(x.e)); } catch { return []; } })(), cur: null, open: false };
   const saveQ = () => lsSet("atlasQueue", JSON.stringify(D.q.slice(0, 50)));
   function dockEl() {

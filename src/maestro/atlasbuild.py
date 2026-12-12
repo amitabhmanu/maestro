@@ -112,9 +112,11 @@ def _images_by_subject(rows: list[dict[str, str]]) -> dict[str, dict[str, str]]:
 
 
 def _film_media(rows: list[dict[str, str]]) -> dict[str, dict[str, str]]:
-    """A whole film to watch inside the site, per Wikidata id (playable rows only; Commons before archive.org)."""
+    """A whole film to watch inside the site, per Wikidata id (playable rows only; Commons, then archive.org,
+    then a YouTube upload checked to allow embedding)."""
+    order = {"commons_video": 0, "internet_archive": 1, "youtube": 2}
     out: dict[str, dict[str, str]] = {}
-    for r in sorted(rows, key=lambda r: r.get("kind") != "commons_video"):
+    for r in sorted(rows, key=lambda r: order.get(r.get("kind", ""), 3)):
         if r.get("status") == "playable" and r.get("embed") and r["subject"] not in out:
             out[r["subject"]] = {"kind": r["kind"], "embed": r["embed"], "basis": r.get("basis", "")}
     return out
