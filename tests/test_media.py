@@ -114,9 +114,13 @@ def test_youtube_check_and_verdicts():
     rows = [{"subject": "Q1", "kind": "youtube", "id": ids[0]}, {"subject": "Q2", "kind": "youtube", "id": ids[6]},
             {"subject": "Q3", "kind": "youtube", "id": ids[1]}, {"subject": "Q4", "kind": "youtube", "id": "notchecked1"},
             {"subject": "Q5", "kind": "internet_archive", "id": "x", "status": "playable", "embed": "e"}]
-    M.apply_youtube(rows, done)
+    M.apply_youtube(rows, done, channels=set())
+    assert rows[0]["status"] == "link" and "rights are not confirmed" in rows[0]["basis"]
+    M.apply_youtube(rows, done, channels={"Label"})
     assert rows[0]["status"] == "playable" and rows[0]["embed"] == f"https://www.youtube-nocookie.com/embed/{ids[0]}"
-    assert "130-minute upload by Label" in rows[0]["basis"]
+    assert "130-minute upload by Label (the channel holds its rights)" in rows[0]["basis"]
+    old = [{"subject": "Q9", "kind": "youtube", "id": ids[0], "year": "1925"}]
+    assert M.apply_youtube(old, done, channels=set())[0]["status"] == "playable"
     assert rows[1]["status"] == "clip" and rows[2]["status"] == "link" and rows[2]["embed"] == ""
     assert rows[3]["status"] == "unchecked" and rows[4]["status"] == "playable"
 

@@ -50,6 +50,7 @@ YT_COLUMNS = ["id", "found", "privacy", "upload", "embeddable", "blocked", "allo
 YT_API = "https://www.googleapis.com/youtube/v3/videos"
 YT_REGIONS = ("IN", "US")  # the site's audience: a video blocked in either is not embedded
 FULL_FILM_SECONDS = 40 * 60
+YT_CHANNELS = Path("maestros/atlas/youtube_channels.tsv")  # channels that hold the rights to the films they upload
 YT_ID = re.compile(r"(?:youtu\.be/|[?&]v=|/shorts/|/embed/)([\w-]{11})")
 
 
@@ -220,9 +221,18 @@ def check_youtube(ids: list[str], key: str, done: dict[str, dict[str, str]], fet
     return done
 
 
-def apply_youtube(film_rows: list[dict[str, Any]], yt: dict[str, dict[str, str]]) -> list[dict[str, Any]]:
-    """The film ledger's YouTube rows after the check: playable (a whole film that may be embedded), clip (a
-    shorter video that may be embedded), link (link out only, with the reason) or unchecked."""
+def rights_channels(path: Path = YT_CHANNELS) -> set[str]:
+    return {r["channel"] for r in read_rows(path)} if path.exists() else set()
+
+
+def apply_youtube(film_rows: list[dict[str, Any]], yt: dict[str, dict[str, str]],
+                  channels: set[str] | None = None) -> list[dict[str, Any]]:
+    """The film ledger's YouTube rows after the check: playable (a whole film that may be embedded, and either in
+    the public domain (Wikidata says so, or released before 1931) or uploaded by a channel that holds its rights,
+    `youtube_channels.tsv`), clip (a shorter video that may be embedded), link (link out only, with the reason) or
+    unchecked. Anyone can upload a whole film to YouTube, so YouTube allowing the embed is not enough."""
+    channels = rights_channels() if channels is None else channels
+    pd = {r["subject"] for r in film_rows if r.get("basis") == "Wikidata: public domain"}
     for r in film_rows:
         if r.get("kind") != "youtube":
             continue
@@ -233,9 +243,16 @@ def apply_youtube(film_rows: list[dict[str, Any]], yt: dict[str, dict[str, str]]
         ok, why = yt_verdict(y)
         secs = int(y["seconds"]) if y.get("seconds", "").isdigit() else 0
         by = f" by {y['channel']}" if y.get("channel") else ""
-        if ok and secs >= FULL_FILM_SECONDS:
+        year = int(r["year"]) if str(r.get("year") or "").isdigit() else None
+        free = r["subject"] in pd or (year is not None and year < PD_BY_DATE_BEFORE)
+        rights = y.get("channel") in channels
+        if ok and secs >= FULL_FILM_SECONDS and (free or rights):
+            whose = "public domain" if free else "the channel holds its rights"
             r.update(status="playable", embed=nocookie(r["id"]),
-                     basis=f"named on Wikidata; a {secs // 60}-minute upload{by}; {why}")
+                     basis=f"named on Wikidata; a {secs // 60}-minute upload{by} ({whose}); {why}")
+        elif ok and secs >= FULL_FILM_SECONDS:
+            r.update(status="link", embed="",
+                     basis=f"named on Wikidata; a {secs // 60}-minute upload{by}; whose rights are not confirmed, so link only")
         elif ok:
             r.update(status="clip", embed=nocookie(r["id"]),
                      basis=f"named on Wikidata; a {max(secs // 60, 1)}-minute clip or trailer{by}; {why}")
