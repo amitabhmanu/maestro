@@ -27,8 +27,8 @@ import csv
 import gzip
 import hashlib
 import json
-import urllib.parse
 import re
+import urllib.parse
 from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any
