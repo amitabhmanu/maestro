@@ -1,0 +1,7 @@
+# Spellings of one person the people network (maestro-network) joins, beyond people.tsv. Network only: canons
+# keep their own display names. variant<TAB>canonical (folded on load; this file wins over people.tsv).
+Md Rafi	Mohammed Rafi
+Mohammad Rafi	Mohammed Rafi
+Mohd Rafi	Mohammed Rafi
+Asha Bhonsle	Asha Bhosle
+Lata Mangeshkar (Vocalist)	Lata Mangeshkar

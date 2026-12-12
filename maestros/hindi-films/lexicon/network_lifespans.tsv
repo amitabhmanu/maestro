@@ -1,0 +1,117 @@
+# Death years of people credited on Hindi film songs, from Wikidata (P570), for the people network
+# (maestro-network): a credit dated years after a person died is a recreated or late-released song, not a new
+# collaboration. Only names whose Wikidata label or alias matched one music person (singer, composer, lyricist,
+# poet). name<TAB>wikidata<TAB>died (names folded; people.tsv and network_aliases.tsv spellings apply).
+# Queried 12 Dec 2026.
+Ahmad Faraz	Q379507	2008
+Ali Sardar Jafri	Q3595881	2000
+Amir Khan	Q2843494	1974
+Amirbai Karnataki	Q4746754	1965
+Amrita Pritam	Q1705018	2005
+Anand Bakshi	Q2723734	2002
+Anil Biswas	Q3351806	2003
+Anjaan	Q4765715	1997
+Asad Bhopali	Q15644494	1990
+Asha Bhosle	Q38393	2026
+Aziz Qaisi	Q4832685	1992
+Bappi Lahiri	Q3345399	2022
+Bharat Vyas	Q4901167	1982
+Bhimsen Joshi	Q121077	2011
+Bhupen Hazarika	Q855128	2011
+Bhupinder Singh	Q4902188	2022
+Birju Maharaj	Q2723731	2022
+C. Ramchandra	Q1022556	1982
+Chitragupta	Q5102310	1991
+Datta Naik	Q5227747	1987
+Dev Kohli	Q109341709	2023
+Faiz Ahmad Faiz	Q381296	1984
+G. M. Durrani	Q5512341	1988
+Geeta Dutt	Q470416	1972
+Ghulam Mohammed	Q5557611	1968
+Gopaldas Neeraj	Q2384063	2018
+Gulshan Bawra	Q3633335	2009
+Hasrat Jaipuri	Q5679443	1999
+Hemant Kumar	Q2732205	1989
+Hemanta Mukherjee	Q2732205	1989
+Indivar	Q2723276	1997
+Iqbal Qureshi	Q104587964	1998
+Jagjit Kaur	Q27656974	2021
+Jagjit Singh	Q107067	2011
+Jaidev	Q6123537	1987
+Jan Nisar Akhtar	Q3498015	1976
+Kaifi Azmi	Q82066	2002
+Kalyanji Virji Shah	Q6354984	2000
+Kavi Pradeep	Q3595111	1998
+Khursheed Bano	Q6403133	2001
+Kishore Kumar	Q471542	1987
+Kishori Amonkar	Q2117321	2017
+Lata Mangeshkar	Q156347	2022
+Laxmikant Shantaram Kudalkar	Q29109094	1998
+Madan Mohan	Q422999	1975
+Mahendra Kapoor	Q2737017	2008
+Majrooh Sultanpuri	Q1715105	2000
+Makhdoom Mohiuddin	Q3764772	1969
+Mankombu Gopalakrishnan	Q18125195	2025
+Manna Dey	Q156310	2013
+Maya Govind	Q12446486	2022
+Mehdi Hassan	Q395249	2012
+Mohammed Aziz	Q6893010	2018
+Mohammed Rafi	Q156815	1980
+Mohammed Zahur Khayyam	Q3632994	2019
+Mubarak Begum	Q6930843	2016
+Mukesh	Q2367593	1976
+Nandu Bhende	Q2993510	2014
+Naqsh Lyallpuri	Q28476611	2017
+Naushad	Q674337	2006
+Nazia Hassan	Q3242258	2000
+Neeraj	Q2384063	2018
+Nida Fazli	Q3631073	2016
+Noor Jehan	Q466955	2000
+Nusrat Fateh Ali Khan	Q299073	1997
+O. P. Nayyar	Q1397628	2007
+Pamela Chopra	Q16728020	2023
+Pandit Jasraj	Q2426558	2020
+Pankaj Mullick	Q3347885	1978
+Pankaj Udhas	Q2723854	2024
+Prem Dhawan	Q12439308	2001
+Qamar Jalalabadi	Q7266401	2003
+Qateel Shifai	Q3243478	2001
+R. D. Burman	Q3351160	1994
+Rahul Dev Burman	Q3351160	1994
+Raja Mehdi Ali Khan	Q7285486	1966
+Rajendra Krishan	Q7285993	1987
+Rajinder Krishan	Q7285993	1987
+Rajkumari Dubey	Q7286301	2000
+Ravi	Q3595650	2012
+Ravi Shankar Sharma	Q3595650	2012
+Ravindra Jain	Q7296728	2015
+Roshan	Q7368804	1967
+S. Janaki	Q2051296	2026
+S. N. Tripathi	Q19895932	1988
+S. P. Balasubrahmanyam	Q2049688	2020
+Sachin Dev Burman	Q2723913	1975
+Sahir Ludhianvi	Q1102757	1980
+Sajjad Hussain	Q7402678	1995
+Salil Chowdhury	Q3349404	1995
+Sapan Chakraborty	Q7420905	1995
+Shahryar	Q3595359	2012
+Shailendra	Q2276478	1966
+Shakeel Badayuni	Q2552960	1970
+Shamshad Begum	Q3764762	2013
+Sharda Sinha	Q2723290	2024
+Shiv Kumar Batalvi	Q3629539	1973
+Shobha Gurtu	Q539711	2004
+Sudarshan Faakir	Q7519232	2008
+Suman Kalyanpur	Q3630686	2026
+Suraiya	Q3630336	2004
+Talat Mahmood	Q3595869	1998
+Uma Devi Khatri	Q7852779	2003
+Ustad Ghulam Mustafa Khan	Q5557645	2021
+Vani Jairam	Q2051336	2023
+Vanraj Bhatia	Q15486048	2021
+Vasant Desai	Q7916328	1975
+Vasant Dev	Q12452258	1996
+Verma Malik	Q5405753	2009
+Zohrabai Ambalewali	Q17001281	1990
+# Duos die with their last member.
+Shankar-Jaikishan		1987
