@@ -121,3 +121,50 @@ def test_creator_template_gives_the_name_and_styles_are_not_text(tmp_path):
     assert I.reparse(rows, raw) == 1
     assert rows[0]["credit_line"] == "Elias Gottlob Haussmann / Wikimedia Commons, Public domain"
     assert rows[1]["reason"] == "file not on Commons"
+
+
+def test_video_thumbnail_is_a_frame():
+    assert I.thumb_url("Awaara (1951).webm", 250) == (
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Awaara_%281951%29.webm/250px--Awaara_%281951%29.webm.jpg")
+
+
+def test_film_extras_frames_and_category_posters():
+    class Page:
+        def __init__(self, status, text=""):
+            self.status, self.text = status, text
+
+    cat = ('<div id="mw-subcategories"><a href="/wiki/Category:Casablanca_(film)_posters">x</a>'
+           '<a href="/wiki/Category:Humphrey_Bogart">y</a></div>'
+           '<div id="mw-category-media"><a href="/wiki/File:Casablanca_lobby_card.jpg">a</a>'
+           '<a href="/wiki/File:Bogart_1942.jpg">b</a><a href="/wiki/File:Casablanca_trailer.webm">c</a></div>'
+           '<div class="printfooter"><a href="/wiki/File:Footer_poster.jpg">z</a></div>')
+    sub = '<div id="mw-category-media"><a href="/wiki/File:Casablanca_poster.jpg">p</a></div>'
+    seen = []
+
+    class F:
+        def fetch(self, url):
+            seen.append(url)
+            return Page(200, sub if url.endswith("posters") else cat) if "Casablanca" in url else Page(404)
+
+    files, subs = I.category_files(cat)
+    assert files == ["Casablanca_lobby_card.jpg", "Bogart_1942.jpg", "Casablanca_trailer.webm"]
+    assert subs == ["Casablanca_(film)_posters", "Humphrey_Bogart"]
+    regs = {"hw": {"films": [{"wikidata": "Q1", "title": "Casablanca", "year": 1942},
+                             {"wikidata": "Q2", "title": "Has poster", "year": 1950},
+                             {"wikidata": "Q3", "title": "Awaara", "year": 1951}]}}
+    media = [{"subject": "Q3", "kind": "commons_video", "status": "playable", "id": "Awaara_(1951).webm"}]
+    ledger = [{"subject": "Q2", "role": "poster", "status": "accepted", "file": "x.jpg"}]
+    import maestro.images as mod
+    asked = []
+    old = mod.sparql
+    mod.sparql = lambda q, ua: (asked.append(q), [{"i": {"value": "http://www.wikidata.org/entity/Q1"},
+                                                  "c": {"value": "Casablanca (film)"}}])[1]
+    try:
+        rows = I.film_extras(regs, media, ledger, F(), "ua", log=lambda m: None)
+    finally:
+        mod.sparql = old
+    assert "wd:Q2" not in asked[0] and "wd:Q1" in asked[0]
+    got = {(r["subject"], r["role"], r["file"]) for r in rows}
+    assert got == {("Q3", "frame", "Awaara_(1951).webm"), ("Q1", "still", "Casablanca_lobby_card.jpg"),
+                   ("Q1", "poster", "Casablanca_poster.jpg")}
+    assert len(seen) == 2 and rows[0]["group"] == "hw 1950s"

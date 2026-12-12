@@ -2,14 +2,20 @@
 inside the site, each with the reason it may be shown.
 
 - `films`: for every register film with a Wikidata id, Wikidata's Internet Archive item (P724), YouTube
-  video (P1651) and Commons video (P10), with its copyright status (P6216). An Internet Archive film is
-  offered only when Wikidata says the film is in the public domain (uploaders' own licence notes on
-  archive.org are not trusted: many are wrong) or it was released before 1931 (public domain in the United
-  States by date). A Commons video is free by Commons' rules. A YouTube video Wikidata names is listed
+  video (P1651) and Commons video (P10), with its copyright status (P6216). Whatever a site lets us embed is
+  shown (Amitabh, 12 Dec 2026), each row with its `rights`: public domain (Wikidata says so, or released before
+  1931; uploaders' own licence notes on archive.org are not trusted), free licence (Commons), rights holder
+  (a channel in `youtube_channels.tsv`) or unconfirmed, when the page names the site, uploader and link. A YouTube video Wikidata names is listed
   as a link; whether it may be embedded is checked where a YouTube key is (the PC).
 - `recordings`: song recordings found on the Internet Archive by a canon's recordings search (rows marked
   new, same as before or better than before, piracy rips and covers already left out), as listen links
   and archive.org embeds.
+- `youtube`: asks the YouTube Data API (`videos.list`, status, length and channel only; one quota unit per
+  50 videos; the key from `YOUTUBE_API_KEY`, sent only on the request) whether each YouTube video the film
+  ledger and the canon snapshots name still exists, is public and allows embedding, and is not blocked in
+  India or the United States. Answers go to `maestros/atlas/youtube.tsv` (resumable: checked videos are
+  skipped unless `--recheck`), and the film ledger's YouTube rows become playable (a whole film, 40 minutes
+  or more, in YouTube's privacy-enhanced player), clip (a trailer or song clip that may be embedded) or link.
 - `coverage`: per canon, how many songs can be played in the site (a recording, or an official upload
   that allows embedding) and how many only link out.
 
@@ -22,6 +28,8 @@ import argparse
 import csv
 import gzip
 import json
+import os
+import re
 import sys
 import time
 import urllib.parse
@@ -33,10 +41,20 @@ from maestro.images import _q, sparql
 DEFAULT_LEDGER = Path("maestros/atlas/media.tsv")
 RECORDINGS = Path("maestros/atlas/recordings.tsv")
 REC_COLUMNS = ["maestro", "unit", "title", "year", "identifier", "file", "page", "embed", "licence", "note"]
-COLUMNS = ["subject", "register", "title", "year", "kind", "id", "embed", "status", "basis"]
+COLUMNS = ["subject", "register", "title", "year", "kind", "id", "embed", "status", "rights", "source", "channel", "basis"]
 PD = "Q19652"  # public domain
 PD_BY_DATE_BEFORE = 1931  # US: works published before 1931 are in the public domain as of 2026
 CLEAN = {"new", "same as before", "better than before"}
+# Amitabh, 12 Dec 2026: whatever a site lets us embed is shown; where the rights are not clear, the page says
+# where it came from (site, uploader, link).
+IA_UNCONFIRMED = "uploaded to the Internet Archive; rights not confirmed, the Internet Archive allows embedding"
+YT_LEDGER = Path("maestros/atlas/youtube.tsv")
+YT_COLUMNS = ["id", "found", "privacy", "upload", "embeddable", "blocked", "allowed", "seconds", "channel", "checked"]
+YT_API = "https://www.googleapis.com/youtube/v3/videos"
+YT_REGIONS = ("IN", "US")  # the site's audience: a video blocked in either is not embedded
+FULL_FILM_SECONDS = 40 * 60
+YT_CHANNELS = Path("maestros/atlas/youtube_channels.tsv")  # channels that hold the rights to the films they upload
+YT_ID = re.compile(r"(?:youtu\.be/|[?&]v=|/shorts/|/embed/)([\w-]{11})")
 
 
 def ia_embed(identifier: str, file: str = "") -> str:
@@ -74,15 +92,17 @@ def film_media(registers: dict[str, dict[str, Any]], user_agent: str, chunk: int
                     st, why = "playable", "Wikidata: public domain"
                 elif year and year < PD_BY_DATE_BEFORE:
                     st, why = "playable", f"released {year}: public domain in the US by date"
-                else:
-                    st, why = "link", "no public domain statement: link only"
-                rows.append({**base, "kind": "internet_archive", "id": ident,
-                             "embed": ia_embed(ident) if st == "playable" else "", "status": st, "basis": why})
+                else:  # the Internet Archive lets anyone embed its items: shown, with where it came from
+                    st, why = "playable", IA_UNCONFIRMED
+                rows.append({**base, "kind": "internet_archive", "id": ident, "embed": ia_embed(ident), "status": st,
+                             "rights": "unconfirmed" if why == IA_UNCONFIRMED else "public domain",
+                             "source": f"https://archive.org/details/{ident}", "basis": why})
             for vid in sorted(d["vid"]):
                 name = urllib.parse.unquote(vid.rsplit("/", 1)[-1]).replace(" ", "_")
                 rows.append({**base, "kind": "commons_video", "id": name,
                              "embed": f"https://commons.wikimedia.org/wiki/File:{urllib.parse.quote(name)}?embedplayer=yes",
-                             "status": "playable", "basis": "Wikimedia Commons file (free by Commons' rules)"})
+                             "status": "playable", "rights": "free licence", "source": f"https://commons.wikimedia.org/wiki/File:{urllib.parse.quote(name)}",
+                             "basis": "Wikimedia Commons file (free by Commons' rules)"})
             for yt in sorted(d["yt"]):
                 rows.append({**base, "kind": "youtube", "id": yt, "embed": "", "status": "unchecked",
                              "basis": "named on Wikidata; embedding to check with the YouTube key"})
@@ -92,13 +112,175 @@ def film_media(registers: dict[str, dict[str, Any]], user_agent: str, chunk: int
     return rows
 
 
+def yt_id(url: str) -> str | None:
+    m = YT_ID.search(url or "")
+    return m.group(1) if m else None
+
+
+def nocookie(vid: str) -> str:
+    return f"https://www.youtube-nocookie.com/embed/{vid}"
+
+
+def iso_seconds(d: str) -> int | None:
+    """Seconds in an ISO 8601 duration such as PT1H2M3S (None if it is not one)."""
+    m = re.fullmatch(r"P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?", d or "")
+    if not m or not d.strip("PT"):
+        return None
+    dd, h, mi, se = (int(x or 0) for x in m.groups())
+    return ((dd * 24 + h) * 60 + mi) * 60 + se
+
+
+def youtube_ids(film_rows: list[dict[str, str]], snaps: list[dict[str, Any]]) -> list[str]:
+    """Every YouTube video id the film ledger and the canon snapshots' watch links name."""
+    ids = {r["id"] for r in film_rows if r.get("kind") == "youtube" and re.fullmatch(r"[\w-]{11}", r.get("id", ""))}
+    for snap in snaps:
+        for u in snap.get("units", []):
+            for m in u.get("media") or []:
+                if m.get("kind") == "watch" and (v := yt_id(m.get("url", ""))):
+                    ids.add(v)
+    return sorted(ids)
+
+
+def yt_row(vid: str, item: dict[str, Any] | None, today: str) -> dict[str, str]:
+    """One ledger row from a `videos.list` item (None: YouTube returned nothing, so deleted or private)."""
+    if not item:
+        return {"id": vid, "found": "no", "checked": today}
+    st, cd, sn = item.get("status") or {}, item.get("contentDetails") or {}, item.get("snippet") or {}
+    rr = cd.get("regionRestriction") or {}
+    secs = iso_seconds(cd.get("duration", ""))
+    return {"id": vid, "found": "yes", "privacy": st.get("privacyStatus", ""), "upload": st.get("uploadStatus", ""),
+            "embeddable": "yes" if st.get("embeddable") else "no",
+            "blocked": " ".join(sorted(rr.get("blocked") or [])), "allowed": " ".join(sorted(rr.get("allowed") or [])),
+            "seconds": "" if secs is None else str(secs), "channel": sn.get("channelTitle", ""), "checked": today}
+
+
+def yt_verdict(r: dict[str, str]) -> tuple[bool, str]:
+    """(may be embedded, reason) for one ledger row."""
+    if r.get("found") != "yes":
+        return False, "no longer on YouTube (deleted or private)"
+    if r.get("privacy") != "public":
+        return False, f"{r.get('privacy') or 'not public'} on YouTube"
+    if r.get("upload") not in ("processed", ""):
+        return False, f"upload {r['upload']}"
+    if r.get("embeddable") != "yes":
+        return False, "the uploader does not allow embedding"
+    blocked, allowed = set(r.get("blocked", "").split()), set(r.get("allowed", "").split())
+    out = [c for c in YT_REGIONS if c in blocked or (allowed and c not in allowed)]
+    if out:
+        return False, "blocked in " + " and ".join(out)
+    return True, f"YouTube allows embedding (checked {r.get('checked', '')})"
+
+
+def read_youtube(path: Path = YT_LEDGER) -> dict[str, dict[str, str]]:
+    return {r["id"]: r for r in read_rows(path)} if path.exists() else {}
+
+
+def write_youtube(path: Path, rows: dict[str, dict[str, str]]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as f:
+        f.write("# YouTube videos the atlas names, as the YouTube Data API described them (maestro-media youtube):\n"
+                "# found, privacy, upload status, embeddable, region blocks, length and channel; no titles or media.\n")
+        w = csv.DictWriter(f, YT_COLUMNS, delimiter="\t", extrasaction="ignore", lineterminator="\n", restval="")
+        w.writeheader()
+        w.writerows(rows[k] for k in sorted(rows))
+
+
+def yt_fetch(ids: list[str], key: str, user_agent: str) -> dict[str, Any]:
+    import urllib.error
+    import urllib.request
+
+    q = urllib.parse.urlencode({"part": "status,contentDetails,snippet", "id": ",".join(ids),
+                                "maxResults": 50, "key": key})
+    req = urllib.request.Request(f"{YT_API}?{q}", headers={"User-Agent": user_agent, "Accept": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.loads(r.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:  # never let the key reach a log: report the status and API reason only
+        try:
+            why = json.loads(e.read().decode("utf-8"))["error"]["errors"][0]["reason"]
+        except Exception:  # noqa: BLE001
+            why = ""
+        raise RuntimeError(f"YouTube API answered {e.code} {why}".strip()) from None
+
+
+def check_youtube(ids: list[str], key: str, done: dict[str, dict[str, str]], fetch=None, today: str | None = None,
+                  pause: float = 0.5, save=None, log=print) -> dict[str, dict[str, str]]:
+    """Ask YouTube about each id not in `done` (50 a call); `save(done)` runs every 20 calls and at the end."""
+    from maestro.crawl.fetcher import USER_AGENT
+
+    today = today or time.strftime("%Y-%m-%d")
+    fetch = fetch or (lambda batch: yt_fetch(batch, key, USER_AGENT))
+    todo = [v for v in ids if v not in done]
+    for n, i in enumerate(range(0, len(todo), 50), 1):
+        batch = todo[i:i + 50]
+        items = {it.get("id"): it for it in fetch(batch).get("items", [])}
+        for v in batch:
+            done[v] = yt_row(v, items.get(v), today)
+        if save and n % 20 == 0:
+            save(done)
+            log(f"youtube {min(i + 50, len(todo))}/{len(todo)} checked")
+        if pause:
+            time.sleep(pause)
+    if save:
+        save(done)
+    return done
+
+
+def rights_channels(path: Path = YT_CHANNELS) -> set[str]:
+    return {r["channel"] for r in read_rows(path)} if path.exists() else set()
+
+
+def apply_youtube(film_rows: list[dict[str, Any]], yt: dict[str, dict[str, str]],
+                  channels: set[str] | None = None) -> list[dict[str, Any]]:
+    """The film ledger's YouTube rows after the check: playable (a whole film that may be embedded, and either in
+    the public domain (Wikidata says so, or released before 1931) or uploaded by a channel that holds its rights,
+    `youtube_channels.tsv`), clip (a shorter video that may be embedded), link (link out only, with the reason) or
+    unchecked. Anyone can upload a whole film to YouTube, so YouTube allowing the embed is not enough."""
+    channels = rights_channels() if channels is None else channels
+    pd = {r["subject"] for r in film_rows if r.get("basis") == "Wikidata: public domain"}
+    for r in film_rows:
+        if r.get("kind") == "internet_archive":  # rows written before the 12 Dec rule
+            if r.get("status") == "link" or r.get("basis", "").startswith("no public domain statement"):
+                r.update(status="playable", embed=ia_embed(r["id"]), basis=IA_UNCONFIRMED)
+            r["rights"] = "unconfirmed" if r.get("basis") == IA_UNCONFIRMED else "public domain"
+            r["source"] = f"https://archive.org/details/{r['id']}"
+            continue
+        if r.get("kind") == "commons_video":
+            r.update(rights="free licence", source=f"https://commons.wikimedia.org/wiki/File:{urllib.parse.quote(r['id'])}")
+            continue
+        if r.get("kind") != "youtube":
+            continue
+        y = yt.get(r["id"])
+        if not y:
+            r.update(status="unchecked", embed="", basis="named on Wikidata; embedding to check with the YouTube key")
+            continue
+        ok, why = yt_verdict(y)
+        secs = int(y["seconds"]) if y.get("seconds", "").isdigit() else 0
+        by = f" by {y['channel']}" if y.get("channel") else ""
+        year = int(r["year"]) if str(r.get("year") or "").isdigit() else None
+        free = r["subject"] in pd or (year is not None and year < PD_BY_DATE_BEFORE)
+        rights = y.get("channel") in channels
+        right = "public domain" if free else "rights holder" if rights else "unconfirmed"
+        src = {"source": f"https://www.youtube.com/watch?v={r['id']}", "channel": y.get("channel", "")}
+        if ok and secs >= FULL_FILM_SECONDS:
+            r.update(status="playable", embed=nocookie(r["id"]), rights=right, **src,
+                     basis=f"named on Wikidata; a {secs // 60}-minute upload{by}; {why}")
+        elif ok:
+            r.update(status="clip", embed=nocookie(r["id"]), rights=right, **src,
+                     basis=f"named on Wikidata; a {max(secs // 60, 1)}-minute clip or trailer{by}; {why}")
+        else:
+            r.update(status="link", embed="", rights="", **src, basis=f"named on Wikidata; {why}")
+    return film_rows
+
+
 def write_ledger(path: Path, rows: list[dict[str, Any]]) -> None:
     rows = sorted(rows, key=lambda r: (r["register"], str(r["year"]), r["title"].lower(), r["kind"], r["id"]))
     with path.open("w", encoding="utf-8", newline="") as f:
         f.write("# Atlas film media (maestro-media films): Wikidata's Internet Archive items, Commons videos and YouTube\n"
-                "# videos for register films. status: playable (embed allowed, basis says why), link (link out only),\n"
-                "# unchecked (YouTube: embedding not yet checked).\n")
-        w = csv.DictWriter(f, COLUMNS, delimiter="\t", extrasaction="ignore", lineterminator="\n")
+                "# videos for register films. status: playable (the site lets us embed it), clip (YouTube: a trailer or clip\n"
+                "# that may be embedded), link (link out only), unchecked (YouTube: embedding not yet checked). rights: public\n"
+                "# domain, free licence, rights holder or unconfirmed (the page then names the source and uploader).\n")
+        w = csv.DictWriter(f, COLUMNS, delimiter="\t", extrasaction="ignore", lineterminator="\n", restval="")
         w.writeheader()
         w.writerows(rows)
 
@@ -155,7 +337,7 @@ def listen_entries(path: Path = RECORDINGS) -> dict[str, dict[str, dict[str, str
 def coverage(snap: dict[str, Any], recs: dict[str, dict[str, Any]], film_ledger: list[dict[str, str]] | None = None,
              registers: dict[str, Any] | None = None) -> dict[str, Any]:
     """Songs of a canon (tiered only) by how they can be played: an archive.org recording, an official upload
-    (YouTube link, embedding to check), only a link out (Last.fm, lyrics pages), or nothing; and the films
+    (a YouTube upload checked to allow embedding), only a link out (Last.fm, lyrics pages), or nothing; and the films
     with a whole public domain film to watch."""
     from maestro.resolve import fold
 
@@ -181,7 +363,7 @@ def coverage(snap: dict[str, Any], recs: dict[str, dict[str, Any]], film_ledger:
         kinds = {m.get("kind") for m in u.get("media") or []}
         if str(u["id"]) in recs:
             c["recording"] += 1
-        elif "watch" in kinds:
+        elif any(m.get("kind") == "watch" and m.get("embed") for m in u.get("media") or []):
             c["video"] += 1
         elif kinds:
             c["link_only"] += 1
@@ -194,14 +376,44 @@ def main(argv: list[str] | None = None) -> int:
     from maestro.crawl.fetcher import USER_AGENT
 
     ap = argparse.ArgumentParser(prog="maestro-media", description=__doc__.split("\n\n")[0])
-    ap.add_argument("command", choices=["films", "recordings", "coverage"])
+    ap.add_argument("command", choices=["films", "youtube", "recordings", "coverage"])
     ap.add_argument("--register", action="append", default=[], metavar="SLUG=FILE")
     ap.add_argument("--ledger", type=Path, default=DEFAULT_LEDGER)
     ap.add_argument("--canon", type=Path, action="append", default=[], help="coverage: canon snapshots")
     ap.add_argument("--recordings", type=Path, action="append", default=[],
                     help="coverage: a recordings search's best.csv(.gz) (maestro, unit, status, source, identifier, file)")
     ap.add_argument("--out", type=Path, help="coverage: write JSON here")
+    ap.add_argument("--youtube-ledger", type=Path, default=YT_LEDGER)
+    ap.add_argument("--recheck", action="store_true", help="youtube: ask again about videos already checked")
+    ap.add_argument("--apply-only", action="store_true", help="youtube: no API calls; update the film ledger from youtube.tsv")
     a = ap.parse_args(argv)
+    if a.command == "youtube":
+        film_rows = read_rows(a.ledger)
+        snaps = [json.loads(p.read_text(encoding="utf-8")) for p in a.canon]
+        done = {} if a.recheck else read_youtube(a.youtube_ledger)
+        if not a.apply_only:
+            from maestro.config import load_env
+
+            load_env()
+            key = os.environ.get("YOUTUBE_API_KEY")
+            if not key:
+                ap.error("YOUTUBE_API_KEY is not set (put it in .env)")
+            ids = youtube_ids(film_rows, snaps)
+            print(f"{len(ids)} videos, {sum(v not in done for v in ids)} to check", file=sys.stderr)
+            check_youtube(ids, key, done, save=lambda d: write_youtube(a.youtube_ledger, d),
+                          log=lambda m: print(m, file=sys.stderr))
+        write_ledger(a.ledger, apply_youtube(film_rows, done))
+        by: dict[str, int] = {}
+        for r in done.values():
+            ok, why = yt_verdict(r)
+            k = "embeddable" if ok else why.split(" (")[0]
+            by[k] = by.get(k, 0) + 1
+        films: dict[str, int] = {}
+        for r in film_rows:
+            if r.get("kind") == "youtube":
+                films[r["status"]] = films.get(r["status"], 0) + 1
+        print(json.dumps({"videos": by, "film_rows": films}, indent=1))
+        return 0
     if a.command == "films":
         regs = {}
         for pair in a.register:
