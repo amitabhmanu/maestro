@@ -858,7 +858,18 @@ def build(web: Path, atlas_dir: Path = A.DEFAULT_DIR, catalogue: Path | None = N
         for raga, decs in c["ragas"].items():
             for d, n in decs.items():
                 _bump(ragas, raga, slug, d, n=n)
-    lenses["ragas"] = {"format": "maestro-atlas-ragas/1", "ragas": ragas}
+    # each raga's traditional time, thaat, season and mood, from the canons' own raga table (`style.table`)
+    info: dict[str, Any] = {}
+    times: dict[str, str] = {}
+    for snap in snaps.values():
+        st = snap.get("style") or {}
+        if st.get("taxonomy") != "raga":
+            continue
+        times.update(st.get("times") or {})
+        for name, row in (st.get("table") or {}).items():
+            if name in ragas and name not in info:
+                info[name] = {k: row[k] for k in ("thaat", "time", "season", "mood") if row.get(k)}
+    lenses["ragas"] = {"format": "maestro-atlas-ragas/1", "ragas": ragas, "info": info, "times": times}
     recs = M.listen_entries(recordings) if recordings else M.listen_entries()
     lenses["coverage"] = {"format": "maestro-atlas-coverage/1", "canons": {
         slug: M.coverage(snap, recs.get(slug, {}), med_rows) for slug, snap in snaps.items()}}

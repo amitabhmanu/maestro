@@ -473,3 +473,34 @@ button.at-badge { border: 0; cursor: pointer; }
 @keyframes at-pop { from { transform: scale(.85) rotate(-20deg); opacity: 0; } }
 @keyframes at-pulse2 { from { transform: scaleY(1); } to { transform: scaleY(.82); } }
 @keyframes at-tick { from { transform: translateY(10px); opacity: 0; } }
+/* raga day clock */
+.at-vizbox.clock { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px 40px; }
+.at-clock { width: var(--s); max-width: 100%; flex: none; }
+.at-clock svg { width: 100%; height: auto; }
+.at-clock .rim { fill: rgba(10, 8, 20, .55); stroke: rgba(255, 255, 255, .18); }
+.at-clock .pr { stroke: rgba(10, 8, 20, .6); stroke-width: 1; }
+.at-clock .pr.day { fill: hsl(42 70% 60% / .16); }
+.at-clock .pr.night { fill: hsl(250 60% 40% / .22); }
+.at-clock .pr.now { fill: hsl(42 90% 62% / .3); }
+.at-clock .sun { fill: #f2c65f; filter: drop-shadow(0 0 10px rgba(242, 198, 95, .9)); }
+.at-clock .moonc { fill: #e8e4ff; filter: drop-shadow(0 0 8px rgba(232, 228, 255, .7)); }
+.at-clock .hand { stroke: #f2c65f; stroke-width: 2; stroke-linecap: round; opacity: .8; }
+.at-clock .rg circle { fill: hsl(var(--sh) 65% 62% / .85); stroke: rgba(255, 255, 255, .5); stroke-width: 1; transition: fill .2s; }
+.at-clock .rg text { fill: var(--stage-ink); font: 600 11px var(--f-body); paint-order: stroke; stroke: rgba(10, 8, 20, .8); stroke-width: 3px; pointer-events: none; }
+.at-clock .rg:hover circle, .at-clock .rg:focus circle { fill: #f2c65f; }
+.at-clock .rg.cur circle { fill: #f2c65f; stroke: #fff; stroke-width: 2.5; filter: drop-shadow(0 0 12px rgba(242, 198, 95, .9)); }
+.at-clock .rg.cur text { font-size: 14px; }
+.at-scene[data-id]:not([data-id=""]) .at-clock .rg:not(.cur) circle { fill: hsl(var(--sh) 30% 55% / .45); }
+.at-prahars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.at-prahars li { display: flex; gap: 8px; align-items: baseline; color: var(--stage-2); }
+.at-prahars li b { color: var(--stage-ink); font-weight: 600; }
+.at-prahars .n { margin-left: auto; font: 12px var(--f-mono); padding-left: 10px; }
+.at-prahars li.now b::after { content: " · now"; color: #f2c65f; font-weight: 400; }
+.at-prahars li.cur b { color: #f2c65f; }
+@media (max-width: 700px) { .at-prahars { flex-direction: row; flex-wrap: wrap; gap: 6px 14px; } .at-prahars .n { margin-left: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .at-clock .rg { animation: at-fadein .6s ease-out backwards; animation-delay: calc(var(--i, 0) * 1ms + .2s); }
+  .at-clock .hand { transform-origin: center; transform-box: view-box; animation: at-sweep 1.4s cubic-bezier(.2, .8, .2, 1) backwards; }
+}
+@keyframes at-fadein { from { opacity: 0; } }
+@keyframes at-sweep { from { transform: rotate(-200deg); opacity: 0; } }

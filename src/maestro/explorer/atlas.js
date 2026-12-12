@@ -74,6 +74,7 @@ const ATLAS = (() => {
     if (p[1] === "place" && p[2]) return up(L().places, p[2]).filter(k => !["world", "region"].includes(L().places[k].kind)).map(k => "place:" + k);
     if (p[1] === "genre" && p[2]) return up(L().genres, p[2]).filter(k => L().genres[k].parent).map(k => "genre:" + k);
     if (["wave", "decade", "lens"].includes(p[1]) && p[2]) return [`${p[1]}:${p[2]}`];
+    if (p[1] === "raga" && p[2]) return [`raga:${decodeURIComponent(p.slice(2).join("/"))}`, "raga"];
     return ["all"];
   }
   function soundBtn() {
@@ -242,8 +243,16 @@ const ATLAS = (() => {
       active = "more";
       if (!main.querySelector(".at-lens") || A.last !== h) main.innerHTML = header(active) + `<div class="at-wrap at-body at-lens"><p class="muted">Loading…</p></div>` + footer();
       const [page, wireIt] = LENSES[p[1]];
-      return page().then(html => { if (route() !== h) return; main.innerHTML = header(active) + html + footer(); wire(main); wireIt && wireIt(main); paintArt(main, h); if (A.last !== h) { A.last = h; scrollTo(0, 0); } })
+      return page().then(html => { if (route() !== h) return; main.innerHTML = header(active) + html + footer(); wire(main); wireIt && wireIt(main); paintScene(main, h); paintArt(main, h); if (A.last !== h) { A.last = h; scrollTo(0, 0); } })
         .catch(() => { if (route() === h) main.innerHTML = header(active) + `<div class="at-wrap at-body"><p class="muted">This lens could not be loaded.</p></div>` + footer(); });
+    }
+    else if (p[0] === "raga" && p[1]) {
+      active = "more";
+      const name = decodeURIComponent(p.slice(1).join("/"));
+      return ragaLens().then(() => { if (route() !== h) return;
+        if (!(RG.lens.ragas || {})[name]) { location.replace("#atlas/lens/ragas"); return; }
+        main.innerHTML = header(active) + ragaPage(name) + footer(); wire(main); paintScene(main, h); paintArt(main, h); if (A.last !== h) { A.last = h; scrollTo(0, 0); } })
+        .catch(() => { if (route() === h) main.innerHTML = header(active) + `<div class="at-wrap at-body"><p class="muted">This raga could not be loaded.</p></div>` + footer(); });
     }
     else if (p[0] === "film" && p[1] && /^(\d{4}s|undated)$/.test(p[2] || "") && /^\d+$/.test(p[3] || "")) {
       active = "";
@@ -693,6 +702,7 @@ const ATLAS = (() => {
     if (p[0] === "genre" && p[1]) return [...up(L().genres, p[1]).map(k => "genre:" + k), "all"];
     if (p[0] === "wave" && p[1]) { const w = L().waves[p[1]] || {}, reg = ((L().industries || {})[w.industry] || {}).register; return [`wave:${p[1]}`, ...(reg ? [`reg:${reg}`] : []), "all"]; }
     if (["decade", "lens"].includes(p[0]) && p[1]) return [`${p[0]}:${p[1]}`, "all"];
+    if (p[0] === "raga") return ["lens:ragas", "all"];
     if (p[0] === "places") return ["place:world", "all"];
     if (p[0] === "maestro" && p[1]) { const c = A.d.canons[p[1]] || {}; return [`maestro:${p[1]}`, ...(c.home && c.home.place ? [`place:${c.home.place}`] : []), "all"]; }
     if (["genres", "waves", "more"].includes(p[0]) || h === "atlas" || h === "") return ["all"];
@@ -865,6 +875,61 @@ const ATLAS = (() => {
     return { say, cls: "reelbox", svg: reel + eq };
   }
 
+  // Ragas: a 24-hour clock, each raga at its traditional time of day (prahar), as large as the canons' songs in
+  // it; ragas with no fixed time (light, Carnatic-born, the monsoon Malhars) sit in the middle. The hand is now.
+  const PRAHAR = { d1: 6, d2: 9, d3: 12, d4: 15, n1: 18, n2: 21, n3: 0, n4: 3 };
+  const prOf = hr => Object.keys(PRAHAR).find(k => hr >= PRAHAR[k] && hr < PRAHAR[k] + 3);
+  const RG = { lens: null };
+  async function ragaLens() { RG.lens ??= await shard("canon/atlas/lenses/ragas.json"); return RG.lens; }
+  const ragaHref = r => "#atlas/raga/" + encodeURIComponent(r);
+  function vizClock(cur, w, h) {
+    const R0 = RG.lens; if (!R0) return null;
+    const R = R0.ragas || {}, info = R0.info || {}, times = R0.times || {};
+    const tot = Object.fromEntries(Object.entries(R).map(([r, by]) => [r, Object.values(by).reduce((a, x) => a + sum(x), 0)]));
+    const max = Math.max(1, ...Object.values(tot)), s = Math.min(h, w - 8, 540), c = s / 2, Rr = s / 2 - 30;
+    const pt = (hr, r) => { const a = Math.PI / 2 + hr / 24 * 2 * Math.PI; return [c + r * Math.cos(a), c + r * Math.sin(a)]; };
+    const sector = (h0, h1, r0, r1) => { const [a, b] = [pt(h0, r1), pt(h1, r1)], [d, e] = [pt(h1, r0), pt(h0, r0)];
+      return `M${a[0].toFixed(1)} ${a[1].toFixed(1)}A${r1} ${r1} 0 0 1 ${b[0].toFixed(1)} ${b[1].toFixed(1)}L${d[0].toFixed(1)} ${d[1].toFixed(1)}A${r0} ${r0} 0 0 0 ${e[0].toFixed(1)} ${e[1].toFixed(1)}Z`; };
+    const now = new Date(), nh = now.getHours() + now.getMinutes() / 60, np = prOf(Math.floor(nh));
+    const secs = Object.entries(PRAHAR).map(([k, h0]) => `<path d="${sector(h0, h0 + 3, Rr * .3, Rr)}" class="pr ${k[0] === "d" ? "day" : "night"}${k === np ? " now" : ""}"><title>${esc(times[k] || k)}</title></path>`).join("");
+    const ticks = [0, 3, 6, 9, 12, 15, 18, 21].map(hr => { const [x, y] = pt(hr, Rr + 16); return `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="middle" class="lab">${hr === 0 ? "12 am" : hr === 12 ? "noon" : hr < 12 ? hr + " am" : hr - 12 + " pm"}</text>`; }).join("");
+    const by = {}; for (const r of Object.keys(R)) { const k = (info[r] || {}).time || "any"; (by[k] ??= []).push(r); }
+    const rad = r => 4 + 20 * Math.sqrt(tot[r] / max);
+    const dot = (r, x, y, label) => { const on = r === cur, i = info[r] || {}, tip = `${r}: ${fmt(tot[r])} songs${i.thaat ? ", " + i.thaat + " thaat" : ""}${i.time ? ", " + (times[i.time] || i.time) : ", no fixed time"}${i.mood ? ", " + i.mood : ""}`;
+      return `<a href="${ragaHref(r)}" class="rg${on ? " cur" : ""}" aria-label="${esc(tip)}"${on ? ' aria-current="page"' : ""}><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad(r).toFixed(1)}"><title>${esc(tip)}</title></circle>${(label || on) ? `<text x="${x.toFixed(1)}" y="${(y + rad(r) + 12).toFixed(1)}" text-anchor="middle">${esc(r)}</text>` : ""}</a>`; };
+    let dots = "";
+    for (const [k, h0] of Object.entries(PRAHAR)) {
+      const list = (by[k] || []).sort((a, b) => tot[b] - tot[a]);
+      const bands = list.length > 8 ? [.9, .74, .58, .43] : [.86, .64, .46];
+      list.forEach((r, i) => { const hr = h0 + (i + .5) / list.length * 3, [x, y] = pt(hr, Rr * bands[i % bands.length]); dots += dot(r, x, y, i < 3 && rad(r) > 8); });
+    }
+    const any = (by.any || []).sort((a, b) => tot[b] - tot[a]);
+    any.forEach((r, i) => { const a = i / Math.max(1, any.length) * 2 * Math.PI, rr = any.length > 1 ? Rr * .16 : 0; dots += dot(r, c + rr * Math.cos(a), c + rr * Math.sin(a), i < 2); });
+    const [hx, hy] = pt(nh, Rr * .98), sun = pt(12, Rr + 2), moon = pt(0, Rr + 2);
+    const tops = (by[np] || []).sort((a, b) => tot[b] - tot[a]).slice(0, 2);
+    const ci = cur && info[cur], say = cur
+      ? `${cur} on the day clock: ${ci && ci.time ? `sung ${String(times[ci.time] || ci.time).toLowerCase()}` : "no fixed time of day"}${ci && ci.thaat ? `, ${ci.thaat} thaat` : ""}${ci && ci.season ? `, ${ci.season}` : ""}${ci && ci.mood ? `, mood ${ci.mood}` : ""}. The canons hold ${fmt(tot[cur] || 0)} songs in it.`
+      : `${Object.keys(R).length} ragas on a 24-hour clock, each at its traditional time of day and as large as the canons' songs in it; ragas with no fixed time sit in the middle. It is now ${String(times[np] || "").toLowerCase()}${tops.length ? `: ${tops.join(" and ")} fit the hour` : ""}.`;
+    return { say, cls: "clock", svg: `<div class="at-clock" style="--s:${s}px"><svg viewBox="0 0 ${s} ${s}" width="${s}" height="${s}"><circle cx="${c}" cy="${c}" r="${Rr + 4}" class="rim"></circle>${secs}
+      <circle cx="${sun[0].toFixed(1)}" cy="${sun[1].toFixed(1)}" r="9" class="sun"></circle><circle cx="${moon[0].toFixed(1)}" cy="${moon[1].toFixed(1)}" r="7" class="moonc"></circle>${ticks}
+      <line x1="${c}" y1="${c}" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" class="hand"><title>Now</title></line>${dots}</svg></div>
+      <ol class="at-prahars">${Object.keys(PRAHAR).map(k => `<li class="${k === np ? "now" : ""}${ci && ci.time === k ? " cur" : ""}"><b>${esc(String(times[k] || k).split(",")[0])}</b> <span class="mono">${esc(String(times[k] || "").split(", ")[1] || "")}</span> <span class="n">${(by[k] || []).length}</span></li>`).join("")}<li><b>No fixed time</b> <span class="n">${any.length}</span></li></ol>` };
+  }
+  function ragaPage(name) {
+    const R = RG.lens.ragas || {}, info = (RG.lens.info || {})[name] || {}, times = RG.lens.times || {}, songs = R[name] || {};
+    const total = Object.values(songs).reduce((a, x) => a + sum(x), 0), I = RG.lens.info || {};
+    const near = (key, val) => Object.keys(R).filter(r => r !== name && val && (I[r] || {})[key] === val).sort((a, b) => Object.values(R[b]).reduce((x, y) => x + sum(y), 0) - Object.values(R[a]).reduce((x, y) => x + sum(y), 0));
+    return `${sceneHead("raga", name)}<div class="at-wrap"><nav class="at-crumbs mono" aria-label="Breadcrumb"><a href="#atlas/more">More</a><span aria-hidden="true">/</span><a href="#atlas/lens/ragas">Ragas</a><span aria-hidden="true">/</span><span aria-current="page">${esc(name)}</span></nav>
+      <div class="at-titlerow"><div><h1>${esc(name)}</h1><p class="lede">${esc(["Raga", info.thaat ? info.thaat + " thaat" : "", info.time ? times[info.time] : "No fixed time of day", info.season || "", info.mood || ""].filter(Boolean).join(" · "))}</p></div>
+      <dl class="at-stats"><div><dt>CANON SONGS</dt><dd>${fmt(total)}</dd></div><div><dt>VOICES</dt><dd>${fmt(Object.keys(songs).length)}</dd></div></dl></div></div>${sceneTail()}
+    <div class="at-wrap at-body">
+      ${section("Who sang it, by decade", canonTable(songs), "who-h")}
+      ${section("In each maestro's raga view", chips(Object.entries(songs).sort((a, b) => sum(b[1]) - sum(a[1])).map(([c]) => [`#${c}/ragas`, canonName(c)])), "mv-h")}
+      ${info.time ? section("Ragas of the same hour", chips(near("time", info.time).map(r => [ragaHref(r), r])), "t-h") : ""}
+      ${info.thaat ? section(`Ragas of ${info.thaat} thaat`, chips(near("thaat", info.thaat).map(r => [ragaHref(r), r])), "th-h") : ""}
+      <p class="muted small">Only ragas a source names or you confirmed count; a song with no known raga is left out.</p>
+    </div>`;
+  }
   async function paintScene(main, h) {
     const sc = main.querySelector(".at-scene"); if (!sc) return;
     const top = main.querySelector(".at-top"); if (top) document.documentElement.style.setProperty("--top-h", top.offsetHeight + "px");
@@ -875,7 +940,7 @@ const ATLAS = (() => {
     let art = {};
     if (kind === "decade") { try { art = (await shard("canon/atlas/art.json")).art || {}; } catch { /* no pictures */ } if (route() !== h) return; }
     const out = kind === "place" ? vizSkyline(id, w, hh) : kind === "genre" ? vizRiver("genre", id, w, hh) : kind === "wave" ? vizBeam(id, w, hh)
-      : kind === "maestro" ? vizRecord(id, w, hh + 60) : kind === "decade" ? vizReel(id, w, hh, art) : null;
+      : kind === "maestro" ? vizRecord(id, w, hh + 60) : kind === "decade" ? vizReel(id, w, hh, art) : kind === "raga" ? vizClock(id, w, hh + 120) : null;
     if (!out) { fig.remove(); return; }
     box.innerHTML = out.svg; box.className = "at-vizbox " + (out.cls || kind);
     cap.textContent = out.say;
@@ -1194,9 +1259,11 @@ const ATLAS = (() => {
     const rows = Object.entries(R).map(([raga, byC]) => { const by = {}; for (const ds of Object.values(byC)) for (const [d, n] of Object.entries(ds)) by[d] = (by[d] || 0) + n;
       const lead = Object.entries(byC).map(([c, ds]) => [c, sum(ds)]).sort((a, b) => b[1] - a[1])[0]; return [raga, by, lead]; })
       .sort((a, b) => sum(b[1]) - sum(a[1])).slice(0, 40);
-    return lensHero("LENS · HINDI FILM", "Ragas by decade", "The ragas the canons' film songs were set in, decade by decade. Only ragas a source names or you confirmed count; a song with no known raga is left out.")
-      + `<div class="at-wrap at-body">${section("The 40 most sung ragas", heat(rows.map(([r, by]) => [r, by]), "Raga"), "r-h")}
-      ${section("Who sang each most", `<ul class="at-films">${rows.map(([r, , lead]) => `<li><span class="t">${esc(r)}</span><a class="small" href="#${esc(lead[0])}/ragas">${esc(canonName(lead[0]))}</a><span class="mono muted">${fmt(lead[1])}</span></li>`).join("")}</ul>`, "w-h")}</div>`;
+    RG.lens = await ragaLens();
+    return `${sceneHead("raga", "")}<div class="at-wrap"><nav class="at-crumbs mono" aria-label="Breadcrumb"><a href="#atlas/more">More</a><span aria-hidden="true">/</span><span>Lenses</span></nav>
+      <div class="at-titlerow"><div><span class="k mono">LENS · HINDI FILM</span><h1>Ragas by the hour</h1><p class="lede">The ragas the canons' film songs were set in, on the clock of the day they belong to. Pick a raga for its page.</p></div></div></div>${sceneTail()}`
+      + `<div class="at-wrap at-body">${section("The 40 most sung ragas, by decade", heat(rows.map(([r, by]) => [r, by, ragaHref(r)]), "Raga"), "r-h")}
+      ${section("Who sang each most", `<ul class="at-films">${rows.map(([r, , lead]) => `<li><a class="t" href="${ragaHref(r)}">${esc(r)}</a><a class="small" href="#${esc(lead[0])}/ragas">${esc(canonName(lead[0]))}</a><span class="mono muted">${fmt(lead[1])}</span></li>`).join("")}</ul>`, "w-h")}</div>`;
   }
   async function languagesPage() {
     const F = await shard("canon/atlas/lenses/films.json");
@@ -1272,6 +1339,7 @@ const ATLAS = (() => {
     for (const [k, g] of Object.entries(L().genres)) if (f(g.name).includes(q) && genreCount(k).some(Boolean)) out.push(["#atlas/genre/" + k, g.name, "Genre"]);
     for (const [k, w] of Object.entries(L().waves)) if (f(w.name).includes(q)) out.push(["#atlas/wave/" + k, w.name, "Wave"]);
     for (const [k, c] of Object.entries(A.d.canons)) if (f(c.name).includes(q)) out.push(["#atlas/maestro/" + k, c.name, "Maestro"]);
+    if (RG.lens) { for (const r of Object.keys(RG.lens.ragas || {})) if (f(r).includes(q)) out.push([ragaHref(r), r, "Raga"]); } else ragaLens().catch(() => {});
     return out.sort((a, b) => f(a[1]).indexOf(q) - f(b[1]).indexOf(q)).slice(0, 8);
   }
   function wire(main) {
