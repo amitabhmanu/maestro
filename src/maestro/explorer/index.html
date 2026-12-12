@@ -2024,7 +2024,7 @@ document.getElementById("askbtn").onclick = askClaude;
 document.getElementById("clearbtn").onclick = () => { document.getElementById("q").value = ""; S.f = blank(); S.answer = null; S.sel = null; render(); };
 document.getElementById("backdrop").onclick = () => { S.sel = null; FS.sel = null; render(); };
 document.addEventListener("keydown", e => { if (e.key === "Escape" && S.view === "films" && FS.sel != null) { FS.sel = null; render(); return; } if (e.key === "Escape" && S.sel != null) { S.sel = null; render(); } if (e.key === "/" && document.activeElement.tagName !== "INPUT") { e.preventDefault(); document.getElementById(S.view === "home" ? "hq" : S.view === "films" ? "fq" : "q")?.focus(); } });
-addEventListener("hashchange", render);
+addEventListener("hashchange", () => typeof ATLAS !== "undefined" ? ATLAS.navigate(render) : render());
 let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(render, 200); });
 document.getElementById("file").onchange = async e => { const f = e.target.files[0]; if (!f) return; try { addSnapshot(JSON.parse(await f.text())); } catch (err) { alertBox(`That file is not a canon snapshot (${err.message}).`); } };
 addEventListener("dragover", e => e.preventDefault());

@@ -257,3 +257,49 @@ button.at-badge { border: 0; cursor: pointer; }
 .at-face + .at-face { margin-left: -8px; }
 .at-face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .at-tablebox:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------------------------------------------------------------- motion (none for reduced motion) */
+.at-top { view-transition-name: at-top; }
+.at-dock { view-transition-name: at-dock; }
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) { animation: at-out .16s ease-in both; }
+  ::view-transition-new(root) { animation: at-in .34s cubic-bezier(.2, .7, .2, 1) both; }
+  html[data-nav="out"]::view-transition-old(root) { animation-name: at-out-back; }
+  html[data-nav="out"]::view-transition-new(root) { animation-name: at-in-back; }
+  html[data-nav="side"]::view-transition-new(root) { animation-name: at-fade-in; }
+  ::view-transition-group(film-pic) { animation-duration: .42s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  ::view-transition-group(at-top), ::view-transition-group(at-dock) { animation-duration: .2s; }
+  html.vt-theme::view-transition-old(root) { animation: none; }
+  html.vt-theme::view-transition-new(root) { animation: at-reveal .55s cubic-bezier(.4, 0, .2, 1) both; }
+
+  .at-anim > * { animation: at-rise .44s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--i, 0) * 28ms); }
+  .at-bars.at-anim > * { animation-name: at-fade-in; }
+  .at-bars .b i { transform-origin: left center; animation: at-grow-x .7s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--i, 0) * 30ms + 80ms); }
+  .at-chart.at-anim > * { animation: none; }
+  .at-chart.at-anim .col i { transform-origin: center bottom; animation: at-grow-y .7s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--i, 0) * 35ms); }
+  .at-map .pin circle { transform-box: fill-box; transform-origin: center; animation: at-pop .5s cubic-bezier(.3, 1.4, .5, 1) backwards; animation-delay: calc(var(--i, 0) * 45ms + 150ms); }
+  .at-map .pin text { animation: at-fade-in .4s ease backwards; animation-delay: calc(var(--i, 0) * 45ms + 400ms); }
+  .at-hero h1, .at-h1 { animation: at-rise .5s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .at-dock:not([hidden]) { animation: at-up .35s cubic-bezier(.2, .7, .2, 1) backwards; }
+
+  a.at-card, a.at-reg, .at-tile { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, background-color .2s ease; }
+  a.at-card:hover, a.at-card:focus-visible, .at-tile:hover, .at-tile:focus-visible { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(20, 14, 50, .16); }
+  a.at-reg:hover { transform: translateY(-2px); }
+  .at-tile .ph { overflow: hidden; }
+  .at-tile .ph img { transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+  .at-tile:hover .ph img, .at-tile:focus-visible .ph img { transform: scale(1.06); }
+  .at-map .pin circle { transition: r .2s ease, fill .2s ease; }
+  .at-bars a .b i { transition: filter .2s ease; }
+  .at-bars a:hover .b i { filter: brightness(1.15); }
+}
+@keyframes at-out { to { opacity: 0; transform: translateX(-18px); } }
+@keyframes at-in { from { opacity: 0; transform: translateX(28px); } }
+@keyframes at-out-back { to { opacity: 0; transform: translateX(18px); } }
+@keyframes at-in-back { from { opacity: 0; transform: translateX(-28px); } }
+@keyframes at-fade-in { from { opacity: 0; } }
+@keyframes at-rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes at-grow-x { from { transform: scaleX(0); } }
+@keyframes at-grow-y { from { transform: scaleY(0); } }
+@keyframes at-pop { from { opacity: 0; transform: scale(0); } }
+@keyframes at-up { from { opacity: 0; transform: translateY(24px); } }
+@keyframes at-reveal { from { clip-path: circle(0 at var(--vt-x, 100%) var(--vt-y, 0)); } to { clip-path: circle(150vmax at var(--vt-x, 100%) var(--vt-y, 0)); } }

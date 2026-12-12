@@ -22,9 +22,48 @@ const ATLAS = (() => {
   applyTheme();
   document.addEventListener("click", ev => {
     const b = ev.target.closest("[data-theme-btn]"); if (!b) return;
-    const i = THEMES.findIndex(x => x[0] === theme()); lsSet("theme", THEMES[(i + 1) % THEMES.length][0]); applyTheme();
-    b.outerHTML = themeBtn(); document.querySelector("[data-theme-btn]")?.focus();
+    const i = THEMES.findIndex(x => x[0] === theme()); lsSet("theme", THEMES[(i + 1) % THEMES.length][0]);
+    const swap = () => { applyTheme(); b.outerHTML = themeBtn(); document.querySelector("[data-theme-btn]")?.focus(); };
+    if (!motionOK() || !document.startViewTransition) return swap();
+    const r = b.getBoundingClientRect(), root = document.documentElement;
+    root.style.setProperty("--vt-x", `${r.left + r.width / 2}px`); root.style.setProperty("--vt-y", `${r.top + r.height / 2}px`);
+    root.classList.add("vt-theme");
+    const vt = document.startViewTransition(swap);
+    vt.ready.catch(() => {});
+    vt.finished.catch(() => {}).finally(() => root.classList.remove("vt-theme"));
   });
+  // ---------------------------------------------------------------- motion
+  // Page changes cross-fade and slide (deeper pages in from the right, going back from the left) through the
+  // View Transitions API where the browser has it; a film's picture grows from its tile into the film page.
+  // Lists, bars and map pins ease in. Everything stays still for visitors who ask for reduced motion.
+  const motionOK = () => !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const depth = h => h.split("/").filter(Boolean).length + (/^atlas\/(place|genre|wave|decade|maestro|film|lens)\//.test(h) ? 1 : 0);
+  let lastHash = (location.hash || "").slice(1);
+  function navigate(draw) {
+    const h = (location.hash || "").slice(1), root = document.documentElement;
+    const run = () => { const out = draw(); return out && typeof out.then === "function" ? Promise.race([out, new Promise(r => setTimeout(r, 900))]) : out; };
+    if (h === lastHash || !motionOK() || !document.startViewTransition) { lastHash = h; return run(); }
+    root.dataset.nav = depth(h) > depth(lastHash) ? "in" : depth(h) < depth(lastHash) ? "out" : "side";
+    lastHash = h;
+    const vt = document.startViewTransition(run);
+    vt.ready.catch(() => {});  // skipped when another page change starts first: nothing to do
+    vt.finished.catch(() => {}).finally(() => { delete root.dataset.nav; document.querySelectorAll("[data-vt-pic]").forEach(x => { x.style.viewTransitionName = ""; x.removeAttribute("data-vt-pic"); }); });
+    return vt.updateCallbackDone.catch(() => {});
+  }
+  // the film picture the visitor clicked becomes the film page's picture
+  document.addEventListener("click", ev => {
+    const a = ev.target.closest && ev.target.closest('a[href^="#atlas/film/"]'); if (!a) return;
+    const img = a.querySelector("img"); if (!img || !motionOK()) return;
+    img.style.viewTransitionName = "film-pic"; img.dataset.vtPic = "";
+  }, true);
+  function stagger(root) {
+    if (!motionOK()) return;
+    root.querySelectorAll(".at-grid2, .at-grid3, .at-grid4, .at-wall, .at-decades, .at-regs, .at-bars, .at-chart").forEach(g => {
+      g.classList.add("at-anim");
+      [...g.children].slice(0, 24).forEach((c, i) => c.style.setProperty("--i", i));
+    });
+  }
+
   const themeBtn = () => { const [, icon, label] = THEMES.find(x => x[0] === theme()); return `<button type="button" class="at-theme" data-theme-btn aria-label="Colours: ${label}. Change">${icon}<span>${label}</span></button>`; };
 
   // ---------------------------------------------------------------- data
@@ -124,18 +163,16 @@ const ATLAS = (() => {
       active = "more";
       if (!main.querySelector(".at-lens") || A.last !== h) main.innerHTML = header(active) + `<div class="at-wrap at-body at-lens"><p class="muted">Loading…</p></div>` + footer();
       const [page, wireIt] = LENSES[p[1]];
-      page().then(html => { if (route() !== h) return; main.innerHTML = header(active) + html + footer(); wire(main); wireIt && wireIt(main); if (A.last !== h) { A.last = h; scrollTo(0, 0); } })
+      return page().then(html => { if (route() !== h) return; main.innerHTML = header(active) + html + footer(); wire(main); wireIt && wireIt(main); if (A.last !== h) { A.last = h; scrollTo(0, 0); } })
         .catch(() => { if (route() === h) main.innerHTML = header(active) + `<div class="at-wrap at-body"><p class="muted">This lens could not be loaded.</p></div>` + footer(); });
-      return;
     }
     else if (p[0] === "film" && p[1] && /^(\d{4}s|undated)$/.test(p[2] || "") && /^\d+$/.test(p[3] || "")) {
       active = "";
       main.innerHTML = header(active) + `<div class="at-wrap at-body"><p class="muted">Loading the film…</p></div>` + footer();
       wire(main);
       if (A.last !== h) { A.last = h; scrollTo(0, 0); }
-      filmPage(p[1], p[2], +p[3]).then(html => { if (route() !== h) return; main.innerHTML = header(active) + html + footer(); wire(main); wireFilm(main); })
+      return filmPage(p[1], p[2], +p[3]).then(html => { if (route() !== h) return; main.innerHTML = header(active) + html + footer(); wire(main); wireFilm(main); })
         .catch(() => { if (route() === h) main.querySelector(".at-body").innerHTML = `<p class="muted">This film could not be loaded.</p>`; });
-      return;
     }
     else { body = homePage(); if (h !== "" && h !== "atlas") { history.replaceState(null, "", "#atlas"); A.last = "atlas"; } }
     main.innerHTML = header(active) + body + footer();
@@ -250,8 +287,8 @@ const ATLAS = (() => {
       ${countries.map(c => { const id = c.iso.toLowerCase(); return have.has(id)
         ? `<a href="#atlas/place/${id}" aria-label="${esc(placeName(id))}"><path class="c on" d="${c.d}"><title>${esc(placeName(id))}</title></path></a>`
         : `<path class="c" d="${c.d}"></path>`; }).join("")}
-      ${ps.map(p => { const [x, y] = px(p.lon, p.lat), rr = r(p.v), names = [p.id, ...p.with].map(placeName);
-        return `<a href="#atlas/place/${p.id}" class="pin" aria-label="${esc(names.join(", "))}: ${fmt(p.v)} ${unit}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr}"></circle>
+      ${ps.map((p, i) => { const [x, y] = px(p.lon, p.lat), rr = r(p.v), names = [p.id, ...p.with].map(placeName);
+        return `<a href="#atlas/place/${p.id}" class="pin" style="--i:${Math.min(i, 20)}" aria-label="${esc(names.join(", "))}: ${fmt(p.v)} ${unit}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr}"></circle>
 <title>${esc(names.join(", "))}: ${fmt(p.v)} ${unit}</title>${(t => t ? `<text x="${(x + +rr + 4).toFixed(1)}" y="${(y + 4).toFixed(1)}">${esc(t)}</text>` : "")(label(p))}</a>`; }).join("")}
     </svg>${topo ? "" : `<p class="muted">The map shapes did not load.</p>`}`;
   }
@@ -494,6 +531,7 @@ const ATLAS = (() => {
         <div class="at-wall">${films.slice(0, n).map(([reg, f]) => filmTile(reg, d, f)).join("")}</div>
         ${films.length > n ? `<button type="button" class="at-btn ghost" data-more-wall>Show all ${fmt(films.length)}</button>` : ""}${creditNote()}` : `<p class="muted">No film of the ${esc(d)} has a free picture yet.</p>`;
       const more = box.querySelector("[data-more-wall]"); if (more) more.onclick = () => { draw(films.length); box.querySelectorAll(".at-tile")[n]?.focus(); };
+      stagger(box);
     };
     draw(48);
   }
@@ -525,7 +563,7 @@ const ATLAS = (() => {
       ${wall ? (() => { const w = films.filter(f => f.img && okImg(f.img.thumb)).sort((a, b) => (a.y || 0) - (b.y || 0) || String(a.t).localeCompare(b.t));
         return w.length ? `<div class="at-wall">${w.map(f => filmTile(reg, d, f)).join("")}</div>${w.length < films.length ? `<p class="small muted">${fmt(films.length - w.length)} more without a free picture: switch to the list.</p>` : ""}` : `<p class="small muted">None of these films has a free picture.</p>`; })() : `<ul class="at-films">${films.sort((a, b) => (a.y || 0) - (b.y || 0) || String(a.t).localeCompare(b.t)).map(f => `<li><a class="t" href="#atlas/film/${esc(reg)}/${esc(d)}/${f.id}">${esc(f.t)}</a><span class="mono muted">${f.y || ""}${f.n ? " · " + plural(f.n, "song") : ""}</span>
         ${f.watch ? `<button type="button" class="at-badge" data-dock="${esc(JSON.stringify({ t: f.t + (f.y ? ` (${f.y})` : ""), e: f.watch.embed, h: `#atlas/film/${reg}/${d}/${f.id}` }))}" title="${esc(f.watch.basis || "")}">▶ Watch free</button>` : ""}${f.q ? `<a class="muted small" href="https://www.wikidata.org/wiki/${esc(f.q)}">Wikidata</a>` : ""}</li>`).join("")}</ul>`}</details>`).join("") + (wall && pics ? creditNote() : "") || `<p class="muted">No films found.</p>`;
-    box.querySelectorAll("[data-fview]").forEach(b => b.onclick = () => { A.filmView = b.dataset.fview; lsSet("atlasFilmView", A.filmView); drawFilms(box); box.querySelector(`[data-fview="${A.filmView}"]`)?.focus(); });
+    box.querySelectorAll("[data-fview]").forEach(b => b.onclick = () => { A.filmView = b.dataset.fview; lsSet("atlasFilmView", A.filmView); drawFilms(box); box.querySelector(`[data-fview="${A.filmView}"]`)?.focus(); });    stagger(box);
   }
 
   // ---------------------------------------------------------------- film page (#atlas/film/<register>/<decade>/<id>)
@@ -578,7 +616,7 @@ const ATLAS = (() => {
         <td><div class="at-acts">${x.id != null && tid ? `<button type="button" class="at-gem${on ? " on" : ""}" data-gem="${x.id}" aria-pressed="${!!on}" title="Tag this song as a gem">${on ? "★" : "☆"}</button>` : ""}<a href="${esc(ytSearch(`${x.t} ${f.t} ${f.y || ""}`))}" target="_blank" rel="noopener noreferrer" title="A YouTube search, not a known video">Search</a></div></td></tr>`;
     };
     return `<section class="at-hero"><div class="at-wrap"><nav class="at-crumbs mono" aria-label="Breadcrumb">${/^\d{4}s$/.test(d) ? `<a href="#atlas/decade/${esc(d)}">${esc(d)}</a>` : `<span>Undated</span>`}<span aria-hidden="true">/</span><span>${esc(regName(reg))}</span></nav>
-      <div class="at-filmhead">${img ? `<figure class="at-poster"><img src="${esc(img.thumb)}" alt="${esc(({ poster: "Poster of ", frame: "A frame from " })[img.role] ? ({ poster: "Poster of ", frame: "A frame from " })[img.role] + f.t : "Still from " + f.t)}" referrerpolicy="no-referrer"><figcaption><a href="${esc(img.page)}">${esc(img.credit)}</a></figcaption></figure>` : ""}
+      <div class="at-filmhead">${img ? `<figure class="at-poster"><img style="view-transition-name:film-pic" src="${esc(img.thumb)}" alt="${esc(({ poster: "Poster of ", frame: "A frame from " })[img.role] ? ({ poster: "Poster of ", frame: "A frame from " })[img.role] + f.t : "Still from " + f.t)}" referrerpolicy="no-referrer"><figcaption><a href="${esc(img.page)}">${esc(img.credit)}</a></figcaption></figure>` : ""}
         <div class="at-filminfo"><span class="k mono">${esc((ind ? ind.name : regName(reg)).toUpperCase())}${f.y ? " · " + f.y : ""}${nNew ? " · " + plural(nNew, "song").toUpperCase() : ""}</span>
           <h1>${esc(f.t)}</h1>${a.h || (a.a && a.a.length) ? `<p class="lede">${[a.h ? esc(a.h) : "", a.a && a.a.length ? "also " + names(a.a) : ""].filter(Boolean).join(" · ")}</p>` : ""}
           ${chips(tagChips)}
@@ -817,6 +855,7 @@ const ATLAS = (() => {
     main.querySelectorAll("[data-reg]").forEach(a => a.onclick = () => { const i = S.registers.findIndex(r => r.slug === a.dataset.reg); if (i >= 0 && typeof FS !== "undefined") { FS.ri = i; lsSet("filmReg", a.dataset.reg); } });
     main.querySelectorAll("[data-load-films]").forEach(b => b.onclick = () => loadFilms(b.parentNode));
     main.querySelectorAll("[data-load-wall]").forEach(b => b.onclick = () => loadWall(b.parentNode));
+    stagger(main);
 
     const q = main.querySelector("#at-q"), res = main.querySelector("#at-qres");
     if (q) {
@@ -826,5 +865,5 @@ const ATLAS = (() => {
     if (main.querySelector("#at-map")) drawMap();
   }
 
-  return { boot, owns, render, leave, get ok() { return A.ok; } };
+  return { boot, owns, render, leave, navigate, get ok() { return A.ok; } };
 })();
