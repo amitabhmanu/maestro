@@ -130,15 +130,25 @@ def media_search(pack_data: dict[str, Any]) -> dict[str, list[dict[str, str]]]:
     return out
 
 
-def add_media(snap: dict[str, Any], pack_data: dict[str, Any]) -> dict[str, Any]:
+def add_media(snap: dict[str, Any], pack_data: dict[str, Any],
+              recordings: dict[str, dict[str, str]] | None = None) -> dict[str, Any]:
     """Give each unit of a snapshot its `media` (where to watch, listen, read) and the snapshot its searches.
 
     Reads only the snapshot (source links and popularity evidence, strongest first), so it also
-    refreshes snapshots whose database is gone. One link per site, the best first."""
+    refreshes snapshots whose database is gone. One link per site, the best first. `recordings`
+    ({unit id: entry}, default the atlas recordings ledger's rows for this maestro) adds a public domain
+    Internet Archive recording as the unit's first listen link, with its archive.org embed."""
+    if recordings is None:
+        from maestro.media import listen_entries
+
+        recordings = listen_entries().get(((snap.get("maestro") or {}).get("slug")) or "", {})
     sources = (pack_data.get("media_links") or {}).get("sources") or {}
     names = {}
     for unit in snap["units"]:
         found: dict[tuple[str, str], dict[str, str]] = {}
+        rec = recordings.get(str(unit.get("id")))
+        if rec and (not rec.get("title") or rec["title"] == unit.get("title")):
+            found[("listen", "Internet Archive")] = {k: v for k, v in rec.items() if k != "title"}
         cands = [(x["source"], x["url"], None) for x in unit.get("links", [])]
         cands += [(e["source"], e["url"], e.get("note")) for e in (unit.get("pop") or {}).get("evidence", []) if e.get("url")]
         for src, url, note in cands:
@@ -424,7 +434,8 @@ def write_page(out: Path) -> list[Path]:
     """The page itself and the catalogue of maestros its picker offers (explorer/catalogue.json)."""
     out.mkdir(parents=True, exist_ok=True)
     written = []
-    for name in ("index.html", "catalogue.json"):
+    for name in ("index.html", "catalogue.json", "atlas.js", "atlas.css", "geo/world-india-view.topo.json"):
+        (out / name).parent.mkdir(parents=True, exist_ok=True)
         (out / name).write_text(resources.files("maestro").joinpath(f"explorer/{name}").read_text("utf-8"), "utf-8")
         written.append(out / name)
     return written
@@ -470,6 +481,7 @@ def write_site(out: Path, snaps: list[dict[str, Any]], registers: list[dict[str,
                                         separators=(",", ":"), default=str), "utf-8")
             reg["song_files"][decade] = f"canon/films/{r['slug']}-songs-{decade}.json"
             written.append(spath)
+        reg["films"] = [slim_film(f) for f in reg.get("films", [])]
         path = out / "canon" / "films" / f"{r['slug']}.json"
         path.write_text(json.dumps(reg, ensure_ascii=False, separators=(",", ":"), default=str), "utf-8")
         written.append(path)
@@ -479,6 +491,12 @@ def write_site(out: Path, snaps: list[dict[str, Any]], registers: list[dict[str,
     idx_path.write_text(json.dumps(index, ensure_ascii=False, indent=1), "utf-8")
     written.append(idx_path)
     return written
+
+
+def slim_film(f: dict[str, Any]) -> dict[str, Any]:
+    """A register film without its empty fields (None, "", [] and {}): the American register's file stays under
+    the Artifact's 16 MB per-file limit. The page fills missing lists back in when it loads the register."""
+    return {k: v for k, v in f.items() if not (v is None or (isinstance(v, (str, list, dict)) and not v))}
 
 
 def serve(out: Path, port: int) -> None:
@@ -509,6 +527,9 @@ def main(argv: list[str] | None = None) -> int:
                         "packs (maestros/<slug>), without a database")
     p.add_argument("--draft", nargs="?", const=True, metavar="NOTE",
                    help="mark the snapshots as drafts (review items still open), with an optional note")
+    p.add_argument("--atlas", action="store_true",
+                   help="write the atlas file, its shards and the observations under OUT/canon/atlas from the snapshots "
+                        "listed in OUT/canon/index.json (maestro.atlasbuild)")
     p.add_argument("--serve", type=int, nargs="?", const=8765, metavar="PORT", help="serve the site on localhost")
     args = p.parse_args(argv)
     from maestro import config
@@ -549,6 +570,14 @@ def main(argv: list[str] | None = None) -> int:
             path.write_text(json.dumps(snap, ensure_ascii=False, separators=(",", ":"), default=str), "utf-8")
             n = sum(1 for u in snap["units"] if u.get("media"))
             print(f"{snap['maestro']['name']}: links for {n} of {len(snap['units'])} {snap['maestro']['unit']}s")
+    if args.atlas:
+        import sys
+
+        from maestro.atlasbuild import build
+
+        print(json.dumps(build(args.out, log=lambda m: print(m, file=sys.stderr)), indent=1))
+        if not snaps and not registers:
+            return 0  # the atlas files only: the page itself is built from src/maestro/explorer
     if not snaps and not registers and not (args.out / "canon" / "index.json").exists():
         p.error("give --maestro PACK=DSN (or --pack and --dsn), or --out a folder written earlier")
     if snaps or registers or not (args.out / "index.html").exists():

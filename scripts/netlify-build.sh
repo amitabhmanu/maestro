@@ -1,13 +1,16 @@
 #!/usr/bin/env bash
 # Assemble the static explorer site for Netlify in ./site:
-#   index.html + catalogue.json from src/maestro/explorer,
+#   index.html, catalogue.json, atlas.js/.css and the map shapes (geo/) from src/maestro/explorer, credits.html from web (maestro-images site),
 #   canon/ (index.json and snapshots written by `maestro-explore --out`) from web/canon, if present.
 # Without snapshots the page still opens on the maestro picker (every maestro shown as not ready).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 rm -rf site
 mkdir -p site
-cp src/maestro/explorer/index.html src/maestro/explorer/catalogue.json site/
+cp src/maestro/explorer/index.html src/maestro/explorer/catalogue.json src/maestro/explorer/atlas.js src/maestro/explorer/atlas.css site/
+cp -r src/maestro/explorer/geo site/geo
+# Image credits page (maestro-images site), beside the page
+if [ -f web/credits.html ]; then cp web/credits.html site/; fi
 if [ -f web/canon/index.json ]; then
   cp -r web/canon site/canon
   echo "netlify-build: copied $(find site/canon -name '*.json' | wc -l) canon files"

@@ -1,0 +1,830 @@
+"use strict";
+// The atlas: every canon and register placed on the map, sorted into genres and set against the waves of their
+// industries. Reads canon/atlas/atlas.json (maestro-explore --atlas) and its shards; routes are "#atlas/...".
+// The explorer's own views (#overview, #browse, #films, ...) keep working beside it as lenses.
+// Uses the explorer page's helpers: esc, plural, S, selectMaestro, discHtml, lsGet, lsSet.
+const ATLAS = (() => {
+  const A = { d: null, ok: null, shards: {}, geo: null, by: lsGet("atlasBy") || "films", ind: "both", wave: null, filmsFor: null, filmView: lsGet("atlasFilmView") === "wall" ? "wall" : "list" };
+  const DEC = d => +String(d).slice(0, 4);
+  const sum = o => Object.values(o || {}).reduce((a, b) => a + (+b || 0), 0);
+  const fmt = n => (+n || 0).toLocaleString("en-IN");
+  const decs = (from, to) => { const out = []; for (let y = from; y <= to; y += 10) out.push(y + "s"); return out; };
+  const route = () => (location.hash || "").slice(1);
+  if (!document.documentElement.lang) document.documentElement.lang = "en";
+  const okImg = u => /^https:\/\/upload\.wikimedia\.org\//.test(u || "");
+
+  // ---------------------------------------------------------------- theme (auto follows the system)
+  const THEMES = [["auto", '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>', "Auto"],
+    ["light", '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="currentColor"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>', "Light"],
+    ["dark", '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z" fill="currentColor"/></svg>', "Dark"]];
+  const theme = () => { const t = lsGet("theme"); return THEMES.some(x => x[0] === t) ? t : "auto"; };
+  function applyTheme() { const t = theme(); if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.dataset.theme = t; }
+  applyTheme();
+  document.addEventListener("click", ev => {
+    const b = ev.target.closest("[data-theme-btn]"); if (!b) return;
+    const i = THEMES.findIndex(x => x[0] === theme()); lsSet("theme", THEMES[(i + 1) % THEMES.length][0]); applyTheme();
+    b.outerHTML = themeBtn(); document.querySelector("[data-theme-btn]")?.focus();
+  });
+  const themeBtn = () => { const [, icon, label] = THEMES.find(x => x[0] === theme()); return `<button type="button" class="at-theme" data-theme-btn aria-label="Colours: ${label}. Change">${icon}<span>${label}</span></button>`; };
+
+  // ---------------------------------------------------------------- data
+  async function boot() {
+    try {
+      const r = await fetch("canon/atlas/atlas.json");
+      if (!r.ok) throw new Error(r.status);
+      A.d = await r.json(); A.ok = true;
+    } catch { A.ok = false; }
+    return A.ok;
+  }
+  async function shard(file) {
+    if (!A.shards[file]) A.shards[file] = fetch(file).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    return A.shards[file];
+  }
+  async function geo() {
+    if (!A.geo) A.geo = fetch("geo/world-india-view.topo.json").then(r => r.ok ? r.json() : null).catch(() => null);
+    return A.geo;
+  }
+  const L = () => A.d.lexicon;
+  const placeName = id => (L().places[id] || {}).name || id;
+  const genreName = id => (L().genres[id] || {}).name || id;
+  const canonName = slug => (A.d.canons[slug] || {}).name || slug;
+  const regName = slug => ((A.d.registers[slug] || {}).name || slug) + " film";
+  function kids(table, id) { return Object.keys(table).filter(k => table[k].parent === id); }
+  function subtree(table, id) { const out = [id]; for (let i = 0; i < out.length; i++) out.push(...kids(table, out[i])); return out; }
+  function chain(table, id) { const out = []; let k = id; while (k && table[k] && out.length < 12) { out.unshift(k); k = table[k].parent; } return out; }
+  // A place's entry summed over the places inside it (a film is tagged with the most exact place known).
+  function placeEntry(id) {
+    const out = { films: {}, film_songs: {}, songs: {} };
+    for (const k of subtree(L().places, id)) {
+      const e = A.d.entries.place[k]; if (!e) continue;
+      for (const [reg, by] of Object.entries(e.films || {})) for (const [d, n] of Object.entries(by)) { out.films[reg] ??= {}; out.films[reg][d] = (out.films[reg][d] || 0) + n; }
+      for (const [reg, n] of Object.entries(e.film_songs || {})) out.film_songs[reg] = (out.film_songs[reg] || 0) + n;
+      for (const [c, by] of Object.entries(e.songs || {})) for (const [d, n] of Object.entries(by)) { out.songs[c] ??= {}; out.songs[c][d] = (out.songs[c][d] || 0) + n; }
+    }
+    return out;
+  }
+  const entry = (kind, id) => kind === "place" ? placeEntry(id) : (A.d.entries[kind][id] || { films: {}, film_songs: {}, songs: {} });
+  const filmsTotal = e => Object.values(e.films || {}).reduce((a, by) => a + sum(by), 0);
+  const songsTotal = e => Object.values(e.songs || {}).reduce((a, by) => a + sum(by), 0);
+  const obsFor = view => A.d.observations.filter(o => o.view === view);
+
+  // ---------------------------------------------------------------- shell
+  // Old links: "#maestros" and a bare "#<slug>" open the atlas pages; "#<slug>/<view>" opens the maestro's view,
+  // or the maestro's page when the view is not one the explorer has. The explorer's own "#overview", "#browse",
+  // "#films" ... keep working as they always did.
+  const VIEWS = ["overview", "browse", "ragas", "gems", "map", "insights", "words", "coverage"];
+  function redirect(h) {
+    if (!A.ok) return null;
+    if (h === "maestros" || h === "atlas/maestro" || h === "atlas/maestro/") return "atlas/maestros";
+    if (Object.hasOwn(A.d.canons, h)) return "atlas/maestro/" + h;
+    const m = h.match(/^([a-z0-9-]+)\/([a-z-]+)$/);
+    if (m && m[1] !== "atlas" && Object.hasOwn(A.d.canons, m[1]) && !VIEWS.includes(m[2])) return "atlas/maestro/" + m[1];
+    return null;
+  }
+  function owns(h) { return h === "" ? !!A.ok : /^(atlas(\/|$))/.test(h) || !!redirect(h) || (A.ok && /^[a-z0-9-]+\/[a-z]+$/.test(h) && Object.hasOwn(A.d.canons, h.split("/")[0])); }
+  function header(active) {
+    const tab = (id, label, href) => `<a href="${href}" ${active === id ? 'aria-current="page"' : ""}>${label}</a>`;
+    return `<header class="at-top"><div class="at-bar">
+      <a class="at-brand" href="#atlas"><span class="disc" style="--h:38" aria-hidden="true"></span><span>MAESTRO ATLAS</span></a>
+      <nav class="at-tabs" aria-label="Ways in">${tab("places", "Places", "#atlas/places")}${tab("genres", "Genres", "#atlas/genres")}${tab("waves", "Waves", "#atlas/waves")}${tab("more", "More", "#atlas/more")}${tab("maestros", "Maestros", "#atlas/maestros")}</nav>
+      <div class="at-search"><label class="sr" for="at-q">Search the atlas</label>
+        <input id="at-q" type="search" autocomplete="off" placeholder="A place, genre, wave or maestro" aria-controls="at-qres">
+        <div id="at-qres" class="at-qres" role="listbox" hidden></div></div>
+      ${themeBtn()}
+    </div></header>`;
+  }
+  function footer() {
+    return `<footer class="at-foot"><span>Sources: HFGK, Wikidata, Wikipedia, MusicBrainz and the pages each canon cites. Lyrics stay private; nothing is hosted or copied.</span>
+      <a href="credits.html">Image credits</a><a href="#home">The full catalogue</a></footer>`;
+  }
+  function render() {
+    const h = route();
+    if (A.ok === false) { document.getElementById("main").innerHTML = `<div class="empty">The atlas is not built yet.</div>`; return; }
+    if (!A.d) { boot().then(render); return; }
+    const to = redirect(h); if (to) { location.replace("#" + to); return; }
+    const m = h.match(/^([a-z0-9-]+)\/([a-z]+)$/);
+    if (m && !h.startsWith("atlas")) { openMaestro(m[1], m[2]); return; }
+    const p = h.split("/").slice(1);
+    document.querySelector("header.top").hidden = true;
+    document.getElementById("backdrop").classList.remove("on");
+    const main = document.getElementById("main");
+    main.classList.add("at-main");
+    let body, active = "";
+    if (p[0] === "places") { body = placesPage(); active = "places"; }
+    else if (p[0] === "place" && L().places[p[1]]) { body = placePage(p[1]); active = "places"; }
+    else if (p[0] === "genres") { body = genresPage(); active = "genres"; }
+    else if (p[0] === "genre" && L().genres[p[1]]) { body = genrePage(p[1]); active = "genres"; }
+    else if (p[0] === "waves") { body = wavesPage(); active = "waves"; }
+    else if (p[0] === "wave" && L().waves[p[1]]) { body = wavePage(p[1]); active = "waves"; }
+    else if (p[0] === "more") { body = morePage(); active = "more"; }
+    else if (p[0] === "decade" && knownDecades().includes(p[1])) { body = decadePage(p[1]); active = "more"; }
+    else if (p[0] === "maestros") { body = maestrosPage(); active = "maestros"; }
+    else if (p[0] === "maestro" && Object.hasOwn(A.d.canons, p[1] || "")) { body = maestroPage(p[1]); active = "maestros"; }
+    else if (p[0] === "lens" && LENSES[p[1]]) {
+      active = "more";
+      if (!main.querySelector(".at-lens") || A.last !== h) main.innerHTML = header(active) + `<div class="at-wrap at-body at-lens"><p class="muted">Loading…</p></div>` + footer();
+      const [page, wireIt] = LENSES[p[1]];
+      page().then(html => { if (route() !== h) return; main.innerHTML = header(active) + html + footer(); wire(main); wireIt && wireIt(main); if (A.last !== h) { A.last = h; scrollTo(0, 0); } })
+        .catch(() => { if (route() === h) main.innerHTML = header(active) + `<div class="at-wrap at-body"><p class="muted">This lens could not be loaded.</p></div>` + footer(); });
+      return;
+    }
+    else if (p[0] === "film" && p[1] && /^(\d{4}s|undated)$/.test(p[2] || "") && /^\d+$/.test(p[3] || "")) {
+      active = "";
+      main.innerHTML = header(active) + `<div class="at-wrap at-body"><p class="muted">Loading the film…</p></div>` + footer();
+      wire(main);
+      if (A.last !== h) { A.last = h; scrollTo(0, 0); }
+      filmPage(p[1], p[2], +p[3]).then(html => { if (route() !== h) return; main.innerHTML = header(active) + html + footer(); wire(main); wireFilm(main); })
+        .catch(() => { if (route() === h) main.querySelector(".at-body").innerHTML = `<p class="muted">This film could not be loaded.</p>`; });
+      return;
+    }
+    else { body = homePage(); if (h !== "" && h !== "atlas") { history.replaceState(null, "", "#atlas"); A.last = "atlas"; } }
+    main.innerHTML = header(active) + body + footer();
+    wire(main);
+    if (A.last !== h) { A.last = h; scrollTo(0, 0); }
+  }
+  function leave() {
+    document.querySelector("header.top").hidden = false;
+    document.getElementById("main").classList.remove("at-main");
+  }
+  function openMaestro(slug, view) {
+    if (!S.index.some(m => m.slug === slug)) { location.hash = "#home"; return; }
+    S.view = view; // set before selectMaestro, which sends a maestro opened from the picker to #overview
+    location.replace("#" + view);
+    selectMaestro(slug);
+  }
+
+  // ---------------------------------------------------------------- pieces
+  const crumbs = (table, id, base) => `<nav class="at-crumbs mono" aria-label="Breadcrumb">${chain(table, id).map((k, i, a) =>
+    i === a.length - 1 ? `<span aria-current="page">${esc(table[k].name)}</span>` : `<a href="#atlas/${base}/${k}">${esc(table[k].name)}</a>`).join("<span aria-hidden=\"true\">/</span>")}</nav>`;
+  function bars(rows, { href, max, cls = "" } = {}) {
+    const top = max || Math.max(1, ...rows.map(r => r[1]));
+    return `<ul class="at-bars ${cls}">${rows.map(([label, n, key]) => {
+      const inner = `<span class="l">${esc(label)}</span><span class="b"><i style="width:${(100 * n / top).toFixed(1)}%"></i></span><span class="n mono">${fmt(n)}</span>`;
+      return `<li>${href && key ? `<a href="${href(key)}">${inner}</a>` : `<span class="r">${inner}</span>`}</li>`;
+    }).join("")}</ul>`;
+  }
+  function decadeChart(byReg, label) {
+    const ds = new Set(); for (const by of Object.values(byReg)) for (const d of Object.keys(by)) if (/^\d{4}s$/.test(d)) ds.add(d);
+    const list = [...ds].sort();
+    if (!list.length) return `<p class="muted">No dated films.</p>`;
+    const all = decs(DEC(list[0]), DEC(list[list.length - 1]));
+    const regs = Object.keys(byReg);
+    const tot = d => regs.reduce((a, r) => a + (byReg[r][d] || 0), 0);
+    const top = Math.max(1, ...all.map(tot));
+    const undated = regs.reduce((a, r) => a + (byReg[r].undated || 0), 0);
+    return `<div class="at-chart" role="group" aria-label="${esc(label)}: ${all.map(d => `${fmt(tot(d))} in the ${d}`).join(", ")}">
+      ${all.map(d => `<div class="col"><span class="n mono">${tot(d) ? fmt(tot(d)) : ""}</span>${regs.map((r, i) =>
+        `<i class="s${i}" style="height:${(150 * (byReg[r][d] || 0) / top).toFixed(1)}px" title="${esc(regName(r))}, ${d}: ${fmt(byReg[r][d] || 0)}"></i>`).join("")}${tot(d) ? `<a class="d mono" href="#atlas/decade/${d}" aria-label="The ${d}: ${fmt(tot(d))}">${d.slice(2)}</a>` : `<span class="d mono" aria-label="The ${d}: none">${d.slice(2)}</span>`}</div>`).join("")}
+    </div>${regs.length > 1 ? `<p class="at-legend">${regs.map((r, i) => `<span><i class="s${i}"></i>${esc(regName(r))}</span>`).join("")}</p>` : ""}
+    ${undated ? `<p class="muted small">${fmt(undated)} undated.</p>` : ""}`;
+  }
+  function canonTable(songs, { limit = 12 } = {}) {
+    const rows = Object.entries(songs).map(([c, by]) => [c, by, sum(by)]).sort((a, b) => b[2] - a[2]).slice(0, limit);
+    if (!rows.length) return `<p class="muted">No canon songs here yet.</p>`;
+    const ds = new Set(); for (const [, by] of rows) for (const d of Object.keys(by)) if (/^\d{4}s$/.test(d)) ds.add(d);
+    const list = [...ds].sort(), cols = list.length ? decs(DEC(list[0]), DEC(list[list.length - 1])) : [];
+    const shade = n => n >= 300 ? 5 : n >= 100 ? 4 : n >= 30 ? 3 : n >= 10 ? 2 : n > 0 ? 1 : 0;
+    const anyUndated = rows.some(r => r[1].undated);
+    return `<div class="at-tablebox" tabindex="0" role="region" aria-label="Table (scrolls sideways on narrow screens)"><table class="at-table"><thead><tr><th scope="col">Canon</th>${cols.map(d => `<th scope="col" class="mono">${d}</th>`).join("")}${anyUndated ? `<th scope="col">No year</th>` : ""}<th scope="col">All</th></tr></thead><tbody>
+      ${rows.map(([c, by, t]) => `<tr><th scope="row"><a href="#atlas/maestro/${esc(c)}">${esc(canonName(c))}</a></th>${cols.map(d => `<td class="mono h${shade(by[d] || 0)}">${by[d] ? fmt(by[d]) : ""}</td>`).join("")}${anyUndated ? `<td class="mono">${by.undated ? fmt(by.undated) : ""}</td>` : ""}<td class="mono"><b>${fmt(t)}</b></td></tr>`).join("")}
+    </tbody></table></div>`;
+  }
+  function obsCards(list, max = 6) {
+    if (!list.length) return "";
+    const label = { share_rank: "Share and rank", rise_fade: "Rise and fade", cross_industry: "Across industries", first_last: "Firsts and lasts",
+      outlier: "Stands out", raga_decade: "Ragas by decade", word_wave: "Word wave", gems: "Gems", one_hit: "One-hit wonders", copied_tunes: "Borrowed tunes" };
+    return `<div class="at-grid3">${list.slice(0, max).map(o => `<a class="at-card at-obs" href="${esc(o.view)}"><span class="k mono">${esc(label[o.template] || o.template)}</span><p>${esc(o.text)}</p></a>`).join("")}</div>`;
+  }
+  function disc(name, slug, src) {
+    src = src && /^https:\/\/upload\.wikimedia\.org\//.test(src) ? src : "";
+    return `<span class="disc${src ? " photo" : ""}" style="--h:${hueOf(slug)}" aria-hidden="true"><b>${esc(initials(name))}</b>${src ? `<img src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('photo');this.remove()">` : ""}</span>`;
+  }
+  const section = (title, inner, id = "") => inner ? `<section class="at-sec"${id ? ` aria-labelledby="${id}"` : ""}><h2${id ? ` id="${id}"` : ""}>${esc(title)}</h2>${inner}</section>` : "";
+  function chips(list) { return list.length ? `<div class="at-chips">${list.map(([href, label]) => `<a href="${href}">${esc(label)}</a>`).join("")}</div>` : ""; }
+  function filmsBlock(kind, id) {
+    return `<section class="at-sec" aria-labelledby="films-h"><h2 id="films-h">Films</h2><div id="at-films" data-kind="${kind}" data-id="${esc(id)}">
+      <button type="button" class="at-btn" data-load-films>List the films</button></div></section>`;
+  }
+
+  // ---------------------------------------------------------------- map
+  // The map shows the band the atlas covers (the Americas to South and East Asia), equirectangular.
+  const LON0 = -135, LON1 = 150, LAT0 = 66, LAT1 = -42, W = 1000, H = Math.round(W * (LAT0 - LAT1) / (LON1 - LON0));
+  const px = (lon, lat) => [((+lon - LON0) / (LON1 - LON0) * W), ((LAT0 - +lat) / (LAT0 - LAT1) * H)];
+  function topoPaths(topo) {
+    const [sx, sy] = topo.transform.scale, [tx, ty] = topo.transform.translate;
+    const arcs = topo.arcs.map(a => { let x = 0, y = 0; return a.map(([dx, dy]) => { x += dx; y += dy; return px(x * sx + tx, y * sy + ty); }); });
+    const ring = ids => { const pts = []; for (const i of ids) { const a = i < 0 ? arcs[~i].slice().reverse() : arcs[i]; pts.push(...(pts.length ? a.slice(1) : a)); }
+      return "M" + pts.map(([x, y]) => x.toFixed(1) + " " + y.toFixed(1)).join("L") + "Z"; };
+    const obj = Object.values(topo.objects)[0];
+    return obj.geometries.filter(g => g.properties.ADM0_A3 !== "ATA" && g.arcs).map(g => ({
+      iso: g.properties.ADM0_A3, name: g.properties.NAME,
+      d: (g.type === "Polygon" ? [g.arcs] : g.arcs).map(poly => poly.map(ring).join("")).join("") }));
+  }
+  function pins() {
+    const P = L().places, isCity = k => P[k].kind === "city";
+    const roots = Object.keys(P).filter(k => isCity(k) && !(P[P[k].parent] && isCity(P[k].parent)));
+    const val = k => { const e = placeEntry(k); return A.by === "films" ? filmsTotal(e) : songsTotal(e); };
+    const list = roots.map(k => ({ id: k, v: val(k), lat: +P[k].lat, lon: +P[k].lon, with: [] })).filter(p => p.v > 0).sort((a, b) => b.v - a.v);
+    const out = [];
+    for (const p of list) {
+      const near = out.find(q => Math.hypot(q.lat - p.lat, q.lon - p.lon) < 1.3);
+      if (near) { near.v += p.v; near.with.push(p.id); } else out.push(p);
+    }
+    return out;
+  }
+  async function drawMap() {
+    const box = document.getElementById("at-map"); if (!box) return;
+    const topo = await geo();
+    const have = new Set(Object.keys(L().places).filter(k => L().places[k].kind === "country" && (filmsTotal(placeEntry(k)) || songsTotal(placeEntry(k)))));
+    const countries = topo ? topoPaths(topo) : [];
+    const ps = pins(), top = Math.max(1, ...ps.map(p => p.v));
+    const r = v => (3 + 22 * Math.sqrt(v / top)).toFixed(1);
+    const unit = A.by === "films" ? "films" : "canon songs";
+    const placed = [], label = p => {
+      const [x, y] = px(p.lon, p.lat), rr = +r(p.v), t = placeName(p.id) + (p.with.length ? " +" + p.with.length : "");
+      const b = [x + rr + 2, y - 9, x + rr + 8 + t.length * 7.2, y + 7];
+      if (placed.length >= 6 || placed.some(q => b[0] < q[2] && q[0] < b[2] && b[1] < q[3] && q[1] < b[3])) return "";
+      placed.push(b); return t;
+    };
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="group" aria-labelledby="at-map-t"><title id="at-map-t">World map, India's official view: ${ps.map(p => `${placeName(p.id)} ${fmt(p.v)} ${unit}`).join(", ")}</title>
+      ${countries.map(c => { const id = c.iso.toLowerCase(); return have.has(id)
+        ? `<a href="#atlas/place/${id}" aria-label="${esc(placeName(id))}"><path class="c on" d="${c.d}"><title>${esc(placeName(id))}</title></path></a>`
+        : `<path class="c" d="${c.d}"></path>`; }).join("")}
+      ${ps.map(p => { const [x, y] = px(p.lon, p.lat), rr = r(p.v), names = [p.id, ...p.with].map(placeName);
+        return `<a href="#atlas/place/${p.id}" class="pin" aria-label="${esc(names.join(", "))}: ${fmt(p.v)} ${unit}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr}"></circle>
+<title>${esc(names.join(", "))}: ${fmt(p.v)} ${unit}</title>${(t => t ? `<text x="${(x + +rr + 4).toFixed(1)}" y="${(y + 4).toFixed(1)}">${esc(t)}</text>` : "")(label(p))}</a>`; }).join("")}
+    </svg>${topo ? "" : `<p class="muted">The map shapes did not load.</p>`}`;
+  }
+
+  // ---------------------------------------------------------------- home
+  function homePage() {
+    const regs = Object.entries(A.d.registers);
+    const canons = Object.entries(A.d.canons).filter(([s]) => S.index.some(m => m.slug === s)).sort((a, b) => sum(b[1].songs) - sum(a[1].songs));
+    const pick = [], seen = new Set();
+    for (const t of ["share_rank", "raga_decade", "rise_fade", "cross_industry", "outlier", "word_wave"]) {
+      const o = A.d.observations.find(x => x.template === t && !seen.has(t)); if (o) { pick.push(o); seen.add(t); }
+    }
+    const eras = Object.entries(L().waves).filter(([, w]) => w.industry === "bollywood" && w.kind === "era").sort((a, b) => a[1].start - b[1].start);
+    const y0 = eras.length ? eras[0][1].start : 1913, y1 = new Date().getFullYear();
+    const toggle = (k, label) => `<button type="button" data-by="${k}" aria-pressed="${A.by === k}">${label}</button>`;
+    return `<section class="at-hero"><div class="at-wrap at-herogrid">
+      <div class="at-mapcol"><h1>Where the songs came from</h1>
+        <p class="lede">Every film song of two cinemas, placed on the map, sorted into genres and set against the waves of their industries. Pick a place to begin.</p>
+        <div class="at-toggle" role="group" aria-label="Size the pins by"><span class="mono">SIZE BY</span>${toggle("films", "Films")}${toggle("songs", "Canon songs")}</div>
+        <div id="at-map" class="at-map"><p class="muted">Drawing the map…</p></div></div>
+      <div class="at-regs"><span class="mono k">REGISTERS</span>
+        ${regs.map(([slug, r]) => `<a class="at-reg" href="#films" data-reg="${esc(slug)}"><b>${esc(regName(slug))}</b><span class="mono big">${fmt(sum(r.films))} films</span><span>${fmt(sum(r.songs))} songs · ${fmt(r.watch || 0)} free films to watch</span></a>`).join("")}
+        <div class="at-reg muted">Pakistani and Malayalam cinema: canons only for now, no register yet.</div></div>
+    </div></section>
+    <div class="at-wrap at-body">
+      <section class="at-grid4" aria-label="Ways in">
+        <a class="at-card at-way" href="#atlas/places"><span class="k mono">PLACES</span><b>${esc(pins().slice(0, 3).map(p => placeName(p.id)).join(", "))}</b><span>Country, then city where the register knows it.</span></a>
+        <a class="at-card at-way" href="#atlas/genres"><span class="k mono">GENRES</span><b>Ghazal, qawwali, dance numbers</b><span>Music genres, film genres and themes, as a tree.</span></a>
+        <a class="at-card at-way" href="#atlas/waves"><span class="k mono">WAVES</span><b>Silent era to streaming</b><span>Sourced eras and movements on one timeline.</span></a>
+        <a class="at-card at-way" href="#atlas/more"><span class="k mono">MORE</span><b>Decades and more</b><span>Other ways to slice the atlas.</span></a>
+      </section>
+      <section class="at-sec" aria-labelledby="at-canons"><div class="at-head"><h2 id="at-canons">Maestros</h2><span class="muted">${canons.length} canons, ${fmt(canons.reduce((a, [, c]) => a + sum(c.songs), 0))} songs placed</span></div>
+        <div class="at-crate">${canons.map(([slug, c]) => `<a href="#atlas/maestro/${esc(slug)}">${disc(c.name, slug, c.portrait)}<b>${esc(c.name)}</b><span class="mono">${fmt(sum(c.songs))} songs</span></a>`).join("")}</div></section>
+      <section class="at-grid2" aria-label="Shelves">${A.d.shelves.map(s => `<a class="at-card at-shelf" href="#home"><span class="discs"><span class="disc" style="--h:38"></span><span class="disc" style="--h:250"></span></span><span><b>${esc(s.name)}</b><span>${fmt(s.members)} ${s.id === "one-hit-wonders" ? "singers remembered for one song" : "maestros the charts passed by"}</span></span></a>`).join("")}</section>
+      ${section("Noticed in the data", obsCards(pick, 3), "at-obs")}
+      <section class="at-sec" aria-labelledby="at-eras"><div class="at-head"><h2 id="at-eras">Bollywood eras</h2><a href="#atlas/waves">All waves</a></div>
+        <div class="at-strip">${eras.map(([id, w], i) => `<a href="#atlas/wave/${id}" class="e${i}" style="flex:${(w.end || y1) - w.start + 1}" title="${esc(w.name)}, ${w.start}${w.end ? "–" + w.end : " on"}">${esc(w.name)}</a>`).join("")}</div>
+        <div class="at-axis mono"><span>${y0}</span><span>${y1}</span></div></section>
+    </div>`;
+  }
+
+  // ---------------------------------------------------------------- places
+  function placesPage() {
+    const P = L().places;
+    const node = (id, depth) => {
+      const e = placeEntry(id), f = filmsTotal(e), s = songsTotal(e);
+      if (!f && !s && P[id].kind !== "world" && P[id].kind !== "region") return "";
+      const ks = kids(P, id).map(k => node(k, depth + 1)).filter(Boolean).join("");
+      return `<li><a href="#atlas/place/${id}" class="at-node"><span>${esc(P[id].name)}</span><span class="mono muted">${f ? fmt(f) + " films" : ""}${f && s ? " · " : ""}${s ? fmt(s) + " songs" : ""}</span></a>${ks ? `<ul>${ks}</ul>` : ""}</li>`;
+    };
+    return `<div class="at-wrap at-body"><h1 class="at-h1">Places</h1>
+      <p class="lede">Each film sits in the most exact place its sources give: a city where the register knows it, else the country. A place counts the places inside it. Canon songs outside film take the maestro's home.</p>
+      <div class="at-split"><ul class="at-tree">${kids(P, "world").map(k => node(k, 0)).join("")}</ul>
+      <div class="at-map small" id="at-map"></div></div></div>`;
+  }
+  function placePage(id) {
+    const P = L().places, p = P[id], e = placeEntry(id);
+    const f = filmsTotal(e), s = songsTotal(e), fs = sum(e.film_songs);
+    const children = kids(P, id).map(k => [k, filmsTotal(placeEntry(k)), songsTotal(placeEntry(k))]).filter(r => r[1] || r[2]).sort((a, b) => b[1] - a[1] || b[2] - a[2]);
+    const regs = Object.keys(e.films);
+    let ind = Object.entries(L().industries).filter(([, x]) => chain(P, id).includes(x.country));
+    if (regs.length && p.kind !== "country") ind = ind.filter(([, x]) => regs.includes(x.register));
+    const waves = Object.entries(L().waves).filter(([, w]) => ind.some(([k]) => k === w.industry)).sort((a, b) => a[1].start - b[1].start);
+    const lastCity = p.kind === "city" ? Object.values(e.films).flatMap(by => Object.keys(by)).filter(d => /^\d/.test(d)).sort().pop() : null;
+    const obs = obsFor("#atlas/place/" + id);
+    return `<section class="at-hero"><div class="at-wrap">${crumbs(P, id, "place")}
+      <div class="at-titlerow"><div><h1>${esc(p.name)}</h1><p class="lede">${esc(p.kind === "city" ? "City" : p.kind === "country" ? "Country" : p.kind === "state" ? "State or province" : p.kind === "region" ? "Region" : "Place")}${ind.length ? " · " + ind.map(([, x]) => esc(x.name)).join(", ") : ""}${p.wikidata ? ` · <a href="https://www.wikidata.org/wiki/${esc(p.wikidata)}">Wikidata</a>` : ""}</p></div>
+      <dl class="at-stats"><div><dt>FILMS</dt><dd>${fmt(f)}</dd></div><div><dt>FILM SONGS</dt><dd>${fmt(fs)}</dd></div><div><dt>CANON SONGS</dt><dd>${fmt(s)}</dd></div></dl></div></div></section>
+    <div class="at-wrap at-body">
+      ${lastCity && lastCity < "1990s" ? `<p class="at-note">The register gives a film's city only to the ${esc(lastCity)}. Later films are placed in the country.</p>` : ""}
+      <div class="at-split">
+        ${section("Films made here, by decade", f ? decadeChart(e.films, "Films made in " + p.name) : `<p class="muted">No register films are placed here.</p>`, "dec-h")}
+        <div>${children.length ? section("Inside " + p.name, bars(children.map(([k, n, m]) => [placeName(k), n || m, k]), { href: k => "#atlas/place/" + k }), "in-h") : ""}
+          ${waves.length ? section("Waves of its cinema", chips(waves.map(([k, w]) => ["#atlas/wave/" + k, `${w.name} ${w.start}${w.end ? "–" + w.end : "–"}`])), "wv-h") : ""}</div>
+      </div>
+      ${section("Voices", s ? bars(Object.entries(e.songs).map(([c, by]) => [canonName(c), sum(by), c]).sort((a, b) => b[1] - a[1]), { href: c => "#atlas/maestro/" + c, cls: "cols" }) : "", "voices-h")}
+      ${section("Noticed", obsCards(obs), "obs-h")}
+      ${f ? filmsBlock("place", id) : ""}
+    </div>`;
+  }
+
+  // ---------------------------------------------------------------- genres
+  function genreCount(id) { const e = A.d.entries.genre[id]; return e ? [filmsTotal(e), songsTotal(e)] : [0, 0]; }
+  function genresPage() {
+    const G = L().genres;
+    const node = id => {
+      const [f, s] = genreCount(id), ks = kids(G, id).map(node).filter(Boolean).join("");
+      if (!f && !s && !ks) return "";
+      return `<li><a href="#atlas/genre/${id}" class="at-node"><span>${esc(G[id].name)}</span><span class="mono muted">${f ? fmt(f) + " films" : ""}${f && s ? " · " : ""}${s ? fmt(s) + " songs" : ""}</span></a>${ks ? `<ul>${ks}</ul>` : ""}</li>`;
+    };
+    const roots = Object.keys(G).filter(k => !G[k].parent);
+    const named = { music: "Music", film: "Film genres", theme: "Themes" };
+    return `<div class="at-wrap at-body"><h1 class="at-h1">Genres</h1>
+      <p class="lede">Music genres come from each source's own labels, film genres from the registers (Hindi film genres run to the 1980s), themes from the song lists that name a mood.</p>
+      <div class="at-grid3 at-trees">${roots.map(r => `<div class="at-card"><h2>${esc(named[r] || G[r].name)}</h2><ul class="at-tree">${node(r) || `<li class="muted">Nothing tagged yet.</li>`}</ul></div>`).join("")}</div></div>`;
+  }
+  function genrePage(id) {
+    const G = L().genres, g = G[id], e = entry("genre", id);
+    const f = filmsTotal(e), s = songsTotal(e);
+    const ks = kids(G, id).filter(k => genreCount(k).some(Boolean));
+    const sibs = g.parent ? kids(G, g.parent).filter(k => k !== id && genreCount(k).some(Boolean)) : [];
+    const obs = obsFor("#atlas/genre/" + id);
+    const same = g.wikidata ? Object.keys(G).filter(k => k !== id && G[k].wikidata === g.wikidata && genreCount(k).some(Boolean)) : [];
+    return `<section class="at-hero"><div class="at-wrap">${crumbs(G, id, "genre")}
+      <div class="at-titlerow"><div><h1>${esc(g.name)}</h1><p class="lede">${esc({ music: "Music genre", film: "Film genre", theme: "Theme" }[g.kind] || "Genre")}${g.wikidata ? ` · <a href="https://www.wikidata.org/wiki/${esc(g.wikidata)}">Wikidata ${esc(g.wikidata)}</a>` : ""}</p></div>
+      <dl class="at-stats">${f ? `<div><dt>FILMS</dt><dd>${fmt(f)}</dd></div>` : ""}<div><dt>CANON SONGS</dt><dd>${fmt(s)}</dd></div></dl></div></div></section>
+    <div class="at-wrap at-body">
+      ${same.length ? section("The same form elsewhere", chips(same.map(k => ["#atlas/genre/" + k, `${G[k].name} (${chain(G, k).slice(-2, -1).map(x => G[x].name).join("")})`])), "same-h") : ""}
+      ${ks.length ? section("Kinds of " + g.name.toLowerCase(), chips(ks.map(k => ["#atlas/genre/" + k, G[k].name])), "k-h") : ""}
+      ${sibs.length ? section("Beside it", chips(sibs.map(k => ["#atlas/genre/" + k, G[k].name])), "s-h") : ""}
+      ${s ? section("Who sang it, by decade", canonTable(e.songs), "who-h") : ""}
+      ${f ? section("Films, by decade", decadeChart(e.films, g.name + " films"), "fd-h") : ""}
+      ${section("Noticed", obsCards(obs), "obs-h")}
+      ${f ? filmsBlock("genre", id) : ""}
+    </div>`;
+  }
+
+  // ---------------------------------------------------------------- waves
+  function wavesPage() {
+    const Wv = L().waves, y1 = new Date().getFullYear(), Y0 = 1910, Y1 = Math.ceil((y1 + 4) / 10) * 10;
+    const pos = y => (100 * (y - Y0) / (Y1 - Y0)).toFixed(2);
+    const lanesFor = ind => {
+      const ws = Object.entries(Wv).filter(([, w]) => w.industry === ind).sort((a, b) => a[1].start - b[1].start);
+      const lanes = [{ kind: "ERAS", list: ws.filter(([, w]) => w.kind === "era") }], mv = ws.filter(([, w]) => w.kind !== "era");
+      const rows = [];
+      for (const it of mv) { const row = rows.find(r => r[r.length - 1][1].end && r[r.length - 1][1].end < it[1].start); if (row) row.push(it); else rows.push([it]); }
+      rows.forEach((r, i) => lanes.push({ kind: i ? "" : "MOVEMENTS", list: r }));
+      return lanes;
+    };
+    const sel = A.wave && Wv[A.wave] ? A.wave : "bw-golden-age";
+    const inds = [["bollywood", "Bollywood (Hindi film)"], ["hollywood", "Hollywood (American film)"]].filter(([k]) => A.ind === "both" || A.ind === k);
+    const w = Wv[sel], e = entry("wave", sel);
+    const top = Object.entries(e.songs).map(([c, by]) => [canonName(c), sum(by), c]).sort((a, b) => b[1] - a[1]).slice(0, 5);
+    const flt = (k, label) => `<button type="button" data-ind="${k}" aria-pressed="${A.ind === k}">${label}</button>`;
+    return `<div class="at-wrap at-body"><div class="at-titlerow"><div><h1 class="at-h1">Waves</h1>
+      <p class="lede">Eras and movements of two film industries, each from a cited source. Eras follow one another; movements overlap them. Pick a wave.</p></div>
+      <div class="at-toggle light" role="group" aria-label="Industry">${flt("both", "Both")}${flt("bollywood", "Bollywood")}${flt("hollywood", "Hollywood")}</div></div>
+      <section class="at-card at-timeline" aria-label="Timeline"><div class="inner">
+        ${inds.map(([ind, name]) => `<h2>${esc(name)}</h2>${lanesFor(ind).map((lane, li) => `<div class="lane"><span class="mono k">${lane.kind}</span><div class="track">
+          ${lane.list.map(([id, x], i) => `<button type="button" data-wave="${id}" aria-pressed="${id === sel}" class="${li ? "mv" : "era e" + (i % 6)}${ind === "hollywood" ? " hw" : ""}" style="left:${pos(x.start)}%;width:calc(${(pos((x.end || y1) + 1) - pos(x.start)).toFixed(2)}% - 2px)" title="${esc(x.name)}, ${x.start}${x.end ? "–" + x.end : " on"}">${esc(x.name)}</button>`).join("")}</div></div>`).join("")}`).join("")}
+        <div class="lane"><span></span><div class="axis mono">${[0, 1, 2, 3, 4, 5, 6].map(i => `<span>${Y0 + i * (Y1 - Y0) / 6}</span>`).join("")}</div></div>
+      </div></section>
+      <section class="at-card at-wavecard" aria-live="polite">
+        <div><span class="k mono">${esc((w.industry === "bollywood" ? "Bollywood " : "Hollywood ") + w.kind)}</span><h2>${esc(w.name)}</h2>
+          <p class="mono muted">${w.start} to ${w.end || "today"}</p><p>${esc(w.definition || "")}</p><a class="at-btn" href="#atlas/wave/${sel}">Open this wave</a></div>
+        <dl class="at-stats light"><div><dt>FILMS</dt><dd>${fmt(filmsTotal(e))}</dd></div><div><dt>FILM SONGS</dt><dd>${fmt(sum(e.film_songs))}</dd></div></dl>
+        <div><span class="k mono">MOST HEARD CANONS</span>${top.length ? bars(top, { href: c => "#atlas/maestro/" + c }) : `<p class="muted">No canon songs yet.</p>`}</div>
+      </section>
+      ${section("Noticed", obsCards(obsFor("#atlas/waves")), "obs-h")}</div>`;
+  }
+  function wavePage(id) {
+    const w = L().waves[id], e = entry("wave", id), host = s => { try { return new URL(s).hostname.replace(/^www\./, ""); } catch { return s; } };
+    const ind = L().industries[w.industry] || {};
+    return `<section class="at-hero"><div class="at-wrap"><nav class="at-crumbs mono" aria-label="Breadcrumb"><a href="#atlas/waves">Waves</a><span aria-hidden="true">/</span><span>${esc(ind.name || w.industry)}</span></nav>
+      <div class="at-titlerow"><div><h1>${esc(w.name)}</h1><p class="lede">${esc(cap2(w.kind))} of ${esc(ind.name || w.industry)}, ${w.start} to ${w.end || "today"}</p></div>
+      <dl class="at-stats"><div><dt>FILMS</dt><dd>${fmt(filmsTotal(e))}</dd></div><div><dt>FILM SONGS</dt><dd>${fmt(sum(e.film_songs))}</dd></div><div><dt>CANON SONGS</dt><dd>${fmt(songsTotal(e))}</dd></div></dl></div></div></section>
+    <div class="at-wrap at-body">
+      <section class="at-sec"><p class="at-def">${esc(w.definition || "")}</p>${(w.sources || []).length ? `<p class="muted small">Sources: ${w.sources.map(s => `<a href="${esc(s)}">${esc(host(s))}</a>`).join(" · ")}</p>` : ""}</section>
+      ${filmsTotal(e) ? section("Films, by decade", decadeChart(e.films, w.name + " films"), "fd-h") : ""}
+      ${songsTotal(e) ? section("Voices of the wave", canonTable(e.songs), "who-h") : ""}
+      ${filmsTotal(e) ? filmsBlock("wave", id) : ""}
+    </div>`;
+  }
+  const cap2 = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+
+  // ---------------------------------------------------------------- more and decades
+  // decades with a register film or a canon song: the decade pages that exist
+  function knownDecades() {
+    const ds = new Set(), add = by => { for (const d of Object.keys(by || {})) if (/^\d{4}s$/.test(d)) ds.add(d); };
+    for (const r of Object.values(A.d.registers)) add(r.films);
+    for (const c of Object.values(A.d.canons)) add(c.songs);
+    return [...ds].sort();
+  }
+  function morePage() {
+    const list = knownDecades().filter(d => Object.values(A.d.registers).some(r => r.films[d]));
+    const tot = d => Object.values(A.d.registers).reduce((a, r) => a + (r.films[d] || 0), 0);
+    return `<div class="at-wrap at-body"><h1 class="at-h1">More ways in</h1>
+      ${section("Decades", `<div class="at-decades">${list.map(d => `<a class="at-card" href="#atlas/decade/${d}"><b>${d}</b><span class="mono muted">${fmt(tot(d))} films</span></a>`).join("")}</div>`, "d-h")}
+      ${section("Lenses", `<div class="at-grid3">
+        <a class="at-card at-way" href="#films"><span class="k mono">FILMS</span><b>Film registers</b><span>Every Hindi and American film with its songs.</span></a>
+        <a class="at-card at-way" href="#atlas/maestros"><span class="k mono">MAESTROS</span><b>All maestros</b><span>The crate of every canon, with ragas, words and gems inside.</span></a>
+        <a class="at-card at-way" href="#atlas/lens/borrowed-tunes"><span class="k mono">LENS · HINDI FILM</span><b>Borrowed tunes</b><span>Songs reported as taken from an earlier tune, from where and when.</span></a>
+        <a class="at-card at-way" href="#atlas/lens/ragas"><span class="k mono">LENS · HINDI FILM</span><b>Ragas by decade</b><span>Which ragas each decade's film songs were set in.</span></a>
+        <a class="at-card at-way" href="#atlas/lens/teams"><span class="k mono">LENS · FILMS</span><b>Teams</b><span>Composers and lyricists who worked together most, film by film.</span></a>
+        <a class="at-card at-way" href="#atlas/lens/studios"><span class="k mono">LENS · FILMS</span><b>Studios and banners</b><span>The banners that made the most films, by decade.</span></a>
+        <a class="at-card at-way" href="#atlas/lens/languages"><span class="k mono">LENS · SONGS</span><b>Languages</b><span>The languages each canon sang in.</span></a></div>`, "l-h")}</div>`;
+  }
+  function decadePage(d) {
+    const regs = Object.entries(A.d.registers).filter(([, r]) => r.films[d]);
+    const top = (kind, n = 10) => Object.entries(A.d.entries[kind]).map(([k, e]) => [k, Object.values(e.films || {}).reduce((a, by) => a + (by[d] || 0), 0), Object.values(e.songs || {}).reduce((a, by) => a + (by[d] || 0), 0)])
+      .filter(r => r[1] || r[2]).sort((a, b) => b[1] - a[1] || b[2] - a[2]).slice(0, n);
+    const P = L().places, inD = by => Object.values(by || {}).reduce((a, x) => a + (x[d] || 0), 0);
+    const placeBars = test => { const rows = Object.keys(P).filter(test).map(k => { const e = placeEntry(k); return [placeName(k), inD(e.films) || inD(e.songs), k]; }).filter(r => r[1]).sort((a, b) => b[1] - a[1]).slice(0, 8);
+      return rows.length ? bars(rows, { href: k => "#atlas/place/" + k }) : `<p class="muted">No places known for this decade.</p>`; };
+    const canons = Object.entries(A.d.canons).map(([s, c]) => [c.name, (c.songs || {})[d] || 0, s]).filter(r => r[1]).sort((a, b) => b[1] - a[1]).slice(0, 10);
+    const y = DEC(d), waves = Object.entries(L().waves).filter(([, w]) => w.start <= y + 9 && (w.end || 9999) >= y).sort((a, b) => a[1].start - b[1].start);
+    const prev = (y - 10) + "s", next = (y + 10) + "s", known = knownDecades();
+    return `<section class="at-hero"><div class="at-wrap"><nav class="at-crumbs mono" aria-label="Breadcrumb"><a href="#atlas/more">More</a><span aria-hidden="true">/</span><span>Decades</span></nav>
+      <div class="at-titlerow"><div><h1>The ${esc(d)}</h1><p class="lede">${[known.includes(prev) ? `<a href="#atlas/decade/${prev}">← ${prev}</a>` : "", known.includes(next) ? `<a href="#atlas/decade/${next}">${next} →</a>` : ""].filter(Boolean).join(" · ")}</p></div>
+      <dl class="at-stats">${regs.map(([s, r]) => `<div><dt>${esc(r.name.toUpperCase())} FILMS</dt><dd>${fmt(r.films[d])}</dd></div>`).join("")}</dl></div></div></section>
+    <div class="at-wrap at-body">
+      ${waves.length ? section("Waves", chips(waves.map(([k, w]) => ["#atlas/wave/" + k, `${w.name} ${w.start}–${w.end || ""}`])), "w-h") : ""}
+      <div class="at-split">${section("Countries", placeBars(k => P[k].kind === "country"), "c-h")}
+        ${section("Cities", placeBars(k => P[k].kind === "city" && (P[P[k].parent] || {}).kind !== "city"), "ci-h")}</div>
+      ${section("Films in pictures", `<div id="at-dwall" data-dec="${esc(d)}"><button type="button" class="at-btn" data-load-wall>Show the films in pictures</button></div>`, "fp-h")}
+      <div class="at-split">${section("Voices", canons.length ? bars(canons, { href: c => "#atlas/maestro/" + c }) : `<p class="muted">No canon songs.</p>`, "v-h")}
+        ${section("Genres", bars(top("genre", 10).map(([k, f, s]) => [genreName(k) + (f ? " (films)" : " (songs)"), f || s, k]), { href: k => "#atlas/genre/" + k }), "g-h")}</div>
+    </div>`;
+  }
+
+  // ---------------------------------------------------------------- image walls
+  // Pictures are Commons' own scaled copies (Wikidata's image or poster, licence checked); credits.html names each.
+  function tile(href, name, sub, src, credit, cls = "") {
+    return `<a class="at-tile${cls}" href="${esc(href)}"${credit ? ` title="${esc(credit)}"` : ""}><span class="ph" aria-hidden="true">${esc(initials(name))}${okImg(src) ? `<img src="${esc(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}</span><b>${esc(name)}</b>${sub ? `<span class="mono">${esc(sub)}</span>` : ""}</a>`;
+  }
+  const filmTile = (reg, d, f) => tile(`#atlas/film/${reg}/${d}/${f.id}`, f.t, [f.y, f.n ? plural(f.n, "song") : ""].filter(Boolean).join(" · "), f.img && f.img.thumb, f.img && f.img.credit);
+  const creditNote = anchor => `<p class="small muted">Pictures from Wikimedia Commons, each under a free licence; authors and licences are on the <a href="credits.html${anchor ? "#" + anchor : ""}">image credits</a> page.</p>`;
+  function maestrosPage() {
+    const all = Object.entries(A.d.canons).filter(([s]) => S.index.some(m => m.slug === s));
+    const groups = {}; for (const [s, c] of all) (groups[c.industry || "other"] ??= []).push([s, c]);
+    const order = Object.entries(groups).sort((a, b) => b[1].length - a[1].length);
+    const portraits = all.filter(([, c]) => okImg(c.portrait)).length;
+    return `<section class="at-hero"><div class="at-wrap"><div class="at-titlerow"><div><h1>Maestros</h1>
+      <p class="lede">Every maestro whose canon is built, by the cinema they sang, composed or wrote for. Pick a face to see where their songs came from.</p></div>
+      <dl class="at-stats"><div><dt>CANONS</dt><dd>${fmt(all.length)}</dd></div><div><dt>WITH A PORTRAIT</dt><dd>${fmt(portraits)}</dd></div></dl></div></div></section>
+    <div class="at-wrap at-body">
+      ${order.map(([ind, list]) => section(`${(L().industries[ind] || {}).name || "Other"} · ${list.length}`,
+        `<div class="at-wall at-faces">${list.sort((a, b) => sum(b[1].songs) - sum(a[1].songs)).map(([s, c]) => tile("#atlas/maestro/" + s, c.name, fmt(sum(c.songs)) + " songs", c.portrait, "")).join("")}</div>`, "mi-" + ind)).join("")}
+      <p class="small muted">Portraits from Wikimedia Commons; authors and licences are on the <a href="credits.html#maestros">image credits</a> page. <a href="#home">The full catalogue</a> also lists maestros whose canons are not built yet.</p>
+    </div>`;
+  }
+  async function loadWall(box) {
+    const d = box.dataset.dec, regs = Object.entries(A.d.registers).filter(([, r]) => r.films[d]).map(([s]) => s);
+    box.innerHTML = `<p class="muted">Loading the films of the ${esc(d)}…</p>`;
+    const films = [];
+    for (const reg of regs) { try { for (const f of (await shard(`canon/atlas/films/${reg}-${d}.json`)).films || []) if (f.img && okImg(f.img.thumb)) films.push([reg, f]); } catch { /* a missing shard shows nothing */ } }
+    films.sort((a, b) => (b[1].n || 0) - (a[1].n || 0) || (a[1].y || 0) - (b[1].y || 0) || String(a[1].t).localeCompare(b[1].t));
+    const draw = n => {
+      box.innerHTML = films.length ? `<p class="small muted">${fmt(films.length)} films of the ${esc(d)} have a free picture; those with the most songs first.</p>
+        <div class="at-wall">${films.slice(0, n).map(([reg, f]) => filmTile(reg, d, f)).join("")}</div>
+        ${films.length > n ? `<button type="button" class="at-btn ghost" data-more-wall>Show all ${fmt(films.length)}</button>` : ""}${creditNote()}` : `<p class="muted">No film of the ${esc(d)} has a free picture yet.</p>`;
+      const more = box.querySelector("[data-more-wall]"); if (more) more.onclick = () => { draw(films.length); box.querySelectorAll(".at-tile")[n]?.focus(); };
+    };
+    draw(48);
+  }
+
+  // ---------------------------------------------------------------- films lists (shards, loaded on demand)
+  async function loadFilms(box) {
+    const kind = box.dataset.kind, id = box.dataset.id;
+    const want = kind === "place" ? new Set(subtree(L().places, id)) : new Set([id]);
+    const key = { place: "p", genre: "g", wave: "w" }[kind];
+    const e = entry(kind, id);
+    const files = [];
+    for (const [reg, by] of Object.entries(e.films || {})) for (const d of Object.keys(by)) files.push([reg, d, `canon/atlas/films/${reg}-${d}.json`]);
+    box.innerHTML = `<p class="muted">Loading ${files.length} decade${files.length === 1 ? "" : "s"} of films…</p>`;
+    const groups = [];
+    for (const [reg, d, file] of files.sort((a, b) => a[1].localeCompare(b[1]))) {
+      let sh; try { sh = await shard(file); } catch { continue; }
+      const films = (sh.films || []).filter(f => (f[key] || []).some(x => want.has(x)));
+      if (films.length) groups.push([reg, d, films]);
+    }
+    box._groups = groups;
+    drawFilms(box);
+  }
+  function drawFilms(box) {
+    const groups = box._groups || [], wall = A.filmView === "wall";
+    const pics = groups.reduce((a, [, , fs]) => a + fs.filter(f => f.img && okImg(f.img.thumb)).length, 0);
+    const toggle = groups.length ? `<div class="at-toggle light" role="group" aria-label="Show the films as"><button type="button" data-fview="list" aria-pressed="${!wall}">List</button><button type="button" data-fview="wall" aria-pressed="${wall}">Pictures (${fmt(pics)})</button></div>` : "";
+    const open = [...box.querySelectorAll("details.at-dec")].map(x => x.open);
+    box.innerHTML = toggle + groups.map(([reg, d, films], gi) => `<details class="at-dec"${(open.length ? open[gi] : groups.length < 3) ? " open" : ""}><summary><b>${esc(d)}</b> <span class="muted">${esc(regName(reg))} · ${fmt(films.length)} films</span></summary>
+      ${wall ? (() => { const w = films.filter(f => f.img && okImg(f.img.thumb)).sort((a, b) => (a.y || 0) - (b.y || 0) || String(a.t).localeCompare(b.t));
+        return w.length ? `<div class="at-wall">${w.map(f => filmTile(reg, d, f)).join("")}</div>${w.length < films.length ? `<p class="small muted">${fmt(films.length - w.length)} more without a free picture: switch to the list.</p>` : ""}` : `<p class="small muted">None of these films has a free picture.</p>`; })() : `<ul class="at-films">${films.sort((a, b) => (a.y || 0) - (b.y || 0) || String(a.t).localeCompare(b.t)).map(f => `<li><a class="t" href="#atlas/film/${esc(reg)}/${esc(d)}/${f.id}">${esc(f.t)}</a><span class="mono muted">${f.y || ""}${f.n ? " · " + plural(f.n, "song") : ""}</span>
+        ${f.watch ? `<button type="button" class="at-badge" data-dock="${esc(JSON.stringify({ t: f.t + (f.y ? ` (${f.y})` : ""), e: f.watch.embed, h: `#atlas/film/${reg}/${d}/${f.id}` }))}" title="${esc(f.watch.basis || "")}">▶ Watch free</button>` : ""}${f.q ? `<a class="muted small" href="https://www.wikidata.org/wiki/${esc(f.q)}">Wikidata</a>` : ""}</li>`).join("")}</ul>`}</details>`).join("") + (wall && pics ? creditNote() : "") || `<p class="muted">No films found.</p>`;
+    box.querySelectorAll("[data-fview]").forEach(b => b.onclick = () => { A.filmView = b.dataset.fview; lsSet("atlasFilmView", A.filmView); drawFilms(box); box.querySelector(`[data-fview="${A.filmView}"]`)?.focus(); });
+  }
+
+  // ---------------------------------------------------------------- film page (#atlas/film/<register>/<decade>/<id>)
+  async function songsOf(file, id) {
+    A.songIdx ??= {};
+    if (!A.songIdx[file]) A.songIdx[file] = shard(file).then(d => { const by = new Map(); for (const x of d.songs || []) { if (!by.has(x.f)) by.set(x.f, []); by.get(x.f).push(x); } return by; });
+    return (await A.songIdx[file]).get(id) || [];
+  }
+  const names = xs => (xs || []).filter(Boolean).map(n => n === "Others" ? "others" : n).map(esc).join(", ");
+  const same = (a, b) => a && b && a.length === b.length && a.every((x, i) => x === b[i]);
+  const ytSearch = q => `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
+  async function filmPage(reg, d, id) {
+    let sh = await shard(`canon/atlas/films/${reg}-${d}.json`).catch(() => ({ films: [] }));
+    let f = (sh.films || []).find(x => x.id === id);
+    if (!f && /^\d{4}s$/.test(d)) for (const alt of [DEC(d) - 10 + "s", DEC(d) + 10 + "s"]) {
+      const s2 = await shard(`canon/atlas/films/${reg}-${alt}.json`).catch(() => null);
+      const g = s2 && (s2.films || []).find(x => x.id === id);
+      if (g) { sh = s2; f = g; d = alt; break; }
+    }
+    const ab = await shard(`canon/atlas/films/${reg}-${d}-about.json`).catch(() => ({ films: [] }));
+    if (!f) return `<div class="at-wrap at-body"><h1 class="at-h1">Film not found</h1><p class="muted">The register has no film ${esc(id)} in the ${esc(d)}.</p></div>`;
+    const a = (ab.films || []).find(x => x.id === id) || {};
+    const file = a.sf && (ab.song_files || {})[a.sf];
+    let songs = [];
+    if (file) try { songs = await songsOf(file, id); } catch { songs = []; }
+    A.film = { reg, d, f, a, songs };
+    const ind = Object.values(L().industries).find(x => x.register === reg);
+    const nNew = f.n || 0, nAll = songs.filter(x => x.on !== "soundtrack").length, reused = songs.filter(x => x.u).length;
+    const tagChips = [...(f.p || []).map(k => ["#atlas/place/" + k, placeName(k)]), ...(f.g || []).map(k => ["#atlas/genre/" + k, genreName(k)]),
+      ...(f.w || []).map(k => ["#atlas/wave/" + k, (L().waves[k] || {}).name || k])];
+    const dl = [["Director", a.d], ["Music", a.m], ["Lyrics", a.l], ["Writer", a.wr], ["Cast", a.c], ["Banner", a.b], ["Remade as", a.r]]
+      .filter(([, v]) => v && v.length).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${names(v)}</dd></div>`).join("");
+    const img = f.img && /^https:\/\/upload\.wikimedia\.org\//.test(f.img.thumb) ? f.img : null;
+    const watch = f.watch && /^https:\/\/(commons\.wikimedia\.org|archive\.org)\//.test(f.watch.embed || "") ? f.watch : null;
+    const near = (sh.films || []).filter(x => x.id !== id && x.y === f.y && (x.p || []).some(k => (f.p || []).includes(k))).sort((x, y) => (y.n || 0) - (x.n || 0));
+    const src = [];
+    if (f.q) src.push(`<a href="https://www.wikidata.org/wiki/${esc(f.q)}">Wikidata</a>`);
+    if (a.wp) src.push(`<a href="https://en.wikipedia.org/wiki/${encodeURIComponent(a.wp.replace(/ /g, "_"))}">Wikipedia</a>`);
+    if (a.hf) src.push(`<a href="https://hamraaz.org/filmssite/public/film.php?id=${encodeURIComponent(a.hf)}">HFGK film ${esc(a.hf)}</a>`);
+    const reg_t = songs.length ? (songs[0].src === "hfgk_online" ? "HFGK" : "Wikipedia") : "";
+    const row = x => {
+      const tid = typeof tagDocId === "function" ? tagDocId(reg, x.id) : null, on = tid && TAGS.map.has(tid);
+      const notes = [x.k && x.k !== "solo" ? x.k + (x.ch && x.k !== "chorus" ? " + chorus" : "") : x.ch ? "with chorus" : "", ...(x.r || []).map(r => "raga " + r), x.v || "", x.on === "soundtrack" ? "on the soundtrack album" : ""].filter(Boolean);
+      const reuse = x.u ? `<div class="small"><b>${x.u.kind === "reused" ? "Reused" : "Recreated"}</b>${x.u.title ? ` from ${esc(x.u.title)}${x.u.year ? ` (${x.u.year})` : ""}` : ""}: not a new song</div>` : "";
+      return `<tr class="${x.u ? "at-reused" : ""}"><td class="mono muted">${x.n || ""}</td>
+        <th scope="row">${esc(x.t)}${notes.length ? `<div class="small muted">${esc(notes.join(" · "))}</div>` : ""}${reuse}</th>
+        <td>${x.s && x.s.length ? names(x.s) : `<span class="muted">not listed</span>`}</td>
+        <td>${x.l && x.l.length && !same(x.l, a.l) ? names(x.l) : `<span class="muted">${a.l ? "as the film" : ""}</span>`}${x.m && x.m.length && !same(x.m, a.m) ? `<div class="small">music ${names(x.m)}</div>` : ""}</td>
+        <td>${names(x.sc)}</td>
+        <td><div class="at-acts">${x.id != null && tid ? `<button type="button" class="at-gem${on ? " on" : ""}" data-gem="${x.id}" aria-pressed="${!!on}" title="Tag this song as a gem">${on ? "★" : "☆"}</button>` : ""}<a href="${esc(ytSearch(`${x.t} ${f.t} ${f.y || ""}`))}" target="_blank" rel="noopener noreferrer" title="A YouTube search, not a known video">Search</a></div></td></tr>`;
+    };
+    return `<section class="at-hero"><div class="at-wrap"><nav class="at-crumbs mono" aria-label="Breadcrumb">${/^\d{4}s$/.test(d) ? `<a href="#atlas/decade/${esc(d)}">${esc(d)}</a>` : `<span>Undated</span>`}<span aria-hidden="true">/</span><span>${esc(regName(reg))}</span></nav>
+      <div class="at-filmhead">${img ? `<figure class="at-poster"><img src="${esc(img.thumb)}" alt="${esc(img.role === "poster" ? "Poster of " + f.t : "Still from " + f.t)}" referrerpolicy="no-referrer"><figcaption><a href="${esc(img.page)}">${esc(img.credit)}</a></figcaption></figure>` : ""}
+        <div class="at-filminfo"><span class="k mono">${esc((ind ? ind.name : regName(reg)).toUpperCase())}${f.y ? " · " + f.y : ""}${nNew ? " · " + plural(nNew, "song").toUpperCase() : ""}</span>
+          <h1>${esc(f.t)}</h1>${a.h || (a.a && a.a.length) ? `<p class="lede">${[a.h ? esc(a.h) : "", a.a && a.a.length ? "also " + names(a.a) : ""].filter(Boolean).join(" · ")}</p>` : ""}
+          ${chips(tagChips)}
+          ${dl ? `<dl class="at-credits">${dl}</dl>` : ""}</div></div></div></section>
+    <div class="at-wrap at-body">
+      ${watch ? `<section class="at-sec at-watch" aria-labelledby="w-h"><h2 id="w-h">Watch the film</h2><div class="at-player" id="at-player"><button type="button" class="at-btn" data-play="${esc(watch.embed)}">▶ Play on the page</button></div>
+        <p><button type="button" class="at-btn ghost" data-queue="${esc(JSON.stringify({ t: f.t + (f.y ? ` (${f.y})` : ""), e: watch.embed, h: location.hash }))}">＋ Add to the queue</button></p>
+        <p class="small muted">${esc(watch.kind === "commons_video" ? "A Wikimedia Commons video" : "An Internet Archive film")}: ${esc(watch.basis)}. It plays from ${watch.kind === "commons_video" ? "Commons" : "archive.org"}; nothing is copied.</p></section>` : ""}
+      ${section("Songs", songs.length ? `<p class="small muted">${plural(nAll, "song")} from ${reg_t}${reused ? `, ${reused} reused from earlier films and not counted as new` : ""}. Tag any song as a gem with ☆.</p>
+        <div class="at-tablebox" tabindex="0" role="region" aria-label="Table (scrolls sideways on narrow screens)"><table class="at-table at-songs"><thead><tr><th scope="col">#</th><th scope="col">Song</th><th scope="col">Singers</th><th scope="col">Lyrics</th><th scope="col">On screen</th><th scope="col"><span class="sr">Actions</span></th></tr></thead>
+        <tbody>${songs.map(row).join("")}</tbody></table></div>` : `<p class="muted">${nNew ? `${plural(nNew, "song")}, not listed one by one yet.` : "No song list yet."}</p>`, "s-h")}
+      <div class="at-split">
+        ${near.length ? section(`Also from ${f.y}, ${placeName((f.p || [])[0])}`, `<ul class="at-films">${near.slice(0, 12).map(x => `<li><a class="t" href="#atlas/film/${esc(reg)}/${esc(d)}/${x.id}">${esc(x.t)}</a><span class="mono muted">${x.n ? plural(x.n, "song") : ""}</span></li>`).join("")}</ul>${near.length > 12 ? `<p class="small muted">and ${near.length - 12} more</p>` : ""}`, "n-h") : ""}
+        ${section("Sources", `<p>${src.join(" · ") || "The register"}</p><p class="small muted">Song titles as the source lists them. Lyrics are never shown.</p>`, "src-h")}
+      </div>
+    </div>`;
+  }
+  function wireFilm(main) {
+    main.querySelectorAll("[data-play]").forEach(b => b.onclick = () => {
+      const box = document.getElementById("at-player");
+      box.classList.add("on");
+      box.innerHTML = `<iframe src="${esc(b.dataset.play)}" title="The film" allow="fullscreen; autoplay" allowfullscreen loading="lazy"></iframe>`;
+    });
+    main.querySelectorAll("[data-gem]").forEach(b => b.onclick = () => {
+      const F = A.film; if (!F) return;
+      const x = F.songs.find(y => String(y.id) === b.dataset.gem); if (!x) return;
+      const id = tagDocId(F.reg, x.id), on = !TAGS.map.has(id);
+      writeTag(id, on ? { maestro: F.reg, unit: x.id, title: x.t, year: F.f.y || null, container: F.f.t, film: F.f.id, singers: (x.s || []).slice(0, 12), tagged_at: new Date().toISOString() } : null);
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); b.textContent = on ? "★" : "☆";
+    });
+  }
+
+  // ---------------------------------------------------------------- maestro page (#atlas/maestro/<slug>)
+  function maestroPage(slug) {
+    const c = A.d.canons[slug];
+    const pick = kind => Object.entries(A.d.entries[kind]).map(([k, e]) => [k, sum((e.songs || {})[slug])]).filter(r => r[1]);
+    const P = L().places;
+    // a song is tagged with its most exact place: roll each up to its city (or the place itself)
+    const city = {}; for (const [k, n] of pick("place")) { const ch = chain(P, k), top = ch.find(x => P[x].kind === "city") || k; city[top] = (city[top] || 0) + n; }
+    const genres = pick("genre").sort((a, b) => b[1] - a[1]);
+    const waves = pick("wave").sort((a, b) => (L().waves[a[0]].start || 0) - (L().waves[b[0]].start || 0));
+    const byDec = c.songs || {};
+    const lenses = [["overview", "Overview", "Career, signature songs, gems and milestones"], ["browse", "Songs", "Every song, searchable"], ["ragas", "Ragas", "The day strip of ragas"],
+      ["gems", "Gems & hits", "What became popular, and the rare gems"], ["map", "Map", "Popularity against gemness"], ["insights", "Collaborators", "Who they worked with most"],
+      ["words", "Words", "Lyric words that rose and faded (counts only)"], ["coverage", "Coverage", "How complete the canon is"]];
+    const obs = (A.d.observations || []).filter(o => String(o.view || "").startsWith("#" + slug + "/") || (o.evidence && (o.evidence.canon === slug || (o.evidence.canons || []).includes?.(slug))));
+    const total = sum(byDec);
+    return `<section class="at-hero"><div class="at-wrap"><nav class="at-crumbs mono" aria-label="Breadcrumb"><a href="#atlas/maestros">Maestros</a><span aria-hidden="true">/</span><span aria-current="page">${esc(c.name)}</span></nav>
+      <div class="at-titlerow"><div class="at-mhead">${disc(c.name, slug, c.portrait)}<div><h1>${esc(c.name)}</h1><p class="lede">${esc([c.industry ? ((L().industries[c.industry] || {}).name || "") : "", c.home && c.home.place ? placeName(c.home.place) : "", ...((c.home && c.home.genres) || []).map(genreName)].filter(Boolean).join(" · "))}</p></div></div>
+      <dl class="at-stats"><div><dt>SONGS PLACED</dt><dd>${fmt(total)}</dd></div>${c.film != null ? `<div><dt>FILM SONGS</dt><dd>${fmt(c.film)}</dd></div>` : ""}${c.coverage ? `<div><dt>IN A FREE FILM</dt><dd>${fmt(c.coverage.in_watchable_film || 0)}</dd></div>` : ""}</dl></div></div></section>
+    <div class="at-wrap at-body">
+      ${section("Lenses", `<div class="at-grid4">${lenses.map(([v, n, t]) => `<a class="at-card" href="#${esc(slug)}/${v}"><span class="k mono">${esc(n)}</span><p class="small">${esc(t)}</p></a>`).join("")}</div>`, "l-h")}
+      <div class="at-split">
+        ${section("Songs, by decade", decadeChart({ [slug]: byDec }, c.name + " songs"), "d-h")}
+        ${section("Where the songs come from", bars(Object.entries(city).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([k, n]) => [placeName(k), n, k]), { href: k => "#atlas/place/" + k }), "p-h")}
+      </div>
+      <div class="at-split">
+        ${section("Genres", bars(genres.slice(0, 12).map(([k, n]) => [genreName(k), n, k]), { href: k => "#atlas/genre/" + k }), "g-h")}
+        ${section("Waves", waves.length ? chips(waves.map(([k, n]) => ["#atlas/wave/" + k, `${L().waves[k].name} · ${fmt(n)}`])) : `<p class="muted">Album and other non-film songs have no wave.</p>`, "w-h")}
+      </div>
+      ${section("Noticed", obsCards(obs), "o-h")}
+    </div>`;
+  }
+
+  // ---------------------------------------------------------------- lenses (#atlas/lens/<id>)
+  const ORIGIN_HUE = { western: 255, latin: 22, mideast: 165, asian: 330, pakistani: 42, folk: 90, classical: 300 };
+  const decOf = y => y ? Math.floor(y / 10) * 10 + "s" : "undated";
+  async function borrowedPage() {
+    const L2 = await shard("canon/atlas/lenses/copied-tunes.json");
+    const T = (L2.tunes || []).slice().sort((a, b) => (a.year || 0) - (b.year || 0));
+    const O = L2.origins || {}, off = A.btOff || (A.btOff = new Set());
+    const shown = T.filter(t => !off.has(t.origin));
+    // years: 1780-1930 squeezed into the first 15% of the width
+    const W2 = 1000, H2 = 260, X = y => y < 1930 ? 20 + (Math.max(y, 1780) - 1780) / 150 * 140 : 160 + (y - 1930) / 80 * (W2 - 180);
+    const arcs = shown.map((t, i) => {
+      const x1 = X(t.source_year || t.year), x2 = X(t.year), top = 40, bot = H2 - 40;
+      const cls = t.source_year ? "" : " nodate";
+      return `<path class="at-arc${cls}${A.bt === T.indexOf(t) ? " sel" : ""}" data-tune="${T.indexOf(t)}" d="M${x1.toFixed(1)} ${top} C${x1.toFixed(1)} ${(top + bot) / 2} ${x2.toFixed(1)} ${(top + bot) / 2} ${x2.toFixed(1)} ${bot}" style="--h:${ORIGIN_HUE[t.origin] ?? 0}" tabindex="0" role="button" aria-label="${esc(`${t.song} (${t.year}) from ${t.source_song} (${t.source_year || "year unknown"})`)}"><title>${esc(`${t.song}, ${t.year} ← ${t.source_song}, ${t.source_artist || ""} ${t.source_year || ""}`)}</title></path>`;
+    }).join("");
+    const ticks = [1800, 1900, 1940, 1960, 1980, 2000].map(y => `<text x="${X(y)}" y="${H2 - 8}" class="at-tick">${y}</text><line x1="${X(y)}" x2="${X(y)}" y1="36" y2="${H2 - 36}" class="at-grid"/>`).join("");
+    const t = T[A.bt ?? T.findIndex(x => x.song === "Mehbooba Mehbooba")] || T[0];
+    const filmHref = x => x.register_film ? `#atlas/film/hindi-films/${decOf(x.year)}/${x.register_film}` : "";
+    const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
+    const panel = t ? `<div class="at-card at-tune"><span class="k mono">REPORTED · ${esc((O[t.origin] || t.origin || "").toUpperCase())}</span>
+      <h3>${filmHref(t) ? `<a href="${filmHref(t)}">${esc(t.song)}</a>` : esc(t.song)}</h3>
+      <p class="small muted">${esc(t.film)}, ${t.year} · music ${esc(t.composer)}</p>
+      <p>from <b>${esc(t.source_song)}</b>${t.source_artist ? ` by ${esc(t.source_artist)}` : ""}${t.source_year ? `, ${t.source_year}` : ""}${t.source_year ? ` <span class="muted">(${t.year - t.source_year} years earlier)</span>` : ""}</p>
+      <p class="small"><b>Reported by</b> ${(t.cited_by || []).filter(u => /^https:\/\//.test(u)).map(u => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(host(u))}</a>`).join(" · ")}</p>
+      <p class="small muted">A report is not proof.</p></div>` : "";
+    const comps = Object.entries(L2.composers || {}).map(([c, by]) => [c, by, sum(by)]).sort((a, b) => b[2] - a[2]);
+    const topN = Math.max(1, ...comps.map(c => c[2]));
+    const legend = Object.entries(O).map(([k, n]) => `<button type="button" class="at-orig" data-orig="${k}" aria-pressed="${!off.has(k)}" style="--h:${ORIGIN_HUE[k] ?? 0}"><i></i>${esc(n)} <span class="muted">${T.filter(x => x.origin === k).length}</span></button>`).join("");
+    return `<section class="at-hero"><div class="at-wrap"><nav class="at-crumbs mono" aria-label="Breadcrumb"><a href="#atlas/more">More</a><span aria-hidden="true">/</span><span>Lenses</span></nav>
+      <div class="at-titlerow"><div><span class="k mono">LENS · HINDI FILM</span><h1>Borrowed tunes</h1><p class="lede">${T.length} Hindi film songs reported as taken from an earlier tune. Each arc runs from the source song, on top, to the Hindi song below. Only reported cases are shown, each with the pages that report it.</p></div></div></div></section>
+    <div class="at-wrap at-body">
+      <section class="at-sec" aria-labelledby="bt-h"><h2 id="bt-h">From where, to when</h2>
+        <div class="at-legendrow">${legend}</div>
+        <div class="at-btgrid"><div class="at-arcbox"><svg viewBox="0 0 ${W2} ${H2}" role="group" aria-label="Arcs from source songs to Hindi songs">
+          <text x="4" y="26" class="at-lane">SOURCE SONG</text><text x="4" y="${H2 - 22}" class="at-lane">HINDI SONG</text>${ticks}${arcs}</svg>
+          <p class="small muted">Years before 1930 are squeezed to the left. ${T.filter(x => !x.source_year).length} sources have no known year and start at the Hindi song's year.</p></div>
+        ${panel}</div></section>
+      ${section("Composer lens", `<p class="small muted">Where each composer's reported borrowings came from.</p><ul class="at-stack">${comps.map(([c, by, n]) => `<li><span class="l">${esc(c)}</span><span class="b">${Object.entries(by).map(([o, k]) => `<i style="width:${(100 * k / topN).toFixed(1)}%;--h:${ORIGIN_HUE[o] ?? 0}" title="${esc(`${O[o] || o}: ${k}`)}"></i>`).join("")}</span><span class="n mono">${n}</span></li>`).join("")}</ul>`, "c-h")}
+      ${section("Every reported song", `<div class="at-tablebox" tabindex="0" role="region" aria-label="Table (scrolls sideways on narrow screens)"><table class="at-table at-songs"><thead><tr><th scope="col">Year</th><th scope="col">Song</th><th scope="col">Composer</th><th scope="col">Earlier song</th><th scope="col">Origin</th></tr></thead><tbody>
+        ${T.map((x, i) => `<tr><td class="mono">${x.year}</td><th scope="row"><button type="button" class="linklike" data-tune="${i}">${esc(x.song)}</button><div class="small muted">${filmHref(x) ? `<a href="${filmHref(x)}">${esc(x.film)}</a>` : esc(x.film)}</div></th><td>${esc(x.composer)}</td><td>${esc(x.source_song)}<div class="small muted">${esc([x.source_artist, x.source_year].filter(Boolean).join(", "))}</div></td><td>${esc(O[x.origin] || x.origin || "")}</td></tr>`).join("")}</tbody></table></div>`, "all-h")}
+      <p class="small muted">${esc(L2.about || "")}</p>
+    </div>`;
+  }
+  function wireBorrowed(main) {
+    main.querySelectorAll("[data-tune]").forEach(el => {
+      const go = () => { A.bt = +el.dataset.tune; render(); document.querySelector(".at-tune")?.scrollIntoView({ block: "nearest" }); };
+      el.addEventListener("click", go);
+      el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+    });
+    main.querySelectorAll("[data-orig]").forEach(b => b.onclick = () => { const k = b.dataset.orig; A.btOff.has(k) ? A.btOff.delete(k) : A.btOff.add(k); render(); });
+  }
+
+  function lensHero(kind, title, lede) {
+    return `<section class="at-hero"><div class="at-wrap"><nav class="at-crumbs mono" aria-label="Breadcrumb"><a href="#atlas/more">More</a><span aria-hidden="true">/</span><span>Lenses</span></nav>
+      <div class="at-titlerow"><div><span class="k mono">${esc(kind)}</span><h1>${esc(title)}</h1><p class="lede">${esc(lede)}</p></div></div></div></section>`;
+  }
+  // rows: [label, {decade: n}, href?] -> a heat table by decade
+  function heat(rows, head) {
+    const ds = new Set(); for (const [, by] of rows) for (const d of Object.keys(by)) if (/^\d{4}s$/.test(d)) ds.add(d);
+    const list = [...ds].sort(), cols = list.length ? decs(DEC(list[0]), DEC(list[list.length - 1])) : [];
+    const shade = n => n >= 100 ? 5 : n >= 40 ? 4 : n >= 15 ? 3 : n >= 5 ? 2 : n > 0 ? 1 : 0;
+    return `<div class="at-tablebox" tabindex="0" role="region" aria-label="Table (scrolls sideways on narrow screens)"><table class="at-table"><thead><tr><th scope="col">${esc(head)}</th>${cols.map(d => `<th scope="col" class="mono">${d}</th>`).join("")}<th scope="col">All</th></tr></thead><tbody>
+      ${rows.map(([label, by, href, pre]) => `<tr><th scope="row">${pre || ""}${href ? `<a href="${href}">${esc(label)}</a>` : esc(label)}</th>${cols.map(d => `<td class="mono h${shade(by[d] || 0)}">${by[d] ? fmt(by[d]) : ""}</td>`).join("")}<td class="mono"><b>${fmt(sum(by))}</b></td></tr>`).join("")}</tbody></table></div>`;
+  }
+  const regTabs = (regs, cur, attr) => regs.length > 1 ? `<div class="at-toggle light" role="group" aria-label="Register">${regs.map(r => `<button type="button" data-${attr}="${esc(r)}" aria-pressed="${r === cur}">${esc(regName(r))}s</button>`).join("")}</div>` : "";
+  function filmsLensPage(key, kind, title, lede, rowOf, head) {
+    return async () => {
+      const F = await shard("canon/atlas/lenses/films.json");
+      const regs = Object.keys(F.registers).filter(r => (F.registers[r][key] || []).length);
+      A.lensReg = regs.includes(A.lensReg) ? A.lensReg : regs[0];
+      const rows = (F.registers[A.lensReg] || {})[key] || [];
+      return lensHero(kind, title, lede) + `<div class="at-wrap at-body">${regTabs(regs, A.lensReg, "lreg")}
+        ${section(regName(A.lensReg) + "s", rows.length ? heat(rows.map(r => rowOf(r, F)), head) : `<p class="muted">Nothing to show.</p>`, "t-h")}
+        <p class="small muted">Counted from the register's own credits; a film counts once per row.${key === "teams" ? ` Faces are Wikimedia Commons portraits matched by exact name, credited on the <a href="credits.html#people">image credits</a> page; a name with no free portrait keeps its initials.` : ""}</p></div>`;
+    };
+  }
+  function face(F, name) {
+    const x = (F.faces || {})[name];
+    return x && okImg(x.thumb) ? `<span class="at-face"><img src="${esc(x.thumb)}" alt="" title="${esc(name + ". " + x.credit)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>`
+      : `<span class="at-face">${esc(initials(name))}</span>`;
+  }
+  const wireLensReg = main => main.querySelectorAll("[data-lreg]").forEach(b => b.onclick = () => { A.lensReg = b.dataset.lreg; render(); });
+  async function ragasPage() {
+    const R = (await shard("canon/atlas/lenses/ragas.json")).ragas || {};
+    const rows = Object.entries(R).map(([raga, byC]) => { const by = {}; for (const ds of Object.values(byC)) for (const [d, n] of Object.entries(ds)) by[d] = (by[d] || 0) + n;
+      const lead = Object.entries(byC).map(([c, ds]) => [c, sum(ds)]).sort((a, b) => b[1] - a[1])[0]; return [raga, by, lead]; })
+      .sort((a, b) => sum(b[1]) - sum(a[1])).slice(0, 40);
+    return lensHero("LENS · HINDI FILM", "Ragas by decade", "The ragas the canons' film songs were set in, decade by decade. Only ragas a source names or you confirmed count; a song with no known raga is left out.")
+      + `<div class="at-wrap at-body">${section("The 40 most sung ragas", heat(rows.map(([r, by]) => [r, by]), "Raga"), "r-h")}
+      ${section("Who sang each most", `<ul class="at-films">${rows.map(([r, , lead]) => `<li><span class="t">${esc(r)}</span><a class="small" href="#${esc(lead[0])}/ragas">${esc(canonName(lead[0]))}</a><span class="mono muted">${fmt(lead[1])}</span></li>`).join("")}</ul>`, "w-h")}</div>`;
+  }
+  async function languagesPage() {
+    const F = await shard("canon/atlas/lenses/films.json");
+    const regs = Object.keys(F.registers).filter(r => (F.registers[r].languages || []).length);
+    const films = regs.map(r => section(regName(r) + "s by language", heat(F.registers[r].languages.map(x => [x.language, x.films]), "Language"), "lf-" + r)).join("");
+    // canon songs by their language genres (a genre whose name says the language)
+    const G = L().genres, langG = Object.keys(G).filter(k => /urdu|punjabi|malayalam|regional|bengali|marathi|tamil|telugu/i.test(k + " " + G[k].name));
+    const canonRows = langG.map(k => [genreName(k), Object.values((A.d.entries.genre[k] || {}).songs || {}).reduce((o, by) => { for (const [d, n] of Object.entries(by)) o[d] = (o[d] || 0) + n; return o; }, {}), "#atlas/genre/" + k]).filter(r => sum(r[1]));
+    return lensHero("LENS · SONGS AND FILMS", "Languages", "The languages of the films in each register, and the canon songs that are not in the register's main language.")
+      + `<div class="at-wrap at-body">${films}${canonRows.length ? section("Canon songs in other languages", heat(canonRows, "Genre"), "lc-h") : ""}
+      <p class="small muted">The American register has no language field, so it is not shown.</p></div>`;
+  }
+  const LENSES = { "borrowed-tunes": [borrowedPage, wireBorrowed], ragas: [ragasPage],
+    teams: [filmsLensPage("teams", "LENS · FILMS", "Teams", "The composer and lyricist pairs who made songs together in the most films, from each song's own credits.",
+      (t, F) => [`${t.composer} & ${t.lyricist}`, t.films, null, `<span class="at-pair" aria-hidden="true">${face(F, t.composer)}${face(F, t.lyricist)}</span>`], "Team"), wireLensReg],
+    studios: [filmsLensPage("banners", "LENS · FILMS", "Studios and banners", "The banners and studios that made the most films, decade by decade. Spellings of one banner are joined.",
+      b => [b.name, b.films], "Banner"), wireLensReg],
+    languages: [languagesPage] };
+
+  // ---------------------------------------------------------------- docked player and queue
+  // Free films (Commons and archive.org embeds only) play in a dock that stays while you move around the atlas.
+  // The queue is this browser's own (localStorage).
+  const okEmbed = u => /^https:\/\/(commons\.wikimedia\.org\/wiki\/File:|archive\.org\/embed\/)/.test(u || "");
+  const D = { q: (() => { try { return JSON.parse(lsGet("atlasQueue") || "[]").filter(x => okEmbed(x.e)); } catch { return []; } })(), cur: null, open: false };
+  const saveQ = () => lsSet("atlasQueue", JSON.stringify(D.q.slice(0, 50)));
+  function dockEl() {
+    let el = document.getElementById("at-dock");
+    if (!el) { el = document.createElement("aside"); el.id = "at-dock"; el.className = "at-dock"; el.setAttribute("aria-label", "Player"); document.body.appendChild(el); el.addEventListener("click", dockClick); }
+    return el;
+  }
+  function drawDock() {
+    const el = dockEl();
+    if (!D.cur && !D.q.length) { el.hidden = true; el.innerHTML = ""; return; }
+    el.hidden = false;
+    const frame = el.querySelector("iframe");
+    const keep = frame && D.cur && frame.dataset.src === D.cur.e;
+    const player = D.cur ? (keep ? frame.outerHTML : `<iframe src="${esc(D.cur.e)}" data-src="${esc(D.cur.e)}" title="${esc(D.cur.t)}" allow="fullscreen; autoplay" allowfullscreen></iframe>`) : "";
+    if (keep) { el.querySelector(".at-dockinfo").innerHTML = info(); el.querySelector(".at-dockq").innerHTML = queue(); el.classList.toggle("open", D.open); return; }
+    el.classList.toggle("open", D.open);
+    el.innerHTML = `<div class="at-dockplayer">${player}</div><div class="at-dockinfo">${info()}</div><ol class="at-dockq">${queue()}</ol>`;
+    function info() {
+      return `${D.cur ? `<span class="k mono">NOW PLAYING</span><a href="${esc(D.cur.h)}">${esc(D.cur.t)}</a>` : `<span class="k mono">QUEUE</span><span>${plural(D.q.length, "film")}</span>`}
+        <span class="at-dockbtns">${D.q.length ? `<button type="button" data-dk="next">Next ▸</button>` : ""}<button type="button" data-dk="open" aria-expanded="${D.open}">${D.open ? "Hide queue" : `Queue (${D.q.length})`}</button><button type="button" data-dk="close" aria-label="Close the player">✕</button></span>`;
+    }
+    function queue() { return D.q.map((x, i) => `<li><a href="${esc(x.h)}">${esc(x.t)}</a><button type="button" data-dk="play" data-i="${i}">Play</button><button type="button" data-dk="rm" data-i="${i}" aria-label="Remove ${esc(x.t)}">✕</button></li>`).join("") || `<li class="muted">Nothing queued. Add a free film from its page.</li>`; }
+  }
+  function dockPlay(item) { if (!okEmbed(item.e)) return; D.cur = item; drawDock(); }
+  function dockClick(ev) {
+    const b = ev.target.closest("[data-dk]"); if (!b) return;
+    const k = b.dataset.dk, i = +b.dataset.i;
+    if (k === "next") { D.cur = D.q.shift() || null; saveQ(); }
+    else if (k === "open") D.open = !D.open;
+    else if (k === "close") { D.cur = null; if (!D.q.length) D.open = false; }
+    else if (k === "play") { D.cur = D.q.splice(i, 1)[0]; saveQ(); }
+    else if (k === "rm") { D.q.splice(i, 1); saveQ(); }
+    drawDock();
+  }
+  document.addEventListener("click", ev => {
+    const p = ev.target.closest("[data-dock],[data-queue]"); if (!p) return;
+    let item; try { item = JSON.parse(p.dataset.dock || p.dataset.queue); } catch { return; }
+    if (!okEmbed(item.e)) return;
+    if (p.dataset.dock) dockPlay(item);
+    else { if (!D.q.some(x => x.e === item.e)) D.q.push(item); saveQ(); p.textContent = "✓ In the queue"; drawDock(); }
+  });
+  if (D.q.length) addEventListener("DOMContentLoaded", drawDock);
+
+  // ---------------------------------------------------------------- events
+  function search(q) {
+    const f = s => String(s || "").toLowerCase();
+    q = f(q).trim(); if (q.length < 2) return [];
+    const out = [];
+    for (const [k, p] of Object.entries(L().places)) if (f(p.name).includes(q)) out.push(["#atlas/place/" + k, p.name, "Place"]);
+    for (const [k, g] of Object.entries(L().genres)) if (f(g.name).includes(q) && genreCount(k).some(Boolean)) out.push(["#atlas/genre/" + k, g.name, "Genre"]);
+    for (const [k, w] of Object.entries(L().waves)) if (f(w.name).includes(q)) out.push(["#atlas/wave/" + k, w.name, "Wave"]);
+    for (const [k, c] of Object.entries(A.d.canons)) if (f(c.name).includes(q)) out.push(["#atlas/maestro/" + k, c.name, "Maestro"]);
+    return out.sort((a, b) => f(a[1]).indexOf(q) - f(b[1]).indexOf(q)).slice(0, 8);
+  }
+  function wire(main) {
+    main.querySelectorAll("[data-by]").forEach(b => b.onclick = () => { A.by = b.dataset.by; lsSet("atlasBy", A.by); main.querySelectorAll("[data-by]").forEach(x => x.setAttribute("aria-pressed", x.dataset.by === A.by)); drawMap(); });
+    main.querySelectorAll("[data-ind]").forEach(b => b.onclick = () => { A.ind = b.dataset.ind; render(); main.querySelector(`[data-ind="${A.ind}"]`)?.focus(); });
+    main.querySelectorAll("[data-wave]").forEach(b => b.onclick = () => { A.wave = b.dataset.wave; render(); main.querySelector(`[data-wave="${A.wave}"]`)?.focus(); });
+    main.querySelectorAll("[data-reg]").forEach(a => a.onclick = () => { const i = S.registers.findIndex(r => r.slug === a.dataset.reg); if (i >= 0 && typeof FS !== "undefined") { FS.ri = i; lsSet("filmReg", a.dataset.reg); } });
+    main.querySelectorAll("[data-load-films]").forEach(b => b.onclick = () => loadFilms(b.parentNode));
+    main.querySelectorAll("[data-load-wall]").forEach(b => b.onclick = () => loadWall(b.parentNode));
+
+    const q = main.querySelector("#at-q"), res = main.querySelector("#at-qres");
+    if (q) {
+      q.oninput = () => { const r = search(q.value); res.hidden = !r.length; res.innerHTML = r.map(([h, n, k]) => `<a role="option" href="${h}"><span>${esc(n)}</span><span class="muted small">${k}</span></a>`).join(""); };
+      q.onkeydown = ev => { if (ev.key === "Enter") { const a = res.querySelector("a"); if (a) location.hash = a.getAttribute("href"); } if (ev.key === "Escape") res.hidden = true; };
+    }
+    if (main.querySelector("#at-map")) drawMap();
+  }
+
+  return { boot, owns, render, leave, get ok() { return A.ok; } };
+})();

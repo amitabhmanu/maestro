@@ -9,9 +9,9 @@
    (facets left, ledger middle, liner notes right) and a player dock along the bottom.
    Indigo for the stage lights, brass for gems. Condensed poster type for names, mono for matrices and years. */
 :root {
-  --bg: #f5f4f8; --panel: #ffffff; --ink: #1b1730; --ink-2: #4a4560; --muted: #767190; --line: #e3e0ec;
+  --bg: #f5f4f8; --panel: #ffffff; --ink: #1b1730; --ink-2: #4a4560; --muted: #66607f; --line: #e3e0ec;
   --accent: #4f3fd0; --accent-ink: #ffffff; --accent-soft: #ebe8fb; --hover: #f0eef6;
-  --brass: #9a6a12; --brass-soft: #f6ecd8; --stage: #1b1730; --stage-ink: #f3f0ff; --stage-2: #b9b1e6;
+  --brass: #87590b; --brass-soft: #f6ecd8; --stage: #1b1730; --stage-ink: #f3f0ff; --stage-2: #b9b1e6;
   --good: #2e7d32; --warn: #9a6a12; --bad: #c0392b;
   --t-A: #2a78d6; --t-B: #eb6834; --t-C: #1baf7a; --t-D: #eda100; --t-none: #9a98aa;
   --seq-0: #f0eef8; --seq-1: #d8d2f7; --seq-2: #b2a8ef; --seq-3: #8475e2; --seq-4: #5a49cf; --seq-5: #362a95;
@@ -23,7 +23,7 @@
   --c1: #257de0; --c2: #f47230; --c3: #00b894; --c4: #f2a600; --c5: #ee7fac; --c6: #008a17; --c7: #6a4ce2; --c8: #ec4647;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0e0c16; --panel: #17141f; --ink: #ece9f5; --ink-2: #bdb7d0; --muted: #8d87a3; --line: #2a2638;
+  --bg: #0e0c16; --panel: #17141f; --ink: #ece9f5; --ink-2: #bdb7d0; --muted: #958fab; --line: #2a2638;
   --accent: #a99cff; --accent-ink: #140f2b; --accent-soft: #262046; --hover: #1f1b2b;
   --brass: #e2b45a; --brass-soft: #33281a; --stage: #07060c; --stage-ink: #f3f0ff; --stage-2: #a99cff;
   --good: #6bbf6f; --warn: #e2b45a; --bad: #ef6c6c;
@@ -33,7 +33,7 @@
   --c1: #338ced; --c2: #e76624; --c3: #00a888; --c4: #d28e05; --c5: #e24d8b; --c6: #0aac23; --c7: #9887ef; --c8: #eb6263;
   color-scheme: dark; } }
 :root[data-theme="dark"] {
-  --bg: #0e0c16; --panel: #17141f; --ink: #ece9f5; --ink-2: #bdb7d0; --muted: #8d87a3; --line: #2a2638;
+  --bg: #0e0c16; --panel: #17141f; --ink: #ece9f5; --ink-2: #bdb7d0; --muted: #958fab; --line: #2a2638;
   --accent: #a99cff; --accent-ink: #140f2b; --accent-soft: #262046; --hover: #1f1b2b;
   --brass: #e2b45a; --brass-soft: #33281a; --stage: #07060c; --stage-ink: #f3f0ff; --stage-2: #a99cff;
   --good: #6bbf6f; --warn: #e2b45a; --bad: #ef6c6c;
@@ -48,6 +48,7 @@ html, body { height: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 var(--f-body); }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--panel); }
 button, input, select { font: inherit; color: inherit; }
+select { background-color: var(--panel); }
 button { cursor: pointer; }
 a { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -300,6 +301,9 @@ h2, h3 { font-family: var(--f-body); font-weight: 700; letter-spacing: -0.01em; 
 .disc::after { content: ""; position: absolute; width: 6%; aspect-ratio: 1; border-radius: 50%; background: #0d0c12; }
 .disc b { position: absolute; top: 37%; font: 800 calc(var(--ds, 56px) * .16)/1 var(--f-display); color: #fff; letter-spacing: .04em; z-index: 1; pointer-events: none; }
 .disc.off { filter: grayscale(.85) brightness(.95); opacity: .75; }
+.disc img { position: absolute; width: 62%; aspect-ratio: 1; border-radius: 50%; object-fit: cover; object-position: 50% 25%; z-index: 1; box-shadow: 0 0 0 2px rgba(0,0,0,.35); }
+.disc.photo b { display: none; }
+.disc.photo::after { z-index: 2; }
 @media (prefers-reduced-motion: no-preference) { .disc.spin { animation: spin 3.2s linear infinite; } }
 @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -463,12 +467,14 @@ body.fdrag, body.fdrag * { cursor: col-resize !important; user-select: none !imp
 .rdet { display: grid; gap: 6px; }
 .rdet .ln { display: flex; gap: 6px; flex-wrap: wrap; align-items: baseline; }
 </style>
+<link rel="stylesheet" href="atlas.css">
 
 <header class="top">
   <div class="bar1">
     <a class="brand" href="#home" aria-label="maestro: all maestros"><span class="disc" style="--h:250" aria-hidden="true"></span>maestro</a>
     <nav class="maestros" id="maestros" aria-label="Maestro"></nav>
     <nav class="views" aria-label="View">
+      <a href="#atlas" id="v-atlas">Atlas</a>
       <a href="#home" id="v-home">Maestros</a>
       <span class="sep" id="sep1" aria-hidden="true"></span>
       <a href="#overview" id="v-overview">Overview</a>
@@ -525,13 +531,16 @@ function blank() { return { text: "", yFrom: null, yTo: null, tiers: [], people:
 // ---------------------------------------------------------------- loading
 async function boot() {
   const getJson = async url => { const r = await fetch(url); if (!r.ok) throw new Error(r.status); return r.json(); };
-  const [idx, cat] = await Promise.all([getJson("canon/index.json").catch(() => ({})), getJson("catalogue.json").catch(() => ({}))]);
+  const [idx, cat, img] = await Promise.all([getJson("canon/index.json").catch(() => ({})), getJson("catalogue.json").catch(() => ({})),
+    getJson("canon/images.json").catch(() => ({}))]);
+  S.img = img.maestros || {};
   S.index = idx.maestros || [];
   S.registers = idx.registers || [];
   { const i = S.registers.findIndex(r => r.slug === lsGet("filmReg")); if (i > 0) FS.ri = i; }
   S.cat = cat.maestros || [];
   S.collections = cat.collections || {};
   document.getElementById("v-films").hidden = !S.registers.length;
+  if (typeof ATLAS !== "undefined" && await ATLAS.boot() && !location.hash) { location.hash = "#atlas"; return; }
   if (!S.index.length && S.registers.length && !location.hash) { location.hash = "#films"; return; }
   render();
 }
@@ -956,6 +965,8 @@ function setView() {
   }
 }
 function render() {
+  // The atlas (atlas.js) owns "#atlas/..." and the canon links its observations use ("#rafi/ragas").
+  if (typeof ATLAS !== "undefined") { if (ATLAS.owns((location.hash || "").slice(1))) return ATLAS.render(); ATLAS.leave(); }
   setView();
   renderMaestros();
   S.qsets = {};
@@ -2036,7 +2047,9 @@ function catFor(m) {
   return S.cat.find(c => (qid && c.wikidata === qid) || fold(c.name) === fold(m.name)) || null;
 }
 function discHtml(name, c, cls = "") {
-  return `<span class="disc ${cls}" style="--h:${hueOf((c && c.genre) || name)}" aria-hidden="true"><b>${esc(initials(name))}</b></span>`;
+  // A freely licensed portrait (canon/images.json, from Wikimedia Commons) becomes the record's label.
+  const p = c && c.wikidata && (S.img || {})[c.wikidata], src = p && /^https:\/\/upload\.wikimedia\.org\//.test(p.thumb) ? p.thumb : "";
+  return `<span class="disc ${cls}${src ? " photo" : ""}" style="--h:${hueOf((c && c.genre) || name)}" aria-hidden="true"><b>${esc(initials(name))}</b>${src ? `<img src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('photo');this.remove()">` : ""}</span>`;
 }
 function loadingHtml(m) {
   return `<div class="empty">${m ? discHtml(m.name, catFor(m), "spin") : ""}<div style="margin-top:12px">Loading ${m ? esc(m.name) + "'s canon" : "the canon"}…</div></div>`;
@@ -2102,7 +2115,7 @@ function renderHome() {
       <div class="hfilters"><input id="hq" type="search" aria-label="Search maestros" placeholder="Name, genre or country" value="${esc(H.q)}">
         ${seg("hrole", H.role, ROLE_FILTERS.filter(([r]) => all.some(x => x.roles.includes(r))))}${seg("hregion", H.region, regions.map(r => [r, r]))}</div>
       ${shown.length ? groups : `<div class="empty">No maestro matches. Clear the search or a filter.</div>`}</section>` : ""}
-    <div class="foot"><span>Have a canon snapshot file?</span><button class="btn" type="button" id="openfile">Open a snapshot…</button><span>Names, years and Wikidata ids from Wikidata.</span></div>`;
+    <div class="foot"><span>Have a canon snapshot file?</span><button class="btn" type="button" id="openfile">Open a snapshot…</button><span>Names, years and Wikidata ids from Wikidata.</span>${Object.keys(S.img || {}).length ? `<a href="credits.html">Portraits: Wikimedia Commons, free licences (credits)</a>` : ""}</div>`;
   main.querySelectorAll("[data-open]").forEach(b => b.onclick = () => selectMaestro(b.dataset.open));
   main.querySelectorAll("[data-more]").forEach(b => b.onclick = () => { H.open = H.open === b.dataset.more ? null : b.dataset.more; renderHome(); });
   for (const [id, key] of [["hrole", "role"], ["hregion", "region"]]) {
@@ -2208,11 +2221,15 @@ const PL = { q: [], i: -1, d: null, small: false, embed: !(window.claude && type
 function ytId(url) { const m = String(url).match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/)([\w-]{11})/); return m ? m[1] : null; }
 function videoOf(u) {
   for (const m of u.media || []) if (m.kind === "watch") { const id = ytId(m.url); if (id) return { kind: "youtube", id, url: m.url, note: m.note, site: "YouTube" }; }
-  for (const m of u.media || []) { const a = String(m.url).match(/archive\.org\/details\/([^/?#]+)/); if (a) return { kind: "archive", id: a[1], url: m.url, note: m.note, site: "Internet Archive" }; }
+  for (const m of u.media || []) {
+    const a = String(m.url).match(/archive\.org\/details\/([^/?#]+)/); if (!a) continue;
+    const e = String(m.embed || "").match(/^https:\/\/archive\.org\/embed\/([\w.%\-\/]+)$/);  // one track of the item
+    return { kind: "archive", id: a[1], path: e ? e[1] : null, url: m.url, note: m.note, site: "Internet Archive" };
+  }
   return null;
 }
 function embedUrl(v) {
-  return v.kind === "youtube" ? `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1` : `https://archive.org/embed/${encodeURIComponent(v.id)}?autoplay=1`;
+  return v.kind === "youtube" ? `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1` : `https://archive.org/embed/${v.path || encodeURIComponent(v.id)}?autoplay=1`;
 }
 function playBtn(u, qs = "list", cls = "") {
   const v = videoOf(u); if (!v) return "";
@@ -2333,6 +2350,7 @@ async function loadFilms() {
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const d = await r.json();
     for (const f of d.films) {
+      for (const k of ["md", "lyr", "sing", "dir", "src", "flags", "alt"]) f[k] ??= []; // empty fields are left out of the file
       f._k = fold([f.title, f.title_hi, ...(f.alt || []), ...f.md, ...f.lyr, ...f.sing, ...f.dir, ...(f.prod || []), ...(f.cast || []).slice(0, 8), ...(f.banner || []), ...(f.label || [])].join(" "));
       f._open = openFlags(f);
       f._kinds = new Set(f._open.map(x => x.kind));
@@ -2690,5 +2708,10 @@ function drawConcept(wd, c, unitWord) {
   hit.onmouseleave = () => { cx.setAttribute("visibility", "hidden"); hideTip(); };
 }
 initTags();
-boot();
+// Start once the page and atlas.js are in. Inside an Artifact the page may arrive after DOMContentLoaded,
+// so then wait (briefly) for atlas.js instead; the explorer runs without it.
+function start() { if (typeof ATLAS !== "undefined" || start.n++ > 40) return boot(); setTimeout(start, 50); }
+start.n = 0;
+if (document.readyState === "loading") addEventListener("DOMContentLoaded", boot); else start();
 </script>
+<script src="atlas.js"></script>
