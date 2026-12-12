@@ -903,7 +903,7 @@ const ATLAS = (() => {
     return { say, cls: "motif m-" + m, svg: `<svg class="motif-svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${svg}${labs}</svg>${extra}` };
   }
   // A wave: its years lit as a beam across the century, its films rising against all of its industry's films.
-  function vizBeam(id, w, h) {
+  function vizBeam(id, w, h, compact) {
     const wv = L().waves[id], ind = L().industries[wv.industry] || {}, reg = A.d.registers[ind.register] || {}, e = entry("wave", id);
     const all = reg.films || {}, mine = flat(e.films), now = new Date().getFullYear();
     const y0 = Math.min(1910, wv.start - (wv.start % 10)), y1 = Math.max(now + 4, 2030), pad = 24, ground = h - 30;
@@ -918,11 +918,61 @@ const ATLAS = (() => {
     const sparks = Array.from({ length: 26 }, () => `<circle cx="${(bx0 + r() * (bx1 - bx0)).toFixed(1)}" cy="${(ground - 4).toFixed(1)}" r="${(r() * 1.8 + .8).toFixed(1)}" class="spark" style="--d:${(r() * 6).toFixed(1)}s;--t:${(4 + r() * 4).toFixed(1)}s;--x:${((r() - .5) * 30).toFixed(0)}px"></circle>`).join("");
     const ticks = []; for (let y = Math.ceil(y0 / 20) * 20; y <= y1; y += 20) ticks.push(`<text x="${X(y).toFixed(1)}" y="${h - 8}" text-anchor="middle" class="lab">${y}</text>`);
     const tot = sum(mine), inAll = D.filter(d => DEC(d) + 9 >= wv.start && DEC(d) <= (wv.end || now)).reduce((a, d) => a + (all[d] || 0), 0);
-    const say = `${wv.name} lit across the century, ${wv.start} to ${wv.end || "today"}. Faint bars are all ${ind.name || ""} films by decade; bright bars are the ${fmt(tot)} films of the wave${inAll ? `, about ${Math.max(1, Math.round(tot / inAll * 100))} in every 100 of its decades' films` : ""}.`;
+    const say = `${compact ? `Below, its years ${wv.start} to ${wv.end || "today"} are lit across the century` : `${wv.name} lit across the century, ${wv.start} to ${wv.end || "today"}`}. Faint bars are all ${ind.name || ""} films by decade; bright bars are the ${fmt(tot)} films of the wave${inAll && tot ? `, about ${Math.max(1, Math.round(tot / inAll * 100))} in every 100 of its decades' films` : ""}.`;
     return { say, svg: `<svg class="beam" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><defs><linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="g0"/><stop offset=".7" class="g1"/><stop offset="1" class="g2"/></linearGradient></defs>
       <rect x="${bx0.toFixed(1)}" y="0" width="${Math.max(3, bx1 - bx0).toFixed(1)}" height="${ground}" class="light"></rect><line x1="${bx0.toFixed(1)}" x2="${bx0.toFixed(1)}" y1="0" y2="${ground}" class="edge"></line><line x1="${bx1.toFixed(1)}" x2="${bx1.toFixed(1)}" y1="0" y2="${ground}" class="edge"></line>
-      ${barsA}${barsM}${sparks}<line x1="0" x2="${w}" y1="${ground}" y2="${ground}" class="gnd"></line>${ticks.join("")}
-      <text x="${(bx0 - 8).toFixed(1)}" y="40" text-anchor="end" class="yr">${wv.start}</text><text x="${(bx1 + 8).toFixed(1)}" y="40" class="yr">${wv.end || "now"}</text></svg>` };
+      ${barsA}${barsM}${compact ? "" : sparks}<line x1="0" x2="${w}" y1="${ground}" y2="${ground}" class="gnd"></line>${ticks.join("")}
+      ${compact ? "" : `<text x="${(bx0 - 8).toFixed(1)}" y="40" text-anchor="end" class="yr">${wv.start}</text><text x="${(bx1 + 8).toFixed(1)}" y="40" class="yr">${wv.end || "now"}</text>`}</svg>` };
+  }
+
+  // A wave on a cinema screen: a projector throws the wave's films onto a screen in the film stock of its time
+  // (sepia and flicker for the silent era, black and white, Technicolor, colour, wide digital), and streaming
+  // waves are a grid of tiles. Below, the wave lit across its industry's century.
+  const STOCK = { "hw-musical-golden-age": "techni", "hw-freed-unit": "techni", "hw-big-musicals": "techni", "bw-romantic-musicals": "techni" };
+  function stockOf(id) {
+    const wv = L().waves[id] || {}, end = wv.end || new Date().getFullYear(), mid = (wv.start + end) / 2;
+    if (/ott|streaming/.test(id) || /streaming/.test(wv.rule || "")) return "stream";
+    if (STOCK[id]) return STOCK[id];
+    if (end <= 1931) return "silent";
+    if (mid < (wv.industry === "bollywood" ? 1960 : 1953)) return "bw";
+    return wv.start >= 1990 ? "digital" : "colour";
+  }
+  const STOCK_SAY = { silent: "projected in sepia, flickering like a silent print", bw: "projected in black and white", techni: "projected in saturated Technicolor", colour: "projected in colour", digital: "projected wide, as a digital print", stream: "as a streaming grid" };
+  function vizProjector(id, w, h, art) {
+    const wv = L().waves[id], ind = L().industries[wv.industry] || {}, end = wv.end || new Date().getFullYear(), stock = stockOf(id);
+    let films = ((art[`wave:${id}`] || {}).films || []).filter(f => okImg(f.thumb));
+    if (films.length < 3) { const more = ((art[`reg:${ind.register}`] || {}).films || []).filter(f => okImg(f.thumb) && f.y >= wv.start && f.y <= end && !films.some(g => g.id === f.id)); films = films.concat(more); }
+    const beam = vizBeam(id, w, Math.max(96, Math.round(h * .34)), true);
+    const sh = Math.max(150, h - (w < 700 ? 90 : 60)), sayB = beam.say;
+    const fh = f => `#atlas/film/${esc(f.r)}/${esc(f.d)}/${f.id}`, cap = f => `${esc(f.t)}${f.y ? ` <span class="mono">${f.y}</span>` : ""}`;
+    const title = `<div class="slide card on"><b>${esc(wv.name)}</b><span class="mono">${wv.start} to ${wv.end || "today"}</span><i>${esc(ind.name || "")}</i></div>`;
+    let screen;
+    if (stock === "stream") {
+      const tiles = films.length && films.slice(0, 12).map((f, i) => `<a class="tile" href="${fh(f)}" style="--i:${i};--p:${(18 + (i * 37) % 70)}%" title="${esc(f.t + (f.y ? ` (${f.y})` : "") + ". " + f.credit)}"><img src="${esc(f.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span>${cap(f)}</span><em></em></a>`).join("") + Array.from({ length: Math.max(0, 12 - films.length) }, (_, i) => `<span class="tile ghost" style="--i:${films.length + i}"></span>`).join("");
+      screen = `<div class="at-stream" style="--sh:${sh}px"><p class="mono">${esc(wv.name)} · ${wv.start} to ${wv.end || "today"}</p>${tiles ? `<div class="tiles">${tiles}</div>` : `<div class="tiles">${Array.from({ length: 8 }, (_, i) => `<span class="tile ghost" style="--i:${i}"></span>`).join("")}</div><p class="none">No free pictures of this wave's films yet</p>`}</div>`;
+    } else {
+      const slides = films.slice(0, 12).map(f => `<a class="slide" href="${fh(f)}" tabindex="-1" title="${esc(f.t + (f.y ? ` (${f.y})` : "") + ". " + f.credit)}"><img class="blur" src="${esc(f.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer"><img class="pic" src="${esc(f.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.slide').remove()"><span class="cap">${cap(f)}</span></a>`).join("");
+      const pw = w < 700 ? 0 : Math.min(170, Math.round(w * .17));
+      const ratio = stock === "digital" ? 2.39 : stock === "silent" || stock === "bw" ? 1.37 : 1.85;
+      const sw = Math.min(w - pw - (pw ? 40 : 0), Math.round(sh * ratio));
+      const proj = pw ? `<svg class="proj" viewBox="0 0 170 ${sh}" width="${pw}" height="${sh}" aria-hidden="true" preserveAspectRatio="xMinYMid meet">
+        <g transform="translate(0 ${sh / 2 - 70})"><g class="reel" style="transform-origin:48px 34px"><circle cx="48" cy="34" r="30"/><circle cx="48" cy="34" r="6" class="hub"/>${[0, 60, 120, 180, 240, 300].map(a => `<circle cx="${(48 + 17 * Math.cos(a * Math.PI / 180)).toFixed(1)}" cy="${(34 + 17 * Math.sin(a * Math.PI / 180)).toFixed(1)}" r="6" class="hole"/>`).join("")}</g>
+        <g class="reel r2" style="transform-origin:112px 40px"><circle cx="112" cy="40" r="24"/><circle cx="112" cy="40" r="5" class="hub"/>${[30, 90, 150, 210, 270, 330].map(a => `<circle cx="${(112 + 13 * Math.cos(a * Math.PI / 180)).toFixed(1)}" cy="${(40 + 13 * Math.sin(a * Math.PI / 180)).toFixed(1)}" r="4.5" class="hole"/>`).join("")}</g>
+        <rect x="22" y="70" width="118" height="62" rx="8" class="body"/><rect x="140" y="88" width="26" height="26" rx="4" class="lens"/><circle cx="166" cy="101" r="5" class="glow"/><rect x="40" y="132" width="10" height="26" class="leg"/><rect x="110" y="132" width="10" height="26" class="leg"/></g></svg>` : "";
+      const cone = pw ? `<svg class="cone" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="cn" x1="0" x2="1"><stop offset="0" class="c0"/><stop offset="1" class="c1"/></linearGradient></defs><polygon points="0,49 0,51 100,100 100,0" fill="url(#cn)"/>${Array.from({ length: 18 }, (_, i) => { const x = 10 + (i * 47) % 85, y = (50 + ((i * 29) % 60 - 30) * x / 100).toFixed(1); return `<line x1="${x}" x2="${x}" y1="${y}" y2="${y}" class="mote" vector-effect="non-scaling-stroke" style="--d:${(i * .37 % 5).toFixed(2)}s"/>`; }).join("")}</svg>` : "";
+      screen = `<div class="at-cinema s-${stock}" style="--sh:${sh}px;--sw:${sw}px;--pw:${pw}px">${proj}${cone}<div class="screen" data-screen>${title}${slides}<span class="grain"></span><span class="scratch"></span></div>
+        <div class="at-screenctl"><button type="button" data-slide="-1" aria-label="Previous film">←</button><button type="button" data-slide="1" aria-label="Next film">→</button></div></div>`;
+    }
+    const n = films.length, say = `${wv.name} ${STOCK_SAY[stock]}${n ? `: ${Math.min(12, n)} of its films with ${n === 1 ? "a free picture" : "free pictures"}, each a link to its page` : ""}. ${sayB}`;
+    const after = box => {
+      const scr = box.querySelector("[data-screen]"); if (!scr) return;
+      let k = 0, timer = null;
+      const show = j => { const sl = [...scr.querySelectorAll(".slide")]; if (sl.length < 2) return; k = (j + sl.length) % sl.length; sl.forEach((s, i) => { s.classList.toggle("on", i === k); s.tabIndex = i === k ? 0 : -1; }); };
+      const tick = () => { if (!scr.isConnected) { clearInterval(timer); return; } if (!document.hidden) show(k + 1); };
+      if (motionOK()) setTimeout(() => { if (scr.isConnected && !timer) { show(1); timer = setInterval(tick, 3800); } }, 1800);
+      box.querySelectorAll("[data-slide]").forEach(b => b.addEventListener("click", () => { clearInterval(timer); timer = -1; show(k + +b.dataset.slide); }));
+    };
+    return { say, cls: "projbox", svg: screen + `<div class="at-century">${beam.svg}</div>`, after };
   }
 
   // A maestro: their portrait as the label of a record; each groove a decade, brighter where they sang more,
@@ -1048,8 +1098,8 @@ const ATLAS = (() => {
     const kind = sc.dataset.scene, id = sc.dataset.id;
     const w = Math.max(280, Math.round(box.clientWidth || 900)), hh = Math.round(Math.max(200, Math.min(380, innerHeight * (innerWidth < 700 ? .34 : .42))));
     let art = {};
-    if (kind === "decade") { try { art = (await shard("canon/atlas/art.json")).art || {}; } catch { /* no pictures */ } if (route() !== h) return; }
-    const out = kind === "place" ? vizSkyline(id, w, hh) : kind === "genre" ? (vizMotif(id, w, hh) || vizRiver("genre", id, w, hh)) : kind === "wave" ? vizBeam(id, w, hh)
+    if (kind === "decade" || kind === "wave") { try { art = (await shard("canon/atlas/art.json")).art || {}; } catch { /* no pictures */ } if (route() !== h) return; }
+    const out = kind === "place" ? vizSkyline(id, w, hh) : kind === "genre" ? (vizMotif(id, w, hh) || vizRiver("genre", id, w, hh)) : kind === "wave" ? vizProjector(id, w, hh + 60, art)
       : kind === "maestro" ? vizRecord(id, w, hh + 60) : kind === "decade" ? vizReel(id, w, hh, art) : kind === "raga" ? vizDay(id, w, hh + 40) : null;
     if (!out) { fig.remove(); return; }
     box.innerHTML = out.svg; box.className = "at-vizbox " + (out.cls || kind);
