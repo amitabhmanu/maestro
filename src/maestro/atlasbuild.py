@@ -354,7 +354,7 @@ def films_lens(regs: dict[str, dict[str, Any]], songs: dict[str, dict[int, list[
                     forms.setdefault(k, {})[form] = forms.setdefault(k, {}).get(form, 0) + 1
             for lg in dict.fromkeys(f.get("lang") or []):
                 _bump(langs, lg, d)
-        best = lambda by: sorted(by.items(), key=lambda kv: -sum(kv[1].values()))[:top]
+        best = lambda by: sorted(by.items(), key=lambda kv: (-sum(kv[1].values()), str(kv[0])))[:top]  # ties by name
         out["registers"][slug] = {
             "teams": [{"composer": m, "lyricist": ly, "films": by} for (m, ly), by in best(teams)],
             "banners": [{"name": max(forms[k].items(), key=lambda kv: kv[1])[0], "films": by} for k, by in best(banners)],

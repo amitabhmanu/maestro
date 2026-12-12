@@ -117,7 +117,7 @@ const ATLAS = (() => {
     else if (p[0] === "waves") { body = wavesPage(); active = "waves"; }
     else if (p[0] === "wave" && L().waves[p[1]]) { body = wavePage(p[1]); active = "waves"; }
     else if (p[0] === "more") { body = morePage(); active = "more"; }
-    else if (p[0] === "decade" && /^\d{4}s$/.test(p[1] || "")) { body = decadePage(p[1]); active = "more"; }
+    else if (p[0] === "decade" && knownDecades().includes(p[1])) { body = decadePage(p[1]); active = "more"; }
     else if (p[0] === "maestros") { body = maestrosPage(); active = "maestros"; }
     else if (p[0] === "maestro" && Object.hasOwn(A.d.canons, p[1] || "")) { body = maestroPage(p[1]); active = "maestros"; }
     else if (p[0] === "lens" && LENSES[p[1]]) {
@@ -418,9 +418,9 @@ const ATLAS = (() => {
   const cap2 = s => s ? s[0].toUpperCase() + s.slice(1) : s;
 
   // ---------------------------------------------------------------- more and decades
+  function knownDecades() { const ds = new Set(); for (const r of Object.values(A.d.registers)) for (const d of Object.keys(r.films)) if (/^\d{4}s$/.test(d)) ds.add(d); return [...ds].sort(); }
   function morePage() {
-    const ds = new Set(); for (const r of Object.values(A.d.registers)) for (const d of Object.keys(r.films)) if (/^\d{4}s$/.test(d)) ds.add(d);
-    const list = [...ds].sort();
+    const list = knownDecades();
     const tot = d => Object.values(A.d.registers).reduce((a, r) => a + (r.films[d] || 0), 0);
     return `<div class="at-wrap at-body"><h1 class="at-h1">More ways in</h1>
       ${section("Decades", `<div class="at-decades">${list.map(d => `<a class="at-card" href="#atlas/decade/${d}"><b>${d}</b><span class="mono muted">${fmt(tot(d))} films</span></a>`).join("")}</div>`, "d-h")}
@@ -442,9 +442,9 @@ const ATLAS = (() => {
       return rows.length ? bars(rows, { href: k => "#atlas/place/" + k }) : `<p class="muted">No places known for this decade.</p>`; };
     const canons = Object.entries(A.d.canons).map(([s, c]) => [c.name, (c.songs || {})[d] || 0, s]).filter(r => r[1]).sort((a, b) => b[1] - a[1]).slice(0, 10);
     const y = DEC(d), waves = Object.entries(L().waves).filter(([, w]) => w.start <= y + 9 && (w.end || 9999) >= y).sort((a, b) => a[1].start - b[1].start);
-    const prev = (y - 10) + "s", next = (y + 10) + "s";
+    const prev = (y - 10) + "s", next = (y + 10) + "s", known = knownDecades();
     return `<section class="at-hero"><div class="at-wrap"><nav class="at-crumbs mono" aria-label="Breadcrumb"><a href="#atlas/more">More</a><span aria-hidden="true">/</span><span>Decades</span></nav>
-      <div class="at-titlerow"><div><h1>The ${esc(d)}</h1><p class="lede"><a href="#atlas/decade/${prev}">← ${prev}</a> · <a href="#atlas/decade/${next}">${next} →</a></p></div>
+      <div class="at-titlerow"><div><h1>The ${esc(d)}</h1><p class="lede">${[known.includes(prev) ? `<a href="#atlas/decade/${prev}">← ${prev}</a>` : "", known.includes(next) ? `<a href="#atlas/decade/${next}">${next} →</a>` : ""].filter(Boolean).join(" · ")}</p></div>
       <dl class="at-stats">${regs.map(([s, r]) => `<div><dt>${esc(r.name.toUpperCase())} FILMS</dt><dd>${fmt(r.films[d])}</dd></div>`).join("")}</dl></div></div></section>
     <div class="at-wrap at-body">
       ${waves.length ? section("Waves", chips(waves.map(([k, w]) => ["#atlas/wave/" + k, `${w.name} ${w.start}–${w.end || ""}`])), "w-h") : ""}
@@ -571,7 +571,7 @@ const ATLAS = (() => {
         <td>${names(x.sc)}</td>
         <td><div class="at-acts">${x.id != null && tid ? `<button type="button" class="at-gem${on ? " on" : ""}" data-gem="${x.id}" aria-pressed="${!!on}" title="Tag this song as a gem">${on ? "★" : "☆"}</button>` : ""}<a href="${esc(ytSearch(`${x.t} ${f.t} ${f.y || ""}`))}" target="_blank" rel="noopener noreferrer" title="A YouTube search, not a known video">Search</a></div></td></tr>`;
     };
-    return `<section class="at-hero"><div class="at-wrap"><nav class="at-crumbs mono" aria-label="Breadcrumb"><a href="#atlas/decade/${esc(d)}">${esc(d)}</a><span aria-hidden="true">/</span><span>${esc(regName(reg))}</span></nav>
+    return `<section class="at-hero"><div class="at-wrap"><nav class="at-crumbs mono" aria-label="Breadcrumb">${/^\d{4}s$/.test(d) ? `<a href="#atlas/decade/${esc(d)}">${esc(d)}</a>` : `<span>Undated</span>`}<span aria-hidden="true">/</span><span>${esc(regName(reg))}</span></nav>
       <div class="at-filmhead">${img ? `<figure class="at-poster"><img src="${esc(img.thumb)}" alt="${esc(img.role === "poster" ? "Poster of " + f.t : "Still from " + f.t)}" referrerpolicy="no-referrer"><figcaption><a href="${esc(img.page)}">${esc(img.credit)}</a></figcaption></figure>` : ""}
         <div class="at-filminfo"><span class="k mono">${esc((ind ? ind.name : regName(reg)).toUpperCase())}${f.y ? " · " + f.y : ""}${nNew ? " · " + plural(nNew, "song").toUpperCase() : ""}</span>
           <h1>${esc(f.t)}</h1>${a.h || (a.a && a.a.length) ? `<p class="lede">${[a.h ? esc(a.h) : "", a.a && a.a.length ? "also " + names(a.a) : ""].filter(Boolean).join(" · ")}</p>` : ""}

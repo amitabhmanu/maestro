@@ -164,3 +164,14 @@ def test_gemness_models():
     assert gemness.scores({"picked": True}) == {"provisional": {"score": 100, "basis": "expert"}}
     ids = [m["id"] for m in gemness.describe()["models"]]
     assert len(ids) == len(set(ids))
+
+
+
+
+
+def test_slim_film_leaves_out_empty_fields_but_keeps_zero():
+    f = {"id": 1, "title": "Awara", "title_hi": None, "md": [], "lyr": ["Shailendra"], "songs": 0, "period": "",
+         "flags": [], "extra": {}}
+    from maestro.explore import slim_film
+
+    assert slim_film(f) == {"id": 1, "title": "Awara", "lyr": ["Shailendra"], "songs": 0}

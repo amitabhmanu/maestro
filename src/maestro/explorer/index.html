@@ -2350,6 +2350,7 @@ async function loadFilms() {
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const d = await r.json();
     for (const f of d.films) {
+      for (const k of ["md", "lyr", "sing", "dir", "src", "flags", "alt"]) f[k] ??= []; // empty fields are left out of the file
       f._k = fold([f.title, f.title_hi, ...(f.alt || []), ...f.md, ...f.lyr, ...f.sing, ...f.dir, ...(f.prod || []), ...(f.cast || []).slice(0, 8), ...(f.banner || []), ...(f.label || [])].join(" "));
       f._open = openFlags(f);
       f._kinds = new Set(f._open.map(x => x.kind));

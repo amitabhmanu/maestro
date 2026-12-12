@@ -481,6 +481,7 @@ def write_site(out: Path, snaps: list[dict[str, Any]], registers: list[dict[str,
                                         separators=(",", ":"), default=str), "utf-8")
             reg["song_files"][decade] = f"canon/films/{r['slug']}-songs-{decade}.json"
             written.append(spath)
+        reg["films"] = [slim_film(f) for f in reg.get("films", [])]
         path = out / "canon" / "films" / f"{r['slug']}.json"
         path.write_text(json.dumps(reg, ensure_ascii=False, separators=(",", ":"), default=str), "utf-8")
         written.append(path)
@@ -490,6 +491,12 @@ def write_site(out: Path, snaps: list[dict[str, Any]], registers: list[dict[str,
     idx_path.write_text(json.dumps(index, ensure_ascii=False, indent=1), "utf-8")
     written.append(idx_path)
     return written
+
+
+def slim_film(f: dict[str, Any]) -> dict[str, Any]:
+    """A register film without its empty fields (None, "", [] and {}): the American register's file stays under
+    the Artifact's 16 MB per-file limit. The page fills missing lists back in when it loads the register."""
+    return {k: v for k, v in f.items() if not (v is None or (isinstance(v, (str, list, dict)) and not v))}
 
 
 def serve(out: Path, port: int) -> None:
