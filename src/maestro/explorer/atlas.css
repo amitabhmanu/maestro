@@ -301,10 +301,11 @@ button.at-badge { border: 0; cursor: pointer; }
 .at-soundchip .note { color: #e2b75a; font-size: 18px; }
 .at-soundchip .txt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .at-soundchip .txt span { color: var(--stage-2); }
+.at-soundchip button.play { border-color: #e2b75a; color: #e2b75a; padding: 0 10px; white-space: nowrap; }
 .at-soundchip a { color: #e2b75a; font-size: 12px; white-space: nowrap; }
 .at-soundchip button { background: transparent; border: 1px solid rgba(255, 255, 255, .2); color: var(--stage-ink); border-radius: 8px; min-width: 30px; min-height: 30px; cursor: pointer; }
 @media (prefers-reduced-motion: no-preference) {
-  .at-soundchip.on .note { animation: at-pulse 1.6s ease-in-out infinite; }
+  .at-soundchip.on:not(.quiet) .note { animation: at-pulse 1.6s ease-in-out infinite; }
 }
 @keyframes at-pulse { 50% { opacity: .45; } }
 

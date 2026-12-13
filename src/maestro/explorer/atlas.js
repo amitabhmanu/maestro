@@ -61,7 +61,7 @@ const ATLAS = (() => {
   // With sound on (off by default, kept in the browser), each page plays a short stretch of a song that fits it:
   // the place, genre, wave, decade, raga or maestro's best-known songs with a free recording on the Internet
   // Archive (sound.json). It streams from archive.org; nothing is copied. A film playing in the dock wins.
-  const SND = { on: lsGet("atlasSound") === "on", key: null, el: null, data: null, last: null, timer: 0, fade: 0 };
+  const SND = { on: lsGet("atlasSound") === "on", key: null, el: null, data: null, last: null, timer: 0, fade: 0, resume: null };
   const CLIP_SECONDS = 28;
   function soundKeys(h) {
     const p = h.split("/"), m = h.match(/^([a-z0-9-]+)\/[a-z]+$/);
@@ -99,39 +99,70 @@ const ATLAS = (() => {
     if (hideChip) soundChip().classList.remove("on");
     SND.key = null;
   }
+  // a short note in the chip when sound is on but nothing plays, so silence is never a mystery
+  function soundNote(msg, action = "") {
+    const c = soundChip();
+    c.innerHTML = `<span class="note" aria-hidden="true">♪</span><span class="txt"><span>${esc(msg)}</span></span>${action}<button type="button" data-sound-off aria-label="Turn music off">✕</button>`;
+    c.classList.add("on", "quiet");
+    clearTimeout(SND.timer); if (!action) SND.timer = setTimeout(() => c.classList.remove("on"), 5000);
+  }
   async function soundUpdate(h) {
     if (!SND.on) return;
     if (typeof D !== "undefined" && D.cur) return soundStop();
     const keys = soundKeys(h);
     if (!keys.length) return soundStop();
-    try { SND.data ??= (await shard("canon/atlas/sound.json")).sound || {}; } catch { return; }
+    try { SND.data ??= (await shard("canon/atlas/sound.json")).sound || {}; }
+    catch (e) { soundStop(false); return soundNote(`Could not load the page music (${e && e.message ? "HTTP " + e.message : "network error"}).`); }
     const key = keys.find(k => (SND.data[k] || []).length);
-    if (!key) return soundStop();
+    if (!key) { soundStop(false); return soundNote("No free recording for this page yet: music plays on Hindi film pages (places, genres, ragas, Rafi and Lata)."); }
     if (key === SND.key && SND.el && !SND.el.paused) return;
     const list = SND.data[key].filter(c => /^https:\/\/archive\.org\/download\//.test(c.a));
-    const pool = list.length > 1 ? list.filter(c => c.a !== SND.last) : list;
-    const clip = pool[Math.floor(Math.random() * pool.length)]; if (!clip) return;
-    SND.key = key; SND.last = clip.a;
-    const start = () => {
+    SND.key = key;
+    const tried = new Set();
+    const pick = () => {
+      let pool = list.filter(c => !tried.has(c.a));
+      if (pool.length > 1) pool = pool.filter(c => c.a !== SND.last);
+      return pool[Math.floor(Math.random() * pool.length)];
+    };
+    const start = clip => {
+      if (!clip) return soundNote("The recordings for this page could not be reached on archive.org just now.");
+      if (SND.key !== key) return;  // the visitor has moved on
+      tried.add(clip.a); SND.last = clip.a;
       const a = SND.el || (SND.el = new Audio());
       a.preload = "auto"; a.volume = 0; a.src = clip.a;
       a.onplay = () => document.documentElement.classList.add("at-playing");
       a.onpause = a.onended = () => document.documentElement.classList.remove("at-playing");
+      a.onerror = () => { if (tried.size < 4) start(pick()); else soundNote("The recordings for this page could not be reached on archive.org just now."); };
       a.onloadedmetadata = () => { if (isFinite(a.duration) && a.duration > 60) a.currentTime = Math.min(35, a.duration * .2); };
-      a.play().then(() => {
+      const playing = () => {
         fadeTo(.7, 900);
         clearTimeout(SND.timer); SND.timer = setTimeout(() => fadeTo(0, 2500, () => a.pause()), CLIP_SECONDS * 1000);
-      }).catch(() => {});
+      };
       const c = soundChip();
-      c.innerHTML = `<span class="note" aria-hidden="true">♪</span><span class="txt"><b>${esc(clip.t)}</b> <span>${esc(clip.m)}${clip.f ? " · " + esc(clip.f) : ""}${clip.y ? " (" + clip.y + ")" : ""}${clip.r ? " · raga " + esc(clip.r) : ""}</span></span><a href="${esc(clip.p)}" rel="noopener" title="The recording on the Internet Archive">archive.org</a><button type="button" data-sound-off aria-label="Turn music off">✕</button>`;
-      c.classList.add("on");
+      const showClip = () => {
+        c.innerHTML = `<span class="note" aria-hidden="true">♪</span><span class="txt"><b>${esc(clip.t)}</b> <span>${esc(clip.m)}${clip.f ? " · " + esc(clip.f) : ""}${clip.y ? " (" + clip.y + ")" : ""}${clip.r ? " · raga " + esc(clip.r) : ""}</span></span><a href="${esc(clip.p)}" rel="noopener" title="The recording on the Internet Archive">archive.org</a><button type="button" data-sound-off aria-label="Turn music off">✕</button>`;
+        c.classList.remove("quiet"); c.classList.add("on");
+      };
+      showClip();
+      a.play().then(playing).catch(err => {
+        if (err && err.name === "NotAllowedError") {
+          // the browser wants a click before it plays sound: offer one
+          soundNote(`Your browser is holding back the music: ${clip.t}.`, `<button type="button" class="play" data-sound-play aria-label="Play">▶ Play</button>`);
+          SND.resume = () => { showClip(); a.play().then(playing).catch(() => {}); };
+        }
+        // other failures come through onerror, which tries the next recording
+      });
     };
-    if (SND.el && !SND.el.paused) fadeTo(0, 450, () => { SND.el.pause(); start(); }); else start();
+    if (SND.el && !SND.el.paused) fadeTo(0, 450, () => { SND.el.pause(); start(pick()); }); else start(pick());
   }
+  document.addEventListener("click", ev => {
+    if (ev.target.closest("[data-sound-play]") && SND.resume) { const r = SND.resume; SND.resume = null; r(); }
+  });
   document.addEventListener("click", ev => {
     const b = ev.target.closest("[data-sound-btn], [data-sound-off]"); if (!b) return;
     SND.on = b.hasAttribute("data-sound-btn") ? !SND.on : false;
     lsSet("atlasSound", SND.on ? "on" : "off");
+    if (SND.on && !SND.el) { SND.el = new Audio(); SND.el.play().catch(() => {}); }  // made inside the click, so browsers let it play later
     document.querySelectorAll("[data-sound-btn]").forEach(x => x.outerHTML = soundBtn());
     if (SND.on) soundUpdate((location.hash || "").slice(1)); else soundStop();
   });
