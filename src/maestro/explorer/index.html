@@ -2034,8 +2034,8 @@ function alertBox(msg) { document.getElementById("main").insertAdjacentHTML("aft
 // ---------------------------------------------------------------- maestros: the catalogue and the crate
 // catalogue.json lists the maestros the explorer offers (names, years and ids from Wikidata). A maestro whose
 // canon snapshot is in canon/index.json opens; the rest are shown as in progress or coming soon.
-const REGION_ORDER = ["South Asia", "Middle East & Africa", "The Americas", "Europe", "East Asia"];
-const ROLE_FILTERS = [["singer", "Singers"], ["composer", "Composers"], ["lyricist", "Lyricists"], ["instrumentalist", "Instrumentalists"], ["conductor", "Conductors"]];
+const REGION_ORDER = ["South Asia", "Middle East & Africa", "The Americas", "Europe", "East Asia", "Oceania"];
+const ROLE_FILTERS = [["singer", "Singers"], ["composer", "Composers"], ["lyricist", "Lyricists"], ["instrumentalist", "Instrumentalists"], ["conductor", "Conductors"], ["producer", "Producers"]];
 const hueOf = s => { let h = 7; for (const c of String(s)) h = (h * 31 + c.codePointAt(0)) % 360; return h; };
 function initials(name) {
   const w = String(name).replace(/[.'’]/g, " ").split(/\s+/).filter(Boolean);

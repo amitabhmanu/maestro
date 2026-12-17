@@ -753,6 +753,8 @@ def home_of(atlas: Atlas, entry: dict[str, Any] | None) -> dict[str, Any]:
     pid = atlas.places.index.get(_key(entry.get("country") or ""))
     # only a genre the catalogue names whole: a mixed label ('Qawwali and film songs') says nothing of one song
     g = atlas.genres.lookup("catalogue", entry.get("genre") or "")
+    if entry.get("atlas_genre") in atlas.genres.rows:  # the catalogue may name the atlas genre itself
+        g = entry["atlas_genre"]
     # the home city: where the maestro lived and worked (catalogue `city`, a place id or name), not the birthplace
     c = entry.get("city") or ""
     city = c if c in atlas.places.rows else atlas.places.index.get(_key(c)) if c else None
@@ -1205,11 +1207,7 @@ def shelves(atlas: Atlas, catalogue: dict[str, Any], one_hit: list[dict[str, str
         for m in catalogue.get("maestros", []):
             if m.get("collection") != cid:
                 continue
-            pid = atlas.places.index.get(_key(m.get("country") or ""))
-            gs = atlas.genres.lookup_all("catalogue", m.get("genre") or "")
-            members.append({"name": m["name"], "wikidata": m.get("wikidata"), "roles": m.get("roles") or [],
-                            "canon": canons.get(m.get("wikidata") or ""),
-                            "place": [pid] if pid else [], "genre": gs, "wave": []})
+            members.append(_member(atlas, m, canons))
         groups.append({"id": re.sub(r"[^a-z0-9]+", "-", cid.lower()).strip("-"), "name": cid, "about": about,
                        "members": members})
     if one_hit is not None:
@@ -1237,6 +1235,12 @@ def shelves(atlas: Atlas, catalogue: dict[str, Any], one_hit: list[dict[str, str
                        "about": "Bollywood singers, composers and lyricists with exactly one hit (Binaca Geetmala "
                                 "1953-1983 and Songs of Yore's memorable songs 1939-1951), placed by their hit film.",
                        "members": members})
+    # a shelf per music wave: the catalogue maestros whose `waves` name it
+    for wid, w in atlas.waves.items():
+        members = [_member(atlas, m, canons) for m in catalogue.get("maestros", []) if wid in (m.get("waves") or [])]
+        if members:
+            groups.append({"id": f"wave-{wid}", "name": w["name"], "about": w.get("definition") or "",
+                           "wave": wid, "members": members})
     by_place: dict[str, dict[str, int]] = {}
     by_genre: dict[str, dict[str, int]] = {}
     for gr in groups:
@@ -1249,6 +1253,43 @@ def shelves(atlas: Atlas, catalogue: dict[str, Any], one_hit: list[dict[str, str
                 by_genre.setdefault(gid, {}).setdefault(gr["id"], 0)
                 by_genre[gid][gr["id"]] += 1
     return {"format": "maestro-atlas-shelves/1", "shelves": groups, "by_place": by_place, "by_genre": by_genre}
+
+
+def _member(atlas: Atlas, m: dict[str, Any], canons: dict[str, str]) -> dict[str, Any]:
+    """A catalogue maestro on a shelf: placed at the home city (else the country), filed under the atlas genre the
+    catalogue names (else its genre label) and the music waves it lists."""
+    home = home_of(atlas, m)
+    pid = home.get("city") or home.get("place")
+    gs = home["genres"] or atlas.genres.lookup_all("catalogue", m.get("genre") or "")
+    return {"name": m["name"], "wikidata": m.get("wikidata"), "roles": m.get("roles") or [],
+            "canon": canons.get(m.get("wikidata") or ""), "place": [pid] if pid else [], "genre": gs,
+            "wave": [w for w in m.get("waves") or [] if w in atlas.waves]}
+
+
+def maestro_waves(atlas: Atlas, entry: dict[str, Any], now: int = 2026) -> list[str]:
+    """The music waves a catalogue maestro belongs to: a wave whose style rule takes the maestro's atlas genre,
+    whose place rule (if any) takes their home city or country, and whose years meet their working life (from age
+    18, or a group's founding, to death or now). Curated waves need the reviewed list instead."""
+    home = home_of(atlas, entry)
+    gids = home["genres"]
+    born, died = entry.get("born"), entry.get("died")
+    if not gids or not isinstance(born, int):
+        return []
+    lo, hi = born + (0 if entry.get("group") else 18), died if isinstance(died, int) else now
+    places = [{"id": p, "src": "home"} for p in (home.get("city"), home.get("place")) if p]
+    genres = [{"id": g, "src": "maestro"} for g in gids]
+    out = []
+    for w in music_waves_span(atlas, lo, hi):
+        year = max(lo, w["start"])
+        if any(x["id"] == w["id"] for x in music_waves(atlas, year, genres, places, entry.get("wikidata"))):
+            out.append(w["id"])
+    return out
+
+
+def music_waves_span(atlas: Atlas, lo: int, hi: int) -> list[dict[str, Any]]:
+    """Music waves alive at some point between two years."""
+    return [w for w in atlas.waves.values() if w["industry"] == MUSIC and w["start"] is not None
+            and w["start"] <= hi and (w["end"] or 9999) >= lo]
 
 
 def review_json(atlas: Atlas) -> dict[str, Any]:

@@ -101,6 +101,19 @@ zaf	South Africa	country	africa	Q258	-29.0000	24.0000
 mli	Mali	country	africa	Q912	17.0000	-4.0000					
 sen	Senegal	country	africa	Q1041	14.3667	-14.2833					
 eth	Ethiopia	country	africa	Q115	9.0000	40.0000					
+bgd	Bangladesh	country	south-asia	Q902	24.0167	89.8667					
+mar	Morocco	country	mena	Q1028	32.0	-6.0					
+isr	Israel	country	mena	Q801	31.0	35.0					
+tza	Tanzania	country	africa	Q924	-6.3069	34.8539					
+tto	Trinidad and Tobago	country	latin-america	Q754	10.6667	-61.5167					
+hti	Haiti	country	latin-america	Q790	19.0	-72.8					
+pol	Poland	country	europe	Q36	52.0	19.0					
+hun	Hungary	country	europe	Q28	47.0	19.0					
+can	Canada	country	north-america	Q16	56.0	-109.0					
+tha	Thailand	country	southeast-asia	Q869	14.0	101.0					
+vnm	Vietnam	country	southeast-asia	Q881	16.0	108.0					
+phl	Philippines	country	southeast-asia	Q928	12.0	123.0					
+aus	Australia	country	oceania	Q408	-25.0	133.0					
 vienna	Vienna	city	aut	Q1741	48.2083	16.3725	Wien			music_centre	Viennese classicism (Haydn, Mozart, Beethoven, Schubert), the waltz, the Second Viennese School.
 venice	Venice	city	ita	Q641	45.4397	12.3319	Venezia			music_centre	First public opera house (1637); Monteverdi, Vivaldi.
 naples	Naples	city	ita	Q2634	40.8358	14.2486	Napoli			music_centre	Opera buffa and seria schools; canzone napoletana.
@@ -174,3 +187,14 @@ pretoria	Pretoria	city	zaf	Q3926	-25.7464	28.1881	Tshwane			music_centre	Amapian
 bamako	Bamako	city	mli	Q3703	12.6458	-7.9922				music_centre	Mande song, Wassoulou, desert blues.
 dakar	Dakar	city	sen	Q3718	14.6726	-17.4320				music_centre	Mbalax.
 addis-ababa	Addis Ababa	city	eth	Q3624	9.0358	38.7525	Addis Abeba			music_centre	Ethio-jazz and the 1970s golden age.
+essaouira	Essaouira	city	mar	Q216939	31.513	-9.7687				music_centre	Gnawa: the Gnaoua World Music Festival since 1998.
+tel-aviv	Tel Aviv	city	isr	Q33935	32.08	34.78					Mizrahi music and the Israeli record industry.
+zanzibar	Zanzibar City	city	tza	Q2222874	-6.1667	39.2	Zanzibar			music_centre	Taarab: Siti binti Saad and the Ikhwani Safaa orchestra.
+port-of-spain	Port of Spain	city	tto	Q39178	10.6667	-61.5167				music_centre	Calypso and steelpan; the Carnival tents.
+port-au-prince	Port-au-Prince	city	hti	Q34261	18.5469	-72.3403				music_centre	Kompa (Nemours Jean-Baptiste, 1955).
+budapest	Budapest	city	hun	Q1781	47.4983	19.0408					
+bangkok	Bangkok	city	tha	Q1861	13.75	100.5167					
+ho-chi-minh-city	Ho Chi Minh City	city	vnm	Q1854	10.7756	106.7019	Saigon				Saigon until 1976.
+manila	Manila	city	phl	Q1461	14.5958	120.9772				music_centre	OPM (Original Pilipino Music).
+honolulu	Honolulu	city	usa	Q18094	21.3047	-157.8572				music_centre	Hawaiian slack-key and steel guitar.
+durban	Durban	city	zaf	Q5468	-29.8583	31.025					Isicathamiya (Ladysmith Black Mambazo).

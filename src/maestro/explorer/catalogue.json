@@ -1,15 +1,24 @@
 {
  "format": "maestro-catalogue/1",
- "about": "Maestros the explorer offers. A maestro whose canon snapshot is loaded (matched by Wikidata id) opens; status 'building' marks a canon under way; the rest are planned. Birth and death years and ids from Wikidata. A collection (e.g. 'Rare and revered': small output, few or no chart hits, high esteem) groups maestros on a shelf of their own, each with a one-line note. `city` is the home city (a places.tsv id: where the maestro lived and worked, not the birthplace); a non-film song with no recorded place takes it.",
+ "about": "Maestros the explorer offers. A maestro whose canon snapshot is loaded (matched by Wikidata id) opens; status 'building' marks a canon under way; the rest are planned. Birth and death years and ids from Wikidata. A collection (e.g. 'Rare and revered': small output, few or no chart hits, high esteem) groups maestros on a shelf of their own, each with a one-line note. `city` is the home city (a places.tsv id: where the maestro lived and worked, not the birthplace); a non-film song with no recorded place takes it. `atlas_genre` names the atlas genre directly (genres.tsv id) where the label alone does not; `waves` lists the music waves the maestro's genre, home and working years meet (maestro_waves); `group` marks a band or partnership (years are its founding and end).",
  "regions": {
   "SA": "South Asia",
   "AM": "The Americas",
   "EU": "Europe",
   "MEA": "Middle East & Africa",
-  "EA": "East Asia"
+  "EA": "East Asia",
+  "OC": "Oceania"
  },
  "collections": {
-  "Rare and revered": "Singers, classical masters, composers and lyricists of Hindi cinema with a small film output, few or no chart hits, and lasting esteem."
+  "Rare and revered": "Singers, classical masters, composers and lyricists of Hindi cinema with a small film output, few or no chart hits, and lasting esteem.",
+  "World: South Asia": "Classical, devotional, regional film and diaspora masters of South Asia beyond Hindi film.",
+  "World: Middle East and North Africa": "Cairo, Beirut, Istanbul, Tehran, Oran: the voices and composers of the region.",
+  "World: Africa": "Congolese rumba, highlife, Afrobeat, Mande song, South African and Ethiopian masters.",
+  "World: Latin America and the Caribbean": "Tango, son, salsa, samba, bossa nova, nueva canción, ranchera, reggae and their makers.",
+  "World: Europe": "From Monteverdi to ABBA: art music, flamenco, rebetiko and European pop.",
+  "World: North America": "Blues, jazz, country, rock and roll, soul, hip hop, house and techno.",
+  "World: East and Southeast Asia": "Peking opera, shidaiqu, Cantopop, city pop, K-pop, dangdut and more.",
+  "World: Oceania and the Pacific": "Hawaiian and Aboriginal Australian song."
  },
  "maestros": [
   {
@@ -23,7 +32,11 @@
    "roles": [
     "singer"
    ],
-   "genre": "Hindi film songs"
+   "genre": "Hindi film songs",
+   "waves": [
+    "mw-sound-film",
+    "mw-partition"
+   ]
   },
   {
    "name": "Lata Mangeshkar",
@@ -37,7 +50,11 @@
     "singer"
    ],
    "genre": "Hindi film songs",
-   "status": "building"
+   "status": "building",
+   "waves": [
+    "mw-sound-film",
+    "mw-partition"
+   ]
   },
   {
    "name": "Kishore Kumar",
@@ -50,7 +67,11 @@
    "roles": [
     "singer"
    ],
-   "genre": "Hindi film songs"
+   "genre": "Hindi film songs",
+   "waves": [
+    "mw-sound-film",
+    "mw-partition"
+   ]
   },
   {
    "name": "Asha Bhosle",
@@ -63,7 +84,11 @@
    "genre": "Hindi film songs",
    "died": 2026,
    "country": "India",
-   "city": "bombay"
+   "city": "bombay",
+   "waves": [
+    "mw-sound-film",
+    "mw-partition"
+   ]
   },
   {
    "name": "Mukesh",
@@ -76,7 +101,11 @@
    "roles": [
     "singer"
    ],
-   "genre": "Hindi film songs"
+   "genre": "Hindi film songs",
+   "waves": [
+    "mw-sound-film",
+    "mw-partition"
+   ]
   },
   {
    "name": "Manna Dey",
@@ -89,7 +118,11 @@
    "roles": [
     "singer"
    ],
-   "genre": "Hindi and Bengali film songs"
+   "genre": "Hindi and Bengali film songs",
+   "waves": [
+    "mw-sound-film",
+    "mw-partition"
+   ]
   },
   {
    "name": "Geeta Dutt",
@@ -102,7 +135,11 @@
    "roles": [
     "singer"
    ],
-   "genre": "Hindi film songs"
+   "genre": "Hindi film songs",
+   "waves": [
+    "mw-sound-film",
+    "mw-partition"
+   ]
   },
   {
    "name": "Shamshad Begum",
@@ -115,7 +152,11 @@
    "roles": [
     "singer"
    ],
-   "genre": "Hindi film songs"
+   "genre": "Hindi film songs",
+   "waves": [
+    "mw-sound-film",
+    "mw-partition"
+   ]
   },
   {
    "name": "Mahendra Kapoor",
@@ -128,7 +169,11 @@
    "roles": [
     "singer"
    ],
-   "genre": "Hindi film songs"
+   "genre": "Hindi film songs",
+   "waves": [
+    "mw-sound-film",
+    "mw-partition"
+   ]
   },
   {
    "name": "Suman Kalyanpur",
@@ -141,7 +186,11 @@
    "roles": [
     "singer"
    ],
-   "genre": "Hindi film songs"
+   "genre": "Hindi film songs",
+   "waves": [
+    "mw-sound-film",
+    "mw-partition"
+   ]
   },
   {
    "name": "Hemant Kumar",
@@ -155,7 +204,11 @@
     "singer",
     "composer"
    ],
-   "genre": "Hindi and Bengali film songs"
+   "genre": "Hindi and Bengali film songs",
+   "waves": [
+    "mw-sound-film",
+    "mw-partition"
+   ]
   },
   {
    "name": "Talat Mahmood",
@@ -168,7 +221,11 @@
    "roles": [
     "singer"
    ],
-   "genre": "Film songs and ghazals"
+   "genre": "Film songs and ghazals",
+   "waves": [
+    "mw-sound-film",
+    "mw-partition"
+   ]
   },
   {
    "name": "S. D. Burman",
@@ -181,7 +238,10 @@
     "composer",
     "singer"
    ],
-   "genre": "Hindi and Bengali film music"
+   "genre": "Hindi and Bengali film music",
+   "waves": [
+    "mw-sound-film"
+   ]
   },
   {
    "name": "R. D. Burman",
@@ -193,7 +253,10 @@
    "roles": [
     "composer"
    ],
-   "genre": "Hindi film music"
+   "genre": "Hindi film music",
+   "waves": [
+    "mw-sound-film"
+   ]
   },
   {
    "name": "Naushad",
@@ -205,7 +268,10 @@
    "roles": [
     "composer"
    ],
-   "genre": "Hindi film music"
+   "genre": "Hindi film music",
+   "waves": [
+    "mw-sound-film"
+   ]
   },
   {
    "name": "Madan Mohan",
@@ -217,7 +283,10 @@
    "roles": [
     "composer"
    ],
-   "genre": "Hindi film music"
+   "genre": "Hindi film music",
+   "waves": [
+    "mw-sound-film"
+   ]
   },
   {
    "name": "O. P. Nayyar",
@@ -229,7 +298,10 @@
    "roles": [
     "composer"
    ],
-   "genre": "Hindi film music"
+   "genre": "Hindi film music",
+   "waves": [
+    "mw-sound-film"
+   ]
   },
   {
    "name": "Sahir Ludhianvi",
@@ -241,7 +313,10 @@
    "roles": [
     "lyricist"
    ],
-   "genre": "Hindi and Urdu film lyrics"
+   "genre": "Hindi and Urdu film lyrics",
+   "waves": [
+    "mw-sound-film"
+   ]
   },
   {
    "name": "Gulzar",
@@ -252,7 +327,10 @@
    "roles": [
     "lyricist"
    ],
-   "genre": "Hindi film lyrics"
+   "genre": "Hindi film lyrics",
+   "waves": [
+    "mw-sound-film"
+   ]
   },
   {
    "name": "A. R. Rahman",
@@ -327,7 +405,11 @@
    "roles": [
     "singer"
    ],
-   "genre": "Film songs and ghazals"
+   "genre": "Film songs and ghazals",
+   "waves": [
+    "mw-sound-film",
+    "mw-partition"
+   ]
   },
   {
    "name": "Mehdi Hassan",
@@ -340,7 +422,10 @@
    "roles": [
     "singer"
    ],
-   "genre": "Ghazal"
+   "genre": "Ghazal",
+   "waves": [
+    "mw-partition"
+   ]
   },
   {
    "name": "Nusrat Fateh Ali Khan",
@@ -353,7 +438,10 @@
    "roles": [
     "singer"
    ],
-   "genre": "Qawwali"
+   "genre": "Qawwali",
+   "waves": [
+    "mw-world-music"
+   ]
   },
   {
    "name": "Rahat Fateh Ali Khan",
@@ -376,7 +464,10 @@
    "roles": [
     "singer"
    ],
-   "genre": "Malayalam film songs"
+   "genre": "Malayalam film songs",
+   "waves": [
+    "mw-sound-film"
+   ]
   },
   {
    "name": "Umm Kulthum",
@@ -413,7 +504,10 @@
     "instrumentalist",
     "singer"
    ],
-   "genre": "Afrobeat"
+   "genre": "Afrobeat",
+   "waves": [
+    "mw-african-independence"
+   ]
   },
   {
    "name": "Miriam Makeba",
@@ -449,7 +543,10 @@
     "singer",
     "composer"
    ],
-   "genre": "Mbalax"
+   "genre": "Mbalax",
+   "waves": [
+    "mw-african-independence"
+   ]
   },
   {
    "name": "Eddy Arnold",
@@ -462,7 +559,11 @@
    "roles": [
     "singer"
    ],
-   "genre": "Country"
+   "genre": "Country",
+   "waves": [
+    "mw-record-radio",
+    "mw-nashville-sound"
+   ]
   },
   {
    "name": "Hank Williams",
@@ -512,7 +613,10 @@
    "roles": [
     "singer"
    ],
-   "genre": "Traditional pop"
+   "genre": "Traditional pop",
+   "waves": [
+    "mw-tin-pan-alley"
+   ]
   },
   {
    "name": "Ella Fitzgerald",
@@ -524,7 +628,10 @@
    "roles": [
     "singer"
    ],
-   "genre": "Jazz"
+   "genre": "Jazz",
+   "waves": [
+    "mw-jazz-age"
+   ]
   },
   {
    "name": "Billie Holiday",
@@ -536,7 +643,10 @@
    "roles": [
     "singer"
    ],
-   "genre": "Jazz"
+   "genre": "Jazz",
+   "waves": [
+    "mw-jazz-age"
+   ]
   },
   {
    "name": "Louis Armstrong",
@@ -549,7 +659,10 @@
     "instrumentalist",
     "singer"
    ],
-   "genre": "Jazz"
+   "genre": "Jazz",
+   "waves": [
+    "mw-jazz-age"
+   ]
   },
   {
    "name": "Duke Ellington",
@@ -562,7 +675,10 @@
     "composer",
     "conductor"
    ],
-   "genre": "Jazz"
+   "genre": "Jazz",
+   "waves": [
+    "mw-jazz-age"
+   ]
   },
   {
    "name": "Cole Porter",
@@ -575,7 +691,10 @@
     "composer",
     "lyricist"
    ],
-   "genre": "Great American Songbook"
+   "genre": "Great American Songbook",
+   "waves": [
+    "mw-tin-pan-alley"
+   ]
   },
   {
    "name": "Irving Berlin",
@@ -588,7 +707,10 @@
     "composer",
     "lyricist"
    ],
-   "genre": "Great American Songbook"
+   "genre": "Great American Songbook",
+   "waves": [
+    "mw-tin-pan-alley"
+   ]
   },
   {
    "name": "Johnny Mercer",
@@ -601,7 +723,10 @@
    "roles": [
     "lyricist"
    ],
-   "genre": "Great American Songbook"
+   "genre": "Great American Songbook",
+   "waves": [
+    "mw-tin-pan-alley"
+   ]
   },
   {
    "name": "Aretha Franklin",
@@ -613,7 +738,10 @@
    "roles": [
     "singer"
    ],
-   "genre": "Soul"
+   "genre": "Soul",
+   "waves": [
+    "mw-soul-motown"
+   ]
   },
   {
    "name": "Bob Dylan",
@@ -626,7 +754,10 @@
     "composer",
     "lyricist"
    ],
-   "genre": "Folk and rock"
+   "genre": "Folk and rock",
+   "waves": [
+    "mw-folk-protest"
+   ]
   },
   {
    "name": "Carlos Gardel",
@@ -639,7 +770,10 @@
     "singer",
     "composer"
    ],
-   "genre": "Tango"
+   "genre": "Tango",
+   "waves": [
+    "mw-port-dances"
+   ]
   },
   {
    "name": "Antônio Carlos Jobim",
@@ -651,7 +785,10 @@
    "roles": [
     "composer"
    ],
-   "genre": "Bossa nova"
+   "genre": "Bossa nova",
+   "waves": [
+    "mw-bossa-tropicalia"
+   ]
   },
   {
    "name": "Caetano Veloso",
@@ -663,7 +800,10 @@
     "singer",
     "composer"
    ],
-   "genre": "MPB, Tropicália"
+   "genre": "MPB, Tropicália",
+   "waves": [
+    "mw-bossa-tropicalia"
+   ]
   },
   {
    "name": "Mercedes Sosa",
@@ -675,7 +815,10 @@
    "roles": [
     "singer"
    ],
-   "genre": "Nueva canción"
+   "genre": "Nueva canción",
+   "waves": [
+    "mw-folk-protest"
+   ]
   },
   {
    "name": "Celia Cruz",
@@ -687,7 +830,10 @@
    "roles": [
     "singer"
    ],
-   "genre": "Salsa"
+   "genre": "Salsa",
+   "waves": [
+    "mw-salsa"
+   ]
   },
   {
    "name": "Jean Wiener",
@@ -838,7 +984,10 @@
    "roles": [
     "singer"
    ],
-   "genre": "Mandopop"
+   "genre": "Mandopop",
+   "waves": [
+    "mw-east-asian-pop"
+   ]
   },
   {
    "name": "Hibari Misora",
@@ -850,7 +999,10 @@
    "roles": [
     "singer"
    ],
-   "genre": "Kayōkyoku, enka"
+   "genre": "Kayōkyoku, enka",
+   "waves": [
+    "mw-east-asian-pop"
+   ]
   },
   {
    "name": "Jagjit Kaur",
@@ -866,7 +1018,11 @@
    "genre": "Hindi film songs",
    "collection": "Rare and revered",
    "note": "27 film songs, no chart hits: Khayyam's quietest songs (Shagoon, Bazaar, Umrao Jaan).",
-   "status": "building"
+   "status": "building",
+   "waves": [
+    "mw-sound-film",
+    "mw-partition"
+   ]
   },
   {
    "name": "Meena Kapoor",
@@ -880,7 +1036,10 @@
    ],
    "genre": "Hindi film songs",
    "collection": "Rare and revered",
-   "note": "Anil Biswas's main voice: Rasiya re man basiya, Kachchi hai umariya."
+   "note": "Anil Biswas's main voice: Rasiya re man basiya, Kachchi hai umariya.",
+   "waves": [
+    "mw-sound-film"
+   ]
   },
   {
    "name": "Mubarak Begum",
@@ -894,7 +1053,10 @@
    ],
    "genre": "Hindi film songs",
    "collection": "Rare and revered",
-   "note": "Kabhi tanhaiyon mein: two chart songs, then obscurity."
+   "note": "Kabhi tanhaiyon mein: two chart songs, then obscurity.",
+   "waves": [
+    "mw-sound-film"
+   ]
   },
   {
    "name": "Sudha Malhotra",
@@ -907,7 +1069,10 @@
    ],
    "genre": "Hindi film songs",
    "collection": "Rare and revered",
-   "note": "Tum mujhe bhool bhi jao; left playback young."
+   "note": "Tum mujhe bhool bhi jao; left playback young.",
+   "waves": [
+    "mw-sound-film"
+   ]
   },
   {
    "name": "Surinder Kaur",
@@ -921,7 +1086,10 @@
    ],
    "genre": "Hindi film songs",
    "collection": "Rare and revered",
-   "note": "Nightingale of Punjab, a brief Hindi film spell (1947-52)."
+   "note": "Nightingale of Punjab, a brief Hindi film spell (1947-52).",
+   "waves": [
+    "mw-sound-film"
+   ]
   },
   {
    "name": "Parul Ghosh",
@@ -935,7 +1103,10 @@
    ],
    "genre": "Hindi film songs",
    "collection": "Rare and revered",
-   "note": "Anil Biswas's sister: Papiha re (Kismet)."
+   "note": "Anil Biswas's sister: Papiha re (Kismet).",
+   "waves": [
+    "mw-sound-film"
+   ]
   },
   {
    "name": "C. H. Atma",
@@ -949,7 +1120,10 @@
    ],
    "genre": "Hindi film songs",
    "collection": "Rare and revered",
-   "note": "Saigal-style voice; 28 film songs, Nagina (1951)."
+   "note": "Saigal-style voice; 28 film songs, Nagina (1951).",
+   "waves": [
+    "mw-sound-film"
+   ]
   },
   {
    "name": "Talat Aziz",
@@ -1173,7 +1347,11 @@
    "genre": "Hindi film music",
    "collection": "Rare and revered",
    "note": "The composers' composer: Sangdil, Rustom Sohrab; 17 films, no chart hits.",
-   "status": "building"
+   "status": "building",
+   "waves": [
+    "mw-sound-film",
+    "mw-partition"
+   ]
   },
   {
    "name": "S. Mohinder",
@@ -1187,7 +1365,10 @@
    ],
    "genre": "Hindi film music",
    "collection": "Rare and revered",
-   "note": "Guzra hua zamana (Shirin Farhad); Nanak Naam Jahaz Hai."
+   "note": "Guzra hua zamana (Shirin Farhad); Nanak Naam Jahaz Hai.",
+   "waves": [
+    "mw-sound-film"
+   ]
   },
   {
    "name": "Ramlal",
@@ -1234,7 +1415,10 @@
    ],
    "genre": "Hindi film music",
    "collection": "Rare and revered",
-   "note": "Love in Simla, Cha Cha Cha."
+   "note": "Love in Simla, Cha Cha Cha.",
+   "waves": [
+    "mw-sound-film"
+   ]
   },
   {
    "name": "Mukul Roy",
@@ -1270,7 +1454,10 @@
    ],
    "genre": "Hindi film music",
    "collection": "Rare and revered",
-   "note": "Basu Bhattacharya's films: Anubhav, Grihapravesh."
+   "note": "Basu Bhattacharya's films: Anubhav, Grihapravesh.",
+   "waves": [
+    "mw-sound-film"
+   ]
   },
   {
    "name": "Raghunath Seth",
@@ -1285,7 +1472,10 @@
    ],
    "genre": "Hindi film music",
    "collection": "Rare and revered",
-   "note": "Flautist: Phir Bhi, Kissa Kursi Ka."
+   "note": "Flautist: Phir Bhi, Kissa Kursi Ka.",
+   "waves": [
+    "mw-sound-film"
+   ]
   },
   {
    "name": "Vanraj Bhatia",
@@ -1299,7 +1489,10 @@
    ],
    "genre": "Hindi film music",
    "collection": "Rare and revered",
-   "note": "Shyam Benegal's composer: Bhumika, Junoon, Mandi."
+   "note": "Shyam Benegal's composer: Bhumika, Junoon, Mandi.",
+   "waves": [
+    "mw-sound-film"
+   ]
   },
   {
    "name": "Kuldeep Singh",
@@ -1325,7 +1518,10 @@
    ],
    "genre": "Hindi film music",
    "collection": "Rare and revered",
-   "note": "Aandhiyan, Hamsafar, The Householder."
+   "note": "Aandhiyan, Hamsafar, The Householder.",
+   "waves": [
+    "mw-sound-film"
+   ]
   },
   {
    "name": "Pannalal Ghosh",
@@ -1340,7 +1536,10 @@
    ],
    "genre": "Hindi film music",
    "collection": "Rare and revered",
-   "note": "Flute pioneer who scored 1940s films."
+   "note": "Flute pioneer who scored 1940s films.",
+   "waves": [
+    "mw-sound-film"
+   ]
   },
   {
    "name": "Sudhir Phadke",
@@ -1355,7 +1554,10 @@
    ],
    "genre": "Hindi film music",
    "collection": "Rare and revered",
-   "note": "Jyoti kalash chhalke; a Marathi giant."
+   "note": "Jyoti kalash chhalke; a Marathi giant.",
+   "waves": [
+    "mw-sound-film"
+   ]
   },
   {
    "name": "Saraswati Devi",
@@ -1369,7 +1571,10 @@
    ],
    "genre": "Hindi film music",
    "collection": "Rare and revered",
-   "note": "Bombay Talkies, one of the first women composers."
+   "note": "Bombay Talkies, one of the first women composers.",
+   "waves": [
+    "mw-sound-film"
+   ]
   },
   {
    "name": "Hridaynath Mangeshkar",
@@ -1382,7 +1587,10 @@
    ],
    "genre": "Hindi film music",
    "collection": "Rare and revered",
-   "note": "Lekin, Maya Memsaab."
+   "note": "Lekin, Maya Memsaab.",
+   "waves": [
+    "mw-sound-film"
+   ]
   },
   {
    "name": "Kaif Bhopali",
@@ -1396,7 +1604,10 @@
    ],
    "genre": "Hindi film lyrics",
    "collection": "Rare and revered",
-   "note": "Pakeezah, Shankar Hussain."
+   "note": "Pakeezah, Shankar Hussain.",
+   "waves": [
+    "mw-sound-film"
+   ]
   },
   {
    "name": "Makhdoom Mohiuddin",
@@ -1412,7 +1623,10 @@
    "genre": "Hindi film lyrics",
    "collection": "Rare and revered",
    "note": "Phir chhidi raat (Bazaar), Aap ki yaad aati rahi (Gaman).",
-   "status": "building"
+   "status": "building",
+   "waves": [
+    "mw-sound-film"
+   ]
   },
   {
    "name": "Shahryar",
@@ -1438,7 +1652,10 @@
    ],
    "genre": "Hindi film lyrics",
    "collection": "Rare and revered",
-   "note": "Progressive poet: Dharti Ke Lal, Footpath."
+   "note": "Progressive poet: Dharti Ke Lal, Footpath.",
+   "waves": [
+    "mw-sound-film"
+   ]
   },
   {
    "name": "Josh Malihabadi",
@@ -1452,7 +1669,10 @@
    ],
    "genre": "Hindi film lyrics",
    "collection": "Rare and revered",
-   "note": "Poet of the revolution; 1940s film songs."
+   "note": "Poet of the revolution; 1940s film songs.",
+   "waves": [
+    "mw-sound-film"
+   ]
   },
   {
    "name": "Akhtar-ul-Iman",
@@ -1466,7 +1686,10 @@
    ],
    "genre": "Hindi film lyrics",
    "collection": "Rare and revered",
-   "note": "Poet before screenwriter."
+   "note": "Poet before screenwriter.",
+   "waves": [
+    "mw-sound-film"
+   ]
   },
   {
    "name": "Aarzoo Lakhnavi",
@@ -1480,7 +1703,10 @@
    ],
    "genre": "Hindi film lyrics",
    "collection": "Rare and revered",
-   "note": "New Theatres' lyricist: Street Singer."
+   "note": "New Theatres' lyricist: Street Singer.",
+   "waves": [
+    "mw-sound-film"
+   ]
   },
   {
    "name": "Pandit Narendra Sharma",
@@ -1494,7 +1720,10 @@
    ],
    "genre": "Hindi film lyrics",
    "collection": "Rare and revered",
-   "note": "Jyoti kalash chhalke, Yashomati maiya."
+   "note": "Jyoti kalash chhalke, Yashomati maiya.",
+   "waves": [
+    "mw-sound-film"
+   ]
   },
   {
    "name": "Nida Fazli",
@@ -1508,7 +1737,10 @@
    ],
    "genre": "Hindi film lyrics",
    "collection": "Rare and revered",
-   "note": "Kabhi kisi ko mukammal (Ahista Ahista)."
+   "note": "Kabhi kisi ko mukammal (Ahista Ahista).",
+   "waves": [
+    "mw-sound-film"
+   ]
   },
   {
    "name": "Balkavi Bairagi",
@@ -1522,7 +1754,10 @@
    ],
    "genre": "Hindi film lyrics",
    "collection": "Rare and revered",
-   "note": "Reshma Aur Shera, Do Boond Pani."
+   "note": "Reshma Aur Shera, Do Boond Pani.",
+   "waves": [
+    "mw-sound-film"
+   ]
   },
   {
    "name": "Padma Sachdev",
@@ -1536,7 +1771,10 @@
    ],
    "genre": "Hindi film lyrics",
    "collection": "Rare and revered",
-   "note": "Mera chhota sa ghar baar (Prem Parbat)."
+   "note": "Mera chhota sa ghar baar (Prem Parbat).",
+   "waves": [
+    "mw-sound-film"
+   ]
   },
   {
    "name": "Vasant Dev",
@@ -1550,7 +1788,10 @@
    ],
    "genre": "Hindi film lyrics",
    "collection": "Rare and revered",
-   "note": "Utsav, Vijeta, Saransh."
+   "note": "Utsav, Vijeta, Saransh.",
+   "waves": [
+    "mw-sound-film"
+   ]
   },
   {
    "name": "Jagmohan",
@@ -1633,7 +1874,10 @@
     "singer"
    ],
    "genre": "Ghazal",
-   "note": "Chupke chupke raat din (Nikaah) and a lifetime of ghazal albums."
+   "note": "Chupke chupke raat din (Nikaah) and a lifetime of ghazal albums.",
+   "waves": [
+    "mw-partition"
+   ]
   },
   {
    "name": "Anup Jalota",
@@ -1673,6 +1917,3046 @@
    ],
    "genre": "Hindustani classical",
    "note": "Aaoge jab tum (Jab We Met); Rampur-Sahaswan gharana."
+  },
+  {
+   "name": "Tyagaraja",
+   "wikidata": "Q2044389",
+   "born": 1767,
+   "died": 1847,
+   "country": "India",
+   "city": "thanjavur",
+   "region": "South Asia",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Carnatic",
+   "atlas_genre": "carnatic",
+   "collection": "World: South Asia",
+   "note": "One of the Trinity; his kritis are the core repertoire"
+  },
+  {
+   "name": "M. Balamuralikrishna",
+   "wikidata": "Q2880506",
+   "born": 1930,
+   "died": 2016,
+   "country": "India",
+   "city": "madras",
+   "region": "South Asia",
+   "roles": [
+    "singer",
+    "composer"
+   ],
+   "genre": "Carnatic",
+   "atlas_genre": "carnatic",
+   "collection": "World: South Asia",
+   "note": "Created new ragas and crossed into film"
+  },
+  {
+   "name": "Abida Parveen",
+   "wikidata": "Q2537790",
+   "born": 1954,
+   "country": "Pakistan",
+   "city": "karachi",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Qawwali and Sufi",
+   "atlas_genre": "sufi",
+   "collection": "World: South Asia",
+   "note": "The leading Sufi singer of Pakistan"
+  },
+  {
+   "name": "Sabri Brothers",
+   "wikidata": "Q2210108",
+   "born": 1956,
+   "country": "Pakistan",
+   "city": "karachi",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Qawwali and Sufi",
+   "atlas_genre": "qawwali",
+   "collection": "World: South Asia",
+   "note": "The classic qawwali group of the 1970s",
+   "group": true
+  },
+  {
+   "name": "M. S. Viswanathan",
+   "wikidata": "Q3115598",
+   "born": 1928,
+   "died": 2015,
+   "country": "India",
+   "city": "madras",
+   "region": "South Asia",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Tamil film song",
+   "atlas_genre": "tamil-film-song",
+   "collection": "World: South Asia",
+   "note": "Defined Tamil film music in the 1950s and 1960s",
+   "waves": [
+    "mw-sound-film"
+   ]
+  },
+  {
+   "name": "S. P. Balasubrahmanyam",
+   "wikidata": "Q2049688",
+   "born": 1946,
+   "died": 2020,
+   "country": "India",
+   "city": "madras",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Tamil film song",
+   "atlas_genre": "tamil-film-song",
+   "collection": "World: South Asia",
+   "note": "Recorded across 16 languages; the voice of the 1980s and 1990s"
+  },
+  {
+   "name": "Kannadasan",
+   "wikidata": "Q3519797",
+   "born": 1927,
+   "died": 1981,
+   "country": "India",
+   "city": "madras",
+   "region": "South Asia",
+   "roles": [
+    "lyricist"
+   ],
+   "genre": "Tamil film song",
+   "atlas_genre": "tamil-film-song",
+   "collection": "World: South Asia",
+   "note": "The poet of Tamil film's golden age",
+   "waves": [
+    "mw-sound-film"
+   ]
+  },
+  {
+   "name": "Rabindranath Tagore",
+   "wikidata": "Q7241",
+   "born": 1861,
+   "died": 1941,
+   "country": "India",
+   "city": "calcutta",
+   "region": "South Asia",
+   "roles": [
+    "composer",
+    "lyricist"
+   ],
+   "genre": "Bengali song",
+   "atlas_genre": "sa-light-song",
+   "collection": "World: South Asia",
+   "note": "More than 2,000 songs; Rabindrasangeet"
+  },
+  {
+   "name": "Kazi Nazrul Islam",
+   "wikidata": "Q334818",
+   "born": 1899,
+   "died": 1976,
+   "country": "Bangladesh",
+   "city": "calcutta",
+   "region": "South Asia",
+   "roles": [
+    "composer",
+    "lyricist"
+   ],
+   "genre": "Bengali song",
+   "atlas_genre": "sa-light-song",
+   "collection": "World: South Asia",
+   "note": "Nazrul Geeti; Bangladesh's national poet"
+  },
+  {
+   "name": "Salil Chowdhury",
+   "wikidata": "Q3349404",
+   "born": 1925,
+   "died": 1995,
+   "country": "India",
+   "city": "calcutta",
+   "region": "South Asia",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Bengali song",
+   "atlas_genre": "regional-indian-film-song",
+   "collection": "World: South Asia",
+   "note": "Brought choral and Western harmony to Bengali and Hindi song",
+   "waves": [
+    "mw-sound-film"
+   ]
+  },
+  {
+   "name": "Nazia Hassan",
+   "wikidata": "Q3242258",
+   "born": 1965,
+   "died": 2000,
+   "country": "Pakistan",
+   "city": "karachi",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Pakistani pop",
+   "atlas_genre": "pakistani-pop",
+   "collection": "World: South Asia",
+   "note": "\"Aap Jaisa Koi\" (1980) started South Asian pop",
+   "waves": [
+    "mw-pakistani-pop"
+   ]
+  },
+  {
+   "name": "Lalon",
+   "wikidata": "Q3347988",
+   "born": 1772,
+   "died": 1890,
+   "country": "Bangladesh",
+   "region": "South Asia",
+   "roles": [
+    "singer",
+    "lyricist"
+   ],
+   "genre": "Baul",
+   "atlas_genre": "baul",
+   "collection": "World: South Asia",
+   "note": "The founding saint of the Baul song tradition"
+  },
+  {
+   "name": "Talvin Singh",
+   "wikidata": "Q331450",
+   "born": 1970,
+   "country": "United Kingdom",
+   "city": "london",
+   "region": "South Asia",
+   "roles": [
+    "producer"
+   ],
+   "genre": "Diaspora fusion",
+   "atlas_genre": "asian-underground",
+   "collection": "World: South Asia",
+   "note": "The Asian Underground's figurehead (Mercury Prize 1999)",
+   "waves": [
+    "mw-diaspora-fusion"
+   ]
+  },
+  {
+   "name": "Malkit Singh",
+   "wikidata": "Q3695398",
+   "born": 1967,
+   "country": "United Kingdom",
+   "city": "birmingham",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Diaspora fusion",
+   "atlas_genre": "bhangra",
+   "collection": "World: South Asia",
+   "note": "British bhangra's first global hit, \"Gur Nalo Ishq Mitha\"",
+   "waves": [
+    "mw-diaspora-fusion"
+   ]
+  },
+  {
+   "name": "Mohammed Abdel Wahab",
+   "wikidata": "Q467895",
+   "born": 1898,
+   "died": 1991,
+   "country": "Egypt",
+   "city": "cairo",
+   "region": "Middle East & Africa",
+   "roles": [
+    "composer",
+    "singer"
+   ],
+   "genre": "Arab Nahda, Cairo",
+   "atlas_genre": "arabic-song",
+   "collection": "World: Middle East and North Africa",
+   "note": "Modernised Arabic song and film music",
+   "waves": [
+    "mw-arab-golden-age"
+   ]
+  },
+  {
+   "name": "Sayed Darwish",
+   "wikidata": "Q1208788",
+   "born": 1892,
+   "died": 1923,
+   "country": "Egypt",
+   "city": "cairo",
+   "region": "Middle East & Africa",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Arab Nahda, Cairo",
+   "atlas_genre": "arabic-song",
+   "collection": "World: Middle East and North Africa",
+   "note": "Founder of modern Egyptian popular song (d. 1923)"
+  },
+  {
+   "name": "Abdel Halim Hafez",
+   "wikidata": "Q307786",
+   "born": 1929,
+   "died": 1977,
+   "country": "Egypt",
+   "city": "cairo",
+   "region": "Middle East & Africa",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Arab Nahda, Cairo",
+   "atlas_genre": "arabic-song",
+   "collection": "World: Middle East and North Africa",
+   "note": "The romantic voice of Nasser's Egypt",
+   "waves": [
+    "mw-arab-golden-age"
+   ]
+  },
+  {
+   "name": "Farid al-Atrash",
+   "wikidata": "Q1391669",
+   "born": 1917,
+   "died": 1974,
+   "country": "Egypt",
+   "city": "cairo",
+   "region": "Middle East & Africa",
+   "roles": [
+    "composer",
+    "singer",
+    "instrumentalist"
+   ],
+   "genre": "Arab Nahda, Cairo",
+   "atlas_genre": "arabic-song",
+   "collection": "World: Middle East and North Africa",
+   "note": "Star of Egyptian musical film",
+   "waves": [
+    "mw-arab-golden-age"
+   ]
+  },
+  {
+   "name": "Rahbani brothers",
+   "wikidata": "Q4165372",
+   "born": 1950,
+   "country": "Lebanon",
+   "city": "beirut",
+   "region": "Middle East & Africa",
+   "roles": [
+    "composer",
+    "lyricist"
+   ],
+   "genre": "Lebanese song",
+   "atlas_genre": "arabic-song",
+   "collection": "World: Middle East and North Africa",
+   "note": "Built Fairuz's repertoire and Lebanese musical theatre",
+   "group": true,
+   "waves": [
+    "mw-arab-golden-age"
+   ]
+  },
+  {
+   "name": "Wadih El Safi",
+   "wikidata": "Q4115951",
+   "born": 1921,
+   "died": 2013,
+   "country": "Lebanon",
+   "city": "beirut",
+   "region": "Middle East & Africa",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Lebanese song",
+   "atlas_genre": "arabic-song",
+   "collection": "World: Middle East and North Africa",
+   "note": "Master of Lebanese mountain song",
+   "waves": [
+    "mw-arab-golden-age"
+   ]
+  },
+  {
+   "name": "Cheikha Rimitti",
+   "wikidata": "Q452186",
+   "born": 1923,
+   "died": 2006,
+   "country": "Algeria",
+   "city": "oran",
+   "region": "Middle East & Africa",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Raï",
+   "atlas_genre": "rai",
+   "collection": "World: Middle East and North Africa",
+   "note": "The mother of raï, active from the 1940s",
+   "waves": [
+    "mw-cassette"
+   ]
+  },
+  {
+   "name": "Khaled",
+   "wikidata": "Q312609",
+   "born": 1960,
+   "country": "Algeria",
+   "city": "oran",
+   "region": "Middle East & Africa",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Raï",
+   "atlas_genre": "rai",
+   "collection": "World: Middle East and North Africa",
+   "note": "First raï singer with international success",
+   "waves": [
+    "mw-cassette"
+   ]
+  },
+  {
+   "name": "Itrî",
+   "wikidata": "Q4723615",
+   "born": 1640,
+   "died": 1711,
+   "country": "Turkey",
+   "city": "istanbul",
+   "region": "Middle East & Africa",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Ottoman and Turkish",
+   "atlas_genre": "ottoman-classical",
+   "collection": "World: Middle East and North Africa",
+   "note": "The great Ottoman classical composer (17th century)"
+  },
+  {
+   "name": "Zeki Müren",
+   "wikidata": "Q187272",
+   "born": 1931,
+   "died": 1996,
+   "country": "Turkey",
+   "city": "istanbul",
+   "region": "Middle East & Africa",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Ottoman and Turkish",
+   "atlas_genre": "ottoman-classical",
+   "collection": "World: Middle East and North Africa",
+   "note": "Star of Turkish art music on radio and film"
+  },
+  {
+   "name": "Orhan Gencebay",
+   "wikidata": "Q1382418",
+   "born": 1944,
+   "country": "Turkey",
+   "city": "istanbul",
+   "region": "Middle East & Africa",
+   "roles": [
+    "composer",
+    "singer"
+   ],
+   "genre": "Ottoman and Turkish",
+   "atlas_genre": "arabesk",
+   "collection": "World: Middle East and North Africa",
+   "note": "Father of Arabesk",
+   "waves": [
+    "mw-cassette"
+   ]
+  },
+  {
+   "name": "Sezen Aksu",
+   "wikidata": "Q298139",
+   "born": 1954,
+   "country": "Turkey",
+   "city": "istanbul",
+   "region": "Middle East & Africa",
+   "roles": [
+    "singer",
+    "composer",
+    "lyricist"
+   ],
+   "genre": "Ottoman and Turkish",
+   "atlas_genre": "arabic-song",
+   "collection": "World: Middle East and North Africa",
+   "note": "\"Queen of Turkish pop\""
+  },
+  {
+   "name": "Mohammad-Reza Shajarian",
+   "wikidata": "Q1238247",
+   "born": 1940,
+   "died": 2020,
+   "country": "Iran",
+   "city": "tehran",
+   "region": "Middle East & Africa",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Persian",
+   "atlas_genre": "persian-classical",
+   "collection": "World: Middle East and North Africa",
+   "note": "The master of Persian classical song"
+  },
+  {
+   "name": "Googoosh",
+   "wikidata": "Q255233",
+   "born": 1950,
+   "country": "Iran",
+   "city": "tehran",
+   "region": "Middle East & Africa",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Persian",
+   "atlas_genre": "arabic-song",
+   "collection": "World: Middle East and North Africa",
+   "note": "Iran's pre-1979 pop star"
+  },
+  {
+   "name": "Mahmoud Guinia",
+   "wikidata": "Q3277803",
+   "born": 1951,
+   "died": 2015,
+   "country": "Morocco",
+   "city": "essaouira",
+   "region": "Middle East & Africa",
+   "roles": [
+    "instrumentalist",
+    "singer"
+   ],
+   "genre": "Gnawa and North African",
+   "atlas_genre": "gnawa",
+   "collection": "World: Middle East and North Africa",
+   "note": "Brought Gnawa to world stages"
+  },
+  {
+   "name": "Zohar Argov",
+   "wikidata": "Q258991",
+   "born": 1955,
+   "died": 1987,
+   "country": "Israel",
+   "city": "tel-aviv",
+   "region": "Middle East & Africa",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Mizrahi and Israeli",
+   "atlas_genre": "mizrahi",
+   "collection": "World: Middle East and North Africa",
+   "note": "\"King of Mizrahi music\""
+  },
+  {
+   "name": "Franco Luambo",
+   "wikidata": "Q1378892",
+   "born": 1938,
+   "died": 1989,
+   "country": "Democratic Republic of the Congo",
+   "city": "kinshasa",
+   "region": "Middle East & Africa",
+   "roles": [
+    "instrumentalist"
+   ],
+   "genre": "Congolese rumba",
+   "atlas_genre": "congolese-rumba",
+   "collection": "World: Africa",
+   "note": "Led OK Jazz for 30 years; the giant of rumba",
+   "waves": [
+    "mw-african-independence"
+   ]
+  },
+  {
+   "name": "Tabu Ley Rochereau",
+   "wikidata": "Q2743754",
+   "born": 1940,
+   "died": 2013,
+   "country": "Democratic Republic of the Congo",
+   "city": "kinshasa",
+   "region": "Middle East & Africa",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Congolese rumba",
+   "atlas_genre": "congolese-rumba",
+   "collection": "World: Africa",
+   "note": "Took rumba to the Olympia, Paris (1970)",
+   "waves": [
+    "mw-african-independence"
+   ]
+  },
+  {
+   "name": "Le Grand Kallé",
+   "wikidata": "Q3113632",
+   "born": 1930,
+   "died": 1983,
+   "country": "Democratic Republic of the Congo",
+   "city": "kinshasa",
+   "region": "Middle East & Africa",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Congolese rumba",
+   "atlas_genre": "congolese-rumba",
+   "collection": "World: Africa",
+   "note": "African Jazz; \"Indépendance Cha Cha\" (1960)",
+   "waves": [
+    "mw-african-independence"
+   ]
+  },
+  {
+   "name": "Papa Wemba",
+   "wikidata": "Q736274",
+   "born": 1949,
+   "died": 2016,
+   "country": "Democratic Republic of the Congo",
+   "city": "kinshasa",
+   "region": "Middle East & Africa",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Soukous",
+   "atlas_genre": "soukous",
+   "collection": "World: Africa",
+   "note": "Soukous's star and the sapeur style",
+   "waves": [
+    "mw-african-independence"
+   ]
+  },
+  {
+   "name": "E. T. Mensah",
+   "wikidata": "Q1811495",
+   "born": 1919,
+   "died": 1996,
+   "country": "Ghana",
+   "city": "accra",
+   "region": "Middle East & Africa",
+   "roles": [
+    "instrumentalist"
+   ],
+   "genre": "Highlife",
+   "atlas_genre": "highlife",
+   "collection": "World: Africa",
+   "note": "\"King of highlife\"",
+   "waves": [
+    "mw-african-independence"
+   ]
+  },
+  {
+   "name": "Tony Allen",
+   "wikidata": "Q1371393",
+   "born": 1940,
+   "died": 2020,
+   "country": "Nigeria",
+   "city": "lagos",
+   "region": "Middle East & Africa",
+   "roles": [
+    "instrumentalist"
+   ],
+   "genre": "Afrobeat",
+   "atlas_genre": "afrobeat",
+   "collection": "World: Africa",
+   "note": "Co-created Afrobeat's rhythm",
+   "waves": [
+    "mw-african-independence"
+   ]
+  },
+  {
+   "name": "King Sunny Adé",
+   "wikidata": "Q982678",
+   "born": 1946,
+   "country": "Nigeria",
+   "city": "lagos",
+   "region": "Middle East & Africa",
+   "roles": [
+    "instrumentalist",
+    "singer"
+   ],
+   "genre": "Jùjú and fuji",
+   "atlas_genre": "juju",
+   "collection": "World: Africa",
+   "note": "Took jùjú to world markets",
+   "waves": [
+    "mw-african-independence"
+   ]
+  },
+  {
+   "name": "Wizkid",
+   "wikidata": "Q16233663",
+   "born": 1990,
+   "country": "Nigeria",
+   "city": "lagos",
+   "region": "Middle East & Africa",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Afrobeats",
+   "atlas_genre": "afrobeats",
+   "collection": "World: Africa",
+   "note": "\"One Dance\" with Drake; Afrobeats' first global star",
+   "waves": [
+    "mw-afrobeats"
+   ]
+  },
+  {
+   "name": "Burna Boy",
+   "wikidata": "Q17305712",
+   "born": 1991,
+   "country": "Nigeria",
+   "city": "lagos",
+   "region": "Middle East & Africa",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Afrobeats",
+   "atlas_genre": "afrobeats",
+   "collection": "World: Africa",
+   "note": "Grammy winner; the genre's leading album artist",
+   "waves": [
+    "mw-afrobeats"
+   ]
+  },
+  {
+   "name": "Salif Keita",
+   "wikidata": "Q313318",
+   "born": 1949,
+   "country": "Mali",
+   "city": "bamako",
+   "region": "Middle East & Africa",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Mande and Malian",
+   "atlas_genre": "african-popular",
+   "collection": "World: Africa",
+   "note": "\"The golden voice of Africa\"; Rail Band to world stages"
+  },
+  {
+   "name": "Ali Farka Touré",
+   "wikidata": "Q334947",
+   "born": 1939,
+   "died": 2006,
+   "country": "Mali",
+   "region": "Middle East & Africa",
+   "roles": [
+    "instrumentalist",
+    "singer"
+   ],
+   "genre": "Mande and Malian",
+   "atlas_genre": "desert-blues",
+   "collection": "World: Africa",
+   "note": "Desert blues"
+  },
+  {
+   "name": "Toumani Diabaté",
+   "wikidata": "Q380711",
+   "born": 1965,
+   "died": 2024,
+   "country": "Mali",
+   "city": "bamako",
+   "region": "Middle East & Africa",
+   "roles": [
+    "instrumentalist"
+   ],
+   "genre": "Mande and Malian",
+   "atlas_genre": "griot",
+   "collection": "World: Africa",
+   "note": "The leading kora player of his time"
+  },
+  {
+   "name": "Oumou Sangaré",
+   "wikidata": "Q467094",
+   "born": 1968,
+   "country": "Mali",
+   "city": "bamako",
+   "region": "Middle East & Africa",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Wassoulou",
+   "atlas_genre": "wassoulou",
+   "collection": "World: Africa",
+   "note": "Wassoulou's first star (1989)"
+  },
+  {
+   "name": "Hugh Masekela",
+   "wikidata": "Q246594",
+   "born": 1939,
+   "died": 2018,
+   "country": "South Africa",
+   "city": "johannesburg",
+   "region": "Middle East & Africa",
+   "roles": [
+    "instrumentalist"
+   ],
+   "genre": "South African",
+   "atlas_genre": "jazz",
+   "collection": "World: Africa",
+   "note": "South African jazz in exile"
+  },
+  {
+   "name": "Ladysmith Black Mambazo",
+   "wikidata": "Q258686",
+   "born": 1960,
+   "country": "South Africa",
+   "city": "durban",
+   "region": "Middle East & Africa",
+   "roles": [
+    "singer"
+   ],
+   "genre": "South African",
+   "atlas_genre": "isicathamiya",
+   "collection": "World: Africa",
+   "note": "Isicathamiya to the world (Graceland)",
+   "group": true
+  },
+  {
+   "name": "Kabza De Small",
+   "wikidata": "Q77297835",
+   "born": 1992,
+   "country": "South Africa",
+   "city": "pretoria",
+   "region": "Middle East & Africa",
+   "roles": [
+    "producer"
+   ],
+   "genre": "Amapiano",
+   "atlas_genre": "amapiano",
+   "collection": "World: Africa",
+   "note": "Called amapiano's pioneer",
+   "waves": [
+    "mw-afrobeats"
+   ]
+  },
+  {
+   "name": "Mulatu Astatke",
+   "wikidata": "Q382901",
+   "born": 1943,
+   "country": "Ethiopia",
+   "city": "addis-ababa",
+   "region": "Middle East & Africa",
+   "roles": [
+    "composer",
+    "instrumentalist"
+   ],
+   "genre": "Ethiopian",
+   "atlas_genre": "ethio-jazz",
+   "collection": "World: Africa",
+   "note": "Father of Ethio-jazz",
+   "waves": [
+    "mw-african-independence"
+   ]
+  },
+  {
+   "name": "Mahmoud Ahmed",
+   "wikidata": "Q2915163",
+   "born": 1941,
+   "country": "Ethiopia",
+   "city": "addis-ababa",
+   "region": "Middle East & Africa",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Ethiopian",
+   "atlas_genre": "african-popular",
+   "collection": "World: Africa",
+   "note": "Voice of the Addis golden age (1970s)"
+  },
+  {
+   "name": "Siti binti Saad",
+   "wikidata": "Q1775216",
+   "born": 1880,
+   "died": 1950,
+   "country": "Tanzania",
+   "city": "zanzibar",
+   "region": "Middle East & Africa",
+   "roles": [
+    "singer"
+   ],
+   "genre": "East African",
+   "atlas_genre": "taarab",
+   "collection": "World: Africa",
+   "note": "First East African to record; taarab's founder"
+  },
+  {
+   "name": "Aníbal Troilo",
+   "wikidata": "Q381843",
+   "born": 1914,
+   "died": 1975,
+   "country": "Argentina",
+   "city": "buenos-aires",
+   "region": "The Americas",
+   "roles": [
+    "instrumentalist"
+   ],
+   "genre": "Tango",
+   "atlas_genre": "tango",
+   "collection": "World: Latin America and the Caribbean",
+   "note": "A great orchestra of the golden age"
+  },
+  {
+   "name": "Astor Piazzolla",
+   "wikidata": "Q172505",
+   "born": 1921,
+   "died": 1992,
+   "country": "Argentina",
+   "city": "buenos-aires",
+   "region": "The Americas",
+   "roles": [
+    "composer",
+    "instrumentalist"
+   ],
+   "genre": "Tango",
+   "atlas_genre": "tango",
+   "collection": "World: Latin America and the Caribbean",
+   "note": "Nuevo tango"
+  },
+  {
+   "name": "Arsenio Rodríguez",
+   "wikidata": "Q704705",
+   "born": 1911,
+   "died": 1970,
+   "country": "Cuba",
+   "city": "havana",
+   "region": "The Americas",
+   "roles": [
+    "instrumentalist"
+   ],
+   "genre": "Son and Cuban dance",
+   "atlas_genre": "son-cubano",
+   "collection": "World: Latin America and the Caribbean",
+   "note": "Built the conjunto, the root of salsa",
+   "waves": [
+    "mw-port-dances"
+   ]
+  },
+  {
+   "name": "Beny Moré",
+   "wikidata": "Q560505",
+   "born": 1919,
+   "died": 1963,
+   "country": "Cuba",
+   "city": "havana",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Son and Cuban dance",
+   "atlas_genre": "son-cubano",
+   "collection": "World: Latin America and the Caribbean",
+   "note": "\"El Bárbaro del Ritmo\""
+  },
+  {
+   "name": "Dámaso Pérez Prado",
+   "wikidata": "Q154809",
+   "born": 1916,
+   "died": 1989,
+   "country": "Cuba",
+   "city": "mexico-city",
+   "region": "The Americas",
+   "roles": [
+    "instrumentalist"
+   ],
+   "genre": "Son and Cuban dance",
+   "atlas_genre": "mambo",
+   "collection": "World: Latin America and the Caribbean",
+   "note": "\"King of Mambo\""
+  },
+  {
+   "name": "Agustín Lara",
+   "wikidata": "Q399318",
+   "born": 1900,
+   "died": 1970,
+   "country": "Mexico",
+   "city": "mexico-city",
+   "region": "The Americas",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Bolero",
+   "atlas_genre": "bolero",
+   "collection": "World: Latin America and the Caribbean",
+   "note": "Mexico's great bolero writer"
+  },
+  {
+   "name": "Willie Colón",
+   "wikidata": "Q1388336",
+   "born": 1950,
+   "died": 2026,
+   "country": "United States",
+   "city": "new-york",
+   "region": "The Americas",
+   "roles": [
+    "instrumentalist",
+    "composer"
+   ],
+   "genre": "Salsa",
+   "atlas_genre": "salsa",
+   "collection": "World: Latin America and the Caribbean",
+   "note": "The Fania era's sharpest songs",
+   "waves": [
+    "mw-salsa"
+   ]
+  },
+  {
+   "name": "Rubén Blades",
+   "wikidata": "Q474980",
+   "born": 1948,
+   "country": "Panama",
+   "city": "new-york",
+   "region": "The Americas",
+   "roles": [
+    "singer",
+    "composer",
+    "lyricist"
+   ],
+   "genre": "Salsa",
+   "atlas_genre": "salsa",
+   "collection": "World: Latin America and the Caribbean",
+   "note": "The Fania era's sharpest songs",
+   "waves": [
+    "mw-salsa"
+   ]
+  },
+  {
+   "name": "Tito Puente",
+   "wikidata": "Q317122",
+   "born": 1923,
+   "died": 2000,
+   "country": "United States",
+   "city": "new-york",
+   "region": "The Americas",
+   "roles": [
+    "instrumentalist"
+   ],
+   "genre": "Salsa",
+   "atlas_genre": "salsa",
+   "collection": "World: Latin America and the Caribbean",
+   "note": "\"King of Latin music\"",
+   "waves": [
+    "mw-salsa"
+   ]
+  },
+  {
+   "name": "Pixinguinha",
+   "wikidata": "Q281086",
+   "born": 1897,
+   "died": 1973,
+   "country": "Brazil",
+   "city": "rio",
+   "region": "The Americas",
+   "roles": [
+    "composer",
+    "instrumentalist"
+   ],
+   "genre": "Samba and choro",
+   "atlas_genre": "choro",
+   "collection": "World: Latin America and the Caribbean",
+   "note": "The father of choro and early samba",
+   "waves": [
+    "mw-port-dances"
+   ]
+  },
+  {
+   "name": "Cartola",
+   "wikidata": "Q2710419",
+   "born": 1908,
+   "died": 1980,
+   "country": "Brazil",
+   "city": "rio",
+   "region": "The Americas",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Samba",
+   "atlas_genre": "samba",
+   "collection": "World: Latin America and the Caribbean",
+   "note": "The poet of Mangueira samba",
+   "waves": [
+    "mw-port-dances"
+   ]
+  },
+  {
+   "name": "João Gilberto",
+   "wikidata": "Q192359",
+   "born": 1931,
+   "died": 2019,
+   "country": "Brazil",
+   "city": "rio",
+   "region": "The Americas",
+   "roles": [
+    "singer",
+    "instrumentalist"
+   ],
+   "genre": "Bossa nova",
+   "atlas_genre": "bossa-nova",
+   "collection": "World: Latin America and the Caribbean",
+   "note": "Invented the bossa nova guitar",
+   "waves": [
+    "mw-bossa-tropicalia"
+   ]
+  },
+  {
+   "name": "Vinícius de Moraes",
+   "wikidata": "Q333856",
+   "born": 1913,
+   "died": 1980,
+   "country": "Brazil",
+   "city": "rio",
+   "region": "The Americas",
+   "roles": [
+    "lyricist"
+   ],
+   "genre": "Bossa nova",
+   "atlas_genre": "bossa-nova",
+   "collection": "World: Latin America and the Caribbean",
+   "note": "Jobim's lyricist",
+   "waves": [
+    "mw-bossa-tropicalia"
+   ]
+  },
+  {
+   "name": "Gilberto Gil",
+   "wikidata": "Q221479",
+   "born": 1942,
+   "country": "Brazil",
+   "city": "salvador",
+   "region": "The Americas",
+   "roles": [
+    "singer",
+    "composer"
+   ],
+   "genre": "MPB and Tropicália",
+   "atlas_genre": "tropicalia",
+   "collection": "World: Latin America and the Caribbean",
+   "note": "Co-founder; later Minister of Culture",
+   "waves": [
+    "mw-bossa-tropicalia"
+   ]
+  },
+  {
+   "name": "Chico Buarque",
+   "wikidata": "Q333632",
+   "born": 1944,
+   "country": "Brazil",
+   "city": "rio",
+   "region": "The Americas",
+   "roles": [
+    "singer",
+    "composer"
+   ],
+   "genre": "MPB",
+   "atlas_genre": "mpb",
+   "collection": "World: Latin America and the Caribbean",
+   "note": "MPB's great lyricist",
+   "waves": [
+    "mw-bossa-tropicalia"
+   ]
+  },
+  {
+   "name": "Elis Regina",
+   "wikidata": "Q465877",
+   "born": 1945,
+   "died": 1982,
+   "country": "Brazil",
+   "city": "rio",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "genre": "MPB",
+   "atlas_genre": "mpb",
+   "collection": "World: Latin America and the Caribbean",
+   "note": "The voice of MPB",
+   "waves": [
+    "mw-bossa-tropicalia"
+   ]
+  },
+  {
+   "name": "Violeta Parra",
+   "wikidata": "Q230499",
+   "born": 1917,
+   "died": 1967,
+   "country": "Chile",
+   "city": "santiago",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Nueva canción",
+   "atlas_genre": "nueva-cancion",
+   "collection": "World: Latin America and the Caribbean",
+   "note": "Founded Chilean nueva canción",
+   "waves": [
+    "mw-folk-protest"
+   ]
+  },
+  {
+   "name": "Víctor Jara",
+   "wikidata": "Q125133",
+   "born": 1932,
+   "died": 1973,
+   "country": "Chile",
+   "city": "santiago",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Nueva canción",
+   "atlas_genre": "nueva-cancion",
+   "collection": "World: Latin America and the Caribbean",
+   "note": "Its martyr (killed after the 1973 coup)",
+   "waves": [
+    "mw-folk-protest"
+   ]
+  },
+  {
+   "name": "Atahualpa Yupanqui",
+   "wikidata": "Q284017",
+   "born": 1908,
+   "died": 1992,
+   "country": "Argentina",
+   "city": "buenos-aires",
+   "region": "The Americas",
+   "roles": [
+    "singer",
+    "instrumentalist"
+   ],
+   "genre": "Nueva canción",
+   "atlas_genre": "nueva-cancion",
+   "collection": "World: Latin America and the Caribbean",
+   "note": "Argentine folk's great poet",
+   "waves": [
+    "mw-folk-protest"
+   ]
+  },
+  {
+   "name": "Silvio Rodríguez",
+   "wikidata": "Q377956",
+   "born": 1946,
+   "country": "Cuba",
+   "city": "havana",
+   "region": "The Americas",
+   "roles": [
+    "singer",
+    "composer"
+   ],
+   "genre": "Nueva trova",
+   "atlas_genre": "nueva-trova",
+   "collection": "World: Latin America and the Caribbean",
+   "note": "Nueva trova's leading voice",
+   "waves": [
+    "mw-folk-protest"
+   ]
+  },
+  {
+   "name": "Pedro Infante",
+   "wikidata": "Q467954",
+   "born": 1917,
+   "died": 1957,
+   "country": "Mexico",
+   "city": "mexico-city",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Ranchera",
+   "atlas_genre": "ranchera",
+   "collection": "World: Latin America and the Caribbean",
+   "note": "The idol of Mexico's cinema golden age"
+  },
+  {
+   "name": "José Alfredo Jiménez",
+   "wikidata": "Q1352007",
+   "born": 1926,
+   "died": 1973,
+   "country": "Mexico",
+   "city": "mexico-city",
+   "region": "The Americas",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Ranchera",
+   "atlas_genre": "ranchera",
+   "collection": "World: Latin America and the Caribbean",
+   "note": "The greatest ranchera songwriter"
+  },
+  {
+   "name": "Chavela Vargas",
+   "wikidata": "Q236024",
+   "born": 1919,
+   "died": 2012,
+   "country": "Mexico",
+   "city": "mexico-city",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Ranchera",
+   "atlas_genre": "ranchera",
+   "collection": "World: Latin America and the Caribbean",
+   "note": "Gave ranchera its rawest voice"
+  },
+  {
+   "name": "Lucho Bermúdez",
+   "wikidata": "Q363265",
+   "born": 1912,
+   "died": 1994,
+   "country": "Colombia",
+   "city": "medellin",
+   "region": "The Americas",
+   "roles": [
+    "instrumentalist",
+    "composer"
+   ],
+   "genre": "Cumbia and vallenato",
+   "atlas_genre": "cumbia",
+   "collection": "World: Latin America and the Caribbean",
+   "note": "Took cumbia to the Colombian city orchestra"
+  },
+  {
+   "name": "Bob Marley",
+   "wikidata": "Q409",
+   "born": 1945,
+   "died": 1981,
+   "country": "Jamaica",
+   "city": "kingston",
+   "region": "The Americas",
+   "roles": [
+    "singer",
+    "composer"
+   ],
+   "genre": "Reggae",
+   "atlas_genre": "reggae",
+   "collection": "World: Latin America and the Caribbean",
+   "note": "Reggae's world voice",
+   "waves": [
+    "mw-jamaica"
+   ]
+  },
+  {
+   "name": "Lee \"Scratch\" Perry",
+   "wikidata": "Q315417",
+   "born": 1936,
+   "died": 2021,
+   "country": "Jamaica",
+   "city": "kingston",
+   "region": "The Americas",
+   "roles": [
+    "producer"
+   ],
+   "genre": "Reggae and dub",
+   "atlas_genre": "dub",
+   "collection": "World: Latin America and the Caribbean",
+   "note": "Dub pioneer and producer of the Wailers",
+   "waves": [
+    "mw-jamaica"
+   ]
+  },
+  {
+   "name": "King Tubby",
+   "wikidata": "Q451858",
+   "born": 1941,
+   "died": 1989,
+   "country": "Jamaica",
+   "city": "kingston",
+   "region": "The Americas",
+   "roles": [
+    "producer"
+   ],
+   "genre": "Reggae and dub",
+   "atlas_genre": "dub",
+   "collection": "World: Latin America and the Caribbean",
+   "note": "Invented dub as an art",
+   "waves": [
+    "mw-jamaica"
+   ]
+  },
+  {
+   "name": "Coxsone Dodd",
+   "wikidata": "Q542292",
+   "born": 1932,
+   "died": 2004,
+   "country": "Jamaica",
+   "city": "kingston",
+   "region": "The Americas",
+   "roles": [
+    "producer"
+   ],
+   "genre": "Ska and Studio One",
+   "atlas_genre": "ska",
+   "collection": "World: Latin America and the Caribbean",
+   "note": "Studio One, the Motown of Jamaica",
+   "waves": [
+    "mw-jamaica"
+   ]
+  },
+  {
+   "name": "Lord Kitchener",
+   "wikidata": "Q938082",
+   "born": 1922,
+   "died": 2000,
+   "country": "Trinidad and Tobago",
+   "city": "port-of-spain",
+   "region": "The Americas",
+   "roles": [
+    "singer",
+    "composer"
+   ],
+   "genre": "Calypso",
+   "atlas_genre": "calypso",
+   "collection": "World: Latin America and the Caribbean",
+   "note": "Calypso's leading writer; Windrush generation"
+  },
+  {
+   "name": "Nemours Jean-Baptiste",
+   "wikidata": "Q3709714",
+   "born": 1918,
+   "died": 1985,
+   "country": "Haiti",
+   "city": "port-au-prince",
+   "region": "The Americas",
+   "roles": [
+    "instrumentalist"
+   ],
+   "genre": "Kompa",
+   "atlas_genre": "kompa",
+   "collection": "World: Latin America and the Caribbean",
+   "note": "Created kompa"
+  },
+  {
+   "name": "Daddy Yankee",
+   "wikidata": "Q272591",
+   "born": 1976,
+   "country": "United States",
+   "city": "san-juan",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Reggaeton",
+   "atlas_genre": "reggaeton",
+   "collection": "World: Latin America and the Caribbean",
+   "note": "\"Gasolina\" (2004) took reggaeton global",
+   "waves": [
+    "mw-reggaeton"
+   ]
+  },
+  {
+   "name": "Bad Bunny",
+   "wikidata": "Q44333953",
+   "born": 1994,
+   "country": "United States",
+   "city": "san-juan",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Reggaeton",
+   "atlas_genre": "reggaeton",
+   "collection": "World: Latin America and the Caribbean",
+   "note": "The most streamed artist of the early 2020s, in Spanish",
+   "waves": [
+    "mw-reggaeton"
+   ]
+  },
+  {
+   "name": "Claudio Monteverdi",
+   "wikidata": "Q53068",
+   "born": 1567,
+   "died": 1643,
+   "country": "Italy",
+   "city": "venice",
+   "region": "Europe",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Baroque",
+   "atlas_genre": "baroque",
+   "collection": "World: Europe",
+   "note": "Opera's first master"
+  },
+  {
+   "name": "George Frideric Handel",
+   "wikidata": "Q7302",
+   "born": 1685,
+   "died": 1759,
+   "country": "United Kingdom",
+   "city": "london",
+   "region": "Europe",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Baroque",
+   "atlas_genre": "baroque",
+   "collection": "World: Europe",
+   "note": "Opera and oratorio in London"
+  },
+  {
+   "name": "Wolfgang Amadeus Mozart",
+   "wikidata": "Q254",
+   "born": 1756,
+   "died": 1791,
+   "country": "Austria",
+   "city": "vienna",
+   "region": "Europe",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Viennese classicism",
+   "atlas_genre": "western-classical",
+   "collection": "World: Europe",
+   "note": "Opera, symphony, concerto",
+   "waves": [
+    "mw-viennese-classicism"
+   ]
+  },
+  {
+   "name": "Ludwig van Beethoven",
+   "wikidata": "Q255",
+   "born": 1770,
+   "died": 1827,
+   "country": "Austria",
+   "city": "vienna",
+   "region": "Europe",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Viennese classicism",
+   "atlas_genre": "western-classical",
+   "collection": "World: Europe",
+   "note": "Bridged Classicism and Romanticism",
+   "waves": [
+    "mw-viennese-classicism"
+   ]
+  },
+  {
+   "name": "Franz Schubert",
+   "wikidata": "Q7312",
+   "born": 1797,
+   "died": 1828,
+   "country": "Austria",
+   "city": "vienna",
+   "region": "Europe",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Romantic",
+   "atlas_genre": "western-classical",
+   "collection": "World: Europe",
+   "note": "The Lied",
+   "waves": [
+    "mw-viennese-classicism"
+   ]
+  },
+  {
+   "name": "Frédéric Chopin",
+   "wikidata": "Q1268",
+   "born": 1810,
+   "died": 1849,
+   "country": "Poland",
+   "city": "paris",
+   "region": "Europe",
+   "roles": [
+    "composer",
+    "instrumentalist"
+   ],
+   "genre": "Romantic",
+   "atlas_genre": "western-classical",
+   "collection": "World: Europe",
+   "note": "Romantic piano",
+   "waves": [
+    "mw-viennese-classicism"
+   ]
+  },
+  {
+   "name": "Giuseppe Verdi",
+   "wikidata": "Q7317",
+   "born": 1813,
+   "died": 1901,
+   "country": "Italy",
+   "city": "milan",
+   "region": "Europe",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Opera",
+   "atlas_genre": "opera",
+   "collection": "World: Europe",
+   "note": "Italian opera's peak",
+   "waves": [
+    "mw-viennese-classicism"
+   ]
+  },
+  {
+   "name": "Richard Wagner",
+   "wikidata": "Q1511",
+   "born": 1813,
+   "died": 1883,
+   "country": "Germany",
+   "region": "Europe",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Opera",
+   "atlas_genre": "opera",
+   "collection": "World: Europe",
+   "note": "Music drama"
+  },
+  {
+   "name": "Maria Callas",
+   "wikidata": "Q128297",
+   "born": 1923,
+   "died": 1977,
+   "country": "Greece",
+   "city": "milan",
+   "region": "Europe",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Opera",
+   "atlas_genre": "opera",
+   "collection": "World: Europe",
+   "note": "Revived bel canto"
+  },
+  {
+   "name": "Pyotr Ilyich Tchaikovsky",
+   "wikidata": "Q7315",
+   "born": 1840,
+   "died": 1893,
+   "country": "Russia",
+   "city": "moscow",
+   "region": "Europe",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Musical nationalism",
+   "atlas_genre": "western-classical",
+   "collection": "World: Europe",
+   "note": "Russian symphony and ballet",
+   "waves": [
+    "mw-nationalism"
+   ]
+  },
+  {
+   "name": "Béla Bartók",
+   "wikidata": "Q83326",
+   "born": 1881,
+   "died": 1945,
+   "country": "Hungary",
+   "city": "budapest",
+   "region": "Europe",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Musical nationalism",
+   "atlas_genre": "western-classical",
+   "collection": "World: Europe",
+   "note": "Folk song as modern music"
+  },
+  {
+   "name": "Igor Stravinsky",
+   "wikidata": "Q7314",
+   "born": 1882,
+   "died": 1971,
+   "country": "Russia",
+   "city": "paris",
+   "region": "Europe",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Modernism",
+   "atlas_genre": "western-classical",
+   "collection": "World: Europe",
+   "note": "The Rite of Spring (Paris, 1913)",
+   "waves": [
+    "mw-viennese-classicism"
+   ]
+  },
+  {
+   "name": "Arnold Schoenberg",
+   "wikidata": "Q154770",
+   "born": 1874,
+   "died": 1951,
+   "country": "Austria",
+   "city": "vienna",
+   "region": "Europe",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Modernism",
+   "atlas_genre": "western-classical",
+   "collection": "World: Europe",
+   "note": "The Second Viennese School",
+   "waves": [
+    "mw-viennese-classicism"
+   ]
+  },
+  {
+   "name": "Camarón de la Isla",
+   "wikidata": "Q312093",
+   "born": 1950,
+   "died": 1992,
+   "country": "Spain",
+   "region": "Europe",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Flamenco",
+   "atlas_genre": "flamenco",
+   "collection": "World: Europe",
+   "note": "Remade flamenco song"
+  },
+  {
+   "name": "Paco de Lucía",
+   "wikidata": "Q153300",
+   "born": 1947,
+   "died": 2014,
+   "country": "Spain",
+   "region": "Europe",
+   "roles": [
+    "instrumentalist"
+   ],
+   "genre": "Flamenco",
+   "atlas_genre": "flamenco",
+   "collection": "World: Europe",
+   "note": "Remade flamenco guitar"
+  },
+  {
+   "name": "Markos Vamvakaris",
+   "wikidata": "Q510704",
+   "born": 1905,
+   "died": 1972,
+   "country": "Greece",
+   "city": "piraeus",
+   "region": "Europe",
+   "roles": [
+    "instrumentalist",
+    "singer"
+   ],
+   "genre": "Rebetiko",
+   "atlas_genre": "rebetiko",
+   "collection": "World: Europe",
+   "note": "Rebetiko's patriarch",
+   "waves": [
+    "mw-rebetiko"
+   ]
+  },
+  {
+   "name": "Vassilis Tsitsanis",
+   "wikidata": "Q1500297",
+   "born": 1915,
+   "died": 1984,
+   "country": "Greece",
+   "city": "athens",
+   "region": "Europe",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Rebetiko",
+   "atlas_genre": "rebetiko",
+   "collection": "World: Europe",
+   "note": "Rebetiko's great composer",
+   "waves": [
+    "mw-rebetiko"
+   ]
+  },
+  {
+   "name": "Enrico Caruso",
+   "wikidata": "Q170726",
+   "born": 1873,
+   "died": 1921,
+   "country": "Italy",
+   "city": "naples",
+   "region": "Europe",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Neapolitan song",
+   "atlas_genre": "canzone-napoletana",
+   "collection": "World: Europe",
+   "note": "The first global recording star"
+  },
+  {
+   "name": "The Beatles",
+   "wikidata": "Q1299",
+   "born": 1960,
+   "died": 1970,
+   "country": "United Kingdom",
+   "city": "liverpool",
+   "region": "Europe",
+   "roles": [
+    "singer",
+    "composer",
+    "lyricist"
+   ],
+   "genre": "British Invasion",
+   "atlas_genre": "beat-music",
+   "collection": "World: Europe",
+   "note": "Led the wave and the album era",
+   "group": true,
+   "waves": [
+    "mw-british-invasion"
+   ]
+  },
+  {
+   "name": "The Rolling Stones",
+   "wikidata": "Q11036",
+   "born": 1962,
+   "country": "United Kingdom",
+   "city": "london",
+   "region": "Europe",
+   "roles": [
+    "singer",
+    "composer"
+   ],
+   "genre": "British Invasion",
+   "atlas_genre": "beat-music",
+   "collection": "World: Europe",
+   "note": "Its blues-rock half",
+   "group": true,
+   "waves": [
+    "mw-british-invasion"
+   ]
+  },
+  {
+   "name": "ABBA",
+   "wikidata": "Q18233",
+   "born": 1972,
+   "died": 1982,
+   "country": "Sweden",
+   "city": "stockholm",
+   "region": "Europe",
+   "roles": [
+    "singer",
+    "composer"
+   ],
+   "genre": "Swedish pop",
+   "atlas_genre": "pop-europe",
+   "collection": "World: Europe",
+   "note": "Eurovision 1974; Swedish pop's start",
+   "group": true
+  },
+  {
+   "name": "Max Martin",
+   "wikidata": "Q318223",
+   "born": 1971,
+   "country": "Sweden",
+   "city": "stockholm",
+   "region": "Europe",
+   "roles": [
+    "composer",
+    "producer"
+   ],
+   "genre": "Swedish pop",
+   "atlas_genre": "pop-europe",
+   "collection": "World: Europe",
+   "note": "Has written more US No. 1s than anyone except Paul McCartney"
+  },
+  {
+   "name": "Kraftwerk",
+   "wikidata": "Q44892",
+   "born": 1961,
+   "country": "Germany",
+   "city": "dusseldorf",
+   "region": "Europe",
+   "roles": [
+    "instrumentalist",
+    "composer"
+   ],
+   "genre": "Electronic",
+   "atlas_genre": "krautrock",
+   "collection": "World: Europe",
+   "note": "Electronic pop from Düsseldorf",
+   "group": true,
+   "waves": [
+    "mw-electronic"
+   ]
+  },
+  {
+   "name": "Vladimir Vysotsky",
+   "wikidata": "Q512",
+   "born": 1938,
+   "died": 1980,
+   "country": "Russia",
+   "city": "moscow",
+   "region": "Europe",
+   "roles": [
+    "singer",
+    "composer"
+   ],
+   "genre": "Soviet bard song",
+   "atlas_genre": "pop-europe",
+   "collection": "World: Europe",
+   "note": "The voice of the Soviet guitar song"
+  },
+  {
+   "name": "Scott Joplin",
+   "wikidata": "Q191499",
+   "born": 1868,
+   "died": 1917,
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Ragtime",
+   "atlas_genre": "ragtime",
+   "collection": "World: North America",
+   "note": "\"King of Ragtime\"",
+   "waves": [
+    "mw-jazz-age"
+   ]
+  },
+  {
+   "name": "Robert Johnson",
+   "wikidata": "Q192133",
+   "born": 1911,
+   "died": 1938,
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer",
+    "instrumentalist"
+   ],
+   "genre": "Blues",
+   "atlas_genre": "delta-blues",
+   "collection": "World: North America",
+   "note": "The Delta blues legend"
+  },
+  {
+   "name": "Bessie Smith",
+   "wikidata": "Q93349",
+   "born": 1894,
+   "died": 1937,
+   "country": "United States",
+   "city": "philadelphia",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Blues",
+   "atlas_genre": "blues",
+   "collection": "World: North America",
+   "note": "\"Empress of the Blues\""
+  },
+  {
+   "name": "Muddy Waters",
+   "wikidata": "Q220707",
+   "born": 1913,
+   "died": 1983,
+   "country": "United States",
+   "city": "chicago",
+   "region": "The Americas",
+   "roles": [
+    "singer",
+    "instrumentalist"
+   ],
+   "genre": "Chicago blues",
+   "atlas_genre": "chicago-blues",
+   "collection": "World: North America",
+   "note": "Electrified the Delta in Chicago",
+   "waves": [
+    "mw-great-migration"
+   ]
+  },
+  {
+   "name": "Charlie Parker",
+   "wikidata": "Q103767",
+   "born": 1920,
+   "died": 1955,
+   "country": "United States",
+   "city": "new-york",
+   "region": "The Americas",
+   "roles": [
+    "instrumentalist"
+   ],
+   "genre": "Bebop and modern jazz",
+   "atlas_genre": "bebop",
+   "collection": "World: North America",
+   "note": "Co-created bebop",
+   "waves": [
+    "mw-swing-bebop"
+   ]
+  },
+  {
+   "name": "Miles Davis",
+   "wikidata": "Q93341",
+   "born": 1926,
+   "died": 1991,
+   "country": "United States",
+   "city": "new-york",
+   "region": "The Americas",
+   "roles": [
+    "instrumentalist"
+   ],
+   "genre": "Bebop and modern jazz",
+   "atlas_genre": "jazz",
+   "collection": "World: North America",
+   "note": "Led cool, modal and fusion turns"
+  },
+  {
+   "name": "John Coltrane",
+   "wikidata": "Q7346",
+   "born": 1926,
+   "died": 1967,
+   "country": "United States",
+   "city": "new-york",
+   "region": "The Americas",
+   "roles": [
+    "instrumentalist"
+   ],
+   "genre": "Bebop and modern jazz",
+   "atlas_genre": "jazz",
+   "collection": "World: North America",
+   "note": "Modal and spiritual jazz"
+  },
+  {
+   "name": "George Gershwin",
+   "wikidata": "Q123829",
+   "born": 1898,
+   "died": 1937,
+   "country": "United States",
+   "city": "new-york",
+   "region": "The Americas",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Songbook",
+   "atlas_genre": "great-american-songbook",
+   "collection": "World: North America",
+   "note": "Songbook and concert jazz",
+   "waves": [
+    "mw-tin-pan-alley"
+   ]
+  },
+  {
+   "name": "Dolly Parton",
+   "wikidata": "Q180453",
+   "born": 1946,
+   "died": 2026,
+   "country": "United States",
+   "city": "nashville",
+   "region": "The Americas",
+   "roles": [
+    "singer",
+    "composer"
+   ],
+   "genre": "Country",
+   "atlas_genre": "country",
+   "collection": "World: North America",
+   "note": "Country's most popular writer-singer",
+   "waves": [
+    "mw-nashville-sound"
+   ]
+  },
+  {
+   "name": "Bill Monroe",
+   "wikidata": "Q170042",
+   "born": 1911,
+   "died": 1996,
+   "country": "United States",
+   "city": "nashville",
+   "region": "The Americas",
+   "roles": [
+    "instrumentalist"
+   ],
+   "genre": "Bluegrass",
+   "atlas_genre": "bluegrass",
+   "collection": "World: North America",
+   "note": "Father of bluegrass",
+   "waves": [
+    "mw-nashville-sound"
+   ]
+  },
+  {
+   "name": "Mahalia Jackson",
+   "wikidata": "Q206466",
+   "born": 1911,
+   "died": 1972,
+   "country": "United States",
+   "city": "chicago",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Gospel",
+   "atlas_genre": "gospel",
+   "collection": "World: North America",
+   "note": "\"Queen of Gospel\"",
+   "waves": [
+    "mw-great-migration"
+   ]
+  },
+  {
+   "name": "Elvis Presley",
+   "wikidata": "Q303",
+   "born": 1935,
+   "died": 1977,
+   "country": "United States",
+   "city": "memphis",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Rock and roll",
+   "atlas_genre": "rock-and-roll",
+   "collection": "World: North America",
+   "note": "Rock and roll's first star",
+   "waves": [
+    "mw-rock-and-roll"
+   ]
+  },
+  {
+   "name": "Chuck Berry",
+   "wikidata": "Q5921",
+   "born": 1926,
+   "died": 2017,
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer",
+    "instrumentalist"
+   ],
+   "genre": "Rock and roll",
+   "atlas_genre": "rock-and-roll",
+   "collection": "World: North America",
+   "note": "Wrote rock and roll's language",
+   "waves": [
+    "mw-rock-and-roll"
+   ]
+  },
+  {
+   "name": "Little Richard",
+   "wikidata": "Q82222",
+   "born": 1932,
+   "died": 2020,
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Rock and roll",
+   "atlas_genre": "rock-and-roll",
+   "collection": "World: North America",
+   "note": "Rock and roll's wild voice",
+   "waves": [
+    "mw-rock-and-roll"
+   ]
+  },
+  {
+   "name": "Ray Charles",
+   "wikidata": "Q544387",
+   "born": 1930,
+   "died": 2004,
+   "country": "United States",
+   "city": "los-angeles",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Soul and Motown",
+   "atlas_genre": "rhythm-and-blues",
+   "collection": "World: North America",
+   "note": "Fused gospel and R&B into soul"
+  },
+  {
+   "name": "Smokey Robinson",
+   "wikidata": "Q310332",
+   "born": 1940,
+   "country": "United States",
+   "city": "detroit",
+   "region": "The Americas",
+   "roles": [
+    "singer",
+    "composer"
+   ],
+   "genre": "Soul and Motown",
+   "atlas_genre": "soul",
+   "collection": "World: North America",
+   "note": "Wrote the Motown sound",
+   "waves": [
+    "mw-soul-motown"
+   ]
+  },
+  {
+   "name": "Holland–Dozier–Holland",
+   "wikidata": "Q1262419",
+   "born": 1962,
+   "country": "United States",
+   "city": "detroit",
+   "region": "The Americas",
+   "roles": [
+    "composer",
+    "producer"
+   ],
+   "genre": "Soul and Motown",
+   "atlas_genre": "soul",
+   "collection": "World: North America",
+   "note": "Wrote the Motown sound",
+   "group": true,
+   "waves": [
+    "mw-soul-motown"
+   ]
+  },
+  {
+   "name": "Stevie Wonder",
+   "wikidata": "Q714",
+   "born": 1950,
+   "country": "United States",
+   "city": "detroit",
+   "region": "The Americas",
+   "roles": [
+    "singer",
+    "composer"
+   ],
+   "genre": "Soul and Motown",
+   "atlas_genre": "soul",
+   "collection": "World: North America",
+   "note": "Motown's album auteurs",
+   "waves": [
+    "mw-soul-motown"
+   ]
+  },
+  {
+   "name": "Marvin Gaye",
+   "wikidata": "Q189758",
+   "born": 1939,
+   "died": 1984,
+   "country": "United States",
+   "city": "detroit",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Soul and Motown",
+   "atlas_genre": "soul",
+   "collection": "World: North America",
+   "note": "Motown's album auteurs",
+   "waves": [
+    "mw-soul-motown"
+   ]
+  },
+  {
+   "name": "James Brown",
+   "wikidata": "Q5950",
+   "born": 1933,
+   "died": 2006,
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Funk",
+   "atlas_genre": "funk",
+   "collection": "World: North America",
+   "note": "Invented funk",
+   "waves": [
+    "mw-soul-motown"
+   ]
+  },
+  {
+   "name": "Woody Guthrie",
+   "wikidata": "Q4061",
+   "born": 1912,
+   "died": 1967,
+   "country": "United States",
+   "city": "new-york",
+   "region": "The Americas",
+   "roles": [
+    "singer",
+    "composer"
+   ],
+   "genre": "Folk revival",
+   "atlas_genre": "folk-traditional",
+   "collection": "World: North America",
+   "note": "The folk revival's root"
+  },
+  {
+   "name": "Jimi Hendrix",
+   "wikidata": "Q5928",
+   "born": 1942,
+   "died": 1970,
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "instrumentalist"
+   ],
+   "genre": "Counterculture rock",
+   "atlas_genre": "pop-north-america",
+   "collection": "World: North America",
+   "note": "Remade the electric guitar"
+  },
+  {
+   "name": "Joni Mitchell",
+   "wikidata": "Q205721",
+   "born": 1943,
+   "country": "Canada",
+   "city": "los-angeles",
+   "region": "The Americas",
+   "roles": [
+    "singer",
+    "composer"
+   ],
+   "genre": "Singer-songwriter",
+   "atlas_genre": "folk-rock",
+   "collection": "World: North America",
+   "note": "Laurel Canyon's great writer",
+   "waves": [
+    "mw-folk-protest"
+   ]
+  },
+  {
+   "name": "Giorgio Moroder",
+   "wikidata": "Q312674",
+   "born": 1940,
+   "country": "Italy",
+   "city": "munich",
+   "region": "The Americas",
+   "roles": [
+    "producer"
+   ],
+   "genre": "Disco",
+   "atlas_genre": "eurodisco",
+   "collection": "World: North America",
+   "note": "Built Eurodisco's machine sound",
+   "waves": [
+    "mw-disco"
+   ]
+  },
+  {
+   "name": "DJ Kool Herc",
+   "wikidata": "Q458787",
+   "born": 1955,
+   "country": "United States",
+   "city": "new-york",
+   "region": "The Americas",
+   "roles": [
+    "producer"
+   ],
+   "genre": "Hip hop",
+   "atlas_genre": "hip-hop",
+   "collection": "World: North America",
+   "note": "The 1973 Bronx party that began hip hop",
+   "waves": [
+    "mw-hip-hop"
+   ]
+  },
+  {
+   "name": "Grandmaster Flash",
+   "wikidata": "Q506900",
+   "born": 1958,
+   "country": "United States",
+   "city": "new-york",
+   "region": "The Americas",
+   "roles": [
+    "producer"
+   ],
+   "genre": "Hip hop",
+   "atlas_genre": "hip-hop",
+   "collection": "World: North America",
+   "note": "Turntable technique",
+   "waves": [
+    "mw-hip-hop"
+   ]
+  },
+  {
+   "name": "Tupac Shakur",
+   "wikidata": "Q6107",
+   "born": 1971,
+   "died": 1996,
+   "country": "United States",
+   "city": "los-angeles",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hip hop",
+   "atlas_genre": "hip-hop",
+   "collection": "World: North America",
+   "note": "The two coasts at their peak",
+   "waves": [
+    "mw-hip-hop"
+   ]
+  },
+  {
+   "name": "The Notorious B.I.G.",
+   "wikidata": "Q179157",
+   "born": 1972,
+   "died": 1997,
+   "country": "United States",
+   "city": "new-york",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hip hop",
+   "atlas_genre": "hip-hop",
+   "collection": "World: North America",
+   "note": "The two coasts at their peak",
+   "waves": [
+    "mw-hip-hop"
+   ]
+  },
+  {
+   "name": "Kendrick Lamar",
+   "wikidata": "Q130798",
+   "born": 1987,
+   "country": "United States",
+   "city": "los-angeles",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hip hop",
+   "atlas_genre": "hip-hop",
+   "collection": "World: North America",
+   "note": "Pulitzer Prize for Music (2018)",
+   "waves": [
+    "mw-hip-hop"
+   ]
+  },
+  {
+   "name": "Frankie Knuckles",
+   "wikidata": "Q205322",
+   "born": 1955,
+   "died": 2014,
+   "country": "United States",
+   "city": "chicago",
+   "region": "The Americas",
+   "roles": [
+    "producer"
+   ],
+   "genre": "House and techno",
+   "atlas_genre": "house",
+   "collection": "World: North America",
+   "note": "\"Godfather of house\"",
+   "waves": [
+    "mw-electronic"
+   ]
+  },
+  {
+   "name": "Juan Atkins",
+   "wikidata": "Q366714",
+   "born": 1962,
+   "died": 2026,
+   "country": "United States",
+   "city": "detroit",
+   "region": "The Americas",
+   "roles": [
+    "producer"
+   ],
+   "genre": "House and techno",
+   "atlas_genre": "techno",
+   "collection": "World: North America",
+   "note": "The Belleville Three of Detroit techno",
+   "waves": [
+    "mw-electronic"
+   ]
+  },
+  {
+   "name": "Derrick May",
+   "wikidata": "Q923104",
+   "born": 1963,
+   "country": "United States",
+   "city": "detroit",
+   "region": "The Americas",
+   "roles": [
+    "producer"
+   ],
+   "genre": "House and techno",
+   "atlas_genre": "techno",
+   "collection": "World: North America",
+   "note": "The Belleville Three of Detroit techno",
+   "waves": [
+    "mw-electronic"
+   ]
+  },
+  {
+   "name": "Kevin Saunderson",
+   "wikidata": "Q923090",
+   "born": 1964,
+   "country": "United States",
+   "city": "detroit",
+   "region": "The Americas",
+   "roles": [
+    "producer"
+   ],
+   "genre": "House and techno",
+   "atlas_genre": "techno",
+   "collection": "World: North America",
+   "note": "The Belleville Three of Detroit techno",
+   "waves": [
+    "mw-electronic"
+   ]
+  },
+  {
+   "name": "Michael Jackson",
+   "wikidata": "Q2831",
+   "born": 1958,
+   "died": 2009,
+   "country": "United States",
+   "city": "los-angeles",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Pop and MTV",
+   "atlas_genre": "pop-north-america",
+   "collection": "World: North America",
+   "note": "Thriller and the video age"
+  },
+  {
+   "name": "Madonna",
+   "wikidata": "Q1744",
+   "born": 1958,
+   "country": "United States",
+   "city": "new-york",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Pop and MTV",
+   "atlas_genre": "pop-north-america",
+   "collection": "World: North America",
+   "note": "The MTV era's defining star"
+  },
+  {
+   "name": "Nirvana",
+   "wikidata": "Q11649",
+   "born": 1987,
+   "died": 1994,
+   "country": "United States",
+   "city": "seattle",
+   "region": "The Americas",
+   "roles": [
+    "singer",
+    "composer"
+   ],
+   "genre": "Grunge",
+   "atlas_genre": "grunge",
+   "collection": "World: North America",
+   "note": "Grunge's breakthrough",
+   "group": true,
+   "waves": [
+    "mw-grunge"
+   ]
+  },
+  {
+   "name": "John Williams",
+   "wikidata": "Q131285",
+   "born": 1932,
+   "country": "United States",
+   "city": "los-angeles",
+   "region": "The Americas",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Film score",
+   "atlas_genre": "film-score",
+   "collection": "World: North America",
+   "note": "The blockbuster score"
+  },
+  {
+   "name": "Stephen Sondheim",
+   "wikidata": "Q153579",
+   "born": 1930,
+   "died": 2021,
+   "country": "United States",
+   "city": "new-york",
+   "region": "The Americas",
+   "roles": [
+    "composer",
+    "lyricist"
+   ],
+   "genre": "Broadway",
+   "atlas_genre": "musical-theatre",
+   "collection": "World: North America",
+   "note": "The modern musical"
+  },
+  {
+   "name": "Mei Lanfang",
+   "wikidata": "Q526989",
+   "born": 1894,
+   "died": 1961,
+   "country": "China",
+   "city": "beijing",
+   "region": "East Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Peking opera",
+   "atlas_genre": "peking-opera",
+   "collection": "World: East and Southeast Asia",
+   "note": "Peking opera's greatest dan performer"
+  },
+  {
+   "name": "Zhou Xuan",
+   "wikidata": "Q1207860",
+   "born": 1920,
+   "died": 1957,
+   "country": "China",
+   "city": "shanghai",
+   "region": "East Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Shidaiqu, Shanghai",
+   "atlas_genre": "shidaiqu",
+   "collection": "World: East and Southeast Asia",
+   "note": "\"Golden voice\" of 1930s and 1940s Shanghai",
+   "waves": [
+    "mw-shidaiqu"
+   ]
+  },
+  {
+   "name": "Li Jinhui",
+   "wikidata": "Q3373883",
+   "born": 1891,
+   "died": 1967,
+   "country": "China",
+   "city": "shanghai",
+   "region": "East Asia",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Shidaiqu, Shanghai",
+   "atlas_genre": "shidaiqu",
+   "collection": "World: East and Southeast Asia",
+   "note": "Father of Chinese popular music",
+   "waves": [
+    "mw-shidaiqu"
+   ]
+  },
+  {
+   "name": "Jay Chou",
+   "wikidata": "Q238819",
+   "born": 1979,
+   "country": "Taiwan",
+   "city": "taipei",
+   "region": "East Asia",
+   "roles": [
+    "singer",
+    "composer"
+   ],
+   "genre": "Mandopop",
+   "atlas_genre": "mandopop",
+   "collection": "World: East and Southeast Asia",
+   "note": "Defined 2000s Mandopop",
+   "waves": [
+    "mw-east-asian-pop"
+   ]
+  },
+  {
+   "name": "Sam Hui",
+   "wikidata": "Q549233",
+   "born": 1948,
+   "country": "China",
+   "city": "hong-kong",
+   "region": "East Asia",
+   "roles": [
+    "singer",
+    "composer"
+   ],
+   "genre": "Cantopop",
+   "atlas_genre": "cantopop",
+   "collection": "World: East and Southeast Asia",
+   "note": "Called Cantopop's first star",
+   "waves": [
+    "mw-east-asian-pop"
+   ]
+  },
+  {
+   "name": "Leslie Cheung",
+   "wikidata": "Q313596",
+   "born": 1956,
+   "died": 2003,
+   "country": "China",
+   "city": "hong-kong",
+   "region": "East Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Cantopop",
+   "atlas_genre": "cantopop",
+   "collection": "World: East and Southeast Asia",
+   "note": "Cantopop's 1980s superstars",
+   "waves": [
+    "mw-east-asian-pop"
+   ]
+  },
+  {
+   "name": "Anita Mui",
+   "wikidata": "Q232621",
+   "born": 1963,
+   "died": 2003,
+   "country": "China",
+   "city": "hong-kong",
+   "region": "East Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Cantopop",
+   "atlas_genre": "cantopop",
+   "collection": "World: East and Southeast Asia",
+   "note": "Cantopop's 1980s superstars",
+   "waves": [
+    "mw-east-asian-pop"
+   ]
+  },
+  {
+   "name": "James Wong Jim",
+   "wikidata": "Q709317",
+   "born": 1941,
+   "died": 2004,
+   "country": "China",
+   "city": "hong-kong",
+   "region": "East Asia",
+   "roles": [
+    "lyricist",
+    "composer"
+   ],
+   "genre": "Cantopop",
+   "atlas_genre": "cantopop",
+   "collection": "World: East and Southeast Asia",
+   "note": "Wrote Cantopop's classics",
+   "waves": [
+    "mw-east-asian-pop"
+   ]
+  },
+  {
+   "name": "Joseph Koo",
+   "wikidata": "Q698537",
+   "born": 1931,
+   "died": 2023,
+   "country": "China",
+   "city": "hong-kong",
+   "region": "East Asia",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Cantopop",
+   "atlas_genre": "cantopop",
+   "collection": "World: East and Southeast Asia",
+   "note": "Wrote Cantopop's classics",
+   "waves": [
+    "mw-east-asian-pop"
+   ]
+  },
+  {
+   "name": "Masao Koga",
+   "wikidata": "Q485275",
+   "born": 1904,
+   "died": 1978,
+   "country": "Japan",
+   "city": "tokyo",
+   "region": "East Asia",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Kayōkyoku and enka",
+   "atlas_genre": "enka",
+   "collection": "World: East and Southeast Asia",
+   "note": "Shaped the enka melody",
+   "waves": [
+    "mw-east-asian-pop"
+   ]
+  },
+  {
+   "name": "Tatsuro Yamashita",
+   "wikidata": "Q1154190",
+   "born": 1953,
+   "country": "Japan",
+   "city": "tokyo",
+   "region": "East Asia",
+   "roles": [
+    "singer",
+    "producer"
+   ],
+   "genre": "City pop",
+   "atlas_genre": "city-pop",
+   "collection": "World: East and Southeast Asia",
+   "note": "\"King of city pop\"",
+   "waves": [
+    "mw-east-asian-pop"
+   ]
+  },
+  {
+   "name": "Mariya Takeuchi",
+   "wikidata": "Q1143704",
+   "born": 1955,
+   "country": "Japan",
+   "city": "tokyo",
+   "region": "East Asia",
+   "roles": [
+    "singer",
+    "composer"
+   ],
+   "genre": "City pop",
+   "atlas_genre": "city-pop",
+   "collection": "World: East and Southeast Asia",
+   "note": "\"Plastic Love\" (1984) and its revival",
+   "waves": [
+    "mw-east-asian-pop"
+   ]
+  },
+  {
+   "name": "Ryuichi Sakamoto",
+   "wikidata": "Q345494",
+   "born": 1952,
+   "died": 2023,
+   "country": "Japan",
+   "city": "tokyo",
+   "region": "East Asia",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Japanese electronic",
+   "atlas_genre": "synth-pop",
+   "collection": "World: East and Southeast Asia",
+   "note": "Yellow Magic Orchestra, then film scores",
+   "waves": [
+    "mw-electronic"
+   ]
+  },
+  {
+   "name": "Joe Hisaishi",
+   "wikidata": "Q275900",
+   "born": 1950,
+   "country": "Japan",
+   "city": "tokyo",
+   "region": "East Asia",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Anime and film",
+   "atlas_genre": "film-score",
+   "collection": "World: East and Southeast Asia",
+   "note": "The Studio Ghibli scores"
+  },
+  {
+   "name": "Seo Taiji and Boys",
+   "wikidata": "Q488973",
+   "born": 1992,
+   "died": 1996,
+   "country": "South Korea",
+   "city": "seoul",
+   "region": "East Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "K-pop",
+   "atlas_genre": "k-pop",
+   "collection": "World: East and Southeast Asia",
+   "note": "Began modern K-pop (1992)",
+   "group": true
+  },
+  {
+   "name": "Lee Soo-man",
+   "wikidata": "Q484165",
+   "born": 1952,
+   "country": "South Korea",
+   "city": "seoul",
+   "region": "East Asia",
+   "roles": [
+    "producer"
+   ],
+   "genre": "K-pop",
+   "atlas_genre": "k-pop",
+   "collection": "World: East and Southeast Asia",
+   "note": "Founded SM (1995) and the idol system",
+   "waves": [
+    "mw-hallyu"
+   ]
+  },
+  {
+   "name": "BTS",
+   "wikidata": "Q13580495",
+   "born": 2013,
+   "country": "South Korea",
+   "city": "seoul",
+   "region": "East Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "K-pop",
+   "atlas_genre": "k-pop",
+   "collection": "World: East and Southeast Asia",
+   "note": "K-pop's global peak",
+   "group": true,
+   "waves": [
+    "mw-hallyu"
+   ]
+  },
+  {
+   "name": "Lee Mi-ja",
+   "wikidata": "Q12611433",
+   "born": 1941,
+   "country": "South Korea",
+   "city": "seoul",
+   "region": "East Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Trot",
+   "atlas_genre": "trot",
+   "collection": "World: East and Southeast Asia",
+   "note": "\"Queen of trot\""
+  },
+  {
+   "name": "Ki Nartosabdho",
+   "wikidata": "Q14917396",
+   "born": 1925,
+   "died": 1985,
+   "country": "Indonesia",
+   "region": "East Asia",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Gamelan",
+   "atlas_genre": "gamelan",
+   "collection": "World: East and Southeast Asia",
+   "note": "Modern Javanese gamelan composer"
+  },
+  {
+   "name": "Rhoma Irama",
+   "wikidata": "Q2735641",
+   "born": 1946,
+   "country": "Indonesia",
+   "city": "jakarta",
+   "region": "East Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Dangdut",
+   "atlas_genre": "dangdut",
+   "collection": "World: East and Southeast Asia",
+   "note": "\"King of dangdut\"",
+   "waves": [
+    "mw-cassette"
+   ]
+  },
+  {
+   "name": "Gesang",
+   "wikidata": "Q176412",
+   "born": 1917,
+   "died": 2010,
+   "country": "Indonesia",
+   "city": "surakarta",
+   "region": "East Asia",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Kroncong",
+   "atlas_genre": "kroncong",
+   "collection": "World: East and Southeast Asia",
+   "note": "\"Bengawan Solo\""
+  },
+  {
+   "name": "Suraphol Sombatcharoen",
+   "wikidata": "Q4922443",
+   "born": 1930,
+   "died": 1968,
+   "country": "Thailand",
+   "city": "bangkok",
+   "region": "East Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Luk thung",
+   "atlas_genre": "luk-thung",
+   "collection": "World: East and Southeast Asia",
+   "note": "\"King of luk thung\""
+  },
+  {
+   "name": "Trịnh Công Sơn",
+   "wikidata": "Q513108",
+   "born": 1939,
+   "died": 2001,
+   "country": "Vietnam",
+   "city": "ho-chi-minh-city",
+   "region": "East Asia",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Vietnamese song",
+   "atlas_genre": "pop-southeast-asia",
+   "collection": "World: East and Southeast Asia",
+   "note": "Vietnam's great songwriter"
+  },
+  {
+   "name": "Ryan Cayabyab",
+   "wikidata": "Q7383955",
+   "born": 1954,
+   "country": "Philippines",
+   "city": "manila",
+   "region": "East Asia",
+   "roles": [
+    "composer"
+   ],
+   "genre": "OPM",
+   "atlas_genre": "opm",
+   "collection": "World: East and Southeast Asia",
+   "note": "Shaped Original Pilipino Music"
+  },
+  {
+   "name": "Gabby Pahinui",
+   "wikidata": "Q1488078",
+   "born": 1921,
+   "died": 1980,
+   "country": "United States",
+   "city": "honolulu",
+   "region": "Oceania",
+   "roles": [
+    "instrumentalist"
+   ],
+   "genre": "Hawaiian",
+   "atlas_genre": "hawaiian",
+   "collection": "World: Oceania and the Pacific",
+   "note": "Led the Hawaiian Renaissance"
+  },
+  {
+   "name": "Israel Kamakawiwoʻole",
+   "wikidata": "Q42180",
+   "born": 1959,
+   "died": 1997,
+   "country": "United States",
+   "city": "honolulu",
+   "region": "Oceania",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hawaiian",
+   "atlas_genre": "hawaiian",
+   "collection": "World: Oceania and the Pacific",
+   "note": "Hawaii's best-known modern voice"
+  },
+  {
+   "name": "Yothu Yindi",
+   "wikidata": "Q1590496",
+   "born": 1986,
+   "country": "Australia",
+   "region": "Oceania",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Aboriginal Australian",
+   "atlas_genre": "pop-oceania",
+   "collection": "World: Oceania and the Pacific",
+   "note": "Took Yolngu song to the charts (\"Treaty\")",
+   "group": true
+  },
+  {
+   "name": "Geoffrey Gurrumul Yunupingu",
+   "wikidata": "Q1400515",
+   "born": 1971,
+   "died": 2017,
+   "country": "Australia",
+   "region": "Oceania",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Aboriginal Australian",
+   "atlas_genre": "pop-oceania",
+   "collection": "World: Oceania and the Pacific",
+   "note": "The most acclaimed Aboriginal singer"
   }
  ]
 }

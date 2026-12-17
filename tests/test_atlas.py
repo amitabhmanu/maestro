@@ -263,3 +263,19 @@ def test_non_film_place_and_music_waves():
     a.wave_maestros[0]["status"] = "confirmed"
     assert atlas.music_waves(a, 1946, [], [], "Q721943") == [{"id": "mw-record-radio", "by": "reviewed maestro list"}]
     assert atlas.music_waves(a, 1951, [], [], "Q721943") == []
+
+
+def test_catalogue_maestro_waves_and_wave_shelves():
+    a = atlas.load(LEX)
+    marley = {"name": "Bob Marley", "wikidata": "Q409", "born": 1945, "died": 1981, "country": "Jamaica",
+              "city": "kingston", "genre": "Reggae", "atlas_genre": "reggae", "roles": ["singer"]}
+    assert atlas.home_of(a, marley)["genres"] == ["reggae"]
+    assert atlas.maestro_waves(a, marley) == ["mw-jamaica"]
+    beatles = {"name": "The Beatles", "wikidata": "Q1299", "born": 1960, "died": 1970, "group": True,
+               "country": "United Kingdom", "city": "liverpool", "genre": "British Invasion", "atlas_genre": "beat-music"}
+    assert atlas.maestro_waves(a, beatles) == ["mw-british-invasion"]
+    cat = {"collections": {}, "maestros": [{**marley, "waves": ["mw-jamaica"]}]}
+    sh = atlas.shelves(a, cat)
+    w = [s for s in sh["shelves"] if s["id"] == "wave-mw-jamaica"][0]
+    assert w["members"][0]["place"] == ["kingston"] and w["members"][0]["genre"] == ["reggae"]
+    assert sh["by_place"]["jam"]["wave-mw-jamaica"] == 1
