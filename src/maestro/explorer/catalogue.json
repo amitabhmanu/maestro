@@ -479,7 +479,8 @@
    "roles": [
     "singer"
    ],
-   "genre": "Arabic classical song"
+   "genre": "Arabic classical song",
+   "city": "cairo"
   },
   {
    "name": "Fairuz",
@@ -507,7 +508,8 @@
    "genre": "Afrobeat",
    "waves": [
     "mw-african-independence"
-   ]
+   ],
+   "city": "lagos"
   },
   {
    "name": "Miriam Makeba",
@@ -781,6 +783,7 @@
    "born": 1927,
    "died": 1994,
    "country": "Brazil",
+   "city": "rio",
    "region": "The Americas",
    "roles": [
     "composer"
@@ -833,7 +836,8 @@
    "genre": "Salsa",
    "waves": [
     "mw-salsa"
-   ]
+   ],
+   "city": "havana"
   },
   {
    "name": "Jean Wiener",
@@ -859,7 +863,8 @@
    "roles": [
     "singer"
    ],
-   "genre": "Chanson"
+   "genre": "Chanson",
+   "city": "paris"
   },
   {
    "name": "Charles Aznavour",
@@ -1002,7 +1007,8 @@
    "genre": "Kayōkyoku, enka",
    "waves": [
     "mw-east-asian-pop"
-   ]
+   ],
+   "city": "tokyo"
   },
   {
    "name": "Jagjit Kaur",

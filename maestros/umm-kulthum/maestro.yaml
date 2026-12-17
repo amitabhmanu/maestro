@@ -1,0 +1,128 @@
+# Drafted 17 Dec 2026 by the profiler (subagent run; no questions asked, see open_questions).
+# Status draft until the user approves.
+version: 1
+status: draft
+identity:
+  name: Umm Kulthum
+  slug: umm-kulthum
+  ids: {wikidata: "Q1110560", musicbrainz: "0a354a70-b879-4697-ad9b-60bfe2bd1d63", viaf: "10035031", isni: "000000012120430X", bnf: "139006401", discogs: "249512"}  # DAHR name 104957 (Wikidata P4457) is the dahr source url
+  variants: ["Umm Kulthum", "أم كلثوم", "Oum Kalthoum", "Oum Kalsoum", "Om Kalthoum", "Om Kalsoum", "Om Kolthom", "Oum Kolthoum", "Oum Koulsoum", "Oum Koulthoum", "Omm Kalthum", "Umm Kulthoum", "Ümmü Gülsüm", "Kawkab el-Sharq", "كوكب الشرق", "Fatima Ibrahim es-Sayyid el-Beltagi", "فاطمة إبراهيم السيد البلتاجي"]
+  namesakes:
+    - "Q2426845 Umm Kulthum bint Muhammad: daughter of the Prophet Muhammad (7th century)"
+    - "Q510433 Umm Kulthum bint Ali: granddaughter of the Prophet (7th century)"
+    - "Q4166189 Umm Kulthum bint Uqba: Companion of the Prophet (c.610-654)"
+  active: [1923, 1973]
+  died: 1975
+  reissues_after: 1975  # her last new song premiered in 1973 and she died 3 Feb 1975; every later LP, CD or stream is a reissue of a radio or concert tape
+  _why:
+    reason: "maestro-identify and Wikidata SPARQL (17 Dec 2026): Q1110560 holds MusicBrainz 0a354a70, Discogs P1953 249512, VIAF 10035031, BnF 139006401, DAHR P4457 104957, work period P2031 1923 to P2032 1975; died 1975-02-03. Wikidata has two birth dates (1898-12-31 and 1904-05-04); English Wikipedia uses 4 May 1904 and years active 1923-1973; MusicBrainz 1898-12-30. The other three Wikidata candidates are 7th-century women of the Prophet's family."
+    confidence: 0.95
+    evidence: [https://www.wikidata.org/wiki/Q1110560, https://musicbrainz.org/artist/0a354a70-b879-4697-ad9b-60bfe2bd1d63, https://en.wikipedia.org/wiki/Umm_Kulthum]
+roles:
+  primary: singer
+  in_scope: [singer]
+  out_of_scope: [actor, composer]
+  _why: {reason: "Singer canon. Acting is out by project rule. The Arabic list credits her as composer of 2 songs (both songs are hers as singer anyway), so the composer role adds nothing.", confidence: 0.85, evidence: ["https://ar.wikipedia.org/wiki/قائمة_أعمال_أم_كلثوم"]}
+canon_model:
+  unit: song
+  version_levels: [work, recording, release]
+  container: film
+  container_has_full_listing: true
+  match_titles_across_containers: true
+  _why:
+    reason: "A song (one lyric and one composition, first sung in a given year) is the unit; its many concert performances (about thirty live recordings of Ya Zalemni, 45 to 90 minutes each), radio tapes, 78s, LPs and CDs are versions (recording, release) and never new units. Her six films (1936-1947) are the only containers, and their song lists are known; every other song stands alone (premiered at the monthly Thursday concert, on radio or on 78), so match_titles_across_containers lets a MusicBrainz or Discogs recording of a film song join it."
+    confidence: 0.8
+    evidence: ["https://en.wikipedia.org/wiki/Umm_Kulthum", "https://ar.wikipedia.org/wiki/قائمة_أعمال_أم_كلثوم"]
+tiers:
+  A: {label: "Film songs (her six Egyptian films, 1936-1947)", target_missing: 0.02}
+  B: {label: "Every other song she premiered: qasaid, monologues, taqatiq, adwar, anthems and mawawil on 78s, radio and her concerts (1923-1973)", target_missing: 0.03}
+  C: {label: "Lost songs (no known recording), private and unreleased recordings, radio serial parts (Rabia al-Adawiya 1957)", target_missing: report_only}
+registers:
+  - name: "Arabic Wikipedia, قائمة أعمال أم كلثوم (list of her works; after Victor Sahhab, al-Sab'a al-kibar fi al-musiqa al-'arabiya)"
+    tiers: [A, B, C]
+    access: crawlable
+    role: ground_truth
+    url: "https://ar.wikipedia.org/wiki/قائمة_أعمال_أم_كلثوم"
+    _why:
+      reason: "Claims every song she sang, 1923-1975: 'about 318 songs and one operetta', by decade, with date, title, lyricist, composer, maqam, form (qalib) and theme, lost songs struck through, a films table with each film's songs, and totals per form, composer and lyricist. Most songs were gathered in Victor Sahhab's book. Secondary (a wiki), so other lineages must check it."
+      confidence: 0.75
+      evidence: ["https://ar.wikipedia.org/wiki/قائمة_أعمال_أم_كلثوم"]
+  - name: "Victor Sahhab, al-Sab'a al-kibar fi al-musiqa al-'arabiya al-mu'asira (book)"
+    tiers: [A, B]
+    access: print
+    role: independent_check
+    _why: {reason: "Named by the Arabic list as where most of her songs were collected; not seen (print).", confidence: 0.5, evidence: ["https://ar.wikipedia.org/wiki/قائمة_أعمال_أم_كلثوم"]}
+sources:
+  - id: arwiki_list
+    kind: semi
+    lineage: sahhab_arwiki
+    reliability: 0.8
+    access: crawlable
+    url: "https://ar.wikipedia.org/wiki/قائمة_أعمال_أم_كلثوم"
+    _why: {reason: "The register. Needs a pack extractor (maestros/umm-kulthum/extractors/arwiki_list.py, not written yet): one unit per row with year, title_ar, lyricist, composer, maqam (style), form; films section gives Tier A with the film as container; struck-through rows are Tier C (lost). robots.txt allows /wiki/.", confidence: 0.8}
+  - id: wikipedia
+    kind: semi
+    lineage: enwiki
+    reliability: 0.6
+    access: crawlable
+    url: "https://en.wikipedia.org/wiki/Umm_Kulthum"
+    _why: {reason: "English article's 'Notable songs' table (about 80 rows: year, title, translation, label, lyricist, composer) and filmography: a selection, mostly a different lineage from the Arabic list (English transliterations, labels). Useful as popularity evidence and as title transliterations; the core wikipedia_list extractor expects year/film/song columns, so a small parser is needed.", confidence: 0.6}
+  - {id: musicbrainz, kind: structured, lineage: musicbrainz, reliability: 0.75, access: api, api_rps: 1, distinct_ids: false, default_tier: B, url: "https://musicbrainz.org/ws/2/", extractor: musicbrainz, sweep: {url: "https://musicbrainz.org/ws/2/release?track_artist=0a354a70-b879-4697-ad9b-60bfe2bd1d63&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits", extractor: musicbrainz, purpose: spine}, _why: {reason: "Checked 17 Dec 2026: 608 recordings, 137 release groups, 18 works. Mostly posthumous LP/CD reissues of concert tapes (release dates are reissues: reissues_after keeps them from dating songs); recordings of one song from different concerts are versions of that song.", confidence: 0.7}}
+  - {id: discogs, kind: structured, lineage: discogs, reliability: 0.7, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, sweep: {url: "https://api.discogs.com/artists/249512/releases?sort=year&per_page=100&page=1", extractor: discogs, purpose: spine}, _why: {reason: "Details only, as for every singer (Sono Cairo, Odeon, Gramophone, EMI Arabia catalogue numbers; issue years). On 17 Dec 2026 the API answered 'You must authenticate' without a token from this sandbox, so DISCOGS_TOKEN may be needed.", confidence: 0.6}}
+  - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql", _why: {reason: "162 items name her as performer (P175) and her six films (Weddad Q3567032, Nashid al-Amal Q30314457, Dananeer Q15728135, Aydah Q16128103, Sallama Q12216362, Fatma Q12839444), 17 Dec 2026.", confidence: 0.7}}
+  - {id: dahr, kind: structured, lineage: dahr, reliability: 0.8, access: unavailable, url: "https://adp.library.ucsb.edu/names/104957", extractor: dahr, _why: {reason: "Discography of American Historical Recordings name 104957 (from MusicBrainz and Wikidata): may list some of her 78 rpm sides (Gramophone/HMV, Odeon). DAHR sits behind a CloudFront WAF: saved pages only, via maestro-import.", confidence: 0.4}}
+  - {id: archive, kind: structured, lineage: archive_org, reliability: 0.5, access: api, api_rps: 1, distinct_ids: false, unit_mode: enrich, url: "https://archive.org/advancedsearch.php", _why: {reason: "336 items with her as creator (search, 17 Dec 2026), many concert and 78 transfers: listen links and dates only, never audio copies.", confidence: 0.5}}
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}, _why: {reason: "MusicBrainz links last.fm/music/Oum+Kalthoum; also try 'Umm Kulthum' and 'أم كلثوم'."}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+collaborators:
+  composers: ["Riad Al Sunbati", "Mohamed El Qasabgi", "Zakariyya Ahmad", "Abu al-Ila Muhammad", "Ahmed Sabri al-Najridi", "Baligh Hamdi", "Dawood Hosni", "Mohammed Abdel Wahab", "Mohamed El Mougy", "Kamal El Tawil", "Sayed Mekawy"]
+  lyricists: ["Ahmed Rami", "Bayram al-Tunisi", "Ahmed Shawqi", "Abdel Fattah Mustafa", "Abdel Wahab Mohamed", "Taher Abu Fasha", "Ibrahim Nagi", "Nizar Qabbani", "George Jordac", "Morsi Gamil Aziz"]
+  # Totals from the Arabic list summary (https://ar.wikipedia.org/wiki/قائمة_أعمال_أم_كلثوم): composers Sunbati 105, Qasabgi 75, Zakariyya Ahmad 66, Abu al-Ila 12, Najridi 11, Baligh Hamdi 11, Dawud Husni 11, Abdel Wahab 10, Mougy 9; lyricists Rami 147, Bayram 39, Shawqi 11, Abdel Fattah Mustafa 11, Abdel Wahab Mohamed 10, Abu Fasha 9.
+verification:
+  method: credit
+  confusables:
+    - "Instrumental versions of her songs (orchestras, oud and qanun players) filed under her name on reissue compilations"
+    - "Covers by other singers on 'songs of Umm Kulthum' compilations and tribute albums"
+    - "Early qasaid recorded first by Abu al-Ila Muhammad with the same tune (the list notes a 1924 disc credited to al-Najridi that is probably Abu al-Ila's)"
+  _why: {reason: "Credits on the register decide; release databases mix covers and instrumentals into her catalogue.", confidence: 0.6}
+checksums:
+  - {scope: "All songs she sang, 1923-1975 (Arabic Wikipedia: 'about 318 songs and one operetta')", total: 318, source: "https://ar.wikipedia.org/wiki/قائمة_أعمال_أم_كلثوم", filter: {tiers: [A, B, C]}, tolerance: 0.05, breakdown: {taqtuqa: 116, qasida: 85, monologue: 80, dawr: 19, nashid: 10, mawwal: 5, dialogue: 2, muwashshah: 1}}
+  - {scope: "Songs composed by Riad Al Sunbati", total: 105, source: "https://ar.wikipedia.org/wiki/قائمة_أعمال_أم_كلثوم", filter: {collaborator: {role: composer, name: "Riad Al Sunbati"}}, tolerance: 0.05}
+  - {scope: "Songs composed by Mohamed El Qasabgi", total: 75, source: "https://ar.wikipedia.org/wiki/قائمة_أعمال_أم_كلثوم", filter: {collaborator: {role: composer, name: "Mohamed El Qasabgi"}}, tolerance: 0.05}
+  - {scope: "Songs composed by Zakariyya Ahmad", total: 66, source: "https://ar.wikipedia.org/wiki/قائمة_أعمال_أم_كلثوم", filter: {collaborator: {role: composer, name: "Zakariyya Ahmad"}}, tolerance: 0.05}
+  - {scope: "Songs composed by Baligh Hamdi", total: 11, source: "https://ar.wikipedia.org/wiki/قائمة_أعمال_أم_كلثوم", filter: {collaborator: {role: composer, name: "Baligh Hamdi"}}, tolerance: 0.1}
+  - {scope: "Songs composed by Mohammed Abdel Wahab", total: 10, source: "https://ar.wikipedia.org/wiki/قائمة_أعمال_أم_كلثوم", filter: {collaborator: {role: composer, name: "Mohammed Abdel Wahab"}}, tolerance: 0.1}
+  - {scope: "Songs with words by Ahmed Rami (Arabic list 147; English Wikipedia, after Danielson, 137)", total: 147, source: "https://ar.wikipedia.org/wiki/قائمة_أعمال_أم_كلثوم", filter: {collaborator: {role: lyricist, name: "Ahmed Rami"}}, tolerance: 0.1}
+  - {scope: "Songs with words by Bayram al-Tunisi (summary table 39; article text 36)", total: 39, source: "https://ar.wikipedia.org/wiki/قائمة_أعمال_أم_كلثوم", filter: {collaborator: {role: lyricist, name: "Bayram al-Tunisi"}}, tolerance: 0.1}
+  - {scope: "Films she sang in (1936-1947)", total: 6, source: "https://en.wikipedia.org/wiki/Umm_Kulthum"}
+taxonomies:
+  style: maqam
+  form: qalib
+media_links:
+  lyrics_sites: []
+  sources: {}
+popularity_signals:
+  contemporary: []
+  enduring: [reissues, wikipedia_articles, youtube, lastfm]
+  esteem: [expert_posts]
+  lists: expert_lists.tsv
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  # Most of her titles are the song's opening words (matla' of a qasida, opening of a monologue or taqtuqa).
+  lyric_fields: [title, title_ar]
+  audio: derived_features_only
+budget:
+  crawl_requests_per_round: 1000
+  per_domain_rps: 0.5
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "Film songs: no Egyptian film register exists yet. Recommended default: film songs are Tier A with the film as container, no register for now (the Arabic list's films table is the check)."
+  - "The Arabic Wikipedia list needs a pack extractor (arwiki_list) before the first run. Recommended default: write it (one unit per row; maqam, form, lyricist, composer claims; struck-through rows Tier C)."
+  - "Maqam taxonomy: there is no shared Arabic maqam lexicon (the raga table does not fit). Recommended default: add maestros/atlas or an arabic lexicon maqamat.tsv (names, transliterations, family) before turning on the Ragas-style view; until then keep maqam as plain claims."
+  - "Lost songs (struck through in the Arabic list; Faisal Khajah counts 18 lost songs): Tier C report_only, or keep them in B? Recommended default: Tier C."
+  - "Operetta Aida (film Aydah, 1942, two acts by Qasabgi and Sunbati) and the radio serial Rabia al-Adawiya (1957): one unit per sung number, in Tier A (film) and C (radio). Recommended default: as stated."
+  - "Birth year: Wikidata holds both 1898 and 1904. Recommended default: no effect on the canon; show 1904 (English Wikipedia) with the dispute noted."
+  - "Discogs refused anonymous API calls from the sandbox (17 Dec 2026). Recommended default: run the enrich sweep on the PC with DISCOGS_TOKEN."
+  - "Expert voices: no gem_list found yet (Arabic-language critics, Danielson's book, Sahhab). Recommended default: start without gems; the user tags them in the explorer."

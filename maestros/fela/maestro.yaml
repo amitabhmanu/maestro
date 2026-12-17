@@ -1,0 +1,137 @@
+# Drafted 17 Dec 2026 by the profiler (subagent). Status draft until the user approves.
+# Dossier: maestros/fela/dossier.md. Home city for the atlas: places.tsv `lagos` (catalogue `city` to add).
+version: 1
+status: draft
+identity:
+  name: Fela Kuti
+  slug: fela
+  ids: {wikidata: "Q313868", musicbrainz: "6514cffa-fbe0-4965-ad88-e998ead8a82a", discogs: "19812", viaf: "46902663", isni: "0000000079941436", bnf: "13190854r"}
+  # Band names are credited aliases: release credits read "Fela Ransome-Kuti & Africa '70", "Fela & Egypt 80".
+  variants: ["Fela Kuti", "Fela", "Fela Anikulapo Kuti", "Fela Anikulapo-Kuti", "Fela Ransome-Kuti", "Fela Ransome Kuti", "Anikulapo Kuti",
+             "Olufela Olusegun Oludotun Ransome-Kuti", "フェラ・クティ",
+             "Fela Ransome-Kuti and His Koola Lobitos", "Koola Lobitos", "Fela Ransome-Kuti Quintet", "Fela Ransome-Kuti and the Nigeria 70", "Nigeria 70",
+             "Fela Ransome-Kuti and Africa 70", "Fela Anikulapo Kuti & Africa '70", "Fela and Africa 70", "Africa 70", "Africa '70",
+             "Fela & Egypt 80", "Fela Anikulapo-Kuti and the Egypt '80 Band", "Egypt 80", "Egypt '80"]
+  namesakes:
+    - "Femi Kuti (son, MusicBrainz 702d2b90; also leads his own band): different person; his recordings of his father's songs are not this canon"
+    - "Seun Kuti (son, MusicBrainz 02e5d1fe): leads Egypt 80 since 1997; 'Seun Kuti & Egypt 80' releases are not Fela's"
+    - "Fehler Kuti (MusicBrainz 0b28b553): a project named after him, not him"
+    - "Funmilayo Ransome-Kuti (mother, activist): different person"
+  active: [1958, 1997]
+  died: 1997
+  reissues_after: 1997
+  _why:
+    reason: >-
+      Wikidata Q313868 holds MusicBrainz, Discogs 19812, VIAF, ISNI, BnF, Apple Music 55088, work period 1958-1997;
+      maestro-identify finds no other human of the name. He formed Koola Lobitos in London in 1958 (Trinity College)
+      and died in Lagos on 2 Aug 1997. His album output slowed in the 1990s and stopped; the last new album, Underground
+      System, came out in 1992 (and Buy America 1996, per the Wikipedia discography). Everything after 1997 is a reissue
+      or an archival release of earlier recordings (Live in Detroit 1986, issued 2012; Koola Lobitos 64-68, 2001):
+      reissues_after 1997 keeps those dates from dating songs; songs that first appear on such releases go to Tier B.
+    confidence: 0.85
+    evidence: [https://www.wikidata.org/wiki/Q313868, https://musicbrainz.org/artist/6514cffa-fbe0-4965-ad88-e998ead8a82a, https://en.wikipedia.org/wiki/Fela_Kuti, https://en.wikipedia.org/wiki/Fela_Kuti_discography]
+roles:
+  primary: composer
+  in_scope: [composer, singer, instrumentalist]
+  out_of_scope: [actor, producer]
+  _why:
+    reason: >-
+      He wrote, arranged, sang and played saxophone and keyboards on nearly every track of his own albums (composer of
+      essentially all his Afrobeat songs). The canon is the songs he wrote and recorded with his bands; composer is the
+      primary role because MusicBrainz and Discogs credit him as writer, and his playing on others' records (Ginger
+      Baker's Stratavarious, Roy Ayers' Music of Many Colours) counts only where he is credited on the track. Instrumental
+      tracks (no vocal) count too, so singer alone would miss them.
+    confidence: 0.75
+    evidence: [https://en.wikipedia.org/wiki/Fela_Kuti]
+canon_model:
+  unit: song
+  version_levels: [work, recording, release]
+  container: album
+  container_has_full_listing: true
+  match_titles_across_containers: true
+  _why:
+    reason: >-
+      An original Fela LP usually holds one or two long songs, often one per side ("Zombie" b/w "Mister Follow Follow");
+      the same song was recorded again live (Berlin 1978, Detroit 1986, Amsterdam 1983) and reissued on 2-in-1 CDs
+      (Universal 1999: 45 albums on 26 CDs) and box sets, so the song (composition) is the unit and recordings and
+      releases are versions. The original album (Nigerian EMI/Decca/Jofabro/Kalakuta release) is the container; its
+      full track list is known (Wikipedia discography gives every A and B side). Compilations are never containers of
+      new songs.
+    confidence: 0.7
+    evidence: [https://en.wikipedia.org/wiki/Fela_Kuti_discography, https://en.wikipedia.org/wiki/Fela_Kuti]
+tiers:
+  A: {label: "Songs on his original albums and singles (studio and live, Koola Lobitos to Egypt 80, 1959-1997)", target_missing: 0.03}
+  B: {label: "Songs first issued after 1997 (archival live and session releases) and his credited tracks on others' records", target_missing: 0.1}
+  C: {label: "Unreleased, broadcast and private recordings (Shrine bootlegs, radio sessions)", target_missing: report_only}
+registers:
+  - name: Wikipedia "Fela Kuti discography" (original albums with A and B sides)
+    tiers: [A]
+    access: crawlable
+    role: independent_check
+    url: https://en.wikipedia.org/wiki/Fela_Kuti_discography
+    _why: {reason: "63 rows 1970-2012 with each album's tracks in its notes; no citations for most rows ('More citations needed', 2010). The closest thing to a register, but a wiki, so a check, not ground truth.", confidence: 0.6, evidence: [https://en.wikipedia.org/wiki/Fela_Kuti_discography]}
+  - name: The Complete Works of Fela Anikulapo Kuti (Knitting Factory/Partisan box, 51 albums on 29 CDs)
+    tiers: [A]
+    access: print
+    role: ground_truth
+    url: https://felakuti.com/products/325804-the-complete-works-of-fela-anikulapo-kuti/201093963-cd-boxset
+    _why: {reason: "The estate's own 'entire career' box: 51 albums. Its booklet track list would be the ground truth for Tier A albums; the shop page lists no titles, so the track list must come from the box (or its Discogs release page).", confidence: 0.6, evidence: [https://felakuti.com/products/325804-the-complete-works-of-fela-anikulapo-kuti/201093963-cd-boxset]}
+sources:
+  # MusicBrainz releases. The core extractor browses release?track_artist=, which (tested 17 Dec 2026) returns only
+  # releases where he is NOT the release artist: 156 releases, 79 of the first 100 Various Artists compilations.
+  # His own albums (383 releases under release?artist=) need a core change; see open_questions. Until then the sweep
+  # gives his songs as they appear on compilations, Tier B by default until an original album places them.
+  - {id: musicbrainz, kind: structured, lineage: musicbrainz, reliability: 0.8, access: api, api_rps: 1, distinct_ids: false, default_tier: B, live_tier: C, url: "https://musicbrainz.org/ws/2/", sweep: {url: "https://musicbrainz.org/ws/2/release?track_artist=6514cffa-fbe0-4965-ad88-e998ead8a82a&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", purpose: spine}, _why: {reason: "CC0 data: 118 release groups (46 albums, 51 compilations), 383 releases, 477 recordings, 61 works (checked 17 Dec 2026). Africa 70 (dc45f2dc, 63 release groups), Egypt 80 (b1196ced, 20), Koola Lobitos (0caf8763, 3) and Nigeria 70 (517e8c0e) have their own artist ids.", confidence: 0.7, evidence: ["https://musicbrainz.org/ws/2/release-group?artist=6514cffa-fbe0-4965-ad88-e998ead8a82a&fmt=json", "https://musicbrainz.org/ws/2/release?track_artist=6514cffa-fbe0-4965-ad88-e998ead8a82a&fmt=json"]}}
+  # Discogs now answers 401 to unauthenticated artist release browses (17 Dec 2026): DISCOGS_TOKEN is required here.
+  - {id: discogs, kind: structured, lineage: discogs, reliability: 0.75, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, sweep: {url: "https://api.discogs.com/artists/19812/releases?sort=year&per_page=100&page=1", extractor: discogs, purpose: spine}, _why: {reason: "Details only (catalogue numbers, Nigerian first-issue years, labels): reissue programmes (Barclay, Shanachie, MCA, Wrasse, Knitting Factory, Partisan) and 2-in-1 CDs would each become containers.", confidence: 0.7}}
+  - {id: wikipedia, kind: semi, lineage: wiki, reliability: 0.6, access: crawlable, url: "https://en.wikipedia.org/wiki/Fela_Kuti_discography"}
+  - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}, _why: {reason: "Two official channels linked from MusicBrainz: UCiSx_RyMYooNKnxTl80983w and UCoFUl09hePTptc4UOSISC9Q (uploads only, never search).", evidence: ["https://musicbrainz.org/artist/6514cffa-fbe0-4965-ad88-e998ead8a82a"]}}
+# Collaborators (https://en.wikipedia.org/wiki/Fela_Kuti): Tony Allen, drummer and musical director of Africa 70 for over
+# ten years; Lekan Animashaun led Egypt 80 after 1979; Ginger Baker on Live! (1971) and Stratavarious (1972); Roy Ayers on
+# Music of Many Colours (1980).
+collaborators:
+  drummers: ["Tony Allen"]
+  bandleaders_after_1979: ["Lekan Animashaun"]
+  guests: ["Ginger Baker", "Roy Ayers", "Bobby Tench"]
+verification:
+  method: credit
+checksums:
+  - {scope: "albums in the estate's Complete Works box", total: 51, source: "https://felakuti.com/products/325804-the-complete-works-of-fela-anikulapo-kuti/201093963-cd-boxset"}
+  - {scope: "albums Universal France remastered in 1999 (on 26 CDs)", total: 45, source: "https://en.wikipedia.org/wiki/Fela_Kuti"}
+taxonomies:
+  style: afrobeat_era
+media_links:
+  lyrics_sites: [genius.com]
+  sources: {}
+popularity_signals:
+  # No contemporary chart data found (Nigerian charts of the 1970s are not online). Esteem: Rock and Roll Hall of Fame
+  # (2026, musical influence), Grammy Lifetime Achievement (2026), Rolling Stone 200 Greatest Singers (#188, 2023).
+  contemporary: []
+  enduring: [reissues, wikipedia_articles, lastfm, youtube]
+  penetration: [covers, samples, film_tv_use]
+  esteem: [critics_lists, expert_posts]
+  lists: expert_lists.tsv
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  # Titles are short phrases, not opening lines ("Zombie", "Water No Get Enemy"); no title field quotes lyrics.
+  lyric_fields: []
+  audio: derived_features_only
+budget:
+  crawl_requests_per_round: 2000
+  per_domain_rps: 0.5
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "Core MusicBrainz releases extractor only accepts release?track_artist=, which leaves out every release where Fela is the release artist (his own albums). Recommended: a pack option (e.g. sources[].browse: artist) letting the core extractor read release?artist= (and the Africa 70 and Egypt 80 band ids), a deliberate schema change. Default until then: the track_artist sweep, songs Tier B until an album places them."
+  - "MusicBrainz works (61) include songs that sample him and credit him as co-writer (Nas 'Let Nas Down', 'Ten Crack Commandments', remixes). Recommended: leave the musicbrainz_works sweep out; if added, it needs a sample filter. Default: out."
+  - "Wikipedia discography as a spine: no core extractor reads its table (wikipedia_list is for Hindi film lists). Recommended: a small pack extractor maestros/fela/extractors/wikipedia_discography.py reading Year/Title/Notes (A and B sides) into album containers and Tier A songs."
+  - "Live re-recordings (Live in Amsterdam, Berlin 1978) of songs already on studio albums: versions of the same song (recommended), not new units."
+  - "Songs first issued after his death (Live in Detroit 1986, Koola Lobitos 64-68 tapes, Lagos Baby): Tier B (recommended) or Tier A?"
+  - "Koola Lobitos highlife songs 1959-1969 (not Afrobeat): in the canon as Tier A (recommended), or a separate tier?"
+  - "His credited playing on others' records (Ginger Baker's Stratavarious, Roy Ayers): Tier B (recommended) or out of scope?"
+  - "Style taxonomy: no shared Afrobeat lexicon exists; the pack names afrobeat_era (highlife-jazz, Afrobeat Africa 70, Egypt 80). Recommended: build a small lexicon or use the atlas genre tree only."
+  - "Discogs needs DISCOGS_TOKEN for this artist (unauthenticated browse returned 401, 17 Dec 2026)."
+  - "Expert lists: Afropop Worldwide 'five classic non-classics' reads as a gem_list (lesser-known songs) but has 5 songs including Coffin for Head of State; confirm intent. Treble and OkayAfrica are best_of. Calibration picks wanted (10-15)."

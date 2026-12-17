@@ -1,0 +1,109 @@
+# Drafted 17 Dec 2026 by the profiler (subagent). Status draft until Amitabh approves.
+version: 1
+status: draft
+identity:
+  name: Celia Cruz
+  slug: celia-cruz
+  ids: {wikidata: "Q474045", musicbrainz: "7b8e1188-9ca4-4aa5-8393-172de6fa04de", discogs: "99729", viaf: "7573593", isni: "0000000115592780", bnf: "138928653"}
+  variants: ["Celia Cruz", "Célia Cruz", "Celia Cruz Knight", "Celia Caridad Cruz Alfonso", "Úrsula Hilaria Celia de la Caridad Cruz Alfonso", "Celia Cruz con la Sonora Matancera", "Celia Cruz & Friends", "Celia Cruz Con Orquesta", "La Guarachera de Cuba", "La Reina de la Salsa", "Queen of Salsa", "セリア・クルス"]
+  namesakes: ["Q59599878: another Célia Cruz on Wikidata (not the singer)", "Q92536268: Célia Cruz, researcher (ORCID 0000-0001-5228-2984)", "Discogs 3460149: a second Discogs artist id MusicBrainz links to her; content not checked (Discogs asked for authentication)"]
+  active: [1948, 2003]
+  died: 2003
+  reissues_after: 2004  # Regalo del Alma (recorded Feb-Mar 2003) came out after her death; later albums (Dios disfrute a la Reina 2004 excepted, Havana Nights 2019) are compilations or archive radio tapes
+  _why:
+    reason: "Wikidata Q474045 (Cuban singer, 1925-2003) holds MusicBrainz 7b8e1188, Discogs 99729, VIAF 7573593, ISNI 0000000115592780, BnF 138928653; MusicBrainz links the same ids. Born 21 Oct 1925 Havana (Wikidata also holds 1924), died 16 Jul 2003 Fort Lee NJ. Years active 1948-2003 (Wikipedia infobox); first recordings 1948 in Venezuela with Las Mulatas de Fuego; first Sonora Matancera session 15 Dec 1950."
+    confidence: 0.9
+    evidence: [https://query.wikidata.org/sparql, https://musicbrainz.org/artist/7b8e1188-9ca4-4aa5-8393-172de6fa04de, https://en.wikipedia.org/wiki/Celia_Cruz]
+roles:
+  primary: singer
+  in_scope: [singer]
+  out_of_scope: [actor]
+  _why: {reason: "Singer only. Her film and telenovela roles (The Mambo Kings, The Perez Family, Valentina) are acting; songs she sang in films (Rincón criollo, Una gallega en La Habana, Affair in Havana, Salsa 1988) are in as Tier B recordings.", confidence: 0.85, evidence: [https://en.wikipedia.org/wiki/Celia_Cruz]}
+canon_model:
+  unit: song
+  version_levels: [work, recording, release]
+  container: album
+  container_has_full_listing: true
+  match_titles_across_containers: true
+  _why:
+    reason: >-
+      She re-recorded her Matancera hits for Tico, Fania and Sony ("Bemba colorá", "Burundanga", "Quimbara" many times,
+      live with the Fania All-Stars), and her Seeco 78s/singles (1950-65) were reissued on dozens of Seeco, Palladium and
+      Orfeón compilations, so the song is the unit and recordings and releases are versions. The checkable container is
+      the original album (or, for 1950-57, the Seeco single, filed as a one- or two-track album): no session discography
+      is publicly reachable (Díaz Ayala's covers to 1960 only, and its FIU pages are blocked from here).
+    confidence: 0.65
+tiers:
+  A: {label: "Commercially issued studio recordings (Seeco singles and LPs with Sonora Matancera 1950-65; Tico 1966-73; Vaya/Fania 1974-92; RMM, Sony 1993-2003)", target_missing: 0.05}
+  B: {label: "Live, radio (CMQ, Radio Progreso), film-soundtrack and guest recordings (Fania All-Stars, duets on others' albums)", target_missing: 0.15}
+  C: {label: "Unissued and private recordings, posthumous remixes", target_missing: report_only}
+registers:
+  - name: "Encyclopedic Discography of Cuban Music 1925-1960 (Cristóbal Díaz Ayala, FIU)"
+    tiers: [A, B]
+    access: unavailable
+    role: ground_truth
+    url: http://latinpop.fiu.edu/SECCION01C.doc
+    _why: {reason: "The standard session-level discography of Cuban recordings to 1960, cited by Wikipedia for her genres; covers the Havana Seeco years only (1950-60). latinpop.fiu.edu did not answer from the sandbox (17 Dec 2026); an archived PDF section is at web.archive.org/web/20081203090210/http://library.fiu.edu/latinpop/SECCION04Mpt1.pdf (web.archive.org blocked here). The user can save the Celia Cruz / Sonora Matancera sections for maestro-import (needs an extractor).", confidence: 0.6, evidence: [https://en.wikipedia.org/wiki/Celia_Cruz, https://en.wikipedia.org/wiki/La_Sonora_Matancera]}
+  - name: "sonoramatancera.com (fan register of every artist who recorded with La Sonora Matancera)"
+    tiers: [A]
+    access: unavailable
+    role: independent_check
+    url: https://sonoramatancera.com/s-m/artistas-grabaron-con-la-sm.html
+    _why: {reason: "Cited by Wikipedia's La Sonora Matancera article; blocked by the sandbox network and its robots.txt was unreachable for WebFetch (17 Dec 2026). Wikipedia gives the 188-song Matancera total.", confidence: 0.4}
+  - name: none for 1966-2003 (no published track-level register)
+    tiers: [A, B]
+    access: unavailable
+    role: independent_check
+    url: https://en.wikipedia.org/wiki/Celia_Cruz
+    _why: {reason: "English Wikipedia has no Celia Cruz discography article (page missing, 17 Dec 2026); the main article lists ~70 albums 1958-2019 without tracks, and es.wikipedia has none either. Tico/Fania/Sony years are estimated from MusicBrainz and Discogs overlap plus the album list.", confidence: 0.6}
+sources:
+  - {id: musicbrainz, kind: structured, lineage: musicbrainz, reliability: 0.8, access: api, api_rps: 1, distinct_ids: false, default_tier: A, live_tier: B, url: "https://musicbrainz.org/ws/2/", sweep: {url: "https://musicbrainz.org/ws/2/release?track_artist=7b8e1188-9ca4-4aa5-8393-172de6fa04de&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", purpose: spine}, _why: {reason: "1,383 recordings and 231 release groups (17 Dec 2026). Release-group dates of Seeco material are often a compilation's: reissues_after and resolve keep them from dating songs.", confidence: 0.75, evidence: ["https://musicbrainz.org/ws/2/recording?artist=7b8e1188-9ca4-4aa5-8393-172de6fa04de&limit=1&fmt=json", "https://musicbrainz.org/ws/2/release-group?artist=7b8e1188-9ca4-4aa5-8393-172de6fa04de&limit=1&fmt=json"]}}
+  - {id: musicbrainz_works, kind: structured, lineage: musicbrainz, reliability: 0.75, access: api, api_rps: 1, distinct_ids: false, unit_mode: enrich, url: "https://musicbrainz.org/ws/2/", extractor: musicbrainz_works, _why: {reason: "Composer credits of the songs she sang (Senén Suárez, José Claro Fumero, Catalino Curet Alonso...), as work details only."}}
+  - {id: discogs, kind: structured, lineage: discogs, reliability: 0.75, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, sweep: {url: "https://api.discogs.com/artists/99729/releases?sort=year&per_page=100&page=1", extractor: discogs, purpose: spine}, _why: {reason: "Details only, as for every singer: Seeco/Palladium/Orfeón compilations would each become containers. On 17 Dec 2026 the artist endpoints answered 'You must authenticate' without a token: set DISCOGS_TOKEN.", confidence: 0.7}}
+  - {id: wikipedia, kind: semi, lineage: wiki, reliability: 0.6, access: crawlable, url: "https://en.wikipedia.org/wiki/Celia_Cruz"}
+  - {id: wikipedia_songs, kind: semi, lineage: wiki, reliability: 0.6, access: crawlable, url: "https://en.wikipedia.org/wiki/Category:Celia_Cruz_songs", extractor: wikipedia_song_articles, _why: {reason: "15 song articles in the category (17 Dec 2026), e.g. Quimbara, La Vida Es Un Carnaval, La Negra Tiene Tumbao, Ríe y Llora, Guantanamera, Tres Gotas de Agua Bendita, El Año Viejo; several are covers of others' hits (I Will Survive, Oye Cómo Va, Quizás Quizás Quizás), so the lead decides whether her recording is meant. Popularity evidence only; no Bemba colorá article.", confidence: 0.7, evidence: ["https://en.wikipedia.org/wiki/Category:Celia_Cruz_songs"]}}
+  - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+  - {id: diaz_ayala, kind: semi, lineage: diaz_ayala, reliability: 0.95, access: unavailable, url: "http://latinpop.fiu.edu/SECCION01C.doc", _why: {reason: "Session register to 1960 (dates, matrices, Havana studio). Blocked from the sandbox; to be imported from pages the user saves. No extractor yet.", confidence: 0.5}}
+  - {id: sonoramatancera, kind: semi, lineage: sonoramatancera, reliability: 0.75, access: unavailable, url: "https://sonoramatancera.com/s-m/artistas-grabaron-con-la-sm.html"}
+collaborators:
+  bands: ["La Sonora Matancera", "Fania All-Stars", "Tito Puente Orchestra", "Sonora Ponceña"]
+  co_singers: ["Johnny Pacheco", "Willie Colón", "Celio González", "Cheo Feliciano", "Ismael Miranda", "Pete 'El Conde' Rodríguez"]
+  bandleaders_arrangers: ["Rogelio Martínez", "Pedro Knight", "Tito Puente", "Johnny Pacheco", "Ray Barretto", "Memo Salamanca", "Juan Bruno Tarraza", "Lino Frías", "Sergio George", "Isidro Infante"]
+  composers: ["Senén Suárez", "José Claro Fumero", "Catalino Curet Alonso", "Víctor Daniel"]
+verification:
+  method: credit
+checksums:
+  - {scope: "songs recorded with La Sonora Matancera (Seeco, 1950-1965)", total: 188, filter: {years: [1950, 1965]}, source: "https://en.wikipedia.org/wiki/Celia_Cruz"}
+  - {scope: "studio albums (whole career)", total: 37, source: "https://en.wikipedia.org/wiki/Celia_Cruz"}
+  - {scope: "Grammy and Latin Grammy nominations (competitive)", total: 21, breakdown: {won: 6}, source: "https://en.wikipedia.org/wiki/Celia_Cruz"}
+taxonomies:
+  style: afro_cuban_genre  # guaracha, son montuno, guaguancó, bolero, afro, rumba, mambo, cha-cha-chá, salsa, merengue, santería chants; Seeco labels name the genre on each side
+media_links:
+  lyrics_sites: []
+  sources: {}
+popularity_signals:
+  contemporary: [billboard_tropical, billboard_latin_albums, grammy, latin_grammy, premio_lo_nuestro, gold_record]
+  enduring: [reissues, remakes, wikipedia_articles, youtube, lastfm]
+  penetration: [covers, film_tv_use]
+  esteem: [hall_of_fame, critics_lists]
+  lists: expert_lists.tsv
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  audio: derived_features_only
+budget:
+  crawl_requests_per_round: 3000
+  per_domain_rps: 0.5
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "Home place for the atlas: the catalogue holds one city. Recommended default: catalogue city havana (atlas id `havana`, Q1563) with recordings dated 1966 or later tagged `new-york` (Q60) when no session place is known; 1960-65 Seeco sessions were cut in Mexico City and New York, so those take the session place only when a source names it, else havana. Alternative: new-york for all, since 37 of 38 years after 1965 were spent there."
+  - "Session places and dates: Díaz Ayala's discography (to 1960) and sonoramatancera.com hold Havana session dates; both are blocked here. Recommended: the user saves the Celia Cruz pages for maestro-import and an extractor is written; until then Seeco songs carry release years, not session dates."
+  - "Seeco singles as containers: treat each 78/45 as a two-song album (recommended) or ignore singles and use only the later Seeco LP compilations (which mix years)?"
+  - "Live and radio recordings (Fania All-Stars concerts 1973-95, the 1999 En Vivo CMQ / Radio Progreso tapes): Tier B (recommended), or Tier C?"
+  - "Guest appearances on others' records (Larry Harlow's Hommy 'Gracia divina' 1973, Wyclef Jean 'Guantanamera', Dionne Warwick duets): Tier B (recommended)."
+  - "Pre-Matancera recordings (Venezuela 1948 with Las Mulatas de Fuego; Panart santería chants with Obdulio Morales): Tier A if issued (recommended), with active start 1948."
+  - "Discogs needs a token now (DISCOGS_TOKEN). Discogs artist 3460149 is a second id MusicBrainz links: check whether it is a duplicate to merge or a different artist."
+  - "Billboard Tropical Airplay / Hot Latin Tracks chart history: no source page found yet (no discography article). Recommended: use Wikipedia song articles and Billboard's chart pages saved by the user; leave billboard_tropical as a planned signal."
