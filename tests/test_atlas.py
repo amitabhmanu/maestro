@@ -217,3 +217,21 @@ def test_shelves_group_members_by_place_and_genre():
     assert len(ohw["members"]) == 1 and ohw["members"][0]["register_film"] == 1
     assert ohw["members"][0]["place"] == ["bombay"] and ohw["members"][0]["wave"]
     assert out["by_place"]["south-asia"] == {"rare-and-revered": 1, "one-hit-wonders": 1}
+
+
+def test_check_music_waves(tmp_path):
+    _write(tmp_path, "places", "id\tname\tkind\tparent\twikidata\tlat\tlon\taliases\tvalid_from\tvalid_to\troles\tnotes",
+           ["world\tWorld\tworld\t\t\t\t\t\t\t\t\t", "jam\tJamaica\tcountry\tworld\t\t18\t-77\t\t\t\t\t",
+            "kingston\tKingston\tcity\tjam\t\t18\t-76.8\t\t\t\tmusic_centre\t"])
+    _write(tmp_path, "genres", "id\tname\tparent\tkind\twikidata\tmaps_from\tnotes",
+           ["music\tMusic\t\tmusic\t\t\t", "reggae\tReggae\tmusic\tmusic\t\tmusicbrainz:reggae\t",
+            "film\tFilm\t\tfilm\t\t\t", "film-musical\tMusical\tfilm\tfilm\t\t\t"])
+    _write(tmp_path, "waves", "id\tname\tindustry\tkind\tstart\tend\tdefinition\trule\tsources\twikidata\tnotes",
+           ["ok\tOK\tmusic\tmovement\t1959\t1990\tdef\tyear + style=reggae + place=kingston\thttps://e.org\t\t",
+            "bad\tBad\tmusic\tera\t1959\t1990\tdef\tyear + style=reggae,musical + place=lagos\thttps://e.org\t\t"])
+    p = atlas.check(atlas.load(tmp_path), tmp_path)
+    text = "\n".join(p)
+    assert not [x for x in p if x.startswith("wave ok")], text
+    for needle in ["rule style 'musical' is not a music genre", "rule place 'lagos' is not in places.tsv",
+                   "music waves are movements"]:
+        assert needle in text, needle

@@ -10,6 +10,8 @@ Three TSV tables (default folder `maestros/atlas/lexicon/`; a pack may name its 
   pairs, such as hindigeetmala:Ghazals or hfgk:सामाजिक), notes. Each kind is a tree.
 - waves.tsv: id, name, industry, kind (era, movement), start, end (blank = ongoing), definition, rule,
   sources (| separated URLs), wikidata, notes. Eras of one industry tile its timeline without overlap.
+  Music waves (scenes, movements and media shifts outside any film industry) take industry `music` and kind
+  movement; their rules read a song's own genre and place (`style=reggae,dub + place=kingston`).
 - industries.tsv: id, name, wikidata, country, places (place:years spans used when a film names no place),
   genre (its film songs' genre), domains (link hosts of its film pages), languages (Language=genre pairs,
   * for any other), register (slug of the register listing its films), sources, notes.
@@ -38,7 +40,8 @@ PLACE_KINDS = {"world", "region", "country", "state", "city", "historical"}
 PLACE_ROLES = {"film_centre", "music_centre", "birthplace"}
 GENRE_KINDS = {"music", "film", "theme"}
 WAVE_KINDS = {"era", "movement"}
-RULE_TERMS = {"year", "curated", "genre", "producer", "studio", "released_before", "release", "films", "wikidata"}
+RULE_TERMS = {"year", "curated", "genre", "producer", "studio", "released_before", "release", "films", "wikidata", "style", "place"}
+MUSIC = "music"  # the industry of music waves: no film industry, no register
 QID = re.compile(r"^Q\d+$")
 
 
@@ -315,7 +318,7 @@ def check(atlas: Atlas, folder: Path = DEFAULT_DIR) -> list[str]:
             if other != iid:
                 out.append(f"industry host {d} names both {other} and {iid}")
     for w in atlas.waves.values():
-        if atlas.industries and w["industry"] not in atlas.industries:
+        if atlas.industries and w["industry"] not in atlas.industries and w["industry"] != MUSIC:
             out.append(f"wave {w['id']}: industry {w['industry']} is not in industries.tsv")
     for name in ("places", "genres", "waves"):
         ids = [r["id"] for r in _rows(folder / f"{name}.tsv")]
@@ -404,6 +407,18 @@ def check(atlas: Atlas, folder: Path = DEFAULT_DIR) -> list[str]:
                     out.append(f"wave {wid}: unknown rule term {name!r}")
                 if base == "genre" and value and f"film-{value}" not in G:
                     out.append(f"wave {wid}: rule genre {value!r} is not a film genre (film-{value})")
+                if base == "style":
+                    for v in _split(value, ","):
+                        if G.get(v, {}).get("kind") != "music":
+                            out.append(f"wave {wid}: rule style {v!r} is not a music genre")
+                if base == "place":
+                    for v in _split(value, ","):
+                        if v not in P:
+                            out.append(f"wave {wid}: rule place {v!r} is not in places.tsv")
+                if base in ("style", "place") and r["industry"] != MUSIC:
+                    out.append(f"wave {wid}: {base}= rules are for music waves (industry {MUSIC})")
+        if r["industry"] == MUSIC and r["kind"] != "movement":
+            out.append(f"wave {wid}: music waves are movements (they overlap; no era tiles a music timeline)")
     eras: dict[str, list[dict[str, Any]]] = {}
     for r in W.values():
         if r["kind"] == "era" and r["start"] is not None:
