@@ -11,7 +11,9 @@ Three TSV tables (default folder `maestros/atlas/lexicon/`; a pack may name its 
 - waves.tsv: id, name, industry, kind (era, movement), start, end (blank = ongoing), definition, rule,
   sources (| separated URLs), wikidata, notes. Eras of one industry tile its timeline without overlap.
   Music waves (scenes, movements and media shifts outside any film industry) take industry `music` and kind
-  movement; their rules read a song's own genre and place (`style=reggae,dub + place=kingston`).
+  movement; their rules read a song's own genre and place (`style=reggae,dub + place=kingston`), and
+  `curated` joins the songs of the maestros `wave_maestros.tsv` lists for that wave (wave, wikidata, name,
+  status confirmed|proposed, sources, notes; only confirmed rows count) within the wave's years.
 - industries.tsv: id, name, wikidata, country, places (place:years spans used when a film names no place),
   genre (its film songs' genre), domains (link hosts of its film pages), languages (Language=genre pairs,
   * for any other), register (slug of the register listing its films), sources, notes.
@@ -147,6 +149,7 @@ class Atlas:
     studios: dict[str, dict[str, Any]] = field(default_factory=dict)
     studio_index: dict[str, str] = field(default_factory=dict)  # folded name or alias -> studio id
     industries: dict[str, dict[str, Any]] = field(default_factory=dict)
+    wave_maestros: list[dict[str, Any]] = field(default_factory=list)
     _listed: dict[str, set[str]] | None = None
 
     def industry_for_host(self, host: str) -> str | None:
@@ -197,6 +200,14 @@ class Atlas:
                         keys.add(r["wikidata"])
         return self._listed
 
+    def wave_members(self, status: str = "confirmed") -> dict[str, set[str]]:
+        """Wikidata ids of the maestros each curated music wave lists, by status."""
+        out: dict[str, set[str]] = {}
+        for r in self.wave_maestros:
+            if (r.get("status") or "confirmed") == status and r.get("wikidata"):
+                out.setdefault(r["wave"], set()).add(r["wikidata"])
+        return out
+
     def waves_for(self, industry: str, year: int | None, kind: str = "era") -> list[str]:
         """Waves whose year rule alone places a film of that industry and year (eras, by default)."""
         if year is None:
@@ -246,6 +257,10 @@ def load(folder: Path = DEFAULT_DIR) -> Atlas:
             spans.append((pid.strip(), _year(lo), _year(hi)))
         r["places"] = spans
         atlas.industries[r["id"]] = r
+    if (folder / "wave_maestros.tsv").exists():
+        for r in _rows(folder / "wave_maestros.tsv"):
+            r["sources"] = _split(r.get("sources", ""))
+            atlas.wave_maestros.append(r)
     for r in _rows(folder / "studios.tsv") if (folder / "studios.tsv").exists() else []:
         r["aliases"] = _split(r.get("aliases", ""))
         r["sources"] = _split(r.get("sources", ""))
@@ -430,6 +445,24 @@ def check(atlas: Atlas, folder: Path = DEFAULT_DIR) -> list[str]:
                 out.append(f"waves: eras {a['id']} and {b['id']} of {ind} overlap")
             elif b["start"] > a["end"] + 1:
                 out.append(f"waves: gap between eras {a['id']} and {b['id']} of {ind}")
+    seen_member: set[tuple[str, str]] = set()
+    for r in atlas.wave_maestros:
+        w = W.get(r.get("wave", ""))
+        what = f"wave_maestros {r.get('wave')} {r.get('name') or r.get('wikidata')}"
+        if not w:
+            out.append(f"{what}: wave not in waves.tsv")
+        elif w["industry"] != MUSIC or not any(t[0] == "curated" for alt in parse_rule(w["rule"]) for t in alt):
+            out.append(f"{what}: only a music wave whose rule says curated takes a maestro list")
+        if not QID.match(r.get("wikidata") or ""):
+            out.append(f"{what}: wikidata id missing or malformed")
+        if (r.get("status") or "confirmed") not in ("confirmed", "proposed"):
+            out.append(f"{what}: status must be confirmed or proposed")
+        if not r["sources"]:
+            out.append(f"{what}: needs a source")
+        key = (r.get("wave", ""), r.get("wikidata", ""))
+        if key in seen_member:
+            out.append(f"{what}: listed twice")
+        seen_member.add(key)
     return out
 
 
@@ -705,9 +738,13 @@ def _title_variants(title: str) -> list[str]:
     return [x for x in dict.fromkeys(out) if x]
 
 
+# containers that are never films: their songs are non-film songs (a session's place is where it was recorded)
+NON_FILM_KINDS = {"album", "session", "concert", "live", "single", "ep", "compilation", "broadcast"}
+
+
 def _is_album(c: dict[str, Any]) -> bool:
     k = c.get("kind")
-    return "album" in (k if isinstance(k, list) else [k])
+    return bool(NON_FILM_KINDS & set(k if isinstance(k, list) else [k]))
 
 
 def home_of(atlas: Atlas, entry: dict[str, Any] | None) -> dict[str, Any]:
@@ -716,7 +753,10 @@ def home_of(atlas: Atlas, entry: dict[str, Any] | None) -> dict[str, Any]:
     pid = atlas.places.index.get(_key(entry.get("country") or ""))
     # only a genre the catalogue names whole: a mixed label ('Qawwali and film songs') says nothing of one song
     g = atlas.genres.lookup("catalogue", entry.get("genre") or "")
-    return {"place": pid, "genres": [g] if g else []}
+    # the home city: where the maestro lived and worked (catalogue `city`, a place id or name), not the birthplace
+    c = entry.get("city") or ""
+    city = c if c in atlas.places.rows else atlas.places.index.get(_key(c)) if c else None
+    return {"place": pid, "city": city, "qid": entry.get("wikidata"), "genres": [g] if g else []}
 
 
 def home_industry(atlas: Atlas, home: dict[str, Any]) -> str | None:
@@ -783,8 +823,10 @@ def tag_container(atlas: Atlas, c: dict[str, Any], default: str,
 
 def tag_unit(atlas: Atlas, u: dict[str, Any], c: dict[str, Any] | None, home: dict[str, Any]) -> dict[str, Any]:
     """A song's place, genres and waves. A film song takes them through its film (genre: its industry's or its
-    language's film song, plus the forms and themes Hindi Geetmala names); a song from an album, a concert or
-    no container takes the maestro's home country and its own non-film genre, and never a wave."""
+    language's film song, plus the forms and themes Hindi Geetmala names); a song from an album, a session, a
+    concert or no container takes where it was recorded (a session's place), else the maestro's home city, else
+    the home country (`src` says which), and its own non-film genre. Every song then joins the music waves whose
+    rules its year, genres, place or maestro meet (`music_waves`); a film song also keeps its film's waves."""
     ct = (c or {}).get("atlas") or {}
     cats = [x for x in u.get("category") or [] if x]
     film = bool(ct.get("film"))
@@ -809,14 +851,20 @@ def tag_unit(atlas: Atlas, u: dict[str, Any], c: dict[str, Any] | None, home: di
             add(gid, "category")
         if (u.get("styles") or u.get("raga")) and base == "hindi-film-song":
             add("filmi-classical", "raga")
-        return {"film": True, "industry": ct.get("industry"), "place": list(ct.get("place") or []), "genre": genres,
-                "wave": list(ct.get("wave") or [])}
+        place = list(ct.get("place") or [])
+        year = (c or {}).get("year") if isinstance((c or {}).get("year"), int) else u.get("year")
+        waves = list(ct.get("wave") or [])
+        waves += [w for w in music_waves(atlas, year, genres, place, home.get("qid")) if w not in waves]
+        return {"film": True, "industry": ct.get("industry"), "place": place, "genre": genres, "wave": waves}
     for label in cats:
         if NON_FILM_LABEL.match(label):
             continue
         gid = atlas.genres.lookup("hindigeetmala-nonfilm", label) or atlas.genres.lookup("hindigeetmala", label)
         if gid and not _under(atlas, gid, "film-song"):
             add(gid, "category")
+    kinds = u.get("kind") or []
+    for k in kinds if isinstance(kinds, list) else [kinds]:
+        add(atlas.genres.lookup("kind", k or ""), "kind")  # a work's own kind: a film score is a film score
     if not any(atlas.genres.rows[g["id"]]["kind"] == "music" for g in genres):
         for gid in home.get("genres") or []:
             if not _under(atlas, gid, "film-song"):
@@ -824,8 +872,72 @@ def tag_unit(atlas: Atlas, u: dict[str, Any], c: dict[str, Any] | None, home: di
     if not any(atlas.genres.rows[g["id"]]["kind"] == "music" for g in genres) and home.get("place"):
         # a non-film song no label names: the home country's plain non-film song (genres.tsv nonfilm-home:<place>)
         add(atlas.genres.lookup("nonfilm-home", home["place"]), "maestro")
-    place = [{"id": home["place"], "src": "maestro"}] if home.get("place") else []
-    return {"film": False, "industry": None, "place": place, "genre": genres, "wave": []}
+    place = recorded_place(atlas, c)
+    if not place and home.get("city"):
+        place = [{"id": home["city"], "src": "home city"}]
+    if not place and home.get("place"):
+        place = [{"id": home["place"], "src": "home country"}]
+    waves = music_waves(atlas, u.get("year"), genres, place, home.get("qid"))
+    return {"film": False, "industry": None, "place": place, "genre": genres, "wave": waves}
+
+
+def recorded_place(atlas: Atlas, c: dict[str, Any] | None) -> list[dict[str, str]]:
+    """Where a non-film container was recorded: the place its own `place` field names ('RCA Victor Studio,
+    800 17th Ave. South, Nashville, TN'), a city before a country."""
+    if not c:
+        return []
+    labels = c.get("place") or []
+    found: list[str] = []
+    for label in labels if isinstance(labels, list) else [labels]:
+        for pid in atlas.places.find(str(label)):
+            if pid not in found:
+                found.append(pid)
+    cities = [p for p in found if atlas.places.rows[p]["kind"] != "country"]
+    return [{"id": p, "src": "recorded"} for p in (cities or found)[:1]]
+
+
+def music_waves(atlas: Atlas, year: Any, genres: list[dict[str, str]], places: list[dict[str, str]],
+                qid: str | None) -> list[dict[str, str]]:
+    """The music waves a song joins: its year in the wave's span and, per the wave's rule, one of its genres
+    under a `style=` genre, its place in or under a `place=` place, or its maestro on the wave's reviewed list
+    (`curated`, confirmed rows of wave_maestros.tsv). `by` says which terms placed it."""
+    if not isinstance(year, int):
+        return []
+    gids = [g["id"] for g in genres]
+    pids: set[str] = set()
+    for p in places:
+        pids.add(p["id"])
+        pids.update(atlas.places.ancestors(p["id"]))
+    members = atlas.wave_members()
+    out = []
+    for w in atlas.waves.values():
+        if w["industry"] != MUSIC or w["start"] is None or not (w["start"] <= year <= (w["end"] or 9999)):
+            continue
+        for alt in parse_rule(w["rule"]):
+            ok, why = True, []
+            for name, value in alt:
+                vals = [v.strip() for v in value.split(",") if v.strip()]
+                if name == "year":
+                    why.append("year")
+                elif name == "style":
+                    hit = next((s for s in vals if any(_under(atlas, g, s) for g in gids)), None)
+                    ok = hit is not None
+                    why.append(f"style {hit}")
+                elif name == "place":
+                    hit = next((v for v in vals if v in pids), None)
+                    ok = hit is not None
+                    why.append(f"place {hit}")
+                elif name == "curated":
+                    ok = bool(qid) and qid in members.get(w["id"], set())
+                    why.append("reviewed maestro list")
+                else:
+                    ok = False
+                if not ok:
+                    break
+            if ok:
+                out.append({"id": w["id"], "by": " + ".join(why)})
+                break
+    return out
 
 
 def tag_canon(atlas: Atlas, snap: dict[str, Any], industry: str, registers: dict[str, RegisterIndex] | None = None,
@@ -961,6 +1073,20 @@ def canon_summary(atlas: Atlas, snap: dict[str, Any]) -> dict[str, Any]:
         d["film" if t["film"] else "non_film"] += 1
         d["city"] += any(atlas.places.rows[p["id"]]["kind"] == "city" for p in t["place"])
         d["wave"] += bool(t["wave"])
+    src: dict[str, int] = {}
+    for u in units:
+        if not u["atlas"]["film"]:
+            k = (u["atlas"]["place"] or [{"src": "none"}])[0]["src"]
+            src[k] = src.get(k, 0) + 1
+    out["non_film_place_src"] = src
+    qid = _qid_of(snap)
+    proposed = {}
+    for wid, qids in atlas.wave_members("proposed").items():
+        w = atlas.waves.get(wid)
+        if w and qid in qids:
+            proposed[wid] = sum(1 for u in units if isinstance(_unit_year(u, conts.get(str(u.get("container")))), int)
+                                and w["start"] <= _unit_year(u, conts.get(str(u.get("container")))) <= (w["end"] or 9999))
+    out["proposed_waves"] = proposed
     out["by_country"] = dict(sorted(country.items(), key=lambda x: -x[1]))
     out["music"] = dict(sorted(music.items(), key=lambda x: -x[1]))
     out["themes"] = dict(sorted(theme.items(), key=lambda x: -x[1]))

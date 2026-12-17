@@ -1,6 +1,6 @@
 {
  "format": "maestro-catalogue/1",
- "about": "Maestros the explorer offers. A maestro whose canon snapshot is loaded (matched by Wikidata id) opens; status 'building' marks a canon under way; the rest are planned. Birth and death years and ids from Wikidata. A collection (e.g. 'Rare and revered': small output, few or no chart hits, high esteem) groups maestros on a shelf of their own, each with a one-line note.",
+ "about": "Maestros the explorer offers. A maestro whose canon snapshot is loaded (matched by Wikidata id) opens; status 'building' marks a canon under way; the rest are planned. Birth and death years and ids from Wikidata. A collection (e.g. 'Rare and revered': small output, few or no chart hits, high esteem) groups maestros on a shelf of their own, each with a one-line note. `city` is the home city (a places.tsv id: where the maestro lived and worked, not the birthplace); a non-film song with no recorded place takes it.",
  "regions": {
   "SA": "South Asia",
   "AM": "The Americas",
@@ -18,6 +18,7 @@
    "born": 1924,
    "died": 1980,
    "country": "India",
+   "city": "bombay",
    "region": "South Asia",
    "roles": [
     "singer"
@@ -30,6 +31,7 @@
    "born": 1929,
    "died": 2022,
    "country": "India",
+   "city": "bombay",
    "region": "South Asia",
    "roles": [
     "singer"
@@ -43,6 +45,7 @@
    "born": 1929,
    "died": 1987,
    "country": "India",
+   "city": "bombay",
    "region": "South Asia",
    "roles": [
     "singer"
@@ -59,7 +62,8 @@
    ],
    "genre": "Hindi film songs",
    "died": 2026,
-   "country": "India"
+   "country": "India",
+   "city": "bombay"
   },
   {
    "name": "Mukesh",
@@ -67,6 +71,7 @@
    "born": 1923,
    "died": 1976,
    "country": "India",
+   "city": "bombay",
    "region": "South Asia",
    "roles": [
     "singer"
@@ -79,6 +84,7 @@
    "born": 1919,
    "died": 2013,
    "country": "India",
+   "city": "bombay",
    "region": "South Asia",
    "roles": [
     "singer"
@@ -91,6 +97,7 @@
    "born": 1930,
    "died": 1972,
    "country": "India",
+   "city": "bombay",
    "region": "South Asia",
    "roles": [
     "singer"
@@ -103,6 +110,7 @@
    "born": 1919,
    "died": 2013,
    "country": "India",
+   "city": "bombay",
    "region": "South Asia",
    "roles": [
     "singer"
@@ -115,6 +123,7 @@
    "born": 1934,
    "died": 2008,
    "country": "India",
+   "city": "bombay",
    "region": "South Asia",
    "roles": [
     "singer"
@@ -127,6 +136,7 @@
    "born": 1937,
    "died": 2026,
    "country": "India",
+   "city": "bombay",
    "region": "South Asia",
    "roles": [
     "singer"
@@ -139,6 +149,7 @@
    "born": 1920,
    "died": 1989,
    "country": "India",
+   "city": "bombay",
    "region": "South Asia",
    "roles": [
     "singer",
@@ -152,6 +163,7 @@
    "born": 1924,
    "died": 1998,
    "country": "India",
+   "city": "bombay",
    "region": "South Asia",
    "roles": [
     "singer"
@@ -323,6 +335,7 @@
    "born": 1927,
    "died": 2012,
    "country": "Pakistan",
+   "city": "karachi",
    "region": "South Asia",
    "roles": [
     "singer"
@@ -335,6 +348,7 @@
    "born": 1948,
    "died": 1997,
    "country": "Pakistan",
+   "city": "faisalabad",
    "region": "South Asia",
    "roles": [
     "singer"
@@ -346,6 +360,7 @@
    "wikidata": "Q691490",
    "born": 1974,
    "country": "Pakistan",
+   "city": "lahore",
    "region": "South Asia",
    "roles": [
     "singer"
@@ -442,6 +457,7 @@
    "born": 1918,
    "died": 2008,
    "country": "United States",
+   "city": "nashville",
    "region": "The Americas",
    "roles": [
     "singer"
@@ -580,6 +596,7 @@
    "born": 1909,
    "died": 1976,
    "country": "United States",
+   "city": "los-angeles",
    "region": "The Americas",
    "roles": [
     "lyricist"
@@ -678,6 +695,7 @@
    "born": 1896,
    "died": 1982,
    "country": "France",
+   "city": "paris",
    "region": "Europe",
    "roles": [
     "composer",
@@ -840,6 +858,7 @@
    "born": 1930,
    "died": 2021,
    "country": "India",
+   "city": "bombay",
    "region": "South Asia",
    "roles": [
     "singer"
@@ -1146,6 +1165,7 @@
    "born": 1917,
    "died": 1995,
    "country": "India",
+   "city": "bombay",
    "region": "South Asia",
    "roles": [
     "composer"
@@ -1384,6 +1404,7 @@
    "born": 1908,
    "died": 1969,
    "country": "India",
+   "city": "hyderabad",
    "region": "South Asia",
    "roles": [
     "lyricist"
@@ -1605,6 +1626,7 @@
    "wikidata": "Q3595190",
    "born": 1940,
    "country": "Pakistan",
+   "city": "lahore",
    "region": "South Asia",
    "collection": "Rare and revered",
    "roles": [

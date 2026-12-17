@@ -31,7 +31,7 @@ hw-musical-number	Musical number	hollywood-film-song	music	Q661651		A song perfo
 hw-original-song	Original song	hollywood-film-song	music			A song written for a non-musical film (the Academy Award category).
 hw-title-song	Title and theme song	hollywood-film-song	music			
 hw-animated-song	Animated film song	hollywood-film-song	music			Songs from animated musicals (Disney and others).
-film-score	Film score	film-music	music	Q492264	catalogue:Film scores|catalogue:Greek art song, film scores|catalogue:Film scores, jazz piano	Instrumental music written for a film.
+film-score	Film score	film-music	music	Q492264	catalogue:Film scores|catalogue:Greek art song, film scores|catalogue:Film scores, jazz piano|kind:film_score	Instrumental music written for a film.
 indian-classical	Indian classical music	art-music	music	Q1323698		
 hindustani	Hindustani classical	indian-classical	music	Q1770695	catalogue:Hindustani classical|catalogue:Hindustani classical, sitar|musicbrainz:hindustani classical	
 carnatic	Carnatic	indian-classical	music	Q956883	catalogue:Carnatic|musicbrainz:carnatic classical	

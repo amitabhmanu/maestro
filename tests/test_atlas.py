@@ -172,7 +172,7 @@ def test_tag_canon_film_and_non_film_songs():
                                             "lang": ["Hindi"]}]}, "bollywood")
     hw = atlas.RegisterIndex({"films": [{"id": 7, "title": "Dead Man Walking", "year": 1995}]}, "hollywood")
     home = atlas.home_of(a, {"country": "Pakistan", "genre": "Ghazal"})
-    assert home == {"place": "pak", "genres": ["ghazal"]}
+    assert home == {"place": "pak", "city": None, "qid": None, "genres": ["ghazal"]}
     snap = _canon()
     res = atlas.tag_canon(a, snap, "lollywood", {"bollywood": hindi, "hollywood": hw}, home)
     C, U = snap["containers"], {u["id"]: u for u in snap["units"]}
@@ -183,9 +183,11 @@ def test_tag_canon_film_and_non_film_songs():
     # a Pakistani film song: its language's genre; the Hindi film form 'Film ghazal' is not put on it
     assert g(1) == ["urdu-film-song"]
     assert g(2) == ["hindi-film-song", "filmi-qawwali", "theme-sad", "filmi-classical"]
-    assert U[2]["atlas"]["wave"] and U[1]["atlas"]["wave"] == []
-    # an album song: home country, the non-film ghazal, no wave
-    assert U[3]["atlas"] == {"film": False, "industry": None, "place": [{"id": "pak", "src": "maestro"}],
+    # a film song keeps its film's waves and joins the music waves its genre, place and year meet
+    w = lambda u: [x["id"] for x in U[u]["atlas"]["wave"]]
+    assert w(2) == ["bw-golden-age", "mw-sound-film", "mw-partition"] and w(1) == ["mw-sound-film"]
+    # an album song: home country (no home city given), the non-film ghazal
+    assert U[3]["atlas"] == {"film": False, "industry": None, "place": [{"id": "pak", "src": "home country"}],
                              "genre": [{"id": "ghazal", "src": "category"}], "wave": []}
     assert g(4) == ["ghazal"] and U[4]["atlas"]["genre"][0]["src"] == "maestro"
     assert U[5]["atlas"]["place"] == [] and "atlas" not in U[6]  # unknown film; untiered song left alone
@@ -235,3 +237,29 @@ def test_check_music_waves(tmp_path):
     for needle in ["rule style 'musical' is not a music genre", "rule place 'lagos' is not in places.tsv",
                    "music waves are movements"]:
         assert needle in text, needle
+
+
+def test_non_film_place_and_music_waves():
+    a = atlas.load(LEX)
+    home = atlas.home_of(a, {"country": "United States", "city": "nashville", "genre": "Country", "wikidata": "Q721943"})
+    assert home["city"] == "nashville" and home["qid"] == "Q721943"
+    session = {"title": "Session", "kind": ["session"], "year": 1946,
+               "place": ["RCA Victor Studio 1, 155 East 24th St., Manhattan, New York City"]}
+    t = atlas.tag_container(a, session, "hollywood")
+    assert t["film"] is False  # a recording session is never looked for among films
+    u = {"id": 1, "tier": "A", "year": 1946, "container": 1}
+    session["atlas"] = t
+    x = atlas.tag_unit(a, u, session, home)
+    assert x["place"] == [{"id": "new-york", "src": "recorded"}] and x["genre"][0]["id"] == "country"
+    # no recorded place: the home city; a film score by its kind
+    y = atlas.tag_unit(a, {"id": 2, "tier": "B", "year": 1930, "kind": ["film_score"]}, None, home)
+    assert y["place"] == [{"id": "nashville", "src": "home city"}] and y["genre"][0] == {"id": "film-score", "src": "kind"}
+    # music waves: style + place + year, and a curated wave only for a confirmed member
+    g = [{"id": "reggae", "src": "category"}]
+    assert [w["id"] for w in atlas.music_waves(a, 1975, g, [{"id": "kingston", "src": "recorded"}], None)] == ["mw-jamaica"]
+    assert atlas.music_waves(a, 1995, g, [], None) == []
+    a.wave_maestros = [{"wave": "mw-record-radio", "wikidata": "Q721943", "status": "proposed", "sources": ["x"]}]
+    assert atlas.music_waves(a, 1946, [], [], "Q721943") == []
+    a.wave_maestros[0]["status"] = "confirmed"
+    assert atlas.music_waves(a, 1946, [], [], "Q721943") == [{"id": "mw-record-radio", "by": "reviewed maestro list"}]
+    assert atlas.music_waves(a, 1951, [], [], "Q721943") == []
