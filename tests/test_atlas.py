@@ -185,7 +185,7 @@ def test_tag_canon_film_and_non_film_songs():
     assert g(2) == ["hindi-film-song", "filmi-qawwali", "theme-sad", "filmi-classical"]
     # a film song keeps its film's waves and joins the music waves its genre, place and year meet
     w = lambda u: [x["id"] for x in U[u]["atlas"]["wave"]]
-    assert w(2) == ["bw-golden-age", "mw-sound-film", "mw-partition"] and w(1) == ["mw-sound-film"]
+    assert w(2) == ["bw-golden-age", "mw-sound-film", "mw-partition"] and w(1) == ["mw-sound-film", "mw-partition"]  # Pakistan stands in for Lahore and Karachi
     # an album song: home country (no home city given), the non-film ghazal
     assert U[3]["atlas"] == {"film": False, "industry": None, "place": [{"id": "pak", "src": "home country"}],
                              "genre": [{"id": "ghazal", "src": "category"}], "wave": []}
