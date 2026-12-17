@@ -2442,7 +2442,10 @@
    "genre": "Mizrahi and Israeli",
    "atlas_genre": "mizrahi",
    "collection": "World: Middle East and North Africa",
-   "note": "\"King of Mizrahi music\""
+   "note": "\"King of Mizrahi music\"",
+   "waves": [
+    "mw-cassette"
+   ]
   },
   {
    "name": "Franco Luambo",
@@ -2626,7 +2629,10 @@
    "genre": "Mande and Malian",
    "atlas_genre": "african-popular",
    "collection": "World: Africa",
-   "note": "\"The golden voice of Africa\"; Rail Band to world stages"
+   "note": "\"The golden voice of Africa\"; Rail Band to world stages",
+   "waves": [
+    "mw-world-music"
+   ]
   },
   {
    "name": "Ali Farka Touré",
@@ -2642,7 +2648,10 @@
    "genre": "Mande and Malian",
    "atlas_genre": "desert-blues",
    "collection": "World: Africa",
-   "note": "Desert blues"
+   "note": "Desert blues",
+   "waves": [
+    "mw-world-music"
+   ]
   },
   {
    "name": "Toumani Diabaté",
@@ -2658,7 +2667,10 @@
    "genre": "Mande and Malian",
    "atlas_genre": "griot",
    "collection": "World: Africa",
-   "note": "The leading kora player of his time"
+   "note": "The leading kora player of his time",
+   "waves": [
+    "mw-world-music"
+   ]
   },
   {
    "name": "Oumou Sangaré",
@@ -2673,7 +2685,10 @@
    "genre": "Wassoulou",
    "atlas_genre": "wassoulou",
    "collection": "World: Africa",
-   "note": "Wassoulou's first star (1989)"
+   "note": "Wassoulou's first star (1989)",
+   "waves": [
+    "mw-world-music"
+   ]
   },
   {
    "name": "Hugh Masekela",
@@ -2705,7 +2720,10 @@
    "atlas_genre": "isicathamiya",
    "collection": "World: Africa",
    "note": "Isicathamiya to the world (Graceland)",
-   "group": true
+   "group": true,
+   "waves": [
+    "mw-world-music"
+   ]
   },
   {
    "name": "Kabza De Small",
@@ -2757,7 +2775,10 @@
    "genre": "Ethiopian",
    "atlas_genre": "african-popular",
    "collection": "World: Africa",
-   "note": "Voice of the Addis golden age (1970s)"
+   "note": "Voice of the Addis golden age (1970s)",
+   "waves": [
+    "mw-world-music"
+   ]
   },
   {
    "name": "Siti binti Saad",
@@ -2789,7 +2810,10 @@
    "genre": "Tango",
    "atlas_genre": "tango",
    "collection": "World: Latin America and the Caribbean",
-   "note": "A great orchestra of the golden age"
+   "note": "A great orchestra of the golden age",
+   "waves": [
+    "mw-tango-golden-age"
+   ]
   },
   {
    "name": "Astor Piazzolla",
@@ -2806,7 +2830,10 @@
    "genre": "Tango",
    "atlas_genre": "tango",
    "collection": "World: Latin America and the Caribbean",
-   "note": "Nuevo tango"
+   "note": "Nuevo tango",
+   "waves": [
+    "mw-tango-golden-age"
+   ]
   },
   {
    "name": "Arsenio Rodríguez",
@@ -2824,7 +2851,8 @@
    "collection": "World: Latin America and the Caribbean",
    "note": "Built the conjunto, the root of salsa",
    "waves": [
-    "mw-port-dances"
+    "mw-port-dances",
+    "mw-mambo-bolero"
    ]
   },
   {
@@ -2841,7 +2869,10 @@
    "genre": "Son and Cuban dance",
    "atlas_genre": "son-cubano",
    "collection": "World: Latin America and the Caribbean",
-   "note": "\"El Bárbaro del Ritmo\""
+   "note": "\"El Bárbaro del Ritmo\"",
+   "waves": [
+    "mw-mambo-bolero"
+   ]
   },
   {
    "name": "Dámaso Pérez Prado",
@@ -2857,7 +2888,10 @@
    "genre": "Son and Cuban dance",
    "atlas_genre": "mambo",
    "collection": "World: Latin America and the Caribbean",
-   "note": "\"King of Mambo\""
+   "note": "\"King of Mambo\"",
+   "waves": [
+    "mw-mambo-bolero"
+   ]
   },
   {
    "name": "Agustín Lara",
@@ -2873,7 +2907,11 @@
    "genre": "Bolero",
    "atlas_genre": "bolero",
    "collection": "World: Latin America and the Caribbean",
-   "note": "Mexico's great bolero writer"
+   "note": "Mexico's great bolero writer",
+   "waves": [
+    "mw-mambo-bolero",
+    "mw-mexican-golden-age"
+   ]
   },
   {
    "name": "Willie Colón",
@@ -3160,7 +3198,10 @@
    "genre": "Ranchera",
    "atlas_genre": "ranchera",
    "collection": "World: Latin America and the Caribbean",
-   "note": "The idol of Mexico's cinema golden age"
+   "note": "The idol of Mexico's cinema golden age",
+   "waves": [
+    "mw-mexican-golden-age"
+   ]
   },
   {
    "name": "José Alfredo Jiménez",
@@ -3176,7 +3217,10 @@
    "genre": "Ranchera",
    "atlas_genre": "ranchera",
    "collection": "World: Latin America and the Caribbean",
-   "note": "The greatest ranchera songwriter"
+   "note": "The greatest ranchera songwriter",
+   "waves": [
+    "mw-mexican-golden-age"
+   ]
   },
   {
    "name": "Chavela Vargas",
@@ -3192,7 +3236,10 @@
    "genre": "Ranchera",
    "atlas_genre": "ranchera",
    "collection": "World: Latin America and the Caribbean",
-   "note": "Gave ranchera its rawest voice"
+   "note": "Gave ranchera its rawest voice",
+   "waves": [
+    "mw-mexican-golden-age"
+   ]
   },
   {
    "name": "Lucho Bermúdez",
@@ -3553,7 +3600,10 @@
    "genre": "Musical nationalism",
    "atlas_genre": "western-classical",
    "collection": "World: Europe",
-   "note": "Folk song as modern music"
+   "note": "Folk song as modern music",
+   "waves": [
+    "mw-nationalism"
+   ]
   },
   {
    "name": "Igor Stravinsky",
@@ -3676,7 +3726,10 @@
    "genre": "Neapolitan song",
    "atlas_genre": "canzone-napoletana",
    "collection": "World: Europe",
-   "note": "The first global recording star"
+   "note": "The first global recording star",
+   "waves": [
+    "mw-record-radio"
+   ]
   },
   {
    "name": "The Beatles",
@@ -3839,7 +3892,10 @@
    "genre": "Blues",
    "atlas_genre": "blues",
    "collection": "World: North America",
-   "note": "\"Empress of the Blues\""
+   "note": "\"Empress of the Blues\"",
+   "waves": [
+    "mw-record-radio"
+   ]
   },
   {
    "name": "Muddy Waters",
@@ -4196,7 +4252,10 @@
    "atlas_genre": "pop-north-america",
    "collection": "World: North America",
    "note": "Remade the electric guitar",
-   "city": "seattle"
+   "city": "seattle",
+   "waves": [
+    "mw-counterculture"
+   ]
   },
   {
    "name": "Joni Mitchell",
@@ -4415,7 +4474,10 @@
    "genre": "Pop and MTV",
    "atlas_genre": "pop-north-america",
    "collection": "World: North America",
-   "note": "Thriller and the video age"
+   "note": "Thriller and the video age",
+   "waves": [
+    "mw-mtv"
+   ]
   },
   {
    "name": "Madonna",
@@ -4430,7 +4492,10 @@
    "genre": "Pop and MTV",
    "atlas_genre": "pop-north-america",
    "collection": "World: North America",
-   "note": "The MTV era's defining star"
+   "note": "The MTV era's defining star",
+   "waves": [
+    "mw-mtv"
+   ]
   },
   {
    "name": "Nirvana",
@@ -4955,7 +5020,10 @@
    "atlas_genre": "pop-oceania",
    "collection": "World: Oceania and the Pacific",
    "note": "Took Yolngu song to the charts (\"Treaty\")",
-   "group": true
+   "group": true,
+   "waves": [
+    "mw-world-music"
+   ]
   },
   {
    "name": "Geoffrey Gurrumul Yunupingu",
