@@ -3498,7 +3498,11 @@
    "genre": "Opera",
    "atlas_genre": "opera",
    "collection": "World: Europe",
-   "note": "Music drama"
+   "note": "Music drama",
+   "city": "leipzig",
+   "waves": [
+    "mw-viennese-classicism"
+   ]
   },
   {
    "name": "Maria Callas",
@@ -3888,9 +3892,12 @@
     "instrumentalist"
    ],
    "genre": "Bebop and modern jazz",
-   "atlas_genre": "jazz",
+   "atlas_genre": "bebop",
    "collection": "World: North America",
-   "note": "Led cool, modal and fusion turns"
+   "note": "Led cool, modal and fusion turns",
+   "waves": [
+    "mw-swing-bebop"
+   ]
   },
   {
    "name": "John Coltrane",
@@ -3904,9 +3911,12 @@
     "instrumentalist"
    ],
    "genre": "Bebop and modern jazz",
-   "atlas_genre": "jazz",
+   "atlas_genre": "bebop",
    "collection": "World: North America",
-   "note": "Modal and spiritual jazz"
+   "note": "Modal and spiritual jazz",
+   "waves": [
+    "mw-swing-bebop"
+   ]
   },
   {
    "name": "George Gershwin",
@@ -4053,9 +4063,12 @@
     "singer"
    ],
    "genre": "Soul and Motown",
-   "atlas_genre": "rhythm-and-blues",
+   "atlas_genre": "soul",
    "collection": "World: North America",
-   "note": "Fused gospel and R&B into soul"
+   "note": "Fused gospel and R&B into soul",
+   "waves": [
+    "mw-soul-motown"
+   ]
   },
   {
    "name": "Smokey Robinson",
@@ -4182,7 +4195,8 @@
    "genre": "Counterculture rock",
    "atlas_genre": "pop-north-america",
    "collection": "World: North America",
-   "note": "Remade the electric guitar"
+   "note": "Remade the electric guitar",
+   "city": "seattle"
   },
   {
    "name": "Joni Mitchell",
