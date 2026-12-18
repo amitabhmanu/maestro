@@ -879,8 +879,27 @@ def tag_unit(atlas: Atlas, u: dict[str, Any], c: dict[str, Any] | None, home: di
         place = [{"id": home["city"], "src": "home city"}]
     if not place and home.get("place"):
         place = [{"id": home["place"], "src": "home country"}]
-    waves = music_waves(atlas, u.get("year"), genres, place, home.get("qid"))
-    return {"film": False, "industry": None, "place": place, "genre": genres, "wave": waves}
+    year, ysrc = song_year(u, c, home.get("cutoff"))
+    waves = music_waves(atlas, year, genres, place, home.get("qid"))
+    out = {"film": False, "industry": None, "place": place, "genre": genres, "wave": waves}
+    if year is not None and ysrc != "song":
+        out.update(year=year, year_src=ysrc)
+    return out
+
+
+def song_year(u: dict[str, Any], c: dict[str, Any] | None, cutoff: int | None = None) -> tuple[Any, str]:
+    """A non-film song's year: its own, else its container's, else its first release when that falls within the
+    maestro's working life (`cutoff`: the pack's reissues_after, else the death year); a later first release is a
+    reissue and dates nothing."""
+    if isinstance(u.get("year"), int):
+        return u["year"], "song"
+    if isinstance((c or {}).get("year"), int):
+        return c["year"], "container"
+    ry = u.get("release_year")
+    ys = [y for y in (ry if isinstance(ry, list) else [ry]) if isinstance(y, int)]
+    if ys and (cutoff is None or min(ys) <= cutoff):
+        return min(ys), "first release"
+    return None, "none"
 
 
 def recorded_place(atlas: Atlas, c: dict[str, Any] | None) -> list[dict[str, str]]:
@@ -949,11 +968,17 @@ def tag_canon(atlas: Atlas, snap: dict[str, Any], industry: str, registers: dict
     `industry` is the canon's main industry, tried first for films no host names."""
     counts: dict[str, dict[str, int]] = {"place": {}, "genre": {}, "wave": {}, "industry": {}}
     untagged = {"place": 0, "genre": 0, "untiered": 0, "unknown_industry_films": 0}
+    m = snap.get("maestro") or {}
+    # a container with no kind of its own is of the pack's container type (an album canon's albums are albums)
+    default_kind = m.get("container") if m.get("container") in NON_FILM_KINDS else None
     for c in (snap.get("containers") or {}).values():
-        c["atlas"] = tag_container(atlas, c, industry, registers)
+        c["atlas"] = tag_container(atlas, c if c.get("kind") or not default_kind else {**c, "kind": default_kind},
+                                   industry, registers)
         if c["atlas"]["film"] and not c["atlas"]["industry"]:
             untagged["unknown_industry_films"] += 1
-    home = home or {}
+    home = dict(home or {})
+    cut = m.get("reissues_after") or m.get("died")
+    home.setdefault("cutoff", cut if isinstance(cut, int) else None)
     conts = snap.get("containers") or {}
     for u in snap.get("units", []):
         if not u.get("tier"):
@@ -1046,6 +1071,8 @@ def _decade(y: Any) -> str:
 
 
 def _unit_year(u: dict[str, Any], c: dict[str, Any] | None) -> Any:
+    if isinstance((u.get("atlas") or {}).get("year"), int):
+        return u["atlas"]["year"]  # a non-film song dated by its container or first release
     return (c or {}).get("year") if (c or {}).get("atlas", {}).get("film") and (c or {}).get("year") else u.get("year")
 
 

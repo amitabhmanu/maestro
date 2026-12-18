@@ -553,14 +553,28 @@ const ATLAS = (() => {
     const P = L().places;
     const node = (id, depth) => {
       const e = placeEntry(id), f = filmsTotal(e), s = songsTotal(e);
-      if (!f && !s && P[id].kind !== "world" && P[id].kind !== "region") return "";
       const ks = kids(P, id).map(k => node(k, depth + 1)).filter(Boolean).join("");
-      return `<li><a href="#atlas/place/${id}" class="at-node"><span>${esc(P[id].name)}</span><span class="mono muted">${f ? fmt(f) + " films" : ""}${f && s ? " · " : ""}${s ? fmt(s) + " songs" : ""}</span></a>${ks ? `<ul>${ks}</ul>` : ""}</li>`;
+      const cap = (A.d.capitals || {})[id], mn = cap ? cap.maestros.length : 0;
+      if (!f && !s && !mn && !ks && P[id].kind !== "world" && P[id].kind !== "region") return "";
+      const counts = [f ? fmt(f) + " films" : "", s ? fmt(s) + " songs" : "", mn ? fmt(mn) + (mn === 1 ? " maestro" : " maestros") : ""].filter(Boolean).join(" · ");
+      return `<li><a href="#atlas/place/${id}" class="at-node"><span>${esc(P[id].name)}${cap ? ' <span class="mono muted" title="Music capital">♪</span>' : ""}</span><span class="mono muted">${counts}</span></a>${ks ? `<ul>${ks}</ul>` : ""}</li>`;
     };
     return `<div class="at-wrap at-body"><h1 class="at-h1">Places</h1>
       <p class="lede">Each film sits in the most exact place its sources give: a city where the register knows it, else the country. A place counts the places inside it. Canon songs outside film take the maestro's home.</p>
       <div class="at-split"><ul class="at-tree">${kids(P, "world").map(k => node(k, 0)).join("")}</ul>
       <div class="at-map small" id="at-map"></div></div></div>`;
+  }
+  // A music capital: the picker's maestros whose home city it is, and the music waves they worked in or whose
+  // rule names the place (atlas.json `capitals`).
+  function capitalBlock(id) {
+    const cap = (A.d.capitals || {})[id];
+    if (!cap) return "";
+    const Wv = L().waves;
+    const waves = Object.entries(cap.waves).filter(([w]) => Wv[w]).map(([w, x]) => ["#atlas/wave/" + w, `${Wv[w].name} ${Wv[w].start}–${Wv[w].end || ""}${x.maestros ? " · " + x.maestros : ""}`]);
+    const ms = cap.maestros.map(m => m.canon ? `<li><a href="#atlas/maestro/${esc(m.canon)}"><b>${esc(m.name)}</b></a> <span class="mono muted">canon</span></li>`
+      : `<li>${esc(m.name)}${m.wikidata ? ` <a class="mono muted" href="https://www.wikidata.org/wiki/${esc(m.wikidata)}">${esc(m.wikidata)}</a>` : ""}</li>`).join("");
+    return `${waves.length ? section("Music waves here", chips(waves), "cap-w-h") : ""}
+      ${ms ? section("Maestros of " + L().places[id].name, `<ul class="at-cols">${ms}</ul>`, "cap-m-h") : ""}`;
   }
   function placePage(id) {
     const P = L().places, p = P[id], e = placeEntry(id);
@@ -578,10 +592,11 @@ const ATLAS = (() => {
     <div class="at-wrap at-body">
       ${lastCity && lastCity < "1990s" ? `<p class="at-note">The register gives a film's city only to the ${esc(lastCity)}. Later films are placed in the country.</p>` : ""}
       <div class="at-split">
-        ${section("Films made here, by decade", f ? decadeChart(e.films, "Films made in " + p.name) : `<p class="muted">No register films are placed here.</p>`, "dec-h")}
+        ${f || !(A.d.capitals || {})[id] ? section("Films made here, by decade", f ? decadeChart(e.films, "Films made in " + p.name) : `<p class="muted">No register films are placed here.</p>`, "dec-h") : ""}
         <div>${children.length ? section("Inside " + p.name, bars(children.map(([k, n, m]) => [placeName(k), n || m, k]), { href: k => "#atlas/place/" + k }), "in-h") : ""}
           ${waves.length ? section("Waves of its cinema", chips(waves.map(([k, w]) => ["#atlas/wave/" + k, `${w.name} ${w.start}${w.end ? "–" + w.end : "–"}`])), "wv-h") : ""}</div>
       </div>
+      ${capitalBlock(id)}
       ${section("Voices", s ? bars(Object.entries(e.songs).map(([c, by]) => [canonName(c), sum(by), c]).sort((a, b) => b[1] - a[1]), { href: c => "#atlas/maestro/" + c, cls: "cols" }) : "", "voices-h")}
       ${section("Noticed", obsCards(obs), "obs-h")}
       ${f ? filmsBlock("place", id) : ""}

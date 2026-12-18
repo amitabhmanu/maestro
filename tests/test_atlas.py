@@ -279,3 +279,36 @@ def test_catalogue_maestro_waves_and_wave_shelves():
     w = [s for s in sh["shelves"] if s["id"] == "wave-mw-jamaica"][0]
     assert w["members"][0]["place"] == ["kingston"] and w["members"][0]["genre"] == ["reggae"]
     assert sh["by_place"]["jam"]["wave-mw-jamaica"] == 1
+
+
+def test_album_canon_containers_and_first_release_year():
+    """An album canon's kind-less containers are albums, not films; a song with no year takes its container's,
+    else its first release within the maestro's life (a later reissue dates nothing)."""
+    a = atlas.load(LEX)
+    snap = {"maestro": {"container": "album", "died": 1997},
+            "containers": {"1": {"title": "Zombie", "year": 1976}},
+            "units": [{"id": 1, "tier": "A", "container": 1},
+                      {"id": 2, "tier": "A", "container": None, "release_year": [1975, 2001]},
+                      {"id": 3, "tier": "A", "container": None, "release_year": [2010]}]}
+    home = {"place": "nga", "city": "lagos", "qid": None, "genres": ["afrobeat"]}
+    atlas.tag_canon(a, snap, "bollywood", {}, home)
+    U = {u["id"]: u for u in snap["units"]}
+    assert snap["containers"]["1"]["atlas"]["film"] is False and U[1]["atlas"]["film"] is False
+    assert (U[1]["atlas"]["year"], U[1]["atlas"]["year_src"]) == (1976, "container")
+    assert (U[2]["atlas"]["year"], U[2]["atlas"]["year_src"]) == (1975, "first release")
+    assert "year" not in U[3]["atlas"] and U[3]["atlas"]["wave"] == []
+    assert atlas._unit_year(U[2], None) == 1975
+    assert [w["id"] for w in U[1]["atlas"]["wave"]] == ["mw-african-independence"]
+
+
+def test_great78_match_folds_titles_and_skips_shared():
+    from maestro import media
+
+    snap = {"units": [{"id": 1, "tier": "A", "title": "De l’autre côté de la rue"},
+                      {"id": 2, "tier": "A", "title": "Mon Dieu"}, {"id": 3, "tier": "B", "title": "Mon dieu"},
+                      {"id": 4, "tier": None, "title": "Padam"}]}
+    items = [{"identifier": "a", "title": "DE L'AUTRE COTE DE LA RUE", "date": "1947"},
+             {"identifier": "b", "title": "De l'autre cote de la rue", "date": "1944"},
+             {"identifier": "c", "title": "MON DIEU"}, {"identifier": "d", "title": "PADAM"}]
+    pairs = media.great78_match(snap, items)
+    assert [(u["id"], it["identifier"]) for u, it in pairs] == [(1, "b")]

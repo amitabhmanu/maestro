@@ -321,6 +321,17 @@ def recording_rows(rows: list[dict[str, str]]) -> list[dict[str, str]]:
     return sorted(by.values(), key=lambda r: (r["maestro"], int(r["unit"]) if r["unit"].isdigit() else 0))
 
 
+def write_recordings(rows: list[dict[str, str]], path: Path = RECORDINGS) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as f:
+        f.write("# Song recordings on the Internet Archive found by the recordings searches (clean rows only:\n"
+                "# piracy rips and karaoke covers left out) and Great 78 Project sides matched by title\n"
+                "# (maestro-media great78). Read by maestro-explore as listen links and embeds.\n")
+        w = csv.DictWriter(f, fieldnames=REC_COLUMNS, delimiter="\t", lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+
+
 def listen_entries(path: Path = RECORDINGS) -> dict[str, dict[str, dict[str, str]]]:
     """{maestro slug: {unit id: explorer media entry}} from the recordings ledger (empty if there is none)."""
     if not path.exists():
@@ -372,11 +383,101 @@ def coverage(snap: dict[str, Any], recs: dict[str, dict[str, Any]], film_ledger:
     return c
 
 
+# ---- Great 78 Project ------------------------------------------------------------------------------------------
+
+IA_SEARCH = "https://archive.org/advancedsearch.php"
+IA_META = "https://archive.org/metadata/"
+G78_COLLECTIONS = ("georgeblood", "78rpm")
+G78_LICENCE = "Great 78 Project transfer; rights not stated, the Internet Archive allows embedding"
+
+
+def _fold(s: str) -> str:
+    """A title folded for matching: accents, case, punctuation and a leading article gone."""
+    import unicodedata
+
+    s = unicodedata.normalize("NFKD", s or "")
+    s = "".join(ch for ch in s if not unicodedata.combining(ch)).lower()
+    s = re.sub(r"\(.*?\)|\[.*?\]", " ", s)
+    s = re.sub(r"[^a-z0-9\u0600-\u06ff\u3040-\u30ff\u4e00-\u9fff]+", " ", s).strip()
+    return re.sub(r"^(?:the|le|la|les|l|el|los|las|o|a|un|une) ", "", s)
+
+
+def _ia_json(url: str, user_agent: str, pause: float) -> Any:
+    import urllib.request
+
+    time.sleep(pause)
+    req = urllib.request.Request(url, headers={"User-Agent": user_agent})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def great78_items(creators: list[str], user_agent: str, pause: float = 1.0) -> list[dict[str, Any]]:
+    """Every Great 78 Project (and 78rpm collection) side whose creator field names one of the spellings."""
+    q = "(" + " OR ".join(f'creator:("{c}")' for c in creators) + ") AND collection:(" + " OR ".join(G78_COLLECTIONS) + ")"
+    out, seen, page = [], set(), 1
+    while True:
+        params = [("q", q), ("rows", "200"), ("page", str(page)), ("output", "json")]
+        params += [("fl[]", f) for f in ("identifier", "title", "date", "creator", "licenseurl")]
+        docs = _ia_json(IA_SEARCH + "?" + urllib.parse.urlencode(params), user_agent, pause)["response"]["docs"]
+        for d in docs:
+            if d["identifier"] not in seen:
+                seen.add(d["identifier"])
+                out.append(d)
+        if len(docs) < 200:
+            return out
+        page += 1
+
+
+def great78_match(snap: dict[str, Any], items: list[dict[str, Any]]) -> list[tuple[dict[str, Any], dict[str, Any]]]:
+    """Pair tiered canon songs with sides of the same title (folded); a title two songs share is left alone,
+    and each song keeps its earliest side."""
+    by: dict[str, list[dict[str, Any]]] = {}
+    for u in snap.get("units", []):
+        if u.get("tier"):
+            by.setdefault(_fold(u.get("title") or ""), []).append(u)
+    best: dict[str, tuple[dict[str, Any], dict[str, Any]]] = {}
+    for it in items:
+        t = it.get("title") or ""
+        t = t[0] if isinstance(t, list) else t
+        us = by.get(_fold(t)) or []
+        if len(us) != 1 or not _fold(t):
+            continue
+        u = us[0]
+        k, y = str(u["id"]), str(it.get("date") or "9999")[:4]
+        if k not in best or y < str(best[k][1].get("date") or "9999")[:4]:
+            best[k] = (u, it)
+    return list(best.values())
+
+
+def great78_rows(slug: str, pairs: list[tuple[dict[str, Any], dict[str, Any]]], user_agent: str,
+                 pause: float = 1.0, log=print) -> list[dict[str, str]]:
+    """Recordings-ledger rows for matched sides: the side's main MP3 (not the alternate transfers)."""
+    rows = []
+    for u, it in pairs:
+        ident = it["identifier"]
+        try:
+            files = _ia_json(IA_META + urllib.parse.quote(ident) + "/files", user_agent, pause).get("result", [])
+        except Exception as e:  # noqa: BLE001 - one bad item does not stop the run
+            log(f"{ident}: {e}")
+            continue
+        mp3 = sorted((f["name"] for f in files if f.get("name", "").lower().endswith(".mp3")),
+                     key=lambda n: (bool(re.search(r"_(?:alt|\d+)\.mp3$|restored|denoise", n, re.IGNORECASE)), len(n)))
+        if not mp3:
+            continue
+        y = str(it.get("date") or "")[:4]
+        rows.append({"maestro": slug, "unit": str(u["id"]), "title": u.get("title") or "", "year": y if y.isdigit() else "",
+                     "identifier": ident, "file": mp3[0], "page": f"https://archive.org/details/{ident}",
+                     "embed": ia_embed(ident, mp3[0]), "licence": it.get("licenseurl") or G78_LICENCE,
+                     "note": "78 rpm side, Great 78 Project; surface noise"})
+    return rows
+
+
 def main(argv: list[str] | None = None) -> int:
     from maestro.crawl.fetcher import USER_AGENT
 
     ap = argparse.ArgumentParser(prog="maestro-media", description=__doc__.split("\n\n")[0])
-    ap.add_argument("command", choices=["films", "youtube", "recordings", "coverage"])
+    ap.add_argument("command", choices=["films", "youtube", "recordings", "great78", "coverage"])
+    ap.add_argument("--creator", action="append", default=[], help="great78: a spelling of the maestro in the sides' creator field")
     ap.add_argument("--register", action="append", default=[], metavar="SLUG=FILE")
     ap.add_argument("--ledger", type=Path, default=DEFAULT_LEDGER)
     ap.add_argument("--canon", type=Path, action="append", default=[], help="coverage: canon snapshots")
@@ -426,15 +527,24 @@ def main(argv: list[str] | None = None) -> int:
             by[f"{r['kind']} {r['status']}"] = by.get(f"{r['kind']} {r['status']}", 0) + 1
         print(json.dumps(by, indent=1))
         return 0
+    if a.command == "great78":
+        if len(a.canon) != 1 or not a.creator:
+            ap.error("great78 needs one --canon snapshot and at least one --creator")
+        snap = json.loads(a.canon[0].read_text(encoding="utf-8"))
+        slug = (snap.get("maestro") or {}).get("slug") or a.canon[0].stem
+        items = great78_items(a.creator, USER_AGENT)
+        pairs = great78_match(snap, items)
+        print(f"{slug}: {len(items)} sides, {len(pairs)} matched", file=sys.stderr)
+        old = read_rows(RECORDINGS) if RECORDINGS.exists() else []
+        have = {(r["maestro"], r["unit"]) for r in old}
+        new = [r for r in great78_rows(slug, [p for p in pairs if (slug, str(p[0]["id"])) not in have], USER_AGENT,
+                                       log=lambda m: print(m, file=sys.stderr))]
+        write_recordings(old + new)
+        print(json.dumps({"maestro": slug, "sides": len(items), "matched": len(pairs), "added": len(new)}))
+        return 0
     if a.command == "recordings":
         rows = recording_rows([r for p in a.recordings for r in read_rows(p)])
-        RECORDINGS.parent.mkdir(parents=True, exist_ok=True)
-        with RECORDINGS.open("w", encoding="utf-8", newline="") as f:
-            f.write("# Song recordings on the Internet Archive found by the recordings searches (clean rows only:\n"
-                    "# piracy rips and karaoke covers left out). Read by maestro-explore as listen links and embeds.\n")
-            w = csv.DictWriter(f, fieldnames=REC_COLUMNS, delimiter="\t", lineterminator="\n")
-            w.writeheader()
-            w.writerows(rows)
+        write_recordings(rows)
         by: dict[str, int] = {}
         for r in rows:
             by[r["maestro"]] = by.get(r["maestro"], 0) + 1
