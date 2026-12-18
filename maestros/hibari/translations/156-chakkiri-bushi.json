@@ -1,0 +1,92 @@
+{
+ "format": "maestro-translation/1",
+ "unit": 156,
+ "title": "茶切節",
+ "lang": "ja",
+ "dir": "ltr",
+ "title_en": "Chakkiri-bushi (The tea-shears song)",
+ "year": 1953,
+ "credits": "Words: Kitahara Hakushū (1885-1942), 1927. Music: Machida Kashō.",
+ "rights": {
+  "status": "public_domain_words",
+  "basis": "Hakushū died in 1942: his words are public domain in Japan (since 1993) and were already free there on 1 Jan 1996, so they were not restored in the US. Machida's music is still protected, but only the words are used here. The translation is new work of this project."
+ },
+ "text_source": "Verse 1 and the refrain of Hakushū's 30 verses (the refrain line is quoted in Japanese Wikipedia, 'ちゃっきり節'). TO CHECK: which verses Hibari sings on her 1953 record, by listening.",
+ "meter": {
+  "original": "folk-song lines of 9, 8, 7, 7 and 5 morae, then the refrain 'chakkiri' x3 + yo, 8 + 5.",
+  "singable": "One English syllable for each mora, give or take one; the tea-shears refrain kept as sound."
+ },
+ "brief": [
+  "It is not an old folk song. The poet Kitahara Hakushū wrote it in 1927 as a commercial song for a new amusement park of the Shizuoka railway. It is a 'new folk song' (shin-min'yō) of a kind that many Japanese towns commissioned for tourism in the 1920s. It became a national favourite through the geisha singer Ichimaru's 1931 record.",
+  "Verse 1 is a boast about Shizuoka. Its song is this one; its man is Shimizu no Jirochō, the 19th-century Shimizu boss and folk hero; its flower is the tachibana, a wild mandarin that blooms in early summer; and its smell is tea, from the green tea fields that cover the hills.",
+  "'Chakkiri' is the snip of the tea-picking shears. The last line is Shizuoka dialect, overheard from a geisha who looked out of the window: 'The frogs are croaking, so it'll rain, I reckon.' Hakushū liked it so much that he made it the refrain of every verse.",
+  "Hibari, sixteen in 1953, was already at home in folk-song style. The record is part of the 1950s folk-song boom."
+ ],
+ "sources": [
+  "https://ja.wikipedia.org/wiki/ちゃっきり節"
+ ],
+ "notes": [
+  "The dialect of the last line is rendered as rural English ('y'hear', 'a-comin'') so that it still sounds local. The meaning track gives it in standard English.",
+  "Japanese morae are lighter than English syllables, so the singable track runs one under where the mora count is high."
+ ],
+ "translator": "Claude (draft), reviewed by Amitabh 18 Dec 2026",
+ "lines": [
+  {
+   "orig": "唄はちゃっきり節",
+   "translit": "uta wa chakkiri-bushi",
+   "gloss": "song (is) chakkiri-bushi",
+   "meaning": "For songs, it's Chakkiri-bushi;",
+   "sing": "For singing, Chakkiri-bushi,"
+  },
+  {
+   "orig": "男は次郎長",
+   "translit": "otoko wa Jirochō",
+   "gloss": "man (is) Jirochō",
+   "meaning": "for men, it's Jirochō;",
+   "sing": "and for a man, it's Jirocho;"
+  },
+  {
+   "orig": "花はたちばな",
+   "translit": "hana wa tachibana",
+   "gloss": "flower (is) tachibana",
+   "meaning": "for flowers, the wild mandarin blossom;",
+   "sing": "for flowers, mandarin blooms,"
+  },
+  {
+   "orig": "夏はたちばな",
+   "translit": "natsu wa tachibana",
+   "gloss": "summer (is) tachibana",
+   "meaning": "in summer, the mandarin blossom,",
+   "sing": "for summer, mandarin blooms,"
+  },
+  {
+   "orig": "茶のかおり",
+   "translit": "cha no kaori",
+   "gloss": "tea 's scent",
+   "meaning": "and the scent of tea.",
+   "sing": "and the scent of tea."
+  },
+  {
+   "orig": "ちゃっきり ちゃっきり ちゃっきりよ",
+   "translit": "chakkiri chakkiri chakkiri yo",
+   "gloss": "snip snip snip (of tea shears)",
+   "meaning": "Snip, snip, snip go the tea shears.",
+   "sing": "Chakkiri, chakkiri, chakkiri yo,",
+   "kept_as_sound": true
+  },
+  {
+   "orig": "きゃァるが啼くんて",
+   "translit": "kyaaru ga nakunte",
+   "gloss": "frogs croak-so (dialect)",
+   "meaning": "The frogs are croaking, so",
+   "sing": "y'hear the old frogs a-croakin'?"
+  },
+  {
+   "orig": "雨ずらよ",
+   "translit": "ame zura yo",
+   "gloss": "rain will-be, I-reckon (dialect)",
+   "meaning": "it'll rain, I reckon.",
+   "sing": "there's rain a-comin'."
+  }
+ ]
+}
