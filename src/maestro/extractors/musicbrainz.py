@@ -72,7 +72,9 @@ def parse(data: dict, artist_mbid: str, by: str = "track_artist") -> dict:
                     "release": rel.get("id"),
                     "catalogues": catalogues,
                     "live": live,
-                    "release_year": _year(rel.get("date")),
+                    # The release group's first date dates a reissue by its original album.
+                    "release_year": min((y for y in (_year(rel.get("date")), _year(rg.get("first-release-date")))
+                                         if y), default=None),
                     "container": rg.get("id") if soundtrack else None,
                 })
     return {"containers": containers, "tracks": [t for t in tracks if t["recording"]],
@@ -82,11 +84,19 @@ def parse(data: dict, artist_mbid: str, by: str = "track_artist") -> dict:
 
 def extract(ctx) -> None:
     store, pack = ctx.store, ctx.store.pack
-    mbid = pack.data["identity"]["ids"]["musicbrainz"]
+    ids = pack.data["identity"]["ids"]
+    own = ids["musicbrainz"]
+    # A band the maestro led (identity.ids.musicbrainz_bands) is browsed by release artist: its
+    # releases are the maestro's records ("E. T. Mensah & His Tempos Band").
     q = parse_qs(urlsplit(ctx.page.url).query)
-    by = next((k for k in BROWSE_KEYS if q.get(k, [None])[0] == mbid), None)
+    by = mbid = None
+    for key in BROWSE_KEYS:
+        got = q.get(key, [None])[0]
+        if got == own or (key == "artist" and got in (ids.get("musicbrainz_bands") or [])):
+            by, mbid = key, got
+            break
     if by is None:
-        raise ValueError(f"musicbrainz extractor expects a release browse for {mbid}: {ctx.page.url}")
+        raise ValueError(f"musicbrainz extractor expects a release browse for {own}: {ctx.page.url}")
     page = parse(json.loads(ctx.page.text), mbid, by)
 
     def claim(eid, field, value=None, ref=None):

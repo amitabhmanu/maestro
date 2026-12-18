@@ -590,7 +590,7 @@ const ATLAS = (() => {
     const obs = obsFor("#atlas/place/" + id);
     return `${sceneHead("place", id)}<div class="at-wrap">${crumbs(P, id, "place")}
       <div class="at-titlerow"><div><h1>${esc(p.name)}</h1><p class="lede">${esc(p.kind === "city" ? "City" : p.kind === "country" ? "Country" : p.kind === "state" ? "State or province" : p.kind === "region" ? "Region" : "Place")}${ind.length ? " · " + ind.map(([, x]) => esc(x.name)).join(", ") : ""}${p.wikidata ? ` · <a href="https://www.wikidata.org/wiki/${esc(p.wikidata)}">Wikidata</a>` : ""}</p></div>
-      <dl class="at-stats"><div><dt>FILMS</dt><dd>${fmt(f)}</dd></div><div><dt>FILM SONGS</dt><dd>${fmt(fs)}</dd></div><div><dt>CANON SONGS</dt><dd>${fmt(s)}</dd></div></dl></div></div>${sceneTail()}
+      <dl class="at-stats">${f ? `<div><dt>FILMS</dt><dd>${fmt(f)}</dd></div><div><dt>FILM SONGS</dt><dd>${fmt(fs)}</dd></div>` : `<div><dt>CANONS</dt><dd>${fmt(Object.keys(e.songs || {}).length)}</dd></div>`}<div><dt>CANON SONGS</dt><dd>${fmt(s)}</dd></div></dl></div></div>${sceneTail()}
     <div class="at-wrap at-body">
       ${lastCity && lastCity < "1990s" ? `<p class="at-note">The register gives a film's city only to the ${esc(lastCity)}. Later films are placed in the country.</p>` : ""}
       <div class="at-split">
@@ -866,6 +866,20 @@ const ATLAS = (() => {
     if (gg && !filmsTotal(entry("genre", gg)) && motifOf(gg) && !["lamps", "mehfil", "stage", "rain", "night", "desert", "marquee"].includes(motifOf(gg))) {
       const ps = Object.keys(entry("genre", gg).songs).map(c => ({ thumb: (A.d.canons[c] || {}).portrait })).filter(f => okImg(f.thumb));
       if (ps.length) films = ps;  // a world genre with no films: its voices' portraits, not film posters
+    }
+    const ms = (h.match(/^atlas\/maestro\/(.+)$/) || [])[1], mc = ms && A.d.canons[ms];
+    if (mc && !mc.film) {  // a canon with no film songs: the voices of its music waves and genre, not film posters
+      const near = new Set(Object.entries(A.d.entries.wave).filter(([k, e]) => isMusic(k) && (e.songs || {})[ms]).flatMap(([, e]) => Object.keys(e.songs || {})));
+      for (const g of (mc.home && mc.home.genres) || []) for (const k of Object.keys(entry("genre", g).songs || {})) near.add(k);
+      let ps = [...near].filter(k => k !== ms).map(k => ({ thumb: (A.d.canons[k] || {}).portrait })).filter(f => okImg(f.thumb));
+      if (ps.length < 4) ps = Object.entries(A.d.canons).filter(([k, x]) => !x.film && k !== ms).map(([, x]) => ({ thumb: x.portrait })).filter(f => okImg(f.thumb));
+      films = ps;
+    }
+    const pl = (h.match(/^atlas\/place\/(.+)$/) || [])[1];
+    if (pl && !filmsTotal(placeEntry(pl)) && songsTotal(placeEntry(pl))) {  // a music capital with no films: its voices
+      let ps = Object.keys(placeEntry(pl).songs || {}).map(k => ({ thumb: (A.d.canons[k] || {}).portrait })).filter(f => okImg(f.thumb));
+      if (ps.length < 4) ps = [...ps, ...Object.values(A.d.canons).filter(x => !x.film).map(x => ({ thumb: x.portrait })).filter(f => okImg(f.thumb) && !ps.some(q => q.thumb === f.thumb))];
+      films = ps;
     }
     if (mw && isMusic(mw)) films = Object.keys(entry("wave", mw).songs).map(c => ({ thumb: (A.d.canons[c] || {}).portrait })).filter(f => okImg(f.thumb));  // its voices' portraits
     if (!films.length && !lead) return;
@@ -1642,7 +1656,7 @@ const ATLAS = (() => {
     const total = sum(byDec);
     return `${sceneHead("maestro", slug)}<div class="at-wrap"><nav class="at-crumbs mono" aria-label="Breadcrumb"><a href="#atlas/maestros">Maestros</a><span aria-hidden="true">/</span><span aria-current="page">${esc(c.name)}</span></nav>
       <div class="at-titlerow"><div class="at-mhead">${disc(c.name, slug, c.portrait)}<div><h1>${esc(c.name)}</h1><p class="lede">${esc([c.industry ? ((L().industries[c.industry] || {}).name || "") : "", c.home && c.home.place ? placeName(c.home.place) : "", ...((c.home && c.home.genres) || []).map(genreName)].filter(Boolean).join(" · "))}</p></div></div>
-      <dl class="at-stats"><div><dt>SONGS PLACED</dt><dd>${fmt(total)}</dd></div>${c.film != null ? `<div><dt>FILM SONGS</dt><dd>${fmt(c.film)}</dd></div>` : ""}${c.coverage ? `<div><dt>IN A FILM TO WATCH</dt><dd>${fmt(c.coverage.in_watchable_film || 0)}</dd></div>` : ""}</dl></div></div>${sceneTail()}
+      <dl class="at-stats"><div><dt>SONGS PLACED</dt><dd>${fmt(total)}</dd></div>${c.film ? `<div><dt>FILM SONGS</dt><dd>${fmt(c.film)}</dd></div>${c.coverage ? `<div><dt>IN A FILM TO WATCH</dt><dd>${fmt(c.coverage.in_watchable_film || 0)}</dd></div>` : ""}` : `<div><dt>DATED</dt><dd>${fmt(total - (byDec.undated || 0))}</dd></div><div><dt>IN MUSIC WAVES</dt><dd>${fmt(waves.filter(([k]) => isMusic(k)).reduce((t, r) => t + r[1], 0))}</dd></div>`}</dl></div></div>${sceneTail()}
     <div class="at-wrap at-body">
       ${section("Lenses", `<div class="at-grid4">${lenses.map(([v, n, t]) => `<a class="at-card" href="#${esc(slug)}/${v}"><span class="k mono">${esc(n)}</span><p class="small">${esc(t)}</p></a>`).join("")}</div>`, "l-h")}
       <div class="at-split">

@@ -1,0 +1,75 @@
+# Drafted 18 Dec 2026 for W7 (Africa batch). Status draft until Amitabh approves at WG7.
+# Dossier: maestros/ladysmith/dossier.md. Home city for the atlas: places.tsv `durban`.
+version: 1
+status: draft
+identity:
+  name: "Ladysmith Black Mambazo"
+  slug: ladysmith
+  ids: {wikidata: "Q258686", musicbrainz: "c1982570-8efb-4cf7-bb5b-c9c026c0e8f4", discogs: "49397", viaf: "151438533", isni: "0000000121855567", bnf: "13925785w"}
+  variants: ["Ladysmith Black Mambazo", "Ladysmith Black Mambasa", "Ladysmith Black Mambozo", "Ladysmith Black Mazembe", "Ladysmith Black Mombazo", "LBM", "Black Mambazo"]
+  namesakes: ["Ladysmith (towns in South Africa, Canada and the US): places, not the group"]
+  active: [1964, 2026]
+  _why:
+    reason: "Wikidata Q258686 holds MusicBrainz c1982570, Discogs 49397, VIAF 151438533, ISNI 0000000121855567 and BnF 13925785w; MusicBrainz links the same Wikidata and Discogs ids (checked 18 Dec 2026)."
+    confidence: 0.85
+    evidence: [https://www.wikidata.org/wiki/Q258686, https://musicbrainz.org/artist/c1982570-8efb-4cf7-bb5b-c9c026c0e8f4]
+roles:
+  primary: singer
+  in_scope: ["singer", "composer"]
+  out_of_scope: [actor]
+  _why: {reason: "An isicathamiya choir founded by Joseph Shabalala (1960, named 1964), who wrote most of its songs; the canon is the group's songs. Joseph Shabalala retired 2014 and died 2020; the group continues under his sons.", confidence: 0.75}
+canon_model:
+  unit: song
+  version_levels: [work, recording, release]
+  container: album
+  container_has_full_listing: true
+  match_titles_across_containers: true
+  _why: {reason: "The same song was recorded again and reissued on many compilations, so the song (or work) is the unit and recordings and releases are versions; compilations are never containers of new songs.", confidence: 0.7}
+tiers:
+  A: {label: "Songs on the group's own albums (Amabutho 1973 on, Gallo/Motella and later labels, 50+ albums)", target_missing: 0.05}
+  B: {label: "Live recordings, guest tracks on others' records (Graceland 1986, Paul Simon, Dolly Parton) and film songs", target_missing: 0.15}
+  C: {label: "Unissued and broadcast recordings", target_missing: report_only}
+registers:
+  - name: "Wikipedia, Ladysmith Black Mambazo discography (116 releases with label and catalogue number)"
+    tiers: [A]
+    access: crawlable
+    role: independent_check
+    url: https://en.wikipedia.org/wiki/Ladysmith_Black_Mambazo_discography
+    _why: {reason: "Releases with label, catalogue number, year and UK chart position; no track lists.", confidence: 0.6}
+sources:
+  - {id: musicbrainz, kind: structured, lineage: musicbrainz, reliability: 0.8, access: api, api_rps: 1, distinct_ids: false, default_tier: A, live_tier: B, url: "https://musicbrainz.org/ws/2/", sweep: {url: "https://musicbrainz.org/ws/2/release?artist=c1982570-8efb-4cf7-bb5b-c9c026c0e8f4&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", purpose: spine}, _why: {reason: "His own releases (release artist); compilations of others come in from the track-artist browse as Tier B."}}
+  - {id: musicbrainz_tracks, kind: structured, lineage: musicbrainz, reliability: 0.75, access: api, api_rps: 1, distinct_ids: false, default_tier: B, live_tier: B, url: "https://musicbrainz.org/ws/2/", extractor: musicbrainz, sweep: {url: "https://musicbrainz.org/ws/2/release?track_artist=c1982570-8efb-4cf7-bb5b-c9c026c0e8f4&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", extractor: musicbrainz, purpose: spine}}
+  - {id: discogs, kind: structured, lineage: discogs, reliability: 0.75, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, sweep: {url: "https://api.discogs.com/artists/49397/releases?sort=year&per_page=100&page=1", extractor: discogs, purpose: spine}, _why: {reason: "Details only (catalogue numbers, first-issue years); needs DISCOGS_TOKEN (401 without one since Dec 2026)."}}
+  - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+verification:
+  method: credit
+checksums:
+  - {scope: "releases in Wikipedia's discography", total: 116, source: "https://en.wikipedia.org/wiki/Ladysmith_Black_Mambazo_discography"}
+taxonomies:
+  style: isicathamiya_form
+media_links:
+  lyrics_sites: []
+  sources: {}
+popularity_signals:
+  contemporary: []
+  enduring: [reissues, wikipedia_articles, lastfm, youtube]
+  penetration: [covers, samples, film_tv_use]
+  esteem: [critics_lists, hall_of_fame]
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  lyric_fields: []
+  audio: derived_features_only
+budget:
+  crawl_requests_per_round: 2000
+  per_domain_rps: 0.5
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "A group canon (like a band on the picker): the canon is the group's songs, not Joseph Shabalala's other work (recommended)."
+  - "Re-recordings of the same Zulu song across decades and English versions: one song (recommended)."
+  - "Home city for the atlas: `durban` (recommended); a record's session place wins where a source gives one."
+  - "Discogs needs DISCOGS_TOKEN (PC only); until then MusicBrainz alone, and the canon stays a draft."
+  - "Expert gem lists: none found in this pass; name trusted critics or give 10-15 calibration picks later."

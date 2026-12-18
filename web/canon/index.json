@@ -463,6 +463,108 @@
     "singer"
    ],
    "draft": true
+  },
+  {
+   "slug": "et-mensah",
+   "name": "E. T. Mensah",
+   "unit": "song",
+   "units": 80,
+   "file": "canon/et-mensah.json",
+   "generated_at": "2026-12-18T14:40:15+00:00",
+   "wikidata": "Q1811495",
+   "active": [
+    1948,
+    1990
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "franco",
+   "name": "Franco Luambo",
+   "unit": "song",
+   "units": 314,
+   "file": "canon/franco.json",
+   "generated_at": "2026-12-18T14:40:15+00:00",
+   "wikidata": "Q1378892",
+   "active": [
+    1953,
+    1989
+   ],
+   "roles": [
+    "composer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "sunny-ade",
+   "name": "King Sunny Adé",
+   "unit": "song",
+   "units": 264,
+   "file": "canon/sunny-ade.json",
+   "generated_at": "2026-12-18T14:40:16+00:00",
+   "wikidata": "Q982678",
+   "active": [
+    1966,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "ladysmith",
+   "name": "Ladysmith Black Mambazo",
+   "unit": "song",
+   "units": 872,
+   "file": "canon/ladysmith.json",
+   "generated_at": "2026-12-18T14:40:16+00:00",
+   "wikidata": "Q258686",
+   "active": [
+    1964,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "mulatu",
+   "name": "Mulatu Astatke",
+   "unit": "work",
+   "units": 183,
+   "file": "canon/mulatu.json",
+   "generated_at": "2026-12-18T14:40:16+00:00",
+   "wikidata": "Q382901",
+   "active": [
+    1963,
+    2026
+   ],
+   "roles": [
+    "composer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "salif-keita",
+   "name": "Salif Keita",
+   "unit": "song",
+   "units": 279,
+   "file": "canon/salif-keita.json",
+   "generated_at": "2026-12-18T14:40:17+00:00",
+   "wikidata": "Q313318",
+   "active": [
+    1967,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
   }
  ],
  "registers": [

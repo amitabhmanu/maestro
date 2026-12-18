@@ -1,0 +1,78 @@
+# Drafted 18 Dec 2026 for W7 (Africa batch). Status draft until Amitabh approves at WG7.
+# Dossier: maestros/sunny-ade/dossier.md. Home city for the atlas: places.tsv `lagos`.
+version: 1
+status: draft
+identity:
+  name: "King Sunny Adé"
+  slug: sunny-ade
+  ids: {wikidata: "Q982678", musicbrainz: "3e110caa-e9e8-4c33-98dc-ebbf0c6d2494", discogs: "83811", viaf: "85537776", isni: "0000000114766144", bnf: "13890595q", musicbrainz_bands: ["e6703368-59e7-4f58-ad6b-34d0d3ba1387", "31286f65-586c-427b-a8b0-8b3ea6bd1698", "659aa56e-555b-44b9-9ad6-68fae958c29d"]}
+  variants: ["King Sunny Adé", "King Sunny Ade", "Sunny Adé", "Sunny Ade", "Sunday Adeniyi Adegeye", "Sunday Adeniyi", "Chairman", "King Sunny Adé and His African Beats", "King Sunny Ade & His African Beats", "Sunny Ade and His Green Spot Band", "King Sunny Ade and the New African Beats", "African Beats", "Green Spot Band"]
+  namesakes: ["Sunny Ade (other artists of that name): ruled out by the African Beats credits"]
+  active: [1966, 2026]
+  _why:
+    reason: "Wikidata Q982678 holds MusicBrainz 3e110caa, Discogs 83811, VIAF 85537776, ISNI 0000000114766144 and BnF 13890595q; MusicBrainz links the same Wikidata and Discogs ids (checked 18 Dec 2026)."
+    confidence: 0.85
+    evidence: [https://www.wikidata.org/wiki/Q982678, https://musicbrainz.org/artist/3e110caa-e9e8-4c33-98dc-ebbf0c6d2494]
+roles:
+  primary: singer
+  in_scope: ["singer", "composer", "instrumentalist"]
+  out_of_scope: [actor]
+  _why: {reason: "Singer, guitarist and leader of the Green Spot Band (1966) and the African Beats (1974), who wrote nearly all his jùjú songs; his albums, often one long medley a side, are credited to him and the band.", confidence: 0.75}
+canon_model:
+  unit: song
+  version_levels: [work, recording, release]
+  container: album
+  container_has_full_listing: true
+  match_titles_across_containers: true
+  _why: {reason: "The same song was recorded again and reissued on many compilations, so the song (or work) is the unit and recordings and releases are versions; compilations are never containers of new songs.", confidence: 0.7}
+tiers:
+  A: {label: "Songs on his own records (Green Spot, African Songs, Sunny Alade and Island albums, 1967 on)", target_missing: 0.05}
+  B: {label: "Live recordings and credited guest tracks", target_missing: 0.15}
+  C: {label: "Unissued and broadcast recordings", target_missing: report_only}
+registers:
+  - name: "Wikipedia, King Sunny Adé discography (120 albums with label, writer and year)"
+    tiers: [A]
+    access: crawlable
+    role: independent_check
+    url: https://en.wikipedia.org/wiki/King_Sunny_Ad%C3%A9_discography
+    _why: {reason: "120 album rows (number, title, label, song writer, year), no track lists.", confidence: 0.6}
+sources:
+  - {id: musicbrainz, kind: structured, lineage: musicbrainz, reliability: 0.8, access: api, api_rps: 1, distinct_ids: false, default_tier: A, live_tier: B, url: "https://musicbrainz.org/ws/2/", sweep: {url: "https://musicbrainz.org/ws/2/release?artist=3e110caa-e9e8-4c33-98dc-ebbf0c6d2494&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", purpose: spine}, _why: {reason: "His own releases (release artist); compilations of others come in from the track-artist browse as Tier B."}}
+  - {id: musicbrainz_tracks, kind: structured, lineage: musicbrainz, reliability: 0.75, access: api, api_rps: 1, distinct_ids: false, default_tier: B, live_tier: B, url: "https://musicbrainz.org/ws/2/", extractor: musicbrainz, sweep: {url: "https://musicbrainz.org/ws/2/release?track_artist=3e110caa-e9e8-4c33-98dc-ebbf0c6d2494&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", extractor: musicbrainz, purpose: spine}}
+  - {id: musicbrainz_band1, kind: structured, lineage: musicbrainz, reliability: 0.8, access: api, api_rps: 1, distinct_ids: false, default_tier: A, live_tier: B, url: "https://musicbrainz.org/ws/2/", extractor: musicbrainz, sweep: {url: "https://musicbrainz.org/ws/2/release?artist=e6703368-59e7-4f58-ad6b-34d0d3ba1387&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", extractor: musicbrainz, purpose: spine}, _why: {reason: "Records of the band he led (identity.ids.musicbrainz_bands)."}}
+  - {id: musicbrainz_band2, kind: structured, lineage: musicbrainz, reliability: 0.8, access: api, api_rps: 1, distinct_ids: false, default_tier: A, live_tier: B, url: "https://musicbrainz.org/ws/2/", extractor: musicbrainz, sweep: {url: "https://musicbrainz.org/ws/2/release?artist=31286f65-586c-427b-a8b0-8b3ea6bd1698&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", extractor: musicbrainz, purpose: spine}, _why: {reason: "Records of the band he led (identity.ids.musicbrainz_bands)."}}
+  - {id: musicbrainz_band3, kind: structured, lineage: musicbrainz, reliability: 0.8, access: api, api_rps: 1, distinct_ids: false, default_tier: A, live_tier: B, url: "https://musicbrainz.org/ws/2/", extractor: musicbrainz, sweep: {url: "https://musicbrainz.org/ws/2/release?artist=659aa56e-555b-44b9-9ad6-68fae958c29d&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", extractor: musicbrainz, purpose: spine}, _why: {reason: "Records of the band he led (identity.ids.musicbrainz_bands)."}}
+  - {id: discogs, kind: structured, lineage: discogs, reliability: 0.75, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, sweep: {url: "https://api.discogs.com/artists/83811/releases?sort=year&per_page=100&page=1", extractor: discogs, purpose: spine}, _why: {reason: "Details only (catalogue numbers, first-issue years); needs DISCOGS_TOKEN (401 without one since Dec 2026)."}}
+  - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+verification:
+  method: credit
+checksums:
+  - {scope: "albums in Wikipedia's King Sunny Adé discography", total: 120, source: "https://en.wikipedia.org/wiki/King_Sunny_Ad%C3%A9_discography"}
+taxonomies:
+  style: juju_form
+media_links:
+  lyrics_sites: []
+  sources: {}
+popularity_signals:
+  contemporary: []
+  enduring: [reissues, wikipedia_articles, lastfm, youtube]
+  penetration: [covers, samples, film_tv_use]
+  esteem: [critics_lists, hall_of_fame]
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  lyric_fields: []
+  audio: derived_features_only
+budget:
+  crawl_requests_per_round: 2000
+  per_domain_rps: 0.5
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "His Nigerian LPs often hold one medley a side under one title: each side or medley is one song (recommended), as MusicBrainz lists it."
+  - "His three bands' MusicBrainz ids count as his (identity.ids.musicbrainz_bands, recommended)."
+  - "Home city for the atlas: `lagos` (recommended); a record's session place wins where a source gives one."
+  - "Discogs needs DISCOGS_TOKEN (PC only); until then MusicBrainz alone, and the canon stays a draft."
+  - "Expert gem lists: none found in this pass; name trusted critics or give 10-15 calibration picks later."

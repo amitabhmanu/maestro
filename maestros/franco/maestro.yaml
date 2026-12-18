@@ -1,0 +1,85 @@
+# Drafted 18 Dec 2026 for W7 (Africa batch). Status draft until Amitabh approves at WG7.
+# Dossier: maestros/franco/dossier.md. Home city for the atlas: places.tsv `kinshasa`.
+version: 1
+status: draft
+identity:
+  name: "Franco Luambo"
+  slug: franco
+  ids: {wikidata: "Q1378892", musicbrainz: "2bafab0b-b22f-44d7-a046-119fb1298a85", discogs: "49342", viaf: "27256425", isni: "0000000054895445", bnf: "13939481v"}
+  variants: ["Franco", "Franco Luambo", "Luambo Makiadi", "Franco Luambo Makiadi", "François Luambo Makiadi", "L'Okanga La Ndju Pene Luambo Makiadi", "Franco de Mi Amor", "Le Grand Maître", "Sorcerer of the Guitar", "Franco et le T.P. O.K. Jazz", "Franco & OK Jazz", "Franco et l'OK Jazz", "Franco & Le TP OK Jazz"]
+  namesakes: ["Franco (Italian and Spanish given name and many artists of that name on MusicBrainz): ruled out by the Congo area and the OK Jazz credits", "Bavon Marie-Marie (brother, MusicBrainz 70ab544a): a different person, led Negro Succès"]
+  active: [1953, 1989]
+  died: 1989
+  reissues_after: 1990
+  _why:
+    reason: "Wikidata Q1378892 holds MusicBrainz 2bafab0b, Discogs 49342, VIAF 27256425, ISNI 0000000054895445 and BnF 13939481v; MusicBrainz links the same Wikidata and Discogs ids (checked 18 Dec 2026)."
+    confidence: 0.85
+    evidence: [https://www.wikidata.org/wiki/Q1378892, https://musicbrainz.org/artist/2bafab0b-b22f-44d7-a046-119fb1298a85]
+roles:
+  primary: composer
+  in_scope: ["composer", "singer", "instrumentalist"]
+  out_of_scope: [actor]
+  _why: {reason: "Bandleader of OK Jazz (TPOK Jazz) for 33 years, guitarist and singer, and writer of most of the band's songs he sang; his name is on most OK Jazz records (26 of his 47 MusicBrainz releases credit 'Franco & OK Jazz'). Composer is primary so his instrumentals and the songs he wrote for the band's other singers count when credited; songs by Simaro, Josky or Checain on OK Jazz records count only where Franco is credited on the track or the release.", confidence: 0.75}
+canon_model:
+  unit: song
+  version_levels: [work, recording, release]
+  container: album
+  container_has_full_listing: true
+  match_titles_across_containers: true
+  _why: {reason: "The same song was recorded again and reissued on many compilations, so the song (or work) is the unit and recordings and releases are versions; compilations are never containers of new songs.", confidence: 0.7}
+tiers:
+  A: {label: "Songs on records issued in his lifetime with OK Jazz and its forerunners (Loningisa and Esengo 78s from 1953, singles and LPs to 1989)", target_missing: 0.05}
+  B: {label: "Songs first issued after his death (1989), and his credited tracks on others' records (Tabu Ley, Sam Mangwana)", target_missing: 0.15}
+  C: {label: "Unissued, broadcast and private recordings", target_missing: report_only}
+registers:
+  - name: "Graeme Ewens, Congo Colossus (1994): list of 84 albums"
+    tiers: [A]
+    access: print
+    role: independent_check
+    url: https://en.wikipedia.org/wiki/Franco_Luambo
+    _why: {reason: "The often-cited album list; Wikipedia notes it does not include the singles era. Print only.", confidence: 0.6}
+  - name: "Wikipedia, TPOK Jazz: discography table 1956-1989 (67 records with composer)"
+    tiers: [A]
+    access: crawlable
+    role: independent_check
+    url: https://en.wikipedia.org/wiki/TPOK_Jazz
+    _why: {reason: "A partial table (67 rows: year, record, composer; Makiadi 29); no reader yet.", confidence: 0.6}
+sources:
+  - {id: musicbrainz, kind: structured, lineage: musicbrainz, reliability: 0.8, access: api, api_rps: 1, distinct_ids: false, default_tier: A, live_tier: B, url: "https://musicbrainz.org/ws/2/", sweep: {url: "https://musicbrainz.org/ws/2/release?artist=2bafab0b-b22f-44d7-a046-119fb1298a85&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", purpose: spine}, _why: {reason: "His own releases (release artist); compilations of others come in from the track-artist browse as Tier B."}}
+  - {id: musicbrainz_tracks, kind: structured, lineage: musicbrainz, reliability: 0.75, access: api, api_rps: 1, distinct_ids: false, default_tier: B, live_tier: B, url: "https://musicbrainz.org/ws/2/", extractor: musicbrainz, sweep: {url: "https://musicbrainz.org/ws/2/release?track_artist=2bafab0b-b22f-44d7-a046-119fb1298a85&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", extractor: musicbrainz, purpose: spine}}
+  - {id: discogs, kind: structured, lineage: discogs, reliability: 0.75, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, sweep: {url: "https://api.discogs.com/artists/49342/releases?sort=year&per_page=100&page=1", extractor: discogs, purpose: spine}, _why: {reason: "Details only (catalogue numbers, first-issue years); needs DISCOGS_TOKEN (401 without one since Dec 2026)."}}
+  - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+verification:
+  method: credit
+checksums:
+  - {scope: "albums in Graeme Ewens' 1994 list", total: 84, source: "https://en.wikipedia.org/wiki/Franco_Luambo"}
+  - {scope: "records in Wikipedia's TPOK Jazz table credited to Makiadi", total: 30, source: "https://en.wikipedia.org/wiki/TPOK_Jazz"}
+taxonomies:
+  style: congolese_rumba_form
+media_links:
+  lyrics_sites: []
+  sources: {}
+popularity_signals:
+  contemporary: []
+  enduring: [reissues, wikipedia_articles, lastfm, youtube]
+  penetration: [covers, samples, film_tv_use]
+  esteem: [critics_lists, hall_of_fame]
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  lyric_fields: []
+  audio: derived_features_only
+budget:
+  crawl_requests_per_round: 2000
+  per_domain_rps: 0.5
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "OK Jazz's own MusicBrainz id (102046a0) also holds releases after 1989 led by Simaro Lutumba: leave it out of the sweep (recommended), so only releases that credit Franco count."
+  - "He is said to have written or recorded over 1,000 songs (often 3,000 with OK Jazz); no list exists online. Recommended: publish what MusicBrainz holds as a draft and say so; Ewens' book is the next register."
+  - "Songs he wrote that OK Jazz's other singers sang: in the canon where the record credits him (recommended)."
+  - "Home city for the atlas: `kinshasa` (recommended); a record's session place wins where a source gives one."
+  - "Discogs needs DISCOGS_TOKEN (PC only); until then MusicBrainz alone, and the canon stays a draft."
+  - "Expert gem lists: none found in this pass; name trusted critics or give 10-15 calibration picks later."
