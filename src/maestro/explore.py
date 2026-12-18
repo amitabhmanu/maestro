@@ -472,6 +472,9 @@ def write_site(out: Path, snaps: list[dict[str, Any]], registers: list[dict[str,
         words = next((x.get("words") for x in index["maestros"] if x["slug"] == m["slug"]), None)
         if words and not (out / words).is_file():
             words = None
+        subs = next((x.get("translations") for x in index["maestros"] if x["slug"] == m["slug"]), None)
+        if subs and not (out / subs).is_file():
+            subs = None
         index["maestros"] = [x for x in index["maestros"] if x["slug"] != m["slug"]] + [{
             "slug": m["slug"], "name": m["name"], "unit": m["unit"], "units": len(snap["units"]),
             "file": f"canon/{m['slug']}.json", "generated_at": snap["generated_at"],
@@ -480,6 +483,7 @@ def write_site(out: Path, snaps: list[dict[str, Any]], registers: list[dict[str,
             "roles": [r for r in [(m.get("roles") or {}).get("primary")] if r],
             **({"draft": True} if snap.get("draft") else {}),
             **({"words": words} if words else {}),  # lyric word counts (maestro-words --site)
+            **({"translations": subs} if subs else {}),  # singable translations (maestro-translate site)
         }]
     index["maestros"].sort(key=lambda x: x["name"])
     for reg in registers or []:

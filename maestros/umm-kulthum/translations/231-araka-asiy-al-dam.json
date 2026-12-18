@@ -1,0 +1,175 @@
+{
+ "format": "maestro-translation/1",
+ "unit": 231,
+ "title": "أراك عصي الدمع",
+ "lang": "ar",
+ "dir": "rtl",
+ "title_en": "Araka 'Asiy al-Dam' (I see you, tear-defiant)",
+ "year": 1965,
+ "credits": "Words: Abu Firas al-Hamdani (932-968). Music: Riad al-Sunbati (1965 setting; earlier settings by Abdu al-Hamuli, sung 1926, and Zakariya Ahmad, mid-1940s).",
+ "rights": {
+  "status": "public_domain",
+  "basis": "Poem written c. 961-966 CE; public domain everywhere. The translation is new work of this project."
+ },
+ "text_source": "Sung text (1965) from Arabic Wikipedia, 'أراك عصي الدمع', table 'كلمات الأغنية كما غنتها أم كلثوم' (Umm Kulthum's changes: نعم for بلى, لفاتنة for لآنسة, بشجى for بفتى).",
+ "meter": {
+  "original": "al-tawil (u - - | u - - - | u - - | u - u -), 14 syllables a half-line; one rhyme on -r(u) through the whole poem; the first line rhymes in both halves.",
+  "singable": "14 syllables a half-line; one rhyme on '-ore' on every second half-line (and both halves of line 1), to echo the Arabic monorhyme."
+ },
+ "brief": [
+  "Abu Firas, a Hamdanid prince, warrior and poet, wrote it as a prisoner of the Byzantines (c. 962-966). It belongs to his Rumiyyat, the poems from captivity.",
+  "On the surface it is a love poem. A proud man who never weeps admits his longing at night, and an aloof woman of the camp pretends not to know him. The traditional reading is that he is reproaching his cousin and lord, Sayf al-Dawla, who was slow to ransom him, so the coyness is political as well as romantic.",
+  "The poem's turns are a warrior's pride ('one like me does not let his secret out'), the night as the only time a proud man lets himself cry, and the famous exchange: 'Who are you?' 'Your victim.' 'Which one? There are many.' The last line gives the whole poem's point: it was you, not time, that wore me down.",
+  "Umm Kulthum sang it in three settings. The 1965 Sunbati version, filmed for television, is the best known, and she sings only 10 of the poem's 54 lines."
+ ],
+ "sources": [
+  "https://ar.wikipedia.org/wiki/أراك_عصي_الدمع"
+ ],
+ "notes": [
+  "'Camp' renders الحي (al-hayy), the tribe's encampment. 'Your victim' renders قتيلك, literally 'the one you killed'. 'A score' (twenty) stands in for 'many', to keep the joke and the rhyme.",
+  "The English matches the syllable count and the single rhyme. It cannot match the Arabic pattern of long and short syllables, and Umm Kulthum repeats and stretches half-lines freely, so cues will repeat lines when she does."
+ ],
+ "translator": "Claude (draft), reviewed by Amitabh 18 Dec 2026",
+ "lines": [
+  {
+   "orig": "أرَاكَ عَصِيَّ الدّمعِ شِيمَتُكَ الصّبرُ",
+   "translit": "araka 'asiyya d-dam'i shimatuka s-sabru",
+   "gloss": "I-see-you defiant-of tears; your-nature (is) patience",
+   "meaning": "I see that you will not cry; patience is your nature.",
+   "sing": "I see your eyes refuse their tears, your patience at your core;"
+  },
+  {
+   "orig": "أما للهوى نهيٌّ عليكَ ولا أمرُ ؟",
+   "translit": "ama li-l-hawa nahyun 'alayka wa-la amru",
+   "gloss": "has love no forbidding over-you nor command?",
+   "meaning": "Has love no power over you at all, to forbid or to command?",
+   "sing": "has love no rule for you to keep, no law you can't ignore?"
+  },
+  {
+   "orig": "نعم أنا مشتاقٌ وعنديَ لوعةٌ",
+   "translit": "na'am, ana mushtaqun wa-'indiya law'atun",
+   "gloss": "yes, I (am) longing and in-me (is) a-burning-ache",
+   "meaning": "Yes, I long for you, and the ache burns in me,",
+   "sing": "Yes, I am longing, and within, a burning ache I bear,"
+  },
+  {
+   "orig": "ولكنَّ مثلي لا يذاعُ لهُ سرُّ !",
+   "translit": "wa-lakinna mithli la yudha'u lahu sirru",
+   "gloss": "but one-like-me, not is-broadcast his secret",
+   "meaning": "but a man like me does not let his secret be known.",
+   "sing": "but one like me lets no one hear the secret that I store."
+  },
+  {
+   "orig": "إذا الليلُ أضواني بسطتُ يدَ الهوى",
+   "translit": "idha l-laylu adwani basattu yada l-hawa",
+   "gloss": "when the-night wastes-me, I-stretch-out the-hand-of love",
+   "meaning": "When night wears me down, I give love its way,",
+   "sing": "When night has worn me down, I let love's hand reach out at last,"
+  },
+  {
+   "orig": "وأذللتُ دمعاً منْ خلائقهُ الكبرُ",
+   "translit": "wa-adhlaltu dam'an min khala'iqihi l-kibru",
+   "gloss": "and-I-humble a-tear of-whose nature (is) pride",
+   "meaning": "and I humble a tear that is proud by nature.",
+   "sing": "and bring to heel a stubborn tear that pride had ruled before."
+  },
+  {
+   "orig": "تَكادُ تُضِيءُ النّارُ بينَ جَوَانِحِي",
+   "translit": "takadu tudi'u n-naru bayna jawanihi",
+   "gloss": "almost lights-up the-fire between my-ribs",
+   "meaning": "The fire between my ribs almost glows through,",
+   "sing": "The blaze between my ribs could almost turn the dark to light"
+  },
+  {
+   "orig": "إذا هيَ أذْكَتْهَا الصّبَابَةُ والفِكْرُ",
+   "translit": "idha hiya adhkatha s-sababatu wa-l-fikru",
+   "gloss": "when it, kindle-it the-passion and-the-thought",
+   "meaning": "when passion and brooding stoke it.",
+   "sing": "whenever longing feeds it and my brooding fans its roar."
+  },
+  {
+   "orig": "معللتي بالوصلِ، والموتُ دونهُ،",
+   "translit": "mu'allilati bi-l-wasli wa-l-mawtu dunahu",
+   "gloss": "my-consoler with-union, and-death (is) short-of-it",
+   "meaning": "You comfort me with promises of meeting, but death will come first;",
+   "sing": "You soothe me with a promised tryst, but death stands in the way:"
+  },
+  {
+   "orig": "إذا مِتّ ظَمْآناً فَلا نَزَل القَطْرُ!",
+   "translit": "idha mittu zam'anan fa-la nazala l-qatru",
+   "gloss": "if I-die thirsty, then-not may-fall the-rain",
+   "meaning": "if I die of thirst, let no rain ever fall.",
+   "sing": "if I should die of thirst, then let no rain fall evermore."
+  },
+  {
+   "orig": "وفيتُ، وفي بعضِ الوفاءِ مذلةٌ",
+   "translit": "wafaytu, wa-fi ba'di l-wafa'i madhallatun",
+   "gloss": "I-kept-faith, and-in some faithfulness (is) humiliation",
+   "meaning": "I kept faith, and some faithfulness is a humiliation:",
+   "sing": "I kept my faith, and keeping faith can sometimes bring disgrace"
+  },
+  {
+   "orig": "لفاتنةٍ في الحي شيمتها الغدرُ",
+   "translit": "li-fatinatin fi l-hayyi shimatuha l-ghadru",
+   "gloss": "to-an-enchantress in the-camp whose-nature (is) betrayal",
+   "meaning": "faith kept with a beauty of the camp whose nature is betrayal.",
+   "sing": "to one who charms the whole camp, born to break the vows she swore."
+  },
+  {
+   "orig": "تسائلني: \"منْ أنتَ ؟\"، وهي عليمةٌ،",
+   "translit": "tusa'iluni: man anta? wa-hiya 'alimatun",
+   "gloss": "she-asks-me: who are-you? and-she (is) knowing",
+   "meaning": "She asks me, 'Who are you?', though she knows full well.",
+   "sing": "She asks me, 'Who are you?', although she knows it very well:"
+  },
+  {
+   "orig": "وَهَلْ بِشجىً مِثْلي عَلى حَالِهِ نُكرُ؟",
+   "translit": "wa-hal bi-shajan mithli 'ala halihi nukru",
+   "gloss": "and-is with-a-grief-stricken like-me, in his-state, not-knowing?",
+   "meaning": "Could anyone fail to know a man as grief-stricken as I am?",
+   "sing": "is one so lost in grief as I a stranger at her door?"
+  },
+  {
+   "orig": "فقلتُ، كما شاءتْ، وشاءَ لها الهوى :",
+   "translit": "fa-qultu, kama sha'at, wa-sha'a laha l-hawa",
+   "gloss": "so-I-said, as she-wished, and-wished for-her love",
+   "meaning": "I answered as she wanted, and as love wanted for her:",
+   "sing": "I answered as she wished me to, as love had willed for her:"
+  },
+  {
+   "orig": "قَتِيلُكِ! قالَتْ: أيّهُمْ؟ فهُمُ كُثرُ",
+   "translit": "qatiluki! qalat: ayyuhum? fa-humu kuthru",
+   "gloss": "your-slain-one! she-said: which-of-them? for-they (are) many",
+   "meaning": "'The one you killed.' She said, 'Which one? There are many.'",
+   "sing": "'Your victim.' 'Which of them?' she asked. 'For I have slain a score.'"
+  },
+  {
+   "orig": "وقلبتُ أمري لا أرى لي راحةً،",
+   "translit": "wa-qallabtu amri la ara li rahatan",
+   "gloss": "and-I-turned-over my-affair, not I-see for-me rest",
+   "meaning": "I have turned my situation over and over and find no rest:",
+   "sing": "I turned my plight from side to side and found no place to rest:"
+  },
+  {
+   "orig": "إذا البَينُ أنْسَاني ألَحّ بيَ الهَجْرُ",
+   "translit": "idha l-baynu ansani alahha biya l-hajru",
+   "gloss": "when the-parting makes-me-forget, presses on-me the-shunning",
+   "meaning": "when distance lets me forget, her coldness presses on me again.",
+   "sing": "when distance lets me half forget, her coldness wounds me sore."
+  },
+  {
+   "orig": "فقالتْ: \"لقد أزرى بكَ الدهرُ بعدنا!",
+   "translit": "fa-qalat: laqad azra bika d-dahru ba'dana",
+   "gloss": "so-she-said: indeed has-worn-down you the-time after-us",
+   "meaning": "She said, 'Time has worn you down since we parted.'",
+   "sing": "She said, 'How time has worn you down since you and I were near.'"
+  },
+  {
+   "orig": "فقلتُ: \"معاذَ اللهِ! بلْ أنتِ لا الدهرُ،",
+   "translit": "fa-qultu: ma'adha llahi! bal anti la d-dahru",
+   "gloss": "so-I-said: God forbid! rather you, not the-time",
+   "meaning": "I said, 'God forbid! It was you, not time.'",
+   "sing": "'God forbid!' I said. 'Not time: it was you, and nothing more.'"
+  }
+ ]
+}

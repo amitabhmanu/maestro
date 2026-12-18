@@ -394,7 +394,8 @@
    "roles": [
     "singer"
    ],
-   "draft": true
+   "draft": true,
+   "translations": "canon/translations/celia-cruz.json"
   },
   {
    "slug": "fela",
@@ -428,7 +429,8 @@
    "roles": [
     "singer"
    ],
-   "draft": true
+   "draft": true,
+   "translations": "canon/translations/hibari.json"
   },
   {
    "slug": "umm-kulthum",
@@ -445,7 +447,8 @@
    "roles": [
     "singer"
    ],
-   "draft": true
+   "draft": true,
+   "translations": "canon/translations/umm-kulthum.json"
   },
   {
    "slug": "piaf",
