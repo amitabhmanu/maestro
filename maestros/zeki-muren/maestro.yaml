@@ -1,7 +1,8 @@
-# Drafted 18 Dec 2026 for W7 (Middle East batch). Status draft until Amitabh approves at WG7.
+# Drafted 18 Dec 2026 for W7 (Middle East batch). 
+# Approved by Amitabh 18 Dec 2026 20:49 IST (WG7 Middle East: "ok", no page marks): every open question takes its recommended default.
 # Dossier: maestros/zeki-muren/dossier.md. Home city for the atlas: places.tsv `istanbul`.
 version: 1
-status: draft
+status: approved
 identity:
   name: "Zeki Müren"
   slug: zeki-muren

@@ -2356,7 +2356,10 @@
    "genre": "Ottoman and Turkish",
    "atlas_genre": "ottoman-classical",
    "collection": "World: Middle East and North Africa",
-   "note": "Star of Turkish art music on radio and film"
+   "note": "Star of Turkish art music on radio and film",
+   "waves": [
+    "mw-turkish-art-song"
+   ]
   },
   {
    "name": "Orhan Gencebay",
@@ -2408,7 +2411,10 @@
    "genre": "Persian",
    "atlas_genre": "persian-classical",
    "collection": "World: Middle East and North Africa",
-   "note": "The master of Persian classical song"
+   "note": "The master of Persian classical song",
+   "waves": [
+    "mw-persian-classical-revival"
+   ]
   },
   {
    "name": "Googoosh",
