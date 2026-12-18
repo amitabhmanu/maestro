@@ -96,3 +96,18 @@ def test_reissue_dated_by_its_release_group_and_band_browse():
                                "artist-credit": [{"name": "Tempos", "artist": {"id": "band"}}]}]}]}]}
     t = musicbrainz.parse(data, "band", by="artist")["tracks"][0]
     assert t["release_year"] == 1957  # the original album's year, not the 2015 reissue's
+
+
+def test_work_canon_keeps_only_own_tracks_on_shared_release():
+    from maestro.extractors.musicbrainz import parse
+    me, other = "m-1", "c-2"
+    def rel(credit, tracks):
+        return {"id": "r", "release-group": {"id": "g"}, "artist-credit": [{"artist": {"id": a}} for a in credit],
+                "media": [{"tracks": [{"title": t, "recording": {"id": t, "title": t}, "artist-credit": [{"artist": {"id": a}}]}
+                                      for t, a in tracks]}]}
+    data = {"releases": [rel([me, other], [("Libertango", me), ("Appalachian Spring", other)]),
+                         rel([me], [("Oblivion", "quintet")])]}
+    loose = [t["title"] for t in parse(data, me, "artist")["tracks"]]
+    strict = [t["title"] for t in parse(data, me, "artist", own_tracks_on_shared=True)["tracks"]]
+    assert loose == ["Libertango", "Appalachian Spring", "Oblivion"]
+    assert strict == ["Libertango", "Oblivion"]

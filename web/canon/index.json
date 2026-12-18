@@ -533,40 +533,6 @@
    "draft": true
   },
   {
-   "slug": "mulatu",
-   "name": "Mulatu Astatke",
-   "unit": "work",
-   "units": 183,
-   "file": "canon/mulatu.json",
-   "generated_at": "2026-12-18T14:40:16+00:00",
-   "wikidata": "Q382901",
-   "active": [
-    1963,
-    2026
-   ],
-   "roles": [
-    "composer"
-   ],
-   "draft": true
-  },
-  {
-   "slug": "salif-keita",
-   "name": "Salif Keita",
-   "unit": "song",
-   "units": 279,
-   "file": "canon/salif-keita.json",
-   "generated_at": "2026-12-18T14:40:17+00:00",
-   "wikidata": "Q313318",
-   "active": [
-    1967,
-    2026
-   ],
-   "roles": [
-    "singer"
-   ],
-   "draft": true
-  },
-  {
    "slug": "khaled",
    "name": "Khaled",
    "unit": "song",
@@ -665,6 +631,176 @@
    ],
    "roles": [
     "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "beny-more",
+   "name": "Beny Moré",
+   "unit": "song",
+   "units": 282,
+   "file": "canon/beny-more.json",
+   "generated_at": "2026-12-18T16:43:56+00:00",
+   "wikidata": "Q560505",
+   "active": [
+    1944,
+    1963
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "lord-kitchener",
+   "name": "Lord Kitchener",
+   "unit": "song",
+   "units": 272,
+   "file": "canon/lord-kitchener.json",
+   "generated_at": "2026-12-18T16:43:57+00:00",
+   "wikidata": "Q938082",
+   "active": [
+    1938,
+    2000
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "salif-keita",
+   "name": "Salif Keita",
+   "unit": "song",
+   "units": 280,
+   "file": "canon/salif-keita.json",
+   "generated_at": "2026-12-18T16:44:04+00:00",
+   "wikidata": "Q313318",
+   "active": [
+    1967,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "bob-marley",
+   "name": "Bob Marley",
+   "unit": "song",
+   "units": 514,
+   "file": "canon/bob-marley.json",
+   "generated_at": "2026-12-18T16:57:03+00:00",
+   "wikidata": "Q409",
+   "active": [
+    1962,
+    1981
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "cartola",
+   "name": "Cartola",
+   "unit": "work",
+   "units": 126,
+   "file": "canon/cartola.json",
+   "generated_at": "2026-12-18T16:57:03+00:00",
+   "wikidata": "Q2710419",
+   "active": [
+    1927,
+    1980
+   ],
+   "roles": [
+    "composer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "chico-buarque",
+   "name": "Chico Buarque",
+   "unit": "song",
+   "units": 659,
+   "file": "canon/chico-buarque.json",
+   "generated_at": "2026-12-18T16:57:01+00:00",
+   "wikidata": "Q333632",
+   "active": [
+    1964,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "violeta-parra",
+   "name": "Violeta Parra",
+   "unit": "song",
+   "units": 303,
+   "file": "canon/violeta-parra.json",
+   "generated_at": "2026-12-18T16:57:02+00:00",
+   "wikidata": "Q230499",
+   "active": [
+    1939,
+    1967
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "piazzolla",
+   "name": "Astor Piazzolla",
+   "unit": "work",
+   "units": 282,
+   "file": "canon/piazzolla.json",
+   "generated_at": "2026-12-18T17:17:27+00:00",
+   "wikidata": "Q172505",
+   "active": [
+    1933,
+    1990
+   ],
+   "roles": [
+    "composer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "jose-alfredo-jimenez",
+   "name": "José Alfredo Jiménez",
+   "unit": "work",
+   "units": 350,
+   "file": "canon/jose-alfredo-jimenez.json",
+   "generated_at": "2026-12-18T17:17:27+00:00",
+   "wikidata": "Q1352007",
+   "active": [
+    1947,
+    1973
+   ],
+   "roles": [
+    "composer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "mulatu",
+   "name": "Mulatu Astatke",
+   "unit": "work",
+   "units": 176,
+   "file": "canon/mulatu.json",
+   "generated_at": "2026-12-18T17:17:29+00:00",
+   "wikidata": "Q382901",
+   "active": [
+    1963,
+    2026
+   ],
+   "roles": [
+    "composer"
    ],
    "draft": true
   }

@@ -42,17 +42,24 @@ def _names(credit: list, mbid: str) -> bool:
     return any((c.get("artist") or {}).get("id") == mbid for c in credit or [])
 
 
-def parse(data: dict, artist_mbid: str, by: str = "track_artist") -> dict:
+def parse(data: dict, artist_mbid: str, by: str = "track_artist", own_tracks_on_shared: bool = False,
+          bands: tuple = ()) -> dict:
     """Containers and tracks credited to the artist in one page of a release browse.
 
     With `by="artist"` a track whose own credit leaves the maestro out still counts when the
-    release's artist credit names them (a band credit such as "Africa 70" on Fela's albums)."""
+    release's artist credit names them (a band credit such as "Africa 70" on Fela's albums).
+    With `own_tracks_on_shared` (work canons: a composer's pieces) that holds only on a release
+    credited to the maestro (or their bands) alone: on a shared release ("Yo-Yo Ma, Piazzolla,
+    Copland") only the tracks credited to the maestro are theirs."""
     containers, tracks = {}, []
     for rel in data.get("releases", []):
         rg = rel.get("release-group") or {}
         soundtrack = "Soundtrack" in (rg.get("secondary-types") or [])
         live = "Live" in (rg.get("secondary-types") or [])
         release_names = by == "artist" and _names(rel.get("artist-credit"), artist_mbid)
+        if release_names and own_tracks_on_shared:
+            mine = {artist_mbid, *bands}
+            release_names = all((c.get("artist") or {}).get("id") in mine for c in rel.get("artist-credit") or [])
         if soundtrack and rg.get("id"):
             containers[rg["id"]] = {"title": rg.get("title") or rel.get("title"),
                                     "year": _year(rg.get("first-release-date") or rel.get("date"))}
@@ -97,7 +104,8 @@ def extract(ctx) -> None:
             break
     if by is None:
         raise ValueError(f"musicbrainz extractor expects a release browse for {own}: {ctx.page.url}")
-    page = parse(json.loads(ctx.page.text), mbid, by)
+    page = parse(json.loads(ctx.page.text), mbid, by, own_tracks_on_shared=pack.unit == "work",
+                 bands=tuple(ids.get("musicbrainz_bands") or ()))
 
     def claim(eid, field, value=None, ref=None):
         store.upsert_claim(eid, field, value=value, ref_entity_id=ref, source_id=SOURCE,
