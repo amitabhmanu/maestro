@@ -1,0 +1,66 @@
+# Drafted 18 Dec 2026 for W7 (Middle East batch). Status draft until Amitabh approves at WG7.
+# Dossier: maestros/khaled/dossier.md. Home city for the atlas: places.tsv `oran`.
+version: 1
+status: draft
+identity:
+  name: "Khaled"
+  slug: khaled
+  ids: {wikidata: "Q312609", musicbrainz: "b4a479aa-4384-4acf-88b0-dee9188faeb5", discogs: "62919", viaf: "5691149296203480670003", isni: "0000000120204201", bnf: "13922111z"}
+  variants: ["Khaled", "Cheb Khaled", "Khaled Hadj Brahim", "Khaled Hadj Ibrahim", "King of Raï", "خالد", "الشاب خالد"]
+  namesakes: ["Khaled (Arabic given name; many artists of that name on MusicBrainz and Discogs, e.g. DJ Khaled, Q313078): ruled out by the Algerian raï credits"]
+  active: [1974, 2026]
+  _why:
+    reason: "Wikidata Q312609 holds MusicBrainz b4a479aa, Discogs 62919, VIAF 5691149296203480670003, ISNI 0000000120204201 and BnF 13922111z; MusicBrainz links the same Wikidata and Discogs ids (checked 18 Dec 2026)."
+    confidence: 0.85
+    evidence: [https://www.wikidata.org/wiki/Q312609, https://musicbrainz.org/artist/b4a479aa-4384-4acf-88b0-dee9188faeb5]
+roles:
+  primary: singer
+  in_scope: ["singer", "composer"]
+  out_of_scope: [actor]
+  _why: {reason: "Singer and songwriter who took raï from Oran's cassette market (Cheb Khaled, 1970s-80s) to Paris and the world (Kutché 1988, Khaled 1992 with 'Didi', Sahra 1996 with 'Aïcha'). The canon is the songs he sang on record.", confidence: 0.75}
+canon_model:
+  unit: song
+  version_levels: [work, recording, release]
+  container: album
+  container_has_full_listing: true
+  match_titles_across_containers: true
+  _why: {reason: "The same song was recorded again and reissued on many compilations, so the song (or work) is the unit and recordings and releases are versions; compilations are never containers of new songs.", confidence: 0.7}
+tiers:
+  A: {label: "Songs on his records (Algerian cassettes as Cheb Khaled from the 1970s, then albums from Kutché 1988)", target_missing: 0.05}
+  B: {label: "Live recordings (1, 2, 3 Soleils 1998) and guest tracks", target_missing: 0.15}
+  C: {label: "Unissued and broadcast recordings", target_missing: report_only}
+sources:
+  - {id: musicbrainz, kind: structured, lineage: musicbrainz, reliability: 0.8, access: api, api_rps: 1, distinct_ids: false, default_tier: A, live_tier: B, url: "https://musicbrainz.org/ws/2/", sweep: {url: "https://musicbrainz.org/ws/2/release?artist=b4a479aa-4384-4acf-88b0-dee9188faeb5&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", purpose: spine}, _why: {reason: "His own releases (release artist); compilations of others come in from the track-artist browse as Tier B."}}
+  - {id: musicbrainz_tracks, kind: structured, lineage: musicbrainz, reliability: 0.75, access: api, api_rps: 1, distinct_ids: false, default_tier: B, live_tier: B, url: "https://musicbrainz.org/ws/2/", extractor: musicbrainz, sweep: {url: "https://musicbrainz.org/ws/2/release?track_artist=b4a479aa-4384-4acf-88b0-dee9188faeb5&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", extractor: musicbrainz, purpose: spine}}
+  - {id: discogs, kind: structured, lineage: discogs, reliability: 0.75, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, sweep: {url: "https://api.discogs.com/artists/62919/releases?sort=year&per_page=100&page=1", extractor: discogs, purpose: spine}, _why: {reason: "Details only (catalogue numbers, first-issue years); needs DISCOGS_TOKEN (401 without one since Dec 2026)."}}
+  - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+verification:
+  method: credit
+taxonomies:
+  style: rai_form
+media_links:
+  lyrics_sites: []
+  sources: {}
+popularity_signals:
+  contemporary: []
+  enduring: [reissues, wikipedia_articles, lastfm, youtube]
+  penetration: [covers, samples, film_tv_use]
+  esteem: [critics_lists, hall_of_fame]
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  lyric_fields: []
+  audio: derived_features_only
+budget:
+  crawl_requests_per_round: 2000
+  per_domain_rps: 0.5
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "His Oran cassettes (hundreds, 1970s-80s) are barely listed anywhere online; MusicBrainz holds mostly the Paris-era albums and compilations. Recommended: publish the draft and say so."
+  - "Songs he re-recorded from his cassette years on later albums: one song (recommended)."
+  - "Home city for the atlas: `oran` (recommended); a record's session place wins where a source gives one."
+  - "Discogs needs DISCOGS_TOKEN (PC only); until then MusicBrainz alone, and the canon stays a draft."
+  - "Expert gem lists: none found in this pass; name trusted critics or give 10-15 calibration picks later."

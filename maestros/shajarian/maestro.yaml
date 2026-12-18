@@ -1,0 +1,68 @@
+# Drafted 18 Dec 2026 for W7 (Middle East batch). Status draft until Amitabh approves at WG7.
+# Dossier: maestros/shajarian/dossier.md. Home city for the atlas: places.tsv `tehran`.
+version: 1
+status: draft
+identity:
+  name: "Mohammad-Reza Shajarian"
+  slug: shajarian
+  ids: {wikidata: "Q1238247", musicbrainz: "1e6c8164-a1a1-457f-9c39-efbef12942c6", discogs: "1485401", viaf: "122088986", isni: "0000000080573060", bnf: "13934184v"}
+  variants: ["Mohammad-Reza Shajarian", "Mohammad Reza Shajarian", "Mohammadreza Shajarian", "محمدرضا شجریان", "Siavash Bidakani", "Ostad Shajarian"]
+  namesakes: ["Homayoun Shajarian (son, also a singer): a different person; their joint concerts count where Mohammad-Reza is credited"]
+  active: [1959, 2016]
+  died: 2020
+  reissues_after: 2017
+  _why:
+    reason: "Wikidata Q1238247 holds MusicBrainz 1e6c8164, Discogs 1485401, VIAF 122088986, ISNI 0000000080573060 and BnF 13934184v; MusicBrainz links the same Wikidata and Discogs ids (checked 18 Dec 2026)."
+    confidence: 0.85
+    evidence: [https://www.wikidata.org/wiki/Q1238247, https://musicbrainz.org/artist/1e6c8164-a1a1-457f-9c39-efbef12942c6]
+roles:
+  primary: singer
+  in_scope: ["singer", "composer"]
+  out_of_scope: [actor]
+  _why: {reason: "Master of Persian classical singing (avaz) in the radtf: radio from 1959 (first as Siavash Bidakani), Golha programmes, albums with Lotfi, Meshkatian, Alizadeh and Kalhor, and the anthem 'Morgh-e Sahar'. A Persian classical album is one long performance in a dastgah, so its pieces (avaz, tasnif, chaharmezrab) are the units.", confidence: 0.75}
+canon_model:
+  unit: song
+  version_levels: [work, recording, release]
+  container: album
+  container_has_full_listing: true
+  match_titles_across_containers: true
+  _why: {reason: "The same song was recorded again and reissued on many compilations, so the song (or work) is the unit and recordings and releases are versions; compilations are never containers of new songs.", confidence: 0.7}
+tiers:
+  A: {label: "Pieces on his albums and cassettes (Delawaz, Chavosh series and later), 1970s-2016", target_missing: 0.05}
+  B: {label: "Golha and radio recordings, concerts first issued later", target_missing: 0.15}
+  C: {label: "Unissued and broadcast recordings", target_missing: report_only}
+sources:
+  - {id: musicbrainz, kind: structured, lineage: musicbrainz, reliability: 0.8, access: api, api_rps: 1, distinct_ids: false, default_tier: A, live_tier: B, url: "https://musicbrainz.org/ws/2/", sweep: {url: "https://musicbrainz.org/ws/2/release?artist=1e6c8164-a1a1-457f-9c39-efbef12942c6&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", purpose: spine}, _why: {reason: "His own releases (release artist); compilations of others come in from the track-artist browse as Tier B."}}
+  - {id: musicbrainz_tracks, kind: structured, lineage: musicbrainz, reliability: 0.75, access: api, api_rps: 1, distinct_ids: false, default_tier: B, live_tier: B, url: "https://musicbrainz.org/ws/2/", extractor: musicbrainz, sweep: {url: "https://musicbrainz.org/ws/2/release?track_artist=1e6c8164-a1a1-457f-9c39-efbef12942c6&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", extractor: musicbrainz, purpose: spine}}
+  - {id: discogs, kind: structured, lineage: discogs, reliability: 0.75, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, sweep: {url: "https://api.discogs.com/artists/1485401/releases?sort=year&per_page=100&page=1", extractor: discogs, purpose: spine}, _why: {reason: "Details only (catalogue numbers, first-issue years); needs DISCOGS_TOKEN (401 without one since Dec 2026)."}}
+  - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+verification:
+  method: credit
+taxonomies:
+  style: dastgah
+media_links:
+  lyrics_sites: []
+  sources: {}
+popularity_signals:
+  contemporary: []
+  enduring: [reissues, wikipedia_articles, lastfm, youtube]
+  penetration: [covers, samples, film_tv_use]
+  esteem: [critics_lists, hall_of_fame]
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  lyric_fields: []
+  audio: derived_features_only
+budget:
+  crawl_requests_per_round: 2000
+  per_domain_rps: 0.5
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "Unit = each named piece on an album (recommended), not the whole album: titles such as 'Avaz-e Bayat-e Tork' recur on many albums and will merge by the same-title rule unless their album names them apart."
+  - "Dastgah (Shur, Homayun, Mahur...) as the style taxonomy where a source gives it (recommended)."
+  - "Home city for the atlas: `tehran` (recommended); a record's session place wins where a source gives one."
+  - "Discogs needs DISCOGS_TOKEN (PC only); until then MusicBrainz alone, and the canon stays a draft."
+  - "Expert gem lists: none found in this pass; name trusted critics or give 10-15 calibration picks later."
