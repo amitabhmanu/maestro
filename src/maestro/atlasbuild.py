@@ -885,7 +885,7 @@ def observations(at: A.Atlas, regs: dict[str, dict[str, Any]], canons: dict[str,
         if n >= MIN_SONGS and play:
             obs.append(_obs("coverage", f"{slug}|play",
                             f"{_pct(play / n)} of {names[slug]}'s {n:,} songs can be played on the site "
-                            f"({cov.get('recording', 0):,} public domain recordings, {cov.get('video', 0):,} official uploads).",
+                            f"({cov.get('recording', 0):,} archive.org recordings, {cov.get('video', 0):,} official uploads).",
                             f"#{slug}/coverage", {"canon": slug, **cov}, {"min_songs": MIN_SONGS}))
     # one-hit wonders by decade of the hit; copied tunes by composer
     ohw = [m for s in (lenses.get("shelves") or {}).get("shelves", []) if s["id"] == "one-hit-wonders" for m in s["members"]]
