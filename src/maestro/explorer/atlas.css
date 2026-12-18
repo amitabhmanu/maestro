@@ -796,3 +796,33 @@ button.at-badge { border: 0; cursor: pointer; }
 /* music capital: its maestros in columns */
 .at-cols { list-style: none; padding: 0; margin: 0; columns: 16rem auto; column-gap: 1.5rem; }
 .at-cols li { break-inside: avoid; padding: .2rem 0; }
+
+/* music waves (W6): timeline lane colour, and the medium scene (record, tape, player) */
+.at-timeline .track button.mu { background: #f3c99a; color: #2a1a07; border-color: #c2410c; }
+.at-timeline .track button.mu[aria-pressed="true"] { background: #c2410c; color: #fff; }
+.at-h3 { font-size: 1rem; margin: 18px 0 8px; }
+svg.medium { display: block; max-width: 100%; height: auto; overflow: visible; }
+svg.medium .vinyl { fill: #141218; stroke: #3b3546; stroke-width: 2; }
+svg.medium .m-shellac .vinyl { fill: #2a1d14; stroke: #5b4330; }
+svg.medium .m-score .vinyl { fill: #efe6cf; stroke: #a98f5d; }
+svg.medium .groove { fill: none; stroke: #e7d9ff; stroke-width: 1.6; opacity: var(--a); }
+svg.medium .m-shellac .groove { stroke: #f1cf9a; } svg.medium .m-score .groove { stroke: #6b5531; }
+svg.medium .label { fill: #c2410c; } svg.medium .m-shellac .label { fill: #b0894e; } svg.medium .m-score .label { fill: #fbf6ea; stroke: #a98f5d; }
+svg.medium .hole { fill: #0a0910; }
+svg.medium .lt { font: 600 13px var(--display, system-ui); fill: #fff; text-anchor: middle; }
+svg.medium .m-score .lt, svg.medium .m-score .ly { fill: #3d2c12; }
+svg.medium .ly { font: 11px var(--mono, monospace); fill: #ffe8d4; text-anchor: middle; }
+svg.medium .lt.l, svg.medium .ly.l { text-anchor: start; fill: #fff; } svg.medium .ly.r { text-anchor: end; fill: #fff; }
+svg.medium .pivot { fill: #9b91ad; } svg.medium .tone { fill: none; stroke: #cfc7dd; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+svg.medium .shell { fill: #24202e; stroke: #6d6480; stroke-width: 2; } svg.medium .sticker { fill: #f3c99a; }
+svg.medium .sticker + .lt, svg.medium .sticker ~ .ly.l { fill: #2a1a07; }
+svg.medium .window { fill: #0d0b12; stroke: #6d6480; } svg.medium .tape { fill: #5a3b26; } svg.medium .hub { fill: #e8e1f2; } svg.medium .spoke { fill: #24202e; }
+svg.medium .lip { fill: none; stroke: #6d6480; stroke-width: 2; }
+svg.medium .col { fill: #f3a466; } svg.medium .ptrack { fill: rgba(255,255,255,.2); } svg.medium .prog { fill: #c2410c; }
+svg.medium .vn { font: 600 14px var(--display, system-ui); fill: #fff; } svg.medium .vc { font: 11px var(--mono, monospace); fill: #d8d2e6; }
+svg.medium a:hover .vn, svg.medium a:focus .vn { text-decoration: underline; }
+@media (prefers-reduced-motion: no-preference) {
+  svg.medium .spin { animation: at-spin 9s linear infinite; }
+  svg.medium .m-shellac.spin { animation-duration: 2.4s; } svg.medium .m-score.spin { animation: none; }
+}
+@keyframes at-spin { to { transform: rotate(360deg); } }
