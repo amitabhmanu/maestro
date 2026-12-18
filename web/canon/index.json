@@ -361,6 +361,108 @@
    "roles": [
     "singer"
    ]
+  },
+  {
+   "slug": "jobim",
+   "name": "Antônio Carlos Jobim",
+   "unit": "work",
+   "units": 210,
+   "file": "canon/jobim.json",
+   "generated_at": "2026-12-18T10:45:29+00:00",
+   "wikidata": "Q200131",
+   "active": [
+    1953,
+    1994
+   ],
+   "roles": [
+    "composer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "celia-cruz",
+   "name": "Celia Cruz",
+   "unit": "song",
+   "units": 298,
+   "file": "canon/celia-cruz.json",
+   "generated_at": "2026-12-18T10:45:29+00:00",
+   "wikidata": "Q474045",
+   "active": [
+    1948,
+    2003
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "fela",
+   "name": "Fela Kuti",
+   "unit": "song",
+   "units": 268,
+   "file": "canon/fela.json",
+   "generated_at": "2026-12-18T10:45:28+00:00",
+   "wikidata": "Q313868",
+   "active": [
+    1958,
+    1997
+   ],
+   "roles": [
+    "composer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "hibari",
+   "name": "Hibari Misora",
+   "unit": "song",
+   "units": 607,
+   "file": "canon/hibari.json",
+   "generated_at": "2026-12-18T10:45:28+00:00",
+   "wikidata": "Q147811",
+   "active": [
+    1945,
+    1989
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "umm-kulthum",
+   "name": "Umm Kulthum",
+   "unit": "song",
+   "units": 351,
+   "file": "canon/umm-kulthum.json",
+   "generated_at": "2026-12-18T10:45:27+00:00",
+   "wikidata": "Q1110560",
+   "active": [
+    1923,
+    1973
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "piaf",
+   "name": "Édith Piaf",
+   "unit": "song",
+   "units": 196,
+   "file": "canon/piaf.json",
+   "generated_at": "2026-12-18T10:45:28+00:00",
+   "wikidata": "Q1631",
+   "active": [
+    1935,
+    1963
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
   }
  ],
  "registers": [
