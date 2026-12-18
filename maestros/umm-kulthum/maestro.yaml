@@ -1,7 +1,8 @@
 # Drafted 17 Dec 2026 by the profiler (subagent run; no questions asked, see open_questions).
+# Approved by Amitabh 18 Dec 2026 15:51 IST (WG4: "go with recos"): every open question takes its recommended default.
 # Status draft until the user approves.
 version: 1
-status: draft
+status: approved
 identity:
   name: Umm Kulthum
   slug: umm-kulthum

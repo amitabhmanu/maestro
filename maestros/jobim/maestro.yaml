@@ -1,8 +1,9 @@
 # DRAFT pack (profiled 17 Dec 2026): Antônio Carlos (Tom) Jobim, Rio de Janeiro, bossa nova composer.
+# Approved by Amitabh 18 Dec 2026 15:51 IST (WG4: "go with recos"): every open question takes its recommended default.
 # Status draft until Amitabh approves. Home city: atlas place `rio` (Q8678), set as `city` on his
 # catalogue entry (src/maestro/explorer/catalogue.json). Modelled on jean-wiener and johnny-mercer (work canons).
 version: 1
-status: draft
+status: approved
 identity:
   name: Antônio Carlos Jobim
   slug: jobim

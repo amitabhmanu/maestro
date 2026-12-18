@@ -1,7 +1,8 @@
 # Drafted 17 Dec 2026 by the profiler (subagent). Status draft until the user approves.
+# Approved by Amitabh 18 Dec 2026 15:51 IST (WG4: "go with recos"): every open question takes its recommended default.
 # Dossier: maestros/fela/dossier.md. Home city for the atlas: places.tsv `lagos` (catalogue `city` to add).
 version: 1
-status: draft
+status: approved
 identity:
   name: Fela Kuti
   slug: fela
