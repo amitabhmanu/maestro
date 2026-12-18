@@ -75,3 +75,14 @@ def test_catalogue_numbers_and_live_flag():
                                "artist-credit": [{"name": "A", "artist": {"id": "me"}}]}]}]}]}
     t = musicbrainz.parse(data, "me")["tracks"][0]
     assert (t["catalogues"], t["live"], t["release_year"]) == (["LSP-3361"], True, 1966)
+
+
+def test_release_artist_browse_counts_band_credited_tracks():
+    data = {"release-count": 1, "release-offset": 0, "releases": [{
+        "id": "rel", "date": "1976", "artist-credit": [{"name": "Fela", "artist": {"id": "me"}}],
+        "release-group": {"id": "rg", "secondary-types": []},
+        "media": [{"tracks": [{"title": "Zombie", "recording": {"id": "rec", "title": "Zombie"},
+                               "artist-credit": [{"name": "Africa 70", "artist": {"id": "band"}}]}]}]}]}
+    assert musicbrainz.parse(data, "me")["tracks"] == []
+    assert [t["title"] for t in musicbrainz.parse(data, "me", by="artist")["tracks"]] == ["Zombie"]
+    assert "release?artist=me&" in musicbrainz.release_url("me", by="artist")

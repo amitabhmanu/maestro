@@ -87,8 +87,10 @@ sources:
     access: crawlable
     url: "https://ja.wikipedia.org/wiki/美空ひばり"
     default_tier: A
+    extractor: jawiki_singles
+    sweep: {url: "https://ja.wikipedia.org/wiki/%E7%BE%8E%E7%A9%BA%E3%81%B2%E3%81%B0%E3%82%8A", extractor: jawiki_singles, purpose: spine}
     _why:
-      reason: "Singles table (A/B sides, dates, catalogue numbers), album lists, film list with release dates and studios, Kōhaku and award tables. Needs a pack extractor (jawiki_singles) for the singles table; none exists in core."
+      reason: "Singles table (A/B sides, dates, catalogue numbers), album lists, film list with release dates and studios, Kōhaku and award tables. The singles table is read by the pack extractor maestros/hibari/extractors/jawiki_singles.py (18 Dec 2026); albums, films and Kōhaku need more readers later."
       confidence: 0.75
   - {id: musicbrainz, kind: structured, lineage: musicbrainz, reliability: 0.75, access: api, api_rps: 1, distinct_ids: false, default_tier: B, live_tier: C, url: "https://musicbrainz.org/ws/2/", sweep: {url: "https://musicbrainz.org/ws/2/release?track_artist=ebb2a572-3424-4e2c-b468-102c4308e4c3&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", purpose: spine}, _why: {reason: "Thin for her: 964 recordings, 46 release groups, 78 releases, 38 works (queried 17 Dec 2026), mostly CD-era compilations dated after 1990 (reissues_after keeps them from dating songs). A second lineage for Tiers A and B, not a register.", confidence: 0.7, evidence: ["https://musicbrainz.org/ws/2/recording?artist=ebb2a572-3424-4e2c-b468-102c4308e4c3&limit=1&fmt=json", "https://musicbrainz.org/ws/2/release-group?artist=ebb2a572-3424-4e2c-b468-102c4308e4c3&limit=1&fmt=json"]}}
   - {id: discogs, kind: structured, lineage: discogs, reliability: 0.75, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, sweep: {url: "https://api.discogs.com/artists/530632/releases?sort=year&per_page=100&page=1", extractor: discogs, purpose: spine}, _why: {reason: "Details only, as for every singer (catalogue numbers, issue years). From the cloud session api.discogs.com answered 401 'You must authenticate' on 17 Dec 2026, so the run needs DISCOGS_TOKEN on the PC.", confidence: 0.6}}

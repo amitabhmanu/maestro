@@ -60,7 +60,9 @@ sources:
     reliability: 0.8
     access: crawlable
     url: "https://ar.wikipedia.org/wiki/قائمة_أعمال_أم_كلثوم"
-    _why: {reason: "The register. Needs a pack extractor (maestros/umm-kulthum/extractors/arwiki_list.py, not written yet): one unit per row with year, title_ar, lyricist, composer, maqam (style), form; films section gives Tier A with the film as container; struck-through rows are Tier C (lost). robots.txt allows /wiki/.", confidence: 0.8}
+    extractor: arwiki_list
+    sweep: {url: "https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A3%D8%B9%D9%85%D8%A7%D9%84_%D8%A3%D9%85_%D9%83%D9%84%D8%AB%D9%88%D9%85", extractor: arwiki_list, purpose: spine}
+    _why: {reason: "The register. Read by the pack extractor maestros/umm-kulthum/extractors/arwiki_list.py (18 Dec 2026: 317 rows, 51 film songs in 6 films): one unit per row with year, title_ar, lyricist, composer, maqam (style), form; films section gives Tier A with the film as container; struck-through rows are Tier C (lost). robots.txt allows /wiki/.", confidence: 0.8}
   - id: wikipedia
     kind: semi
     lineage: enwiki
