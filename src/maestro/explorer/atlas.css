@@ -826,3 +826,25 @@ svg.medium a:hover .vn, svg.medium a:focus .vn { text-decoration: underline; }
   svg.medium .m-shellac.spin { animation-duration: 2.4s; } svg.medium .m-score.spin { animation: none; }
 }
 @keyframes at-spin { to { transform: rotate(360deg); } }
+
+/* genre scenes for the world's families (W6) */
+.m-drums .shell { fill: #7a3f1d; stroke: #c27a3e; stroke-width: 1.5; } .m-drums .lace { fill: none; stroke: #f1d29a; stroke-width: 1.2; opacity: .7; }
+.m-drums .skin { fill: #f4e2bf; stroke: #c9a66b; } .m-drums .earth, .m-porch .earth { fill: #5b3a22; }
+.m-tiles .tile { fill: rgba(255, 255, 255, .06); stroke: rgba(255, 255, 255, .12); } .m-tiles .tile.on { fill: hsl(var(--h) 85% 62% / .85); }
+.m-streetlamps .glow { fill: #ffd98a; filter: blur(10px); } .m-streetlamps .post { stroke: #2d2a36; stroke-width: 4; } .m-streetlamps .head { fill: #3b3746; stroke: #ffd98a; }
+.m-streetlamps .awning { fill: #b3363a; opacity: .75; } .m-streetlamps .pave, .m-arches .pave, .m-smoke .pave { fill: rgba(255, 255, 255, .15); }
+.m-lanterns .string, .m-lanterns .cord { fill: none; stroke: #c9b8a0; stroke-width: 1.2; } .m-lanterns .paper { fill: #e2483d; filter: drop-shadow(0 0 10px rgba(255, 120, 80, .8)); } .m-lanterns .cap { fill: #2a1d14; }
+.m-arches .arch { fill: #2f8f8a; stroke: #f3d9a0; stroke-width: 2; } .m-arches .crescent { fill: #f6e7b0; } .m-arches .crescent-cut { fill: #1d1a2b; }
+.m-pipes .pipe { fill: #c9a24a; stroke: #f1d68a; } .m-pipes .mouth { fill: #3a2a10; } .m-pipes .console { fill: #4a2f1c; }
+.m-porch .post { fill: #8a5a33; stroke: #c9925c; } .m-porch .rail { stroke: #8a5a33; stroke-width: 6; } .m-porch .dsun { fill: #f08a3c; opacity: .55; }
+.m-smoke .smk { fill: none; stroke: #d9d3e6; stroke-width: 6; stroke-linecap: round; filter: blur(2px); }
+@media (prefers-reduced-motion: no-preference) {
+  .m-drums .drum .skin { animation: at-beat 1.2s ease-in-out infinite; animation-delay: var(--d); transform-box: fill-box; transform-origin: 50% 50%; }
+  .m-tiles .tile.on { animation: at-tile 2s ease-in-out infinite; animation-delay: var(--d); }
+  .m-lanterns .lant { animation: at-sway 4s ease-in-out infinite; animation-delay: var(--d); }
+  .m-smoke .smk { animation: at-drift 6s ease-in-out infinite; animation-delay: var(--d); }
+}
+@keyframes at-beat { 50% { transform: scaleY(.6); } }
+@keyframes at-tile { 50% { opacity: .45; } }
+@keyframes at-sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes at-drift { 50% { transform: translateX(6px); opacity: .5; } }

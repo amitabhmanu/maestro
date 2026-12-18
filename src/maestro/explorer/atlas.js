@@ -862,6 +862,11 @@ const ATLAS = (() => {
     const own = art[keys[0]] || {}, lead = own.img && okImg(own.img.thumb) ? own.img : null;
     let films = ((keys.map(k => art[k]).find(a => a && (a.films || []).length) || {}).films || []).filter(f => okImg(f.thumb));
     const mw = (h.match(/^atlas\/wave\/(.+)$/) || [])[1];
+    const gg = (h.match(/^atlas\/genre\/(.+)$/) || [])[1];
+    if (gg && !filmsTotal(entry("genre", gg)) && motifOf(gg) && !["lamps", "mehfil", "stage", "rain", "night", "desert", "marquee"].includes(motifOf(gg))) {
+      const ps = Object.keys(entry("genre", gg).songs).map(c => ({ thumb: (A.d.canons[c] || {}).portrait })).filter(f => okImg(f.thumb));
+      if (ps.length) films = ps;  // a world genre with no films: its voices' portraits, not film posters
+    }
     if (mw && isMusic(mw)) films = Object.keys(entry("wave", mw).songs).map(c => ({ thumb: (A.d.canons[c] || {}).portrait })).filter(f => okImg(f.thumb));  // its voices' portraits
     if (!films.length && !lead) return;
     const sc = main.querySelector(".at-scene");
@@ -968,7 +973,10 @@ const ATLAS = (() => {
   const MOTIF = { lamps: ["ghazal", "filmi-ghazal", "filmi-bhajan", "theme-praise", "film-devotional", "film-mythological", "sa-light-song"],
     mehfil: ["qawwali", "filmi-qawwali", "sufi", "filmi-mujra"], stage: ["filmi-dance", "filmi-item", "filmi-disco", "filmi-rock", "theme-party", "theme-wedding", "theme-festivals"],
     rain: ["theme-sad", "theme-rain", "theme-complaint", "theme-waiting"], night: ["filmi-lori", "theme-moon", "theme-dream", "theme-romantic", "theme-haunting", "theme-eyes"],
-    desert: ["film-western"], marquee: ["film-musical", "film-music-film", "great-american-songbook", "hollywood-film-song"] };
+    desert: ["film-western"], marquee: ["film-musical", "film-music-film", "great-american-songbook", "hollywood-film-song"],
+    // world families (W6, 18 Dec 2026)
+    drums: ["african-popular", "reggae", "hip-hop"], tiles: ["latin"], streetlamps: ["pop-europe"], lanterns: ["east-asian-popular", "pop-southeast-asia"],
+    arches: ["arabic-song", "arabic-maqam"], pipes: ["art-music", "western-classical", "film-score"], porch: ["country", "folk-traditional", "blues"], smoke: ["jazz"] };
   const motifOf = id => { for (const k of chain(L().genres, id).reverse()) for (const [m, ids] of Object.entries(MOTIF)) if (ids.includes(k)) return m; return null; };
   function gSeries(id) {
     const e = entry("genre", id), bySongs = songsTotal(e) >= Math.max(1, filmsTotal(e) ? 12 : 1);
@@ -1032,6 +1040,49 @@ const ATLAS = (() => {
         return `<g><title>${esc(tip(d))}</title>${Array.from({ length: rows }, (_, j) => `<circle cx="${x.toFixed(1)}" cy="${(ground - 14 - j * (ground - 90) / rows).toFixed(1)}" r="${Math.min(7, col * .2).toFixed(1)}" class="bulb${j < k ? " on" : ""}" style="--d:${((i + j) * .08).toFixed(2)}s"></circle>`).join("")}</g>`; }).join("");
       svg = `<rect x="${pad - 10}" y="8" width="${w - 2 * pad + 20}" height="44" rx="8" class="board"></rect><text x="${w / 2}" y="40" text-anchor="middle" class="mq">${esc(G.name.toUpperCase())}</text>${bulbs}`;
       say = `${G.name} in lights: each decade a column of bulbs, lit as far as its ${G.unit} go; the brightest is the ${pk} (${fmt(V[pk])}).`;
+    }
+    else if (m === "drums") {
+      const drums = D.map((d, i) => { const x = X(i), dw = Math.min(col * .7, 70), dh = 14 + f(d) * (ground - 70), top = ground - dh;
+        return `<g class="drum" style="--i:${i};--d:${(r() * .6).toFixed(2)}s"><title>${esc(tip(d))}</title><rect x="${(x - dw / 2).toFixed(1)}" y="${top.toFixed(1)}" width="${dw.toFixed(1)}" height="${dh.toFixed(1)}" rx="4" class="shell"></rect>
+          ${Array.from({ length: Math.max(1, Math.round(dh / 22)) }, (_, k) => `<path d="M${(x - dw / 2).toFixed(1)} ${(top + 10 + k * 22).toFixed(1)}l${(dw / 2).toFixed(1)} 11l${(dw / 2).toFixed(1)} -11" class="lace"></path>`).join("")}
+          <ellipse cx="${x.toFixed(1)}" cy="${top.toFixed(1)}" rx="${(dw / 2).toFixed(1)}" ry="${(dw * .16).toFixed(1)}" class="skin"></ellipse></g>`; }).join("");
+      svg = `<rect y="${ground}" width="${w}" height="5" class="earth"></rect>${drums}`;
+      say = `${G.name} as a row of drums, one per decade, each as tall as its ${G.unit}; the tallest beats in the ${pk} (${fmt(V[pk])})${top3 ? ". Most heard: " + top3 : ""}.`;
+    } else if (m === "tiles") {
+      const rows = 10, tiles = D.map((d, i) => { const x = X(i), k = Math.round(f(d) * rows), tw = col * .86, th = (ground - 40) / rows;
+        return `<g><title>${esc(tip(d))}</title>${Array.from({ length: rows }, (_, j) => `<rect x="${(x - tw / 2).toFixed(1)}" y="${(ground - (j + 1) * th).toFixed(1)}" width="${tw.toFixed(1)}" height="${(th - 3).toFixed(1)}" rx="2" class="tile${j < k ? " on" : ""}" style="--h:${(hueOf(id) + (i + j) * 23) % 360};--d:${((i * 3 + j) * .11 % 2).toFixed(2)}s"></rect>`).join("")}</g>`; }).join("");
+      svg = tiles; say = `${G.name} as a dance floor: each decade a column of tiles, lit as far as its ${G.unit} go; the floor is brightest in the ${pk} (${fmt(V[pk])})${top3 ? ". Most heard: " + top3 : ""}.`;
+    } else if (m === "streetlamps") {
+      const lamps = D.map((d, i) => { const x = X(i), ph = ground - 60, gr = 8 + f(d) * Math.min(56, col * .55);
+        return `<g class="slamp"><title>${esc(tip(d))}</title><circle cx="${x.toFixed(1)}" cy="${(ground - ph).toFixed(1)}" r="${gr.toFixed(1)}" class="glow" style="opacity:${(.2 + .7 * f(d)).toFixed(2)}"></circle>
+          <line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${(ground - ph + 8).toFixed(1)}" y2="${ground}" class="post"></line><path d="M${(x - 9).toFixed(1)} ${(ground - ph + 8).toFixed(1)}h18l-4 -14h-10z" class="head"></path></g>`; }).join("");
+      svg = `<path d="M0 0h${w}v18${Array.from({ length: Math.ceil(w / 40) }, () => "q10 12 20 0q10 12 20 0").join("")}V0z" class="awning"></path>${lamps}<rect y="${ground}" width="${w}" height="5" class="pave"></rect>`;
+      say = `${G.name} as a street at night: one lamp per decade, its glow as wide as that decade's ${G.unit}; the brightest is the ${pk} (${fmt(V[pk])})${top3 ? ". Most heard: " + top3 : ""}.`;
+    } else if (m === "lanterns") {
+      const ls = D.map((d, i) => { const x = X(i), lr = 6 + f(d) * Math.min(38, col * .42), y = 40 + (i % 2) * 18 + lr;
+        return `<g class="lant" style="transform-origin:${x.toFixed(1)}px 22px;--d:${(-r() * 4).toFixed(1)}s"><title>${esc(tip(d))}</title><line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="22" y2="${(y - lr).toFixed(1)}" class="cord"></line><ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(lr * .85).toFixed(1)}" ry="${lr.toFixed(1)}" class="paper" style="opacity:${(.45 + .55 * f(d)).toFixed(2)}"></ellipse><rect x="${(x - lr * .4).toFixed(1)}" y="${(y + lr - 2).toFixed(1)}" width="${(lr * .8).toFixed(1)}" height="4" class="cap"></rect></g>`; }).join("");
+      svg = `<path d="M0 22Q${w / 2} 34 ${w} 22" class="string"></path>${ls}`;
+      say = `${G.name} as paper lanterns on a string, one per decade, each as big as its ${G.unit}; the largest glows for the ${pk} (${fmt(V[pk])})${top3 ? ". Most heard: " + top3 : ""}.`;
+    } else if (m === "arches") {
+      const ar = D.map((d, i) => { const x = X(i), aw = col * .8, ah = 20 + f(d) * (ground - 70), top = ground - ah;
+        return `<path d="M${(x - aw / 2).toFixed(1)} ${ground}V${(top + aw * .5).toFixed(1)}Q${(x - aw / 2).toFixed(1)} ${top.toFixed(1)} ${x.toFixed(1)} ${(top - aw * .2).toFixed(1)}Q${(x + aw / 2).toFixed(1)} ${top.toFixed(1)} ${(x + aw / 2).toFixed(1)} ${(top + aw * .5).toFixed(1)}V${ground}Z" class="arch" style="opacity:${(.4 + .6 * f(d)).toFixed(2)}"><title>${esc(tip(d))}</title></path>`; }).join("");
+      svg = `<circle cx="${w * .86}" cy="40" r="20" class="crescent"></circle><circle cx="${w * .86 + 8}" cy="34" r="18" class="crescent-cut"></circle>${ar}<rect y="${ground}" width="${w}" height="4" class="pave"></rect>`;
+      say = `${G.name} as a row of arches, one per decade, each as tall as its ${G.unit}; the highest is the ${pk} (${fmt(V[pk])})${top3 ? ". Most heard: " + top3 : ""}.`;
+    } else if (m === "pipes") {
+      const pipes = D.map((d, i) => { const x = X(i), pw = Math.min(col * .5, 34), ph = 16 + f(d) * (ground - 40);
+        return `<g><title>${esc(tip(d))}</title><rect x="${(x - pw / 2).toFixed(1)}" y="${(ground - ph).toFixed(1)}" width="${pw.toFixed(1)}" height="${ph.toFixed(1)}" rx="${(pw / 2).toFixed(1)}" class="pipe" style="--i:${i}"></rect><rect x="${(x - pw / 2).toFixed(1)}" y="${(ground - ph * .18).toFixed(1)}" width="${pw.toFixed(1)}" height="5" class="mouth"></rect></g>`; }).join("");
+      svg = `<rect x="${pad - 12}" y="${ground}" width="${w - 2 * pad + 24}" height="10" class="console"></rect>${pipes}`;
+      say = `${G.name} as organ pipes in a concert hall, one per decade, as tall as its ${G.unit}; the longest sounds the ${pk} (${fmt(V[pk])})${top3 ? ". Most heard: " + top3 : ""}.`;
+    } else if (m === "porch") {
+      const posts = D.map((d, i) => { const x = X(i), ph = 12 + f(d) * (ground - 80);
+        return `<rect x="${(x - 5).toFixed(1)}" y="${(ground - ph).toFixed(1)}" width="10" height="${ph.toFixed(1)}" class="post" style="--i:${i}"><title>${esc(tip(d))}</title></rect>`; }).join("");
+      svg = `<circle cx="${w * .5}" cy="${ground}" r="${(ground * .7).toFixed(0)}" class="dsun"></circle><line x1="0" x2="${w}" y1="${ground - 30}" y2="${ground - 30}" class="rail"></line><line x1="0" x2="${w}" y1="${ground - 60}" y2="${ground - 60}" class="rail"></line>${posts}<rect y="${ground}" width="${w}" height="5" class="earth"></rect>`;
+      say = `${G.name} as a fence at sundown: each decade a post as tall as its ${G.unit}; the tallest is the ${pk} (${fmt(V[pk])})${top3 ? ". Most heard: " + top3 : ""}.`;
+    } else if (m === "smoke") {
+      const curls = D.map((d, i) => { const x = X(i), sh = 20 + f(d) * (ground - 50);
+        return `<path d="M${x.toFixed(1)} ${ground}c-14 -${(sh * .25).toFixed(0)} 14 -${(sh * .5).toFixed(0)} 0 -${(sh * .75).toFixed(0)}s14 -${(sh * .25).toFixed(0)} 0 -${(sh * .25).toFixed(0)}" class="smk" style="--d:${(-r() * 5).toFixed(1)}s;opacity:${(.3 + .6 * f(d)).toFixed(2)}"><title>${esc(tip(d))}</title></path>`; }).join("");
+      svg = `${curls}<rect y="${ground}" width="${w}" height="5" class="pave"></rect>`;
+      say = `${G.name} as smoke in a club: one curl per decade, rising as high as its ${G.unit}; the highest in the ${pk} (${fmt(V[pk])})${top3 ? ". Most heard: " + top3 : ""}.`;
     }
     return { say, cls: "motif m-" + m, svg: `<svg class="motif-svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${svg}${labs}</svg>${extra}` };
   }
