@@ -178,3 +178,5 @@ outlier:9bc0c1b313	drop
 outlier:14df635ec2	drop	
 wave_share:df13b8c93c	keep	178 of Mahalia Jackson's 260 dated songs (68%) belong to Gospel's golden age (1945 to 1965).
 wave_share:5f83228402	keep	119 of Woody Guthrie's 219 dated songs (54%) belong to Dust Bowl ballads and union songs (1935 to 1960).
+wave_share:cc8b3dc087	keep	1,048 of Franz Schubert's 1,048 dated songs (100%) belong to Viennese classicism and Romanticism (1780 to 1900).
+wave_share:140e013aec	keep	146 of The Beatles's 318 dated songs (46%) belong to The British Invasion (1963 to 1967).
