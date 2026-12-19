@@ -3698,7 +3698,10 @@
    "atlas_genre": "flamenco",
    "collection": "World: Europe",
    "note": "Remade flamenco song",
-   "city": "seville"
+   "city": "seville",
+   "waves": [
+    "mw-nuevo-flamenco"
+   ]
   },
   {
    "name": "Paco de Lucía",
@@ -3713,7 +3716,10 @@
    "genre": "Flamenco",
    "atlas_genre": "flamenco",
    "collection": "World: Europe",
-   "note": "Remade flamenco guitar"
+   "note": "Remade flamenco guitar",
+   "waves": [
+    "mw-nuevo-flamenco"
+   ]
   },
   {
    "name": "Markos Vamvakaris",
@@ -3831,7 +3837,10 @@
    "atlas_genre": "pop-europe",
    "collection": "World: Europe",
    "note": "Eurovision 1974; Swedish pop's start",
-   "group": true
+   "group": true,
+   "waves": [
+    "mw-swedish-pop"
+   ]
   },
   {
    "name": "Max Martin",
@@ -3847,7 +3856,10 @@
    "genre": "Swedish pop",
    "atlas_genre": "pop-europe",
    "collection": "World: Europe",
-   "note": "Has written more US No. 1s than anyone except Paul McCartney"
+   "note": "Has written more US No. 1s than anyone except Paul McCartney",
+   "waves": [
+    "mw-swedish-pop"
+   ]
   },
   {
    "name": "Kraftwerk",
@@ -3884,7 +3896,10 @@
    "genre": "Soviet bard song",
    "atlas_genre": "pop-europe",
    "collection": "World: Europe",
-   "note": "The voice of the Soviet guitar song"
+   "note": "The voice of the Soviet guitar song",
+   "waves": [
+    "mw-soviet-bards"
+   ]
   },
   {
    "name": "Scott Joplin",
