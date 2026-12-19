@@ -1143,6 +1143,23 @@
     "instrumentalist"
    ],
    "draft": true
+  },
+  {
+   "slug": "yesudas",
+   "name": "K. J. Yesudas",
+   "unit": "song",
+   "units": 8114,
+   "file": "canon/yesudas.json",
+   "generated_at": "2026-12-17T13:52:25+00:00",
+   "wikidata": "Q2051849",
+   "active": [
+    1961,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
   }
  ],
  "registers": [
