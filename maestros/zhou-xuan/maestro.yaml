@@ -1,0 +1,67 @@
+# Drafted 19 Dec 2026 for W7 (East and Southeast Asia batch). Status draft until Amitabh approves at WG7.
+# Dossier: maestros/zhou-xuan/dossier.md. Home city for the atlas: places.tsv `shanghai`.
+version: 1
+status: draft
+identity:
+  name: "Zhou Xuan"
+  slug: zhou-xuan
+  ids: {wikidata: "Q1207860", musicbrainz: "51c3f650-25bc-4ea9-b25a-ef600af6ef80", discogs: "609722", viaf: "55527921", isni: "0000000066547667", bnf: "15012003k"}
+  variants: ["Zhou Xuan", "周璇", "Chow Hsuan", "Chou Hsuan", "Zhou Xuan (周璇)", "Su Pu"]
+  namesakes: ["none found on Wikidata or MusicBrainz"]
+  active: [1932, 1953]
+  died: 1957
+  reissues_after: 1957
+  _why:
+    reason: "Wikidata Q1207860 holds MusicBrainz 51c3f650, Discogs 609722, VIAF 55527921, ISNI 0000000066547667 and BnF 15012003k; MusicBrainz links the same Wikidata and Discogs ids (checked 19 Dec 2026)."
+    confidence: 0.85
+    evidence: [https://www.wikidata.org/wiki/Q1207860, https://musicbrainz.org/artist/51c3f650-25bc-4ea9-b25a-ef600af6ef80]
+roles:
+  primary: singer
+  in_scope: ["singer"]
+  out_of_scope: [actor]
+  _why: {reason: "'Golden Voice' of Shanghai's shidaiqu: film star and singer of Pathé (EMI) records from the 1930s ('Tian ya ge nü', 'Ye Shanghai', 'He ri jun zai lai'), later Hong Kong films to 1953. Most of her songs are film songs; the canon is the songs she sang on record.", confidence: 0.75}
+canon_model:
+  unit: song
+  version_levels: [work, recording, release]
+  container: album
+  container_has_full_listing: true
+  match_titles_across_containers: true
+  _why: {reason: "The same song was recorded again and reissued on many compilations, so the song (or work) is the unit and recordings and releases are versions; compilations are never containers of new songs.", confidence: 0.7}
+tiers:
+  A: {label: "Songs on records issued in her lifetime (Pathé, EMI and Hong Kong 78s, 1935-1953)", target_missing: 0.05}
+  B: {label: "Film soundtrack recordings and songs first issued after 1957", target_missing: 0.15}
+  C: {label: "Unissued recordings", target_missing: report_only}
+sources:
+  - {id: musicbrainz, kind: structured, lineage: musicbrainz, reliability: 0.8, access: api, api_rps: 1, distinct_ids: false, default_tier: A, live_tier: B, url: "https://musicbrainz.org/ws/2/", sweep: {url: "https://musicbrainz.org/ws/2/release?artist=51c3f650-25bc-4ea9-b25a-ef600af6ef80&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", purpose: spine}, _why: {reason: "His own releases (release artist); compilations of others come in from the track-artist browse as Tier B."}}
+  - {id: musicbrainz_tracks, kind: structured, lineage: musicbrainz, reliability: 0.75, access: api, api_rps: 1, distinct_ids: false, default_tier: B, live_tier: B, url: "https://musicbrainz.org/ws/2/", extractor: musicbrainz, sweep: {url: "https://musicbrainz.org/ws/2/release?track_artist=51c3f650-25bc-4ea9-b25a-ef600af6ef80&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", extractor: musicbrainz, purpose: spine}}
+  - {id: discogs, kind: structured, lineage: discogs, reliability: 0.75, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, sweep: {url: "https://api.discogs.com/artists/609722/releases?sort=year&per_page=100&page=1", extractor: discogs, purpose: spine}, _why: {reason: "Details only (catalogue numbers, first-issue years); needs DISCOGS_TOKEN (401 without one since Dec 2026)."}}
+  - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+verification:
+  method: credit
+taxonomies:
+  style: chinese_popular_song_form
+media_links:
+  lyrics_sites: []
+  sources: {}
+popularity_signals:
+  contemporary: []
+  enduring: [reissues, wikipedia_articles, lastfm, youtube]
+  penetration: [covers, samples, film_tv_use]
+  esteem: [critics_lists, hall_of_fame]
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  lyric_fields: []
+  audio: derived_features_only
+budget:
+  crawl_requests_per_round: 2000
+  per_domain_rps: 0.5
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "Her films (Street Angel 1937 and over 40 more) are not in a film register yet: songs stay album songs placed in Shanghai (recommended) until a Chinese film register exists."
+  - "Home city for the atlas: `shanghai` (recommended); a record's session place wins where a source gives one."
+  - "Discogs needs DISCOGS_TOKEN (PC only); until then MusicBrainz alone, and the canon stays a draft."
+  - "Expert gem lists: none found in this pass; name trusted critics or give 10-15 calibration picks later."

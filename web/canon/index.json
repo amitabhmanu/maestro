@@ -803,6 +803,125 @@
     "composer"
    ],
    "draft": true
+  },
+  {
+   "slug": "jay-chou",
+   "name": "Jay Chou",
+   "unit": "song",
+   "units": 422,
+   "file": "canon/jay-chou.json",
+   "generated_at": "2026-12-19T05:39:51+00:00",
+   "wikidata": "Q238819",
+   "active": [
+    1998,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "leslie-cheung",
+   "name": "Leslie Cheung",
+   "unit": "song",
+   "units": 606,
+   "file": "canon/leslie-cheung.json",
+   "generated_at": "2026-12-19T05:39:52+00:00",
+   "wikidata": "Q313596",
+   "active": [
+    1977,
+    2003
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "rhoma-irama",
+   "name": "Rhoma Irama",
+   "unit": "song",
+   "units": 55,
+   "file": "canon/rhoma-irama.json",
+   "generated_at": "2026-12-19T05:39:51+00:00",
+   "wikidata": "Q2735641",
+   "active": [
+    1969,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "seo-taiji",
+   "name": "Seo Taiji and Boys",
+   "unit": "song",
+   "units": 98,
+   "file": "canon/seo-taiji.json",
+   "generated_at": "2026-12-19T05:39:51+00:00",
+   "wikidata": "Q488973",
+   "active": [
+    1992,
+    1996
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "tatsuro-yamashita",
+   "name": "Tatsuro Yamashita",
+   "unit": "song",
+   "units": 510,
+   "file": "canon/tatsuro-yamashita.json",
+   "generated_at": "2026-12-19T05:39:51+00:00",
+   "wikidata": "Q1154190",
+   "active": [
+    1975,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "trinh-cong-son",
+   "name": "Trịnh Công Sơn",
+   "unit": "work",
+   "units": 135,
+   "file": "canon/trinh-cong-son.json",
+   "generated_at": "2026-12-19T05:39:51+00:00",
+   "wikidata": "Q513108",
+   "active": [
+    1958,
+    2001
+   ],
+   "roles": [
+    "composer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "zhou-xuan",
+   "name": "Zhou Xuan",
+   "unit": "song",
+   "units": 174,
+   "file": "canon/zhou-xuan.json",
+   "generated_at": "2026-12-19T05:39:50+00:00",
+   "wikidata": "Q1207860",
+   "active": [
+    1932,
+    1953
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
   }
  ],
  "registers": [
