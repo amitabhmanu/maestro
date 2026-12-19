@@ -884,7 +884,10 @@
     "singer",
     "composer"
    ],
-   "genre": "Chanson"
+   "genre": "Chanson",
+   "waves": [
+    "mw-chanson-golden-age"
+   ]
   },
   {
    "name": "Jacques Brel",
@@ -897,7 +900,10 @@
     "singer",
     "composer"
    ],
-   "genre": "Chanson"
+   "genre": "Chanson",
+   "waves": [
+    "mw-chanson-golden-age"
+   ]
   },
   {
    "name": "Georges Brassens",
@@ -910,7 +916,10 @@
     "singer",
     "composer"
    ],
-   "genre": "Chanson"
+   "genre": "Chanson",
+   "waves": [
+    "mw-chanson-golden-age"
+   ]
   },
   {
    "name": "Serge Gainsbourg",
@@ -923,7 +932,10 @@
     "singer",
     "composer"
    ],
-   "genre": "Chanson and pop"
+   "genre": "Chanson and pop",
+   "waves": [
+    "mw-chanson-golden-age"
+   ]
   },
   {
    "name": "Michel Legrand",
@@ -1652,7 +1664,10 @@
    ],
    "genre": "Hindi film lyrics",
    "collection": "Rare and revered",
-   "note": "Umrao Jaan, Gaman, Anjuman."
+   "note": "Umrao Jaan, Gaman, Anjuman.",
+   "waves": [
+    "mw-sound-film"
+   ]
   },
   {
    "name": "Ali Sardar Jafri",
@@ -2832,7 +2847,8 @@
    "collection": "World: Latin America and the Caribbean",
    "note": "A great orchestra of the golden age",
    "waves": [
-    "mw-tango-golden-age"
+    "mw-tango-golden-age",
+    "mw-nuevo-tango"
    ]
   },
   {
@@ -2852,7 +2868,8 @@
    "collection": "World: Latin America and the Caribbean",
    "note": "Nuevo tango",
    "waves": [
-    "mw-tango-golden-age"
+    "mw-tango-golden-age",
+    "mw-nuevo-tango"
    ]
   },
   {
@@ -3028,7 +3045,8 @@
    "collection": "World: Latin America and the Caribbean",
    "note": "The poet of Mangueira samba",
    "waves": [
-    "mw-port-dances"
+    "mw-port-dances",
+    "mw-samba-hills-to-record"
    ]
   },
   {
@@ -3370,7 +3388,10 @@
    "genre": "Calypso",
    "atlas_genre": "calypso",
    "collection": "World: Latin America and the Caribbean",
-   "note": "Calypso's leading writer; Windrush generation"
+   "note": "Calypso's leading writer; Windrush generation",
+   "waves": [
+    "mw-calypso-steelband"
+   ]
   },
   {
    "name": "Nemours Jean-Baptiste",
