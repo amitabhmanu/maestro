@@ -1,7 +1,8 @@
 # Drafted 19 Dec 2026 for W7 (East and Southeast Asia batch). Status draft until Amitabh approves at WG7.
+# Approved by Amitabh 19 Dec 2026 11:15 IST (WG7 East and Southeast Asia: "ok", no page marks): every open question takes its recommended default.
 # Dossier: maestros/trinh-cong-son/dossier.md. Home city for the atlas: places.tsv `ho-chi-minh-city`.
 version: 1
-status: draft
+status: approved
 identity:
   name: "Trịnh Công Sơn"
   slug: trinh-cong-son

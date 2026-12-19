@@ -4661,7 +4661,8 @@
    "collection": "World: East and Southeast Asia",
    "note": "Defined 2000s Mandopop",
    "waves": [
-    "mw-east-asian-pop"
+    "mw-east-asian-pop",
+    "mw-mandopop-taiwan"
    ]
   },
   {
@@ -4867,7 +4868,10 @@
    "atlas_genre": "k-pop",
    "collection": "World: East and Southeast Asia",
    "note": "Began modern K-pop (1992)",
-   "group": true
+   "group": true,
+   "waves": [
+    "mw-kpop-beginnings"
+   ]
   },
   {
    "name": "Lee Soo-man",
@@ -4884,7 +4888,8 @@
    "collection": "World: East and Southeast Asia",
    "note": "Founded SM (1995) and the idol system",
    "waves": [
-    "mw-hallyu"
+    "mw-hallyu",
+    "mw-kpop-beginnings"
    ]
   },
   {
@@ -5000,7 +5005,10 @@
    "genre": "Vietnamese song",
    "atlas_genre": "pop-southeast-asia",
    "collection": "World: East and Southeast Asia",
-   "note": "Vietnam's great songwriter"
+   "note": "Vietnam's great songwriter",
+   "waves": [
+    "mw-saigon-song"
+   ]
   },
   {
    "name": "Ryan Cayabyab",
