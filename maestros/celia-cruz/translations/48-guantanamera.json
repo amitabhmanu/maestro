@@ -1,0 +1,147 @@
+{
+ "format": "maestro-translation/1",
+ "unit": 48,
+ "title": "Guantanamera",
+ "lang": "es",
+ "dir": "ltr",
+ "title_en": "Guantanamera (Woman from Guantánamo)",
+ "year": 1992,
+ "credits": "Verses: José Martí, Versos sencillos (1891). Refrain and tune: Joseíto Fernández (from 1929).",
+ "rights": {
+  "status": "public_domain_verses",
+  "basis": "Martí died in 1895: the verses are public domain everywhere. The refrain 'Guantanamera, guajira guantanamera' is Joseíto Fernández's (died 1979); it is a short title phrase and is kept untranslated, but treat it as his. The translation of the verses is new work of this project."
+ },
+ "text_source": "Martí, Versos sencillos I (stanzas 1 and 9) and III (stanza 1): the three stanzas the song usually sets. TO CHECK: which stanzas Celia Cruz sings on the 1992 recording, by listening.",
+ "meter": {
+  "original": "octosilabo (8 syllables by Spanish count, stress on the 7th); rhymes ABAB, ABBA, ABAB.",
+  "singable": "8 syllables with the stress on the 7th, or 7 ending on a stress (which Spanish counts as 8); the same rhyme schemes."
+ },
+ "brief": [
+  "José Martí, poet and leader of Cuba's independence struggle, wrote Versos sencillos (Simple Verses) in 1891, in exile, at a mountain retreat in New York State. He died in battle in Cuba in 1895, and Cubans honour him as the national hero.",
+  "The verses are a self-portrait. He is plain and sincere, a son of the land of the royal palm (Cuba's national tree). His poetry is green (hope) and burning crimson (passion and blood), and a wounded deer looking for cover in the wild Cuban bush (el monte, where the independence fighters hid). He chooses to throw in his lot with the poor, and a small mountain stream pleases him more than the grand sea.",
+  "The refrain, by the radio singer Joseíto Fernández, addresses a country girl (guajira) from Guantánamo. Pete Seeger set Martí's verses to it in the 1960s, and it became a world song of solidarity with the poor and of love for Cuba. For Celia Cruz, singing it in exile after 1960, it was also a song of the Cuba she could not return to."
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Guantanamera",
+  "https://en.wikipedia.org/wiki/Simple_Verses"
+ ],
+ "notes": [
+  "'Tender green' renders verde claro (clear, light green), and 'struck in flight' renders herido (wounded), to keep the rhyme. 'With these' points back to the poor, and 'at hand' is added: Martí sets the near, humble stream against the vast sea.",
+  "The refrain stays in Spanish in the singable track, as a film keeps a name. The meaning track explains it."
+ ],
+ "translator": "Claude (draft), reviewed by Amitabh 18 Dec 2026",
+ "lines": [
+  {
+   "orig": "Guantanamera, guajira guantanamera",
+   "gloss": "woman-of-Guantánamo, country-girl of-Guantánamo",
+   "meaning": "Girl from Guantánamo, country girl from Guantánamo.",
+   "sing": "Guantanamera, guajira guantanamera",
+   "units": 13
+  },
+  {
+   "orig": "Yo soy un hombre sincero",
+   "gloss": "I am a man sincere",
+   "meaning": "I am an honest, sincere man",
+   "sing": "I am a man true and honest",
+   "units": 8
+  },
+  {
+   "orig": "de donde crece la palma,",
+   "gloss": "from where grows the palm",
+   "meaning": "from the land where the palm tree grows,",
+   "sing": "from where the palm trees are growing,",
+   "units": 8
+  },
+  {
+   "orig": "y antes de morirme quiero",
+   "gloss": "and before dying I-want",
+   "meaning": "and before I die I want",
+   "sing": "and ere I die, this I promise:",
+   "units": 8
+  },
+  {
+   "orig": "echar mis versos del alma.",
+   "gloss": "to-cast my verses of-the soul",
+   "meaning": "to pour out the verses of my soul.",
+   "sing": "my soul's own verses set flowing.",
+   "units": 8
+  },
+  {
+   "orig": "Guantanamera, guajira guantanamera",
+   "gloss": "woman-of-Guantánamo, country-girl of-Guantánamo",
+   "meaning": "Girl from Guantánamo, country girl from Guantánamo.",
+   "sing": "Guantanamera, guajira guantanamera",
+   "units": 13
+  },
+  {
+   "orig": "Mi verso es de un verde claro",
+   "gloss": "my verse is of a green clear",
+   "meaning": "My verse is a clear, light green",
+   "sing": "My verse is a green that's tender",
+   "units": 8
+  },
+  {
+   "orig": "y de un carmín encendido:",
+   "gloss": "and of a crimson burning",
+   "meaning": "and a burning crimson;",
+   "sing": "and crimson, aflame and bright;",
+   "units": 8
+  },
+  {
+   "orig": "mi verso es un ciervo herido",
+   "gloss": "my verse is a deer wounded",
+   "meaning": "my verse is a wounded deer",
+   "sing": "my verse, a stag struck in flight,",
+   "units": 8
+  },
+  {
+   "orig": "que busca en el monte amparo.",
+   "gloss": "that seeks in the wild-bush shelter",
+   "meaning": "that looks for shelter in the wild hills.",
+   "sing": "that seeks in the woods a shelter.",
+   "units": 8
+  },
+  {
+   "orig": "Guantanamera, guajira guantanamera",
+   "gloss": "woman-of-Guantánamo, country-girl of-Guantánamo",
+   "meaning": "Girl from Guantánamo, country girl from Guantánamo.",
+   "sing": "Guantanamera, guajira guantanamera",
+   "units": 13
+  },
+  {
+   "orig": "Con los pobres de la tierra",
+   "gloss": "with the poor of the earth",
+   "meaning": "With the poor people of the earth",
+   "sing": "With the poor of all the land",
+   "units": 8
+  },
+  {
+   "orig": "quiero yo mi suerte echar:",
+   "gloss": "want I my lot to-cast",
+   "meaning": "I want to cast my lot:",
+   "sing": "I will cast my lot with these:",
+   "units": 8
+  },
+  {
+   "orig": "el arroyo de la sierra",
+   "gloss": "the stream of the mountains",
+   "meaning": "the stream in the mountains",
+   "sing": "a stream in the hills at hand",
+   "units": 8
+  },
+  {
+   "orig": "me complace más que el mar.",
+   "gloss": "me pleases more than the sea",
+   "meaning": "pleases me more than the sea.",
+   "sing": "pleases me more than the sea.",
+   "units": 8
+  },
+  {
+   "orig": "Guantanamera, guajira guantanamera",
+   "gloss": "woman-of-Guantánamo, country-girl of-Guantánamo",
+   "meaning": "Girl from Guantánamo, country girl from Guantánamo.",
+   "sing": "Guantanamera, guajira guantanamera",
+   "units": 13
+  }
+ ]
+}
