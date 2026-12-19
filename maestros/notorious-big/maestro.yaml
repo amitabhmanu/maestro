@@ -1,0 +1,67 @@
+# Drafted 19 Dec 2026 for W7 (North America batch). Status draft until Amitabh approves at WG7.
+# Dossier: maestros/notorious-big/dossier.md. Home city for the atlas: places.tsv `new-york`.
+version: 1
+status: draft
+identity:
+  name: "The Notorious B.I.G."
+  slug: notorious-big
+  ids: {wikidata: "Q179157", musicbrainz: "d5d97b2b-b83b-4976-814a-056d9076c8c3", discogs: "643218", viaf: "102398954", isni: "0000000073296536", bnf: "14000489d"}
+  variants: ["The Notorious B.I.G.", "Notorious B.I.G.", "Biggie Smalls", "Biggie", "Christopher Wallace", "Notorious BIG"]
+  namesakes: ["none found on Wikidata or MusicBrainz"]
+  active: [1992, 1997]
+  died: 1997
+  reissues_after: 1999
+  _why:
+    reason: "Wikidata Q179157 holds MusicBrainz d5d97b2b, Discogs 643218, VIAF 102398954, ISNI 0000000073296536 and BnF 14000489d; MusicBrainz links the same Wikidata and Discogs ids (checked 19 Dec 2026)."
+    confidence: 0.85
+    evidence: [https://www.wikidata.org/wiki/Q179157, https://musicbrainz.org/artist/d5d97b2b-b83b-4976-814a-056d9076c8c3]
+roles:
+  primary: singer
+  in_scope: ["singer", "lyricist"]
+  out_of_scope: [actor]
+  _why: {reason: "Brooklyn rapper on Bad Boy: 'Ready to Die' (1994), 'Life After Death' (1997, issued two weeks after his murder), then the posthumous 'Born Again' (1999) and 'Duets' (2005). Guest verses on others' records stay out of Tier A.", confidence: 0.75}
+canon_model:
+  unit: song
+  version_levels: [work, recording, release]
+  container: album
+  container_has_full_listing: true
+  match_titles_across_containers: true
+  _why: {reason: "The same song was recorded again and reissued on many compilations, so the song (or work) is the unit and recordings and releases are versions; compilations are never containers of new songs.", confidence: 0.7}
+tiers:
+  A: {label: "Songs on 'Ready to Die', 'Life After Death' and their singles (1994-1997)", target_missing: 0.05}
+  B: {label: "Posthumous albums ('Born Again', 'Duets') and guest verses", target_missing: 0.15}
+  C: {label: "Unissued recordings and mixtapes", target_missing: report_only}
+sources:
+  - {id: musicbrainz, kind: structured, lineage: musicbrainz, reliability: 0.8, access: api, api_rps: 1, distinct_ids: false, default_tier: A, live_tier: B, url: "https://musicbrainz.org/ws/2/", sweep: {url: "https://musicbrainz.org/ws/2/release?artist=d5d97b2b-b83b-4976-814a-056d9076c8c3&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", purpose: spine}, _why: {reason: "Their own releases (release artist) only: the track-artist browse would add hundreds of compilations (19 Dec 2026)."}}
+  - {id: discogs, kind: structured, lineage: discogs, reliability: 0.75, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, sweep: {url: "https://api.discogs.com/artists/643218/releases?sort=year&per_page=100&page=1", extractor: discogs, purpose: spine}, _why: {reason: "Details only (catalogue numbers, first-issue years); needs DISCOGS_TOKEN (401 without one since Dec 2026)."}}
+  - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+verification:
+  method: credit
+taxonomies:
+  style: hip_hop_form
+media_links:
+  lyrics_sites: []
+  sources: {}
+popularity_signals:
+  contemporary: []
+  enduring: [reissues, wikipedia_articles, lastfm, youtube]
+  penetration: [covers, samples, film_tv_use]
+  esteem: [critics_lists, hall_of_fame]
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  lyric_fields: []
+  audio: derived_features_only
+budget:
+  crawl_requests_per_round: 2000
+  per_domain_rps: 0.5
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "Remixes keep their own entry only where titled apart (recommended: same-title rule merges 'Remix' versions)."
+  - "'Life After Death' (March 1997) came out after his death: Tier A (recommended), since he finished it."
+  - "Home city for the atlas: `new-york` (recommended); a record's session place wins where a source gives one."
+  - "Discogs needs DISCOGS_TOKEN (PC only); until then MusicBrainz alone, and the canon stays a draft."
+  - "Expert gem lists: none found in this pass; name trusted critics or give 10-15 calibration picks later."

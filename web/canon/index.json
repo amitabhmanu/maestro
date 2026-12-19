@@ -1007,6 +1007,91 @@
     "singer"
    ],
    "draft": true
+  },
+  {
+   "slug": "mahalia-jackson",
+   "name": "Mahalia Jackson",
+   "unit": "song",
+   "units": 465,
+   "file": "canon/mahalia-jackson.json",
+   "generated_at": "2026-12-19T09:35:07+00:00",
+   "wikidata": "Q206466",
+   "active": [
+    1937,
+    1972
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "marvin-gaye",
+   "name": "Marvin Gaye",
+   "unit": "song",
+   "units": 968,
+   "file": "canon/marvin-gaye.json",
+   "generated_at": "2026-12-19T09:35:09+00:00",
+   "wikidata": "Q189758",
+   "active": [
+    1958,
+    1984
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "muddy-waters",
+   "name": "Muddy Waters",
+   "unit": "song",
+   "units": 1024,
+   "file": "canon/muddy-waters.json",
+   "generated_at": "2026-12-19T09:35:12+00:00",
+   "wikidata": "Q220707",
+   "active": [
+    1941,
+    1983
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "notorious-big",
+   "name": "The Notorious B.I.G.",
+   "unit": "song",
+   "units": 608,
+   "file": "canon/notorious-big.json",
+   "generated_at": "2026-12-19T09:35:07+00:00",
+   "wikidata": "Q179157",
+   "active": [
+    1992,
+    1997
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "woody-guthrie",
+   "name": "Woody Guthrie",
+   "unit": "song",
+   "units": 744,
+   "file": "canon/woody-guthrie.json",
+   "generated_at": "2026-12-19T09:35:08+00:00",
+   "wikidata": "Q4061",
+   "active": [
+    1937,
+    1956
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
   }
  ],
  "registers": [
