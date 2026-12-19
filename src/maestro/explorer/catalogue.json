@@ -4105,7 +4105,8 @@
    "collection": "World: North America",
    "note": "\"Queen of Gospel\"",
    "waves": [
-    "mw-great-migration"
+    "mw-great-migration",
+    "mw-gospel-golden-age"
    ]
   },
   {
@@ -4293,7 +4294,10 @@
    "genre": "Folk revival",
    "atlas_genre": "folk-traditional",
    "collection": "World: North America",
-   "note": "The folk revival's root"
+   "note": "The folk revival's root",
+   "waves": [
+    "mw-dust-bowl-ballads"
+   ]
   },
   {
    "name": "Jimi Hendrix",

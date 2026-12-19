@@ -754,12 +754,14 @@ def observations(at: A.Atlas, regs: dict[str, dict[str, Any]], canons: dict[str,
                             f"(the {names[b]} register lists songs mainly for musicals and films with original songs).",
                             "#atlas/waves", {"by_decade": {d: [round(sa, 3), round(sb, 3)] for d, sa, sb in rows}},
                             {"min_films": MIN_FILMS}))
-    # canons: firsts and lasts per music genre, outliers against peers of the same industry
+    # canons: firsts and lasts per music genre, outliers against film canons of the same industry
     music = {g for g, row in G.items() if row["kind"] in ("music", "theme")}
     by_ind: dict[str, list[str]] = {}
     for slug, c in canons.items():
         total = sum(c["songs"].values())
-        if total >= MIN_SONGS and c["industry"]:
+        # only film canons are peers: an album canon filed under its country's industry (Muddy Waters under
+        # American cinema) is no film canon's peer (WG7 North America, Amitabh 19 Dec 2026)
+        if total >= MIN_SONGS and c["industry"] and c.get("film"):
             by_ind.setdefault(c["industry"], []).append(slug)
         found = []
         for g, (lo, hi) in c["years"].items():
