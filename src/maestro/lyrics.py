@@ -16,6 +16,10 @@ What `Store.upsert_claim` does with lyric text longer than its first line (`firs
 - `first_line_only`, purpose `public`: only the first-line copy is stored.
 - `private_full`: the claim is made private (packs allow this only for purpose `personal`).
 
+Singable translations (`maestro.translations`) hold whole lyrics, so only songs whose words are in the
+public domain may sit in a pack's `translations/` folder or a site's `canon/translations/` file;
+`maestro-lyrics` checks both.
+
 `maestro-lyrics` checks a store (and explorer snapshots) for lyric text beyond the first line in the
 publishable layer, and with `--fix` brings claims stored before this guard in line (superseding them).
 """
@@ -176,6 +180,11 @@ def check_snapshot(path: Path, policy: Policy) -> dict[str, Any]:
     films, not two lines)."""
     data = json.loads(Path(path).read_text("utf-8"))
     bad: list[str] = []
+    if data.get("format") == "maestro-translation/1":  # canon/translations/<slug>.json: whole lyrics by design
+        from maestro.translations import is_public_domain
+        bad = [f"{k}: {t.get('title')}" for k, t in (data.get("songs") or {}).items()
+               if t.get("private") or not is_public_domain(t.get("rights"))]
+        return {"snapshot": str(path), "not_public_domain": len(bad), "sample": bad[:10], "ok": not bad}
 
     def walk(node: Any, key: str | None = None) -> None:
         if isinstance(node, dict):
@@ -196,6 +205,14 @@ def check_snapshot(path: Path, policy: Policy) -> dict[str, Any]:
         if isinstance(item, dict):
             walk({"title": item.get("title") or item.get("song")})
     return {"snapshot": str(path), "beyond_first_line": len(bad), "sample": bad[:10], "ok": not bad}
+
+
+def check_translations(pack_dir: Path) -> dict[str, Any]:
+    """A pack's public translations folder may hold only songs whose words are in the public domain
+    (`maestro.translations`); copyrighted words and their translations stay in the private data folder."""
+    from maestro.translations import load, problems
+    bad = [f"{t['_file']}: {p}" for t in load(pack_dir) for p in problems(t)]
+    return {"translations": str(Path(pack_dir) / "translations"), "problems": len(bad), "sample": bad[:10], "ok": not bad}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -232,6 +249,7 @@ def main(argv: list[str] | None = None) -> int:
         results.append(check_store(store, policy, limit=5))
         store.close()
     results += [check_snapshot(s, policy) for s in args.snapshot]
+    results.append(check_translations(pack.path.parent))
     print(json.dumps(results, indent=2, ensure_ascii=False, default=str))
     return 0 if all(r["ok"] for r in results) else 1
 
