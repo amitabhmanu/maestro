@@ -1,0 +1,68 @@
+# Drafted 18 Dec 2026 for W7 (Latin America batch). Status draft until Amitabh approves at WG7.
+# Approved by Amitabh 19 Dec 2026 10:48 IST (WG7 Latin America: "accept all", no page marks): every open question takes its recommended default.
+# Dossier: maestros/lord-kitchener/dossier.md. Home city for the atlas: places.tsv `port-of-spain`.
+version: 1
+status: approved
+identity:
+  name: "Lord Kitchener"
+  slug: lord-kitchener
+  ids: {wikidata: "Q938082", musicbrainz: "2b3f31fe-44d8-4861-950c-a653ec92ed7b", discogs: "53143", viaf: "78037965", isni: "0000000059601952", bnf: "140295805"}
+  variants: ["Lord Kitchener", "Aldwyn Roberts", "Kitch", "Lord Kitchener and His Calypso Band"]
+  namesakes: ["Herbert Kitchener, 1st Earl Kitchener (Q152025): the field marshal his stage name borrowed, not him"]
+  active: [1938, 2000]
+  died: 2000
+  reissues_after: 2000
+  _why:
+    reason: "Wikidata Q938082 holds MusicBrainz 2b3f31fe, Discogs 53143, VIAF 78037965, ISNI 0000000059601952 and BnF 140295805; MusicBrainz links the same Wikidata and Discogs ids (checked 18 Dec 2026)."
+    confidence: 0.85
+    evidence: [https://www.wikidata.org/wiki/Q938082, https://musicbrainz.org/artist/2b3f31fe-44d8-4861-950c-a653ec92ed7b]
+roles:
+  primary: singer
+  in_scope: ["singer", "composer"]
+  out_of_scope: [actor]
+  _why: {reason: "Grand master of calypso: arrived on the Empire Windrush (1948, 'London Is the Place for Me'), recorded in London for Melodisc through the 1950s, then won Trinidad's Road March ten times. He wrote what he sang.", confidence: 0.75}
+canon_model:
+  unit: song
+  version_levels: [work, recording, release]
+  container: album
+  container_has_full_listing: true
+  match_titles_across_containers: true
+  _why: {reason: "The same song was recorded again and reissued on many compilations, so the song (or work) is the unit and recordings and releases are versions; compilations are never containers of new songs.", confidence: 0.7}
+tiers:
+  A: {label: "Songs on records issued in his lifetime (Melodisc 78s in London from 1950, Trinidad records and LPs to the 1990s)", target_missing: 0.05}
+  B: {label: "Live and radio recordings, songs first issued after 2000", target_missing: 0.15}
+  C: {label: "Unissued recordings", target_missing: report_only}
+sources:
+  - {id: musicbrainz, kind: structured, lineage: musicbrainz, reliability: 0.8, access: api, api_rps: 1, distinct_ids: false, default_tier: A, live_tier: B, url: "https://musicbrainz.org/ws/2/", sweep: {url: "https://musicbrainz.org/ws/2/release?artist=2b3f31fe-44d8-4861-950c-a653ec92ed7b&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", purpose: spine}, _why: {reason: "His own releases (release artist); compilations of others come in from the track-artist browse as Tier B."}}
+  - {id: musicbrainz_tracks, kind: structured, lineage: musicbrainz, reliability: 0.75, access: api, api_rps: 1, distinct_ids: false, default_tier: B, live_tier: B, url: "https://musicbrainz.org/ws/2/", extractor: musicbrainz, sweep: {url: "https://musicbrainz.org/ws/2/release?track_artist=2b3f31fe-44d8-4861-950c-a653ec92ed7b&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", extractor: musicbrainz, purpose: spine}}
+  - {id: discogs, kind: structured, lineage: discogs, reliability: 0.75, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, sweep: {url: "https://api.discogs.com/artists/53143/releases?sort=year&per_page=100&page=1", extractor: discogs, purpose: spine}, _why: {reason: "Details only (catalogue numbers, first-issue years); needs DISCOGS_TOKEN (401 without one since Dec 2026)."}}
+  - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+verification:
+  method: credit
+taxonomies:
+  style: calypso_form
+media_links:
+  lyrics_sites: []
+  sources: {}
+popularity_signals:
+  contemporary: []
+  enduring: [reissues, wikipedia_articles, lastfm, youtube]
+  penetration: [covers, samples, film_tv_use]
+  esteem: [critics_lists, hall_of_fame]
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  lyric_fields: []
+  audio: derived_features_only
+budget:
+  crawl_requests_per_round: 2000
+  per_domain_rps: 0.5
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "Recording place: his London years (1948-62) are London sessions where a record says so; otherwise the home city Port of Spain (recommended)."
+  - "Home city for the atlas: `port-of-spain` (recommended); a record's session place wins where a source gives one."
+  - "Discogs needs DISCOGS_TOKEN (PC only); until then MusicBrainz alone, and the canon stays a draft."
+  - "Expert gem lists: none found in this pass; name trusted critics or give 10-15 calibration picks later."

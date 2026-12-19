@@ -75,3 +75,39 @@ def test_catalogue_numbers_and_live_flag():
                                "artist-credit": [{"name": "A", "artist": {"id": "me"}}]}]}]}]}
     t = musicbrainz.parse(data, "me")["tracks"][0]
     assert (t["catalogues"], t["live"], t["release_year"]) == (["LSP-3361"], True, 1966)
+
+
+def test_release_artist_browse_counts_band_credited_tracks():
+    data = {"release-count": 1, "release-offset": 0, "releases": [{
+        "id": "rel", "date": "1976", "artist-credit": [{"name": "Fela", "artist": {"id": "me"}}],
+        "release-group": {"id": "rg", "secondary-types": []},
+        "media": [{"tracks": [{"title": "Zombie", "recording": {"id": "rec", "title": "Zombie"},
+                               "artist-credit": [{"name": "Africa 70", "artist": {"id": "band"}}]}]}]}]}
+    assert musicbrainz.parse(data, "me")["tracks"] == []
+    assert [t["title"] for t in musicbrainz.parse(data, "me", by="artist")["tracks"]] == ["Zombie"]
+    assert "release?artist=me&" in musicbrainz.release_url("me", by="artist")
+
+
+def test_reissue_dated_by_its_release_group_and_band_browse():
+    data = {"release-count": 1, "release-offset": 0, "releases": [{
+        "id": "rel", "date": "2015", "artist-credit": [{"name": "Tempos", "artist": {"id": "band"}}],
+        "release-group": {"id": "rg", "first-release-date": "1957-06", "secondary-types": []},
+        "media": [{"tracks": [{"title": "Sunday Mirror", "recording": {"id": "rec", "title": "Sunday Mirror"},
+                               "artist-credit": [{"name": "Tempos", "artist": {"id": "band"}}]}]}]}]}
+    t = musicbrainz.parse(data, "band", by="artist")["tracks"][0]
+    assert t["release_year"] == 1957  # the original album's year, not the 2015 reissue's
+
+
+def test_work_canon_keeps_only_own_tracks_on_shared_release():
+    from maestro.extractors.musicbrainz import parse
+    me, other = "m-1", "c-2"
+    def rel(credit, tracks):
+        return {"id": "r", "release-group": {"id": "g"}, "artist-credit": [{"artist": {"id": a}} for a in credit],
+                "media": [{"tracks": [{"title": t, "recording": {"id": t, "title": t}, "artist-credit": [{"artist": {"id": a}}]}
+                                      for t, a in tracks]}]}
+    data = {"releases": [rel([me, other], [("Libertango", me), ("Appalachian Spring", other)]),
+                         rel([me], [("Oblivion", "quintet")])]}
+    loose = [t["title"] for t in parse(data, me, "artist")["tracks"]]
+    strict = [t["title"] for t in parse(data, me, "artist", own_tracks_on_shared=True)["tracks"]]
+    assert loose == ["Libertango", "Appalachian Spring", "Oblivion"]
+    assert strict == ["Libertango", "Oblivion"]

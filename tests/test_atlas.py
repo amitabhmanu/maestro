@@ -172,7 +172,7 @@ def test_tag_canon_film_and_non_film_songs():
                                             "lang": ["Hindi"]}]}, "bollywood")
     hw = atlas.RegisterIndex({"films": [{"id": 7, "title": "Dead Man Walking", "year": 1995}]}, "hollywood")
     home = atlas.home_of(a, {"country": "Pakistan", "genre": "Ghazal"})
-    assert home == {"place": "pak", "genres": ["ghazal"]}
+    assert home == {"place": "pak", "city": None, "qid": None, "genres": ["ghazal"]}
     snap = _canon()
     res = atlas.tag_canon(a, snap, "lollywood", {"bollywood": hindi, "hollywood": hw}, home)
     C, U = snap["containers"], {u["id"]: u for u in snap["units"]}
@@ -183,9 +183,11 @@ def test_tag_canon_film_and_non_film_songs():
     # a Pakistani film song: its language's genre; the Hindi film form 'Film ghazal' is not put on it
     assert g(1) == ["urdu-film-song"]
     assert g(2) == ["hindi-film-song", "filmi-qawwali", "theme-sad", "filmi-classical"]
-    assert U[2]["atlas"]["wave"] and U[1]["atlas"]["wave"] == []
-    # an album song: home country, the non-film ghazal, no wave
-    assert U[3]["atlas"] == {"film": False, "industry": None, "place": [{"id": "pak", "src": "maestro"}],
+    # a film song keeps its film's waves and joins the music waves its genre, place and year meet
+    w = lambda u: [x["id"] for x in U[u]["atlas"]["wave"]]
+    assert w(2) == ["bw-golden-age", "mw-sound-film", "mw-partition"] and w(1) == ["mw-sound-film", "mw-partition"]  # Pakistan stands in for Lahore and Karachi
+    # an album song: home country (no home city given), the non-film ghazal
+    assert U[3]["atlas"] == {"film": False, "industry": None, "place": [{"id": "pak", "src": "home country"}],
                              "genre": [{"id": "ghazal", "src": "category"}], "wave": []}
     assert g(4) == ["ghazal"] and U[4]["atlas"]["genre"][0]["src"] == "maestro"
     assert U[5]["atlas"]["place"] == [] and "atlas" not in U[6]  # unknown film; untiered song left alone
@@ -217,3 +219,96 @@ def test_shelves_group_members_by_place_and_genre():
     assert len(ohw["members"]) == 1 and ohw["members"][0]["register_film"] == 1
     assert ohw["members"][0]["place"] == ["bombay"] and ohw["members"][0]["wave"]
     assert out["by_place"]["south-asia"] == {"rare-and-revered": 1, "one-hit-wonders": 1}
+
+
+def test_check_music_waves(tmp_path):
+    _write(tmp_path, "places", "id\tname\tkind\tparent\twikidata\tlat\tlon\taliases\tvalid_from\tvalid_to\troles\tnotes",
+           ["world\tWorld\tworld\t\t\t\t\t\t\t\t\t", "jam\tJamaica\tcountry\tworld\t\t18\t-77\t\t\t\t\t",
+            "kingston\tKingston\tcity\tjam\t\t18\t-76.8\t\t\t\tmusic_centre\t"])
+    _write(tmp_path, "genres", "id\tname\tparent\tkind\twikidata\tmaps_from\tnotes",
+           ["music\tMusic\t\tmusic\t\t\t", "reggae\tReggae\tmusic\tmusic\t\tmusicbrainz:reggae\t",
+            "film\tFilm\t\tfilm\t\t\t", "film-musical\tMusical\tfilm\tfilm\t\t\t"])
+    _write(tmp_path, "waves", "id\tname\tindustry\tkind\tstart\tend\tdefinition\trule\tsources\twikidata\tnotes",
+           ["ok\tOK\tmusic\tmovement\t1959\t1990\tdef\tyear + style=reggae + place=kingston\thttps://e.org\t\t",
+            "bad\tBad\tmusic\tera\t1959\t1990\tdef\tyear + style=reggae,musical + place=lagos\thttps://e.org\t\t"])
+    p = atlas.check(atlas.load(tmp_path), tmp_path)
+    text = "\n".join(p)
+    assert not [x for x in p if x.startswith("wave ok")], text
+    for needle in ["rule style 'musical' is not a music genre", "rule place 'lagos' is not in places.tsv",
+                   "music waves are movements"]:
+        assert needle in text, needle
+
+
+def test_non_film_place_and_music_waves():
+    a = atlas.load(LEX)
+    home = atlas.home_of(a, {"country": "United States", "city": "nashville", "genre": "Country", "wikidata": "Q721943"})
+    assert home["city"] == "nashville" and home["qid"] == "Q721943"
+    session = {"title": "Session", "kind": ["session"], "year": 1946,
+               "place": ["RCA Victor Studio 1, 155 East 24th St., Manhattan, New York City"]}
+    t = atlas.tag_container(a, session, "hollywood")
+    assert t["film"] is False  # a recording session is never looked for among films
+    u = {"id": 1, "tier": "A", "year": 1946, "container": 1}
+    session["atlas"] = t
+    x = atlas.tag_unit(a, u, session, home)
+    assert x["place"] == [{"id": "new-york", "src": "recorded"}] and x["genre"][0]["id"] == "country"
+    # no recorded place: the home city; a film score by its kind
+    y = atlas.tag_unit(a, {"id": 2, "tier": "B", "year": 1930, "kind": ["film_score"]}, None, home)
+    assert y["place"] == [{"id": "nashville", "src": "home city"}] and y["genre"][0] == {"id": "film-score", "src": "kind"}
+    # music waves: style + place + year, and a curated wave only for a confirmed member
+    g = [{"id": "reggae", "src": "category"}]
+    assert [w["id"] for w in atlas.music_waves(a, 1975, g, [{"id": "kingston", "src": "recorded"}], None)] == ["mw-jamaica"]
+    assert atlas.music_waves(a, 1995, g, [], None) == []
+    a.wave_maestros = [{"wave": "mw-record-radio", "wikidata": "Q721943", "status": "proposed", "sources": ["x"]}]
+    assert atlas.music_waves(a, 1946, [], [], "Q721943") == []
+    a.wave_maestros[0]["status"] = "confirmed"
+    assert atlas.music_waves(a, 1946, [], [], "Q721943") == [{"id": "mw-record-radio", "by": "reviewed maestro list"}]
+    assert atlas.music_waves(a, 1951, [], [], "Q721943") == []
+
+
+def test_catalogue_maestro_waves_and_wave_shelves():
+    a = atlas.load(LEX)
+    marley = {"name": "Bob Marley", "wikidata": "Q409", "born": 1945, "died": 1981, "country": "Jamaica",
+              "city": "kingston", "genre": "Reggae", "atlas_genre": "reggae", "roles": ["singer"]}
+    assert atlas.home_of(a, marley)["genres"] == ["reggae"]
+    assert atlas.maestro_waves(a, marley) == ["mw-jamaica"]
+    beatles = {"name": "The Beatles", "wikidata": "Q1299", "born": 1960, "died": 1970, "group": True,
+               "country": "United Kingdom", "city": "liverpool", "genre": "British Invasion", "atlas_genre": "beat-music"}
+    assert atlas.maestro_waves(a, beatles) == ["mw-british-invasion"]
+    cat = {"collections": {}, "maestros": [{**marley, "waves": ["mw-jamaica"]}]}
+    sh = atlas.shelves(a, cat)
+    w = [s for s in sh["shelves"] if s["id"] == "wave-mw-jamaica"][0]
+    assert w["members"][0]["place"] == ["kingston"] and w["members"][0]["genre"] == ["reggae"]
+    assert sh["by_place"]["jam"]["wave-mw-jamaica"] == 1
+
+
+def test_album_canon_containers_and_first_release_year():
+    """An album canon's kind-less containers are albums, not films; a song with no year takes its container's,
+    else its first release within the maestro's life (a later reissue dates nothing)."""
+    a = atlas.load(LEX)
+    snap = {"maestro": {"container": "album", "died": 1997},
+            "containers": {"1": {"title": "Zombie", "year": 1976}},
+            "units": [{"id": 1, "tier": "A", "container": 1},
+                      {"id": 2, "tier": "A", "container": None, "release_year": [1975, 2001]},
+                      {"id": 3, "tier": "A", "container": None, "release_year": [2010]}]}
+    home = {"place": "nga", "city": "lagos", "qid": None, "genres": ["afrobeat"]}
+    atlas.tag_canon(a, snap, "bollywood", {}, home)
+    U = {u["id"]: u for u in snap["units"]}
+    assert snap["containers"]["1"]["atlas"]["film"] is False and U[1]["atlas"]["film"] is False
+    assert (U[1]["atlas"]["year"], U[1]["atlas"]["year_src"]) == (1976, "container")
+    assert (U[2]["atlas"]["year"], U[2]["atlas"]["year_src"]) == (1975, "first release")
+    assert "year" not in U[3]["atlas"] and U[3]["atlas"]["wave"] == []
+    assert atlas._unit_year(U[2], None) == 1975
+    assert [w["id"] for w in U[1]["atlas"]["wave"]] == ["mw-african-independence"]
+
+
+def test_great78_match_folds_titles_and_skips_shared():
+    from maestro import media
+
+    snap = {"units": [{"id": 1, "tier": "A", "title": "De l’autre côté de la rue"},
+                      {"id": 2, "tier": "A", "title": "Mon Dieu"}, {"id": 3, "tier": "B", "title": "Mon dieu"},
+                      {"id": 4, "tier": None, "title": "Padam"}]}
+    items = [{"identifier": "a", "title": "DE L'AUTRE COTE DE LA RUE", "date": "1947"},
+             {"identifier": "b", "title": "De l'autre cote de la rue", "date": "1944"},
+             {"identifier": "c", "title": "MON DIEU"}, {"identifier": "d", "title": "PADAM"}]
+    pairs = media.great78_match(snap, items)
+    assert [(u["id"], it["identifier"]) for u, it in pairs] == [(1, "b")]

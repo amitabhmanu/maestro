@@ -1,0 +1,65 @@
+# Drafted 19 Dec 2026 for W7 (Europe batch). Status draft until Amitabh approves at WG7.
+# Approved by Amitabh 19 Dec 2026 13:01 IST (WG7 Europe: "ok", no page marks): every open question takes its recommended default.
+# Dossier: maestros/abba/dossier.md. Home city for the atlas: places.tsv `stockholm`.
+version: 1
+status: approved
+identity:
+  name: "ABBA"
+  slug: abba
+  ids: {wikidata: "Q18233", musicbrainz: "d87e52c5-bb8d-4da8-b941-9f4928627dc8", discogs: "69866", viaf: "312765907", isni: "0000000109398682", bnf: "139014532"}
+  variants: ["ABBA", "Björn & Benny, Agnetha & Anni-Frid", "Björn Benny Agnetha & Frida", "Abba"]
+  namesakes: ["none found on Wikidata or MusicBrainz"]
+  active: [1972, 2026]
+  _why:
+    reason: "Wikidata Q18233 holds MusicBrainz d87e52c5, Discogs 69866, VIAF 312765907, ISNI 0000000109398682 and BnF 139014532; MusicBrainz links the same Wikidata and Discogs ids (checked 19 Dec 2026)."
+    confidence: 0.85
+    evidence: [https://www.wikidata.org/wiki/Q18233, https://musicbrainz.org/artist/d87e52c5-bb8d-4da8-b941-9f4928627dc8]
+roles:
+  primary: singer
+  in_scope: ["singer", "composer"]
+  out_of_scope: [actor]
+  _why: {reason: "The Swedish quartet (Agnetha Fältskog, Björn Ulvaeus, Benny Andersson, Anni-Frid Lyngstad): Eurovision 1974 with 'Waterloo', eight albums to 1981, and 'Voyage' (2021). A group, so its years run from 1972. Members' solo records and Andersson and Ulvaeus's musicals stay out.", confidence: 0.75}
+canon_model:
+  unit: song
+  version_levels: [work, recording, release]
+  container: album
+  container_has_full_listing: true
+  match_titles_across_containers: true
+  _why: {reason: "The same song was recorded again and reissued on many compilations, so the song (or work) is the unit and recordings and releases are versions; compilations are never containers of new songs.", confidence: 0.7}
+tiers:
+  A: {label: "Songs on the studio albums and singles (1972-1982, 2021)", target_missing: 0.05}
+  B: {label: "Live albums and songs first issued later (outtakes, 'From A to Z')", target_missing: 0.15}
+  C: {label: "Unissued recordings", target_missing: report_only}
+sources:
+  - {id: musicbrainz, kind: structured, lineage: musicbrainz, reliability: 0.8, access: api, api_rps: 1, distinct_ids: false, default_tier: A, live_tier: B, url: "https://musicbrainz.org/ws/2/", sweep: {url: "https://musicbrainz.org/ws/2/release?artist=d87e52c5-bb8d-4da8-b941-9f4928627dc8&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", purpose: spine}, _why: {reason: "Their own releases (release artist) only: the track-artist browse would add hundreds of compilations (19 Dec 2026)."}}
+  - {id: discogs, kind: structured, lineage: discogs, reliability: 0.75, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, sweep: {url: "https://api.discogs.com/artists/69866/releases?sort=year&per_page=100&page=1", extractor: discogs, purpose: spine}, _why: {reason: "Details only (catalogue numbers, first-issue years); needs DISCOGS_TOKEN (401 without one since Dec 2026)."}}
+  - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+verification:
+  method: credit
+taxonomies:
+  style: pop_form
+media_links:
+  lyrics_sites: []
+  sources: {}
+popularity_signals:
+  contemporary: []
+  enduring: [reissues, wikipedia_articles, lastfm, youtube]
+  penetration: [covers, samples, film_tv_use]
+  esteem: [critics_lists, hall_of_fame]
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  lyric_fields: []
+  audio: derived_features_only
+budget:
+  crawl_requests_per_round: 2000
+  per_domain_rps: 0.5
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "Track-artist browse left out (recommended): 708 releases of their own and 1,311 with their tracks, mostly compilations."
+  - "Home city for the atlas: `stockholm` (recommended); a record's session place wins where a source gives one."
+  - "Discogs needs DISCOGS_TOKEN (PC only); until then MusicBrainz alone, and the canon stays a draft."
+  - "Expert gem lists: none found in this pass; name trusted critics or give 10-15 calibration picks later."

@@ -36,7 +36,10 @@ def test_outliers_need_peers_of_one_industry():
     canons = {}
     for i in range(6):
         g = {"filmi-ghazal": {"1950s": 30}} if i == 0 else {"filmi-ghazal": {"1950s": 2}}
-        canons[f"c{i}"] = {"industry": "bollywood", "songs": {"1950s": 200}, "genre": g, "years": {}, "ragas": {}}
+        canons[f"c{i}"] = {"industry": "bollywood", "songs": {"1950s": 200}, "film": 200, "genre": g, "years": {}, "ragas": {}}
+    # an album canon filed under the same industry is nobody's peer and never an outlier
+    canons["album"] = {"industry": "bollywood", "songs": {"1950s": 200}, "film": 0,
+                       "genre": {"ghazal": {"1950s": 200}}, "years": {}, "ragas": {}}
     canons["fr"] = {"industry": None, "songs": {"1950s": 200}, "genre": {"film-score": {"1950s": 200}},
                     "years": {}, "ragas": {}}
     names = {k: k for k in canons}

@@ -131,6 +131,9 @@ class Fetcher:
     RETRIES = 3
 
     def _get(self, url: str) -> tuple[int, bytes]:
+        # a path or query with non-ASCII letters (Wikipedia's "Ela_é_Carioca") is sent percent-encoded;
+        # characters already encoded or reserved are left as they are
+        url = quote(url, safe=":/?&=%#+,;@!$'()*~[]")
         host = urlsplit(url).netloc
         creds = self.api_headers.get(host, {})
         params = {k[1:]: v for k, v in creds.items() if k.startswith("?")}
@@ -148,6 +151,11 @@ class Fetcher:
                     return exc.code, exc.read() if exc.fp else b""
                 after = (exc.headers or {}).get("Retry-After", "")
                 self._sleep(float(after) if after.isdigit() else 5.0 * 2 ** attempt)
+            except (urllib.error.URLError, ConnectionError, TimeoutError) as exc:
+                # a dropped connection (reset by peer, timeout) is tried again before the job fails
+                if attempt == self.RETRIES:
+                    raise
+                self._sleep(5.0 * 2 ** attempt)
         raise AssertionError("unreachable")
 
     def allowed(self, url: str) -> bool:

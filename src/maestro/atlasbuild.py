@@ -636,6 +636,41 @@ def _obs(template: str, key: str, text: str, view: str, evidence: dict[str, Any]
             "guard": guard, "status": "candidate"}
 
 
+def build_capitals(at: A.Atlas, cat: dict[str, Any], canon_by_qid: dict[str, str], canons: dict[str, dict[str, Any]]
+                   ) -> dict[str, Any]:
+    """Each music capital (places with the music_centre role): the picker's maestros whose home city it is (with
+    their canon when there is one), the music waves its maestros were active in or whose rule names the place (or
+    a place it lies in), and the canons whose songs it holds."""
+    P = at.places.rows
+    out: dict[str, Any] = {}
+    for pid, row in P.items():
+        if "music_centre" not in row.get("roles", []):
+            continue
+        anc = {pid, *at.places.ancestors(pid)}
+        maestros = [m for m in cat.get("maestros", []) if (m.get("city") == pid or
+                                                            at.places.index.get(A._key(m.get("city") or "")) == pid)]
+        waves: dict[str, dict[str, Any]] = {}
+        for w, wr in at.waves.items():
+            if wr["industry"] != A.MUSIC:
+                continue
+            named = any(name == "place" and anc & {v.strip() for v in value.split(",")}
+                        for alt in A.parse_rule(wr["rule"]) for name, value in alt)
+            if named:
+                waves[w] = {"rule": True, "maestros": 0}
+        for m in maestros:
+            for w in m.get("waves") or []:
+                waves.setdefault(w, {"rule": False, "maestros": 0})["maestros"] += 1
+        out[pid] = {
+            "maestros": [{"name": m["name"], "wikidata": m.get("wikidata"), "canon": canon_by_qid.get(m.get("wikidata")),
+                          "genre": m.get("atlas_genre") or m.get("genre"), "roles": m.get("roles") or []}
+                         for m in sorted(maestros, key=lambda m: m["name"])],
+            "waves": dict(sorted(waves.items(), key=lambda x: (at.waves[x[0]]["start"] or 0))),
+            "canons": sorted(s for s, c in canons.items() if (c.get("home") or {}).get("city") == pid),
+        }
+    return out
+
+
+
 def observations(at: A.Atlas, regs: dict[str, dict[str, Any]], canons: dict[str, dict[str, Any]],
                  lenses: dict[str, Any], names: dict[str, str]) -> list[dict[str, Any]]:
     """Every observation the templates produce, each only where its guardrails hold."""
@@ -719,12 +754,14 @@ def observations(at: A.Atlas, regs: dict[str, dict[str, Any]], canons: dict[str,
                             f"(the {names[b]} register lists songs mainly for musicals and films with original songs).",
                             "#atlas/waves", {"by_decade": {d: [round(sa, 3), round(sb, 3)] for d, sa, sb in rows}},
                             {"min_films": MIN_FILMS}))
-    # canons: firsts and lasts per music genre, outliers against peers of the same industry
+    # canons: firsts and lasts per music genre, outliers against film canons of the same industry
     music = {g for g, row in G.items() if row["kind"] in ("music", "theme")}
     by_ind: dict[str, list[str]] = {}
     for slug, c in canons.items():
         total = sum(c["songs"].values())
-        if total >= MIN_SONGS and c["industry"]:
+        # only film canons are peers: an album canon filed under its country's industry (Muddy Waters under
+        # American cinema) is no film canon's peer (WG7 North America, Amitabh 19 Dec 2026)
+        if total >= MIN_SONGS and c["industry"] and c.get("film"):
             by_ind.setdefault(c["industry"], []).append(slug)
         found = []
         for g, (lo, hi) in c["years"].items():
@@ -756,6 +793,59 @@ def observations(at: A.Atlas, regs: dict[str, dict[str, Any]], canons: dict[str,
                                     {"canon": s, "genre": g, "songs": n, "share": round(shares[s], 3),
                                      "peer_mean": round(mean, 3)}, {"min_songs": MIN_GENRE_SONGS, "peers": len(peers)}))
         # rise and fade inside a canon: a wave or genre is trivially tied to years, so only music genres
+    # music waves: a wave holding a large share of a canon's dated songs; the canons a wave gathers; the canons
+    # a music capital is home to; the picker's maestros active in a wave (its shelf)
+    W = at.waves
+    mwaves = {w for w, row in W.items() if row["industry"] == A.MUSIC}
+
+    def wname(i):
+        return (W.get(i) or {}).get("name", i)
+
+    def wspan(i):
+        row = W.get(i) or {}
+        return f"{row.get('start')} to {row.get('end') or 'now'}"
+
+    in_wave: dict[str, list[tuple[int, str]]] = {}
+    for slug, c in canons.items():
+        dated = sum(n for d, n in (c.get("songs") or {}).items() if d != "undated")
+        for w, decs in (c.get("wave") or {}).items():
+            if w not in mwaves:
+                continue
+            n = sum(decs.values())
+            in_wave.setdefault(w, []).append((n, slug))
+            if dated >= MIN_SONGS and n >= MIN_GENRE_SONGS and n / dated >= MIN_SHARE:
+                obs.append(_obs("wave_share", f"{slug}|{w}",
+                                f"{n:,} of {names[slug]}'s {dated:,} dated songs ({_pct(n / dated)}) belong to "
+                                f"{wname(w)} ({wspan(w)}).", f"#atlas/wave/{w}",
+                                {"canon": slug, "wave": w, "songs": n, "dated": dated},
+                                {"min_songs": MIN_SONGS, "min_share": MIN_SHARE}))
+    for w, rows in in_wave.items():
+        rows = sorted((r for r in rows if r[0] >= MIN_COUNT), reverse=True)
+        if len(rows) >= 2 and rows[0][0] >= MIN_GENRE_SONGS:
+            obs.append(_obs("wave_canons", w,
+                            f"{len(rows)} canons in the atlas have songs in {wname(w)}; {names[rows[0][1]]} holds "
+                            f"the most ({rows[0][0]:,}), then {names[rows[1][1]]} ({rows[1][0]:,}).",
+                            f"#atlas/wave/{w}", {"wave": w, "canons": {s: n for n, s in rows}},
+                            {"min_count": MIN_COUNT, "min_songs": MIN_GENRE_SONGS}))
+    homes: dict[str, list[str]] = {}
+    for slug, c in canons.items():
+        city = (c.get("home") or {}).get("city")
+        if city and "music_centre" in (P.get(city) or {}).get("roles", []):
+            homes.setdefault(city, []).append(slug)
+    for city, slugs in homes.items():
+        if len(slugs) >= 2:
+            obs.append(_obs("capital_canons", city,
+                            f"{pname(city)} is the home city of {len(slugs)} canons in the atlas: "
+                            f"{', '.join(names[s] for s in sorted(slugs, key=lambda s: names[s]))}.",
+                            f"#atlas/place/{city}", {"place": city, "canons": sorted(slugs)}, {"min_canons": 2}))
+    for sh in (lenses.get("shelves") or {}).get("shelves", []):
+        w = sh["id"][5:] if sh["id"].startswith("wave-") else None
+        n = len(sh.get("members") or [])
+        if w in mwaves and n >= MIN_COUNT * 2:
+            obs.append(_obs("wave_shelf", w,
+                            f"{n} maestros on the picker were working during {wname(w)} ({wspan(w)}) in its genres "
+                            f"and places.", f"#atlas/wave/{w}", {"wave": w, "maestros": n},
+                            {"min_maestros": MIN_COUNT * 2}))
     # ragas by decade: the raga a canon used most in a decade
     for slug, c in canons.items():
         per: dict[str, dict[str, int]] = {}
@@ -797,7 +887,7 @@ def observations(at: A.Atlas, regs: dict[str, dict[str, Any]], canons: dict[str,
         if n >= MIN_SONGS and play:
             obs.append(_obs("coverage", f"{slug}|play",
                             f"{_pct(play / n)} of {names[slug]}'s {n:,} songs can be played on the site "
-                            f"({cov.get('recording', 0):,} public domain recordings, {cov.get('video', 0):,} official uploads).",
+                            f"({cov.get('recording', 0):,} archive.org recordings, {cov.get('video', 0):,} official uploads).",
                             f"#{slug}/coverage", {"canon": slug, **cov}, {"min_songs": MIN_SONGS}))
     # one-hit wonders by decade of the hit; copied tunes by composer
     ohw = [m for s in (lenses.get("shelves") or {}).get("shelves", []) if s["id"] == "one-hit-wonders" for m in s["members"]]
@@ -1004,6 +1094,7 @@ def build(web: Path, atlas_dir: Path = A.DEFAULT_DIR, catalogue: Path | None = N
                            for i, r in at.industries.items()},
         },
         "entries": entries,
+        "capitals": build_capitals(at, cat, canon_by_qid, canon_aggs),
         "registers": {slug: {"name": names[slug], "industry": r["industry"], "films": r["films"], "songs": r["songs"],
                              "with_songs": r["with_songs"], "images": r["images"], "watch": r["watch"]}
                       for slug, r in reg_aggs.items()},

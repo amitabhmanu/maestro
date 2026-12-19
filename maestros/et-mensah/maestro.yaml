@@ -1,0 +1,78 @@
+# Drafted 18 Dec 2026 for W7 (Africa batch).
+# Approved by Amitabh 18 Dec 2026 20:25 IST (WG7 Africa: "ok", no page marks): every open question takes its recommended default.
+# Dossier: maestros/et-mensah/dossier.md. Home city for the atlas: places.tsv `accra`.
+version: 1
+status: approved
+identity:
+  name: "E. T. Mensah"
+  slug: et-mensah
+  ids: {wikidata: "Q1811495", musicbrainz: "23c8fdc8-e593-48df-87f4-df448a85ba43", discogs: "569594", viaf: "39245246", isni: "0000000078494291", bnf: "15565841z", musicbrainz_bands: ["e81c7ff1-0875-442f-bca5-17e61cf63117"]}
+  variants: ["E. T. Mensah", "E.T. Mensah", "ET Mensah", "E.T. Mensa", "Emmanuel Tettey Mensah", "King of Highlife", "E. T. Mensah & His Tempos Band", "E. T. Mensah & His Tempo's Band", "The Tempos", "Tempos Band"]
+  namesakes: ["Other Mensahs on MusicBrainz and Wikidata (a common Ghanaian surname): ruled out by the Accra area and the Tempos credits"]
+  active: [1948, 1990]
+  died: 1996
+  reissues_after: 1991
+  _why:
+    reason: "Wikidata Q1811495 holds MusicBrainz 23c8fdc8, Discogs 569594, VIAF 39245246, ISNI 0000000078494291 and BnF 15565841z; MusicBrainz links the same Wikidata and Discogs ids (checked 18 Dec 2026)."
+    confidence: 0.85
+    evidence: [https://www.wikidata.org/wiki/Q1811495, https://musicbrainz.org/artist/23c8fdc8-e593-48df-87f4-df448a85ba43]
+roles:
+  primary: singer
+  in_scope: ["singer", "instrumentalist", "composer"]
+  out_of_scope: [actor]
+  _why: {reason: "Trumpeter, saxophonist, singer and leader of the Tempos (from 1948), the band that made dance-band highlife; most Tempos sides credit 'E. T. Mensah & His Tempos Band'. Singer is primary because records name the band by him; his instrumentals count too.", confidence: 0.75}
+canon_model:
+  unit: song
+  version_levels: [work, recording, release]
+  container: album
+  container_has_full_listing: true
+  match_titles_across_containers: true
+  _why: {reason: "The same song was recorded again and reissued on many compilations, so the song (or work) is the unit and recordings and releases are versions; compilations are never containers of new songs.", confidence: 0.7}
+tiers:
+  A: {label: "Songs on records issued in his career (Decca West Africa 78s from 1952, later singles and LPs, the RetroAfric albums 1986-1991)", target_missing: 0.05}
+  B: {label: "Songs first issued after 1991, and his credited tracks on others' records", target_missing: 0.15}
+  C: {label: "Unissued and broadcast recordings", target_missing: report_only}
+registers:
+  - name: "Discography of American Historical Recordings (DAHR), name 116507"
+    tiers: [A]
+    access: unavailable
+    role: partial
+    url: https://adp.library.ucsb.edu/names/116507
+    _why: {reason: "Decca West Africa matrices; the site refuses cloud machines, so a saved page is needed (maestro-import --extractor dahr).", confidence: 0.6}
+sources:
+  - {id: musicbrainz, kind: structured, lineage: musicbrainz, reliability: 0.8, access: api, api_rps: 1, distinct_ids: false, default_tier: A, live_tier: B, url: "https://musicbrainz.org/ws/2/", sweep: {url: "https://musicbrainz.org/ws/2/release?artist=23c8fdc8-e593-48df-87f4-df448a85ba43&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", purpose: spine}, _why: {reason: "His own releases (release artist); compilations of others come in from the track-artist browse as Tier B."}}
+  - {id: musicbrainz_tracks, kind: structured, lineage: musicbrainz, reliability: 0.75, access: api, api_rps: 1, distinct_ids: false, default_tier: B, live_tier: B, url: "https://musicbrainz.org/ws/2/", extractor: musicbrainz, sweep: {url: "https://musicbrainz.org/ws/2/release?track_artist=23c8fdc8-e593-48df-87f4-df448a85ba43&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", extractor: musicbrainz, purpose: spine}}
+  - {id: musicbrainz_band1, kind: structured, lineage: musicbrainz, reliability: 0.8, access: api, api_rps: 1, distinct_ids: false, default_tier: A, live_tier: B, url: "https://musicbrainz.org/ws/2/", extractor: musicbrainz, sweep: {url: "https://musicbrainz.org/ws/2/release?artist=e81c7ff1-0875-442f-bca5-17e61cf63117&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", extractor: musicbrainz, purpose: spine}, _why: {reason: "Records of the band he led (identity.ids.musicbrainz_bands)."}}
+  - {id: discogs, kind: structured, lineage: discogs, reliability: 0.75, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, sweep: {url: "https://api.discogs.com/artists/569594/releases?sort=year&per_page=100&page=1", extractor: discogs, purpose: spine}, _why: {reason: "Details only (catalogue numbers, first-issue years); needs DISCOGS_TOKEN (401 without one since Dec 2026)."}}
+  - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
+  - {id: dahr, kind: structured, lineage: dahr, reliability: 0.95, access: unavailable, default_tier: A, url: "https://adp.library.ucsb.edu/names/116507"}
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+verification:
+  method: credit
+taxonomies:
+  style: highlife_form
+media_links:
+  lyrics_sites: []
+  sources: {}
+popularity_signals:
+  contemporary: []
+  enduring: [reissues, wikipedia_articles, lastfm, youtube]
+  penetration: [covers, samples, film_tv_use]
+  esteem: [critics_lists, hall_of_fame]
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  lyric_fields: []
+  audio: derived_features_only
+budget:
+  crawl_requests_per_round: 2000
+  per_domain_rps: 0.5
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "Sources are thin: MusicBrainz holds about 30 recordings (two albums plus compilations); the Decca 78s are in no online list. Recommended: publish the thin draft and ask you to save his DAHR page (names/116507) for the 78s."
+  - "The Tempos' own MusicBrainz id (e81c7ff1) counts as his (pack field identity.ids.musicbrainz_bands, recommended)."
+  - "Home city for the atlas: `accra` (recommended); a record's session place wins where a source gives one."
+  - "Discogs needs DISCOGS_TOKEN (PC only); until then MusicBrainz alone, and the canon stays a draft."
+  - "Expert gem lists: none found in this pass; name trusted critics or give 10-15 calibration picks later."

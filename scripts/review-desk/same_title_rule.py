@@ -1,4 +1,5 @@
-"""Same-title rule for ghazal and qawwali canons (Mehdi Hassan, Ghulam Ali, Nusrat, Rahat, Yesudas; 10 Dec 2026).
+"""Same-title rule for ghazal and qawwali canons (Mehdi Hassan, Ghulam Ali, Nusrat, Rahat, Yesudas; 10 Dec 2026),
+also used for the W4 world pilots (Umm Kulthum, Piaf, Jobim, Celia Cruz, Fela Kuti, Hibari Misora; 18 Dec 2026).
 
 A ghazal or qawwali sung on many albums and in many concerts is one song with several recordings (the
 packs' default, told to Amitabh on 10 Dec 2026), and his song-merge rule (20 Nov 2026) keeps versions
@@ -26,20 +27,28 @@ RULE = ("Same-title rule (10 Dec 2026): one ghazal or qawwali on many releases i
         "version (remix, mix, live, part) stay their own song, per Amitabh's song-merge rule of 20 Nov 2026")
 
 
+# A take is the same piece ("Ko-Ko (take 2)", "Now's the Time (master take)", "alt. take"): such notes
+# never keep recordings apart (Charlie Parker, WG7 North America, 19 Dec 2026).
+TAKE = re.compile(r"^(?:(?:master|alternate|alt\.?|original|issued|unissued|complete|incomplete|rejected)\s+)*"
+                  r"(?:take|tk\.?|breakdown|false start)s?\b[\s\d,/&a-z.-]*$|^(?:master|alternate|alt\.?)$", re.IGNORECASE)
+
+
 def note(label, maestro_words):
-    """What a title adds in brackets, folded, without the maestro's own name."""
-    notes = [" ".join(w for w in fold(n).split() if w not in maestro_words) for n in re.findall(r"\(([^)]*)\)", label or "")]
+    """What a title adds in brackets, folded, without the maestro's own name (take notes left out)."""
+    notes = [" ".join(w for w in fold(n).split() if w not in maestro_words)
+             for n in re.findall(r"\(([^)]*)\)", label or "") if not TAKE.match(n.strip())]
     return " | ".join(n for n in notes if n)
 
 
 def films(conn, ids):
-    """Per unit, its film containers (album containers do not count)."""
+    """Per unit, its film containers (album and single containers do not count)."""
     out = defaultdict(set)
     for r in conn.execute(
             """SELECT p.entity_id, p.ref_entity_id FROM claim p JOIN entity c ON c.id = p.ref_entity_id
                WHERE p.field = 'part_of' AND p.status = 'active' AND p.entity_id = ANY(%s)
-                 AND NOT EXISTS (SELECT 1 FROM claim k WHERE k.entity_id = c.id AND k.field = 'container_kind'
-                                 AND k.status = 'active' AND k.value = '"album"')""", (ids,)).fetchall():
+                 AND NOT EXISTS (SELECT 1 FROM claim k WHERE k.entity_id = c.id
+                                 AND k.field IN ('container_kind', 'kind') AND k.status = 'active'
+                                 AND k.value #>> '{}' IN ('album', 'single'))""", (ids,)).fetchall():
         out[r["entity_id"]].add(r["ref_entity_id"])
     return out
 
@@ -55,7 +64,7 @@ def main(export, dsn, answers_path, skipped_path):
     maestro_words |= set(fold(pack_name.replace("-", " ")).split())
     answers, skipped = [], defaultdict(list)
     for q in e["questions"]:
-        if q["kind"] != "unit_same_title" or any(m.get("type") != "song" for m in q["members"]):
+        if q["kind"] != "unit_same_title" or any(m.get("type") not in ("song", "work") for m in q["members"]):
             skipped["not a same-title song question"].append(q["id"])
             continue
         ids = [m["id"] for m in q["members"]]

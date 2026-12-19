@@ -42,6 +42,7 @@
           "properties": {
             "wikidata": {"type": ["string", "null"], "pattern": "^Q[0-9]+$"},
             "musicbrainz": {"type": ["string", "null"]},
+            "musicbrainz_bands": {"type": "array", "items": {"type": "string"}, "description": "MusicBrainz ids of bands the maestro led whose records are the maestro's (release-artist browses of these count every track)."},
             "viaf": {"type": ["string", "null"]},
             "isni": {"type": ["string", "null"]},
             "bnf": {"type": ["string", "null"]},

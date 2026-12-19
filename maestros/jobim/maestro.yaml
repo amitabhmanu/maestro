@@ -1,0 +1,141 @@
+# DRAFT pack (profiled 17 Dec 2026): Antônio Carlos (Tom) Jobim, Rio de Janeiro, bossa nova composer.
+# Approved by Amitabh 18 Dec 2026 15:51 IST (WG4: "go with recos"): every open question takes its recommended default.
+# Status draft until Amitabh approves. Home city: atlas place `rio` (Q8678), set as `city` on his
+# catalogue entry (src/maestro/explorer/catalogue.json). Modelled on jean-wiener and johnny-mercer (work canons).
+version: 1
+status: approved
+identity:
+  name: Antônio Carlos Jobim
+  slug: jobim
+  ids: {wikidata: Q200131, musicbrainz: 7a8dbe84-f4c0-4457-bfa3-edced1f8cde0, viaf: "51875584", isni: "0000000122798998", bnf: 13895655z, discogs: "27991"}
+  variants: [Tom Jobim, Antonio Carlos Jobim, Antônio Carlos Brasileiro de Almeida Jobim, Antonio Carlos Brasileiro de Almeida Jobim, A. C. Jobim, AC Jobim, Antonio Jobim, Jobim]
+  namesakes:
+    - "Paulo Jobim (son; guitarist, arranger, co-writer on some late works, 4 MusicBrainz co-credits): different person, credited separately"
+    - "Daniel Jobim (grandson, pianist and singer): different person"
+  active: [1953, 1994]
+  died: 1994
+  reissues_after: 1995  # Antonio Brasileiro (recorded 1994, issued Dec 1994/1995) is his last album of new work
+  _why:
+    reason: >-
+      maestro-identify returns a single candidate, Q200131 (born Tijuca, Rio, 25 Jan 1927; died New York 8 Dec 1994),
+      with MusicBrainz 7a8dbe84, VIAF 51875584, ISNI 0000000122798998, BnF 13895655z; Wikidata P1953 gives Discogs 27991.
+      Active from April 1953, when Mauricy Moura recorded his first composition, "Incerteza" (lyrics Newton Mendonça);
+      before that he played piano in bars and arranged for Continental. Inédito (1995) was recorded in 1987 and
+      Minha Alma Canta (1997) is posthumous: their dates are reissue dates.
+    confidence: 0.9
+    evidence: [https://www.wikidata.org/wiki/Q200131, https://musicbrainz.org/artist/7a8dbe84-f4c0-4457-bfa3-edced1f8cde0, https://en.wikipedia.org/wiki/Ant%C3%B4nio_Carlos_Jobim, "https://en.wikipedia.org/wiki/In%C3%A9dito_(Ant%C3%B4nio_Carlos_Jobim_album)"]
+roles:
+  primary: composer
+  in_scope: [composer, lyricist]
+  out_of_scope: [singer, instrumentalist, arranger, conductor, producer]
+  _why:
+    reason: >-
+      A composer canon: the unit is the composition, and every recording of it (his own as singer or pianist,
+      Getz/Gilberto, Sinatra, Elis Regina) is a version. MusicBrainz credits him on 304 works: composer only 144,
+      composer and lyricist 34, writer 49 (with or without composer), lyricist only 6; 64 carry no writing credit
+      (mostly songs by others he recorded or arranged: Ary Barroso, Dorival Caymmi, Gershwin, Berlin) and must not
+      become units. He wrote his own words for some songs (Águas de Março in Portuguese and English) and English
+      lyrics to his own melodies, so lyricist is in scope. His work as an arranger at Continental (1952-56) and
+      his recordings of other writers' songs are out of scope (open question 1).
+    confidence: 0.8
+    evidence: ["https://musicbrainz.org/ws/2/work?artist=7a8dbe84-f4c0-4457-bfa3-edced1f8cde0&limit=100&offset=0&fmt=json&inc=artist-rels", https://en.wikipedia.org/wiki/Ant%C3%B4nio_Carlos_Jobim]
+canon_model:
+  unit: work
+  version_levels: [work, recording, release]
+  container: none
+  container_has_full_listing: false
+  match_titles_across_containers: true  # Portuguese titles and their English versions ("Insensatez" / "How Insensitive") are one work
+  kind_tiers: {film_score: B, stage_score: B, unpublished: C, posthumous_completion: C}
+  _why:
+    reason: >-
+      Songs are the unit: "Garota de Ipanema" alone was re-recorded about 240 times (ECAD). Most of his songs
+      were first issued on other singers' records, so no album or film is a natural container; the few extended
+      works (Orfeu da Conceição, Sinfonia do Rio de Janeiro, Brasília - Sinfonia da Alvorada) and film scores are
+      themselves units of tier B. English, French, Swedish, Finnish, Hebrew and other lyric versions are versions
+      of the same work, never new works.
+    confidence: 0.75
+    evidence: ["https://www4.ecad.org.br/?p=8785", https://en.wikipedia.org/wiki/Ant%C3%B4nio_Carlos_Jobim_discography]
+tiers:
+  A: {label: "Songs and instrumental pieces (with or without words, any co-writer), issued in his lifetime", target_missing: 0.05}
+  B: {label: "Extended works and scores: stage (Orfeu da Conceição), symphonic suites (Sinfonia do Rio de Janeiro, Brasília), film and television scores", target_missing: 0.1}
+  C: {label: "Unpublished, fragmentary and posthumously issued or completed works (e.g. the 12 inéditas of 1952-59 found in his archive)", target_missing: report_only}
+registers:
+  - name: Instituto Antonio Carlos Jobim, Antonio Carlos Jobim archive (jobim.org, DSpace)
+    tiers: [A, B, C]
+    access: unavailable
+    role: independent_check
+    url: https://www.jobim.org/jobim
+    _why:
+      reason: >-
+        The family's institute holds 1,207 score items (734 manuscripts, 355 scores, 117 other sheet music),
+        127 home recordings and 3,569 phonogram records, browsable by title, date and author. It is a holdings
+        archive, not a works catalogue, but it is the closest thing to one. The cloud proxy refuses jobim.org and
+        robots.txt could not be read: check it on the PC before any crawl, and ask the institute before going live.
+      confidence: 0.6
+      evidence: [https://www.jobim.org/jobim]
+sources:
+  # MusicBrainz works: 304, of which ~240 credit him as composer, writer or lyricist. musicbrainz_works skips
+  # arrangements and keeps co-writers; translations hang off the original by work-rels. A work only it knows is A.
+  - {id: musicbrainz, kind: structured, lineage: musicbrainz, reliability: 0.75, access: api, api_rps: 1, distinct_ids: false, default_tier: A, url: "https://musicbrainz.org/ws/2/", sweep: {url: "https://musicbrainz.org/ws/2/work?artist=7a8dbe84-f4c0-4457-bfa3-edced1f8cde0&limit=100&offset=0&fmt=json&inc=artist-rels+work-rels", extractor: musicbrainz_works, purpose: spine}}
+  # Wikidata: 52 works name him as composer (P86) or lyricist (P676): ~37 songs and translated songs, 8 films,
+  # 1 TV series, Orfeu da Conceição. The core wikidata_films extractor would make every P86 work a film_score,
+  # songs included, so it is not swept until it filters to audiovisual works (open question 4).
+  - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
+  # Wikipedia: the discography's "Songs" list (~60 songs, lyrics by Vinicius de Moraes unless noted) and the
+  # category of his song articles (core wikipedia_song_articles, ~30 articles). Same lineage as Wikidata.
+  - {id: wikipedia, kind: semi, lineage: wiki, reliability: 0.6, access: crawlable, default_tier: A, url: "https://en.wikipedia.org/wiki/Ant%C3%B4nio_Carlos_Jobim_discography", sweep: {url: "https://en.wikipedia.org/wiki/Category:Songs_with_music_by_Ant%C3%B4nio_Carlos_Jobim", extractor: wikipedia_song_articles, purpose: spine}}
+  - {id: wikipedia_pt, kind: semi, lineage: wiki, reliability: 0.6, access: crawlable, default_tier: A, url: "https://pt.wikipedia.org/wiki/Categoria:Can%C3%A7%C3%B5es_de_Tom_Jobim"}
+  - {id: discogs, kind: structured, lineage: discogs, reliability: 0.75, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, _why: {reason: "Not swept: Discogs credits a composer at release level, so thousands of other artists' releases would over-attribute works (Jean Wiener's test). Details only, once works exist."}}
+  # Jobim archive (see registers): browse-by-title lists; access to be checked on the PC.
+  - {id: jobim_org, kind: semi, lineage: jobim_institute, reliability: 0.9, access: unavailable, default_tier: A, url: "https://www.jobim.org/jobim"}
+  # Dicionário Cravo Albin da MPB: careful secondary work with each artist's list of works; cloud proxy refuses it.
+  - {id: cravo_albin, kind: semi, lineage: cravo_albin, reliability: 0.8, access: unavailable, default_tier: A, url: "https://dicionariompb.com.br"}
+  # SecondHandSongs: the widest cover database (originals and versions); reference only, as for Johnny Mercer.
+  - {id: secondhandsongs, kind: structured, lineage: secondhandsongs, reliability: 0.85, access: unavailable, publishable: false, url: "https://secondhandsongs.com"}
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+collaborators:
+  # MusicBrainz co-writer counts over his 304 works: Vinicius 97, Chico Buarque 20, Newton Mendonça 17, Gene Lees 11,
+  # Luiz Bonfá 10, Aloysio de Oliveira 9, Ray Gilbert 7, Dolores Duran 5, Norman Gimbel 5.
+  lyricists: [Vinicius de Moraes, Newton Mendonça, Chico Buarque, Aloysio de Oliveira, Ray Gilbert, Gene Lees, Norman Gimbel, Dolores Duran, Billy Blanco, Ronaldo Bastos]
+  co_composers: [Luiz Bonfá, Paulo Jobim]
+  arrangers: [Claus Ogerman, Eumir Deodato, Nelson Riddle]
+  performers: [João Gilberto, Stan Getz, Astrud Gilberto, Frank Sinatra, Elis Regina, Elizeth Cardoso, Sylvia Telles, Miúcha]
+verification:
+  method: credit
+checksums:
+  - {scope: "songs in his archive (more than; estimate)", total: 400, filter: {tiers: [A, C]}, source: "https://diariodorio.com/cultura/2026/11/20/pesquisador-encontra-12-musicas-ineditas-de-tom-jobim-guardadas-desde-1950-e-ja-tem-data-para-apresenta-las.html"}
+  - {scope: "unpublished songs of 1952-1959 found in the Jobim archive by Gabriel Gonzaga (book due Jan 2027)", total: 12, filter: {tiers: [C]}, source: "https://diariodorio.com/cultura/2026/11/20/pesquisador-encontra-12-musicas-ineditas-de-tom-jobim-guardadas-desde-1950-e-ja-tem-data-para-apresenta-las.html"}
+taxonomies:
+  style: brazilian_popular_song_form  # bossa nova, samba, samba-canção, choro, valsa, modinha, toada; from source labels
+media_links:
+  lyrics_sites: [letras.mus.br]
+popularity_signals:
+  # Built: wikipedia_articles (core wikidata_articles), reissues, lastfm, youtube.
+  # To build: grammy (Record of the Year 1965 "The Girl from Ipanema"; Grammy Hall of Fame), ecad_most_played
+  # (ECAD ranking 2004-2014), jazzstandards_rank, covers (SecondHandSongs counts: reference only).
+  contemporary: [grammy, charts]
+  enduring: [wikipedia_articles, reissues, lastfm, youtube, ecad_most_played, jazzstandards_rank]
+  penetration: [covers, film_tv_use]
+  esteem: [grammy_hall_of_fame, expert_posts]
+  lists: expert_lists.tsv
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  audio: derived_features_only
+  _why:
+    reason: "Brazilian song titles are mostly not their opening words, so no field is listed in lyric_fields; first lines stay the only lyric text kept."
+    confidence: 0.7
+budget:
+  crawl_requests_per_round: 3000
+  per_domain_rps: 0.5
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "1. His own recordings of other writers' songs (Ary Barroso, Caymmi, Gershwin) and his arranging work at Continental (1952-56): out of the canon, or a performer tier D as for Mercer and Wiener? Recommended: out (few such recordings; the 64 uncredited MusicBrainz works are left out)."
+  - "2. English, French and other lyric versions (\"The Girl from Ipanema\", \"Les eaux de mars\"): one work with the original, never new units. Recommended: yes; the English-lyric writers (Gimbel, Lees, Gilbert) are credited as lyricists on the work."
+  - "3. Posthumous works: the 12 inéditas (1952-59) published in Jan 2027 and any other archive finds go to tier C, dated by composition, not publication. Recommended: yes."
+  - "4. Film scores: core wikidata_films takes every P86 work as a film score, which for Jobim includes ~37 songs. Recommended: extend it to keep only audiovisual works (P31 film, TV series) before sweeping; until then add his ~8 scores (Orfeu Negro 1959, Porto das Caixas 1962, A Casa Assassinada 1971, The Adventurers 1970, Sagarana 1973, Gabriela 1983) by hand from Wikidata."
+  - "5. Registers: jobim.org and dicionariompb.com.br are refused by the cloud proxy. Recommended: check both robots.txt from the PC; if crawling is barred, save the archive's browse-by-title pages and Cravo Albin's work list into /mnt/project-files/maestro/manual-imports/jobim/ (a small new extractor). Ask the Instituto before publishing anything from it."
+  - "6. A print register: Jobim Music / Lumiar songbooks (Almir Chediak's Songbook Tom Jobim, 3 vols) and the Cancioneiro Jobim are unconfirmed as complete works lists. Recommended: treat as checksums only if the user owns one."
+  - "7. Expert gem lists: none found (only best-of lists). Recommended: rely on the user's gem tags; ask for trusted Brazilian critics (e.g. Ruy Castro, Sérgio Cabral's biography)."

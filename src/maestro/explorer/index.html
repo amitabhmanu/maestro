@@ -2,7 +2,7 @@
 <title>Canon Explorer</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Amiri:wght@400;700&display=swap">
 <style>
 /* Layout: a record shop for one maestro at a time. The front room is the crate of maestros (vinyl labels);
    inside, each maestro gets a stage: the career drawn as a waveform, then the catalogue register
@@ -176,6 +176,24 @@ main { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: m
 .detail .sib.me { font-weight: 600; }
 .src { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; font-size: 13px; }
 .media { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+/* subtitles: a song's singable translation (maestro-translate), shown like film subtitles */
+.subs { margin-top: 14px; border-radius: 12px; overflow: hidden; background: var(--stage); color: var(--stage-ink); }
+.subs .scr { min-height: 150px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 5px; padding: 26px 14px 16px; text-align: center; position: relative; }
+.subs .scr .pos { position: absolute; top: 8px; left: 12px; font: 500 11px var(--f-mono); color: var(--stage-2); }
+.subs .scr .tm { position: absolute; top: 8px; right: 12px; font: 500 11px var(--f-mono); color: var(--stage-2); }
+.subs .o { font-size: 19px; line-height: 1.35; }
+.subs .o:lang(ar) { font-family: "Amiri", "Noto Naskh Arabic", serif; font-size: 23px; }
+.subs .tr { font-size: 12.5px; font-style: italic; color: var(--stage-2); }
+.subs .en { font-size: 18px; line-height: 1.35; color: #fff1bf; }
+.subs .bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 10px; border-top: 1px solid #3b3557; }
+.subs .bar select, .subs .bar button { border: 1px solid #3b3557; background: transparent; color: var(--stage-ink); border-radius: 999px; padding: 6px 12px; font: 13px var(--f-body); min-height: 34px; }
+.subs .bar select option { color: #111; }
+.subs .bar .tap { background: var(--brass); color: #1b1730; border-color: var(--brass); }
+.subs details { padding: 4px 12px 12px; font-size: 13.5px; border-top: 1px solid #3b3557; }
+.subs details summary { cursor: pointer; color: var(--stage-2); padding: 6px 0; }
+.subs details p { margin: 6px 0; }
+.subs textarea { width: 100%; min-height: 110px; font: 12px var(--f-mono); background: #0e0c18; color: var(--stage-ink); border: 1px solid #3b3557; border-radius: 8px; }
+.subs .pd { display: inline-block; font: 600 11px var(--f-body); background: var(--brass); color: #1b1730; border-radius: 6px; padding: 1px 6px; }
 .mlink { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; line-height: 1.3; padding: 4px 11px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); text-decoration: none; background: var(--panel); }
 .mlink:hover, .mlink:focus-visible { border-color: currentColor; }
 .mlink .k { font-size: 11px; color: var(--muted); }
@@ -1273,6 +1291,7 @@ function detailHtml(u, d) {
     ${u.alt_titles ? `<div class="muted" style="margin-top:6px;font-size:13px">Also listed as: ${esc(u.alt_titles.join(" · "))}</div>` : ""}
     ${playerHtml(u, d)}
     ${mediaHtml(u, d)}
+    ${subsHtml(u, d)}
     ${tagBox(u, d)}
     <dl>${dl.join("")}</dl>
     ${popDetail(u, d)}
@@ -2034,8 +2053,8 @@ function alertBox(msg) { document.getElementById("main").insertAdjacentHTML("aft
 // ---------------------------------------------------------------- maestros: the catalogue and the crate
 // catalogue.json lists the maestros the explorer offers (names, years and ids from Wikidata). A maestro whose
 // canon snapshot is in canon/index.json opens; the rest are shown as in progress or coming soon.
-const REGION_ORDER = ["South Asia", "Middle East & Africa", "The Americas", "Europe", "East Asia"];
-const ROLE_FILTERS = [["singer", "Singers"], ["composer", "Composers"], ["lyricist", "Lyricists"], ["instrumentalist", "Instrumentalists"], ["conductor", "Conductors"]];
+const REGION_ORDER = ["South Asia", "Middle East & Africa", "The Americas", "Europe", "East Asia", "Oceania"];
+const ROLE_FILTERS = [["singer", "Singers"], ["composer", "Composers"], ["lyricist", "Lyricists"], ["instrumentalist", "Instrumentalists"], ["conductor", "Conductors"], ["producer", "Producers"]];
 const hueOf = s => { let h = 7; for (const c of String(s)) h = (h * 31 + c.codePointAt(0)) % 360; return h; };
 function initials(name) {
   const w = String(name).replace(/[.'’]/g, " ").split(/\s+/).filter(Boolean);
@@ -2572,6 +2591,102 @@ S.group = lsGet("group") || "none";
 if (window.claude && typeof window.claude.use === "function") {
   window.claude.use("sample").then(s => { if (s) { S.sample = s; document.getElementById("askbtn").hidden = false; } }).catch(() => {});
 }
+
+// ---- Subtitles: a song's singable translation (maestro-translate site), shown like film subtitles.
+// Only songs whose words are in the public domain reach the public site; tapped timings stay in this browser.
+const TS = { data: {}, line: 0, unit: null, track: "orig+sing", playing: false, timer: null, clock: null, timing: false, t0: 0 };
+const SUB_PACE = { ar: 7, fa: 6, ur: 6, ja: 3.6, es: 3.4, pt: 3.4, fr: 3.4 };
+const SUB_TRACKS = [["orig+sing", "Original + singable English"], ["sing", "Singable English"], ["orig+meaning", "Original + meaning"], ["meaning", "Meaning"], ["orig+gloss", "Original + word gloss"], ["orig", "Original"]];
+function subTimes() { try { return JSON.parse(localStorage.getItem("maestro-sub-times") || "{}"); } catch (e) { return {}; } }
+function subSaveTimes(t) { try { localStorage.setItem("maestro-sub-times", JSON.stringify(t)); } catch (e) { } }
+async function loadSubs(m) {
+  if (TS.data[m.slug] !== undefined) return;
+  TS.data[m.slug] = null;
+  try { const r = await fetch(m.translations); if (!r.ok) throw new Error(r.status); TS.data[m.slug] = await r.json(); }
+  catch (e) { TS.data[m.slug] = { error: e.message, songs: {} }; }
+}
+function subOf(u, d) {
+  const m = S.index.find(x => x.slug === d.maestro.slug);
+  if (!m || !m.translations) return null;
+  const td = TS.data[m.slug];
+  if (td === undefined) { loadSubs(m).then(() => { if (S.sel === u.id && S.d === d) { const el = document.getElementById("subslot"); if (el) { el.outerHTML = subsHtml(u, d); } } }); return null; }
+  const t = td && td.songs && td.songs[String(u.id)];
+  return t && t.title === u.title ? t : null;
+}
+function subsHtml(u, d) {
+  const t = subOf(u, d);
+  if (!t) return `<div id="subslot"></div>`;
+  if (TS.unit !== u.id) { subStop(); TS.unit = u.id; TS.line = 0; TS.timing = false; }
+  return `<div class="subs" id="subslot" data-key="${esc(d.maestro.slug + ":" + u.id)}">
+    <div class="scr" id="subscr" aria-live="polite"></div>
+    <div class="bar"><select id="subtrack" aria-label="Subtitle track">${SUB_TRACKS.map(([k, l]) => `<option value="${k}"${k === TS.track ? " selected" : ""}>${l}</option>`).join("")}</select>
+      <button type="button" data-sub="prev" aria-label="Previous line">◀</button><button type="button" data-sub="play">${TS.playing ? "Pause" : "Play"}</button><button type="button" data-sub="next" aria-label="Next line">▶</button>
+      <button type="button" data-sub="time">${TS.timing ? "Stop timing" : "Time it"}</button>${TS.timing ? `<button type="button" class="tap" data-sub="tap">Tap: next line</button>` : ""}
+      <button type="button" data-sub="vtt">WebVTT</button></div>
+    <details><summary>About this translation${t.private ? " (private)" : ""}</summary>
+      <p><span class="pd">${esc(String(t.rights.status).replace(/_/g, " "))}</span> ${esc(t.rights.basis)}</p>
+      ${(t.brief || []).map(p => `<p>${esc(p)}</p>`).join("")}
+      <p><b>Meter.</b> ${esc(t.meter && t.meter.original)} <b>English:</b> ${esc(t.meter && t.meter.singable)}</p>
+      ${(t.notes || []).map(p => `<p class="muted">${esc(p)}</p>`).join("")}
+      <p class="muted">Text: ${esc(t.text_source)}${t.translator ? ` · ${esc(t.translator)}` : ""}. ${(t.fit || []).filter(f => f.fit !== "off").length} of ${t.lines.length} singable lines are within one syllable of the original. Time it: start the recording, press Time it, tap at the start of each line; Play then follows your taps (kept in this browser).</p>
+      <p>${(t.sources || []).map(x => `<a href="${esc(x)}" target="_blank" rel="noopener noreferrer">${esc(decodeURI(x).replace(/^https?:\/\//, "").slice(0, 50))}</a>`).join(" · ")}</p>
+      <textarea id="subvtt" hidden readonly aria-label="WebVTT subtitles"></textarea></details></div>`;
+}
+function subCur() { const el = document.getElementById("subslot"); if (!el || !el.dataset.key) return null; const [slug, id] = el.dataset.key.split(":"); const td = TS.data[slug]; return td && td.songs[id] ? { key: el.dataset.key, t: td.songs[id] } : null; }
+function subShow() {
+  const c = subCur(), scr = document.getElementById("subscr"); if (!c || !scr) return;
+  const t = c.t, l = t.lines[TS.line] || t.lines[0], parts = TS.track.split("+");
+  const lang = esc(t.lang), dir = esc(t.dir || "ltr");
+  scr.innerHTML = `<span class="pos">${TS.line + 1} / ${t.lines.length}</span><span class="tm" id="subtm"></span>` + parts.map(k => k === "orig"
+    ? `<div class="o" lang="${lang}" dir="${dir}">${esc(l.orig)}</div>${l.translit && TS.track !== "orig+meaning" ? `<div class="tr">${esc(l.translit)}</div>` : ""}`
+    : `<div class="en">${esc(l[k] || "")}</div>`).join("");
+}
+function subStop() { TS.playing = false; clearTimeout(TS.timer); clearInterval(TS.clock); const b = document.querySelector('[data-sub="play"]'); if (b) b.textContent = "Play"; }
+function subStep() {
+  const c = subCur(); if (!c) return subStop();
+  const t = c.t, tt = subTimes()[c.key] || [];
+  if (TS.line >= t.lines.length - 1) return subStop();
+  const wait = tt[TS.line + 1] != null && tt[TS.line] != null ? (tt[TS.line + 1] - tt[TS.line]) * 1000 : (SUB_PACE[t.lang] || 4) * 1000;
+  TS.timer = setTimeout(() => { TS.line++; subShow(); subStep(); }, wait);
+}
+function subVtt() {
+  const c = subCur(); if (!c) return;
+  const t = c.t, tt = subTimes()[c.key] || [], p = SUB_PACE[t.lang] || 4, timed = tt.length === t.lines.length;
+  const fmt = x => { const h = Math.floor(x / 3600), m = Math.floor(x % 3600 / 60); return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${(x % 60).toFixed(3).padStart(6, "0")}`; };
+  let out = `WEBVTT\n\nNOTE ${t.title_en || t.title} | ${TS.track} | ${timed ? "timed by tapping" : "estimated times, not matched to a recording"}\n\n`;
+  t.lines.forEach((l, i) => { const a = timed ? tt[i] : i * p, b = timed && tt[i + 1] != null ? tt[i + 1] : a + p; out += `${i + 1}\n${fmt(a)} --> ${fmt(b)}\n${TS.track.split("+").map(k => l[k] || "").join("\n")}\n\n`; });
+  const ta = document.getElementById("subvtt"); ta.hidden = false; ta.value = out; ta.closest("details").open = true; ta.select();
+  if (navigator.clipboard) navigator.clipboard.writeText(out).catch(() => {});
+}
+document.addEventListener("change", e => { if (e.target.id === "subtrack") { TS.track = e.target.value; subShow(); } });
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-sub]"); if (!b) return;
+  const c = subCur(); if (!c) return;
+  const w = b.dataset.sub, n = c.t.lines.length;
+  if (w === "prev" || w === "next") { TS.line = Math.max(0, Math.min(n - 1, TS.line + (w === "next" ? 1 : -1))); subShow(); }
+  else if (w === "play") {
+    if (TS.playing) return subStop();
+    TS.playing = true; b.textContent = "Pause";
+    const t0 = Date.now(), base = (subTimes()[c.key] || [])[TS.line] || 0;
+    TS.clock = setInterval(() => { const el = document.getElementById("subtm"), x = base + (Date.now() - t0) / 1000; if (el) el.textContent = `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, "0")}`; }, 250);
+    subStep();
+  }
+  else if (w === "time") {
+    subStop(); TS.timing = !TS.timing; TS.line = 0;
+    if (TS.timing) { const all = subTimes(); all[c.key] = []; subSaveTimes(all); }
+    const slot = document.getElementById("subslot"), u = S.d && S.d.byId.get(TS.unit); if (slot && u) { slot.outerHTML = subsHtml(u, S.d); subShow(); }
+  }
+  else if (w === "tap") subTap(c);
+  else if (w === "vtt") subVtt();
+});
+function subTap(c) {
+  const all = subTimes(), arr = all[c.key] || (all[c.key] = []);
+  if (!arr.length) { TS.t0 = performance.now(); arr.push(0); } else { arr.push((performance.now() - TS.t0) / 1000); TS.line = Math.min(TS.line + 1, c.t.lines.length - 1); }
+  subSaveTimes(all); subShow();
+  if (arr.length >= c.t.lines.length) { TS.timing = false; const slot = document.getElementById("subslot"), u = S.d && S.d.byId.get(TS.unit); if (slot && u) { slot.outerHTML = subsHtml(u, S.d); subShow(); } }
+}
+addEventListener("keydown", e => { if (TS.timing && e.key === " " && !e.target.matches("input,textarea,select")) { const c = subCur(); if (c) { e.preventDefault(); subTap(c); } } });
+new MutationObserver(() => { const scr = document.getElementById("subscr"); if (scr && !scr.childElementCount) subShow(); }).observe(document.body, { childList: true, subtree: true });
 
 // ---- Words view: lyric words over time (maestro-words). Counts only: no lyric text reaches the page.
 const WCOL = ["--c1", "--c2", "--c3", "--c4", "--c5", "--c6", "--c7", "--c8"];
