@@ -922,6 +922,91 @@
     "singer"
    ],
    "draft": true
+  },
+  {
+   "slug": "abba",
+   "name": "ABBA",
+   "unit": "song",
+   "units": 542,
+   "file": "canon/abba.json",
+   "generated_at": "2026-12-19T07:12:00+00:00",
+   "wikidata": "Q18233",
+   "active": [
+    1972,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "camaron",
+   "name": "Camarón de la Isla",
+   "unit": "song",
+   "units": 402,
+   "file": "canon/camaron.json",
+   "generated_at": "2026-12-19T07:11:56+00:00",
+   "wikidata": "Q312093",
+   "active": [
+    1969,
+    1992
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "kraftwerk",
+   "name": "Kraftwerk",
+   "unit": "song",
+   "units": 600,
+   "file": "canon/kraftwerk.json",
+   "generated_at": "2026-12-19T07:11:59+00:00",
+   "wikidata": "Q44892",
+   "active": [
+    1970,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "vamvakaris",
+   "name": "Markos Vamvakaris",
+   "unit": "song",
+   "units": 426,
+   "file": "canon/vamvakaris.json",
+   "generated_at": "2026-12-19T07:11:56+00:00",
+   "wikidata": "Q510704",
+   "active": [
+    1932,
+    1972
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "vysotsky",
+   "name": "Vladimir Vysotsky",
+   "unit": "song",
+   "units": 1839,
+   "file": "canon/vysotsky.json",
+   "generated_at": "2026-12-19T07:11:58+00:00",
+   "wikidata": "Q512",
+   "active": [
+    1960,
+    1980
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
   }
  ],
  "registers": [

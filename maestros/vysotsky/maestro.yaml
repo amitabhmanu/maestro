@@ -1,0 +1,67 @@
+# Drafted 19 Dec 2026 for W7 (Europe batch). Status draft until Amitabh approves at WG7.
+# Dossier: maestros/vysotsky/dossier.md. Home city for the atlas: places.tsv `moscow`.
+version: 1
+status: draft
+identity:
+  name: "Vladimir Vysotsky"
+  slug: vysotsky
+  ids: {wikidata: "Q512", musicbrainz: "ebe42a0b-6a6f-4eb6-b436-5c0f351d96f3", discogs: "658660", viaf: "6283836", isni: "0000000121190710", bnf: "119287395"}
+  variants: ["Vladimir Vysotsky", "Владимир Высоцкий", "Vladimir Vyssotski", "Wladimir Wyssozki", "Vladimir Visotsky", "Vladimir Semyonovich Vysotsky"]
+  namesakes: ["none found on Wikidata or MusicBrainz"]
+  active: [1960, 1980]
+  died: 1980
+  reissues_after: 1981
+  _why:
+    reason: "Wikidata Q512 holds MusicBrainz ebe42a0b, Discogs 658660, VIAF 6283836, ISNI 0000000121190710 and BnF 119287395; MusicBrainz links the same Wikidata and Discogs ids (checked 19 Dec 2026)."
+    confidence: 0.85
+    evidence: [https://www.wikidata.org/wiki/Q512, https://musicbrainz.org/artist/ebe42a0b-6a6f-4eb6-b436-5c0f351d96f3]
+roles:
+  primary: singer
+  in_scope: ["singer", "composer", "lyricist"]
+  out_of_scope: [actor]
+  _why: {reason: "Soviet bard, actor and poet: over 600 songs he wrote and sang to a guitar, spread on home tapes (magnitizdat); Melodiya issued a few EPs, and LPs came from Paris and Canada (Le Chant du Monde, 1977). His acting is out.", confidence: 0.75}
+canon_model:
+  unit: song
+  version_levels: [work, recording, release]
+  container: album
+  container_has_full_listing: true
+  match_titles_across_containers: true
+  _why: {reason: "The same song was recorded again and reissued on many compilations, so the song (or work) is the unit and recordings and releases are versions; compilations are never containers of new songs.", confidence: 0.7}
+tiers:
+  A: {label: "Songs on records issued in his lifetime (Melodiya EPs, Paris and Canadian LPs)", target_missing: 0.05}
+  B: {label: "Home and concert tapes issued after 1980 (the Melodiya 'At Vysotsky's concerts' series)", target_missing: 0.15}
+  C: {label: "Unissued tapes", target_missing: report_only}
+sources:
+  - {id: musicbrainz, kind: structured, lineage: musicbrainz, reliability: 0.8, access: api, api_rps: 1, distinct_ids: false, default_tier: A, live_tier: B, url: "https://musicbrainz.org/ws/2/", sweep: {url: "https://musicbrainz.org/ws/2/release?artist=ebe42a0b-6a6f-4eb6-b436-5c0f351d96f3&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", purpose: spine}, _why: {reason: "His own releases (release artist); compilations of others come in from the track-artist browse as Tier B."}}
+  - {id: musicbrainz_tracks, kind: structured, lineage: musicbrainz, reliability: 0.75, access: api, api_rps: 1, distinct_ids: false, default_tier: B, live_tier: B, url: "https://musicbrainz.org/ws/2/", extractor: musicbrainz, sweep: {url: "https://musicbrainz.org/ws/2/release?track_artist=ebe42a0b-6a6f-4eb6-b436-5c0f351d96f3&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", extractor: musicbrainz, purpose: spine}}
+  - {id: discogs, kind: structured, lineage: discogs, reliability: 0.75, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, sweep: {url: "https://api.discogs.com/artists/658660/releases?sort=year&per_page=100&page=1", extractor: discogs, purpose: spine}, _why: {reason: "Details only (catalogue numbers, first-issue years); needs DISCOGS_TOKEN (401 without one since Dec 2026)."}}
+  - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+verification:
+  method: credit
+taxonomies:
+  style: russian_song_form
+media_links:
+  lyrics_sites: []
+  sources: {}
+popularity_signals:
+  contemporary: []
+  enduring: [reissues, wikipedia_articles, lastfm, youtube]
+  penetration: [covers, samples, film_tv_use]
+  esteem: [critics_lists, hall_of_fame]
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  lyric_fields: []
+  audio: derived_features_only
+budget:
+  crawl_requests_per_round: 2000
+  per_domain_rps: 0.5
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "Most of his songs survive only on concert tapes issued after his death: Tier B (recommended); they date by the tape's year where a source gives it."
+  - "Home city for the atlas: `moscow` (recommended); a record's session place wins where a source gives one."
+  - "Discogs needs DISCOGS_TOKEN (PC only); until then MusicBrainz alone, and the canon stays a draft."
+  - "Expert gem lists: none found in this pass; name trusted critics or give 10-15 calibration picks later."
