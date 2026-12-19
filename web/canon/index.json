@@ -1092,6 +1092,23 @@
     "singer"
    ],
    "draft": true
+  },
+  {
+   "slug": "charlie-parker",
+   "name": "Charlie Parker",
+   "unit": "song",
+   "units": 2441,
+   "file": "canon/charlie-parker.json",
+   "generated_at": "2026-12-19T11:49:12+00:00",
+   "wikidata": "Q103767",
+   "active": [
+    1940,
+    1955
+   ],
+   "roles": [
+    "instrumentalist"
+   ],
+   "draft": true
   }
  ],
  "registers": [
