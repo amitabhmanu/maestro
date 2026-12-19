@@ -1,0 +1,69 @@
+# Drafted 18 Dec 2026 for W7 (Latin America batch). Status draft until Amitabh approves at WG7.
+# Approved by Amitabh 19 Dec 2026 10:48 IST (WG7 Latin America: "accept all", no page marks): every open question takes its recommended default.
+# Dossier: maestros/piazzolla/dossier.md. Home city for the atlas: places.tsv `buenos-aires`.
+version: 1
+status: approved
+identity:
+  name: "Astor Piazzolla"
+  slug: piazzolla
+  ids: {wikidata: "Q172505", musicbrainz: "e280268a-a5ab-4bb0-be4d-ec470ca59131", discogs: "162564", viaf: "103647944", isni: "000000012032078X", bnf: "138984585"}
+  variants: ["Astor Piazzolla", "Astor Pantaleón Piazzolla", "Piazzolla", "Astor Piazzola", "Astor Piazzolla y su Quinteto", "Astor Piazzolla Quinteto", "Astor Piazzolla y su Orquesta", "Quinteto Nuevo Tango", "Conjunto 9"]
+  namesakes: ["Daniel Piazzolla (son, drummer) and Pablo Ziegler (pianist of his quintet): different people"]
+  active: [1933, 1990]
+  died: 1992
+  reissues_after: 1992
+  _why:
+    reason: "Wikidata Q172505 holds MusicBrainz e280268a, Discogs 162564, VIAF 103647944, ISNI 000000012032078X and BnF 138984585; MusicBrainz links the same Wikidata and Discogs ids (checked 18 Dec 2026)."
+    confidence: 0.85
+    evidence: [https://www.wikidata.org/wiki/Q172505, https://musicbrainz.org/artist/e280268a-a5ab-4bb0-be4d-ec470ca59131]
+roles:
+  primary: composer
+  in_scope: ["composer", "instrumentalist", "arranger"]
+  out_of_scope: [actor]
+  _why: {reason: "Bandoneonist and composer of nuevo tango: Troilo's orchestra 1939-44, his own orchestra, the Octeto Buenos Aires (1955), quintets from 1960, Conjunto 9 and the sextet. His pieces (Adiós Nonino, Libertango, Las cuatro estaciones porteñas) were recorded by him again and again and by thousands of others, so a piece (work) is the unit.", confidence: 0.75}
+canon_model:
+  unit: work
+  version_levels: [work, recording, release]
+  container: none
+  container_has_full_listing: false
+  match_titles_across_containers: true
+  _why: {reason: "The same song was recorded again and reissued on many compilations, so the song (or work) is the unit and recordings and releases are versions; compilations are never containers of new songs.", confidence: 0.7}
+tiers:
+  A: {label: "Pieces he composed and recorded with his own ensembles (1944-1990)", target_missing: 0.05}
+  B: {label: "Pieces known only from others' recordings, film scores, concert works", target_missing: 0.15}
+  C: {label: "Unrecorded or unpublished pieces", target_missing: report_only}
+sources:
+  - {id: musicbrainz, kind: structured, lineage: musicbrainz, reliability: 0.8, access: api, api_rps: 1, distinct_ids: false, default_tier: A, live_tier: B, url: "https://musicbrainz.org/ws/2/", _why: {reason: "No release sweep: his releases (release artist) number about 1,800, most of them reissues, compilations and other players' arrangements, and read as recordings they gave 1,850 pieces with duplicates and arrangers' titles (18 Dec 2026). His pieces come from MusicBrainz works, as for Jobim."}}
+  - {id: musicbrainz_works, kind: structured, lineage: musicbrainz, reliability: 0.75, access: api, api_rps: 1, distinct_ids: false, default_tier: A, url: "https://musicbrainz.org/ws/2/", extractor: musicbrainz_works, sweep: {url: "https://musicbrainz.org/ws/2/work?artist=e280268a-a5ab-4bb0-be4d-ec470ca59131&limit=100&offset=0&fmt=json&inc=artist-rels+work-rels", extractor: musicbrainz_works, purpose: spine}}
+  - {id: discogs, kind: structured, lineage: discogs, reliability: 0.75, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, sweep: {url: "https://api.discogs.com/artists/162564/releases?sort=year&per_page=100&page=1", extractor: discogs, purpose: spine}, _why: {reason: "Details only (catalogue numbers, first-issue years); needs DISCOGS_TOKEN (401 without one since Dec 2026)."}}
+  - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+verification:
+  method: credit
+taxonomies:
+  style: tango_form
+media_links:
+  lyrics_sites: []
+  sources: {}
+popularity_signals:
+  contemporary: []
+  enduring: [reissues, wikipedia_articles, lastfm, youtube]
+  penetration: [covers, samples, film_tv_use]
+  esteem: [critics_lists, hall_of_fame]
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  lyric_fields: []
+  audio: derived_features_only
+budget:
+  crawl_requests_per_round: 2000
+  per_domain_rps: 0.5
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "Unit = work (recommended): Libertango and Adiós Nonino were recorded by him many times; covers by others count only as recordings of his works, never new units."
+  - "Concert works (Concierto para bandoneón, María de Buenos Aires): in as Tier B works (recommended)."
+  - "Home city for the atlas: `buenos-aires` (recommended); a record's session place wins where a source gives one."
+  - "Discogs needs DISCOGS_TOKEN (PC only); until then MusicBrainz alone, and the canon stays a draft."
+  - "Expert gem lists: none found in this pass; name trusted critics or give 10-15 calibration picks later."

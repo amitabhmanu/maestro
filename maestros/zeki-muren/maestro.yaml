@@ -1,0 +1,69 @@
+# Drafted 18 Dec 2026 for W7 (Middle East batch). 
+# Approved by Amitabh 18 Dec 2026 20:49 IST (WG7 Middle East: "ok", no page marks): every open question takes its recommended default.
+# Dossier: maestros/zeki-muren/dossier.md. Home city for the atlas: places.tsv `istanbul`.
+version: 1
+status: approved
+identity:
+  name: "Zeki Müren"
+  slug: zeki-muren
+  ids: {wikidata: "Q187272", musicbrainz: "9fcda3ab-a467-4ea9-8569-ae975de0f473", discogs: "1230186", viaf: "69094092", isni: "0000000036731498", bnf: "135481474"}
+  variants: ["Zeki Müren", "Zeki Muren", "Sanat Güneşi"]
+  namesakes: ["none found on Wikidata or MusicBrainz"]
+  active: [1951, 1996]
+  died: 1996
+  reissues_after: 1996
+  _why:
+    reason: "Wikidata Q187272 holds MusicBrainz 9fcda3ab, Discogs 1230186, VIAF 69094092, ISNI 0000000036731498 and BnF 135481474; MusicBrainz links the same Wikidata and Discogs ids (checked 18 Dec 2026)."
+    confidence: 0.85
+    evidence: [https://www.wikidata.org/wiki/Q187272, https://musicbrainz.org/artist/9fcda3ab-a467-4ea9-8569-ae975de0f473]
+roles:
+  primary: singer
+  in_scope: ["singer", "composer", "lyricist"]
+  out_of_scope: [actor]
+  _why: {reason: "The 'Sun of Art' of Turkish art music (sanat müziği): singer from his 1951 radio debut, composer of about 300 songs and lyricist of some; his film roles are acting (out of scope), the songs he sang in films are in as songs.", confidence: 0.75}
+canon_model:
+  unit: song
+  version_levels: [work, recording, release]
+  container: album
+  container_has_full_listing: true
+  match_titles_across_containers: true
+  _why: {reason: "The same song was recorded again and reissued on many compilations, so the song (or work) is the unit and recordings and releases are versions; compilations are never containers of new songs.", confidence: 0.7}
+tiers:
+  A: {label: "Songs on records issued in his lifetime (78s and 45s from 1955, LPs and cassettes to 1989)", target_missing: 0.05}
+  B: {label: "Radio and film recordings and songs first issued after 1996", target_missing: 0.15}
+  C: {label: "Unissued and broadcast recordings", target_missing: report_only}
+sources:
+  - {id: musicbrainz, kind: structured, lineage: musicbrainz, reliability: 0.8, access: api, api_rps: 1, distinct_ids: false, default_tier: A, live_tier: B, url: "https://musicbrainz.org/ws/2/", sweep: {url: "https://musicbrainz.org/ws/2/release?artist=9fcda3ab-a467-4ea9-8569-ae975de0f473&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", purpose: spine}, _why: {reason: "His own releases (release artist); compilations of others come in from the track-artist browse as Tier B."}}
+  - {id: musicbrainz_tracks, kind: structured, lineage: musicbrainz, reliability: 0.75, access: api, api_rps: 1, distinct_ids: false, default_tier: B, live_tier: B, url: "https://musicbrainz.org/ws/2/", extractor: musicbrainz, sweep: {url: "https://musicbrainz.org/ws/2/release?track_artist=9fcda3ab-a467-4ea9-8569-ae975de0f473&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", extractor: musicbrainz, purpose: spine}}
+  - {id: discogs, kind: structured, lineage: discogs, reliability: 0.75, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, sweep: {url: "https://api.discogs.com/artists/1230186/releases?sort=year&per_page=100&page=1", extractor: discogs, purpose: spine}, _why: {reason: "Details only (catalogue numbers, first-issue years); needs DISCOGS_TOKEN (401 without one since Dec 2026)."}}
+  - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+verification:
+  method: credit
+taxonomies:
+  style: makam
+media_links:
+  lyrics_sites: []
+  sources: {}
+popularity_signals:
+  contemporary: []
+  enduring: [reissues, wikipedia_articles, lastfm, youtube]
+  penetration: [covers, samples, film_tv_use]
+  esteem: [critics_lists, hall_of_fame]
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  lyric_fields: []
+  audio: derived_features_only
+budget:
+  crawl_requests_per_round: 2000
+  per_domain_rps: 0.5
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "Makam names (Hicaz, Nihavent, Uşşak...) are the style taxonomy where a source gives them (recommended); no shared makam lexicon exists yet."
+  - "Songs he composed that others sang: in only where a record credits him as composer and he also sang it (recommended)."
+  - "Home city for the atlas: `istanbul` (recommended); a record's session place wins where a source gives one."
+  - "Discogs needs DISCOGS_TOKEN (PC only); until then MusicBrainz alone, and the canon stays a draft."
+  - "Expert gem lists: none found in this pass; name trusted critics or give 10-15 calibration picks later."

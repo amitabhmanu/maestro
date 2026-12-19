@@ -1,0 +1,67 @@
+# Drafted 18 Dec 2026 for W7 (Latin America batch). Status draft until Amitabh approves at WG7.
+# Approved by Amitabh 19 Dec 2026 10:48 IST (WG7 Latin America: "accept all", no page marks): every open question takes its recommended default.
+# Dossier: maestros/bob-marley/dossier.md. Home city for the atlas: places.tsv `kingston`.
+version: 1
+status: approved
+identity:
+  name: "Bob Marley"
+  slug: bob-marley
+  ids: {wikidata: "Q409", musicbrainz: "ed2ac1e9-d51d-4eff-a2c2-85e81abd6360", discogs: "41441", viaf: "14778710", isni: "0000000122768131", bnf: "11956164v"}
+  variants: ["Bob Marley", "Robert Nesta Marley", "Bob Marley & The Wailers", "Bob Marley and the Wailers", "The Wailers", "Bob Marley & the Wailers", "Robert Marley"]
+  namesakes: ["Bob Marley (comedian, Q4932893): a different person", "The Wailers Band (after 1981, Q3209447): not this canon"]
+  active: [1962, 1981]
+  died: 1981
+  reissues_after: 1983
+  _why:
+    reason: "Wikidata Q409 holds MusicBrainz ed2ac1e9, Discogs 41441, VIAF 14778710, ISNI 0000000122768131 and BnF 11956164v; MusicBrainz links the same Wikidata and Discogs ids (checked 18 Dec 2026)."
+    confidence: 0.85
+    evidence: [https://www.wikidata.org/wiki/Q409, https://musicbrainz.org/artist/ed2ac1e9-d51d-4eff-a2c2-85e81abd6360]
+roles:
+  primary: singer
+  in_scope: ["singer", "composer"]
+  out_of_scope: [actor]
+  _why: {reason: "Singer and songwriter of the Wailers (ska and rocksteady from 1963 at Studio One) and Bob Marley & the Wailers (Island, 1973-1980). The canon is the songs he sang on record; posthumous remixes and duets stay apart.", confidence: 0.75}
+canon_model:
+  unit: song
+  version_levels: [work, recording, release]
+  container: album
+  container_has_full_listing: true
+  match_titles_across_containers: true
+  _why: {reason: "The same song was recorded again and reissued on many compilations, so the song (or work) is the unit and recordings and releases are versions; compilations are never containers of new songs.", confidence: 0.7}
+tiers:
+  A: {label: "Songs on records issued in his lifetime (Studio One, Upsetter, Tuff Gong singles and the Island albums)", target_missing: 0.05}
+  B: {label: "Songs first issued after 1981 (Confrontation 1983, outtakes) and live recordings", target_missing: 0.15}
+  C: {label: "Unissued recordings and posthumous remixes", target_missing: report_only}
+sources:
+  - {id: musicbrainz, kind: structured, lineage: musicbrainz, reliability: 0.8, access: api, api_rps: 1, distinct_ids: false, default_tier: A, live_tier: B, url: "https://musicbrainz.org/ws/2/", sweep: {url: "https://musicbrainz.org/ws/2/release?artist=ed2ac1e9-d51d-4eff-a2c2-85e81abd6360&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", purpose: spine}, _why: {reason: "His own releases (release artist) only: the track-artist browse would add thousands of compilations (5,800 releases for Piazzolla, 18 Dec 2026)."}}
+  - {id: discogs, kind: structured, lineage: discogs, reliability: 0.75, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, sweep: {url: "https://api.discogs.com/artists/41441/releases?sort=year&per_page=100&page=1", extractor: discogs, purpose: spine}, _why: {reason: "Details only (catalogue numbers, first-issue years); needs DISCOGS_TOKEN (401 without one since Dec 2026)."}}
+  - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+verification:
+  method: credit
+taxonomies:
+  style: jamaican_form
+media_links:
+  lyrics_sites: []
+  sources: {}
+popularity_signals:
+  contemporary: []
+  enduring: [reissues, wikipedia_articles, lastfm, youtube]
+  penetration: [covers, samples, film_tv_use]
+  esteem: [critics_lists, hall_of_fame]
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  lyric_fields: []
+  audio: derived_features_only
+budget:
+  crawl_requests_per_round: 2000
+  per_domain_rps: 0.5
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "Posthumous remixes and 'featuring' duets (Chant Down Babylon 1999): Tier C (recommended)."
+  - "Home city for the atlas: `kingston` (recommended); a record's session place wins where a source gives one."
+  - "Discogs needs DISCOGS_TOKEN (PC only); until then MusicBrainz alone, and the canon stays a draft."
+  - "Expert gem lists: none found in this pass; name trusted critics or give 10-15 calibration picks later."

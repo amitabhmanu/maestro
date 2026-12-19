@@ -363,6 +363,788 @@
    ]
   },
   {
+   "slug": "jobim",
+   "name": "Antônio Carlos Jobim",
+   "unit": "work",
+   "units": 210,
+   "file": "canon/jobim.json",
+   "generated_at": "2026-12-18T10:45:29+00:00",
+   "wikidata": "Q200131",
+   "active": [
+    1953,
+    1994
+   ],
+   "roles": [
+    "composer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "celia-cruz",
+   "name": "Celia Cruz",
+   "unit": "song",
+   "units": 298,
+   "file": "canon/celia-cruz.json",
+   "generated_at": "2026-12-18T10:45:29+00:00",
+   "wikidata": "Q474045",
+   "active": [
+    1948,
+    2003
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "fela",
+   "name": "Fela Kuti",
+   "unit": "song",
+   "units": 268,
+   "file": "canon/fela.json",
+   "generated_at": "2026-12-18T10:45:28+00:00",
+   "wikidata": "Q313868",
+   "active": [
+    1958,
+    1997
+   ],
+   "roles": [
+    "composer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "hibari",
+   "name": "Hibari Misora",
+   "unit": "song",
+   "units": 607,
+   "file": "canon/hibari.json",
+   "generated_at": "2026-12-18T10:45:28+00:00",
+   "wikidata": "Q147811",
+   "active": [
+    1945,
+    1989
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "umm-kulthum",
+   "name": "Umm Kulthum",
+   "unit": "song",
+   "units": 351,
+   "file": "canon/umm-kulthum.json",
+   "generated_at": "2026-12-18T10:45:27+00:00",
+   "wikidata": "Q1110560",
+   "active": [
+    1923,
+    1973
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "piaf",
+   "name": "Édith Piaf",
+   "unit": "song",
+   "units": 196,
+   "file": "canon/piaf.json",
+   "generated_at": "2026-12-18T10:45:28+00:00",
+   "wikidata": "Q1631",
+   "active": [
+    1935,
+    1963
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "et-mensah",
+   "name": "E. T. Mensah",
+   "unit": "song",
+   "units": 80,
+   "file": "canon/et-mensah.json",
+   "generated_at": "2026-12-18T14:40:15+00:00",
+   "wikidata": "Q1811495",
+   "active": [
+    1948,
+    1990
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "franco",
+   "name": "Franco Luambo",
+   "unit": "song",
+   "units": 314,
+   "file": "canon/franco.json",
+   "generated_at": "2026-12-18T14:40:15+00:00",
+   "wikidata": "Q1378892",
+   "active": [
+    1953,
+    1989
+   ],
+   "roles": [
+    "composer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "sunny-ade",
+   "name": "King Sunny Adé",
+   "unit": "song",
+   "units": 264,
+   "file": "canon/sunny-ade.json",
+   "generated_at": "2026-12-18T14:40:16+00:00",
+   "wikidata": "Q982678",
+   "active": [
+    1966,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "ladysmith",
+   "name": "Ladysmith Black Mambazo",
+   "unit": "song",
+   "units": 872,
+   "file": "canon/ladysmith.json",
+   "generated_at": "2026-12-18T14:40:16+00:00",
+   "wikidata": "Q258686",
+   "active": [
+    1964,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "khaled",
+   "name": "Khaled",
+   "unit": "song",
+   "units": 576,
+   "file": "canon/khaled.json",
+   "generated_at": "2026-12-18T15:15:54+00:00",
+   "wikidata": "Q312609",
+   "active": [
+    1974,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "shajarian",
+   "name": "Mohammad-Reza Shajarian",
+   "unit": "song",
+   "units": 264,
+   "file": "canon/shajarian.json",
+   "generated_at": "2026-12-18T15:15:54+00:00",
+   "wikidata": "Q1238247",
+   "active": [
+    1959,
+    2016
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "orhan-gencebay",
+   "name": "Orhan Gencebay",
+   "unit": "song",
+   "units": 402,
+   "file": "canon/orhan-gencebay.json",
+   "generated_at": "2026-12-18T15:15:54+00:00",
+   "wikidata": "Q1382418",
+   "active": [
+    1966,
+    2026
+   ],
+   "roles": [
+    "composer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "wadih-el-safi",
+   "name": "Wadih El Safi",
+   "unit": "song",
+   "units": 547,
+   "file": "canon/wadih-el-safi.json",
+   "generated_at": "2026-12-18T15:15:53+00:00",
+   "wikidata": "Q4115951",
+   "active": [
+    1938,
+    2013
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "zeki-muren",
+   "name": "Zeki Müren",
+   "unit": "song",
+   "units": 902,
+   "file": "canon/zeki-muren.json",
+   "generated_at": "2026-12-18T15:15:54+00:00",
+   "wikidata": "Q187272",
+   "active": [
+    1951,
+    1996
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "zohar-argov",
+   "name": "Zohar Argov",
+   "unit": "song",
+   "units": 112,
+   "file": "canon/zohar-argov.json",
+   "generated_at": "2026-12-18T15:15:54+00:00",
+   "wikidata": "Q258991",
+   "active": [
+    1977,
+    1987
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "beny-more",
+   "name": "Beny Moré",
+   "unit": "song",
+   "units": 282,
+   "file": "canon/beny-more.json",
+   "generated_at": "2026-12-18T16:43:56+00:00",
+   "wikidata": "Q560505",
+   "active": [
+    1944,
+    1963
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "lord-kitchener",
+   "name": "Lord Kitchener",
+   "unit": "song",
+   "units": 272,
+   "file": "canon/lord-kitchener.json",
+   "generated_at": "2026-12-18T16:43:57+00:00",
+   "wikidata": "Q938082",
+   "active": [
+    1938,
+    2000
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "salif-keita",
+   "name": "Salif Keita",
+   "unit": "song",
+   "units": 280,
+   "file": "canon/salif-keita.json",
+   "generated_at": "2026-12-18T16:44:04+00:00",
+   "wikidata": "Q313318",
+   "active": [
+    1967,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "bob-marley",
+   "name": "Bob Marley",
+   "unit": "song",
+   "units": 514,
+   "file": "canon/bob-marley.json",
+   "generated_at": "2026-12-18T16:57:03+00:00",
+   "wikidata": "Q409",
+   "active": [
+    1962,
+    1981
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "cartola",
+   "name": "Cartola",
+   "unit": "work",
+   "units": 126,
+   "file": "canon/cartola.json",
+   "generated_at": "2026-12-18T16:57:03+00:00",
+   "wikidata": "Q2710419",
+   "active": [
+    1927,
+    1980
+   ],
+   "roles": [
+    "composer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "chico-buarque",
+   "name": "Chico Buarque",
+   "unit": "song",
+   "units": 659,
+   "file": "canon/chico-buarque.json",
+   "generated_at": "2026-12-18T16:57:01+00:00",
+   "wikidata": "Q333632",
+   "active": [
+    1964,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "violeta-parra",
+   "name": "Violeta Parra",
+   "unit": "song",
+   "units": 303,
+   "file": "canon/violeta-parra.json",
+   "generated_at": "2026-12-18T16:57:02+00:00",
+   "wikidata": "Q230499",
+   "active": [
+    1939,
+    1967
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "piazzolla",
+   "name": "Astor Piazzolla",
+   "unit": "work",
+   "units": 282,
+   "file": "canon/piazzolla.json",
+   "generated_at": "2026-12-18T17:17:27+00:00",
+   "wikidata": "Q172505",
+   "active": [
+    1933,
+    1990
+   ],
+   "roles": [
+    "composer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "jose-alfredo-jimenez",
+   "name": "José Alfredo Jiménez",
+   "unit": "work",
+   "units": 350,
+   "file": "canon/jose-alfredo-jimenez.json",
+   "generated_at": "2026-12-18T17:17:27+00:00",
+   "wikidata": "Q1352007",
+   "active": [
+    1947,
+    1973
+   ],
+   "roles": [
+    "composer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "mulatu",
+   "name": "Mulatu Astatke",
+   "unit": "work",
+   "units": 176,
+   "file": "canon/mulatu.json",
+   "generated_at": "2026-12-18T17:17:29+00:00",
+   "wikidata": "Q382901",
+   "active": [
+    1963,
+    2026
+   ],
+   "roles": [
+    "composer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "jay-chou",
+   "name": "Jay Chou",
+   "unit": "song",
+   "units": 422,
+   "file": "canon/jay-chou.json",
+   "generated_at": "2026-12-19T05:39:51+00:00",
+   "wikidata": "Q238819",
+   "active": [
+    1998,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "leslie-cheung",
+   "name": "Leslie Cheung",
+   "unit": "song",
+   "units": 606,
+   "file": "canon/leslie-cheung.json",
+   "generated_at": "2026-12-19T05:39:52+00:00",
+   "wikidata": "Q313596",
+   "active": [
+    1977,
+    2003
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "rhoma-irama",
+   "name": "Rhoma Irama",
+   "unit": "song",
+   "units": 55,
+   "file": "canon/rhoma-irama.json",
+   "generated_at": "2026-12-19T05:39:51+00:00",
+   "wikidata": "Q2735641",
+   "active": [
+    1969,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "seo-taiji",
+   "name": "Seo Taiji and Boys",
+   "unit": "song",
+   "units": 98,
+   "file": "canon/seo-taiji.json",
+   "generated_at": "2026-12-19T05:39:51+00:00",
+   "wikidata": "Q488973",
+   "active": [
+    1992,
+    1996
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "tatsuro-yamashita",
+   "name": "Tatsuro Yamashita",
+   "unit": "song",
+   "units": 510,
+   "file": "canon/tatsuro-yamashita.json",
+   "generated_at": "2026-12-19T05:39:51+00:00",
+   "wikidata": "Q1154190",
+   "active": [
+    1975,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "trinh-cong-son",
+   "name": "Trịnh Công Sơn",
+   "unit": "work",
+   "units": 135,
+   "file": "canon/trinh-cong-son.json",
+   "generated_at": "2026-12-19T05:39:51+00:00",
+   "wikidata": "Q513108",
+   "active": [
+    1958,
+    2001
+   ],
+   "roles": [
+    "composer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "zhou-xuan",
+   "name": "Zhou Xuan",
+   "unit": "song",
+   "units": 174,
+   "file": "canon/zhou-xuan.json",
+   "generated_at": "2026-12-19T05:39:50+00:00",
+   "wikidata": "Q1207860",
+   "active": [
+    1932,
+    1953
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "abba",
+   "name": "ABBA",
+   "unit": "song",
+   "units": 542,
+   "file": "canon/abba.json",
+   "generated_at": "2026-12-19T07:12:00+00:00",
+   "wikidata": "Q18233",
+   "active": [
+    1972,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "camaron",
+   "name": "Camarón de la Isla",
+   "unit": "song",
+   "units": 402,
+   "file": "canon/camaron.json",
+   "generated_at": "2026-12-19T07:11:56+00:00",
+   "wikidata": "Q312093",
+   "active": [
+    1969,
+    1992
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "kraftwerk",
+   "name": "Kraftwerk",
+   "unit": "song",
+   "units": 600,
+   "file": "canon/kraftwerk.json",
+   "generated_at": "2026-12-19T07:11:59+00:00",
+   "wikidata": "Q44892",
+   "active": [
+    1970,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "vamvakaris",
+   "name": "Markos Vamvakaris",
+   "unit": "song",
+   "units": 426,
+   "file": "canon/vamvakaris.json",
+   "generated_at": "2026-12-19T07:11:56+00:00",
+   "wikidata": "Q510704",
+   "active": [
+    1932,
+    1972
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "mahalia-jackson",
+   "name": "Mahalia Jackson",
+   "unit": "song",
+   "units": 465,
+   "file": "canon/mahalia-jackson.json",
+   "generated_at": "2026-12-19T09:35:07+00:00",
+   "wikidata": "Q206466",
+   "active": [
+    1937,
+    1972
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "marvin-gaye",
+   "name": "Marvin Gaye",
+   "unit": "song",
+   "units": 968,
+   "file": "canon/marvin-gaye.json",
+   "generated_at": "2026-12-19T09:35:09+00:00",
+   "wikidata": "Q189758",
+   "active": [
+    1958,
+    1984
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "muddy-waters",
+   "name": "Muddy Waters",
+   "unit": "song",
+   "units": 1024,
+   "file": "canon/muddy-waters.json",
+   "generated_at": "2026-12-19T09:35:12+00:00",
+   "wikidata": "Q220707",
+   "active": [
+    1941,
+    1983
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "notorious-big",
+   "name": "The Notorious B.I.G.",
+   "unit": "song",
+   "units": 608,
+   "file": "canon/notorious-big.json",
+   "generated_at": "2026-12-19T09:35:07+00:00",
+   "wikidata": "Q179157",
+   "active": [
+    1992,
+    1997
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "woody-guthrie",
+   "name": "Woody Guthrie",
+   "unit": "song",
+   "units": 744,
+   "file": "canon/woody-guthrie.json",
+   "generated_at": "2026-12-19T09:35:08+00:00",
+   "wikidata": "Q4061",
+   "active": [
+    1937,
+    1956
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "schubert",
+   "name": "Franz Schubert",
+   "unit": "work",
+   "units": 1075,
+   "file": "canon/schubert.json",
+   "generated_at": "2026-12-19T12:03:30+00:00",
+   "wikidata": "Q7312",
+   "active": [
+    1810,
+    1828
+   ],
+   "roles": [
+    "composer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "beatles",
+   "name": "The Beatles",
+   "unit": "song",
+   "units": 400,
+   "file": "canon/beatles.json",
+   "generated_at": "2026-12-19T12:03:30+00:00",
+   "wikidata": "Q1299",
+   "active": [
+    1960,
+    1970
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "vysotsky",
+   "name": "Vladimir Vysotsky",
+   "unit": "song",
+   "units": 450,
+   "file": "canon/vysotsky.json",
+   "generated_at": "2026-12-19T12:21:15+00:00",
+   "wikidata": "Q512",
+   "active": [
+    1960,
+    1980
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "charlie-parker",
+   "name": "Charlie Parker",
+   "unit": "song",
+   "units": 1930,
+   "file": "canon/charlie-parker.json",
+   "generated_at": "2026-12-19T13:45:52+00:00",
+   "wikidata": "Q103767",
+   "active": [
+    1940,
+    1955
+   ],
+   "roles": [
+    "instrumentalist"
+   ],
+   "draft": true
+  },
+  {
    "slug": "yesudas",
    "name": "K. J. Yesudas",
    "unit": "song",

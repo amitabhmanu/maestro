@@ -1,0 +1,69 @@
+# Drafted 18 Dec 2026 for W7 (Latin America batch). Status draft until Amitabh approves at WG7.
+# Approved by Amitabh 19 Dec 2026 10:48 IST (WG7 Latin America: "accept all", no page marks): every open question takes its recommended default.
+# Dossier: maestros/cartola/dossier.md. Home city for the atlas: places.tsv `rio`.
+version: 1
+status: approved
+identity:
+  name: "Cartola"
+  slug: cartola
+  ids: {wikidata: "Q2710419", musicbrainz: "7c743881-aed4-47d4-93d5-9fdd6e2904bb", discogs: "177048", viaf: "24791455", isni: "000000012022566X", bnf: "13939850p"}
+  variants: ["Cartola", "Angenor de Oliveira", "Agenor de Oliveira"]
+  namesakes: ["Cartola (other uses of the word: a Brazilian hat; Cartola FC fantasy football): not people"]
+  active: [1927, 1980]
+  died: 1980
+  reissues_after: 1981
+  _why:
+    reason: "Wikidata Q2710419 holds MusicBrainz 7c743881, Discogs 177048, VIAF 24791455, ISNI 000000012022566X and BnF 13939850p; MusicBrainz links the same Wikidata and Discogs ids (checked 18 Dec 2026)."
+    confidence: 0.85
+    evidence: [https://www.wikidata.org/wiki/Q2710419, https://musicbrainz.org/artist/7c743881-aed4-47d4-93d5-9fdd6e2904bb]
+roles:
+  primary: composer
+  in_scope: ["composer", "singer", "lyricist"]
+  out_of_scope: [actor]
+  _why: {reason: "Samba composer and founder of the Estação Primeira de Mangueira school (1928). His sambas were recorded by others from 1929 (Francisco Alves, Carmen Miranda), and he recorded four albums of his own only in the 1970s, so a samba (work) is the unit.", confidence: 0.75}
+canon_model:
+  unit: work
+  version_levels: [work, recording, release]
+  container: none
+  container_has_full_listing: false
+  match_titles_across_containers: true
+  _why: {reason: "The same song was recorded again and reissued on many compilations, so the song (or work) is the unit and recordings and releases are versions; compilations are never containers of new songs.", confidence: 0.7}
+tiers:
+  A: {label: "Sambas he wrote that were issued on record (his own albums 1974-1979 and others' records from 1929)", target_missing: 0.05}
+  B: {label: "Sambas known only from later or live recordings", target_missing: 0.15}
+  C: {label: "Unrecorded sambas", target_missing: report_only}
+sources:
+  - {id: musicbrainz, kind: structured, lineage: musicbrainz, reliability: 0.8, access: api, api_rps: 1, distinct_ids: false, default_tier: A, live_tier: B, url: "https://musicbrainz.org/ws/2/", sweep: {url: "https://musicbrainz.org/ws/2/release?artist=7c743881-aed4-47d4-93d5-9fdd6e2904bb&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", purpose: spine}, _why: {reason: "His own releases (release artist); compilations of others come in from the track-artist browse as Tier B."}}
+  - {id: musicbrainz_tracks, kind: structured, lineage: musicbrainz, reliability: 0.75, access: api, api_rps: 1, distinct_ids: false, default_tier: B, live_tier: B, url: "https://musicbrainz.org/ws/2/", extractor: musicbrainz, sweep: {url: "https://musicbrainz.org/ws/2/release?track_artist=7c743881-aed4-47d4-93d5-9fdd6e2904bb&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", extractor: musicbrainz, purpose: spine}}
+  - {id: musicbrainz_works, kind: structured, lineage: musicbrainz, reliability: 0.75, access: api, api_rps: 1, distinct_ids: false, default_tier: A, url: "https://musicbrainz.org/ws/2/", extractor: musicbrainz_works, sweep: {url: "https://musicbrainz.org/ws/2/work?artist=7c743881-aed4-47d4-93d5-9fdd6e2904bb&limit=100&offset=0&fmt=json&inc=artist-rels+work-rels", extractor: musicbrainz_works, purpose: spine}}
+  - {id: discogs, kind: structured, lineage: discogs, reliability: 0.75, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, sweep: {url: "https://api.discogs.com/artists/177048/releases?sort=year&per_page=100&page=1", extractor: discogs, purpose: spine}, _why: {reason: "Details only (catalogue numbers, first-issue years); needs DISCOGS_TOKEN (401 without one since Dec 2026)."}}
+  - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+verification:
+  method: credit
+taxonomies:
+  style: brazilian_popular_song_form
+media_links:
+  lyrics_sites: []
+  sources: {}
+popularity_signals:
+  contemporary: []
+  enduring: [reissues, wikipedia_articles, lastfm, youtube]
+  penetration: [covers, samples, film_tv_use]
+  esteem: [critics_lists, hall_of_fame]
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  lyric_fields: []
+  audio: derived_features_only
+budget:
+  crawl_requests_per_round: 2000
+  per_domain_rps: 0.5
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "Unit = work (recommended): 'As Rosas Não Falam' and 'O Mundo É um Moinho' are one work each however many singers recorded them."
+  - "Home city for the atlas: `rio` (recommended); a record's session place wins where a source gives one."
+  - "Discogs needs DISCOGS_TOKEN (PC only); until then MusicBrainz alone, and the canon stays a draft."
+  - "Expert gem lists: none found in this pass; name trusted critics or give 10-15 calibration picks later."

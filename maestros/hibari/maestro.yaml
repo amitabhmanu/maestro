@@ -1,0 +1,152 @@
+# Drafted 17 Dec 2026 by the profiler (Hibari Misora). Status draft until Amitabh approves.
+# Approved by Amitabh 18 Dec 2026 15:51 IST (WG4: "go with recos"): every open question takes its recommended default.
+version: 1
+status: approved
+identity:
+  name: Hibari Misora
+  slug: hibari
+  # NDL authority 00043908 (Wikidata P349) and Apple Music 75493933 (P2850) have no field in the schema.
+  ids: {wikidata: "Q147811", musicbrainz: "ebb2a572-3424-4e2c-b468-102c4308e4c3", discogs: "530632", viaf: "102905455", isni: "0000000114629959", bnf: "166783278"}
+  variants: ["Hibari Misora", "Misora Hibari", "美空ひばり", "みそら ひばり", "みそらひばり", "美空云雀", "Kazue Kato", "Katō Kazue", "加藤和枝", "加藤 和枝", "Misora Hibari & Columbia Orchestra"]
+  namesakes: ["Q11609322: Japanese silent film actress born 1923 with the same stage name; ruled out (earlier generation, no recordings, no MusicBrainz id)"]
+  active: [1945, 1989]
+  died: 1989
+  reissues_after: 1990
+  _why:
+    reason: >-
+      maestro-identify and Wikidata SPARQL: Q147811, born 1937-05-29 (Yokohama), died 1989-06-24, birth name 加藤和枝 (P1477),
+      Discogs 530632 (P1953), NDL 00043908 (P349), work period 1945-1989 (P2031/P2032). MusicBrainz ebb2a572 links Discogs 530632 and VIAF 102905455.
+      Last single in her lifetime: 川の流れのように (Jan 1989) and おまえに惚れた (1989, single no. 306 on ja.wikipedia); three new
+      couplings came out in June 1990 (nos. 307-309), so 1990 is the last year a release can date a song. Later singles are
+      reissues, except posthumous first issues of unreleased tapes (2003 武蔵流転, 2012 ロカビリー剣法, 2016 さくらの唄 alternate) and the
+      2019 AI-generated 「あれから」, which is not her recording (see open_questions).
+    confidence: 0.85
+    evidence: [https://www.wikidata.org/wiki/Q147811, https://musicbrainz.org/artist/ebb2a572-3424-4e2c-b468-102c4308e4c3, "https://ja.wikipedia.org/wiki/美空ひばり#シングル"]
+roles:
+  primary: singer
+  in_scope: [singer]
+  out_of_scope: [actor, lyricist, composer]
+  _why:
+    reason: >-
+      Singer canon. Acting is out (project rule), but songs she sang in her ~160 films are in. Wikidata also lists lyricist:
+      she wrote some lyrics (ja.wikipedia section ひばりの作詞, e.g. under the pen name 加藤和枝); those songs are in because she sang them,
+      and the lyricist credit is kept as a credit claim, not a separate role.
+    confidence: 0.8
+    evidence: ["https://ja.wikipedia.org/wiki/美空ひばり#ひばりの作詞"]
+canon_model:
+  unit: song
+  version_levels: [work, recording, release]
+  container: album
+  container_has_full_listing: true
+  match_titles_across_containers: true
+  kind_tiers: {single_side: A, film_song: A, album_track: B, live_recording: C}
+  _why:
+    reason: >-
+      The song is the unit: she re-recorded her hits many times (stereo remakes in the 1960s-70s, self-cover albums, live albums),
+      and those are versions, not new works. The schema has no 'single' container, so a Nippon Columbia record (SP, EP, LP) is an
+      'album' container; a single's two sides are its full listing (ja.wikipedia gives A/B titles and catalogue number per single).
+      Film songs are mostly issued as singles too (泣きぬれた人形 theme on A1127); films join through the single, and the few film-only
+      songs are placed by title (match_titles_across_containers).
+    confidence: 0.65
+    evidence: ["https://ja.wikipedia.org/wiki/美空ひばり#シングル", "https://ja.wikipedia.org/wiki/美空ひばり#セルフカバー・アルバム"]
+tiers:
+  A: {label: "Original songs: first issued on her Nippon Columbia singles 1949-1990, or sung by her in her films", target_missing: 0.02}
+  B: {label: "Songs first issued on her albums (covers, standards, jazz, folk and min'yō albums, self-penned and concept albums)", target_missing: 0.05}
+  C: {label: "Live, broadcast and posthumously issued unreleased recordings", target_missing: report_only}
+registers:
+  - name: "美空ひばり大全集 今日の我れに明日は勝つ (Nippon Columbia box, 1989, 517 songs: her original songs)"
+    tiers: [A]
+    access: print
+    role: ground_truth
+    url: "https://ja.wikipedia.org/wiki/美空ひばり#死後"
+    _why:
+      reason: "ja.wikipedia: 'オリジナル楽曲は517曲'; the 1989 box set 『美空ひばり大全集 今日の我れに明日は勝つ』 collects 517 songs (CD and cassette, Oricon album peak 9). Its track list is the register of Tier A originals if the user can get it (print or a saved listing)."
+      confidence: 0.6
+      evidence: ["https://ja.wikipedia.org/wiki/美空ひばり"]
+  - name: ja.wikipedia singles table (美空ひばり#シングル)
+    tiers: [A]
+    access: crawlable
+    role: independent_check
+    url: "https://ja.wikipedia.org/wiki/美空ひばり#シングル"
+    _why:
+      reason: "369 numbered single rows with date, A/B titles and catalogue number; 306 up to 1989 (2 in 1949, 165 in the 1950s, 79 in the 1960s, 41 in the 1970s, 21 in the 1980s, counted 17 Dec 2026). Double A-sides are written A/B; split singles name the other artist's side."
+      confidence: 0.8
+  - name: Official site full discography and filmography (misorahibari.com, Hibari Productions)
+    tiers: [A, B]
+    access: unavailable
+    role: independent_check
+    url: http://www.misorahibari.com/
+    _why:
+      reason: "ja.wikipedia's 主な代表的作品 points to the official site for the full film list and discography. The host is not reachable from the cloud session (proxy refused); robots.txt unknown. The user can save its pages for maestro-import."
+      confidence: 0.5
+sources:
+  - id: jawiki
+    kind: semi
+    lineage: jawiki
+    reliability: 0.8
+    access: crawlable
+    url: "https://ja.wikipedia.org/wiki/美空ひばり"
+    default_tier: A
+    extractor: jawiki_singles
+    sweep: {url: "https://ja.wikipedia.org/wiki/%E7%BE%8E%E7%A9%BA%E3%81%B2%E3%81%B0%E3%82%8A", extractor: jawiki_singles, purpose: spine}
+    _why:
+      reason: "Singles table (A/B sides, dates, catalogue numbers), album lists, film list with release dates and studios, Kōhaku and award tables. The singles table is read by the pack extractor maestros/hibari/extractors/jawiki_singles.py (18 Dec 2026); albums, films and Kōhaku need more readers later."
+      confidence: 0.75
+  - {id: musicbrainz, kind: structured, lineage: musicbrainz, reliability: 0.75, access: api, api_rps: 1, distinct_ids: false, default_tier: B, live_tier: C, url: "https://musicbrainz.org/ws/2/", sweep: {url: "https://musicbrainz.org/ws/2/release?track_artist=ebb2a572-3424-4e2c-b468-102c4308e4c3&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", purpose: spine}, _why: {reason: "Thin for her: 964 recordings, 46 release groups, 78 releases, 38 works (queried 17 Dec 2026), mostly CD-era compilations dated after 1990 (reissues_after keeps them from dating songs). A second lineage for Tiers A and B, not a register.", confidence: 0.7, evidence: ["https://musicbrainz.org/ws/2/recording?artist=ebb2a572-3424-4e2c-b468-102c4308e4c3&limit=1&fmt=json", "https://musicbrainz.org/ws/2/release-group?artist=ebb2a572-3424-4e2c-b468-102c4308e4c3&limit=1&fmt=json"]}}
+  - {id: discogs, kind: structured, lineage: discogs, reliability: 0.75, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, sweep: {url: "https://api.discogs.com/artists/530632/releases?sort=year&per_page=100&page=1", extractor: discogs, purpose: spine}, _why: {reason: "Details only, as for every singer (catalogue numbers, issue years). From the cloud session api.discogs.com answered 401 'You must authenticate' on 17 Dec 2026, so the run needs DISCOGS_TOKEN on the PC.", confidence: 0.6}}
+  - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql", _why: {reason: "65 items with performer (P175) Q147811 and 31 films with cast member (P161) Q147811 (SPARQL 17 Dec 2026): article-level songs and films, used for wikidata_articles and film links.", confidence: 0.7}}
+  - {id: enwiki, kind: semi, lineage: wiki, reliability: 0.6, access: crawlable, url: "https://en.wikipedia.org/wiki/Hibari_Misora"}
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+# From the ja.wikipedia article (Koga 6 mentions, Kawada 7, Akimoto 4, Mitake 2; duets with Tsuruta and Ōmi in the singles
+# table; 三人娘 with Eri and Yukimura). Candidates not found in the fetched pages, to confirm from credits once the canon is
+# built: 米山正夫 (Masao Yoneyama), 西條八十 (Yaso Saijō), Takeo Watanabe. Confidence 0.55.
+collaborators:
+  composers: ["古賀政男 (Masao Koga)", "船村徹 (Tōru Funamura)", "万城目正 (Tadashi Manjōme)", "原六朗 (Rokurō Hara)", "服部良一 (Ryōichi Hattori)", "見岳章 (Akira Mitake)", "岡林信康 (Nobuyasu Okabayashi)", "遠藤実 (Minoru Endō)"]
+  lyricists: ["秋元康 (Yasushi Akimoto)", "石本美由起 (Miyuki Ishimoto)"]
+  co_singers: ["川田晴久 (Haruhisa Kawada)", "鶴田浩二 (Kōji Tsuruta)", "近江俊郎 (Toshirō Ōmi)", "江利チエミ (Chiemi Eri)", "雪村いづみ (Izumi Yukimura)"]
+verification:
+  method: credit
+checksums:
+  - {scope: "original songs (オリジナル楽曲), 1949-1989", total: 517, filter: {tiers: [A]}, source: "https://ja.wikipedia.org/wiki/美空ひばり"}
+  - {scope: "songs recorded in her career (通算レコーディング曲数, ja.wikipedia)", total: 1500, filter: {tiers: [A, B]}, source: "https://ja.wikipedia.org/wiki/美空ひばり"}
+  - {scope: "songs recorded (en.wikipedia, citing [7])", total: 1200, source: "https://en.wikipedia.org/wiki/Hibari_Misora"}
+  - {scope: "Nippon Columbia single records issued 1949-1989 (ja.wikipedia table rows 1-306)", total: 306, filter: {years: [1949, 1989]}, source: "https://ja.wikipedia.org/wiki/美空ひばり#シングル"}
+  - {scope: "NHK Kōhaku Uta Gassen appearances (1954, 1957-1972; 1979 special guest not counted)", total: 17, source: "https://ja.wikipedia.org/wiki/美空ひばり#NHK紅白歌合戦出場歴"}
+taxonomies:
+  style: japanese_popular_genre  # enka, kayōkyoku, min'yō, jazz, mambo, boogie-woogie, rōkyoku-influenced; no shared lexicon yet
+media_links:
+  sources: {}
+# Sales by song (Nippon Columbia, 2000 and 2019 figures: 川の流れのように 2.05M, 柔 1.95M, 悲しい酒 1.55M, 真赤な太陽 1.5M, リンゴ追分 1.4M);
+# Kōhaku songs 1954-1972 (17 songs); Japan Record Award: 1960 singing award, 1965 grand prize (柔), 1973 and 1976 special awards,
+# 1989 special honour; Oricon singles chart from 1968 (not reachable from the cloud session); ja.wikipedia lists her songs sung on
+# Kōhaku by others. No core extractors exist for Kōhaku, JRA or Oricon: they need pack extractors (or wikipedia_list over the
+# ja.wikipedia tables).
+# Evidence: ja.wikipedia 美空ひばり sections ひばり代表曲・シングル売上, 受賞歴, NHK紅白歌合戦出場歴.
+popularity_signals:
+  contemporary: [single, sales, kohaku, japan_record_award, oricon]
+  enduring: [reissues, wikipedia_articles, youtube, lastfm]
+  penetration: [covers, kohaku_covers]
+  esteem: [japan_record_award, expert_posts]
+  lists: expert_lists.tsv
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  # Japanese song titles are rarely the opening line (unlike Hindi film songs), so no field quotes lyrics.
+  lyric_fields: []
+  audio: derived_features_only
+budget:
+  crawl_requests_per_round: 2000
+  per_domain_rps: 0.5
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "Home city for non-film songs (catalogue `city`): she was born in Yokohama but recorded and worked in Tokyo; places.tsv has `tokyo` (Q1490) and no Yokohama row. Recommended: tokyo (no lexicon change); alternative: add a Yokohama row under Japan."
+  - "Register: can you get the track list of the 1989 box 『美空ひばり大全集 今日の我れに明日は勝つ』 (517 originals) or save the official site's discography (misorahibari.com, unreachable from the cloud)? Recommended: save the official discography pages into /mnt/project-files/maestro/manual-imports/hibari/; until then Tier A is checked against the ja.wikipedia singles table and the 517 total."
+  - "Recorded total: ja.wikipedia says 1,500 songs (517 originals), en.wikipedia 1,200. Recommended: keep both as checksums, check only 517 (Tier A) until a primary source settles the total."
+  - "Posthumous first issues of unreleased tapes (2003 武蔵流転, 2012 ロカビリー剣法 and 日和下駄, 2016 さくらの唄 alternate): Tier C as drafted, or Tier A/B by the kind of song? Recommended: Tier C, recording date unknown."
+  - "The 2019 AI-generated single 「あれから」 (her voice rebuilt by AI, a new song issued after death): exclude as not her recording? Recommended: exclude."
+  - "Self-cover albums and stereo remakes of old hits: versions of the original song (drafted), never new units. Confirm."
+  - "Covers of other singers' songs on albums (e.g. 愛の讃歌, 上を向いて歩こう, 舟唄): Tier B as drafted. Confirm."
+  - "New extractors needed: jawiki_singles (ja.wikipedia singles table), and popularity extractors for Kōhaku songs, Japan Record Award and Oricon (from 1968). Recommended: jawiki_singles first (spine), the rest later as enrich."
+  - "Expert voices for gems: none found yet (no English or Japanese gem lists fetched). Recommended: start with your own gem tags; add trusted Japanese critics or blogs when you have them."

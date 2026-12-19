@@ -2,9 +2,13 @@
 # maps_from: | separated labels this node takes, as source:label (catalogue = explorer catalogue genre, hindigeetmala = song
 # category, hfgk = HFGK film subject). Hindi Geetmala categories that are awards or status (Filmfare nominee, All Time Great,
 # Non-Filmi, Unreleased, Remix, Instrumental, Unknown) map to no genre on purpose.
+# World coverage W1 (Amitabh, 17 Dec 2026): music is sorted by function first (art-music, folk-traditional, devotional, popular-song,
+# film-music = film and stage), then region nodes under popular song, then named genres from the research report. musicbrainz:<genre>
+# maps use MusicBrainz genre names (ws/2/genre/all, 17 Dec 2026). South Asian classical, light classical and devotional moved under
+# the function nodes; the old south-asian node is gone.
 id	name	parent	kind	wikidata	maps_from	notes
 music	Music		music			
-film-music	Film music	music	music			Music made for films: songs and scores.
+film-music	Film and stage music	music	music			Music made for films: songs and scores.
 film-song	Film song	film-music	music	Q93540236		
 hindi-film-song	Hindi film song	film-song	music	Q6942022	catalogue:Hindi film songs|catalogue:Hindi film music|catalogue:Hindi and Bengali film songs|catalogue:Hindi and Bengali film music|catalogue:Hindi film lyrics|catalogue:Hindi and Urdu film lyrics|catalogue:Film songs and ghazals|catalogue:Hindi film	Every song from a Hindi film; the forms below are kinds of Hindi film song.
 filmi-ghazal	Film ghazal	hindi-film-song	music	Q281111	hindigeetmala:Ghazals	A ghazal sung in a film. Non-film ghazals sit under South Asian light classical.
@@ -27,17 +31,16 @@ hw-musical-number	Musical number	hollywood-film-song	music	Q661651		A song perfo
 hw-original-song	Original song	hollywood-film-song	music			A song written for a non-musical film (the Academy Award category).
 hw-title-song	Title and theme song	hollywood-film-song	music			
 hw-animated-song	Animated film song	hollywood-film-song	music			Songs from animated musicals (Disney and others).
-film-score	Film score	film-music	music	Q492264	catalogue:Film scores|catalogue:Greek art song, film scores|catalogue:Film scores, jazz piano	Instrumental music written for a film.
-south-asian	South Asian music	music	music			
-indian-classical	Indian classical music	south-asian	music	Q1323698		
-hindustani	Hindustani classical	indian-classical	music	Q1770695	catalogue:Hindustani classical|catalogue:Hindustani classical, sitar	
-carnatic	Carnatic	indian-classical	music	Q956883	catalogue:Carnatic	
-sa-light-classical	South Asian light classical	south-asian	music			
-ghazal	Ghazal	sa-light-classical	music	Q281111	catalogue:Ghazal|hindigeetmala:Non-Filmi Ghazals|hindigeetmala-nonfilm:Ghazals	Non-film ghazals (albums, radio, concerts). Hindi Geetmala's 'Ghazals' on a song from an album (hindigeetmala-nonfilm) lands here, on a film song under Film ghazal.
-qawwali	Qawwali	sa-light-classical	music	Q512410	catalogue:Qawwali|hindigeetmala-nonfilm:Qawwalis	Non-film qawwalis (albums, concerts, shrine recordings).
+film-score	Film score	film-music	music	Q492264	catalogue:Film scores|catalogue:Greek art song, film scores|kind:film_score	Instrumental music written for a film.
+indian-classical	Indian classical music	art-music	music	Q1323698		
+hindustani	Hindustani classical	indian-classical	music	Q1770695	catalogue:Hindustani classical|catalogue:Hindustani classical, sitar|musicbrainz:hindustani classical	
+carnatic	Carnatic	indian-classical	music	Q956883	catalogue:Carnatic|musicbrainz:carnatic classical	
+sa-light-classical	South Asian light classical	art-music	music			
+ghazal	Ghazal	sa-light-classical	music	Q281111	catalogue:Ghazal|hindigeetmala:Non-Filmi Ghazals|hindigeetmala-nonfilm:Ghazals|musicbrainz:ghazal	Non-film ghazals (albums, radio, concerts). Hindi Geetmala's 'Ghazals' on a song from an album (hindigeetmala-nonfilm) lands here, on a film song under Film ghazal.
+qawwali	Qawwali	sa-light-classical	music	Q512410	catalogue:Qawwali|hindigeetmala-nonfilm:Qawwalis|musicbrainz:qawwali	Non-film qawwalis (albums, concerts, shrine recordings).
 sa-light-song	Light song (geet)	sa-light-classical	music		nonfilm-home:ind|nonfilm-home:pak|catalogue:Geet|catalogue:Non-film geet	Non-film songs from albums, radio and concerts that name no other form (geet, nazm, sugam sangeet). A song from a South Asian maestro's album with no ghazal, qawwali or devotional label lands here.
 sufi	Sufi song	sa-light-classical	music	Q1755959	catalogue:Sufi|catalogue:Sufi music|hindigeetmala-nonfilm:Sufi Songs	Kafi and other Sufi poetry sung outside qawwali form. No source labels a song Sufi yet: set by review or a later source.
-sa-devotional	Devotional song	south-asian	music	Q762917	hindigeetmala:Non Filmi - Nazrul Geet|hindigeetmala-nonfilm:Religious Songs|hindigeetmala-nonfilm:Prayer|catalogue:Devotional|catalogue:Bhajan	Non-film devotional songs: bhajans, naats, hamds, shabads.
+sa-devotional	Devotional song	devotional	music	Q762917	hindigeetmala:Non Filmi - Nazrul Geet|hindigeetmala-nonfilm:Religious Songs|hindigeetmala-nonfilm:Prayer|catalogue:Devotional|catalogue:Bhajan|musicbrainz:bhajan	Non-film devotional songs: bhajans, naats, hamds, shabads.
 tamil-film-song	Tamil film song	film-song	music		catalogue:Tamil film music|catalogue:Tamil and Hindi film music	
 pakistani-film-song	Pakistani film song	film-song	music		catalogue:Pakistani film songs	Every song from a Pakistani film (Lollywood and the other centres), from 1948. Its films come from pakmag.net.
 urdu-film-song	Urdu film song (Pakistan)	pakistani-film-song	music		pakmag:Urdu	Pakistani films in Urdu (pakmag.net's film language).
@@ -45,19 +48,140 @@ punjabi-film-song	Punjabi film song (Pakistan)	pakistani-film-song	music		pakmag
 malayalam-film-song	Malayalam film song	film-song	music		catalogue:Malayalam film songs|msidb:Malayalam	Every song from a Malayalam film. Its films come from msidb.org.
 regional-indian-film-song	Indian film song in another language	film-song	music			Songs from Indian films in Punjabi, Gujarati, Marathi, Bengali, Telugu, Kannada and other languages, when a Hindi film canon holds a few. Split by language when such a canon is built.
 popular-song	Popular song	music	music			
-traditional-pop	Traditional pop	popular-song	music	Q1196752	catalogue:Traditional pop	
+traditional-pop	Traditional pop	pop-north-america	music	Q1196752	catalogue:Traditional pop|musicbrainz:traditional pop	
 great-american-songbook	Great American Songbook	traditional-pop	music	Q1151397	catalogue:Great American Songbook	A repertoire of standards, many first heard in Broadway shows and Hollywood films.
-jazz	Jazz	popular-song	music	Q8341	catalogue:Jazz	
-country	Country	popular-song	music	Q83440	catalogue:Country	
-soul	Soul	popular-song	music		catalogue:Soul	
-folk-rock	Folk and rock	popular-song	music		catalogue:Folk and rock	
-chanson	Chanson	popular-song	music	Q1062400	catalogue:Chanson|catalogue:Chanson and pop	
-fado	Fado	popular-song	music		catalogue:Fado	
-latin	Latin American song	popular-song	music		catalogue:Tango|catalogue:Bossa nova|catalogue:MPB, Tropicália|catalogue:Nueva canción|catalogue:Salsa	Split into tango, bossa nova and others when those canons are built.
-arabic-song	Arabic song	popular-song	music		catalogue:Arabic classical song|catalogue:Arabic popular song	
-african-popular	African popular music	popular-song	music		catalogue:Afrobeat|catalogue:South African popular song|catalogue:Morna|catalogue:Mbalax	
-east-asian-popular	East Asian popular song	popular-song	music		catalogue:Mandopop|catalogue:Kayōkyoku, enka	
-western-classical	Western classical	music	music		catalogue:Baroque	
+jazz	Jazz	pop-north-america	music	Q8341	catalogue:Jazz|musicbrainz:jazz	
+country	Country	pop-north-america	music	Q83440	catalogue:Country|musicbrainz:country	
+soul	Soul	pop-north-america	music		catalogue:Soul|musicbrainz:soul	
+folk-rock	Folk and rock	pop-north-america	music		catalogue:Folk and rock|musicbrainz:folk rock	
+chanson	Chanson	pop-europe	music	Q1062400	catalogue:Chanson|catalogue:Chanson and pop|musicbrainz:chanson française	
+fado	Fado	pop-europe	music		catalogue:Fado|musicbrainz:fado	
+latin	Latin American and Caribbean popular music	popular-song	music			Region node: popular music of Latin America and the Caribbean.
+arabic-song	Middle Eastern and North African popular music	popular-song	music		catalogue:Arabic classical song|catalogue:Arabic popular song	
+african-popular	African popular music	popular-song	music		catalogue:South African popular song	
+east-asian-popular	East Asian popular music	popular-song	music			
+western-classical	Western classical	art-music	music		musicbrainz:western classical	
+art-music	Art and classical music	music	music	Q1583807		Music with a theory, a notation or a teaching lineage, usually from courts, temples or concert halls.
+folk-traditional	Folk and traditional music	music	music	Q235858		Community music passed on by ear: work songs, ballads, dance music, epic and praise singing.
+devotional	Devotional and ritual music	music	music	Q1065742		
+baroque	Baroque	western-classical	music	Q8361	catalogue:Baroque|musicbrainz:baroque	
+opera	Opera	western-classical	music	Q1344	musicbrainz:opera	
+arabic-maqam	Arabic classical music	art-music	music	Q12826678		Maqam-based art music; tarab song of Cairo and Aleppo.
+persian-classical	Persian classical music	art-music	music	Q11223087	musicbrainz:persian classical	The radif and its dastgah modes.
+ottoman-classical	Ottoman classical music	art-music	music	Q1518063		Makam art music of the Ottoman court and Mevlevi lodges.
+andalusi	Andalusian classical music	art-music	music	Q623904	musicbrainz:andalusian classical	The nuba suites of the Maghreb, from the courts of al-Andalus.
+peking-opera	Peking opera	art-music	music	Q335101	musicbrainz:chinese opera	
+gagaku	Gagaku	art-music	music	Q718540	musicbrainz:gagaku	Japanese court music.
+gamelan	Gamelan	art-music	music	Q194492	musicbrainz:gamelan	Javanese and Balinese ensemble music.
+celtic	Celtic music	folk-traditional	music	Q854451	musicbrainz:celtic	
+klezmer	Klezmer	folk-traditional	music	Q212944	musicbrainz:klezmer	
+andean	Andean music	folk-traditional	music	Q492096		
+griot	Mande griot song	folk-traditional	music		musicbrainz:griot	Jeli praise and epic song of the Mande world.
+baul	Baul	folk-traditional	music		musicbrainz:baul gaan	
+isicathamiya	Isicathamiya	folk-traditional	music	Q1673922	musicbrainz:isicathamiya	
+gnawa	Gnawa	folk-traditional	music	Q2000173	musicbrainz:gnawa	
+gospel	Gospel	devotional	music	Q180268	musicbrainz:gospel	
+gregorian-chant	Gregorian chant	devotional	music	Q26473	musicbrainz:gregorian chant	
+musical-theatre	Musical theatre	film-music	music	Q2743	musicbrainz:musical	
+zarzuela	Zarzuela	film-music	music	Q148163	musicbrainz:zarzuela	
+operetta	Operetta	film-music	music	Q170384	musicbrainz:operetta	
+pop-north-america	North American popular music	popular-song	music			Region node (United States and Canada).
+pop-europe	European popular music	popular-song	music			Region node.
+pop-south-asia	South Asian popular music	popular-song	music			Region node.
+pop-southeast-asia	Southeast Asian popular music	popular-song	music			Region node.
+pop-oceania	Pacific popular music	popular-song	music			Region node.
+ragtime	Ragtime	pop-north-america	music	Q185652	musicbrainz:ragtime	
+blues	Blues	pop-north-america	music	Q9759	musicbrainz:blues	
+delta-blues	Delta blues	blues	music	Q1127539	musicbrainz:delta blues	
+chicago-blues	Chicago blues	blues	music	Q1071873	musicbrainz:chicago blues	
+swing	Swing	jazz	music	Q203775	musicbrainz:swing	
+bebop	Bebop	jazz	music	Q105513	musicbrainz:bebop	
+bluegrass	Bluegrass	country	music	Q213714	musicbrainz:bluegrass	
+rhythm-and-blues	Rhythm and blues	pop-north-america	music	Q45981	musicbrainz:r&b	
+rock-and-roll	Rock and roll	pop-north-america	music	Q7749	musicbrainz:rock and roll	
+funk	Funk	pop-north-america	music	Q164444	musicbrainz:funk	
+disco	Disco	pop-north-america	music	Q58339	musicbrainz:disco	
+punk	Punk rock	pop-north-america	music	Q3071	musicbrainz:punk rock	Began in New York and London at the same time; filed here once.
+hip-hop	Hip hop	pop-north-america	music	Q11401	musicbrainz:hip hop	
+trap	Trap	hip-hop	music	Q2913982	musicbrainz:trap	
+house	House	pop-north-america	music	Q20502	musicbrainz:house	
+techno	Techno	pop-north-america	music	Q170611	musicbrainz:techno	
+grunge	Grunge	pop-north-america	music	Q11365	musicbrainz:grunge	
+flamenco	Flamenco	pop-europe	music	Q9764	musicbrainz:flamenco	
+rebetiko	Rebetiko	pop-europe	music	Q220528	musicbrainz:rebetiko	
+entekhno	Éntekhno	pop-europe	music	Q53806314		
+canzone-napoletana	Canzone napoletana	pop-europe	music	Q1195630	musicbrainz:canzone napoletana	
+schlager	Schlager	pop-europe	music	Q959583	musicbrainz:schlager	
+cabaret	Cabaret	pop-europe	music		musicbrainz:cabaret	
+beat-music	Beat music	pop-europe	music	Q546264	musicbrainz:beat music	Merseybeat and the British Invasion.
+synth-pop	Synth-pop	pop-europe	music	Q1298934	musicbrainz:synth-pop	
+krautrock	Krautrock	pop-europe	music	Q320592	musicbrainz:krautrock	
+eurodisco	Euro disco	pop-europe	music	Q1374731	musicbrainz:euro-disco	
+grime	Grime	pop-europe	music	Q1166726	musicbrainz:grime	
+son-cubano	Son cubano	latin	music	Q4428744	musicbrainz:son cubano	
+danzon	Danzón	latin	music	Q1165358	musicbrainz:danzón	
+bolero	Bolero	latin	music	Q15830404	musicbrainz:bolero	
+mambo	Mambo	latin	music	Q1646666	musicbrainz:mambo	
+cha-cha-cha	Cha-cha-chá	latin	music	Q16986699	musicbrainz:chachachá	
+salsa	Salsa	latin	music	Q208239	catalogue:Salsa|musicbrainz:salsa	
+tango	Tango	latin	music	Q14390274	catalogue:Tango|musicbrainz:tango	
+samba	Samba	latin	music	Q11403	musicbrainz:samba	
+choro	Choro	latin	music	Q1076539	musicbrainz:choro	
+bossa-nova	Bossa nova	latin	music	Q486263	catalogue:Bossa nova|musicbrainz:bossa nova	
+mpb	MPB	latin	music	Q1046768	catalogue:MPB, Tropicália|musicbrainz:mpb	
+tropicalia	Tropicália	mpb	music	Q1413061	musicbrainz:tropicália	
+nueva-cancion	Nueva canción	latin	music	Q1151259	catalogue:Nueva canción|musicbrainz:nueva canción	
+nueva-trova	Nueva trova	nueva-cancion	music	Q497957	musicbrainz:nueva trova	
+ranchera	Ranchera	latin	music	Q727634	musicbrainz:ranchera	
+cumbia	Cumbia	latin	music	Q723418	musicbrainz:cumbia	
+merengue	Merengue	latin	music	Q282131	musicbrainz:merengue	
+bachata	Bachata	latin	music	Q40461	musicbrainz:bachata	
+calypso	Calypso	latin	music	Q752785	musicbrainz:calypso	
+kompa	Kompa	latin	music	Q2726026	musicbrainz:compas	
+ska	Ska	latin	music	Q54365	musicbrainz:ska	
+reggae	Reggae	latin	music	Q9794	musicbrainz:reggae	
+dub	Dub	reggae	music	Q212688	musicbrainz:dub	
+dancehall	Dancehall	reggae	music	Q474027	musicbrainz:dancehall	
+reggaeton	Reggaeton	latin	music	Q202930	musicbrainz:reggaeton	
+axe	Axé	latin	music	Q1435485	musicbrainz:axé	
+rai	Raï	arabic-song	music	Q839029	musicbrainz:raï	
+arabesk	Arabesk	arabic-song	music	Q623824	musicbrainz:arabesk	Turkish arabesk.
+anatolian-rock	Anatolian rock	arabic-song	music	Q483740	musicbrainz:anatolian rock	
+mizrahi	Mizrahi music	arabic-song	music	Q2738544	musicbrainz:muzika mizrahit	
+highlife	Highlife	african-popular	music	Q963061	musicbrainz:highlife	
+congolese-rumba	Congolese rumba	african-popular	music	Q3453150	musicbrainz:congolese rumba	
+soukous	Soukous	congolese-rumba	music	Q1752683	musicbrainz:soukous	
+juju	Jùjú	african-popular	music	Q1715700	musicbrainz:jùjú	
+fuji	Fuji	african-popular	music	Q3509353	musicbrainz:fuji	
+afrobeat	Afrobeat	african-popular	music	Q388296	catalogue:Afrobeat|musicbrainz:afrobeat	Fela Kuti's genre (1970s).
+afrobeats	Afrobeats	african-popular	music	Q25099840	musicbrainz:afrobeats	West African pop of the 2000s and later; not Afrobeat.
+mbalax	Mbalax	african-popular	music	Q556959	catalogue:Mbalax|musicbrainz:mbalax	
+morna	Morna	african-popular	music	Q502535	catalogue:Morna|musicbrainz:morna	
+mbaqanga	Mbaqanga	african-popular	music	Q1914924	musicbrainz:mbaqanga	
+kwaito	Kwaito	african-popular	music	Q956717	musicbrainz:kwaito	
+amapiano	Amapiano	african-popular	music	Q85741139	musicbrainz:amapiano	
+ethio-jazz	Ethio-jazz	african-popular	music	Q3591962	musicbrainz:ethio-jazz	
+desert-blues	Desert blues	african-popular	music	Q7800608	musicbrainz:desert blues	
+wassoulou	Wassoulou	african-popular	music	Q7972788	musicbrainz:wassoulou	
+taarab	Taarab	african-popular	music	Q1564596	musicbrainz:taarab	
+shidaiqu	Shidaiqu	east-asian-popular	music	Q7496127	musicbrainz:shidaiqu	
+mandopop	Mandopop	east-asian-popular	music	Q973150	catalogue:Mandopop|musicbrainz:mandopop	
+cantopop	Cantopop	east-asian-popular	music	Q853873	musicbrainz:cantopop	
+kayokyoku	Kayōkyoku	east-asian-popular	music	Q1418683	catalogue:Kayōkyoku, enka|musicbrainz:kayōkyoku	
+enka	Enka	east-asian-popular	music	Q873478	musicbrainz:enka	
+city-pop	City pop	east-asian-popular	music	Q11307326	musicbrainz:city pop	
+j-pop	J-pop	east-asian-popular	music	Q131578	musicbrainz:j-pop	
+k-pop	K-pop	east-asian-popular	music	Q213665	musicbrainz:k-pop	
+trot	Trot	east-asian-popular	music	Q485915	musicbrainz:trot	
+kroncong	Kroncong	pop-southeast-asia	music	Q1930107	musicbrainz:keroncong	
+dangdut	Dangdut	pop-southeast-asia	music	Q1159539	musicbrainz:dangdut	
+luk-thung	Luk thung	pop-southeast-asia	music	Q665286	musicbrainz:luk thung	
+opm	OPM	pop-southeast-asia	music		musicbrainz:opm	
+bhangra	Bhangra	pop-south-asia	music	Q854844	musicbrainz:bhangra	
+indipop	Indipop	pop-south-asia	music	Q3535998	musicbrainz:indian pop	
+pakistani-pop	Pakistani pop	pop-south-asia	music			
+asian-underground	Asian Underground	pop-south-asia	music	Q1976128		
+hawaiian	Hawaiian music	pop-oceania	music	Q1071834		
 film	Film		film			
 film-social	Social	film	film	Q7551110	hfgk:Social|hfgk:सामाजिक	Hindi cinema's term for contemporary family and social dramas.
 film-costume	Costume	film	film		hfgk:Costume|hfgk:वेशभूषा प्रधान|hfgk:Costume Drama	Period adventure and romance.

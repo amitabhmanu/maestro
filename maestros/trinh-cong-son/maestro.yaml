@@ -1,0 +1,69 @@
+# Drafted 19 Dec 2026 for W7 (East and Southeast Asia batch). Status draft until Amitabh approves at WG7.
+# Approved by Amitabh 19 Dec 2026 11:15 IST (WG7 East and Southeast Asia: "ok", no page marks): every open question takes its recommended default.
+# Dossier: maestros/trinh-cong-son/dossier.md. Home city for the atlas: places.tsv `ho-chi-minh-city`.
+version: 1
+status: approved
+identity:
+  name: "Trịnh Công Sơn"
+  slug: trinh-cong-son
+  ids: {wikidata: "Q513108", musicbrainz: "71a3bbfa-ccf2-47ff-9183-29540b50b3f1", discogs: "2765451", viaf: "36934318", isni: "0000000120177143", bnf: "120354967"}
+  variants: ["Trịnh Công Sơn", "Trinh Cong Son", "Trinh Công Sơn"]
+  namesakes: ["none found on Wikidata or MusicBrainz"]
+  active: [1958, 2001]
+  died: 2001
+  reissues_after: 2001
+  _why:
+    reason: "Wikidata Q513108 holds MusicBrainz 71a3bbfa, Discogs 2765451, VIAF 36934318, ISNI 0000000120177143 and BnF 120354967; MusicBrainz links the same Wikidata and Discogs ids (checked 19 Dec 2026)."
+    confidence: 0.85
+    evidence: [https://www.wikidata.org/wiki/Q513108, https://musicbrainz.org/artist/71a3bbfa-ccf2-47ff-9183-29540b50b3f1]
+roles:
+  primary: composer
+  in_scope: ["composer", "lyricist", "singer"]
+  out_of_scope: [actor]
+  _why: {reason: "Vietnam's great songwriter ('Diễm xưa', 'Ca dao mẹ', the anti-war songs): over 600 songs, sung above all by Khánh Ly. A song (work) is the unit.", confidence: 0.75}
+canon_model:
+  unit: work
+  version_levels: [work, recording, release]
+  container: none
+  container_has_full_listing: false
+  match_titles_across_containers: true
+  _why: {reason: "The same song was recorded again and reissued on many compilations, so the song (or work) is the unit and recordings and releases are versions; compilations are never containers of new songs.", confidence: 0.7}
+tiers:
+  A: {label: "Songs he wrote that were issued on record in his lifetime", target_missing: 0.05}
+  B: {label: "Songs first recorded after 2001", target_missing: 0.15}
+  C: {label: "Unrecorded songs", target_missing: report_only}
+sources:
+  - {id: musicbrainz, kind: structured, lineage: musicbrainz, reliability: 0.8, access: api, api_rps: 1, distinct_ids: false, default_tier: A, live_tier: B, url: "https://musicbrainz.org/ws/2/", sweep: {url: "https://musicbrainz.org/ws/2/release?artist=71a3bbfa-ccf2-47ff-9183-29540b50b3f1&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", purpose: spine}, _why: {reason: "His own releases (release artist); compilations of others come in from the track-artist browse as Tier B."}}
+  - {id: musicbrainz_tracks, kind: structured, lineage: musicbrainz, reliability: 0.75, access: api, api_rps: 1, distinct_ids: false, default_tier: B, live_tier: B, url: "https://musicbrainz.org/ws/2/", extractor: musicbrainz, sweep: {url: "https://musicbrainz.org/ws/2/release?track_artist=71a3bbfa-ccf2-47ff-9183-29540b50b3f1&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", extractor: musicbrainz, purpose: spine}}
+  - {id: musicbrainz_works, kind: structured, lineage: musicbrainz, reliability: 0.75, access: api, api_rps: 1, distinct_ids: false, default_tier: A, url: "https://musicbrainz.org/ws/2/", extractor: musicbrainz_works, sweep: {url: "https://musicbrainz.org/ws/2/work?artist=71a3bbfa-ccf2-47ff-9183-29540b50b3f1&limit=100&offset=0&fmt=json&inc=artist-rels+work-rels", extractor: musicbrainz_works, purpose: spine}}
+  - {id: discogs, kind: structured, lineage: discogs, reliability: 0.75, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, sweep: {url: "https://api.discogs.com/artists/2765451/releases?sort=year&per_page=100&page=1", extractor: discogs, purpose: spine}, _why: {reason: "Details only (catalogue numbers, first-issue years); needs DISCOGS_TOKEN (401 without one since Dec 2026)."}}
+  - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+verification:
+  method: credit
+taxonomies:
+  style: vietnamese_song_form
+media_links:
+  lyrics_sites: []
+  sources: {}
+popularity_signals:
+  contemporary: []
+  enduring: [reissues, wikipedia_articles, lastfm, youtube]
+  penetration: [covers, samples, film_tv_use]
+  esteem: [critics_lists, hall_of_fame]
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  lyric_fields: []
+  audio: derived_features_only
+budget:
+  crawl_requests_per_round: 2000
+  per_domain_rps: 0.5
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "Unit = work (recommended): Khánh Ly's and others' recordings of a song are recordings of one work."
+  - "Home city for the atlas: `ho-chi-minh-city` (recommended); a record's session place wins where a source gives one."
+  - "Discogs needs DISCOGS_TOKEN (PC only); until then MusicBrainz alone, and the canon stays a draft."
+  - "Expert gem lists: none found in this pass; name trusted critics or give 10-15 calibration picks later."

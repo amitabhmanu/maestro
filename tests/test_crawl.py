@@ -119,3 +119,18 @@ def test_busy_server_is_retried_with_backoff(tmp_path):
     assert page.status == 200 and page.text == "A"
     assert [u for u, _ in web.calls].count("https://ex.org/a") == 3
     assert 5.0 in web.slept and 10.0 in web.slept
+
+
+def test_non_ascii_url_is_encoded_and_reset_connection_retried(tmp_path):
+    web = FakeWeb({"https://ex.org/robots.txt": b"", "https://ex.org/wiki/Ela_%C3%A9_Carioca": b"E"})
+    drops = [ConnectionResetError(104, "reset")]
+    real_open = web.open
+
+    def open_(req, timeout):
+        if "Carioca" in req.full_url and drops:
+            raise urllib.error.URLError(drops.pop(0))
+        return real_open(req, timeout)
+
+    f = Fetcher(tmp_path / "raw", 100, opener=open_, clock=web.clock, sleep=web.sleep)
+    page = f.fetch("https://ex.org/wiki/Ela_é_Carioca")
+    assert page.status == 200 and page.text == "E" and 5.0 in web.slept

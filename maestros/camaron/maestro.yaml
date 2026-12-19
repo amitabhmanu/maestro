@@ -1,0 +1,69 @@
+# Drafted 19 Dec 2026 for W7 (Europe batch). Status draft until Amitabh approves at WG7.
+# Approved by Amitabh 19 Dec 2026 13:01 IST (WG7 Europe: "ok", no page marks): every open question takes its recommended default.
+# Dossier: maestros/camaron/dossier.md. Home city for the atlas: places.tsv `seville`.
+version: 1
+status: approved
+identity:
+  name: "Camarón de la Isla"
+  slug: camaron
+  ids: {wikidata: "Q312093", musicbrainz: "1f25c419-4084-40bc-9bac-c39f375384c5", discogs: "1022514", viaf: "2659229", isni: "0000000080824333", bnf: "13927734g"}
+  variants: ["Camarón de la Isla", "Camarón", "Camaron de la Isla", "José Monje Cruz", "Jose Monge Cruz", "Camarón de la Isla con la colaboración especial de Paco de Lucía"]
+  namesakes: ["none found on Wikidata or MusicBrainz"]
+  active: [1969, 1992]
+  died: 1992
+  reissues_after: 1993
+  _why:
+    reason: "Wikidata Q312093 holds MusicBrainz 1f25c419, Discogs 1022514, VIAF 2659229, ISNI 0000000080824333 and BnF 13927734g; MusicBrainz links the same Wikidata and Discogs ids (checked 19 Dec 2026)."
+    confidence: 0.85
+    evidence: [https://www.wikidata.org/wiki/Q312093, https://musicbrainz.org/artist/1f25c419-4084-40bc-9bac-c39f375384c5]
+roles:
+  primary: singer
+  in_scope: ["singer"]
+  out_of_scope: [actor]
+  _why: {reason: "Flamenco's great cantaor: nine albums with Paco de Lucía (1969-77), then 'La leyenda del tiempo' (1979) with Tomatito and others, to 'Potro de rabia y miel' (1992). The canon is the cantes he sang on record.", confidence: 0.75}
+canon_model:
+  unit: song
+  version_levels: [work, recording, release]
+  container: album
+  container_has_full_listing: true
+  match_titles_across_containers: true
+  _why: {reason: "The same song was recorded again and reissued on many compilations, so the song (or work) is the unit and recordings and releases are versions; compilations are never containers of new songs.", confidence: 0.7}
+tiers:
+  A: {label: "Cantes on records issued in his lifetime (Philips, 1969-1992)", target_missing: 0.05}
+  B: {label: "Live recordings and songs first issued after 1992", target_missing: 0.15}
+  C: {label: "Unissued recordings", target_missing: report_only}
+sources:
+  - {id: musicbrainz, kind: structured, lineage: musicbrainz, reliability: 0.8, access: api, api_rps: 1, distinct_ids: false, default_tier: A, live_tier: B, url: "https://musicbrainz.org/ws/2/", sweep: {url: "https://musicbrainz.org/ws/2/release?artist=1f25c419-4084-40bc-9bac-c39f375384c5&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", purpose: spine}, _why: {reason: "His own releases (release artist); compilations of others come in from the track-artist browse as Tier B."}}
+  - {id: musicbrainz_tracks, kind: structured, lineage: musicbrainz, reliability: 0.75, access: api, api_rps: 1, distinct_ids: false, default_tier: B, live_tier: B, url: "https://musicbrainz.org/ws/2/", extractor: musicbrainz, sweep: {url: "https://musicbrainz.org/ws/2/release?track_artist=1f25c419-4084-40bc-9bac-c39f375384c5&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", extractor: musicbrainz, purpose: spine}}
+  - {id: discogs, kind: structured, lineage: discogs, reliability: 0.75, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, sweep: {url: "https://api.discogs.com/artists/1022514/releases?sort=year&per_page=100&page=1", extractor: discogs, purpose: spine}, _why: {reason: "Details only (catalogue numbers, first-issue years); needs DISCOGS_TOKEN (401 without one since Dec 2026)."}}
+  - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+verification:
+  method: credit
+taxonomies:
+  style: flamenco_palo
+media_links:
+  lyrics_sites: []
+  sources: {}
+popularity_signals:
+  contemporary: []
+  enduring: [reissues, wikipedia_articles, lastfm, youtube]
+  penetration: [covers, samples, film_tv_use]
+  esteem: [critics_lists, hall_of_fame]
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  lyric_fields: []
+  audio: derived_features_only
+budget:
+  crawl_requests_per_round: 2000
+  per_domain_rps: 0.5
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "Home city: his birthplace San Fernando (Cádiz) is not on the atlas map; Seville, flamenco's capital, stands in for it (recommended) until San Fernando is added."
+  - "Albums with Paco de Lucía are his records (recommended): MusicBrainz credits them to both."
+  - "Home city for the atlas: `seville` (recommended); a record's session place wins where a source gives one."
+  - "Discogs needs DISCOGS_TOKEN (PC only); until then MusicBrainz alone, and the canon stays a draft."
+  - "Expert gem lists: none found in this pass; name trusted critics or give 10-15 calibration picks later."
