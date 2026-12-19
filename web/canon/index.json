@@ -992,23 +992,6 @@
    "draft": true
   },
   {
-   "slug": "vysotsky",
-   "name": "Vladimir Vysotsky",
-   "unit": "song",
-   "units": 1839,
-   "file": "canon/vysotsky.json",
-   "generated_at": "2026-12-19T07:11:58+00:00",
-   "wikidata": "Q512",
-   "active": [
-    1960,
-    1980
-   ],
-   "roles": [
-    "singer"
-   ],
-   "draft": true
-  },
-  {
    "slug": "mahalia-jackson",
    "name": "Mahalia Jackson",
    "unit": "song",
@@ -1107,6 +1090,57 @@
    ],
    "roles": [
     "instrumentalist"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "schubert",
+   "name": "Franz Schubert",
+   "unit": "work",
+   "units": 1075,
+   "file": "canon/schubert.json",
+   "generated_at": "2026-12-19T12:03:30+00:00",
+   "wikidata": "Q7312",
+   "active": [
+    1810,
+    1828
+   ],
+   "roles": [
+    "composer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "beatles",
+   "name": "The Beatles",
+   "unit": "song",
+   "units": 400,
+   "file": "canon/beatles.json",
+   "generated_at": "2026-12-19T12:03:30+00:00",
+   "wikidata": "Q1299",
+   "active": [
+    1960,
+    1970
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "vysotsky",
+   "name": "Vladimir Vysotsky",
+   "unit": "song",
+   "units": 450,
+   "file": "canon/vysotsky.json",
+   "generated_at": "2026-12-19T12:21:15+00:00",
+   "wikidata": "Q512",
+   "active": [
+    1960,
+    1980
+   ],
+   "roles": [
+    "singer"
    ],
    "draft": true
   }

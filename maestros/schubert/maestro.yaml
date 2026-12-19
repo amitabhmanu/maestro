@@ -1,0 +1,68 @@
+# Drafted 19 Dec 2026 for W7 (follow-up batch). Status draft until Amitabh approves at WG7.
+# Dossier: maestros/schubert/dossier.md. Home city for the atlas: places.tsv `vienna`.
+version: 1
+status: draft
+identity:
+  name: "Franz Schubert"
+  slug: schubert
+  ids: {wikidata: "Q7312", musicbrainz: "f91e3a88-24ee-4563-8963-fab73d2765ed", discogs: "283469", viaf: "29719275", isni: "0000000120958492", bnf: "13899553z"}
+  variants: ["Franz Schubert", "Franz Peter Schubert", "Schubert", "F. Schubert"]
+  namesakes: ["Franz Schubert (1808-1878), Dresden violinist and composer: ruled out by Wikidata id"]
+  active: [1810, 1828]
+  died: 1828
+  reissues_after: 1828
+  _why:
+    reason: "Wikidata Q7312 holds MusicBrainz f91e3a88, Discogs 283469, VIAF 29719275, ISNI 0000000120958492 and BnF 13899553z; MusicBrainz links the same Wikidata and Discogs ids (checked 19 Dec 2026)."
+    confidence: 0.85
+    evidence: [https://www.wikidata.org/wiki/Q7312, https://musicbrainz.org/artist/f91e3a88-24ee-4563-8963-fab73d2765ed]
+roles:
+  primary: composer
+  in_scope: ["composer"]
+  out_of_scope: [actor]
+  _why: {reason: "Vienna's composer of over 600 Lieder ('Erlkönig', 'Die schöne Müllerin', 'Winterreise'), nine symphonies, chamber and piano music, catalogued by Otto Erich Deutsch (D numbers). His works are the canon; performances are versions.", confidence: 0.75}
+canon_model:
+  unit: work
+  version_levels: [work, recording, release]
+  container: none
+  container_has_full_listing: false
+  match_titles_across_containers: true
+  kind_tiers: {fragment: B, sketch: B, unfinished: B, incomplete: B, lost: C}
+  _why: {reason: "The same song was recorded again and reissued on many compilations, so the song (or work) is the unit and recordings and releases are versions; compilations are never containers of new songs.", confidence: 0.7}
+tiers:
+  A: {label: "Finished works in the Deutsch catalogue", target_missing: 0.05}
+  B: {label: "Fragments, sketches and works completed by others", target_missing: 0.15}
+  C: {label: "Lost works and copies of others' music (Anhang)", target_missing: report_only}
+sources:
+  - {id: wikipedia, kind: semi, lineage: wiki, reliability: 0.8, access: crawlable, default_tier: A, url: "https://en.wikipedia.org/wiki/List_of_compositions_by_Franz_Schubert", extractor: wikipedia_song_table, sweep: {url: "https://en.wikipedia.org/wiki/List_of_compositions_by_Franz_Schubert", extractor: wikipedia_song_table, purpose: spine}, _why: {reason: "Wikipedia's list of Schubert's compositions in Deutsch catalogue order (D numbers as revised, with date): about 1,000 works including fragments and sketches. MusicBrainz's work and release browses time out on him (19 Dec 2026)."}}
+  - {id: discogs, kind: structured, lineage: discogs, reliability: 0.75, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, sweep: {url: "https://api.discogs.com/artists/283469/releases?sort=year&per_page=100&page=1", extractor: discogs, purpose: spine}, _why: {reason: "Details only (catalogue numbers, first-issue years); needs DISCOGS_TOKEN (401 without one since Dec 2026)."}}
+  - {id: wikidata, kind: structured, lineage: wikidata, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+verification:
+  method: credit
+taxonomies:
+  style: classical_form
+media_links:
+  lyrics_sites: []
+  sources: {}
+popularity_signals:
+  contemporary: []
+  enduring: [reissues, wikipedia_articles, lastfm, youtube]
+  penetration: [covers, samples, film_tv_use]
+  esteem: [critics_lists, hall_of_fame]
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  lyric_fields: []
+  audio: derived_features_only
+budget:
+  crawl_requests_per_round: 2000
+  per_domain_rps: 0.5
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "Canon read from Wikipedia's Deutsch-catalogue list (recommended): one unit per D number."
+  - "Fragments and sketches stay in the canon, marked by a note (recommended); the Anhang (copies of others' works, lost works) too."
+  - "Home city for the atlas: `vienna` (recommended); a record's session place wins where a source gives one."
+  - "Discogs needs DISCOGS_TOKEN (PC only); until then MusicBrainz alone, and the canon stays a draft."
+  - "Expert gem lists: none found in this pass; name trusted critics or give 10-15 calibration picks later."

@@ -27,9 +27,16 @@ RULE = ("Same-title rule (10 Dec 2026): one ghazal or qawwali on many releases i
         "version (remix, mix, live, part) stay their own song, per Amitabh's song-merge rule of 20 Nov 2026")
 
 
+# A take is the same piece ("Ko-Ko (take 2)", "Now's the Time (master take)", "alt. take"): such notes
+# never keep recordings apart (Charlie Parker, WG7 North America, 19 Dec 2026).
+TAKE = re.compile(r"^(?:(?:master|alternate|alt\.?|original|issued|unissued|complete|incomplete|rejected)\s+)*"
+                  r"(?:take|tk\.?|breakdown|false start)s?\b[\s\d,/&a-z.-]*$|^(?:master|alternate|alt\.?)$", re.IGNORECASE)
+
+
 def note(label, maestro_words):
-    """What a title adds in brackets, folded, without the maestro's own name."""
-    notes = [" ".join(w for w in fold(n).split() if w not in maestro_words) for n in re.findall(r"\(([^)]*)\)", label or "")]
+    """What a title adds in brackets, folded, without the maestro's own name (take notes left out)."""
+    notes = [" ".join(w for w in fold(n).split() if w not in maestro_words)
+             for n in re.findall(r"\(([^)]*)\)", label or "") if not TAKE.match(n.strip())]
     return " | ".join(n for n in notes if n)
 
 

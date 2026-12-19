@@ -1,0 +1,65 @@
+# Drafted 19 Dec 2026 for W7 (follow-up batch). Status draft until Amitabh approves at WG7.
+# Dossier: maestros/beatles/dossier.md. Home city for the atlas: places.tsv `liverpool`.
+version: 1
+status: draft
+identity:
+  name: "The Beatles"
+  slug: beatles
+  ids: {wikidata: "Q1299", musicbrainz: "b10bbbfc-cf9e-42e0-be17-e2c3e1d2600d", discogs: "82730", viaf: "141205608", isni: "0000000121707484", bnf: "13901884f"}
+  variants: ["The Beatles", "Beatles", "The Silver Beetles", "The Quarrymen"]
+  namesakes: ["none found on Wikidata or MusicBrainz"]
+  active: [1960, 1970]
+  _why:
+    reason: "Wikidata Q1299 holds MusicBrainz b10bbbfc, Discogs 82730, VIAF 141205608, ISNI 0000000121707484 and BnF 13901884f; MusicBrainz links the same Wikidata and Discogs ids (checked 19 Dec 2026)."
+    confidence: 0.85
+    evidence: [https://www.wikidata.org/wiki/Q1299, https://musicbrainz.org/artist/b10bbbfc-cf9e-42e0-be17-e2c3e1d2600d]
+roles:
+  primary: singer
+  in_scope: ["singer", "composer", "lyricist"]
+  out_of_scope: [actor]
+  _why: {reason: "John Lennon, Paul McCartney, George Harrison and Ringo Starr of Liverpool: the Hamburg years, 'Please Please Me' (1963) to 'Let It Be' (1970), and the songs issued later on 'Anthology', 'Live at the BBC' and 'Now and Then' (2023). A group, so its years run from 1960. Members' solo records stay out.", confidence: 0.75}
+canon_model:
+  unit: song
+  version_levels: [work, recording, release]
+  container: album
+  container_has_full_listing: true
+  match_titles_across_containers: true
+  kind_tiers: {main_songs: A, other_released_songs: B, film_documentary_songs: B, unreleased_songs: C}
+  _why: {reason: "The same song was recorded again and reissued on many compilations, so the song (or work) is the unit and recordings and releases are versions; compilations are never containers of new songs.", confidence: 0.7}
+tiers:
+  A: {label: "Songs on the core catalogue (UK albums, singles and EPs, 1962-1970)", target_missing: 0.05}
+  B: {label: "Recordings first issued later (BBC sessions, Anthology, 'Free as a Bird', 'Now and Then')", target_missing: 0.15}
+  C: {label: "Unissued recordings", target_missing: report_only}
+sources:
+  - {id: wikipedia, kind: semi, lineage: wiki, reliability: 0.8, access: crawlable, default_tier: A, url: "https://en.wikipedia.org/wiki/List_of_songs_recorded_by_the_Beatles", extractor: wikipedia_song_table, sweep: {url: "https://en.wikipedia.org/wiki/List_of_songs_recorded_by_the_Beatles", extractor: wikipedia_song_table, purpose: spine}, _why: {reason: "Wikipedia's list of songs recorded by the Beatles: every song on their core catalogue (with album, writers and year) and the other recordings issued later (Anthology, BBC, Live at the Hollywood Bowl), about 300 songs. MusicBrainz has 3,356 releases of theirs and was left out (19 Dec 2026)."}}
+  - {id: discogs, kind: structured, lineage: discogs, reliability: 0.75, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, sweep: {url: "https://api.discogs.com/artists/82730/releases?sort=year&per_page=100&page=1", extractor: discogs, purpose: spine}, _why: {reason: "Details only (catalogue numbers, first-issue years); needs DISCOGS_TOKEN (401 without one since Dec 2026)."}}
+  - {id: wikidata, kind: structured, lineage: wikidata, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+verification:
+  method: credit
+taxonomies:
+  style: pop_form
+media_links:
+  lyrics_sites: []
+  sources: {}
+popularity_signals:
+  contemporary: []
+  enduring: [reissues, wikipedia_articles, lastfm, youtube]
+  penetration: [covers, samples, film_tv_use]
+  esteem: [critics_lists, hall_of_fame]
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  lyric_fields: []
+  audio: derived_features_only
+budget:
+  crawl_requests_per_round: 2000
+  per_domain_rps: 0.5
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "Canon read from Wikipedia's list of their songs instead of MusicBrainz (recommended): 3,356 releases there."
+  - "Home city for the atlas: `liverpool` (recommended); a record's session place wins where a source gives one."
+  - "Discogs needs DISCOGS_TOKEN (PC only); until then MusicBrainz alone, and the canon stays a draft."
+  - "Expert gem lists: none found in this pass; name trusted critics or give 10-15 calibration picks later."
