@@ -76,7 +76,7 @@ def test_arnold_singles_parse():
 def test_filmfare_parse_and_maestro_names(store_for):
     mod = load("rafi", "filmfare")
     rows = mod.parse(FILMFARE)
-    assert [(r["singer"], r["song"], r["won"]) for r in rows] == [
+    assert [(r["person"], r["song"], r["won"]) for r in rows] == [
         ("Mohammed Rafi", "Chaudhvin Ka Chand", True), ("Mukesh", "Some Song", False)]
     s = store_for("rafi")
     assert names_maestro(s, "Mohammad Rafi, Geeta Dutt") and not names_maestro(s, "Mukesh")

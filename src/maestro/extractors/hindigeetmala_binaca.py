@@ -4,8 +4,10 @@ Seed: https://www.hindigeetmala.net/geetmala/binaca_geetmala_1953.php (robots.tx
 Each year's list is split over pages of ten (`?page=2` ...). The first page of a year queues that
 year's other pages; the seed year's first page also queues every other year. Each song is marked up
 with schema.org microdata: rank, title, singers, music director and film (with its year). A song
-whose singers include the maestro becomes a `binaca_geetmala` mention with strength 41 - rank (at
-least 1), like the #1s read from Wikipedia, so the two sources agree on scale.
+that credits the maestro in one of the pack's `roles.in_scope` (singer or music director) becomes a
+`binaca_geetmala` mention with strength 41 - rank (at least 1), like the #1s read from Wikipedia, so
+the two sources agree on scale. The lists name no lyricists: for a lyricist every ranked song is
+recorded with `role_unchecked`, and counts only where it matches a song of the canon by title and film.
 """
 
 from __future__ import annotations
@@ -14,7 +16,7 @@ import re
 from html import unescape
 from urllib.parse import urljoin
 
-from maestro.popularity import names_maestro, record_mention
+from maestro.popularity import credits_maestro, record_mention
 
 SOURCE = "hindigeetmala"
 BASE = "https://www.hindigeetmala.net/geetmala/"
@@ -67,8 +69,10 @@ def extract(ctx) -> None:
                 if y != year:
                     ctx.enqueue(urljoin(BASE, f"binaca_geetmala_{y}.php"), "hindigeetmala_binaca", "enrich")
     for s in data["songs"]:
-        if not names_maestro(ctx.store, ", ".join(s["singers"])):
+        mine = credits_maestro(ctx.store, {"singer": s["singers"], "composer": s["composers"]})
+        if mine is False or (mine is None and not s["film"]):
             continue
         record_mention(ctx, SOURCE, "binaca_geetmala", s["title"], strength=max(1, LIST_LENGTH + 1 - s["rank"]),
                        year=s["film_year"] or year, container=s["film"], rank=s["rank"], list_year=year,
+                       role_unchecked=True if mine is None else None,
                        extractor="hindigeetmala_binaca", note=f"#{s['rank']} in Binaca Geetmala's {year} annual list")

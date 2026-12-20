@@ -1,0 +1,97 @@
+# Drafted 20 Dec 2026 for the composer and lyricist batch (Amitabh: "Add O P Nayyar in this batch. Go with your recos.",
+# plan https://claude.ai/artifact/VVdGYa6gsJANpNJmwf2sjT). Templates: Sajjad Hussain (composer), Makhdoom (lyricist).
+version: 1
+status: approved
+identity:
+  name: "Pritam"
+  slug: pritam
+  ids: {wikidata: "Q3633978", musicbrainz: "52db98c1-0cc9-4aab-9f2d-ea8d359234f3", viaf: "22436430", discogs: "1562807", hindigeetmala: ["pritam_chakraborty", "pritam", "jeet_pritam"]}
+  variants: ["Pritam Chakraborty", "Jeet-Pritam", "Jeet - Pritam", "Jeet Pritam", "प्रीतम"]
+  not_names: ["Amrita Pritam", "Pritam Singh", "Pritam Kaur", "Pritam Ahmed"]
+  namesakes: []
+  active: [2001, 2026]
+  _why:
+    reason: "Wikidata Q3633978 (entity data, 20 Dec 2026: MusicBrainz, Discogs, VIAF ids); HFGK person ids from the Hindi film register dump v6. No HFGK: his work starts in 2001."
+    confidence: 0.85
+    evidence: ["https://www.wikidata.org/wiki/Q3633978", "https://www.hindigeetmala.net/music_director/pritam_chakraborty.php"]
+roles:
+  primary: composer
+  in_scope: [composer]
+  out_of_scope: ["singer", "lyricist"]
+  _why:
+    reason: "Composer canon: the songs he composed. Songs he sang count only where he composed them."
+    confidence: 0.85
+canon_model:
+  unit: song
+  version_levels: [work, recording, release]
+  container: film
+  container_has_full_listing: true
+  _why:
+    reason: "Same shape as the singer canons: songs in films, every song of a film listed. After 1985 Hindi Geetmala lists each film’s songs."
+    confidence: 0.85
+tiers:
+  A: {label: "Hindi film songs he composed, from released films", target_missing: 0.01}
+  B: {label: "Hindi non-film songs and singles he composed", target_missing: report_only}
+  C: {label: "Unreleased or shelved films", target_missing: report_only}
+registers:
+  - name: Hindi Geetmala (music_director pages)
+    tiers: [A, B]
+    access: crawlable
+    role: ground_truth
+    url: "https://www.hindigeetmala.net/music_director/pritam_chakraborty.php"
+    _why:
+      reason: "HFGK stops at 1985; Hindi Geetmala lists his songs film by film with credits (810+ (pritam_chakraborty), 200+ (pritam), 20+ (jeet_pritam) songs, 20 Dec 2026)."
+      confidence: 0.75
+  - name: Hindi film register (maestros/hindi-films), all Hindi films with HFGK songs to 1985 and Wikipedia track listings after
+    tiers: [A]
+    access: crawlable
+    role: independent_check
+    _why:
+      reason: "306 new songs in 54 films (a floor: the register is thin after 1985) with him as composer in the register snapshot (20 Dec 2026, reused songs left out)."
+      confidence: 0.7
+sources:
+  - {id: hindigeetmala, kind: semi, lineage: hindigeetmala, reliability: 0.85, access: crawlable, url: "https://www.hindigeetmala.net", non_film_tier: B, extractor: hindigeetmala, sweep: {url: "https://www.hindigeetmala.net/music_director/pritam_chakraborty.php", extractor: hindigeetmala, purpose: spine}, _why: {reason: "810+ (pritam_chakraborty), 200+ (pritam), 20+ (jeet_pritam) songs on the site (20 Dec 2026): the spine. Its non-film albums are Tier B."}}
+  - {id: wikipedia_ragas, kind: semi, lineage: wiki, reliability: 0.6, access: crawlable, url: "https://en.wikipedia.org/wiki/List_of_film_songs_based_on_ragas", unit_mode: enrich, extractor: wikipedia_ragas, sweep: {url: "https://en.wikipedia.org/wiki/List_of_film_songs_based_on_ragas", extractor: wikipedia_ragas, purpose: enrich}}
+  - {id: discogs, kind: structured, lineage: discogs, reliability: 0.75, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, sweep: {url: "https://api.discogs.com/artists/1562807/releases?sort=year&per_page=100&page=1", extractor: discogs, purpose: spine}, _why: {reason: "Catalogue numbers and issue years on songs the canon already has; adds no songs."}}
+  - {id: wikipedia, kind: semi, lineage: wiki, reliability: 0.6, access: crawlable, url: https://en.wikipedia.org/wiki/Filmfare_Awards, _why: {reason: "Popularity evidence: Filmfare award pages and Binaca Geetmala, read with --purpose enrich."}}
+  - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+  - {id: atulsongaday, kind: semi, lineage: atul, reliability: 0.75, access: unavailable, url: https://atulsongaday.me}  # bot challenge: reuse the saved "List of songs yearwise" page
+  - {id: songsofyore, kind: prose, lineage: songsofyore, reliability: 0.75, access: unavailable, url: https://www.songsofyore.com}  # robots.txt shuts out AI crawlers: import posts the user saves
+lexicon:
+  people_aliases: [../hindi-films/lexicon/people.tsv]
+  not_people: ../hindi-films/lexicon/not_people.tsv
+  styles: ../hindi-films/lexicon/ragas.tsv
+  lyric_stopwords: ../hindi-films/lexicon/lyric_stopwords.tsv
+  lyric_concepts: ../hindi-films/lexicon/lyric_concepts.tsv
+  lyric_variants: ../hindi-films/lexicon/lyric_variants.tsv
+collaborators:
+  singers: ["Arijit Singh", "KK", "Atif Aslam", "Shreya Ghoshal", "Sunidhi Chauhan"]
+  lyricists: ["Amitabh Bhattacharya", "Irshad Kamil", "Sayeed Quadri", "Neelesh Misra"]
+verification:
+  method: credit
+taxonomies:
+  style: raga
+media_links:
+  lyrics_sites: [hindigeetmala.net, atulsongaday.me]
+  sources: {}
+popularity_signals:
+  contemporary: [binaca_geetmala, filmfare]
+  enduring: [reissues, wikipedia_articles, youtube, lastfm]
+  esteem: [songsofyore, expert_posts, atulsongaday]
+  lists: expert_lists.tsv
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  lyric_fields: [title, title_hi]
+  audio: derived_features_only
+budget:
+  crawl_requests_per_round: 1000
+  per_domain_rps: 0.5
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "Jeet-Pritam (2001-2003) credits count as his (Amitabh, 20 Dec 2026)."
+  - "Hindi Geetmala files him under three pages; songs on two of them are merged by the resolver."
+  - "Background scores: left out for now (Amitabh, 20 Dec 2026)."
