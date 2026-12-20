@@ -104,10 +104,30 @@ def record_mention(ctx, source_id: str, signal: str, title: str, *, strength: fl
 
 
 def names_maestro(store: Store, text: str) -> bool:
-    """Whether a credit line ("Mohammed Rafi, Geeta Dutt") names the maestro under any listed variant."""
+    """Whether a credit line ("Mohammed Rafi, Geeta Dutt") names the maestro under any listed variant.
+
+    Names in `identity.not_names` hold the maestro's name but are other people ("Rajesh Roshan" in
+    Roshan's canon, "Sahir Bhopali" in Sahir Ludhianvi's): they are taken out of the line first."""
     ident = store.pack.data["identity"]
+    mine = {fold(n) for n in [ident["name"], *ident.get("variants", [])]} - {""}
+    others = {fold(n) for n in ident.get("not_names", [])} - {""} - mine
     folded = f" {fold(text)} "
-    return any(f" {fold(n)} " in folded for n in [ident["name"], *ident.get("variants", [])] if fold(n))
+    if not others:
+        return any(f" {n} " in folded for n in mine)
+    # Longest name first, so "Ravi Shankar Sharma" (the composer) wins over "Ravi Shankar" (another).
+    for name in sorted(mine | others, key=len, reverse=True):
+        folded = folded.replace(f" {name} ", " \x01 " if name in mine else " \x02 ")
+    return "\x01" in folded
+
+
+def credits_maestro(store: Store, by_role: dict[str, Any]) -> bool | None:
+    """Whether a row's credits ({"singer": "Lata Mangeshkar, Rafi", "composer": ["Naushad"]}) give the
+    maestro one of the pack's `roles.in_scope`. None when the row names none of those roles (a Binaca
+    list that gives singers and composers, read for a lyricist): the caller cannot tell."""
+    known = [r for r in store.pack.data["roles"]["in_scope"] if by_role.get(r) is not None]
+    if not known:
+        return None
+    return any(names_maestro(store, v if isinstance(v, str) else ", ".join(v)) for v in (by_role[r] for r in known))
 
 
 # ---- reading the canon ------------------------------------------------------------------
@@ -683,6 +703,8 @@ def score_canon(store: Store, include_private: bool = False) -> dict[str, Any]:
                 if uid is not None:
                     break
                 uid = matcher.match({**v, "title": alt})
+        if uid is None and v.get("role_unchecked"):
+            continue  # a ranked song read without the maestro's role on it: only a match counts
         if uid is None:
             unmatched.append({"signal": v["signal"], "title": v["title"], "year": v.get("year"),
                               "container": v.get("container"), "note": v.get("note"), "source": m["source_id"]})

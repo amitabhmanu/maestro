@@ -1,0 +1,99 @@
+# Drafted 20 Dec 2026 for the composer and lyricist batch (Amitabh: "Add O P Nayyar in this batch. Go with your recos.",
+# plan https://claude.ai/artifact/VVdGYa6gsJANpNJmwf2sjT). Templates: Sajjad Hussain (composer), Makhdoom (lyricist).
+version: 1
+status: approved
+identity:
+  name: "Roshan"
+  slug: roshan
+  ids: {wikidata: "Q7368804", musicbrainz: "f5fce6b8-40c9-41e0-baa9-63c7cf112f94", viaf: "9288380", discogs: "2887491", hfgk: "1927", hindigeetmala: "roshan"}
+  variants: ["Roshan Lal Nagrath", "रोशन"]
+  not_names: ["Rajesh Roshan", "Rakesh Roshan", "Hrithik Roshan", "Roshan Ara Begum", "Roshan Kumari", "Roshan Abbas", "Roshan Seth", "Roshan Taneja", "Roshan Mathew"]
+  namesakes: []
+  active: [1949, 1967]
+  died: 1967
+  reissues_after: 1970
+  _why:
+    reason: "Wikidata Q7368804 (entity data, 20 Dec 2026: MusicBrainz, Discogs, VIAF ids); HFGK person ids from the Hindi film register dump v6. HFGK 1927 is the composer (501 composer credits, 1949-1973, the last films released after his death); 17704 'Roshan' (Maldar 1951) is someone else."
+    confidence: 0.85
+    evidence: ["https://www.wikidata.org/wiki/Q7368804", "https://hamraaz.org/filmssite/public/person.php?id=1927", "https://www.hindigeetmala.net/music_director/roshan.php"]
+roles:
+  primary: composer
+  in_scope: [composer]
+  out_of_scope: ["singer", "lyricist"]
+  _why:
+    reason: "Composer canon: the songs he composed. Songs he sang count only where he composed them."
+    confidence: 0.85
+canon_model:
+  unit: song
+  version_levels: [work, recording, release]
+  container: film
+  container_has_full_listing: true
+  _why:
+    reason: "Same shape as the singer canons: songs in films, every song of a film listed. HFGK lists every song of every Hindi film to 1985."
+    confidence: 0.85
+tiers:
+  A: {label: "Hindi film songs he composed, from released films", target_missing: 0.01}
+  B: {label: "Hindi non-film songs he composed", target_missing: report_only}
+  C: {label: "Unreleased or shelved films", target_missing: report_only}
+registers:
+  - name: HFGK Online V2.0 (Hindi Film Geet Kosh database, films and songs 1931-1985)
+    tiers: [A]
+    access: crawlable
+    role: ground_truth
+    url: "https://hamraaz.org/filmssite/public/person.php?id=1927"
+    _why:
+      reason: The person's HFGK filmography; the hamraaz extractor counts a song as theirs when they hold one of roles.in_scope on it, and reads every listed HFGK id's filmography. It stops at 1985. Same permission caveat as Rafi and Lata.
+      confidence: 0.85
+  - name: Hindi film register (maestros/hindi-films), all Hindi films with HFGK songs to 1985 and Wikipedia track listings after
+    tiers: [A]
+    access: crawlable
+    role: independent_check
+    _why:
+      reason: "420 new songs in 59 films with him as composer in the register snapshot (20 Dec 2026, reused songs left out)."
+      confidence: 0.7
+sources:
+  - {id: hfgk_online, kind: structured, lineage: hfgk, reliability: 0.95, access: crawlable, url: "https://hamraaz.org/filmssite/public/", sweep: {url: "https://hamraaz.org/filmssite/public/person.php?id=1927", extractor: hamraaz, purpose: spine}, container_url: "https://hamraaz.org/filmssite/public/film.php?id={xref}"}
+  - {id: hindigeetmala, kind: semi, lineage: hindigeetmala, reliability: 0.85, access: crawlable, url: "https://www.hindigeetmala.net", unit_mode: enrich, enrich_until: 1985, non_film_tier: B, extractor: hindigeetmala, sweep: {url: "https://www.hindigeetmala.net/music_director/roshan.php", extractor: hindigeetmala, purpose: spine}, _why: {reason: "430+ songs on the site (20 Dec 2026). Details only to 1985, where it mostly copies HFGK; from 1986 it creates his songs, and his non-film songs are Tier B."}}
+  - {id: wikipedia_ragas, kind: semi, lineage: wiki, reliability: 0.6, access: crawlable, url: "https://en.wikipedia.org/wiki/List_of_film_songs_based_on_ragas", unit_mode: enrich, extractor: wikipedia_ragas, sweep: {url: "https://en.wikipedia.org/wiki/List_of_film_songs_based_on_ragas", extractor: wikipedia_ragas, purpose: enrich}}
+  - {id: discogs, kind: structured, lineage: discogs, reliability: 0.75, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, sweep: {url: "https://api.discogs.com/artists/2887491/releases?sort=year&per_page=100&page=1", extractor: discogs, purpose: spine}, _why: {reason: "Catalogue numbers and issue years on songs the canon already has; adds no songs."}}
+  - {id: wikipedia, kind: semi, lineage: wiki, reliability: 0.6, access: crawlable, url: https://en.wikipedia.org/wiki/Filmfare_Awards, _why: {reason: "Popularity evidence: Filmfare award pages and Binaca Geetmala, read with --purpose enrich."}}
+  - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+  - {id: atulsongaday, kind: semi, lineage: atul, reliability: 0.75, access: unavailable, url: https://atulsongaday.me}  # bot challenge: reuse the saved "List of songs yearwise" page
+  - {id: songsofyore, kind: prose, lineage: songsofyore, reliability: 0.75, access: unavailable, url: https://www.songsofyore.com}  # robots.txt shuts out AI crawlers: import posts the user saves
+lexicon:
+  people_aliases: [../hindi-films/lexicon/people.tsv]
+  not_people: ../hindi-films/lexicon/not_people.tsv
+  styles: ../hindi-films/lexicon/ragas.tsv
+  lyric_stopwords: ../hindi-films/lexicon/lyric_stopwords.tsv
+  lyric_concepts: ../hindi-films/lexicon/lyric_concepts.tsv
+  lyric_variants: ../hindi-films/lexicon/lyric_variants.tsv
+collaborators:
+  singers: ["Lata Mangeshkar", "Mohammed Rafi", "Mukesh", "Asha Bhosle"]
+  lyricists: ["Sahir Ludhianvi", "Indeevar", "Kidar Sharma", "Majrooh Sultanpuri"]
+verification:
+  method: credit
+taxonomies:
+  style: raga
+media_links:
+  lyrics_sites: [hindigeetmala.net, atulsongaday.me]
+  sources: {}
+popularity_signals:
+  contemporary: [binaca_geetmala, filmfare]
+  enduring: [reissues, wikipedia_articles, youtube, lastfm]
+  esteem: [songsofyore, expert_posts, atulsongaday]
+  lists: expert_lists.tsv
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  lyric_fields: [title, title_hi]
+  audio: derived_features_only
+budget:
+  crawl_requests_per_round: 1000
+  per_domain_rps: 0.5
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "Films released after his death in 1967 (Anokhi Raat 1968) stay in Tier A; reissues are dated after 1970."
+  - "Background scores: left out for now (Amitabh, 20 Dec 2026)."

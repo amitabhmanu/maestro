@@ -93,7 +93,14 @@ def extract(ctx) -> None:
     url = ctx.page.url
     if "person.php" in url:
         years = _year_range(ctx.options.get("years"))
-        is_maestro = re.search(r"id=(\d+)", url).group(1) == maestro_person_id(ctx.store)
+        pid = re.search(r"id=(\d+)", url).group(1)
+        ids = maestro_person_ids(ctx.store)
+        is_maestro = pid in ids
+        if pid == ids[0]:
+            # The maestro's other records (a team such as "Rahman Varma + Khayyam", a second spelling):
+            # their filmographies hold films the main page may not list.
+            for other in ids[1:]:
+                ctx.enqueue(urljoin(BASE, f"person.php?id={other}"), "hamraaz", "spine")
         for film in parse_person(ctx.page.text):
             if years and (film["year"] is None or not years[0] <= film["year"] <= years[1]):
                 continue
