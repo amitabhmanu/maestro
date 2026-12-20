@@ -1,0 +1,92 @@
+# Drafted 20 Dec 2026 for the maestros of Amitabh's own song folder ("go ahead" on the plan, 20 Dec 2026).
+# Template: sajjad-hussain (composer) and makhdoom (lyricist).
+version: 1
+status: draft
+identity:
+  name: Indeevar
+  slug: indeevar
+  ids: {wikidata: "Q2723276", musicbrainz: "7626dfe5-2d0b-4a18-a39c-7b4fc3d4a0b4", viaf: "75862690", discogs: "707712", hfgk: "4606", hindigeetmala: "indeevar"}
+  variants: ["Indivar", "Shyamlal Babu Rai", "इंदीवर"]
+  namesakes: []
+  active: [1946, 1997]
+  died: 1997
+  reissues_after: 1997
+  _why:
+    reason: "Wikidata Q2723276 and the ids in its claims (entity data, 20 Dec 2026). HFGK person 4606 is the lyricist credit on the film pages already in the singers' stores. Active years from the Hindi film register's dated songs."
+    confidence: 0.85
+    evidence: [https://www.wikidata.org/wiki/Q2723276, "https://hamraaz.org/filmssite/public/person.php?id=4606", "https://www.hindigeetmala.net/lyricist/indeevar.php"]
+roles:
+  primary: lyricist
+  in_scope: [lyricist]
+  out_of_scope: [singer, composer]
+  _why:
+    reason: "Lyricist canon: the songs with his words. Other music roles are an open question."
+    confidence: 0.8
+canon_model:
+  unit: song
+  version_levels: [work, recording, release]
+  container: film
+  container_has_full_listing: true
+  _why:
+    reason: Same shape as Rafi's and Lata's canons. HFGK lists every song of every Hindi film to 1985, with song-level credits.
+    confidence: 0.9
+tiers:
+  A: {label: "Hindi film songs with his words, from released films", target_missing: 0.01}
+  C: {label: "Unreleased or shelved films", target_missing: report_only}
+registers:
+  - name: HFGK Online V2.0 (Hindi Film Geet Kosh database, films and songs 1931-1985)
+    tiers: [A]
+    access: crawlable
+    role: ground_truth
+    url: "https://hamraaz.org/filmssite/public/person.php?id=4606"
+    _why:
+      reason: The HFGK filmography; the hamraaz extractor counts a song as theirs when they hold one of roles.in_scope on it. It stops at 1985. Same permission caveat as Rafi and Lata.
+      confidence: 0.85
+  - name: Hindi film register (maestros/hindi-films), all Hindi films with HFGK songs to 1985 and Wikipedia track listings after
+    tiers: [A]
+    access: crawlable
+    role: independent_check
+    _why:
+      reason: "1,012 new songs in 316 films credited to Indeevar as lyricist in the published register (20 Dec 2026)."
+      confidence: 0.7
+sources:
+  - {id: hfgk_online, kind: structured, lineage: hfgk, reliability: 0.95, access: crawlable, url: "https://hamraaz.org/filmssite/public/", sweep: {url: "https://hamraaz.org/filmssite/public/person.php?id=4606", extractor: hamraaz, purpose: spine}, container_url: "https://hamraaz.org/filmssite/public/film.php?id={xref}"}
+  - {id: hindigeetmala, kind: semi, lineage: hindigeetmala, reliability: 0.85, access: crawlable, url: "https://www.hindigeetmala.net", unit_mode: enrich, enrich_until: 1985, extractor: hindigeetmala, sweep: {url: "https://www.hindigeetmala.net/lyricist/indeevar.php", extractor: hindigeetmala, purpose: spine}, _why: {reason: "Adds details to 1985, where HFGK is complete, and the songs of later films."}}
+  - {id: wikipedia_ragas, kind: semi, lineage: wiki, reliability: 0.6, access: crawlable, url: "https://en.wikipedia.org/wiki/List_of_film_songs_based_on_ragas", unit_mode: enrich, extractor: wikipedia_ragas, sweep: {url: "https://en.wikipedia.org/wiki/List_of_film_songs_based_on_ragas", extractor: wikipedia_ragas, purpose: enrich}}
+  - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+  - {id: songsofyore, kind: prose, lineage: songsofyore, reliability: 0.75, access: unavailable, url: https://www.songsofyore.com}  # robots.txt shuts out AI crawlers: import posts the user saves
+lexicon:
+  people_aliases: [../hindi-films/lexicon/people.tsv]
+  not_people: ../hindi-films/lexicon/not_people.tsv
+  styles: ../hindi-films/lexicon/ragas.tsv
+  lyric_stopwords: ../hindi-films/lexicon/lyric_stopwords.tsv
+  lyric_concepts: ../hindi-films/lexicon/lyric_concepts.tsv
+  lyric_variants: ../hindi-films/lexicon/lyric_variants.tsv
+collaborators:
+  composers: ["Kalyanji-Anandji", "Bapi Lahiri", "Usha Khanna", "Rajesh Roshan", "Shankar-Jaikishan", "Sapan-Jagmohan", "Roshan", "Shyamal Mitra", "Madan Mohan"]
+verification:
+  method: credit
+taxonomies:
+  style: raga
+media_links:
+  lyrics_sites: [hindigeetmala.net, atulsongaday.me]
+  sources: {}
+popularity_signals:
+  contemporary: [binaca_geetmala, filmfare]
+  enduring: [reissues, wikipedia_articles, youtube, lastfm]
+  esteem: [songsofyore, expert_posts, atulsongaday]
+  lists: expert_lists.tsv
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  lyric_fields: [title, title_hi]
+  audio: derived_features_only
+budget:
+  crawl_requests_per_round: 600
+  per_domain_rps: 0.5
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "None yet: to be filled from the first round of review."
