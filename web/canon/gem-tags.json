@@ -1,9 +1,33 @@
 {
  "format": "maestro-gem-tags/1",
  "kind": "site",
- "exported_at": "2026-12-12T12:47:11Z",
+ "exported_at": "2026-12-20T11:01:17Z",
  "about": "Gem tags shown to every visitor of the public explorer site (from the ledger).",
  "tags": [
+  {
+   "maestro": "asha",
+   "unit": 2474,
+   "title": "Pyar Par Bas To Nahin Hai",
+   "year": 1958,
+   "container": "Sone Ki Chidiya",
+   "tagged_at": "2026-12-14T13:23:10.842Z"
+  },
+  {
+   "maestro": "asha",
+   "unit": 2582,
+   "title": "Abhi Na Jao Chhod Kar",
+   "year": 1961,
+   "container": "Ham Donon",
+   "tagged_at": "2026-12-14T13:29:05.314Z"
+  },
+  {
+   "maestro": "asha",
+   "unit": 2642,
+   "title": "Leke Pahla Pahla Pyar",
+   "year": 1956,
+   "container": "C I D",
+   "tagged_at": "2026-12-14T13:15:57.162Z"
+  },
   {
    "maestro": "asha",
    "unit": 2643,
@@ -46,11 +70,35 @@
   },
   {
    "maestro": "asha",
+   "unit": 4857,
+   "title": "Hamdam Mere",
+   "year": 1963,
+   "container": "Phir Wohi Dil Laya Hoon",
+   "tagged_at": "2026-12-14T13:37:58.561Z"
+  },
+  {
+   "maestro": "asha",
    "unit": 4869,
    "title": "Tujhko Mera Pyar Pukare",
    "year": 1963,
    "container": "Gumraah",
    "tagged_at": "2026-12-12T12:08:27.232Z"
+  },
+  {
+   "maestro": "asha",
+   "unit": 4872,
+   "title": "Aa Ja Aa Ja Re",
+   "year": 1963,
+   "container": "Gumraah",
+   "tagged_at": "2026-12-14T13:32:38.961Z"
+  },
+  {
+   "maestro": "asha",
+   "unit": 4904,
+   "title": "Chehre Pe Khushi Chha Jati Hai",
+   "year": 1965,
+   "container": "Waqt",
+   "tagged_at": "2026-12-14T13:43:41.513Z"
   },
   {
    "maestro": "asha",
@@ -70,6 +118,22 @@
   },
   {
    "maestro": "asha",
+   "unit": 4913,
+   "title": "Jab Chali Thandi Hawa",
+   "year": 1966,
+   "container": "Do Badan",
+   "tagged_at": "2026-12-14T13:48:36.417Z"
+  },
+  {
+   "maestro": "asha",
+   "unit": 4948,
+   "title": "Humne Toh Dil Ko Aapke Kadmon Pe",
+   "year": 1965,
+   "container": "Mere Sanam",
+   "tagged_at": "2026-12-14T13:44:08.401Z"
+  },
+  {
+   "maestro": "asha",
    "unit": 4949,
    "title": "Jaiye Aap Kahan Jayenge",
    "year": 1965,
@@ -86,6 +150,46 @@
   },
   {
    "maestro": "asha",
+   "unit": 5407,
+   "title": "Dum maro dum",
+   "year": 1971,
+   "container": "Hare Rama Hare Krishna",
+   "tagged_at": "2026-12-14T15:38:20.309Z"
+  },
+  {
+   "maestro": "asha",
+   "unit": 5563,
+   "title": "Kehdoon Tumhen",
+   "year": 1975,
+   "container": "Deewar",
+   "tagged_at": "2026-12-14T16:37:35.899Z"
+  },
+  {
+   "maestro": "asha",
+   "unit": 5637,
+   "title": "Chura Liya Hai Tumne Jo Dil Ko",
+   "year": 1973,
+   "container": "Yadon Ki Barat",
+   "tagged_at": "2026-12-14T16:35:13.357Z"
+  },
+  {
+   "maestro": "asha",
+   "unit": 5914,
+   "title": "Reshmi Shalwar Kurta Jali Ka (V1)",
+   "year": 1957,
+   "container": "Naya Daur",
+   "tagged_at": "2026-12-14T13:19:29.458Z"
+  },
+  {
+   "maestro": "asha",
+   "unit": 5915,
+   "title": "Maang Ke Saath Tumhara",
+   "year": 1957,
+   "container": "Naya Daur",
+   "tagged_at": "2026-12-14T13:18:14.337Z"
+  },
+  {
+   "maestro": "asha",
    "unit": 6301,
    "title": "In Aankhon Ki Masti",
    "year": 1981,
@@ -94,11 +198,27 @@
   },
   {
    "maestro": "asha",
+   "unit": 6341,
+   "title": "Yeh Vaada Raha",
+   "year": 1982,
+   "container": "Yah Vada Raha",
+   "tagged_at": "2026-12-14T16:43:15.731Z"
+  },
+  {
+   "maestro": "asha",
    "unit": 6734,
    "title": "Kisi Nazar Ko",
    "year": 1985,
    "container": "Aitabar",
    "tagged_at": "2026-12-12T12:08:27.130Z"
+  },
+  {
+   "maestro": "asha",
+   "unit": 12364,
+   "title": "Dekho Qasam Se-2, Kahate Hain Tumase Han, Tum Bhi Jaloge",
+   "year": 1957,
+   "container": "Tumsa Nahin Dekha",
+   "tagged_at": "2026-12-14T13:17:00.841Z"
   },
   {
    "maestro": "asha",
@@ -149,12 +269,124 @@
    "tagged_at": "2026-12-12T12:08:27.246Z"
   },
   {
+   "maestro": "beatles",
+   "unit": 61,
+   "title": "Eleanor Rigby",
+   "year": 1966,
+   "container": "Revolver",
+   "tagged_at": "2026-12-20T10:59:21.894Z"
+  },
+  {
+   "maestro": "beatles",
+   "unit": 87,
+   "title": "Here Comes the Sun",
+   "year": 1969,
+   "container": "Abbey Road",
+   "tagged_at": "2026-12-20T10:59:21.895Z"
+  },
+  {
    "maestro": "eddy-arnold",
    "unit": 614,
    "title": "COOL WATER",
    "year": 1962,
    "container": "5 March 1962 RCA Victor Studio, 1611 Hawkins St., Nashville, TN",
    "tagged_at": "2026-12-12T12:08:27.051Z"
+  },
+  {
+   "maestro": "geeta-dutt",
+   "unit": 3250,
+   "title": "De Bhi Chuke Ham Dil Nazarana Dil Ka, Are Chhodo Bhi Ye Rag Purana",
+   "year": 1952,
+   "container": "Jaal",
+   "tagged_at": "2026-12-13T15:44:44.535Z"
+  },
+  {
+   "maestro": "geeta-dutt",
+   "unit": 3883,
+   "title": "Babu Ji Dhire Chalana, Pyar Men Zara Sanbhalana Han",
+   "year": 1954,
+   "container": "Aar Paar",
+   "tagged_at": "2026-12-13T15:46:28.007Z"
+  },
+  {
+   "maestro": "geeta-dutt",
+   "unit": 3886,
+   "title": "Hun Abhi Main Javan Ai Dil, Behosh Hun Bin Piye, Kal Ka Bhi Gham Kisalie",
+   "year": 1954,
+   "container": "Aar Paar",
+   "tagged_at": "2026-12-13T15:47:00.367Z"
+  },
+  {
+   "maestro": "geeta-dutt",
+   "unit": 3888,
+   "title": "Muhabbat Kar Lo Ji Bhar Lo, Aji Kisane Roka Hai",
+   "year": 1954,
+   "container": "Aar Paar",
+   "tagged_at": "2026-12-13T15:47:51.111Z"
+  },
+  {
+   "maestro": "geeta-dutt",
+   "unit": 3893,
+   "title": "Ja-4 Bevafa, Kaisa Pyar Kaisi Prit Re, Tu Na Kisi Ka",
+   "year": 1954,
+   "container": "Aar Paar",
+   "tagged_at": "2026-12-13T15:47:08.855Z"
+  },
+  {
+   "maestro": "geeta-dutt",
+   "unit": 4083,
+   "title": "Na Ye Chand Hoga, Na Tare Rahenge, Magar Ham Hamesha Tumhare",
+   "year": 1954,
+   "container": "Shart",
+   "tagged_at": "2026-12-13T15:47:44.159Z"
+  },
+  {
+   "maestro": "geeta-dutt",
+   "unit": 4221,
+   "title": "Sajan Ki Ho Gai Gori-2, Ab Ghar Ka Angan Bides Lage Re",
+   "year": 1955,
+   "container": "Devdas",
+   "tagged_at": "2026-12-13T15:51:33.063Z"
+  },
+  {
+   "maestro": "geeta-dutt",
+   "unit": 4353,
+   "title": "Thandi Hava Kali Ghata A Hi Gai Jhum Ke, Pyar Lie Dole",
+   "year": 1955,
+   "container": "Mr And Mrs 55",
+   "tagged_at": "2026-12-13T15:51:51.375Z"
+  },
+  {
+   "maestro": "geeta-dutt",
+   "unit": 4354,
+   "title": "Jane Kahan Mera Jigar Gaya Ji, Abhi-2 Yahin Tha Kidhar Gaya",
+   "year": 1955,
+   "container": "Mr And Mrs 55",
+   "tagged_at": "2026-12-13T15:50:12.135Z"
+  },
+  {
+   "maestro": "geeta-dutt",
+   "unit": 4361,
+   "title": "Udhar Tum Hasin Ho Idhar Dil Javan Hai, Ye Rangin Raton Ki",
+   "year": 1955,
+   "container": "Mr And Mrs 55",
+   "tagged_at": "2026-12-13T15:52:09.583Z"
+  },
+  {
+   "maestro": "geeta-dutt",
+   "unit": 4374,
+   "title": "Dil Ki Umangen Hain Javan, Rang Men Duba Hai Saman",
+   "year": 1955,
+   "container": "Munimji",
+   "tagged_at": "2026-12-13T15:49:59.359Z"
+  },
+  {
+   "maestro": "geeta-dutt",
+   "unit": 4640,
+   "title": "Ai Dil Mujhe Bata De, Tu Kisape A Gaya Hai",
+   "year": 1956,
+   "container": "Bhai Bhai",
+   "tagged_at": "2026-12-13T15:52:48.423Z"
   },
   {
    "maestro": "geeta-dutt",
@@ -171,6 +403,30 @@
    "year": 1957,
    "container": "Ek Jhalak",
    "tagged_at": "2026-12-12T12:08:27.004Z"
+  },
+  {
+   "maestro": "geeta-dutt",
+   "unit": 5411,
+   "title": "Ham Apaki Ankhon Men Is Dil Ko Basa Den To",
+   "year": 1957,
+   "container": "Pyasa",
+   "tagged_at": "2026-12-13T15:54:00.959Z"
+  },
+  {
+   "maestro": "geeta-dutt",
+   "unit": 6424,
+   "title": "Nanhin Kali Sone Chali Hava Dhire Ana, Nind Bhare Pankh Lie Jhula Jhula Jana",
+   "year": 1959,
+   "container": "Sujata",
+   "tagged_at": "2026-12-13T15:58:19.903Z"
+  },
+  {
+   "maestro": "geeta-dutt",
+   "unit": 6425,
+   "title": "Bachapan Ke Dina-2, Bachapan Ke Din Bhi Kya Din The",
+   "year": 1959,
+   "container": "Sujata",
+   "tagged_at": "2026-12-13T15:56:43.919Z"
   },
   {
    "maestro": "geeta-dutt",
@@ -198,6 +454,14 @@
   },
   {
    "maestro": "ghulam-ali",
+   "unit": 16,
+   "title": "Ye Dil Ye Pagal Dil Meraa",
+   "year": 1984,
+   "container": "Maati Maange Khoon",
+   "tagged_at": "2026-12-13T09:18:48.350Z"
+  },
+  {
+   "maestro": "ghulam-ali",
    "unit": 129,
    "title": "Ye Dil Ye Pagal Dil Mera",
    "year": 1983,
@@ -217,6 +481,20 @@
    "tagged_at": "2026-12-12T12:08:27.065Z"
   },
   {
+   "maestro": "ghulam-ali",
+   "unit": 153,
+   "title": "Humko Kisike Gham Ne Maara",
+   "tagged_at": "2026-12-20T10:59:21.897Z"
+  },
+  {
+   "maestro": "ghulam-ali",
+   "unit": 221,
+   "title": "Faasale Aise Bhi Honge Ye Kabhi Sochaa Na Thaa",
+   "year": 1982,
+   "container": "Live In Concert 2 (Ghulam ali)",
+   "tagged_at": "2026-12-13T09:21:22.438Z"
+  },
+  {
    "maestro": "hemant",
    "unit": 451,
    "title": "Ye Rat Ye Chandani Phir Kahan, Sun Ja Dil Ki Dastan",
@@ -226,11 +504,75 @@
   },
   {
    "maestro": "hemant",
+   "unit": 588,
+   "title": "Yad Kiya Dil Ne Kahan Ho Tum, Jhumati Bahar Hai Kahan",
+   "year": 1953,
+   "container": "Patita",
+   "tagged_at": "2026-12-13T13:19:27.501Z"
+  },
+  {
+   "maestro": "hemant",
+   "unit": 880,
+   "title": "Dekho Vo Chand Chhup Ke Karata Hai Kya Ishare",
+   "year": 1954,
+   "container": "Shart",
+   "tagged_at": "2026-12-13T13:19:08.341Z"
+  },
+  {
+   "maestro": "hemant",
+   "unit": 882,
+   "title": "Na Ye Chand Hoga, Na Tare Rahenge, Magar Ham Hamesha Tumhare",
+   "year": 1954,
+   "container": "Shart",
+   "tagged_at": "2026-12-13T13:18:16.557Z"
+  },
+  {
+   "maestro": "hemant",
+   "unit": 894,
+   "title": "Main Gharibon Ka Dil Hun Vatan Ki Zaban, Bekason Ke Lie",
+   "year": 1955,
+   "container": "Ab-E-Hayat",
+   "tagged_at": "2026-12-13T13:16:11.733Z"
+  },
+  {
+   "maestro": "hemant",
    "unit": 974,
    "title": "Hun-6, A ऽऽऽ Teri Duniya Men Jine Se To Behatar Hai Ki Mar Jayen",
    "year": 1955,
    "container": "House No 44",
    "tagged_at": "2026-12-12T12:08:27.219Z"
+  },
+  {
+   "maestro": "hemant",
+   "unit": 979,
+   "title": "Chup Hai Dharati Chup Hai Chand Sitare, Mere Dil Ki Dhadakan Tujhako Pukare",
+   "year": 1955,
+   "container": "House No 44",
+   "tagged_at": "2026-12-13T13:16:51.710Z"
+  },
+  {
+   "maestro": "hemant",
+   "unit": 1084,
+   "title": "Dil Ki Umangen Hain Javan, Rang Men Duba Hai Saman",
+   "year": 1955,
+   "container": "Munimji",
+   "tagged_at": "2026-12-13T13:16:29.445Z"
+  },
+  {
+   "maestro": "hemant",
+   "unit": 1428,
+   "title": "A Ja Zara, A Ja Zara Mere Dil Ke Sahare Dilaruba, Tere Lie Mere Dil Men",
+   "year": 1957,
+   "container": "Ek Jhalak",
+   "tagged_at": "2026-12-13T13:13:16.213Z"
+  },
+  {
+   "maestro": "hemant",
+   "unit": 1514,
+   "title": "Jane Vo Kaise Log The Jinake Pyar Ko Pyar Mila",
+   "year": 1957,
+   "container": "Pyasa",
+   "tagged_at": "2026-12-13T13:11:51.629Z"
   },
   {
    "maestro": "hemant",
@@ -308,6 +650,18 @@
    "singers": [
     "Mukesh",
     "Lata Mangeshkar"
+   ]
+  },
+  {
+   "maestro": "hindi-films",
+   "unit": 51514,
+   "title": "Nuktachin Hai Ghama-E-Dila, Usako Sunaye Na Bane, Kya Bane Bat Jahan",
+   "year": 1954,
+   "container": "Mirza Ghalib",
+   "tagged_at": "2026-12-20T10:59:21.900Z",
+   "film": 5704,
+   "singers": [
+    "Suraiya"
    ]
   },
   {
@@ -400,6 +754,18 @@
   },
   {
    "maestro": "hindi-films",
+   "unit": 61572,
+   "title": "O Re Manjhee-2, O Mere Manjhee, Mere Sajan Hain Us Par, Main Manamar Hoon Is Par...",
+   "year": 1963,
+   "container": "Bandini",
+   "tagged_at": "2026-12-20T10:59:21.901Z",
+   "film": 412,
+   "singers": [
+    "S D Burman"
+   ]
+  },
+  {
+   "maestro": "hindi-films",
    "unit": 61851,
    "title": "Mujhako Apane Gale Laga Lo Ai Mere Hamarahee",
    "year": 1963,
@@ -439,6 +805,18 @@
   },
   {
    "maestro": "hindi-films",
+   "unit": 63620,
+   "title": "Megh De Panee De Chhaya De Re, Too Rama Megh De",
+   "year": 1965,
+   "container": "Guide",
+   "tagged_at": "2026-12-20T10:59:21.891Z",
+   "film": 435,
+   "singers": [
+    "S D Burman"
+   ]
+  },
+  {
+   "maestro": "hindi-films",
    "unit": 64209,
    "title": "Kaun Aaya Ki Nigahon Men Chamak Jag Uthee",
    "year": 1965,
@@ -451,6 +829,18 @@
   },
   {
    "maestro": "hindi-films",
+   "unit": 68781,
+   "title": "1 Sukh Dukh Donon Rahate Jisamen Jeevan Hai Kabhee Ghoop Kabhee Chhanva",
+   "year": 1971,
+   "container": "Kabhi Dhoop Kabhi Chhaon",
+   "tagged_at": "2026-12-20T10:59:21.898Z",
+   "film": 3676,
+   "singers": [
+    "Pradeep"
+   ]
+  },
+  {
+   "maestro": "hindi-films",
    "unit": 70364,
    "title": "1 Zindagee Ai Zindagee, Zindagee Tere Hain Do Roop---2",
    "year": 1972,
@@ -459,6 +849,18 @@
    "film": 5466,
    "singers": [
     "S D Burman"
+   ]
+  },
+  {
+   "maestro": "hindi-films",
+   "unit": 72914,
+   "title": "5 My Heart Is Beating, Keeps On Repeating, I Am Waiting For You",
+   "year": 1975,
+   "container": "Julie",
+   "tagged_at": "2026-12-20T10:59:21.899Z",
+   "film": 3642,
+   "singers": [
+    "Preeti Sagar"
    ]
   },
   {
@@ -585,6 +987,19 @@
   },
   {
    "maestro": "hindi-films",
+   "unit": 79405,
+   "title": "Are Hoga Tumase Pyara Kaun Hamako To Tumase Hai He Kanchan Are He He Kanchan",
+   "year": 1981,
+   "container": "Zamane Ko Dikhana Hai",
+   "tagged_at": "2026-12-20T10:59:21.896Z",
+   "film": 61,
+   "singers": [
+    "Shailendra Singh",
+    "Others"
+   ]
+  },
+  {
+   "maestro": "hindi-films",
    "unit": 79531,
    "title": "Tum Itana Jo Muskura Rahe Ho, Kya Gham Hai Jisako Chhupa Rahe Ho",
    "year": 1982,
@@ -654,6 +1069,19 @@
    "film": 876,
    "singers": [
     "Salma Agha"
+   ]
+  },
+  {
+   "maestro": "hindi-films",
+   "unit": 80350,
+   "title": "Tumako Dekha To Yah Khayal aya, Zindagee Dhoop Tum Ghana Saya",
+   "year": 1982,
+   "container": "Sath Sath",
+   "tagged_at": "2026-12-20T10:59:21.904Z",
+   "film": 4754,
+   "singers": [
+    "Jagjit Singh",
+    "Female voice"
    ]
   },
   {
@@ -1526,6 +1954,19 @@
   },
   {
    "maestro": "hindi-films",
+   "unit": 99768,
+   "title": "05",
+   "year": 2010,
+   "container": "I Hate Luv Storys",
+   "tagged_at": "2026-12-20T10:59:21.892Z",
+   "film": 550,
+   "singers": [
+    "Shreya Ghoshal",
+    "Sona Mohapatra"
+   ]
+  },
+  {
+   "maestro": "hindi-films",
    "unit": 99815,
    "title": "Gal Mitthi Mitthi",
    "year": 2010,
@@ -1769,6 +2210,19 @@
   },
   {
    "maestro": "hindi-films",
+   "unit": 102142,
+   "title": "Pal Pal",
+   "year": 2006,
+   "container": "Lage Raho Munna Bhai",
+   "tagged_at": "2026-12-20T10:59:21.902Z",
+   "film": 540,
+   "singers": [
+    "Sonu Nigam",
+    "Shreya Ghoshal"
+   ]
+  },
+  {
+   "maestro": "hindi-films",
    "unit": 103308,
    "title": "Main Hoon Na",
    "year": 2004,
@@ -1912,6 +2366,14 @@
    "tagged_at": "2026-12-12T12:08:27.236Z"
   },
   {
+   "maestro": "jagjit-kaur",
+   "unit": 294,
+   "title": "Dekh Lo aj Hamako Jee Bhar Ke, Koee ata Naheen He Phir Mar Ke",
+   "year": 1981,
+   "container": "Umrao Jaan / Bazaar",
+   "tagged_at": "2026-12-13T09:11:46.318Z"
+  },
+  {
    "maestro": "jean-wiener",
    "unit": 24,
    "title": "Touchez pas au grisbi",
@@ -1925,6 +2387,14 @@
    "year": 1954,
    "container": "Naukari",
    "tagged_at": "2026-12-12T12:08:27.047Z"
+  },
+  {
+   "maestro": "kishore",
+   "unit": 1851,
+   "title": "Jivan Ke Safar Men Rahi Milate Hain Bichhad Jane Ko (Happy)",
+   "year": 1955,
+   "container": "Munimji",
+   "tagged_at": "2026-12-14T16:55:30.923Z"
   },
   {
    "maestro": "kishore",
@@ -1968,6 +2438,14 @@
   },
   {
    "maestro": "kishore",
+   "unit": 2556,
+   "title": "Yah Dard Bhara Afasana Sun Le Anjan Zamana",
+   "year": 1965,
+   "container": "Shrimaan Funtoosh",
+   "tagged_at": "2026-12-15T09:26:16.185Z"
+  },
+  {
+   "maestro": "kishore",
    "unit": 2564,
    "title": "Khvab Ho Tum Ya Koee Haqeeqat",
    "year": 1965,
@@ -1984,11 +2462,35 @@
   },
   {
    "maestro": "kishore",
+   "unit": 2732,
+   "title": "Kahana Hai---4 Aaj Tumase Ye Pahalee Bar",
+   "year": 1968,
+   "container": "Padosan",
+   "tagged_at": "2026-12-15T09:27:25.600Z"
+  },
+  {
+   "maestro": "kishore",
+   "unit": 2792,
+   "title": "Mere Sapanon Kee Ranee Kab Aaegee Too, Aaee Rut Mastanee Kab Aaegee Too",
+   "year": 1969,
+   "container": "Aradhana",
+   "tagged_at": "2026-12-15T09:27:56.041Z"
+  },
+  {
+   "maestro": "kishore",
    "unit": 2848,
    "title": "Vo Sham Kuchh Ajeeb Thee Ye Sham Bhee Ajeeb Hai",
    "year": 1969,
    "container": "Khamoshi",
    "tagged_at": "2026-12-12T12:08:27.249Z"
+  },
+  {
+   "maestro": "kishore",
+   "unit": 3072,
+   "title": "Ye Jo Muhabbat Hai Ye Unaka Hai Kam, Are Mahaboob Ka Jo Bas Lete Hue Nam",
+   "year": 1970,
+   "container": "Kati Patang",
+   "tagged_at": "2026-12-15T09:31:35.993Z"
   },
   {
    "maestro": "kishore",
@@ -2000,11 +2502,59 @@
   },
   {
    "maestro": "kishore",
+   "unit": 3079,
+   "title": "Ye Sham Mastanee Madahosh Kie Jae, Mujhe Dor Koee Kheenche Teree Or Lie Jae...",
+   "year": 1970,
+   "container": "Kati Patang",
+   "tagged_at": "2026-12-15T09:31:23.392Z"
+  },
+  {
+   "maestro": "kishore",
+   "unit": 3134,
+   "title": "Hoon Sss, Phoolon Ke Rang Se, Dil Kee Kalam Se, Tujhako Likhee Roj Patee",
+   "year": 1970,
+   "container": "Prem Pujari",
+   "tagged_at": "2026-12-15T09:28:56.857Z"
+  },
+  {
+   "maestro": "kishore",
+   "unit": 3173,
+   "title": "Zindagee Ka Safar Hai Ye Kaisa Safar, Koee Samajha Naheen Koee Jana Naheen...",
+   "year": 1970,
+   "container": "Safar",
+   "tagged_at": "2026-12-15T09:31:30.049Z"
+  },
+  {
+   "maestro": "kishore",
+   "unit": 3244,
+   "title": "3 Hoon Hoon Chingaree Koee Bhadake To Savan Use Bujhae",
+   "year": 1971,
+   "container": "Amar Prem",
+   "tagged_at": "2026-12-15T09:32:36.664Z"
+  },
+  {
+   "maestro": "kishore",
+   "unit": 3245,
+   "title": "4 Kuchh To Log Kahenge, Logon Ka Kam Hai Kahana",
+   "year": 1971,
+   "container": "Amar Prem",
+   "tagged_at": "2026-12-15T09:33:10.137Z"
+  },
+  {
+   "maestro": "kishore",
    "unit": 3246,
    "title": "5 Hoon Hoon Ye Kya Hua, Kaise Hua, Kab Hua, Ab Kya Sunaen, Ye Kya Hua, Kaise Hua",
    "year": 1971,
    "container": "Amar Prem",
    "tagged_at": "2026-12-12T12:08:27.260Z"
+  },
+  {
+   "maestro": "kishore",
+   "unit": 3275,
+   "title": "1 Rat Kalee Ik Khvab Men aee Aur Gale Ka Har Huee",
+   "year": 1971,
+   "container": "Buddha Mil Gaya",
+   "tagged_at": "2026-12-15T09:32:00.945Z"
   },
   {
    "maestro": "kishore",
@@ -2016,11 +2566,35 @@
   },
   {
    "maestro": "kishore",
+   "unit": 3354,
+   "title": "5 He Kanchee, Kanchee Re Kanchee, Preet Meree Sanchee, Ruk Ja Na Ja Dil Tod Ke",
+   "year": 1971,
+   "container": "Hare Rama Hare Krishna",
+   "tagged_at": "2026-12-15T09:33:33.161Z"
+  },
+  {
+   "maestro": "kishore",
+   "unit": 3536,
+   "title": "3 Simatee-See Sharamaee-See Kis Duniya Se Tum aee Ho, Kaise Jahan Men Samaega",
+   "year": 1971,
+   "container": "Parwana",
+   "tagged_at": "2026-12-15T09:32:47.137Z"
+  },
+  {
+   "maestro": "kishore",
    "unit": 3866,
    "title": "3 Hoon ऽऽ, O Mere Dil Ke Chain, Chain ae Mere Dil Ko Dua Keejiye",
    "year": 1972,
    "container": "Mere Jeewan Sathi",
    "tagged_at": "2026-12-12T12:08:27.161Z"
+  },
+  {
+   "maestro": "kishore",
+   "unit": 3871,
+   "title": "8 Deevana Le Ke aya Hai Dil Ka Tarana, Dekho Kaheen Yaron Thukara Na Dena",
+   "year": 1972,
+   "container": "Mere Jeewan Sathi",
+   "tagged_at": "2026-12-15T09:38:03.345Z"
   },
   {
    "maestro": "kishore",
@@ -2032,11 +2606,51 @@
   },
   {
    "maestro": "kishore",
+   "unit": 3909,
+   "title": "2 Yah Jeevan Hai, Is Jeevan Ka Yahee Hai, Yahee Hai Rang Roop",
+   "year": 1972,
+   "container": "Piya Ka Ghar",
+   "tagged_at": "2026-12-15T09:35:16.097Z"
+  },
+  {
+   "maestro": "kishore",
+   "unit": 3954,
+   "title": "3 Hoon ऽऽ Han Kya Kaha, Gum Hai Kisee Ke Pyar Men Dil Subah-Sham",
+   "year": 1972,
+   "container": "Rampur Ka Laxman",
+   "tagged_at": "2026-12-15T09:35:39.465Z"
+  },
+  {
+   "maestro": "kishore",
+   "unit": 4092,
+   "title": "1 Meet Na Mila Re Man Ka, Koee To Milan Ka Karo Re Upaya, Meet Na Mila Re",
+   "year": 1973,
+   "container": "Abhiman",
+   "tagged_at": "2026-12-15T09:37:39.984Z"
+  },
+  {
+   "maestro": "kishore",
+   "unit": 4147,
+   "title": "2 Pal Pal Dil Ke Pas Tum Rahatee Ho, Jeevan Meethee Pyas Ye Kahatee Ho",
+   "year": 1973,
+   "container": "Black Mail",
+   "tagged_at": "2026-12-15T09:38:20.081Z"
+  },
+  {
+   "maestro": "kishore",
    "unit": 4321,
    "title": "1 Kisaka Rasta Dekhe Ai Dil Ai Saudaee, Meelon Hai Khamoshee Barason Hai Tanhaee",
    "year": 1973,
    "container": "Joshila",
    "tagged_at": "2026-12-12T12:08:27.131Z"
+  },
+  {
+   "maestro": "kishore",
+   "unit": 4573,
+   "title": "5 Zindagee Ke Safar Men Guzar Jate Hain Jo Makam, Vo Phir Naheen ate",
+   "year": 1974,
+   "container": "Aap Ki Qasam",
+   "tagged_at": "2026-12-15T09:41:30.681Z"
   },
   {
    "maestro": "kishore",
@@ -2048,11 +2662,35 @@
   },
   {
    "maestro": "kishore",
+   "unit": 4746,
+   "title": "1 Ruk Jana Naheen Too Kaheen Har Ke, Kanton Pe Chal Ke Milenge Sae Bahar Ke",
+   "year": 1974,
+   "container": "Imtihan",
+   "tagged_at": "2026-12-15T09:40:42.177Z"
+  },
+  {
+   "maestro": "kishore",
+   "unit": 4801,
+   "title": "1 Mera Jeevan Kora Kaga Kora Hee Rah Gaya",
+   "year": 1974,
+   "container": "Kora Kagaz",
+   "tagged_at": "2026-12-15T09:40:35.089Z"
+  },
+  {
+   "maestro": "kishore",
    "unit": 4956,
    "title": "3 O Hansinee, Meree Hansinee, Kahan Ud Chalee, Mere Aramanon Ke Pankh Laga Ke",
    "year": 1974,
    "container": "Zehreela Insan",
    "tagged_at": "2026-12-12T12:08:27.166Z"
+  },
+  {
+   "maestro": "kishore",
+   "unit": 4988,
+   "title": "6 Dil Aisa Kisee Ne Mera Toda, Barabadee Kee Tara Aisa Moda",
+   "year": 1975,
+   "container": "Amanush",
+   "tagged_at": "2026-12-15T09:42:33.736Z"
   },
   {
    "maestro": "kishore",
@@ -2072,11 +2710,27 @@
   },
   {
    "maestro": "kishore",
+   "unit": 6283,
+   "title": "3 apakee ankhon Men Kuchh Mahake Hue Se Raz Hain",
+   "year": 1978,
+   "container": "Ghar",
+   "tagged_at": "2026-12-15T09:43:37.153Z"
+  },
+  {
+   "maestro": "kishore",
    "unit": 6286,
    "title": "6 Phir Vahee Rat Hai Khvab Kee, O Rat Bhar Khvab Men, O Rat Bhar Khvab Men",
    "year": 1978,
    "container": "Ghar",
    "tagged_at": "2026-12-12T12:08:27.173Z"
+  },
+  {
+   "maestro": "kishore",
+   "unit": 6574,
+   "title": "3 Hoon Hoon ऽऽऽ a Ha ऽऽऽ anevala Pal Janevala Hai, Ho Sake To Isamen Zindagee",
+   "year": 1979,
+   "container": "Golmal",
+   "tagged_at": "2026-12-15T09:44:10.529Z"
   },
   {
    "maestro": "kishore",
@@ -2093,6 +2747,30 @@
    "year": 1964,
    "container": "Mr. X In Bombay",
    "tagged_at": "2026-12-12T12:08:27.151Z"
+  },
+  {
+   "maestro": "kishore",
+   "unit": 9493,
+   "title": "Mere Samnewali Khidki Mein",
+   "year": 1968,
+   "container": "Padosan",
+   "tagged_at": "2026-12-15T09:27:18.153Z"
+  },
+  {
+   "maestro": "kishore",
+   "unit": 9580,
+   "title": "Choti Si Yeh Duniya",
+   "year": 1962,
+   "container": "Rangoli",
+   "tagged_at": "2026-12-14T17:01:53.523Z"
+  },
+  {
+   "maestro": "kishore",
+   "unit": 12561,
+   "title": "Sama Hai Suhana Suhana",
+   "year": 1970,
+   "container": "Ghar Ghar Ki Kahani",
+   "tagged_at": "2026-12-15T09:30:40.168Z"
   },
   {
    "maestro": "kishore",
@@ -2128,6 +2806,22 @@
   },
   {
    "maestro": "lata",
+   "unit": 2551,
+   "title": "Bachapan Ki Muhabbat Ko Dil Se Na Juda Karana, Jab Yad Meri",
+   "year": 1952,
+   "container": "Baiju Bawra",
+   "tagged_at": "2026-12-15T11:06:48.280Z"
+  },
+  {
+   "maestro": "lata",
+   "unit": 2692,
+   "title": "Ye Rat Ye Chandani",
+   "year": 1952,
+   "container": "Jaal",
+   "tagged_at": "2026-12-15T11:08:53.968Z"
+  },
+  {
+   "maestro": "lata",
    "unit": 2933,
    "title": "Ye Sham Ki Tanhaiyan, Aise Men Tera Gham, Patte Kahin",
    "year": 1953,
@@ -2136,11 +2830,35 @@
   },
   {
    "maestro": "lata",
+   "unit": 2999,
+   "title": "A Ss, Ye Zindagi Usi Ki Hai Jo Kisi Ka Ho (Part-1)",
+   "year": 1953,
+   "container": "Anarkali",
+   "tagged_at": "2026-12-15T11:10:27.440Z"
+  },
+  {
+   "maestro": "lata",
+   "unit": 3008,
+   "title": "Is Intazara-E-Shauqa Ko",
+   "year": 1953,
+   "container": "Anarkali",
+   "tagged_at": "2026-12-15T11:14:47.424Z"
+  },
+  {
+   "maestro": "lata",
    "unit": 3012,
    "title": "Ye Zindagi Usi Ki",
    "year": 1953,
    "container": "Anarkali",
    "tagged_at": "2026-12-12T12:08:27.265Z"
+  },
+  {
+   "maestro": "lata",
+   "unit": 3094,
+   "title": "Bhai Re, Ganga Aur Jamuna Ki",
+   "year": 1953,
+   "container": "Do Bigha Zameen",
+   "tagged_at": "2026-12-15T11:13:49.856Z"
   },
   {
    "maestro": "lata",
@@ -2165,6 +2883,30 @@
    "year": 1954,
    "container": "Nagin",
    "tagged_at": "2026-11-21T10:03:55.202Z"
+  },
+  {
+   "maestro": "lata",
+   "unit": 3880,
+   "title": "Gaya Andhera Hua Ujara, Chamaka Chamaka Subah Ka Tara",
+   "year": 1954,
+   "container": "Subah Ka Tara",
+   "tagged_at": "2026-12-15T11:16:51.873Z"
+  },
+  {
+   "maestro": "lata",
+   "unit": 3915,
+   "title": "Jayen To Jayen Kahan, Samajhega Kaun Yahan, Dardabhare Dil Ki Zuban",
+   "year": 1954,
+   "container": "Taxi Driver",
+   "tagged_at": "2026-12-15T11:17:11.584Z"
+  },
+  {
+   "maestro": "lata",
+   "unit": 5398,
+   "title": "Kitana Hasin Hai Mausam, Kitana Hasin Safar Hai",
+   "year": 1955,
+   "container": "Azaad",
+   "tagged_at": "2026-12-15T11:23:17.504Z"
   },
   {
    "maestro": "lata",
@@ -2200,6 +2942,38 @@
   },
   {
    "maestro": "lata",
+   "unit": 6800,
+   "title": "Ye Mard Bade Dilasard, Bade Bedard, Na Dhokha Khana, Mithi-2 Batiyon Men",
+   "year": 1957,
+   "container": "Miss Mary",
+   "tagged_at": "2026-12-15T11:29:02.808Z"
+  },
+  {
+   "maestro": "lata",
+   "unit": 6803,
+   "title": "Vrindavan Ka Krishn Kanhaiya Sabaki Ankhon Ka Tara",
+   "year": 1957,
+   "container": "Miss Mary",
+   "tagged_at": "2026-12-15T11:28:55.617Z"
+  },
+  {
+   "maestro": "lata",
+   "unit": 6804,
+   "title": "O Rat Ke Musafir, Chanda Zara Bata De, Mera Qasur Kya Hai",
+   "year": 1957,
+   "container": "Miss Mary",
+   "tagged_at": "2026-12-15T11:29:13.295Z"
+  },
+  {
+   "maestro": "lata",
+   "unit": 6813,
+   "title": "Duniya Men Ham Ae Hain To Jina Hi Padega",
+   "year": 1957,
+   "container": "Mother India",
+   "tagged_at": "2026-12-15T11:28:12.296Z"
+  },
+  {
+   "maestro": "lata",
    "unit": 6912,
    "title": "Chand Phir Nikala Magar Tum Na Ae, Jala Phir Mera Dil Karun Kya Main Hay",
    "year": 1957,
@@ -2213,6 +2987,14 @@
    "year": 1958,
    "container": "Adalat",
    "tagged_at": "2026-11-21T10:20:41.019Z"
+  },
+  {
+   "maestro": "lata",
+   "unit": 7141,
+   "title": "Dil Tadapa-Tadapa Ke Kah Raha Hai A Bhi Ja, Tu Hamase Ankh Na Chura",
+   "year": 1958,
+   "container": "Madhumati",
+   "tagged_at": "2026-12-15T11:29:44.640Z"
   },
   {
    "maestro": "lata",
@@ -2232,6 +3014,14 @@
   },
   {
    "maestro": "lata",
+   "unit": 7539,
+   "title": "Tere Pyar Ka Asara Chahata Hun, Vafa Kar Raha Hun, Vafa Chahata Hun",
+   "year": 1959,
+   "container": "Dhool Ka Phool",
+   "tagged_at": "2026-12-15T11:34:17.296Z"
+  },
+  {
+   "maestro": "lata",
    "unit": 7688,
    "title": "Lagi Chhute Na Ab To Sanam, Chahe Jae Jiya Teri Qasam",
    "year": 1959,
@@ -2240,11 +3030,27 @@
   },
   {
    "maestro": "lata",
+   "unit": 8008,
+   "title": "Jane Kaise Sapanon Men Kho Gain Ankhiyan, Main To Hun Jagi",
+   "year": 1960,
+   "container": "Anuradha",
+   "tagged_at": "2026-12-15T11:37:32.423Z"
+  },
+  {
+   "maestro": "lata",
    "unit": 8052,
    "title": "Naina To Dukhan Lage",
    "year": 1960,
    "container": "Banjarin",
    "tagged_at": "2026-12-12T12:08:27.045Z"
+  },
+  {
+   "maestro": "lata",
+   "unit": 8073,
+   "title": "Zindagi Bhar Nahin Bhulegi Vo Barasat Ki Rat (Title Song)",
+   "year": 1960,
+   "container": "Barsat Ki Raat",
+   "tagged_at": "2026-12-15T11:39:19.713Z"
   },
   {
    "maestro": "lata",
@@ -2296,6 +3102,14 @@
   },
   {
    "maestro": "lata",
+   "unit": 8561,
+   "title": "Itana Na Mujhase Too Pyar Badha Ki Main Ik Badal Aavara...",
+   "year": 1961,
+   "container": "Chhaya",
+   "tagged_at": "2026-12-15T11:40:45.936Z"
+  },
+  {
+   "maestro": "lata",
    "unit": 8650,
    "title": "Sau Sal Pahale Mujhe Tumase Pyar Tha, Aaj Bhee Hai Aur Kal Bhee Rahega...",
    "year": 1961,
@@ -2325,6 +3139,14 @@
    "year": 1961,
    "container": "Sanjog",
    "tagged_at": "2026-11-22T10:27:41.913Z"
+  },
+  {
+   "maestro": "lata",
+   "unit": 8938,
+   "title": "Teree Duniya Se Door, Chale Hoke Majaboor, Hamen Yad Rakhana",
+   "year": 1961,
+   "container": "Zabak",
+   "tagged_at": "2026-12-15T11:41:53.017Z"
   },
   {
    "maestro": "lata",
@@ -2448,11 +3270,43 @@
   },
   {
    "maestro": "lata",
+   "unit": 9603,
+   "title": "Mere Mahaboob Tujhe Meree Muhabbat Kee Qasam",
+   "year": 1963,
+   "container": "Mere Mehboob",
+   "tagged_at": "2026-12-15T11:47:04.375Z"
+  },
+  {
+   "maestro": "lata",
+   "unit": 9608,
+   "title": "Yad Men Teree Jag Jag Ke Ham Rat Bhar Karavaten Badalate Hain",
+   "year": 1963,
+   "container": "Mere Mehboob",
+   "tagged_at": "2026-12-15T11:49:31.008Z"
+  },
+  {
+   "maestro": "lata",
+   "unit": 9642,
+   "title": "Vo Jab Yad Aae, Bahut Yad Aae---3",
+   "year": 1963,
+   "container": "Parasmani",
+   "tagged_at": "2026-12-15T11:48:47.736Z"
+  },
+  {
+   "maestro": "lata",
    "unit": 9692,
    "title": "Panv Chhoo Lene Do Phoolon Ko Inayat Hogee",
    "year": 1963,
    "container": "Taj Mahal",
    "tagged_at": "2026-11-22T17:49:24.760Z"
+  },
+  {
+   "maestro": "lata",
+   "unit": 9693,
+   "title": "Jo Vada Kiya Vo Nibhana Padega",
+   "year": 1963,
+   "container": "Taj Mahal",
+   "tagged_at": "2026-12-15T11:45:01.095Z"
   },
   {
    "maestro": "lata",
@@ -2496,6 +3350,30 @@
   },
   {
    "maestro": "lata",
+   "unit": 9877,
+   "title": "Nagham-O-She’r Kee Saugat Kise Pesh Karoon",
+   "year": 1964,
+   "container": "Ghazal",
+   "tagged_at": "2026-12-15T11:52:23.712Z"
+  },
+  {
+   "maestro": "lata",
+   "unit": 9888,
+   "title": "Zara-See Aahat Hotee Hai To Dil Sochata Hai, Kaheen Ye Vo To Naheen",
+   "year": 1964,
+   "container": "Haqeeqat",
+   "tagged_at": "2026-12-15T11:54:02.320Z"
+  },
+  {
+   "maestro": "lata",
+   "unit": 9929,
+   "title": "Jhoom-Jhoom Dhalatee Rat, Leke Chalee Mujhe Apane Sath, Jhoom-Jhoom Dhalatee Rat...",
+   "year": 1964,
+   "container": "Kohra",
+   "tagged_at": "2026-12-15T11:51:40.584Z"
+  },
+  {
+   "maestro": "lata",
    "unit": 9936,
    "title": "Tere Husn Kee Kya Tareef Karoon, Kuchh Kahate Hue Bhee Darata Hoon",
    "year": 1964,
@@ -2509,6 +3387,14 @@
    "year": 1964,
    "container": "Woh Kaun Thi?",
    "tagged_at": "2026-11-22T18:01:50.844Z"
+  },
+  {
+   "maestro": "lata",
+   "unit": 10137,
+   "title": "Nainan Barasen Rimajhim-Rimajhim, Piya Tore Aavan Kee Aas, Nainan Barasen...",
+   "year": 1964,
+   "container": "Woh Kaun Thi?",
+   "tagged_at": "2026-12-15T11:52:32.376Z"
   },
   {
    "maestro": "lata",
@@ -2557,6 +3443,14 @@
    "year": 1965,
    "container": "Purnima",
    "tagged_at": "2026-11-22T18:08:42.047Z"
+  },
+  {
+   "maestro": "lata",
+   "unit": 10480,
+   "title": "Jis Dil Men Basa Tha Pyar Tera, Us Dil Ko Kabhee Ka Tod Diya",
+   "year": 1965,
+   "container": "Saheli",
+   "tagged_at": "2026-12-15T11:56:09.752Z"
   },
   {
    "maestro": "lata",
@@ -2632,6 +3526,14 @@
   },
   {
    "maestro": "lata",
+   "unit": 11269,
+   "title": "Rat Aur Din Diya Jale, Mere Man Men Phir Bhee Andhiyara Hai",
+   "year": 1967,
+   "container": "Raat Aur Din",
+   "tagged_at": "2026-12-15T14:05:42.519Z"
+  },
+  {
+   "maestro": "lata",
    "unit": 11336,
    "title": "Vo Hain Zara Khafa Khafa, To Nain Yoon Churae Hain Ki Ho-5",
    "year": 1967,
@@ -2645,6 +3547,22 @@
    "year": 1967,
    "container": "Taqdeer",
    "tagged_at": "2026-11-23T05:11:55.560Z"
+  },
+  {
+   "maestro": "lata",
+   "unit": 11419,
+   "title": "Vadiyan Mera Daman, Raste Meree Bahen, Jao Mere Siva Tum Kahan Jaoge",
+   "year": 1968,
+   "container": "Abhilasha",
+   "tagged_at": "2026-12-15T14:13:53.207Z"
+  },
+  {
+   "maestro": "lata",
+   "unit": 11457,
+   "title": "Tumharee Nazar Kyon Khafa Ho Gaee, Khata Bakhsh Do Gar Khata Ho Gaee",
+   "year": 1968,
+   "container": "Do Kaliyaan",
+   "tagged_at": "2026-12-15T14:13:37.551Z"
   },
   {
    "maestro": "lata",
@@ -2672,6 +3590,14 @@
   },
   {
    "maestro": "lata",
+   "unit": 11653,
+   "title": "Main To Bhool Chalee Babul Ka Des, Piya Ka Ghar Pyara Lage",
+   "year": 1968,
+   "container": "Saraswatichandra",
+   "tagged_at": "2026-12-15T14:09:23.919Z"
+  },
+  {
+   "maestro": "lata",
    "unit": 11675,
    "title": "Ye Parbaton Ke Dayare Ye Sham Ka Dhuan",
    "year": 1968,
@@ -2680,11 +3606,27 @@
   },
   {
    "maestro": "lata",
+   "unit": 11729,
+   "title": "Teree Aankhon Ke Siva Duniya Men Rakkha Kya Hai",
+   "year": 1969,
+   "container": "Chiragh",
+   "tagged_at": "2026-12-15T14:16:13.191Z"
+  },
+  {
+   "maestro": "lata",
    "unit": 11814,
    "title": "Hamane Dekhee Hai Un Aankhon Kee Mahakatee Khushaboo",
    "year": 1969,
    "container": "Khamoshi",
    "tagged_at": "2026-11-23T05:32:11.036Z"
+  },
+  {
+   "maestro": "lata",
+   "unit": 11876,
+   "title": "O Nisultana Re Pyar Ka Mausam Aaya, Are Hay Re Haree Haree Chhaya",
+   "year": 1969,
+   "container": "Pyaar Ka Mausam",
+   "tagged_at": "2026-12-15T14:15:53.775Z"
   },
   {
    "maestro": "lata",
@@ -2864,6 +3806,14 @@
   },
   {
    "maestro": "lata",
+   "unit": 14303,
+   "title": "3 O, Dil Dhoondhata Hai Phir Vahee Phursat Ke Rat Din",
+   "year": 1975,
+   "container": "Mausam",
+   "tagged_at": "2026-12-15T17:28:17.789Z"
+  },
+  {
+   "maestro": "lata",
    "unit": 15123,
    "title": "5 ap Yoon asalon Se Guzarate Rahe, Dil Se Qadamon Kee avaz atee Rahee",
    "year": 1976,
@@ -2917,6 +3867,14 @@
    "year": 1979,
    "container": "Khandan",
    "tagged_at": "2026-11-23T17:09:32.258Z"
+  },
+  {
+   "maestro": "lata",
+   "unit": 15710,
+   "title": "3 Rimajhim Gire Sava, Sulag Salag Jae Man",
+   "year": 1979,
+   "container": "Manzil",
+   "tagged_at": "2026-12-15T17:40:25.948Z"
   },
   {
    "maestro": "lata",
@@ -3117,12 +4075,50 @@
    "tagged_at": "2026-12-12T12:08:27.033Z"
   },
   {
+   "maestro": "lata",
+   "unit": 50118,
+   "title": "Yeh Dil Aur Unki Nigahon Ke Saye",
+   "container": "Prem Parvat",
+   "tagged_at": "2026-12-15T17:58:46.683Z"
+  },
+  {
+   "maestro": "lata",
+   "unit": 50185,
+   "title": "Zara Si Aahat Hoti Hai",
+   "container": "Haqeeqat",
+   "tagged_at": "2026-12-15T17:59:02.644Z"
+  },
+  {
    "maestro": "mahendra-kapoor",
    "unit": 851,
    "title": "Tere Pyar Ka Asara Chahata Hun, Vafa Kar Raha Hun, Vafa Chahata Hun",
    "year": 1959,
    "container": "Dhool Ka Phool",
    "tagged_at": "2026-12-12T12:08:27.216Z"
+  },
+  {
+   "maestro": "mahendra-kapoor",
+   "unit": 1034,
+   "title": "Shyamal Shyamal Baran, Komal Komal Charan",
+   "year": 1959,
+   "container": "Navrang",
+   "tagged_at": "2026-12-13T13:50:08.088Z"
+  },
+  {
+   "maestro": "mahendra-kapoor",
+   "unit": 1046,
+   "title": "Adha Hai Chandrama Rat Adhi, Rah Na Jae Teri Meri Bat Adhi",
+   "year": 1959,
+   "container": "Navrang",
+   "tagged_at": "2026-12-13T13:48:46.272Z"
+  },
+  {
+   "maestro": "mahendra-kapoor",
+   "unit": 1858,
+   "title": "Kho Gaya Hai Mera Pyar, Dhoondhata Hoon Main Mera Pyar...",
+   "year": 1962,
+   "container": "Hariyali Aur Raasta",
+   "tagged_at": "2026-12-13T13:50:57.303Z"
   },
   {
    "maestro": "mahendra-kapoor",
@@ -3142,11 +4138,67 @@
   },
   {
    "maestro": "mahendra-kapoor",
+   "unit": 2144,
+   "title": "Aap Aae To Khayal-E-Dil-E-Nashad Aaya---2",
+   "year": 1963,
+   "container": "Gumraah",
+   "tagged_at": "2026-12-13T13:51:32.192Z"
+  },
+  {
+   "maestro": "mahendra-kapoor",
+   "unit": 2347,
+   "title": "Sanson Ke Tar Par, Dhadakan Kee Tal Par",
+   "year": 1964,
+   "container": "Geet Gaya Patthron Ne",
+   "tagged_at": "2026-12-13T13:54:27.896Z"
+  },
+  {
+   "maestro": "mahendra-kapoor",
+   "unit": 2752,
+   "title": "Din Hain Bahar Ke Tere Mere Iqarar Ke, Dil Ke Sahare Aa Ja Pyar Karen...",
+   "year": 1965,
+   "container": "Waqt",
+   "tagged_at": "2026-12-13T13:55:34.825Z"
+  },
+  {
+   "maestro": "mahendra-kapoor",
+   "unit": 2754,
+   "title": "Ham Jab Simat Ke Aapakee Bahon Men Aa Gae, Lakhon Haseen Khab Nigahon Men Aa Gae...",
+   "year": 1965,
+   "container": "Waqt",
+   "tagged_at": "2026-12-13T13:55:29.503Z"
+  },
+  {
+   "maestro": "mahendra-kapoor",
+   "unit": 2755,
+   "title": "Mainne Ik Khvab Sa Dekha Hai, Zara Main Bhee Sunoon",
+   "year": 1965,
+   "container": "Waqt",
+   "tagged_at": "2026-12-13T13:56:59.008Z"
+  },
+  {
+   "maestro": "mahendra-kapoor",
    "unit": 2767,
    "title": "Dil Laga Kar Ham Ye Samajhe Zindagee Kya Cheez Hai",
    "year": 1965,
    "container": "Zindagi Aur Maut",
    "tagged_at": "2026-12-12T12:08:27.064Z"
+  },
+  {
+   "maestro": "mahendra-kapoor",
+   "unit": 2798,
+   "title": "Badal Jae Agar Malee, Chaman Hota Naheen Khalee, Baharen Phir Bhee Aatee Hain",
+   "year": 1966,
+   "container": "Bahaaren Phir Bhi Aayengi",
+   "tagged_at": "2026-12-13T13:58:15.415Z"
+  },
+  {
+   "maestro": "mahendra-kapoor",
+   "unit": 3099,
+   "title": "Mera Pyar Vo Hai Ki Mar Kar Bhee Tumako, Juda Apanee Banhon Se Hone Na Dega...",
+   "year": 1966,
+   "container": "Yeh Raat Phir Na Aayegi",
+   "tagged_at": "2026-12-13T13:58:30.200Z"
   },
   {
    "maestro": "mahendra-kapoor",
@@ -3158,11 +4210,51 @@
   },
   {
    "maestro": "mahendra-kapoor",
+   "unit": 3218,
+   "title": "Na Munh Chhupa Ke Jiyo Aur Na Sar Jhuka Ke Jiyo",
+   "year": 1968,
+   "container": "Hamraaz",
+   "tagged_at": "2026-12-13T14:02:41.759Z"
+  },
+  {
+   "maestro": "mahendra-kapoor",
+   "unit": 3220,
+   "title": "Kisee Patthar Kee Moorat Se Muhabbat Ka Irada Hai",
+   "year": 1968,
+   "container": "Hamraaz",
+   "tagged_at": "2026-12-13T14:02:27.273Z"
+  },
+  {
+   "maestro": "mahendra-kapoor",
    "unit": 3221,
    "title": "Tum Agar Sath Dene Ka Vada Karo, Main Yoon Hee Mast Naghame Lutata Rahoon",
    "year": 1968,
    "container": "Hamraaz",
    "tagged_at": "2026-12-12T12:08:27.235Z"
+  },
+  {
+   "maestro": "mahendra-kapoor",
+   "unit": 3473,
+   "title": "Lakhon Hain Yahan Dilavale Aur Pyar Naheen Milata",
+   "year": 1968,
+   "container": "Kismat",
+   "tagged_at": "2026-12-13T14:02:33.509Z"
+  },
+  {
+   "maestro": "mahendra-kapoor",
+   "unit": 3855,
+   "title": "Jisake Sapane Hamen Roz Aate Rahe, Dil Lubhate Rahe",
+   "year": 1970,
+   "container": "Geet",
+   "tagged_at": "2026-12-13T14:04:59.736Z"
+  },
+  {
+   "maestro": "mahendra-kapoor",
+   "unit": 7490,
+   "title": "Mere Desh Ki Dharti",
+   "year": 1967,
+   "container": "Upkar",
+   "tagged_at": "2026-12-13T14:00:59.744Z"
   },
   {
    "maestro": "makhdoom",
@@ -3171,6 +4263,14 @@
    "year": 1978,
    "container": "Gaman",
    "tagged_at": "2026-12-12T12:08:27.009Z"
+  },
+  {
+   "maestro": "makhdoom",
+   "unit": 64,
+   "title": "Phir Chhidee Rat Bat Phoolon Kee, Rat Hai Ya Barat Phoolon Kee",
+   "year": 1982,
+   "container": "Bazaar",
+   "tagged_at": "2026-12-13T09:08:23.990Z"
   },
   {
    "maestro": "manna-dey",
@@ -3182,11 +4282,59 @@
   },
   {
    "maestro": "manna-dey",
+   "unit": 2303,
+   "title": "Sur Na Saje Kya Gaun Main, Sur Ke Bina Jivan Suna",
+   "year": 1956,
+   "container": "Basant Bahar",
+   "tagged_at": "2026-12-13T17:07:55.326Z"
+  },
+  {
+   "maestro": "manna-dey",
+   "unit": 2497,
+   "title": "Nirbal Se Ladai Balavan Ki, Ye Kahani Hai Diye Ki (In Two Parts)",
+   "year": 1956,
+   "container": "Toofan Aur Diya",
+   "tagged_at": "2026-12-20T10:59:21.906Z"
+  },
+  {
+   "maestro": "manna-dey",
    "unit": 2652,
    "title": "Kaun Aya Mere Man Ke Dvare Payal Ki Jhankar Lie",
    "year": 1957,
    "container": "Dekh Kabira Roya",
    "tagged_at": "2026-12-12T12:08:27.124Z"
+  },
+  {
+   "maestro": "manna-dey",
+   "unit": 3106,
+   "title": "Ye Hava Ye Nadi Ka Kinara, Chand Taron Ka Rangin Nazara",
+   "year": 1958,
+   "container": "Ghar Sansar",
+   "tagged_at": "2026-12-13T17:13:16.095Z"
+  },
+  {
+   "maestro": "manna-dey",
+   "unit": 3659,
+   "title": "Tu Chhupi Hai Kahan, Main Tadapata Yahan, Tere Bin Phika-Phika",
+   "year": 1959,
+   "container": "Navrang",
+   "tagged_at": "2026-12-13T17:12:16.206Z"
+  },
+  {
+   "maestro": "manna-dey",
+   "unit": 3910,
+   "title": "Na To Karavan Ki Talash Hai, Na To Hamasafar Ki Talash Hai (Part-1)",
+   "year": 1960,
+   "container": "Barsat Ki Raat",
+   "tagged_at": "2026-12-13T17:18:20.127Z"
+  },
+  {
+   "maestro": "manna-dey",
+   "unit": 4030,
+   "title": "Ab Kise Pata Kal Ho Kya, Dil Hi Diya To Chahe Jo Ho",
+   "year": 1960,
+   "container": "Manzil",
+   "tagged_at": "2026-12-13T17:14:37.174Z"
   },
   {
    "maestro": "manna-dey",
@@ -3198,6 +4346,14 @@
   },
   {
    "maestro": "manna-dey",
+   "unit": 4772,
+   "title": "Chale Ja Rahe Hain Muhabbat Ke Mare, Kinare Kinare, Kinare Kinare",
+   "year": 1963,
+   "container": "Kinare Kinare",
+   "tagged_at": "2026-12-13T17:26:10.206Z"
+  },
+  {
+   "maestro": "manna-dey",
    "unit": 4790,
    "title": "(Aalapa) Poochho Na Kaise Mainne Rain Bitaee---2, Ik Pal Jaise Ik Jug Beeta--2",
    "year": 1963,
@@ -3206,11 +4362,91 @@
   },
   {
    "maestro": "manna-dey",
+   "unit": 4949,
+   "title": "Ho Ke Majaboor Mujhe Usane Bhulaya Hoga---2",
+   "year": 1964,
+   "container": "Haqeeqat",
+   "tagged_at": "2026-12-13T17:27:06.606Z"
+  },
+  {
+   "maestro": "manna-dey",
+   "unit": 5102,
+   "title": "Main Tere Pyar Men Kya-Kya Na Bana Dilabar, Jane Ye Mausam, Jane Ye Mausam...",
+   "year": 1964,
+   "container": "Ziddi",
+   "tagged_at": "2026-12-13T17:27:23.670Z"
+  },
+  {
+   "maestro": "manna-dey",
    "unit": 5334,
    "title": "Thee Shubh Suhag Kee Rat, Madhur Madhu Chhalak Raha Tha Kan-Kan Men",
    "year": 1965,
    "container": "Nayi Umar Ki Nayi Fasal",
    "tagged_at": "2026-12-12T12:08:27.224Z"
+  },
+  {
+   "maestro": "manna-dey",
+   "unit": 5935,
+   "title": "Qasamen Vade Pyar Vafa Sab Baten Hain Baton Ka Kya",
+   "year": 1967,
+   "container": "Upkar",
+   "tagged_at": "2026-12-13T17:29:42.318Z"
+  },
+  {
+   "maestro": "manna-dey",
+   "unit": 6449,
+   "title": "Zindagee Kaisee Hai Pahelee Hae, Kabhee To Hansae, Kabhee Ye Rulae",
+   "year": 1970,
+   "container": "Anand",
+   "tagged_at": "2026-12-13T17:36:34.087Z"
+  },
+  {
+   "maestro": "manna-dey",
+   "unit": 6598,
+   "title": "Takat Vatan Kee Tumase Hai, Himmat Vatan Kee Tumase Hai",
+   "year": 1970,
+   "container": "Prem Pujari",
+   "tagged_at": "2026-12-13T17:36:23.382Z"
+  },
+  {
+   "maestro": "manna-dey",
+   "unit": 6625,
+   "title": "O Sss Nadiya Chale Chale Re Dhara, Chanda Chale Chale Re Tara",
+   "year": 1970,
+   "container": "Safar",
+   "tagged_at": "2026-12-13T17:36:04.590Z"
+  },
+  {
+   "maestro": "manna-dey",
+   "unit": 6716,
+   "title": "3 ayo Kahan Se Ghanashyam, Raina Bitaee Kis Dham",
+   "year": 1971,
+   "container": "Buddha Mil Gaya",
+   "tagged_at": "2026-12-13T17:37:20.622Z"
+  },
+  {
+   "maestro": "manna-dey",
+   "unit": 7240,
+   "title": "1 Hansane Kee Chah Ne Kitana Mujhe Rulaya Hai---2, Koee Hamadard Naheen",
+   "year": 1973,
+   "container": "Avishkar",
+   "tagged_at": "2026-12-13T17:39:31.918Z"
+  },
+  {
+   "maestro": "manna-dey",
+   "unit": 7452,
+   "title": "6 Door Hai Kinara, Gaharee Nadee Kee Dhara, Tootee Teree Naiya, O Majhee",
+   "year": 1973,
+   "container": "Saudagar",
+   "tagged_at": "2026-12-13T17:42:21.967Z"
+  },
+  {
+   "maestro": "manna-dey",
+   "unit": 7488,
+   "title": "5 Gar Khuda Mujhase Kahe, Kuchh Mang Ai Bande Mere Yaree Hai Eeman Mera Yar",
+   "year": 1973,
+   "container": "Zanjeer",
+   "tagged_at": "2026-12-13T17:39:56.566Z"
   },
   {
    "maestro": "mehdi-hassan",
@@ -3238,6 +4474,14 @@
   },
   {
    "maestro": "mehdi-hassan",
+   "unit": 197,
+   "title": "Ik Sitam Aur Meri Jan, Abhi Jan Baqi Hay",
+   "year": 1968,
+   "container": "Saiqa",
+   "tagged_at": "2026-12-13T09:28:54.750Z"
+  },
+  {
+   "maestro": "mehdi-hassan",
    "unit": 212,
    "title": "Baat Karni Mujhay Mushkil Kabhi Aisi To Na Thi",
    "year": 1968,
@@ -3251,6 +4495,38 @@
    "year": 1975,
    "container": "Zeenat",
    "tagged_at": "2026-12-12T12:08:27.183Z"
+  },
+  {
+   "maestro": "mehdi-hassan",
+   "unit": 1026,
+   "title": "Kabhi Main Sochta Hun, Kuchh Na Kuchh Kahun",
+   "year": 1977,
+   "container": "Aaina",
+   "tagged_at": "2026-12-13T09:49:47.214Z"
+  },
+  {
+   "maestro": "mukesh",
+   "unit": 856,
+   "title": "Zinda Hun Is Tarah Ki Ghame-Zindagi Nahin",
+   "year": 1948,
+   "container": "Aag",
+   "tagged_at": "2026-12-13T17:47:26.478Z"
+  },
+  {
+   "maestro": "mukesh",
+   "unit": 1038,
+   "title": "Gae Ja Git Milan Ke Tu Apani Lagan Ke, Sajan Ghar Jana Hai, Gae Ja . . .",
+   "year": 1948,
+   "container": "Mela",
+   "tagged_at": "2026-12-13T17:46:09.006Z"
+  },
+  {
+   "maestro": "mukesh",
+   "unit": 1430,
+   "title": "Khayalon Men Kisi Ke Is Tarah Aya Nahin Karate",
+   "year": 1950,
+   "container": "Bawre Nain",
+   "tagged_at": "2026-12-13T17:48:50.894Z"
   },
   {
    "maestro": "mukesh",
@@ -3267,6 +4543,14 @@
    "year": 1951,
    "container": "Malhar",
    "tagged_at": "2026-12-12T12:08:27.275Z"
+  },
+  {
+   "maestro": "mukesh",
+   "unit": 1810,
+   "title": "Dil Tujhe Diya Tha Rakhane Ko, Tune Dil Ko Jalake Rakh Diya",
+   "year": 1951,
+   "container": "Malhar",
+   "tagged_at": "2026-12-13T17:51:10.822Z"
   },
   {
    "maestro": "mukesh",
@@ -3294,11 +4578,67 @@
   },
   {
    "maestro": "mukesh",
+   "unit": 2668,
+   "title": "Chal Ri Sajani Ab Kya Soche, Kajara Na Bah Jae Rote-Rote",
+   "year": 1960,
+   "container": "Bambai Ka Babu",
+   "tagged_at": "2026-12-13T17:59:45.390Z"
+  },
+  {
+   "maestro": "mukesh",
    "unit": 2929,
    "title": "Saranga Teri Yad Men Nain Hue Bechain, Madhur Tumhare Milan Bina (Title Song)",
    "year": 1960,
    "container": "Saranga",
    "tagged_at": "2026-12-12T12:08:27.194Z"
+  },
+  {
+   "maestro": "mukesh",
+   "unit": 3203,
+   "title": "Yah Mausam Rangeen Saman, Thahar Zara O Jan-E-Jan",
+   "year": 1961,
+   "container": "Modern Girl",
+   "tagged_at": "2026-12-13T18:25:45.958Z"
+  },
+  {
+   "maestro": "mukesh",
+   "unit": 3238,
+   "title": "Sada Khush Rahe Too Jafa Karane Vale, Dua Kar Rahe Hain Dua Karane Vale...",
+   "year": 1961,
+   "container": "Pyaar Ka Sagar",
+   "tagged_at": "2026-12-13T18:17:48.998Z"
+  },
+  {
+   "maestro": "mukesh",
+   "unit": 3289,
+   "title": "Bhoolee Huee Yado Mujhe Itana Na Satao, Ab Chain Se Rahane Do Mere Pas Na Aao...",
+   "year": 1961,
+   "container": "Sanjog",
+   "tagged_at": "2026-12-13T18:12:33.102Z"
+  },
+  {
+   "maestro": "mukesh",
+   "unit": 3442,
+   "title": "Ibtaday-E-Ishq Men Ham Saree Rat Jage, Alla Jane Kya Hoga...",
+   "year": 1962,
+   "container": "Hariyali Aur Raasta",
+   "tagged_at": "2026-12-13T18:26:45.886Z"
+  },
+  {
+   "maestro": "mukesh",
+   "unit": 3654,
+   "title": "O Jane Vale Ho Sake To Laut Ke Aana, Ye Ghat Too Ye Bat Kabhee Bhool Na Jana...",
+   "year": 1963,
+   "container": "Bandini",
+   "tagged_at": "2026-12-13T18:37:26.990Z"
+  },
+  {
+   "maestro": "mukesh",
+   "unit": 3706,
+   "title": "Dil Jo Bhee Kahega Manenge Duniya Men Hamara Dil Hee To Hai",
+   "year": 1963,
+   "container": "Dil Hi To Hai",
+   "tagged_at": "2026-12-13T18:30:40.982Z"
   },
   {
    "maestro": "mukesh",
@@ -3318,6 +4658,22 @@
   },
   {
    "maestro": "mukesh",
+   "unit": 3958,
+   "title": "Ham Chhod Chale Hain Mahafil Ko, Yad Aae Kabhee To Mat Rona",
+   "year": 1964,
+   "container": "Ji Chahta Hai",
+   "tagged_at": "2026-12-13T18:40:55.822Z"
+  },
+  {
+   "maestro": "mukesh",
+   "unit": 4252,
+   "title": "Aaya Hai Mujhe Phir Yad Vo Zalim, Guzara Zamana Bachapan Ka",
+   "year": 1966,
+   "container": "Devar",
+   "tagged_at": "2026-12-13T18:45:37.726Z"
+  },
+  {
+   "maestro": "mukesh",
    "unit": 4550,
    "title": "Rat Aur Din Diya Jale, Mere Man Men Phir Bhee Andhiyara Hai",
    "year": 1967,
@@ -3331,6 +4687,22 @@
    "year": 1968,
    "container": "Anokhi Raat",
    "tagged_at": "2026-12-12T12:08:27.167Z"
+  },
+  {
+   "maestro": "mukesh",
+   "unit": 4716,
+   "title": "Phool Tumhen Bheja Hai Khat Men, Phool Naheen Mera Dil Hai",
+   "year": 1968,
+   "container": "Saraswatichandra",
+   "tagged_at": "2026-12-13T19:01:27.326Z"
+  },
+  {
+   "maestro": "mukesh",
+   "unit": 4897,
+   "title": "Mainne Tere Lie Hee Sat Rang Ke Sapane Chune, Sapane Sureele Sapane",
+   "year": 1970,
+   "container": "Anand",
+   "tagged_at": "2026-12-13T19:02:46.070Z"
   },
   {
    "maestro": "mukesh",
@@ -3350,11 +4722,59 @@
   },
   {
    "maestro": "mukesh",
+   "unit": 5095,
+   "title": "Koee Jab Tumhara Hriday Tod De, Tadapata Hua Jab Koee Chhod De",
+   "year": 1970,
+   "container": "Purab Aur Paschim",
+   "tagged_at": "2026-12-13T19:02:59.413Z"
+  },
+  {
+   "maestro": "mukesh",
+   "unit": 5293,
+   "title": "7 Zuban Pe Dard Bharee Dastan Chalee aee, Bahar ane Se Pahale Khizan Chalee aee",
+   "year": 1971,
+   "container": "Maryada",
+   "tagged_at": "2026-12-13T19:03:40.781Z"
+  },
+  {
+   "maestro": "mukesh",
+   "unit": 5711,
+   "title": "1 Kaee Bar Yoon Bhee Dekha Hai",
+   "year": 1974,
+   "container": "Rajni Gandha",
+   "tagged_at": "2026-12-13T19:04:43.943Z"
+  },
+  {
+   "maestro": "mukesh",
+   "unit": 5780,
+   "title": "3 Ye Din Kya ae, Lage Phool Hansane",
+   "year": 1975,
+   "container": "Chhoti Si Bat",
+   "tagged_at": "2026-12-13T19:05:09.190Z"
+  },
+  {
+   "maestro": "mukesh",
    "unit": 5986,
    "title": "2 Main Pal Do Pal Ka Shayar Hoon, Pal Do Pal Meree Kahanee Hai",
    "year": 1976,
    "container": "Kabhi Kabhi",
    "tagged_at": "2026-12-12T12:08:27.137Z"
+  },
+  {
+   "maestro": "mukesh",
+   "unit": 5992,
+   "title": "8 Main Har Ek Pal Ka Shayar Hoon, Har Ek Pal Meree Kahanee Hai",
+   "year": 1976,
+   "container": "Kabhi Kabhi",
+   "tagged_at": "2026-12-13T19:06:08.870Z"
+  },
+  {
+   "maestro": "mukesh",
+   "unit": 6582,
+   "title": "Dil Hi To Hai",
+   "year": 1963,
+   "container": "Dil Hi To Hai",
+   "tagged_at": "2026-12-13T18:30:44.702Z"
   },
   {
    "maestro": "mukesh",
@@ -3726,6 +5146,14 @@
   },
   {
    "maestro": "rafi",
+   "unit": 7160,
+   "title": "Rat Bhar Ka Hai Mehaman Andhera (Part-2)",
+   "year": 1958,
+   "container": "Sone Ki Chidiya",
+   "tagged_at": "2026-12-16T07:11:22.189Z"
+  },
+  {
+   "maestro": "rafi",
    "unit": 7474,
    "title": "Bade Hain Dil Ke Kale, Han Yahi Nili-Si Ankhonvale",
    "year": 1959,
@@ -3798,6 +5226,14 @@
   },
   {
    "maestro": "rafi",
+   "unit": 8200,
+   "title": "Zindagi Bhar Nahin Bhulegi Vo Barasat Ki Rat (Title Song)",
+   "year": 1960,
+   "container": "Barsat Ki Raat",
+   "tagged_at": "2026-12-16T09:02:50.140Z"
+  },
+  {
+   "maestro": "rafi",
    "unit": 8296,
    "title": "Chaidahavin Ka Chand Ho Ya Aftab Ho",
    "year": 1960,
@@ -3830,11 +5266,27 @@
   },
   {
    "maestro": "rafi",
+   "unit": 8460,
+   "title": "Rimajhim Ke Tarane Leke Ai Barasat, Yad Ae Kisi Se Vo Pahali Mulaqat",
+   "year": 1960,
+   "container": "Kala Bazaar",
+   "tagged_at": "2026-12-16T09:00:46.220Z"
+  },
+  {
+   "maestro": "rafi",
    "unit": 8477,
    "title": "Do Sitaron Ka Zamin Par Hai Milan Aj Ki Rat",
    "year": 1960,
    "container": "Kohinoor",
    "tagged_at": "2026-11-16T14:00:53.640Z"
+  },
+  {
+   "maestro": "rafi",
+   "unit": 8746,
+   "title": "Saranga Teri Yad Men, Nain Hue Bechain, Madhur Tumhare Milan Bina (Title Song)",
+   "year": 1960,
+   "container": "Saranga",
+   "tagged_at": "2026-12-16T09:01:33.124Z"
   },
   {
    "maestro": "rafi",
@@ -3859,6 +5311,14 @@
    "year": 1961,
    "container": "Hum Dono",
    "tagged_at": "2026-11-16T16:54:05.417Z"
+  },
+  {
+   "maestro": "rafi",
+   "unit": 9121,
+   "title": "Kabhee Khud Pe Kabhee Halat Pe Rona Aaya, Bat Nikalee To Har Ik Bat Pe Rona Aaya...",
+   "year": 1961,
+   "container": "Hum Dono",
+   "tagged_at": "2026-12-16T09:06:01.420Z"
   },
   {
    "maestro": "rafi",
@@ -3891,6 +5351,14 @@
    "year": 1961,
    "container": "Maya",
    "tagged_at": "2026-11-16T17:01:20.561Z"
+  },
+  {
+   "maestro": "rafi",
+   "unit": 9434,
+   "title": "Teree Pyaree Pyaree Soorat Ko Kisee Kee Nazar Na Lage, Chashm-e--Baddoor...",
+   "year": 1961,
+   "container": "Sasural",
+   "tagged_at": "2026-12-16T09:08:44.908Z"
   },
   {
    "maestro": "rafi",
@@ -4006,6 +5474,14 @@
   },
   {
    "maestro": "rafi",
+   "unit": 10048,
+   "title": "Ya Meree Manzil Bata Ya Zindagee Ko Chheen Le",
+   "year": 1962,
+   "container": "Rakhi",
+   "tagged_at": "2026-12-16T09:23:02.860Z"
+  },
+  {
+   "maestro": "rafi",
    "unit": 10148,
    "title": "Dil Todane Vale Tujhe Dil Dhoondh Raha Hai",
    "year": 1962,
@@ -4086,6 +5562,14 @@
   },
   {
    "maestro": "rafi",
+   "unit": 10545,
+   "title": "Hamane Kya Pyar Kiya, Pyar Ka Badala Na Mila---2",
+   "year": 1963,
+   "container": "Naag Mohini",
+   "tagged_at": "2026-12-16T09:26:22.908Z"
+  },
+  {
+   "maestro": "rafi",
    "unit": 10574,
    "title": "Vo Jab Yad Aae, Bahut Yad Aae---3",
    "year": 1963,
@@ -4115,6 +5599,14 @@
    "year": 1963,
    "container": "Phir Wohi Dil Laya Hoon",
    "tagged_at": "2026-11-16T17:37:59.754Z"
+  },
+  {
+   "maestro": "rafi",
+   "unit": 10583,
+   "title": "Door Bahut Mat Jaie Le Kar Qarar Hamara",
+   "year": 1963,
+   "container": "Phir Wohi Dil Laya Hoon",
+   "tagged_at": "2026-12-16T09:25:53.163Z"
   },
   {
    "maestro": "rafi",
@@ -4203,6 +5695,14 @@
    "year": 1964,
    "container": "Aayi Milan Ki Bela",
    "tagged_at": "2026-11-17T06:28:00.072Z"
+  },
+  {
+   "maestro": "rafi",
+   "unit": 10837,
+   "title": "Aaj Sheeshe Men Bar-Bar",
+   "year": 1964,
+   "container": "Benazir",
+   "tagged_at": "2026-12-16T09:53:14.180Z"
   },
   {
    "maestro": "rafi",
@@ -4302,6 +5802,14 @@
   },
   {
    "maestro": "rafi",
+   "unit": 11080,
+   "title": "Kisee Na Kisee Se, Kabhee Na Kabhee, Kaheen Na Kaheen Dil Lagana Padega...",
+   "year": 1964,
+   "container": "Kashmir Ki Kali",
+   "tagged_at": "2026-12-16T10:02:12.323Z"
+  },
+  {
+   "maestro": "rafi",
    "unit": 11083,
    "title": "Isharon Isharon Men Dil Lene Vale, Bata Ye Hunar Toone Seekha Kahan Se...",
    "year": 1964,
@@ -4339,6 +5847,14 @@
    "year": 1964,
    "container": "Leader",
    "tagged_at": "2026-11-17T06:31:49.672Z"
+  },
+  {
+   "maestro": "rafi",
+   "unit": 11103,
+   "title": "Ek Shahanshah Ne Banava Ke Haseen Tajamahal",
+   "year": 1964,
+   "container": "Leader",
+   "tagged_at": "2026-12-16T09:57:48.515Z"
   },
   {
    "maestro": "rafi",
@@ -4395,6 +5911,14 @@
    "year": 1965,
    "container": "Aakashdeep",
    "tagged_at": "2026-11-17T17:04:58.644Z"
+  },
+  {
+   "maestro": "rafi",
+   "unit": 11464,
+   "title": "Zindagee Ke Mod Par Jo Koee Rasta Mila, Teree Galee Se Ja Mila...",
+   "year": 1965,
+   "container": "Bedaagh",
+   "tagged_at": "2026-12-16T10:45:15.204Z"
   },
   {
    "maestro": "rafi",
@@ -4475,6 +5999,14 @@
    "year": 1965,
    "container": "Nayi Umar Ki Nayi Fasal",
    "tagged_at": "2026-11-17T06:37:10.752Z"
+  },
+  {
+   "maestro": "rafi",
+   "unit": 11773,
+   "title": "Svapn Jhade Phool Se, Geet Chubhe Shool Se",
+   "year": 1965,
+   "container": "Nayi Umar Ki Nayi Fasal",
+   "tagged_at": "2026-12-16T10:43:39.899Z"
   },
   {
    "maestro": "rafi",
@@ -4838,6 +6370,14 @@
   },
   {
    "maestro": "rafi",
+   "unit": 20521,
+   "title": "Yeh Hai Bombay Meri Jaan",
+   "year": 1956,
+   "container": "C I D",
+   "tagged_at": "2026-12-16T06:16:55.733Z"
+  },
+  {
+   "maestro": "rafi",
    "unit": 20782,
    "title": "Mujhko Apne Gale Laga Lo",
    "year": 1963,
@@ -4862,6 +6402,14 @@
   },
   {
    "maestro": "rafi",
+   "unit": 21239,
+   "title": "Hum Aap Ki Ankhon Mein",
+   "year": 1957,
+   "container": "Pyaasa",
+   "tagged_at": "2026-12-16T06:31:27.117Z"
+  },
+  {
+   "maestro": "rafi",
    "unit": 21241,
    "title": "Yeh Duniya Agar Milbhi Jaye To",
    "year": 1957,
@@ -4876,11 +6424,27 @@
   },
   {
    "maestro": "rafi",
+   "unit": 21903,
+   "title": "Main Koi Jhoot Boleya",
+   "year": 1956,
+   "container": "Jagte Raho",
+   "tagged_at": "2026-12-16T06:12:05.661Z"
+  },
+  {
+   "maestro": "rafi",
    "unit": 22338,
    "title": "Tum Jo Huye Mere Humsafar",
    "year": 1958,
    "container": "12 O'clock",
    "tagged_at": "2026-11-16T13:06:45.555Z"
+  },
+  {
+   "maestro": "rafi",
+   "unit": 22487,
+   "title": "Yeh Hai Ishq Ishq",
+   "year": 1960,
+   "container": "Barsat Ki Raat",
+   "tagged_at": "2026-12-16T09:02:38.964Z"
   },
   {
    "maestro": "rafi",
@@ -5011,12 +6575,60 @@
    "tagged_at": "2026-12-12T12:08:27.182Z"
   },
   {
+   "maestro": "shamshad",
+   "unit": 5422,
+   "title": "Leke Pahala-Pahala Pyar, Bhar Ke Ankhon Men Khumar (Part-2)",
+   "year": 1956,
+   "container": "C I D",
+   "tagged_at": "2026-12-13T14:15:28.919Z"
+  },
+  {
+   "maestro": "shamshad",
+   "unit": 6916,
+   "title": "Bachpan Ke Din Bhula Na Dena (Duet)",
+   "year": 1951,
+   "container": "Deedar",
+   "tagged_at": "2026-12-13T14:12:46.176Z"
+  },
+  {
+   "maestro": "suman",
+   "unit": 1039,
+   "title": "Phulava Band Mahake Dekho Lahake Dali Dali",
+   "year": 1959,
+   "container": "Hum Bhi Insaan Hain",
+   "tagged_at": "2026-12-13T13:30:57.168Z"
+  },
+  {
    "maestro": "suman",
    "unit": 1837,
    "title": "Yah Mausam Rangeen Saman, Thahar Zara O Jan-E-Jan",
    "year": 1961,
    "container": "Modern Girl",
    "tagged_at": "2026-12-12T12:08:27.261Z"
+  },
+  {
+   "maestro": "suman",
+   "unit": 2076,
+   "title": "Na Tum Hamen Janon, Na Ham Tumhen Janen",
+   "year": 1962,
+   "container": "Baat Ek Raat Ki",
+   "tagged_at": "2026-12-13T13:35:09.936Z"
+  },
+  {
+   "maestro": "suman",
+   "unit": 2484,
+   "title": "Yoon Hee Dil Ne Chaha Tha Rona Rulana, Teree Yad To Ban Gaee Ik Bahana---2...",
+   "year": 1963,
+   "container": "Dil Hi To Hai",
+   "tagged_at": "2026-12-13T13:38:35.320Z"
+  },
+  {
+   "maestro": "suman",
+   "unit": 2539,
+   "title": "(Aalapa)Ye Kisane Geet Chheda, Dil Mera Nache Thirak Thirak",
+   "year": 1963,
+   "container": "Meri Surat Teri Aankhen",
+   "tagged_at": "2026-12-13T13:36:26.967Z"
   },
   {
    "maestro": "suman",
@@ -5027,12 +6639,36 @@
    "tagged_at": "2026-12-12T12:08:27.170Z"
   },
   {
+   "maestro": "suman",
+   "unit": 3316,
+   "title": "Thahariye Hosh Men Aa Loon To Chale Jaiega",
+   "year": 1965,
+   "container": "Mohabbat Isko Kehte Hain",
+   "tagged_at": "2026-12-20T10:59:21.903Z"
+  },
+  {
+   "maestro": "suman",
+   "unit": 3532,
+   "title": "Dil Ne Phir Yad Kiya, Barq-See Laharaee Hai---3",
+   "year": 1966,
+   "container": "Dil Ne Phir Yaad Kiya",
+   "tagged_at": "2026-12-13T13:42:58.312Z"
+  },
+  {
    "maestro": "talat",
    "unit": 350,
    "title": "Ai Dil Mujhe Aisi Jagah Le Chal Jahan Koi Na Ho",
    "year": 1950,
    "container": "Aarzoo",
    "tagged_at": "2026-12-12T12:08:27.027Z"
+  },
+  {
+   "maestro": "talat",
+   "unit": 663,
+   "title": "Meri Yad Men Tum Na Ansu Bahana, Na Ji Ko Jalana",
+   "year": 1951,
+   "container": "Madhosh",
+   "tagged_at": "2026-12-13T12:45:25.381Z"
   },
   {
    "maestro": "talat",
@@ -5092,6 +6728,14 @@
   },
   {
    "maestro": "talat",
+   "unit": 2604,
+   "title": "Hamase Aya Na Gaya, Tumase Bulaya Na Gaya, Phasala Pyar Men",
+   "year": 1957,
+   "container": "Dekh Kabira Roya",
+   "tagged_at": "2026-12-13T12:54:45.525Z"
+  },
+  {
+   "maestro": "talat",
    "unit": 2716,
    "title": "Man Dhire-Dhire Gae Re, Malum Nahin Kyon",
    "year": 1958,
@@ -5100,11 +6744,58 @@
   },
   {
    "maestro": "talat",
+   "unit": 2756,
+   "title": "Pyar Par Bas To Nahin Hai Mera Lekin Phir Bhi Tu Bata De",
+   "year": 1958,
+   "container": "Sone Ki Chidiya",
+   "tagged_at": "2026-12-13T12:55:36.085Z"
+  },
+  {
+   "maestro": "talat",
+   "unit": 2855,
+   "title": "Jalate Hain Jisake Lie Teri Ankhon Ke Die, Dhun Laya Hun Vahi Git Main Tere Lie",
+   "year": 1959,
+   "container": "Sujata",
+   "tagged_at": "2026-12-13T12:55:56.573Z"
+  },
+  {
+   "maestro": "talat",
+   "unit": 2932,
+   "title": "Aha Rimajhim Ke Ye Pyare-Pyare Git Lie, Ai Rat Suhani",
+   "year": 1960,
+   "container": "Usne Kaha Tha",
+   "tagged_at": "2026-12-13T12:56:52.549Z"
+  },
+  {
+   "maestro": "talat",
+   "unit": 2997,
+   "title": "Aansoo Samajh Ke Kyoon Mujhe Aankh Se Tumane Gira Diya...",
+   "year": 1961,
+   "container": "Chhaya",
+   "tagged_at": "2026-12-13T12:58:02.005Z"
+  },
+  {
+   "maestro": "talat",
+   "unit": 3263,
+   "title": "Dekh Lee Teree Khudaee Bas Mera Dil Bhar Gaya",
+   "year": 1963,
+   "container": "Kinare Kinare",
+   "tagged_at": "2026-12-13T12:59:41.509Z"
+  },
+  {
+   "maestro": "talat",
    "unit": 3343,
    "title": "Phir Vohee Sham Vahee Gham Vahee Tanahaee Hai",
    "year": 1964,
    "container": "Jahanara",
    "tagged_at": "2026-12-12T12:08:27.174Z"
+  },
+  {
+   "maestro": "talat",
+   "unit": 3968,
+   "title": "Yeh Hawa Yeh Raat Yeh Chandni",
+   "container": "Sangdil",
+   "tagged_at": "2026-12-13T13:02:15.037Z"
   },
   {
    "maestro": "talat",
