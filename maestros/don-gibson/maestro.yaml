@@ -1,0 +1,65 @@
+# Drafted 20 Dec 2026 for the maestros of Amitabh's own song folder, step 2 ("go ahead" on the plan, 20 Dec 2026).
+# Template: marvin-gaye. Home city for the atlas: `nashville`.
+version: 1
+status: draft
+identity:
+  name: "Don Gibson"
+  slug: don-gibson
+  ids: {wikidata: "Q1239171", musicbrainz: "870ab832-904b-4b49-ab72-7e6b0e0da65f", discogs: "361458", viaf: "100245393", isni: "0000000107924001"}
+  variants: ["Don Gibson", "Don Eugene Gibson"]
+  namesakes: ["not checked yet"]
+  active: [1948, 2003]
+  died: 2003
+  reissues_after: 2004
+  _why:
+    reason: "Ids read from Wikidata Q1239171 on 20 Dec 2026. The active years are general knowledge and still need a source."
+    confidence: 0.85
+    evidence: [https://www.wikidata.org/wiki/Q1239171, https://musicbrainz.org/artist/870ab832-904b-4b49-ab72-7e6b0e0da65f]
+roles:
+  primary: singer
+  in_scope: ["singer", "composer"]
+  out_of_scope: [actor]
+  _why: {reason: "American country musician (1928–2003). In the canon because songs of theirs are in Amitabh's own song folder.", confidence: 0.75}
+canon_model:
+  unit: song
+  version_levels: [work, recording, release]
+  container: album
+  container_has_full_listing: true
+  match_titles_across_containers: true
+  _why: {reason: "The same song was recorded again and reissued on many compilations, so the song (or work) is the unit and recordings and releases are versions; compilations are never containers of new songs.", confidence: 0.7}
+tiers:
+  A: {label: "Songs on records issued by 2003", target_missing: 0.05}
+  B: {label: "Songs known only from live, guest, bonus or later-issued recordings", target_missing: 0.15}
+  C: {label: "Unissued recordings", target_missing: report_only}
+sources:
+  - {id: musicbrainz, kind: structured, lineage: musicbrainz, reliability: 0.8, access: api, api_rps: 1, distinct_ids: false, default_tier: A, live_tier: B, url: "https://musicbrainz.org/ws/2/", sweep: {url: "https://musicbrainz.org/ws/2/release?artist=870ab832-904b-4b49-ab72-7e6b0e0da65f&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", purpose: spine}, _why: {reason: "Their own releases (release artist) only, 274 of them: the track-artist browse would add compilations (20 Dec 2026)."}}
+  - {id: discogs, kind: structured, lineage: discogs, reliability: 0.75, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, sweep: {url: "https://api.discogs.com/artists/361458/releases?sort=year&per_page=100&page=1", extractor: discogs, purpose: spine}, _why: {reason: "Details only (catalogue numbers, first-issue years); needs DISCOGS_TOKEN (401 without one since Dec 2026)."}}
+  - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+verification:
+  method: credit
+taxonomies:
+  style: country_form
+media_links:
+  lyrics_sites: []
+  sources: {}
+popularity_signals:
+  contemporary: []
+  enduring: [reissues, wikipedia_articles, lastfm, youtube]
+  penetration: [covers, samples, film_tv_use]
+  esteem: [critics_lists, hall_of_fame]
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  lyric_fields: []
+  audio: derived_features_only
+budget:
+  crawl_requests_per_round: 2000
+  per_domain_rps: 0.5
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "MusicBrainz releases by the artist only; a song issued only on a compilation or a film soundtrack is missed."
+  - "Home city for the atlas: `nashville`; a record's session place wins where a source gives one."
+  - "Expert gem lists: none found in this pass."
