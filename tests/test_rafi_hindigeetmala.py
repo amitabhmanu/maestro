@@ -205,10 +205,13 @@ def test_later_recordings_of_a_composers_old_songs_are_not_new_songs(store_for):
         s.upsert_claim(song(s, "hfgk_online", str(i + 2), title, f), "title", value=title, source_id="hfgk_online")
     again = ["Phir Wohi Shaam", "Lag Ja Gale Ki Phir Ye Hasi Raat Ho Na Ho", "Lag Ja Gale (Club Mix)",
              "Phir Wohi Shaam Vahi Gam Vah Tanhai (Flute Mix)"]
-    assert not any(hgm.later_recording(s, {"title": t}) for t in again)     # a singer's recording is their own
+    assert not any(hgm.later_recording(s, {"title": t, "film": {"title": "X"}}) for t in again)     # a singer's recording is their own
     s.pack.data["roles"]["primary"] = "composer"
-    assert all(hgm.later_recording(s, {"title": t}) for t in again)
-    assert not any(hgm.later_recording(s, {"title": t}) for t in ("Tere Liye Hum Hain Jiye", "Lagan", "Phir"))
+    assert all(hgm.later_recording(s, {"title": t, "film": {"title": "X"}}) for t in again)
+    assert not any(hgm.later_recording(s, {"title": t, "film": {"title": "X"}}) for t in ("Tere Liye Hum Hain Jiye", "Lagan", "Phir"))
     src = next(x for x in s.pack.data["sources"] if x["id"] == "hindigeetmala")
     src["later_recordings"] = ["Ek Haseen Sham"]                             # named in the pack
-    assert hgm.later_recording(s, {"title": "Ek Haseen Sham"})
+    assert hgm.later_recording(s, {"title": "Ek Haseen Sham", "film": {"title": "X"}})
+    src["later_recording_films"] = ["Classic Jams (Album)"]                  # a record of remakes
+    assert hgm.later_recording(s, {"title": "Dil Haye Mera Dil", "film": {"title": "Classic  jams (Album)"}})
+    assert not hgm.later_recording(s, {"title": "Dil Haye Mera Dil", "film": {"title": "Raja Jani"}})

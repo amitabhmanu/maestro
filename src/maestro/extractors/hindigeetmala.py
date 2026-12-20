@@ -209,6 +209,9 @@ def later_recording(store, song: dict) -> bool:
     source = next((x for x in store.pack.data.get("sources", []) if x["id"] == SOURCE), {})
     if song["title"] in source.get("later_recordings", []):  # named in the pack: an opening the rule cannot see
         return True
+    film = " ".join(str(song["film"]["title"]).split()).casefold()
+    if film in {x.casefold() for x in source.get("later_recording_films", [])}:  # a record or film of remakes
+        return True
     keys = getattr(store, "_hgm_openings", None)
     if keys is None:
         keys = store._hgm_openings = {
