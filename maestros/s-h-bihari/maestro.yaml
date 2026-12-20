@@ -7,7 +7,8 @@ identity:
   slug: s-h-bihari
   ids: {wikidata: "Q7387512", musicbrainz: "2abf8f94-4b77-48a1-8665-bcf957aa2030", hfgk: "6060", hindigeetmala: "s_h_bihari"}
   variants: ["S H Bihari", "Shamsul Huda Bihari", "एस. एच. बिहारी"]
-  namesakes: ["Sajan Bihari", "Brij Bihari", "Madhukar Bihari"]
+  not_names: ["Sajan Bihari", "Brij Bihari", "Madhukar Bihari"]
+  namesakes: []
   active: [1949, 1986]
   died: 1987
   reissues_after: 1987
@@ -32,6 +33,7 @@ canon_model:
     confidence: 0.9
 tiers:
   A: {label: "Hindi film songs with his words, from released films", target_missing: 0.01}
+  B: {label: "Hindi non-film songs with his words", target_missing: report_only}
   C: {label: "Unreleased or shelved films", target_missing: report_only}
 registers:
   - name: HFGK Online V2.0 (Hindi Film Geet Kosh database, films and songs 1931-1985)
@@ -51,7 +53,8 @@ registers:
       confidence: 0.7
 sources:
   - {id: hfgk_online, kind: structured, lineage: hfgk, reliability: 0.95, access: crawlable, url: "https://hamraaz.org/filmssite/public/", sweep: {url: "https://hamraaz.org/filmssite/public/person.php?id=6060", extractor: hamraaz, purpose: spine}, container_url: "https://hamraaz.org/filmssite/public/film.php?id={xref}"}
-  - {id: hindigeetmala, kind: semi, lineage: hindigeetmala, reliability: 0.85, access: crawlable, url: "https://www.hindigeetmala.net", unit_mode: enrich, enrich_until: 1985, extractor: hindigeetmala, sweep: {url: "https://www.hindigeetmala.net/lyricist/s_h_bihari.php", extractor: hindigeetmala, purpose: spine}, _why: {reason: "Adds details to 1985, where HFGK is complete, and the songs of later films."}}
+  - {id: hindigeetmala, kind: semi, lineage: hindigeetmala, reliability: 0.85, access: crawlable, url: "https://www.hindigeetmala.net", unit_mode: enrich, enrich_until: 1985, non_film_tier: B, extractor: hindigeetmala, sweep: {url: "https://www.hindigeetmala.net/lyricist/s_h_bihari.php", extractor: hindigeetmala, purpose: spine}, _why: {reason: "Adds details to 1985, where HFGK is complete, and the songs of later films; non-film songs are Tier B. Later recordings of old songs are kept as evidence, not as songs."}}
+  - {id: wikipedia, kind: semi, lineage: wiki, reliability: 0.6, access: crawlable, url: https://en.wikipedia.org/wiki/Filmfare_Awards, _why: {reason: "Popularity evidence: Filmfare award pages and Binaca Geetmala, read with --purpose enrich."}}
   - {id: wikipedia_ragas, kind: semi, lineage: wiki, reliability: 0.6, access: crawlable, url: "https://en.wikipedia.org/wiki/List_of_film_songs_based_on_ragas", unit_mode: enrich, extractor: wikipedia_ragas, sweep: {url: "https://en.wikipedia.org/wiki/List_of_film_songs_based_on_ragas", extractor: wikipedia_ragas, purpose: enrich}}
   - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
   - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}

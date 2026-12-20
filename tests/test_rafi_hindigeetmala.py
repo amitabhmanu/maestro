@@ -195,3 +195,20 @@ def test_non_film_tier_creates_non_film_songs_and_named_albums_in_enrich_mode(st
     assert songs and all(_values(s, u, "tier") == ["B"] for u in songs)
     assert all(_values(s, u, "category") == ["Non-Film album"] for u in songs)
     assert s.entity_by_xref("hindigeetmala", "movie:naag_lok", "container") is None    # films stay enrich-only
+
+
+def test_later_recordings_of_a_composers_old_songs_are_not_new_songs(store_for):
+    s = store_for("rafi")
+    f = film(s, "hfgk_online", "1", "Jahan Ara", 1964)
+    for i, title in enumerate(("Phir Vahee Sham, Vahee Gham, Vahee Tanahaee Hai",
+                               "Lag Ja Gale Ke Phir Ye Haseen Rat Ho Na Ho")):
+        s.upsert_claim(song(s, "hfgk_online", str(i + 2), title, f), "title", value=title, source_id="hfgk_online")
+    again = ["Phir Wohi Shaam", "Lag Ja Gale Ki Phir Ye Hasi Raat Ho Na Ho", "Lag Ja Gale (Club Mix)",
+             "Phir Wohi Shaam Vahi Gam Vah Tanhai (Flute Mix)"]
+    assert not any(hgm.later_recording(s, {"title": t}) for t in again)     # a singer's recording is their own
+    s.pack.data["roles"]["primary"] = "composer"
+    assert all(hgm.later_recording(s, {"title": t}) for t in again)
+    assert not any(hgm.later_recording(s, {"title": t}) for t in ("Tere Liye Hum Hain Jiye", "Lagan", "Phir"))
+    src = next(x for x in s.pack.data["sources"] if x["id"] == "hindigeetmala")
+    src["later_recordings"] = ["Ek Haseen Sham"]                             # named in the pack
+    assert hgm.later_recording(s, {"title": "Ek Haseen Sham"})

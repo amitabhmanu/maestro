@@ -7,7 +7,8 @@ identity:
   slug: ghulam-mohammed
   ids: {wikidata: "Q5557611", viaf: "95126825", isni: "0000000067870271", discogs: "2128127", hfgk: "2286", hindigeetmala: "ghulam_mohammad"}
   variants: ["Ghulam Mohammad", "Ghulam Muhammad", "Ghulam Muhammad [1]", "ग़ुलाम मोहम्मद"]
-  namesakes: ["Ghulam Muhammad [3]"]
+  not_names: ["Ghulam Muhammad [3]"]
+  namesakes: []
   active: [1937, 1971]
   died: 1968
   # No reissues_after: films released after the death used his work as new songs.
@@ -32,6 +33,7 @@ canon_model:
     confidence: 0.9
 tiers:
   A: {label: "Hindi film songs he composed, from released films", target_missing: 0.01}
+  B: {label: "Hindi non-film songs he composed", target_missing: report_only}
   C: {label: "Unreleased or shelved films", target_missing: report_only}
 registers:
   - name: HFGK Online V2.0 (Hindi Film Geet Kosh database, films and songs 1931-1985)
@@ -51,7 +53,9 @@ registers:
       confidence: 0.7
 sources:
   - {id: hfgk_online, kind: structured, lineage: hfgk, reliability: 0.95, access: crawlable, url: "https://hamraaz.org/filmssite/public/", sweep: {url: "https://hamraaz.org/filmssite/public/person.php?id=2286", extractor: hamraaz, purpose: spine}, container_url: "https://hamraaz.org/filmssite/public/film.php?id={xref}"}
-  - {id: hindigeetmala, kind: semi, lineage: hindigeetmala, reliability: 0.85, access: crawlable, url: "https://www.hindigeetmala.net", unit_mode: enrich, enrich_until: 1985, extractor: hindigeetmala, sweep: {url: "https://www.hindigeetmala.net/music_director/ghulam_mohammad.php", extractor: hindigeetmala, purpose: spine}, _why: {reason: "Adds details to 1985, where HFGK is complete, and the songs of later films."}}
+  - {id: hindigeetmala, kind: semi, lineage: hindigeetmala, reliability: 0.85, access: crawlable, url: "https://www.hindigeetmala.net", unit_mode: enrich, enrich_until: 1985, non_film_tier: B, extractor: hindigeetmala, sweep: {url: "https://www.hindigeetmala.net/music_director/ghulam_mohammad.php", extractor: hindigeetmala, purpose: spine}, _why: {reason: "Adds details to 1985, where HFGK is complete, and the songs of later films; non-film songs are Tier B. Later recordings of old songs are kept as evidence, not as songs."}}
+  - {id: wikipedia, kind: semi, lineage: wiki, reliability: 0.6, access: crawlable, url: https://en.wikipedia.org/wiki/Filmfare_Awards, _why: {reason: "Popularity evidence: Filmfare award pages and Binaca Geetmala, read with --purpose enrich."}}
+  - {id: discogs, kind: structured, lineage: discogs, reliability: 0.75, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, sweep: {url: "https://api.discogs.com/artists/2128127/releases?sort=year&per_page=100&page=1", extractor: discogs, purpose: spine}, _why: {reason: "Catalogue numbers and issue years on songs the canon already has; adds no songs."}}
   - {id: wikipedia_ragas, kind: semi, lineage: wiki, reliability: 0.6, access: crawlable, url: "https://en.wikipedia.org/wiki/List_of_film_songs_based_on_ragas", unit_mode: enrich, extractor: wikipedia_ragas, sweep: {url: "https://en.wikipedia.org/wiki/List_of_film_songs_based_on_ragas", extractor: wikipedia_ragas, purpose: enrich}}
   - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
   - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
