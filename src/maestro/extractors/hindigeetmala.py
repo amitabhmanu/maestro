@@ -229,6 +229,10 @@ def extract(ctx) -> None:
         own = here if here in maestro_paths(ctx.store) else maestro_path(ctx.store)
         for p in range(2, data["pages"] + 1):
             ctx.enqueue(urljoin(BASE, f"{own.lstrip('/')}?page={p}"), EXTRACTOR, "spine")
+        if here == maestro_path(ctx.store):
+            # The maestro's other names on the site (a second spelling, a team: Jeet-Pritam) are read too.
+            for other in maestro_paths(ctx.store)[1:]:
+                ctx.enqueue(urljoin(BASE, other.lstrip("/")), EXTRACTOR, "spine")
 
     store, raw = ctx.store, ctx.raw_page_id
     maestro = store.maestro_entity()

@@ -241,7 +241,8 @@
    "genre": "Hindi and Bengali film music",
    "waves": [
     "mw-sound-film"
-   ]
+   ],
+   "status": "building"
   },
   {
    "name": "R. D. Burman",
@@ -271,7 +272,84 @@
    "genre": "Hindi film music",
    "waves": [
     "mw-sound-film"
-   ]
+   ],
+   "status": "building"
+  },
+  {
+   "name": "Ravi",
+   "wikidata": "Q3595650",
+   "born": 1926,
+   "died": 2012,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Hindi film music",
+   "waves": [
+    "mw-sound-film"
+   ],
+   "status": "building"
+  },
+  {
+   "name": "Roshan",
+   "wikidata": "Q7368804",
+   "born": 1917,
+   "died": 1967,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Hindi film music",
+   "waves": [
+    "mw-sound-film"
+   ],
+   "status": "building"
+  },
+  {
+   "name": "Khayyam",
+   "wikidata": "Q3632994",
+   "born": 1927,
+   "died": 2019,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Hindi film music",
+   "waves": [
+    "mw-sound-film"
+   ],
+   "status": "building"
+  },
+  {
+   "name": "Pritam",
+   "wikidata": "Q3633978",
+   "born": 1971,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Hindi film music",
+   "status": "building"
+  },
+  {
+   "name": "Kaifi Azmi",
+   "wikidata": "Q82066",
+   "born": 1919,
+   "died": 2002,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "lyricist"
+   ],
+   "genre": "Hindi film lyrics",
+   "waves": [
+    "mw-sound-film"
+   ],
+   "status": "building"
   },
   {
    "name": "Madan Mohan",
@@ -301,7 +379,8 @@
    "genre": "Hindi film music",
    "waves": [
     "mw-sound-film"
-   ]
+   ],
+   "status": "building"
   },
   {
    "name": "Sahir Ludhianvi",
@@ -316,7 +395,8 @@
    "genre": "Hindi and Urdu film lyrics",
    "waves": [
     "mw-sound-film"
-   ]
+   ],
+   "status": "building"
   },
   {
    "name": "Gulzar",
@@ -341,7 +421,8 @@
    "roles": [
     "composer"
    ],
-   "genre": "Tamil and Hindi film music"
+   "genre": "Tamil and Hindi film music",
+   "status": "building"
   },
   {
    "name": "Ilaiyaraaja",

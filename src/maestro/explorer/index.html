@@ -608,6 +608,12 @@ function prep(d) {
   // The role that tells solo from duet: the maestro's own role when it is a performing one.
   const perfRoles = ["singer", "instrumentalist", "performer", "vocalist"];
   d.perfRole = perfRoles.includes(M.roles.primary) ? M.roles.primary : (M.roles.in_scope || []).find(r => perfRoles.includes(r)) || null;
+  // A composer's or lyricist's canon: solo, duet and "with" read the singers on each song instead,
+  // so "Rafi solos" or "duets with Lata" work in Naushad's or Sahir's canon too.
+  d.perfOthers = !d.perfRole && d.units.some(u => (u.credits.singer || []).length);
+  if (d.perfOthers) d.perfRole = "singer";
+  // "co-singer" in a singer's canon, plain "singer" in anyone else's.
+  d.coName = r => r === d.perfRole && !d.perfOthers ? `co-${roleName(r)}` : roleName(r);
   d.P = d.people; d.C = d.containers;
   const roleCount = {}; // person -> role -> count
   const titleWords = {};
@@ -904,7 +910,7 @@ function isBlank(f) { return JSON.stringify({ ...f, sort: "year" }) === JSON.str
 // ---------------------------------------------------------------- chips
 function chipList(f, d) {
   const c = [];
-  const roleLabel = r => r === null ? "any role" : r === d.perfRole ? `co-${roleName(r)}` : roleName(r);
+  const roleLabel = r => r === null ? "any role" : d.coName(r);
   if (f.yFrom != null || f.yTo != null) {
     const v = f.yFrom === f.yTo ? `${f.yFrom}` : f.yFrom == null ? `up to ${f.yTo}` : f.yTo == null ? `${f.yFrom} on` : `${f.yFrom}–${f.yTo}`;
     c.push(["years", v, g => { g.yFrom = g.yTo = null; }]);
@@ -949,7 +955,8 @@ function examples(d) {
   const busiest = Object.entries(dec).sort((a, b) => b[1] - a[1])[0];
   const out = [];
   const co = d.perfRole && top(d.perfRole), comp = top("composer"), lyr = top("lyricist");
-  if (co && comp && busiest) out.push(`duets with ${co} composed by ${comp} in the ${busiest[0]}s`);
+  if (d.perfOthers && co && busiest) out.push(comp ? `${co} solos composed by ${comp}` : `${co} solos`);
+  else if (co && comp && busiest) out.push(`duets with ${co} composed by ${comp} in the ${busiest[0]}s`);
   else if (comp && busiest) out.push(`composed by ${comp} in the ${busiest[0]}s`);
   else if (busiest) out.push(`${d.unitWord}s from the ${busiest[0]}s`);
   if (lyr) out.push(`lyrics by ${lyr}`);
@@ -1042,7 +1049,7 @@ function renderFacets(res) {
   for (const r of rolesIn(d, res).slice(0, 4)) {
     const top = counts(res, u => (u.credits[r] || []).filter(p => p !== me)).slice(0, 8);
     if (!top.length) continue;
-    h += `<div class="facet"><h3>${r === d.perfRole ? "With " + esc(roleName(r)) + "s" : esc(cap(roleName(r))) + "s"}</h3>${facetRows(top, res.length, "p:" + r, k => f.people.some(p => p.id === +k && p.role === r), k => pname(+k))}</div>`;
+    h += `<div class="facet"><h3>${r === d.perfRole && !d.perfOthers ? "With " + esc(roleName(r)) + "s" : esc(cap(roleName(r))) + "s"}</h3>${facetRows(top, res.length, "p:" + r, k => f.people.some(p => p.id === +k && p.role === r), k => pname(+k))}</div>`;
   }
   const conts = counts(res, u => u.container != null ? [u.container] : []).slice(0, 8);
   if (conts.length) h += `<div class="facet"><h3>${esc(cap(d.contWord))}s</h3>${facetRows(conts, res.length, "cont", k => f.containers.includes(+k), k => (d.C[k] || {}).title || k)}</div>`;
@@ -1075,7 +1082,7 @@ function unitMeta(u, d) {
   const me = d.maestro.person_id, bits = [];
   if (u._c) bits.push(esc(u._c.title));
   for (const r of ["composer", "lyricist"]) if (u.credits[r]) bits.push(`<span class="muted">${r === "composer" ? "music" : "lyrics"}</span> ${esc(u.credits[r].map(pname).join(", "))}`);
-  if (d.perfRole) { const co = (u.credits[d.perfRole] || []).filter(p => p !== me); if (co.length) bits.push(`<span class="muted">with</span> ${esc(co.slice(0, 4).map(pname).join(", "))}${co.length > 4 ? " +" + (co.length - 4) : ""}`); }
+  if (d.perfRole) { const co = (u.credits[d.perfRole] || []).filter(p => p !== me); if (co.length) bits.push(`<span class="muted">${d.perfOthers ? "sung by" : "with"}</span> ${esc(co.slice(0, 4).map(pname).join(", "))}${co.length > 4 ? " +" + (co.length - 4) : ""}`); }
   if (!u._c) { const cat = (u.catalogue || u.matrix || [])[0]; if (cat) bits.push(`<span class="mono">${esc(cat)}</span>`); }
   if (u._lang) bits.push(esc(u._lang));
   if (u._styles.length) bits.push(`<span class="rchip${u.style_disputed ? " disputed" : ""}" title="${esc(cap(d.styleWord || "raga"))}${u.style_disputed ? ": sources disagree" : ""}">${esc(u._styles.join(" / "))}</span>`);
@@ -1377,13 +1384,13 @@ function personCard(res) {
   const partners = [];
   for (const r of ["composer", "lyricist", d.perfRole].filter(Boolean)) {
     const top = counts(all, u => (u.credits[r] || []).filter(x => x !== id && x !== d.maestro.person_id))[0];
-    if (top) partners.push(`${r === d.perfRole ? "most often with" : "most often " + roleName(r)} <button class="linklike" data-person="${top[0]}" data-role="${esc(r)}">${esc(pname(+top[0]))}</button> (${top[1]})`);
+    if (top) partners.push(`${r === d.perfRole && !d.perfOthers ? "most often with" : "most often " + roleName(r)} <button class="linklike" data-person="${top[0]}" data-role="${esc(r)}">${esc(pname(+top[0]))}</button> (${top[1]})`);
   }
   return `<div class="card"><h3>${esc(p.name)}</h3>
     ${p.aliases ? `<div class="muted" style="font-size:12.5px">also credited as ${esc(p.aliases.slice(0, 5).join(", "))}</div>` : ""}
     <div class="pstats"><div><b>${all.length.toLocaleString()}</b><span>${esc(d.unitWord)}s with ${esc(d.maestro.name)}</span></div>
       ${yrs.length ? `<div><b>${Math.min(...yrs)}–${Math.max(...yrs)}</b><span>years together</span></div>` : ""}
-      ${roles.slice(0, 3).map(([r, n]) => `<div><b>${n.toLocaleString()}</b><span>as ${esc(r === d.perfRole ? "co-" + roleName(r) : roleName(r))}</span></div>`).join("")}</div>
+      ${roles.slice(0, 3).map(([r, n]) => `<div><b>${n.toLocaleString()}</b><span>as ${esc(d.coName(r))}</span></div>`).join("")}</div>
     ${partners.length ? `<div style="margin-top:8px;font-size:13px">${partners.join(" · ")}</div>` : ""}</div>`;
 }
 
@@ -1792,13 +1799,13 @@ function renderInsights(res) {
     ${answerHtml()}
     <div class="panel"><h2>${esc(cap(d.unitWord))}s per year</h2><div class="sub">For ${scope}, coloured by tier. Click a bar to filter to that year.</div>
       <div class="chart" id="yearchart"></div><div class="legend">${[...d.tierKeys, null].map(t => `<span><i style="background:var(--t-${t || "none"})"></i>${t ? esc(t + " · " + d.tiers[t].label) : "No tier yet"}</span>`).join("")}</div></div>
-    ${heatRole ? `<div class="panel"><h2>Who, and when</h2><div class="sub">The twelve most frequent ${esc(heatRole === d.perfRole ? "co-" + roleName(heatRole) : roleName(heatRole))}s in ${scope}, by five-year span. Darker means more ${esc(d.unitWord)}s.</div>
-      <div style="margin-bottom:10px"><label class="muted" for="heatrole">Role </label><select id="heatrole">${roles.map(r => `<option value="${esc(r)}"${r === heatRole ? " selected" : ""}>${esc(r === d.perfRole ? "co-" + roleName(r) : roleName(r))}</option>`).join("")}</select></div>
+    ${heatRole ? `<div class="panel"><h2>Who, and when</h2><div class="sub">The twelve most frequent ${esc(d.coName(heatRole))}s in ${scope}, by five-year span. Darker means more ${esc(d.unitWord)}s.</div>
+      <div style="margin-bottom:10px"><label class="muted" for="heatrole">Role </label><select id="heatrole">${roles.map(r => `<option value="${esc(r)}"${r === heatRole ? " selected" : ""}>${esc(d.coName(r))}</option>`).join("")}</select></div>
       <div id="heat"></div></div>` : ""}
     <div class="grid2">${roles.map(r => {
       const top = counts(res, u => (u.credits[r] || []).filter(p => p !== me)).slice(0, 12);
       const max = top.length ? top[0][1] : 1;
-      return `<div class="panel"><h2>${r === d.perfRole ? "Fellow " + esc(roleName(r)) + "s" : esc(cap(roleName(r))) + "s"}</h2><div class="sub">Most frequent in ${scope}. Click a name to browse.</div>
+      return `<div class="panel"><h2>${r === d.perfRole && !d.perfOthers ? "Fellow " + esc(roleName(r)) + "s" : esc(cap(roleName(r))) + "s"}</h2><div class="sub">Most frequent in ${scope}. Click a name to browse.</div>
         <div class="lbars">${top.map(([p, n]) => `<div><button class="linklike" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap" data-person="${p}" data-role="${esc(r)}">${esc(pname(+p))}</button><span class="b" style="width:${(n / max * 100).toFixed(1)}%"></span><span class="n">${n}</span></div>`).join("") || `<span class="muted">None credited</span>`}</div></div>`;
     }).join("")}</div>
   </div>`;
@@ -2160,7 +2167,7 @@ function renderOverview() {
     <div style="min-width:0"><div class="t">${esc(u.title)}</div><div class="s">${esc([u.year, u._c && u._c.title, ...(u.credits.composer || []).slice(0, 1).map(pname)].filter(Boolean).join(" · "))}</div></div><span>${extra || ""}</span></div>`;
   const collab = rolesIn(d, units).slice(0, 3).map(r => {
     const t = counts(units, u => (u.credits[r] || []).filter(p => p !== me)).slice(0, 8);
-    return t.length ? `<div><h4>${r === d.perfRole ? "Sang with" : esc(cap(roleName(r))) + "s"}</h4><div class="pchips">${t.map(([p, n]) => `<button type="button" class="pchip" data-person="${p}" data-role="${esc(r)}">${esc(pname(+p))}<span class="mono">${n}</span></button>`).join("")}</div></div>` : "";
+    return t.length ? `<div><h4>${r === d.perfRole && !d.perfOthers ? "Sang with" : esc(cap(roleName(r))) + "s"}</h4><div class="pchips">${t.map(([p, n]) => `<button type="button" class="pchip" data-person="${p}" data-role="${esc(r)}">${esc(pname(+p))}<span class="mono">${n}</span></button>`).join("")}</div></div>` : "";
   }).join("");
   const dated = units.filter(u => u.year).sort((a, b) => a.year - b.year);
   const byYear = counts(dated, u => [u.year]), busiest = byYear[0];
