@@ -1,11 +1,12 @@
+# Approved by Amitabh, 20 Dec 2026 ("go with your recos"), with his answers on versions, names and joint credits.
 # Drafted 20 Dec 2026 for the maestros of Amitabh's own song folder ("go ahead" on the plan, 20 Dec 2026).
 # Template: sajjad-hussain (composer) and makhdoom (lyricist).
 version: 1
-status: draft
+status: approved
 identity:
   name: Hasrat Jaipuri
   slug: hasrat-jaipuri
-  ids: {wikidata: "Q5679443", musicbrainz: "e1331143-a3c5-40da-97be-de5f05d690f9", viaf: "311574112", isni: "0000000439865335", bnf: "16920212h", discogs: "787198", hfgk: "6180", hindigeetmala: "hasrat_jaipuri"}
+  ids: {wikidata: "Q5679443", musicbrainz: "e1331143-a3c5-40da-97be-de5f05d690f9", viaf: "311574112", isni: "0000000439865335", bnf: "16920212h", discogs: "787198", hfgk: ["6180", "28449", "28462", "28476"], hindigeetmala: "hasrat_jaipuri"}
   variants: ["Iqbal Hussain", "हसरत जयपुरी"]
   not_names: ["Hasrat Lakhnavi", "Hasrat Romani", "Hasrat Mohani"]
   namesakes: []
@@ -93,4 +94,5 @@ budget:
   model_spend_usd: null
   review_hours_per_week: null
 open_questions:
-  - "Joint persons in HFGK ('Hasrat Jaipuri + Neeraj', '+ Ravindra Jain'; 22 songs) and plain 'Hasrat' (3729, 12 songs) are left out until Amitabh decides."
+  - "HFGK's plain 'Hasrat' (3729, 12 songs) is left out until checked."
+  - "Joint credits (HFGK ids 28449, 28462, 28476) count as his (Amitabh, 20 Dec 2026)."

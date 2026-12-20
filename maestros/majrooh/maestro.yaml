@@ -1,11 +1,12 @@
+# Approved by Amitabh, 20 Dec 2026 ("go with your recos"), with his answers on versions, names and joint credits.
 # Drafted 20 Dec 2026 for the maestros of Amitabh's own song folder ("go ahead" on the plan, 20 Dec 2026).
 # Template: sajjad-hussain (composer) and makhdoom (lyricist).
 version: 1
-status: draft
+status: approved
 identity:
   name: Majrooh Sultanpuri
   slug: majrooh
-  ids: {wikidata: "Q1715105", musicbrainz: "3367919f-866d-4e3e-bc79-0191f13634dc", viaf: "205916808", isni: "0000000139920224", discogs: "787195", hfgk: "4863", hindigeetmala: "majrooh_sultanpuri"}
+  ids: {wikidata: "Q1715105", musicbrainz: "3367919f-866d-4e3e-bc79-0191f13634dc", viaf: "205916808", isni: "0000000139920224", discogs: "787195", hfgk: ["4863", "11375", "11386", "11334"], hindigeetmala: "majrooh_sultanpuri"}
   variants: ["Majrooh", "Majruh Sultanpuri", "Asrar ul Hassan Khan", "मजरूह सुल्तानपुरी"]
   not_names: []
   namesakes: []
@@ -93,4 +94,4 @@ budget:
   model_spend_usd: null
   review_hours_per_week: null
 open_questions:
-  - "HFGK files 13 songs of 2 films under one joint person, 'Majrooh Sultanpuri+Ali Sardar Jafri' (11375): count them as his? Left out until Amitabh decides."
+  - "Joint credits (HFGK ids 11375, 11386, 11334) count as his (Amitabh, 20 Dec 2026)."

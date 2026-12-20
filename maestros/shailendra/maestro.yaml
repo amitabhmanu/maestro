@@ -1,11 +1,12 @@
+# Approved by Amitabh, 20 Dec 2026 ("go with your recos"), with his answers on versions, names and joint credits.
 # Drafted 20 Dec 2026 for the maestros of Amitabh's own song folder ("go ahead" on the plan, 20 Dec 2026).
 # Template: sajjad-hussain (composer) and makhdoom (lyricist).
 version: 1
-status: draft
+status: approved
 identity:
   name: Shailendra
   slug: shailendra
-  ids: {wikidata: "Q2276478", musicbrainz: "1524db6d-9778-4d6c-985a-3b35558d2f7e", viaf: "66368730", isni: "0000000049840888", bnf: "169202146", discogs: "308001", hfgk: "6181", hindigeetmala: "shailendra"}
+  ids: {wikidata: "Q2276478", musicbrainz: "1524db6d-9778-4d6c-985a-3b35558d2f7e", viaf: "66368730", isni: "0000000049840888", bnf: "169202146", discogs: "308001", hfgk: ["6181", "16631", "16661"], hindigeetmala: "shailendra"}
   variants: ["Shankardas Kesarilal", "Shailendra (lyricist)", "शैलेन्द्र"]
   not_names: ["Shailendra Singh", "Shaili Shailendra"]
   namesakes: []
@@ -95,3 +96,4 @@ budget:
 open_questions:
   - "The singer Shailendra Singh (from 1973) and his son Shaili Shailendra are other people: check that no source files their songs here."
   - "His Bhojpuri film songs: HFGK covers Hindi films only, so a tier later?"
+  - "Joint credits (HFGK ids 16631, 16661) count as his (Amitabh, 20 Dec 2026)."

@@ -1,11 +1,12 @@
+# Approved by Amitabh, 20 Dec 2026 ("go with your recos"), with his answers on versions, names and joint credits.
 # Drafted 20 Dec 2026 for the maestros of Amitabh's own song folder ("go ahead" on the plan, 20 Dec 2026).
 # Template: sajjad-hussain (composer) and makhdoom (lyricist).
 version: 1
-status: draft
+status: approved
 identity:
   name: Jan Nisar Akhtar
   slug: jan-nisar-akhtar
-  ids: {wikidata: "Q3498015", musicbrainz: "d9b0eade-0eb0-4b8b-b66b-2cef7ee1b84e", viaf: "74920626", isni: "0000000083948630", discogs: "2028889", hfgk: "6063", hindigeetmala: "jan_nisar_akhtar"}
+  ids: {wikidata: "Q3498015", musicbrainz: "d9b0eade-0eb0-4b8b-b66b-2cef7ee1b84e", viaf: "74920626", isni: "0000000083948630", discogs: "2028889", hfgk: ["6063", "11334"], hindigeetmala: "jan_nisar_akhtar"}
   variants: ["Jaan Nisar Akhtar", "Jan Nissar Akhtar", "जाँ निसार अख़्तर"]
   not_names: ["Javed Akhtar"]
   namesakes: []
@@ -93,4 +94,4 @@ budget:
   model_spend_usd: null
   review_hours_per_week: null
 open_questions:
-  - "One song is under 'Majrooh Sultanpuri+Jan Nisar Akhtar' (11334): count it as his?"
+  - "Joint credits (HFGK ids 11334) count as his (Amitabh, 20 Dec 2026)."

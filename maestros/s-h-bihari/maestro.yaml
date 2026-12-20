@@ -1,11 +1,12 @@
+# Approved by Amitabh, 20 Dec 2026 ("go with your recos"), with his answers on versions, names and joint credits.
 # Drafted 20 Dec 2026 for the maestros of Amitabh's own song folder ("go ahead" on the plan, 20 Dec 2026).
 # Template: sajjad-hussain (composer) and makhdoom (lyricist).
 version: 1
-status: draft
+status: approved
 identity:
   name: S. H. Bihari
   slug: s-h-bihari
-  ids: {wikidata: "Q7387512", musicbrainz: "2abf8f94-4b77-48a1-8665-bcf957aa2030", hfgk: "6060", hindigeetmala: "s_h_bihari"}
+  ids: {wikidata: "Q7387512", musicbrainz: "2abf8f94-4b77-48a1-8665-bcf957aa2030", hfgk: ["6060", "11313"], hindigeetmala: "s_h_bihari"}
   variants: ["S H Bihari", "Shamsul Huda Bihari", "एस. एच. बिहारी"]
   not_names: ["Sajan Bihari", "Brij Bihari", "Madhukar Bihari"]
   namesakes: []
@@ -92,4 +93,4 @@ budget:
   model_spend_usd: null
   review_hours_per_week: null
 open_questions:
-  - "HFGK files 9 songs of 5 films under his full name, 'Shamsul Huda Bihari' (11313): add that id?"
+  - "Joint credits (HFGK ids 11313) count as his (Amitabh, 20 Dec 2026)."
