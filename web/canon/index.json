@@ -1158,6 +1158,142 @@
    "roles": [
     "singer"
    ]
+  },
+  {
+   "slug": "naushad",
+   "name": "Naushad",
+   "unit": "song",
+   "units": 632,
+   "file": "canon/naushad.json",
+   "generated_at": "2026-12-21T09:37:06+00:00",
+   "wikidata": "Q674337",
+   "active": [
+    1940,
+    2005
+   ],
+   "roles": [
+    "composer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "sd-burman",
+   "name": "S D Burman",
+   "unit": "song",
+   "units": 710,
+   "file": "canon/sd-burman.json",
+   "generated_at": "2026-12-21T09:37:22+00:00",
+   "wikidata": "Q2723913",
+   "active": [
+    1946,
+    1975
+   ],
+   "roles": [
+    "composer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "ravi",
+   "name": "Ravi",
+   "unit": "song",
+   "units": 758,
+   "file": "canon/ravi.json",
+   "generated_at": "2026-12-21T09:37:37+00:00",
+   "wikidata": "Q3595650",
+   "active": [
+    1955,
+    1986
+   ],
+   "roles": [
+    "composer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "roshan",
+   "name": "Roshan",
+   "unit": "song",
+   "units": 444,
+   "file": "canon/roshan.json",
+   "generated_at": "2026-12-21T09:37:49+00:00",
+   "wikidata": "Q7368804",
+   "active": [
+    1949,
+    1967
+   ],
+   "roles": [
+    "composer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "khayyam",
+   "name": "Khayyam",
+   "unit": "song",
+   "units": 367,
+   "file": "canon/khayyam.json",
+   "generated_at": "2026-12-21T09:38:01+00:00",
+   "wikidata": "Q3632994",
+   "active": [
+    1948,
+    2006
+   ],
+   "roles": [
+    "composer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "op-nayyar",
+   "name": "O P Nayyar",
+   "unit": "song",
+   "units": 567,
+   "file": "canon/op-nayyar.json",
+   "generated_at": "2026-12-21T09:38:13+00:00",
+   "wikidata": "Q1397628",
+   "active": [
+    1949,
+    1994
+   ],
+   "roles": [
+    "composer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "sahir",
+   "name": "Sahir Ludhianvi",
+   "unit": "song",
+   "units": 720,
+   "file": "canon/sahir.json",
+   "generated_at": "2026-12-21T09:38:32+00:00",
+   "wikidata": "Q1102757",
+   "active": [
+    1948,
+    1980
+   ],
+   "roles": [
+    "lyricist"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "kaifi-azmi",
+   "name": "Kaifi Azmi",
+   "unit": "song",
+   "units": 376,
+   "file": "canon/kaifi-azmi.json",
+   "generated_at": "2026-12-21T09:38:51+00:00",
+   "wikidata": "Q82066",
+   "active": [
+    1951,
+    1997
+   ],
+   "roles": [
+    "lyricist"
+   ],
+   "draft": true
   }
  ],
  "registers": [
