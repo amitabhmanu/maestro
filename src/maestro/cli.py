@@ -79,6 +79,8 @@ def review_main(argv: list[str] | None = None) -> int:
                                          {"answers": [{"items": [...], "groups": [[ids], ...] or null}]}
     maestro-review --merge KEEP OTHER    the user says two entities no review item pairs are one
     maestro-review --distinct A B        the user says two entities are different
+    maestro-review --carry-from lata     reuse the user's decisions on the same source records in
+                                         another store (repeatable; --dry-run only counts)
     """
     from maestro.resolve import decide_review, open_reviews
 
@@ -96,7 +98,24 @@ def review_main(argv: list[str] | None = None) -> int:
     p.add_argument("--merge", nargs=2, type=int, metavar=("KEEP", "OTHER"),
                    help="record that OTHER is the same entity as KEEP (no review item needed)")
     p.add_argument("--distinct", nargs=2, type=int, metavar=("A", "B"), help="record that A and B are different")
+    p.add_argument("--carry-from", action="append", default=[], metavar="SLUG",
+                   help="decide open items the user already decided in this maestro's store")
+    p.add_argument("--dry-run", action="store_true", help="with --carry-from: count, record nothing")
     args, store = _store(p, argv)
+    if args.carry_from:
+        import psycopg
+
+        from maestro import config
+        from maestro.carry import carry
+
+        others = {s: psycopg.connect(config.dsn_for(s), autocommit=True, options="-c default_transaction_read_only=on")
+                  for s in args.carry_from}
+        with store.exclusive():
+            print(json.dumps(carry(store, others, dry_run=args.dry_run)))
+        for conn in others.values():
+            conn.close()
+        store.close()
+        return 0
     if args.merge or args.distinct:
         from maestro.resolve import decide_pair
 
