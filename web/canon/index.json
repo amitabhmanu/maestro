@@ -1165,7 +1165,7 @@
    "unit": "song",
    "units": 632,
    "file": "canon/naushad.json",
-   "generated_at": "2026-12-21T10:20:57+00:00",
+   "generated_at": "2026-12-21T11:16:32+00:00",
    "wikidata": "Q674337",
    "active": [
     1940,
@@ -1173,8 +1173,7 @@
    ],
    "roles": [
     "composer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "sd-burman",
@@ -1182,7 +1181,7 @@
    "unit": "song",
    "units": 710,
    "file": "canon/sd-burman.json",
-   "generated_at": "2026-12-21T10:21:28+00:00",
+   "generated_at": "2026-12-21T11:16:43+00:00",
    "wikidata": "Q2723913",
    "active": [
     1946,
@@ -1190,8 +1189,7 @@
    ],
    "roles": [
     "composer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "ravi",
@@ -1199,7 +1197,7 @@
    "unit": "song",
    "units": 757,
    "file": "canon/ravi.json",
-   "generated_at": "2026-12-21T10:21:57+00:00",
+   "generated_at": "2026-12-21T11:16:55+00:00",
    "wikidata": "Q3595650",
    "active": [
     1955,
@@ -1207,8 +1205,7 @@
    ],
    "roles": [
     "composer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "roshan",
@@ -1216,7 +1213,7 @@
    "unit": "song",
    "units": 444,
    "file": "canon/roshan.json",
-   "generated_at": "2026-12-21T09:37:49+00:00",
+   "generated_at": "2026-12-21T11:17:06+00:00",
    "wikidata": "Q7368804",
    "active": [
     1949,
@@ -1224,8 +1221,7 @@
    ],
    "roles": [
     "composer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "khayyam",
@@ -1233,7 +1229,7 @@
    "unit": "song",
    "units": 367,
    "file": "canon/khayyam.json",
-   "generated_at": "2026-12-21T10:22:19+00:00",
+   "generated_at": "2026-12-21T11:17:17+00:00",
    "wikidata": "Q3632994",
    "active": [
     1948,
@@ -1241,8 +1237,7 @@
    ],
    "roles": [
     "composer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "op-nayyar",
@@ -1250,7 +1245,7 @@
    "unit": "song",
    "units": 567,
    "file": "canon/op-nayyar.json",
-   "generated_at": "2026-12-21T09:38:13+00:00",
+   "generated_at": "2026-12-21T11:17:25+00:00",
    "wikidata": "Q1397628",
    "active": [
     1949,
@@ -1258,8 +1253,7 @@
    ],
    "roles": [
     "composer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "sahir",
@@ -1267,7 +1261,7 @@
    "unit": "song",
    "units": 720,
    "file": "canon/sahir.json",
-   "generated_at": "2026-12-21T09:38:32+00:00",
+   "generated_at": "2026-12-21T11:17:43+00:00",
    "wikidata": "Q1102757",
    "active": [
     1948,
@@ -1275,8 +1269,7 @@
    ],
    "roles": [
     "lyricist"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "kaifi-azmi",
@@ -1284,7 +1277,7 @@
    "unit": "song",
    "units": 376,
    "file": "canon/kaifi-azmi.json",
-   "generated_at": "2026-12-21T10:22:51+00:00",
+   "generated_at": "2026-12-21T11:17:57+00:00",
    "wikidata": "Q82066",
    "active": [
     1951,
@@ -1292,8 +1285,7 @@
    ],
    "roles": [
     "lyricist"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "ar-rahman",
@@ -1301,7 +1293,7 @@
    "unit": "song",
    "units": 666,
    "file": "canon/ar-rahman.json",
-   "generated_at": "2026-12-21T10:59:18+00:00",
+   "generated_at": "2026-12-21T11:18:05+00:00",
    "wikidata": "Q108560",
    "active": [
     1992,
@@ -1309,8 +1301,7 @@
    ],
    "roles": [
     "composer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "pritam",
@@ -1318,7 +1309,7 @@
    "unit": "song",
    "units": 602,
    "file": "canon/pritam.json",
-   "generated_at": "2026-12-21T10:59:35+00:00",
+   "generated_at": "2026-12-21T11:18:15+00:00",
    "wikidata": "Q3633978",
    "active": [
     2001,
@@ -1326,8 +1317,7 @@
    ],
    "roles": [
     "composer"
-   ],
-   "draft": true
+   ]
   }
  ],
  "registers": [
