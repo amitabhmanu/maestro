@@ -1294,6 +1294,40 @@
     "lyricist"
    ],
    "draft": true
+  },
+  {
+   "slug": "ar-rahman",
+   "name": "A R Rahman",
+   "unit": "song",
+   "units": 666,
+   "file": "canon/ar-rahman.json",
+   "generated_at": "2026-12-21T10:59:18+00:00",
+   "wikidata": "Q108560",
+   "active": [
+    1992,
+    2026
+   ],
+   "roles": [
+    "composer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "pritam",
+   "name": "Pritam",
+   "unit": "song",
+   "units": 602,
+   "file": "canon/pritam.json",
+   "generated_at": "2026-12-21T10:59:35+00:00",
+   "wikidata": "Q3633978",
+   "active": [
+    2001,
+    2026
+   ],
+   "roles": [
+    "composer"
+   ],
+   "draft": true
   }
  ],
  "registers": [
