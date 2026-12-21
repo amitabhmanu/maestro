@@ -17,7 +17,8 @@ song is placed in the canon's own film (same film-title key, years at most one a
 the canon still holds twice is searched as one) and matched to that film's song by title. A matched song gains the site's ragas, actors on
 screen and categories; nothing that counts as a sighting (title, credit, part_of, tier) is written, so
 the site adds no lineage. A song the canon cannot place becomes a `listing_gap` claim on the maestro
-(reason `film_not_in_canon` or `song_not_in_film`), the list Amitabh checks by hand. Non-film songs get no tier from this source: the site lists only a
+(reason `film_not_in_canon` or `song_not_in_film`; `later_recording` for a composer's or lyricist's old
+song listed again on a later film or album), the list Amitabh checks by hand. Non-film songs get no tier from this source: the site lists only a
 handful, and a third Tier B lineage with so few songs throws the estimate off (6,085 for 234 on a test).
 
 A source's `non_film_tier` (e.g. B, for a maestro whose canon includes non-film work: Amitabh, 3 Dec 2026)
@@ -32,6 +33,7 @@ from __future__ import annotations
 
 import json
 import re
+from difflib import SequenceMatcher
 from html import unescape
 from urllib.parse import urljoin
 
@@ -190,6 +192,46 @@ def place(store, film: dict, title: str) -> tuple[list[int], str]:
     return [], "song_not_in_film"
 
 
+LATER_MIX = re.compile(r"\b(remix\w*|mix|recreat\w*|revisit\w*|reprise\w*|unplugged|coke studio|mtv unplugged)\b", re.I)
+OPENING_MIN = 5  # consonants a later title's opening needs before it alone may name an older song
+OPENING_FUZZY_MIN = 8  # ... and before one letter of it may differ
+
+
+def later_recording(store, song: dict) -> bool:
+    """Whether a composer's or lyricist's later listing is an older song of the canon recorded again (a
+    remix, a cover album, a film's remake of it), not a new song: its title opens with the same words as
+    one of the canon's register songs ("Phir Wohi Shaam", 2009, is "Phir Vahee Sham Vahee Gham", 1964).
+    A singer's later recording is a performance of their own, so singers' canons do not ask."""
+    if store.pack.data["roles"]["primary"] == "singer":
+        return False
+    from maestro.filmsongs import title_key
+
+    source = next((x for x in store.pack.data.get("sources", []) if x["id"] == SOURCE), {})
+    if song["title"] in source.get("later_recordings", []):  # named in the pack: an opening the rule cannot see
+        return True
+    film = " ".join(str(song["film"]["title"]).split()).casefold()
+    if film in {x.casefold() for x in source.get("later_recording_films", [])}:  # a record or film of remakes
+        return True
+    keys = getattr(store, "_hgm_openings", None)
+    if keys is None:
+        keys = store._hgm_openings = {
+            k for r in store.conn.execute(
+                """SELECT DISTINCT c.value #>> '{}' AS title FROM claim c JOIN entity e ON e.id = c.entity_id
+                   WHERE e.type = %s AND c.field IN ('title', 'first_line') AND c.status = 'active'
+                     AND c.source_id <> %s""", (store.pack.unit, SOURCE)).fetchall()
+            if len(k := title_key(r["title"], 12).replace(" ", "")) >= OPENING_MIN}
+    plain = re.sub(r"\([^)]*\)", " ", song["title"])
+    mine = title_key(LATER_MIX.sub(" ", plain), 12).replace(" ", "")
+    if len(mine) < OPENING_MIN:
+        return False
+    if any(k.startswith(mine) or mine.startswith(k) for k in keys):
+        return True
+    # One letter spelt differently in a longer opening ("Hasi Raat" for "Haseen Rat", "Mai" for "Main").
+    n = len(mine)
+    return n >= OPENING_FUZZY_MIN and any(
+        len(k) >= OPENING_FUZZY_MIN and SequenceMatcher(None, mine[:len(k)], k[:n]).ratio() >= 0.85 for k in keys)
+
+
 def _enrich(ctx, songs: list[dict], claim, source: dict) -> None:
     from maestro.lyrics import first_line
 
@@ -222,6 +264,8 @@ def _enrich(ctx, songs: list[dict], claim, source: dict) -> None:
 
 
 def extract(ctx) -> None:
+    from maestro.lyrics import first_line
+
     data = parse(ctx.page.text)
     if "page=" not in ctx.page.url:
         # Later pages of the list this page heads (one of the maestro's names on the site).
@@ -251,6 +295,13 @@ def extract(ctx) -> None:
         later = [s for s in songs if (source.get("non_film_tier") and _non_film(source, s["film"]))
                  or (until is not None and not _non_film(source, s["film"]) and s["film"]["year"]
                      and s["film"]["year"] > until)]
+        again = [s for s in later if later_recording(store, s)]
+        for s in again:  # kept on the maestro as evidence (covers and remakes say a song lasted), not as units
+            claim(maestro, GAP_FIELD, {"title": first_line(s["title"]), "film": (s["film"] or {}).get("title"),
+                                       "year": (s["film"] or {}).get("year"),
+                                       "url": urljoin(BASE, f"song/{s['key']}.htm"), "reason": "later_recording"})
+        later = [s for s in later if s not in again]
+        songs = [s for s in songs if s not in again]
         _enrich(ctx, [s for s in songs if s not in later], claim, source)
         songs = later
 

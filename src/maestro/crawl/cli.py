@@ -16,6 +16,7 @@ from pathlib import Path
 
 from maestro import config
 from maestro.crawl.fetcher import Fetcher, api_headers, api_hosts
+from maestro.crawl.pool import page_pool
 from maestro.crawl.runner import import_page, replay, run_jobs
 from maestro.pack import load_pack
 from maestro.store import Store
@@ -30,6 +31,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--purpose", default="spine", help="purpose for --seed jobs")
     p.add_argument("--opt", action="append", default=[], help="extractor option key=value (repeatable)")
     p.add_argument("--max-jobs", type=int, default=100)
+    p.add_argument("--reuse-from", action="append", default=[], metavar="SLUG",
+                   help="read pages this maestro's store already fetched instead of asking the site again "
+                        "(repeatable; for sites whose pages do not change, e.g. HFGK film pages)")
+    p.add_argument("--reuse-match", default="hamraaz.org/filmssite/public/film.php",
+                   help="only URLs containing this text are reused (default: HFGK film pages)")
     p.add_argument("--cache-dir", default=None, help="raw page folder (default <MAESTRO_DATA_DIR>/<slug>/raw)")
     args = p.parse_args(argv)
     if args.seed and not args.extractor:
@@ -48,10 +54,11 @@ def main(argv: list[str] | None = None) -> int:
 
     cache = Path(args.cache_dir) if args.cache_dir else config.raw_dir(pack.slug)
     fetcher = Fetcher(cache, rps=pack.data["budget"]["per_domain_rps"], api_hosts=api_hosts(pack.data),
-                          api_headers=api_headers(pack.data))
+                          api_headers=api_headers(pack.data),
+                          reuse=page_pool(args.reuse_from, args.reuse_match) if args.reuse_from else None)
     options = dict(o.split("=", 1) for o in args.opt)
     stats = run_jobs(store, fetcher, max_jobs=args.max_jobs, options=options)
-    print(json.dumps({"run": stats.as_dict(), "coverage": store.coverage_report()}, indent=2, default=str))
+    print(json.dumps({"run": stats.as_dict() | {"reused_pages": fetcher.reused}, "coverage": store.coverage_report()}, indent=2, default=str))
     store.close()
     return 0
 

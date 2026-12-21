@@ -94,7 +94,10 @@ class Fetcher:
         sleep: Callable[[float], None] = time.sleep,
         api_hosts: dict[str, float] | None = None,
         api_headers: dict[str, dict[str, str]] | None = None,
+        reuse: Callable[[str], bytes | None] | None = None,
     ):
+        self.reuse = reuse  # pages other canon stores already fetched, by URL (see maestro.crawl.pool)
+        self.reused = 0
         self.cache_dir = Path(cache_dir)
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         self.interval = 1.0 / rps
@@ -177,6 +180,11 @@ class Fetcher:
     def fetch(self, url: str) -> Page:
         if not self.allowed(url):
             raise Disallowed(url)
-        status, body = self._get(url)
+        held = self.reuse(url) if self.reuse else None
+        if held is not None:
+            self.reused += 1
+            status, body = 200, held
+        else:
+            status, body = self._get(url)
         digest, path = RawStore(self.cache_dir).put(body)
         return Page(url=url, status=status, body=body, sha256=digest, path=path)

@@ -134,3 +134,27 @@ def test_non_ascii_url_is_encoded_and_reset_connection_retried(tmp_path):
     f = Fetcher(tmp_path / "raw", 100, opener=open_, clock=web.clock, sleep=web.sleep)
     page = f.fetch("https://ex.org/wiki/Ela_é_Carioca")
     assert page.status == 200 and page.text == "E" and 5.0 in web.slept
+
+
+def test_reused_page_is_not_fetched_again(tmp_path):
+    web = FakeWeb({"https://ex.org/b": b"B"})
+    held = {"https://ex.org/a": b"A from another store"}
+    f = Fetcher(tmp_path / "raw", 0.5, opener=web.open, clock=web.clock, sleep=web.sleep, reuse=held.get)
+    a, b = f.fetch("https://ex.org/a"), f.fetch("https://ex.org/b")
+    assert (a.body, a.status, b.body, f.reused) == (b"A from another store", 200, b"B", 1)
+    assert a.path.read_bytes() == a.body  # kept in this store's own raw folder
+    assert "https://ex.org/a" not in [u for u, _ in web.calls]
+
+
+def test_page_pool_takes_the_newest_intact_copy(tmp_path, monkeypatch):
+    from maestro.crawl import pool
+    from maestro.rawstore import RawStore
+
+    raw = RawStore(tmp_path / "raw")
+    old, _ = raw.put(b"old")
+    damaged, path = raw.put(b"damaged")
+    path.write_bytes(b"changed on disk")
+    rows = {"u": [("0" * 64, "gone.html", raw), (damaged, str(path), raw), (old, None, raw)]}
+    monkeypatch.setattr(pool, "index_pages", lambda slugs, match: rows)
+    get = pool.page_pool(["x"], "u")
+    assert get("u") == b"old" and get("other") is None
