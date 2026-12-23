@@ -61,6 +61,8 @@ NOT_A_SONG = re.compile(r"\b(?:jukebox|best\s+of|top\s+\d+|\d+\s+(?:rare\s+|best
 SINGER_LINE = re.compile(r"^\s*(?:singers?|artists?|vocals?|sung\s+by|voice)\s*[:\-–]\s*(.+)$", re.I | re.M)
 FILM_LINE = re.compile(r"^\s*(?:film|movie|album)(?:\s+name)?\s*[:\-–]\s*(.+?)\s*$", re.I | re.M)
 DEVANAGARI = re.compile(r"[ऀ-ॿ]")
+CJK = "\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af"
+BRACKETED = re.compile(r"[【「『]([^】」』]+)[】」』]")
 
 
 def is_song(title: str) -> bool:
@@ -69,17 +71,42 @@ def is_song(title: str) -> bool:
     return not NOT_A_SONG.search(title)
 
 
+# Credit lines for the other roles a canon may cover ("Music Director: Naushad", "Lyrics - Sahir Ludhianvi").
+ROLE_LINES = {
+    "composer": re.compile(r"^\s*(?:music(?:\s+(?:director|composer|composed\s+by|by|direction))?|composers?|composed\s+by|"
+                           r"music\s+director)\s*[:\-–]\s*(.+)$", re.I | re.M),
+    "lyricist": re.compile(r"^\s*(?:(?:song\s+)?lyrics?(?:\s+(?:by|writer))?|lyricists?|written\s+by|geetkar)\s*[:\-–]\s*(.+)$",
+                           re.I | re.M),
+}
+
+
 def sung_by_maestro(store, title: str, description: str) -> bool:
-    """The title names the maestro, or the description's singer line does (a name elsewhere in the
-    description is often another song's credit or a playlist plug)."""
+    """The title names the maestro, or the description's singer line does, or (in a composer's or
+    lyricist's canon) its music or lyrics line does: a name elsewhere in the description is often
+    another song's credit or a playlist plug."""
     if names_maestro(store, title):
         return True
-    return any(names_maestro(store, m.group(1)) for m in SINGER_LINE.finditer(description or ""))
+    lines = [SINGER_LINE]
+    lines += [ROLE_LINES[r] for r in (store.pack.data.get("roles") or {}).get("in_scope", []) if r in ROLE_LINES]
+    return any(names_maestro(store, m.group(1)) for rx in lines for m in rx.finditer(description or ""))
 
 
 def _clean(part: str) -> str:
     part = re.sub(r"[\(\[][^\)\]]*[\)\]]", "", part)
     part = NOISE.sub("", part)
+    return re.sub(r"\s{2,}", " ", part).strip(" -|:,'\"“”")
+
+
+# Descriptors a label or artist appends to a song's name ("... Full Video Song HD", "... (Official Video)").
+# Only a trailing run is cut from the name: the wider NOISE list holds words songs are named with
+# ("Is This Love", "Sad Lisa").
+NAME_TAIL = re.compile(r"(?:\s+(?:(?:full|video|audio|lyrical)(?:\s+(?:video|audio))?\s+songs?|full|video|audio|lyrics?|"
+                       r"lyrical|with\s+lyrics|hd|4k|hq|official|remaster(?:ed)?))+\s*$", re.I)
+
+
+def _clean_name(part: str) -> str:
+    part = re.sub(r"[\(\[][^\)\]]*[\)\]]", "", part)
+    part = NAME_TAIL.sub("", f" {part.strip()}")
     return re.sub(r"\s{2,}", " ", part).strip(" -|:,'\"“”")
 
 
@@ -91,6 +118,19 @@ def _film_of_credits(part: str) -> str | None:
     return _clean(m.group(1).split(",")[-1]) or None
 
 
+def _is_artist(part: str, people: list[str] | tuple[str, ...]) -> bool:
+    """The part is the maestro's name, alone or leading a band or feature credit ("Bob Marley & The
+    Wailers", "ABBA ft. ...")."""
+    from maestro.resolve import fold
+
+    p = fold(part)
+    for n in people:
+        f = fold(n)
+        if f and len(f) >= 3 and (p == f or p.startswith(f + " ")):
+            return True
+    return False
+
+
 def split_title(title: str, description: str = "", people: list[str] | tuple[str, ...] = ()) -> tuple[str, str | None]:
     """'Chahoonga Main Tujhe | Dosti | Mohammed Rafi | Laxmikant-Pyarelal' -> ('Chahoonga Main Tujhe', 'Dosti').
 
@@ -99,6 +139,12 @@ def split_title(title: str, description: str = "", people: list[str] | tuple[str
     part that is not a cast list (commas), the maestro's name (the surname of any of `people`) or only noise.
     A quoted song name ('"Dafliwale" - Rishi Kapoor, ...') is the title; a title of commas alone
     ('Song, Singer, Singer, Film') gives its first and last items. Devanagari parts are skipped."""
+    # East Asian uploads bracket the song: "周杰倫 Jay Chou【告白氣球 Love Confession】Official MV", "「真夜中のドア」".
+    br = BRACKETED.search(title)
+    if br:
+        inner = br.group(1).strip()
+        native = re.match(rf"[{CJK}][{CJK}\s·・'’!?！？,，.。-]*", inner)
+        return (native.group(0).strip(" -·・") if native else _clean_name(inner)), None
     film = None
     m = FILM_LINE.search(description or "")
     if m:
@@ -112,14 +158,17 @@ def split_title(title: str, description: str = "", people: list[str] | tuple[str
     surnames = {n.split()[-1].lower().strip(".") for n in people if n.split() and len(n.split()[-1]) >= 4}
     if quoted:
         name = _clean(quoted.group(1))
-        rest = raw[1:] if _clean(raw[0]) == name else raw
+        rest = raw[1:] if raw and _clean(raw[0]) == name else raw
     elif len(raw) == 1 and raw[0].count(",") >= 2:  # 'Song, Singer, Singer, Film'
         items = [_clean(x) for x in raw[0].split(",")]
         return items[0], film or (items[-1] if len(items) > 1 and items[-1] else None)
     else:
         cleaned = [(p, _clean(p)) for p in raw]
         cleaned = [(p, c) for p, c in cleaned if c]
-        name = cleaned[0][1] if cleaned else _clean(title)
+        # "Édith Piaf - La vie en rose": an artist's own channel puts the maestro's name first.
+        if len(cleaned) > 1 and _is_artist(cleaned[0][1], people):
+            cleaned = cleaned[1:]
+        name = _clean_name(cleaned[0][0]) or cleaned[0][1] if cleaned else _clean(title)
         rest = [p for p, _ in cleaned[1:]]
     if not film:
         for p in rest:
@@ -145,6 +194,9 @@ def extract(ctx) -> None:
     kind = urlsplit(ctx.page.url).path.rsplit("/", 1)[-1]
     q = parse_qs(urlsplit(ctx.page.url).query)
     purpose = ctx.job.get("purpose") or "enrich"
+    # `--opt own_channel=1`: the run reads the maestro's own channels (Wikidata P2397), whose uploads
+    # are theirs even where a title does not name them ("Bohemian Rhapsody (Official Video)").
+    own = str((getattr(ctx, "options", None) or {}).get("own_channel", "")).lower() in ("1", "true", "yes")
     if kind == "channels":
         for item in data.get("items", []):
             uploads = item.get("contentDetails", {}).get("relatedPlaylists", {}).get("uploads")
@@ -158,7 +210,7 @@ def extract(ctx) -> None:
         for item in data.get("items", []):
             sn = item.get("snippet", {})
             vid = sn.get("resourceId", {}).get("videoId")
-            if vid and names_maestro(ctx.store, f"{sn.get('title', '')} {sn.get('description', '')}"):
+            if vid and (own or names_maestro(ctx.store, f"{sn.get('title', '')} {sn.get('description', '')}")):
                 ids.append(vid)
         if ids:
             ctx.enqueue(videos_url(ids), "youtube", purpose)
@@ -169,7 +221,7 @@ def extract(ctx) -> None:
         sn, st = item.get("snippet", {}), item.get("statistics", {})
         views = int(st.get("viewCount") or 0)
         raw_title, desc = sn.get("title", ""), sn.get("description", "")
-        if views <= 0 or not is_song(raw_title) or not sung_by_maestro(ctx.store, raw_title, desc):
+        if views <= 0 or not is_song(raw_title) or not (own or sung_by_maestro(ctx.store, raw_title, desc)):
             continue
         title, film = split_title(raw_title, desc, people)
         if not title:

@@ -92,7 +92,9 @@ def load_units(store: Store, groups: Groups | None = None) -> dict[int, Unit]:
             u.kinds.add(r["value"])
         if f == "title":
             u.sources.add(r["source_id"])
-        if r["source_kind"] in ("structured", "semi", "prose") and r["entity_id"] in crediting:
+        # A date alone does not show a source found the unit: an enrich source (unit_mode: enrich, such
+        # as a session discography giving recording years) adds no lineage.
+        if r["source_kind"] in ("structured", "semi", "prose") and r["entity_id"] in crediting and f != "year":
             u.lineages.add(r["lineage"])
 
     years = container_years(store, groups)

@@ -325,6 +325,17 @@ def test_youtube_titles_and_pages():
     assert yt.split_title("Dard E Dil with lyrics | दर्द ए दिल गाने के बोल | Karz | Rishi Kapoor") == ("Dard E Dil", "Karz")
     assert yt.split_title("Kya Hua Tera Wada with lyrics", "Movie: Hum Kisise Kum Nahin (1977)") == ("Kya Hua Tera Wada", "Hum Kisise Kum Nahin")
     assert yt.split_title("Shishi Bhari Gulab Ki | Full Video")[1] is None
+    from types import SimpleNamespace
+    naushad = SimpleNamespace(pack=SimpleNamespace(data={"identity": {"name": "Naushad", "variants": ["Naushad Ali"]},
+                                                         "roles": {"in_scope": ["composer"]}}))
+    assert yt.sung_by_maestro(naushad, "Madhuban Mein Radhika | Kohinoor | Mohammed Rafi", "Singer: Mohammed Rafi\nMusic Director: Naushad")
+    assert not yt.sung_by_maestro(naushad, "Song | Film", "Singer: Rafi\nAlso watch: Naushad hits")
+    assert yt.split_title("周杰倫 Jay Chou【告白氣球 Love Confession】Official MV") == ("告白氣球", None)
+    assert yt.split_title("山下達郎「クリスマス・イブ」Music Video")[0] == "クリスマス・イブ"
+    # An artist's own channel: the name comes first, and words songs are named with stay in the title.
+    assert yt.split_title("Edith Piaf - La vie en rose (Official Audio)", "", ["Edith Piaf"]) == ("La vie en rose", None)
+    assert yt.split_title("Bob Marley & The Wailers - Is This Love (Official Music Video)", "", ["Bob Marley"])[0] == "Is This Love"
+    assert yt.split_title("Chahoonga Main Tujhe Full Video Song HD | Dosti", "", ["Mohammed Rafi"]) == ("Chahoonga Main Tujhe", "Dosti")
     for t in ["15 Rare Songs Of O.P Nayyar | Tadapte Hain Machalte", "Top 10 Songs of Shashi Kapoor | Likhe Jo Khat Tujhe",
               "Best of Mohammad Rafi | Jukebox", "Hindi Retro Party Mix Vol 2 | DJ Tarun Makhijani",
               "Sonu Nigam Live Concert | Dil Ke Jharoke Mein", "Ameen Sayani's Geetmala | Season 40",
