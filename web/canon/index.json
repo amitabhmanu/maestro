@@ -372,8 +372,7 @@
    ],
    "roles": [
     "composer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "celia-cruz",
@@ -390,7 +389,6 @@
    "roles": [
     "singer"
    ],
-   "draft": true,
    "translations": "canon/translations/celia-cruz.json"
   },
   {
@@ -407,8 +405,7 @@
    ],
    "roles": [
     "composer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "hibari",
@@ -425,7 +422,6 @@
    "roles": [
     "singer"
    ],
-   "draft": true,
    "translations": "canon/translations/hibari.json"
   },
   {
@@ -443,7 +439,6 @@
    "roles": [
     "singer"
    ],
-   "draft": true,
    "translations": "canon/translations/umm-kulthum.json"
   },
   {
@@ -460,8 +455,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "et-mensah",
@@ -477,8 +471,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "franco",
@@ -494,8 +487,7 @@
    ],
    "roles": [
     "composer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "sunny-ade",
@@ -511,8 +503,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "ladysmith",
@@ -528,8 +519,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "khaled",
@@ -545,8 +535,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "shajarian",
@@ -562,8 +551,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "orhan-gencebay",
@@ -579,8 +567,7 @@
    ],
    "roles": [
     "composer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "wadih-el-safi",
@@ -596,8 +583,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "zeki-muren",
@@ -613,8 +599,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "zohar-argov",
@@ -630,8 +615,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "beny-more",
@@ -647,8 +631,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "lord-kitchener",
@@ -664,8 +647,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "salif-keita",
@@ -681,8 +663,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "bob-marley",
@@ -698,8 +679,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "cartola",
@@ -715,8 +695,7 @@
    ],
    "roles": [
     "composer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "chico-buarque",
@@ -732,8 +711,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "violeta-parra",
@@ -749,8 +727,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "piazzolla",
@@ -766,8 +743,7 @@
    ],
    "roles": [
     "composer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "jose-alfredo-jimenez",
@@ -783,8 +759,7 @@
    ],
    "roles": [
     "composer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "mulatu",
@@ -800,8 +775,7 @@
    ],
    "roles": [
     "composer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "jay-chou",
@@ -817,8 +791,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "leslie-cheung",
@@ -834,8 +807,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "rhoma-irama",
@@ -851,8 +823,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "seo-taiji",
@@ -868,8 +839,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "tatsuro-yamashita",
@@ -885,8 +855,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "trinh-cong-son",
@@ -902,8 +871,7 @@
    ],
    "roles": [
     "composer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "zhou-xuan",
@@ -919,8 +887,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "abba",
@@ -936,8 +903,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "camaron",
@@ -953,8 +919,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "kraftwerk",
@@ -970,8 +935,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "vamvakaris",
@@ -987,8 +951,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "mahalia-jackson",
@@ -1004,8 +967,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "marvin-gaye",
@@ -1021,8 +983,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "muddy-waters",
@@ -1038,8 +999,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "notorious-big",
@@ -1055,8 +1015,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "woody-guthrie",
@@ -1072,8 +1031,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "schubert",
@@ -1089,8 +1047,7 @@
    ],
    "roles": [
     "composer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "beatles",
@@ -1106,8 +1063,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "vysotsky",
@@ -1123,8 +1079,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "charlie-parker",
@@ -1140,8 +1095,7 @@
    ],
    "roles": [
     "instrumentalist"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "yesudas",
