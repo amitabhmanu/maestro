@@ -27,10 +27,12 @@ INC = "recordings+release-groups+artist-credits+labels"
 BROWSE_KEYS = ("track_artist", "artist")
 
 
-def release_url(artist_mbid: str, offset: int = 0, by: str = "track_artist") -> str:
+def release_url(artist_mbid: str, offset: int = 0, by: str = "track_artist", limit: int = 100,
+                filters: dict | None = None) -> str:
+    """A release browse page; `filters` (type, status) carry a narrowed browse to its next pages."""
     if by not in BROWSE_KEYS:
         raise ValueError(f"unknown MusicBrainz release browse: {by}")
-    query = urlencode({by: artist_mbid, "limit": 100, "offset": offset, "fmt": "json"})
+    query = urlencode({by: artist_mbid, **(filters or {}), "limit": limit, "offset": offset, "fmt": "json"})
     return f"{API}release?{query}&inc={INC}"
 
 
@@ -43,7 +45,7 @@ def _names(credit: list, mbid: str) -> bool:
 
 
 def parse(data: dict, artist_mbid: str, by: str = "track_artist", own_tracks_on_shared: bool = False,
-          bands: tuple = ()) -> dict:
+          bands: tuple = (), albums_only: bool = False) -> dict:
     """Containers and tracks credited to the artist in one page of a release browse.
 
     With `by="artist"` a track whose own credit leaves the maestro out still counts when the
@@ -54,6 +56,10 @@ def parse(data: dict, artist_mbid: str, by: str = "track_artist", own_tracks_on_
     containers, tracks = {}, []
     for rel in data.get("releases", []):
         rg = rel.get("release-group") or {}
+        # An albums-only browse (type=album) keeps studio albums and soundtracks: a compilation,
+        # live album or remix album only repeats songs under new recordings.
+        if albums_only and set(rg.get("secondary-types") or []) - {"Soundtrack"}:
+            continue
         soundtrack = "Soundtrack" in (rg.get("secondary-types") or [])
         live = "Live" in (rg.get("secondary-types") or [])
         release_names = by == "artist" and _names(rel.get("artist-credit"), artist_mbid)
@@ -104,8 +110,10 @@ def extract(ctx) -> None:
             break
     if by is None:
         raise ValueError(f"musicbrainz extractor expects a release browse for {own}: {ctx.page.url}")
+    filters = {k: q[k][0] for k in ("type", "status") if q.get(k)}
+    limit = int(q.get("limit", ["100"])[0])
     page = parse(json.loads(ctx.page.text), mbid, by, own_tracks_on_shared=pack.unit == "work",
-                 bands=tuple(ids.get("musicbrainz_bands") or ()))
+                 bands=tuple(ids.get("musicbrainz_bands") or ()), albums_only=filters.get("type") == "album")
 
     def claim(eid, field, value=None, ref=None):
         store.upsert_claim(eid, field, value=value, ref_entity_id=ref, source_id=SOURCE,
@@ -137,4 +145,4 @@ def extract(ctx) -> None:
 
     nxt = page["offset"] + page["page_size"]
     if page["page_size"] and nxt < page["count"]:
-        ctx.enqueue(release_url(mbid, nxt, by), "musicbrainz", ctx.job.get("purpose") or "spine")
+        ctx.enqueue(release_url(mbid, nxt, by, limit, filters), "musicbrainz", ctx.job.get("purpose") or "spine")

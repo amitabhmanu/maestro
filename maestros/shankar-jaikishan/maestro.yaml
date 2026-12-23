@@ -1,0 +1,96 @@
+# Approved by Amitabh, 20 Dec 2026 ("go with your recos"), with his answers on versions, names and joint credits.
+# Drafted 20 Dec 2026 for the maestros of Amitabh's own song folder ("go ahead" on the plan, 20 Dec 2026).
+# Template: sajjad-hussain (composer) and makhdoom (lyricist).
+version: 1
+status: approved
+identity:
+  name: Shankar-Jaikishan
+  slug: shankar-jaikishan
+  ids: {wikidata: "Q3631402", musicbrainz: "44795277-c4ee-4a78-ae1e-d27fa62995f0", viaf: "43882545", isni: "0000000112402443", bnf: "155024489", discogs: "177235", hfgk: "6184", hindigeetmala: "shankar_jaikishan"}
+  variants: ["Shankar Jaikishan", "Shankar–Jaikishan", "Shankar - Jaikishan", "S-J", "शंकर-जयकिशन"]
+  not_names: []
+  namesakes: []
+  active: [1949, 1987]
+  reissues_after: 1987
+  _why:
+    reason: "Wikidata Q3631402 and the ids in its claims (entity data, 20 Dec 2026). HFGK person 6184 is the composer credit on the film pages already in the singers' stores. Active years from the Hindi film register's dated songs."
+    confidence: 0.85
+    evidence: [https://www.wikidata.org/wiki/Q3631402, "https://hamraaz.org/filmssite/public/person.php?id=6184", "https://www.hindigeetmala.net/music_director/shankar_jaikishan.php"]
+roles:
+  primary: composer
+  in_scope: [composer]
+  out_of_scope: [singer, lyricist]
+  _why:
+    reason: "Composer canon: the songs they composed. Other music roles are an open question."
+    confidence: 0.8
+canon_model:
+  unit: song
+  version_levels: [work, recording, release]
+  container: film
+  container_has_full_listing: true
+  _why:
+    reason: Same shape as Rafi's and Lata's canons. HFGK lists every song of every Hindi film to 1985, with song-level credits.
+    confidence: 0.9
+tiers:
+  A: {label: "Hindi film songs they composed, from released films", target_missing: 0.01}
+  B: {label: "Hindi non-film songs they composed", target_missing: report_only}
+  C: {label: "Unreleased or shelved films", target_missing: report_only}
+registers:
+  - name: HFGK Online V2.0 (Hindi Film Geet Kosh database, films and songs 1931-1985)
+    tiers: [A]
+    access: crawlable
+    role: ground_truth
+    url: "https://hamraaz.org/filmssite/public/person.php?id=6184"
+    _why:
+      reason: The HFGK filmography; the hamraaz extractor counts a song as theirs when they hold one of roles.in_scope on it. It stops at 1985. Same permission caveat as Rafi and Lata.
+      confidence: 0.85
+  - name: Hindi film register (maestros/hindi-films), all Hindi films with HFGK songs to 1985 and Wikipedia track listings after
+    tiers: [A]
+    access: crawlable
+    role: independent_check
+    _why:
+      reason: "1,214 new songs in 171 films credited to Shankar-Jaikishan as composer in the published register (20 Dec 2026)."
+      confidence: 0.7
+sources:
+  - {id: hfgk_online, kind: structured, lineage: hfgk, reliability: 0.95, access: crawlable, url: "https://hamraaz.org/filmssite/public/", sweep: {url: "https://hamraaz.org/filmssite/public/person.php?id=6184", extractor: hamraaz, purpose: spine}, container_url: "https://hamraaz.org/filmssite/public/film.php?id={xref}"}
+  - {id: hindigeetmala, kind: semi, lineage: hindigeetmala, reliability: 0.85, access: crawlable, url: "https://www.hindigeetmala.net", unit_mode: enrich, enrich_until: 1985, non_film_tier: B, later_recordings: ["Awara Hu", "Hawa Me Udti Jaaye", "Dooriya Najdikiya Ban Gayi", "Jeena Isi Ka Naam Hai", "Parde Me, Jhumka Gira Re"], later_recording_films: ["Baadshaho", "Babumoshai Bandookbaaz", "Bachna Ae Haseeno", "Bollywood Buzz", "Chaar Din Ki Chandni", "Dil Vil Pyar Vyar", "Dilruba", "Ek Ladki Ko Dekha To Aisa Laga (Acoustic)", "Ek Ladki Ko Dekha Toh Aisa Laga", "Home Run", "Karar - The Deal", "Kuch Kuch Locha Hai", "Kuch Na Kaho (Non Film)", "Mama Mia (Sharon Prabhakar)", "Music Teacher", "Nahi Nahi Abhi Nahi (The Unwind Mix)", "O Mere Dil Ke Chain", "Raastey", "Rocky Aur Rani Kii Prem Kahaani", "Roop Tera Mastana", "Student Of The Year 2", "The Bartender - Classic Bollywood With A Twist", "The Bartender (Album)", "Yeh Jo Mohabbat Hai (Reprise)", "You've Stolen My Heart", "Classic Jams (Album)", "Zara Nazron Se Kehdo (Album)", "Super Girl (Album)", "Tu To Na Aai (Album)", "Bollywood Flashback (Album)", "Back To My Future (Album)", "Coke Studio 1 - Episode 05", "Coke Studio 1 - Episode 09", "Aelo Main Haari Piya (Remix Version)", "Hai Apna Dil To Awara", "Kuchh Bheege Alfaaz", "Pehla Nasha", "Raat Akeli Hai", "Sabse Bhala Rupaiya", "Soundtrack", "Total Dhamaal", "Woh Hai Zara", "Kya Soorat Hai (Album)"], non_film_album_pattern: '\((Album|Non[- ]Film)\)|^Coke Studio|^Madan Mohan - Tere Bagair', extractor: hindigeetmala, sweep: {url: "https://www.hindigeetmala.net/music_director/shankar_jaikishan.php", extractor: hindigeetmala, purpose: spine}, _why: {reason: "Adds details to 1985, where HFGK is complete, and the songs of later films; non-film songs are Tier B. Later recordings of old songs are kept as evidence, not as songs."}}
+  - {id: wikipedia, kind: semi, lineage: wiki, reliability: 0.6, access: crawlable, url: https://en.wikipedia.org/wiki/Filmfare_Awards, _why: {reason: "Popularity evidence: Filmfare award pages and Binaca Geetmala, read with --purpose enrich."}}
+  - {id: discogs, kind: structured, lineage: discogs, reliability: 0.75, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, sweep: {url: "https://api.discogs.com/artists/177235/releases?sort=year&per_page=100&page=1", extractor: discogs, purpose: spine}, _why: {reason: "Catalogue numbers and issue years on songs the canon already has; adds no songs."}}
+  - {id: wikipedia_ragas, kind: semi, lineage: wiki, reliability: 0.6, access: crawlable, url: "https://en.wikipedia.org/wiki/List_of_film_songs_based_on_ragas", unit_mode: enrich, extractor: wikipedia_ragas, sweep: {url: "https://en.wikipedia.org/wiki/List_of_film_songs_based_on_ragas", extractor: wikipedia_ragas, purpose: enrich}}
+  - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+  - {id: songsofyore, kind: prose, lineage: songsofyore, reliability: 0.75, access: unavailable, url: https://www.songsofyore.com}  # robots.txt shuts out AI crawlers: import posts the user saves
+lexicon:
+  people_aliases: [../hindi-films/lexicon/people.tsv]
+  not_people: ../hindi-films/lexicon/not_people.tsv
+  styles: ../hindi-films/lexicon/ragas.tsv
+  lyric_stopwords: ../hindi-films/lexicon/lyric_stopwords.tsv
+  lyric_concepts: ../hindi-films/lexicon/lyric_concepts.tsv
+  lyric_variants: ../hindi-films/lexicon/lyric_variants.tsv
+collaborators:
+  lyricists: ["Hasrat Jaipuri", "Shailendra", "Rajinder Krishan", "Neeraj", "Verma Malik", "Indeevar", "S. H. Bihari", "Majrooh Sultanpuri"]
+verification:
+  method: credit
+taxonomies:
+  style: raga
+media_links:
+  lyrics_sites: [hindigeetmala.net, atulsongaday.me]
+  sources: {}
+popularity_signals:
+  contemporary: [binaca_geetmala, filmfare]
+  enduring: [reissues, wikipedia_articles, youtube, lastfm]
+  esteem: [songsofyore, expert_posts, atulsongaday]
+  lists: expert_lists.tsv
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  lyric_fields: [title, title_hi]
+  audio: derived_features_only
+budget:
+  crawl_requests_per_round: 600
+  per_domain_rps: 0.5
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "A duo: Jaikishan died in 1971 and Shankar in 1987, and the films after 1971 kept the joint name, so one canon holds them all. HFGK's separate 'Shankar' (27847, 6 songs of 1 film) is left out until checked."

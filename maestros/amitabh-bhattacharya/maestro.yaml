@@ -1,0 +1,91 @@
+# Drafted 20 Dec 2026 for the own-songs batch (Amitabh: "go ahead"). Template: Pritam. Approved by Amitabh 23 Dec 2026 (yes).
+version: 1
+status: approved
+identity:
+  name: "Amitabh Bhattacharya"
+  slug: amitabh-bhattacharya
+  ids: {wikidata: "Q4746910", musicbrainz: "2b3ac722-4fe2-4d08-b582-b86f610ae55b", viaf: "305457562", discogs: "2989344", hindigeetmala: "amitabh_bhattacharya"}
+  variants: ["Amitabh Bhattacharjee", "अमिताभ भट्टाचार्य"]
+  not_names: ["Amitabh Bachchan"]
+  namesakes: []
+  active: [2008, 2026]
+  _why:
+    reason: "Wikidata Q4746910 (entity data, 20 Dec 2026, with the ids it links). No HFGK: it stops at 1985. The start year is approximate until the songs are read."
+    confidence: 0.8
+    evidence: ["https://www.wikidata.org/wiki/Q4746910", "https://www.hindigeetmala.net/lyricist/amitabh_bhattacharya.php"]
+roles:
+  primary: lyricist
+  in_scope: [lyricist]
+  out_of_scope: ["singer"]
+  _why:
+    reason: "Lyricist canon: the songs written. Other music roles are an open question."
+    confidence: 0.8
+canon_model:
+  unit: song
+  version_levels: [work, recording, release]
+  container: film
+  container_has_full_listing: true
+  _why:
+    reason: "Same shape as Pritam's and Rahat's canons: songs in films. After 1985 Hindi Geetmala lists each film's songs."
+    confidence: 0.8
+tiers:
+  A: {label: "Hindi film songs written, from released films", target_missing: 0.05}
+  B: {label: "Non-film songs, albums and singles written", target_missing: report_only}
+  C: {label: "Unreleased or shelved films", target_missing: report_only}
+registers:
+  - name: Hindi Geetmala (lyricist page)
+    tiers: [A, B]
+    access: crawlable
+    role: ground_truth
+    url: "https://www.hindigeetmala.net/lyricist/amitabh_bhattacharya.php"
+    _why:
+      reason: "HFGK stops at 1985; Hindi Geetmala lists the later songs film by film with credits."
+      confidence: 0.75
+  - name: Hindi film register (maestros/hindi-films), Wikipedia track listings after 1985
+    tiers: [A]
+    access: crawlable
+    role: independent_check
+    _why:
+      reason: "228 new songs in 67 films carry this credit in the register snapshot (20 Dec 2026, reused songs left out). A floor: the register is thin after 1985."
+      confidence: 0.7
+sources:
+  - {id: hindigeetmala, kind: semi, lineage: hindigeetmala, reliability: 0.85, access: crawlable, url: "https://www.hindigeetmala.net", non_film_tier: B, non_film_album_pattern: '\((Album|Non[- ]Film)\)|^Coke Studio|^Mtv Unplugged', extractor: hindigeetmala, sweep: {url: "https://www.hindigeetmala.net/lyricist/amitabh_bhattacharya.php", extractor: hindigeetmala, purpose: spine}, _why: {reason: "The spine: every listed song with its film and credits."}}
+  - {id: wikipedia_ragas, kind: semi, lineage: wiki, reliability: 0.6, access: crawlable, url: "https://en.wikipedia.org/wiki/List_of_film_songs_based_on_ragas", unit_mode: enrich, extractor: wikipedia_ragas, sweep: {url: "https://en.wikipedia.org/wiki/List_of_film_songs_based_on_ragas", extractor: wikipedia_ragas, purpose: enrich}}
+  - {id: discogs, kind: structured, lineage: discogs, reliability: 0.75, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, sweep: {url: "https://api.discogs.com/artists/2989344/releases?sort=year&per_page=100&page=1", extractor: discogs, purpose: spine}, _why: {reason: "Catalogue numbers and issue years on songs the canon already has; adds no songs."}}
+  - {id: wikipedia, kind: semi, lineage: wiki, reliability: 0.6, access: crawlable, url: https://en.wikipedia.org/wiki/Filmfare_Awards, _why: {reason: "Popularity evidence: Filmfare award pages and Binaca Geetmala, read with --purpose enrich."}}
+  - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+  - {id: atulsongaday, kind: semi, lineage: atul, reliability: 0.75, access: unavailable, url: https://atulsongaday.me}  # bot challenge: reuse the saved "List of songs yearwise" page
+  - {id: songsofyore, kind: prose, lineage: songsofyore, reliability: 0.75, access: unavailable, url: https://www.songsofyore.com}  # robots.txt shuts out AI crawlers: import posts the user saves
+lexicon:
+  people_aliases: [../hindi-films/lexicon/people.tsv]
+  not_people: ../hindi-films/lexicon/not_people.tsv
+  styles: ../hindi-films/lexicon/ragas.tsv
+  lyric_stopwords: ../hindi-films/lexicon/lyric_stopwords.tsv
+  lyric_concepts: ../hindi-films/lexicon/lyric_concepts.tsv
+  lyric_variants: ../hindi-films/lexicon/lyric_variants.tsv
+verification:
+  method: credit
+taxonomies:
+  style: raga
+media_links:
+  lyrics_sites: [hindigeetmala.net, atulsongaday.me]
+  sources: {}
+popularity_signals:
+  contemporary: [filmfare]
+  enduring: [reissues, wikipedia_articles, youtube, lastfm]
+  esteem: [songsofyore, expert_posts, atulsongaday]
+  lists: expert_lists.tsv
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  lyric_fields: [title, title_hi]
+  audio: derived_features_only
+budget:
+  crawl_requests_per_round: 900
+  per_domain_rps: 0.5
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "None yet: to be filled from the first round of review."

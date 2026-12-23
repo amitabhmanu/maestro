@@ -947,7 +947,7 @@ def build(web: Path, atlas_dir: Path = A.DEFAULT_DIR, catalogue: Path | None = N
     names: dict[str, str] = {}
 
     def wrote(path: Path, kind: str, n: int) -> None:
-        shards.append({"file": str(path.relative_to(web)), "kind": kind, "bytes": n, "gzip": _gz(path)})
+        shards.append({"file": path.relative_to(web).as_posix(), "kind": kind, "bytes": n, "gzip": _gz(path)})
 
     # registers
     reg_snaps: dict[str, dict[str, Any]] = {}
@@ -1110,7 +1110,7 @@ def build(web: Path, atlas_dir: Path = A.DEFAULT_DIR, catalogue: Path | None = N
     }
     p = out / "atlas.json"
     n = _dump(p, atlas_file)
-    first = {"file": str(p.relative_to(web)), "kind": "atlas", "bytes": n, "gzip": _gz(p)}
+    first = {"file": p.relative_to(web).as_posix(), "kind": "atlas", "bytes": n, "gzip": _gz(p)}
     summary = {"atlas": first, "shards": len(shards), "shard_bytes": sum(s["bytes"] for s in shards),
                "shard_gzip": sum(s["gzip"] for s in shards), "observations": len(obs),
                "by_template": {}, "largest": sorted(shards, key=lambda s: -s["gzip"])[:5]}

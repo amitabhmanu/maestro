@@ -5190,6 +5190,1013 @@
    "atlas_genre": "pop-oceania",
    "collection": "World: Oceania and the Pacific",
    "note": "The most acclaimed Aboriginal singer"
+  },
+  {
+   "name": "The Marx Brothers",
+   "wikidata": "Q64450",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ]
+  },
+  {
+   "name": "Anna Kendrick",
+   "wikidata": "Q67701",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1985
+  },
+  {
+   "name": "Phil Harris",
+   "wikidata": "Q596717",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1904,
+   "died": 1995
+  },
+  {
+   "name": "Daniel Boone",
+   "wikidata": "Q328564",
+   "country": "United Kingdom",
+   "region": "Europe",
+   "roles": [
+    "singer"
+   ],
+   "born": 1942,
+   "died": 2023
+  },
+  {
+   "name": "Eddie Cantor",
+   "wikidata": "Q350472",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1892,
+   "died": 1964
+  },
+  {
+   "name": "The Tokens",
+   "wikidata": "Q28231",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1955
+  },
+  {
+   "name": "DNCE",
+   "wikidata": "Q21648421",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 2015
+  },
+  {
+   "name": "The Handsome Family",
+   "wikidata": "Q60339",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1993
+  },
+  {
+   "name": "Barry Tuckwell",
+   "wikidata": "Q809108",
+   "country": "Australia",
+   "region": "Oceania",
+   "roles": [
+    "instrumentalist"
+   ],
+   "born": 1931,
+   "died": 2020
+  },
+  {
+   "name": "Leon Redbone",
+   "wikidata": "Q358410",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1949,
+   "died": 2019
+  },
+  {
+   "name": "Jimmy Dean",
+   "wikidata": "Q1689346",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1928,
+   "died": 2010
+  },
+  {
+   "name": "Bobby Goldsboro",
+   "wikidata": "Q888545",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1941
+  },
+  {
+   "name": "Sons of the Pioneers",
+   "wikidata": "Q2414335",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ]
+  },
+  {
+   "name": "Bobby McFerrin",
+   "wikidata": "Q310894",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1950
+  },
+  {
+   "name": "Tom Lehrer",
+   "wikidata": "Q369724",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1928,
+   "died": 2025
+  },
+  {
+   "name": "Skeeter Davis",
+   "wikidata": "Q292412",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1931,
+   "died": 2004
+  },
+  {
+   "name": "Jay Sean",
+   "wikidata": "Q294907",
+   "country": "United Kingdom",
+   "region": "Europe",
+   "roles": [
+    "singer"
+   ],
+   "born": 1981
+  },
+  {
+   "name": "Mungo Jerry",
+   "wikidata": "Q1427200",
+   "country": "United Kingdom",
+   "region": "Europe",
+   "roles": [
+    "singer"
+   ],
+   "born": 1969
+  },
+  {
+   "name": "The Lumineers",
+   "wikidata": "Q496101",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 2005
+  },
+  {
+   "name": "B. J. Thomas",
+   "wikidata": "Q706518",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1942,
+   "died": 2021
+  },
+  {
+   "name": "Louis Prima",
+   "wikidata": "Q367447",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1910,
+   "died": 1978
+  },
+  {
+   "name": "Peter, Paul and Mary",
+   "wikidata": "Q654716",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1961
+  },
+  {
+   "name": "Paul Young",
+   "wikidata": "Q360501",
+   "country": "United Kingdom",
+   "region": "Europe",
+   "roles": [
+    "singer"
+   ],
+   "born": 1956
+  },
+  {
+   "name": "Cab Calloway",
+   "wikidata": "Q273079",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1907,
+   "died": 1994
+  },
+  {
+   "name": "Gene Autry",
+   "wikidata": "Q342723",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1907,
+   "died": 1998
+  },
+  {
+   "name": "Roberta Flack",
+   "wikidata": "Q231484",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1937,
+   "died": 2025
+  },
+  {
+   "name": "Domenico Modugno",
+   "wikidata": "Q201392",
+   "country": "Italy",
+   "region": "Europe",
+   "roles": [
+    "singer"
+   ],
+   "born": 1928,
+   "died": 1994
+  },
+  {
+   "name": "Steppenwolf",
+   "wikidata": "Q465862",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1967
+  },
+  {
+   "name": "Hank Snow",
+   "wikidata": "Q648366",
+   "country": "Canada",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1914,
+   "died": 1999
+  },
+  {
+   "name": "Europe",
+   "wikidata": "Q185144",
+   "country": "Sweden",
+   "region": "Europe",
+   "roles": [
+    "singer"
+   ],
+   "born": 1978
+  },
+  {
+   "name": "Rick Astley",
+   "wikidata": "Q219237",
+   "country": "United Kingdom",
+   "region": "Europe",
+   "roles": [
+    "singer"
+   ],
+   "born": 1966
+  },
+  {
+   "name": "Don McLean",
+   "wikidata": "Q57339",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1945,
+   "died": 2026
+  },
+  {
+   "name": "The Animals",
+   "wikidata": "Q131422",
+   "country": "United Kingdom",
+   "region": "Europe",
+   "roles": [
+    "singer"
+   ],
+   "born": 1962
+  },
+  {
+   "name": "Charlie Rich",
+   "wikidata": "Q563057",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1932,
+   "died": 1995
+  },
+  {
+   "name": "Pete Seeger",
+   "wikidata": "Q244441",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1919,
+   "died": 2014
+  },
+  {
+   "name": "Bruno Mars",
+   "wikidata": "Q1450",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1985
+  },
+  {
+   "name": "Steve Miller Band",
+   "wikidata": "Q750927",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1967
+  },
+  {
+   "name": "Don Gibson",
+   "wikidata": "Q1239171",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1928,
+   "died": 2003
+  },
+  {
+   "name": "Pharrell Williams",
+   "wikidata": "Q14313",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1973
+  },
+  {
+   "name": "Glen Campbell",
+   "wikidata": "Q162667",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1936,
+   "died": 2017
+  },
+  {
+   "name": "Michael Giacchino",
+   "wikidata": "Q155124",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "composer"
+   ],
+   "born": 1967
+  },
+  {
+   "name": "The Byrds",
+   "wikidata": "Q211526",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1964
+  },
+  {
+   "name": "Imagine Dragons",
+   "wikidata": "Q391348",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 2008
+  },
+  {
+   "name": "The Jackson 5",
+   "wikidata": "Q43267",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1964
+  },
+  {
+   "name": "Harry Belafonte",
+   "wikidata": "Q214959",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1927,
+   "died": 2023
+  },
+  {
+   "name": "The Everly Brothers",
+   "wikidata": "Q690138",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1957
+  },
+  {
+   "name": "The Moody Blues",
+   "wikidata": "Q211965",
+   "country": "United Kingdom",
+   "region": "Europe",
+   "roles": [
+    "singer"
+   ],
+   "born": 1964
+  },
+  {
+   "name": "Shakira",
+   "wikidata": "Q34424",
+   "country": "Colombia",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1977
+  },
+  {
+   "name": "Sia",
+   "wikidata": "Q181484",
+   "country": "Australia",
+   "region": "Oceania",
+   "roles": [
+    "singer"
+   ],
+   "born": 1975
+  },
+  {
+   "name": "Simon & Garfunkel",
+   "wikidata": "Q484918",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1957
+  },
+  {
+   "name": "Cliff Richard",
+   "wikidata": "Q82238",
+   "country": "United Kingdom",
+   "region": "Europe",
+   "roles": [
+    "singer"
+   ],
+   "born": 1940
+  },
+  {
+   "name": "Marty Robbins",
+   "wikidata": "Q919565",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1925,
+   "died": 1982
+  },
+  {
+   "name": "The Police",
+   "wikidata": "Q178095",
+   "country": "United Kingdom",
+   "region": "Europe",
+   "roles": [
+    "singer"
+   ],
+   "born": 1977,
+   "died": 1986
+  },
+  {
+   "name": "Kenny Rogers",
+   "wikidata": "Q217160",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1938,
+   "died": 2020
+  },
+  {
+   "name": "Fats Domino",
+   "wikidata": "Q209586",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1928,
+   "died": 2017
+  },
+  {
+   "name": "Heart",
+   "wikidata": "Q941662",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1973
+  },
+  {
+   "name": "Tom Jones",
+   "wikidata": "Q180850",
+   "country": "United Kingdom",
+   "region": "Europe",
+   "roles": [
+    "singer"
+   ],
+   "born": 1940
+  },
+  {
+   "name": "Roy Orbison",
+   "wikidata": "Q188426",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1936,
+   "died": 1988
+  },
+  {
+   "name": "Merle Haggard",
+   "wikidata": "Q183092",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1937,
+   "died": 2016
+  },
+  {
+   "name": "John Lennon",
+   "wikidata": "Q1203",
+   "country": "United Kingdom",
+   "region": "Europe",
+   "roles": [
+    "singer"
+   ],
+   "born": 1940,
+   "died": 1980
+  },
+  {
+   "name": "Billy Joel",
+   "wikidata": "Q194333",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1949
+  },
+  {
+   "name": "Bryan Adams",
+   "wikidata": "Q482907",
+   "country": "Canada",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1959
+  },
+  {
+   "name": "Santana",
+   "wikidata": "Q873384",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1967
+  },
+  {
+   "name": "Willie Nelson",
+   "wikidata": "Q206112",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1933
+  },
+  {
+   "name": "Elton John",
+   "wikidata": "Q2808",
+   "country": "United Kingdom",
+   "region": "Europe",
+   "roles": [
+    "singer"
+   ],
+   "born": 1947
+  },
+  {
+   "name": "Queen",
+   "wikidata": "Q15862",
+   "country": "United Kingdom",
+   "region": "Europe",
+   "roles": [
+    "singer"
+   ],
+   "born": 1970
+  },
+  {
+   "name": "Pink Floyd",
+   "wikidata": "Q2306",
+   "country": "United Kingdom",
+   "region": "Europe",
+   "roles": [
+    "singer"
+   ],
+   "born": 1964
+  },
+  {
+   "name": "Bruce Springsteen",
+   "wikidata": "Q1225",
+   "country": "United States",
+   "region": "The Americas",
+   "roles": [
+    "singer"
+   ],
+   "born": 1949
+  },
+  {
+   "name": "Laxmikant-Pyarelal",
+   "wikidata": "Q3032420",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Hindi film music"
+  },
+  {
+   "name": "Anand Bakshi",
+   "wikidata": "Q2723734",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "lyricist"
+   ],
+   "genre": "Hindi film lyrics",
+   "born": 1930,
+   "died": 2002
+  },
+  {
+   "name": "Javed Akhtar",
+   "wikidata": "Q2319562",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "lyricist"
+   ],
+   "genre": "Hindi film lyrics",
+   "born": 1945
+  },
+  {
+   "name": "Arijit Singh",
+   "wikidata": "Q4790608",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindi film song",
+   "born": 1987
+  },
+  {
+   "name": "Atif Aslam",
+   "wikidata": "Q755830",
+   "country": "Pakistan",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindi film song",
+   "born": 1983
+  },
+  {
+   "name": "Amitabh Bhattacharya",
+   "wikidata": "Q4746910",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "lyricist"
+   ],
+   "genre": "Hindi film lyrics",
+   "born": 1977
+  },
+  {
+   "name": "Shreya Ghoshal",
+   "wikidata": "Q2050788",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindi film song",
+   "born": 1984
+  },
+  {
+   "name": "Irshad Kamil",
+   "wikidata": "Q6073919",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "lyricist"
+   ],
+   "genre": "Hindi film lyrics",
+   "born": 1971
+  },
+  {
+   "name": "Swanand Kirkire",
+   "wikidata": "Q7653555",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "lyricist"
+   ],
+   "genre": "Hindi film lyrics",
+   "born": 1970
+  },
+  {
+   "name": "Kumaar",
+   "wikidata": "Q6443363",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "lyricist"
+   ],
+   "genre": "Hindi film lyrics"
+  },
+  {
+   "name": "Vishal-Shekhar",
+   "wikidata": "Q3135937",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Hindi film music"
+  },
+  {
+   "name": "Amit Trivedi",
+   "wikidata": "Q4746891",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Hindi film music",
+   "born": 1979
+  },
+  {
+   "name": "Sachin-Jigar",
+   "wikidata": "Q17080301",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Hindi film music"
+  },
+  {
+   "name": "Mithoon",
+   "wikidata": "Q6881637",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Hindi film music",
+   "born": 1985
+  },
+  {
+   "name": "Tanishk Bagchi",
+   "wikidata": "Q28675855",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Hindi film music",
+   "born": 1980
+  },
+  {
+   "name": "Shailendra",
+   "wikidata": "Q2276478",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "lyricist"
+   ],
+   "genre": "Hindi film songs"
+  },
+  {
+   "name": "Shankar-Jaikishan",
+   "wikidata": "Q3631402",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Hindi film songs"
+  },
+  {
+   "name": "Majrooh Sultanpuri",
+   "wikidata": "Q1715105",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "lyricist"
+   ],
+   "genre": "Hindi film songs"
+  },
+  {
+   "name": "Masroor Anwar",
+   "wikidata": "Q91428917",
+   "country": "Pakistan",
+   "region": "South Asia",
+   "roles": [
+    "lyricist"
+   ],
+   "genre": "Urdu film songs"
+  },
+  {
+   "name": "Ghulam Mohammed",
+   "wikidata": "Q5557611",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Hindi film songs"
+  },
+  {
+   "name": "C. Ramchandra",
+   "wikidata": "Q1022556",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Hindi film songs"
+  },
+  {
+   "name": "Jan Nisar Akhtar",
+   "wikidata": "Q3498015",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "lyricist"
+   ],
+   "genre": "Hindi film songs"
+  },
+  {
+   "name": "S. H. Bihari",
+   "wikidata": "Q7387512",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "lyricist"
+   ],
+   "genre": "Hindi film songs"
+  },
+  {
+   "name": "Raja Mehdi Ali Khan",
+   "wikidata": "Q7285486",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "lyricist"
+   ],
+   "genre": "Hindi film songs"
+  },
+  {
+   "name": "Shakeel Badayuni",
+   "wikidata": "Q2552960",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "lyricist"
+   ],
+   "genre": "Hindi film songs"
+  },
+  {
+   "name": "Rajesh Roshan",
+   "wikidata": "Q2074877",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Hindi film songs"
+  },
+  {
+   "name": "Hasrat Jaipuri",
+   "wikidata": "Q5679443",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "lyricist"
+   ],
+   "genre": "Hindi film songs"
+  },
+  {
+   "name": "Indeevar",
+   "wikidata": "Q2723276",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "lyricist"
+   ],
+   "genre": "Hindi film songs"
+  },
+  {
+   "name": "Rajinder Krishan",
+   "wikidata": "Q7285993",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "lyricist"
+   ],
+   "genre": "Hindi film songs"
   }
  ]
 }
