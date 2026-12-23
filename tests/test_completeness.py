@@ -90,3 +90,39 @@ def test_estimates_are_split_by_the_years_each_lineage_covers():
     assert spans["ledger"] == (1950, 1950)
     later = [u for u in units.values() if u.year == 1960]
     assert _estimate(later, ["a", "b"]) == (10.0, "chapman")
+
+
+def test_year_from_releases(store_for):
+    from conftest import ROOT
+
+    from maestro.pack import load_pack
+
+    pack = load_pack(ROOT / "maestros" / "eddy-arnold")
+    pack.data["canon_model"]["year_from_releases"] = True
+    pack.data["identity"]["active"] = [1944, 2008]
+    s = store_for("eddy-arnold", pack)
+    me = s.maestro_entity()
+    film = s.find_or_create_by_xref("container", "musicbrainz", "rg1", "Later Film")
+    s.upsert_claim(film, "year", value=2018, source_id="musicbrainz")
+    ids = {}
+    for name, released in (("old", [2018, 1975, 1901]), ("new", [2018]), ("cue", [2024]), ("undated", [])):
+        u = ids[name] = s.find_or_create_by_xref("recording", "musicbrainz", name, name)
+        s.upsert_claim(u, "title", value=name, source_id="musicbrainz")
+        s.upsert_claim(u, "credit", ref_entity_id=me, value={"role": "singer"}, source_id="musicbrainz")
+        s.upsert_claim(u, "part_of", ref_entity_id=film, value={}, source_id="musicbrainz")
+        for y in released:
+            s.upsert_claim(u, "release_year", value=y, source_id="musicbrainz")
+    # A song added to a later edition of a 1985 album: its own release's date counts.
+    ids["bonus"] = s.find_or_create_by_xref("recording", "musicbrainz", "bonus", "bonus")
+    s.upsert_claim(ids["bonus"], "title", value="bonus", source_id="musicbrainz")
+    s.upsert_claim(ids["bonus"], "credit", ref_entity_id=me, value={"role": "singer"}, source_id="musicbrainz")
+    s.upsert_claim(ids["bonus"], "release_year", value=1985, source_id="musicbrainz")
+    s.upsert_claim(ids["bonus"], "issue_year", value=1997, source_id="musicbrainz")
+    from maestro.completeness import load_units
+
+    units = load_units(s)
+    assert units[ids["bonus"]].year == 1997
+    assert (units[ids["old"]].year, units[ids["old"]].container) == (1975, None)
+    assert (units[ids["new"]].year, units[ids["new"]].container) == (2018, film)
+    assert (units[ids["cue"]].year, units[ids["cue"]].container) == (2018, film)  # an expanded edition's cue
+    assert (units[ids["undated"]].year, units[ids["undated"]].container) == (2018, film)
