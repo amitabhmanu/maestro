@@ -215,3 +215,16 @@ def test_later_recordings_of_a_composers_old_songs_are_not_new_songs(store_for):
     src["later_recording_films"] = ["Classic Jams (Album)"]                  # a record of remakes
     assert hgm.later_recording(s, {"title": "Dil Haye Mera Dil", "film": {"title": "Classic  jams (Album)"}})
     assert not hgm.later_recording(s, {"title": "Dil Haye Mera Dil", "film": {"title": "Raja Jani"}})
+
+
+def test_out_of_scope_films_keep_their_songs_untiered(store_for):
+    s = store_for("rafi")
+    _create_mode(s)
+    next(x for x in s.pack.data["sources"] if x["id"] == "hindigeetmala")["out_of_scope_films"] = ["chaudhvin ka chand"]
+    _run(s, SEED, "page1.html")
+    chand = s.entity_by_xref("hindigeetmala", "song:chaudavi_ka_chaand_ho_ya_aaftaab_ho", "song")
+    assert _values(s, chand, "tier") == [] and _values(s, chand, "raga") == ["Pahadi"]     # kept, with its film
+    assert _values(s, chand, "part_of")
+    others = [r["entity_id"] for r in s.conn.execute(
+        "SELECT entity_id FROM claim WHERE field = 'tier' AND status = 'active'")]
+    assert others                                                                        # other films keep Tier A

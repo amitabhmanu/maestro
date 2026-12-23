@@ -22,7 +22,7 @@ def test_carries_only_the_users_rulings_on_the_same_records(store_for):
     old.merge_entities(o["e"], o["f"], "the matcher, not the user", source_id="claude")
     for x, y in ("ab", "cd", "ef", "ad"):
         queue_review(new, "unit_near_title", [n[x], n[y]], {})
-    with psycopg.connect(old.conn.info.dsn, autocommit=True) as conn:
+    with psycopg.connect(old.conn.info.dsn, password=old.conn.info.password, autocommit=True) as conn:
         assert carry(new, {"old": conn}, dry_run=True) == {"merge": 1, "distinct": 1, "open": 2} and _open(new) == 4
         assert carry(new, {"old": conn}) == {"merge": 1, "distinct": 1, "open": 2}
     assert _open(new) == 2

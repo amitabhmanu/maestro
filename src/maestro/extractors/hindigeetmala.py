@@ -75,6 +75,11 @@ def _non_film(source: dict, film: dict | None) -> bool:
             or bool(pattern and re.search(pattern, film["title"], re.I)))
 
 
+def _out_of_scope(source: dict, film: dict | None) -> bool:
+    """A film the pack names in `out_of_scope_films` (A R Rahman's Hollywood films): its songs stay untiered."""
+    return film is not None and film["title"].casefold() in {x.casefold() for x in source.get("out_of_scope_films", [])}
+
+
 def _text(s: str) -> str:
     return re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", "", s))).strip()
 
@@ -346,5 +351,5 @@ def extract(ctx) -> None:
             if non_film and source.get("non_film_tier"):
                 store.upsert_claim(song, "tier", value=source["non_film_tier"], source_id="claude", kind="decided",
                                    extractor=EXTRACTOR)
-            elif not non_film and film["year"]:
+            elif not non_film and film["year"] and not _out_of_scope(source, film):
                 store.upsert_claim(song, "tier", value="A", source_id="claude", kind="decided", extractor=EXTRACTOR)
