@@ -96,6 +96,7 @@ def test_reissue_dated_by_its_release_group_and_band_browse():
                                "artist-credit": [{"name": "Tempos", "artist": {"id": "band"}}]}]}]}]}
     t = musicbrainz.parse(data, "band", by="artist")["tracks"][0]
     assert t["release_year"] == 1957  # the original album's year, not the 2015 reissue's
+    assert t["issue_year"] == 2015  # this edition's own date: a bonus track is no older
 
 
 def test_work_canon_keeps_only_own_tracks_on_shared_release():

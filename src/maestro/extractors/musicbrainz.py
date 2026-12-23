@@ -88,6 +88,8 @@ def parse(data: dict, artist_mbid: str, by: str = "track_artist", own_tracks_on_
                     # The release group's first date dates a reissue by its original album.
                     "release_year": min((y for y in (_year(rel.get("date")), _year(rg.get("first-release-date")))
                                          if y), default=None),
+                    # This release's own date: a song added to a later edition is not as old as the album.
+                    "issue_year": _year(rel.get("date")) or _year(rg.get("first-release-date")),
                     "container": rg.get("id") if soundtrack else None,
                 })
     return {"containers": containers, "tracks": [t for t in tracks if t["recording"]],
@@ -140,6 +142,8 @@ def extract(ctx) -> None:
             claim(uid, "live", True)
         if t["release_year"]:
             claim(uid, "release_year", t["release_year"])
+        if t["issue_year"]:
+            claim(uid, "issue_year", t["issue_year"])
         if t["container"]:
             claim(uid, "part_of", {}, ref=cids[t["container"]])
 

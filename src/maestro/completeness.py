@@ -70,11 +70,13 @@ def load_units(store: Store, groups: Groups | None = None) -> dict[int, Unit]:
         """SELECT c.entity_id, c.field, c.value, c.ref_entity_id, c.source_id, s.lineage, s.kind AS source_kind
            FROM claim c JOIN source s ON s.id = c.source_id
            WHERE c.entity_id = ANY(%s) AND c.status = 'active'
-             AND c.field IN ('tier', 'year', 'part_of', 'credit', 'xref', 'title', 'live', 'work_kind')""",
+             AND c.field IN ('tier', 'year', 'release_year', 'issue_year', 'part_of', 'credit', 'xref', 'title', 'live', 'work_kind')""",
         (ids,),
     ).fetchall()
     in_containers: dict[int, set[int]] = defaultdict(set)
     own_years: dict[int, list[int]] = defaultdict(list)
+    issued: dict[int, list[int]] = defaultdict(list)  # dated by the album's first edition
+    own_issue: dict[int, list[int]] = defaultdict(list)  # dated by the very release a song is on
     for r in rows:
         u = units[members[r["entity_id"]]]
         f = r["field"]
@@ -82,6 +84,10 @@ def load_units(store: Store, groups: Groups | None = None) -> dict[int, Unit]:
             u.tier = r["value"]
         elif f == "year" and isinstance(r["value"], int):
             own_years[u.id].append(r["value"])
+        elif f == "release_year" and isinstance(r["value"], int):
+            issued[u.id].append(r["value"])
+        elif f == "issue_year" and isinstance(r["value"], int):
+            own_issue[u.id].append(r["value"])
         elif f == "part_of":
             in_containers[u.id].add(groups.find(r["ref_entity_id"]))
         elif f == "credit" and r["ref_entity_id"] is not None:
@@ -108,6 +114,8 @@ def load_units(store: Store, groups: Groups | None = None) -> dict[int, Unit]:
         if cutoff is not None:
             found = [y for y in found if y <= cutoff] or found
         u.year = found[0] if found else None
+    if store.pack.data["canon_model"].get("year_from_releases"):
+        _first_issue_years(units, own_years, {**issued, **own_issue}, years, store.pack.data["identity"].get("active"))
     # A unit no source has given a tier takes its container's, when the container's other units
     # agree on one (a soundtrack recording found only on MusicBrainz, in a film the register covers).
     tiers_in: dict[int, set[str]] = defaultdict(set)
@@ -163,6 +171,27 @@ def _settle_pending_matches(store: Store, groups: Groups, units: dict[int, Unit]
             if not units[c].pending_match and units[c].tier == u.tier and not u.lineages <= units[c].lineages:
                 units[c].lineages |= u.lineages
                 break
+
+
+def _first_issue_years(units: dict[int, Unit], own: dict[int, list[int]], issued: dict[int, list[int]],
+                       years: dict[int, int], active: list[int] | None) -> None:
+    """Date each unit by its first release (`canon_model.year_from_releases`).
+
+    In an artist's own catalogue the containers are soundtracks, and one that reuses an old song is
+    neither the song's year nor its home: a container dated over a year after the first release is
+    dropped, while a song first issued on a later edition of its soundtrack takes the soundtrack's year.
+    A release dated before the career starts is a source's slip, used only when it is all there is."""
+    start = active[0] - 1 if active and active[0] else 0
+    for u in units.values():
+        found = own.get(u.id, []) + issued.get(u.id, [])
+        first = min([y for y in found if y >= start] or found, default=None)
+        if first is None:
+            continue
+        home = years.get(u.container) if u.container is not None else None
+        if home is not None and home > first + 1:
+            u.container = None
+        # A cue first issued on an expanded edition is still as old as its soundtrack.
+        u.year = min(first, home) if home is not None else first
 
 
 def container_years(store: Store, groups: Groups) -> dict[int, int]:
