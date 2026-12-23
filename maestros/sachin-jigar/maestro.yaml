@@ -1,6 +1,6 @@
-# Drafted 20 Dec 2026 for the own-songs batch (Amitabh: "go ahead"). Template: Pritam. Status draft until Amitabh approves.
+# Drafted 20 Dec 2026 for the own-songs batch (Amitabh: "go ahead"). Template: Pritam. Approved by Amitabh 23 Dec 2026 (yes).
 version: 1
-status: draft
+status: approved
 identity:
   name: "Sachin-Jigar"
   slug: sachin-jigar
@@ -8,7 +8,7 @@ identity:
   variants: ["Sachin Jigar", "Sachin–Jigar", "Sachin - Jigar", "सचिन-जिगर"]
   not_names: ["Sachin Dev Burman", "Jigar Moradabadi"]
   namesakes: []
-  active: [2009, 2026]
+  active: [2008, 2026]
   _why:
     reason: "Wikidata Q17080301 (entity data, 20 Dec 2026, with the ids it links). No HFGK: it stops at 1985. The start year is approximate until the songs are read."
     confidence: 0.8

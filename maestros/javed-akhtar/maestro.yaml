@@ -1,7 +1,7 @@
 # Drafted 20 Dec 2026 for the maestros of Amitabh's own song folder ("go ahead" on the plan, 20 Dec 2026).
 # Template: sajjad-hussain (composer) and makhdoom (lyricist).
 version: 1
-status: draft
+status: approved
 identity:
   name: Javed Akhtar
   slug: javed-akhtar
@@ -9,7 +9,7 @@ identity:
   variants: ["Javed Akhter", "जावेद अख़्तर"]
   not_names: ["Jan Nisar Akhtar", "Salim-Javed"]
   namesakes: []
-  active: [1984, 2026]
+  active: [1981, 2026]
   _why:
     reason: "Wikidata Q2319562 and the ids in its claims (entity data, 20 Dec 2026). HFGK person 26587 is the lyricist credit on the film pages already in the singers' stores. Active years from the Hindi film register's dated songs."
     confidence: 0.85
