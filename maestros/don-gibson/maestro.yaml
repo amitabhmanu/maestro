@@ -26,6 +26,7 @@ canon_model:
   container: album
   container_has_full_listing: true
   match_titles_across_containers: true
+  year_from_releases: true
   _why: {reason: "The same song was recorded again and reissued on many compilations, so the song (or work) is the unit and recordings and releases are versions; compilations are never containers of new songs.", confidence: 0.7}
 tiers:
   A: {label: "Songs on records issued by 2003", target_missing: 0.05}

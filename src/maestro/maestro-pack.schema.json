@@ -94,6 +94,7 @@
         "version_levels": {"type": "array", "items": {"enum": ["work", "recording", "release"]}},
         "container": {"$ref": "#/$defs/container"},
         "kind_tiers": {"type": "object", "additionalProperties": {"type": "string"}, "description": "Tier for a unit with no tier of its own, by the kind of work a source says it is (`work_kind` claim), e.g. {film_score: B}."},
+        "year_from_releases": {"type": "boolean", "description": "Date a unit by its first release, and leave out a container dated over a year later (a later soundtrack that reuses an old song). For catalogues swept from a release database. Default false."},
         "match_titles_across_containers": {"type": "boolean", "description": "Match a unit that no container holds (e.g. a release database's recording) to the one contained unit of the same title anywhere in the canon. Default false."},
         "container_has_full_listing": {
           "type": "boolean",
