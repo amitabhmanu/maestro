@@ -1318,6 +1318,1808 @@
    "roles": [
     "composer"
    ]
+  },
+  {
+   "slug": "marx-brothers",
+   "name": "The Marx Brothers",
+   "unit": "song",
+   "units": 39,
+   "file": "canon/marx-brothers.json",
+   "generated_at": "2026-12-22T09:35:07+00:00",
+   "wikidata": "Q64450",
+   "active": [
+    1912,
+    1949
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "anna-kendrick",
+   "name": "Anna Kendrick",
+   "unit": "song",
+   "units": 30,
+   "file": "canon/anna-kendrick.json",
+   "generated_at": "2026-12-22T09:35:18+00:00",
+   "wikidata": "Q67701",
+   "active": [
+    2003,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "phil-harris",
+   "name": "Phil Harris",
+   "unit": "song",
+   "units": 81,
+   "file": "canon/phil-harris.json",
+   "generated_at": "2026-12-22T09:35:29+00:00",
+   "wikidata": "Q596717",
+   "active": [
+    1928,
+    1995
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "daniel-boone",
+   "name": "Daniel Boone",
+   "unit": "song",
+   "units": 54,
+   "file": "canon/daniel-boone.json",
+   "generated_at": "2026-12-22T09:35:40+00:00",
+   "wikidata": "Q328564",
+   "active": [
+    1958,
+    2023
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "eddie-cantor",
+   "name": "Eddie Cantor",
+   "unit": "song",
+   "units": 168,
+   "file": "canon/eddie-cantor.json",
+   "generated_at": "2026-12-22T09:35:57+00:00",
+   "wikidata": "Q350472",
+   "active": [
+    1907,
+    1964
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "tokens",
+   "name": "The Tokens",
+   "unit": "song",
+   "units": 142,
+   "file": "canon/tokens.json",
+   "generated_at": "2026-12-22T09:36:10+00:00",
+   "wikidata": "Q28231",
+   "active": [
+    1955,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "dnce",
+   "name": "DNCE",
+   "unit": "song",
+   "units": 30,
+   "file": "canon/dnce.json",
+   "generated_at": "2026-12-22T09:36:20+00:00",
+   "wikidata": "Q21648421",
+   "active": [
+    2015,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "handsome-family",
+   "name": "The Handsome Family",
+   "unit": "song",
+   "units": 186,
+   "file": "canon/handsome-family.json",
+   "generated_at": "2026-12-22T09:36:33+00:00",
+   "wikidata": "Q60339",
+   "active": [
+    1993,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "barry-tuckwell",
+   "name": "Barry Tuckwell",
+   "unit": "song",
+   "units": 425,
+   "file": "canon/barry-tuckwell.json",
+   "generated_at": "2026-12-22T09:38:03+00:00",
+   "wikidata": "Q809108",
+   "active": [
+    1951,
+    2013
+   ],
+   "roles": [
+    "instrumentalist"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "leon-redbone",
+   "name": "Leon Redbone",
+   "unit": "song",
+   "units": 176,
+   "file": "canon/leon-redbone.json",
+   "generated_at": "2026-12-22T09:38:18+00:00",
+   "wikidata": "Q358410",
+   "active": [
+    1970,
+    2015
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "jimmy-dean",
+   "name": "Jimmy Dean",
+   "unit": "song",
+   "units": 356,
+   "file": "canon/jimmy-dean.json",
+   "generated_at": "2026-12-22T09:38:41+00:00",
+   "wikidata": "Q1689346",
+   "active": [
+    1952,
+    2010
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "bobby-goldsboro",
+   "name": "Bobby Goldsboro",
+   "unit": "song",
+   "units": 260,
+   "file": "canon/bobby-goldsboro.json",
+   "generated_at": "2026-12-22T09:39:09+00:00",
+   "wikidata": "Q888545",
+   "active": [
+    1962,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "sons-of-the-pioneers",
+   "name": "Sons of the Pioneers",
+   "unit": "song",
+   "units": 652,
+   "file": "canon/sons-of-the-pioneers.json",
+   "generated_at": "2026-12-22T09:40:56+00:00",
+   "wikidata": "Q2414335",
+   "active": [
+    1933,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "bobby-mcferrin",
+   "name": "Bobby McFerrin",
+   "unit": "song",
+   "units": 232,
+   "file": "canon/bobby-mcferrin.json",
+   "generated_at": "2026-12-22T09:41:15+00:00",
+   "wikidata": "Q310894",
+   "active": [
+    1977,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "tom-lehrer",
+   "name": "Tom Lehrer",
+   "unit": "song",
+   "units": 122,
+   "file": "canon/tom-lehrer.json",
+   "generated_at": "2026-12-22T09:41:33+00:00",
+   "wikidata": "Q369724",
+   "active": [
+    1945,
+    2025
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "skeeter-davis",
+   "name": "Skeeter Davis",
+   "unit": "song",
+   "units": 416,
+   "file": "canon/skeeter-davis.json",
+   "generated_at": "2026-12-22T09:42:08+00:00",
+   "wikidata": "Q292412",
+   "active": [
+    1948,
+    2002
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "jay-sean",
+   "name": "Jay Sean",
+   "unit": "song",
+   "units": 161,
+   "file": "canon/jay-sean.json",
+   "generated_at": "2026-12-22T09:42:23+00:00",
+   "wikidata": "Q294907",
+   "active": [
+    2003,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "perez-prado",
+   "name": "Pérez Prado",
+   "unit": "song",
+   "units": 493,
+   "file": "canon/perez-prado.json",
+   "generated_at": "2026-12-22T09:43:08+00:00",
+   "wikidata": "Q154809",
+   "active": [
+    1942,
+    1989
+   ],
+   "roles": [
+    "composer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "mungo-jerry",
+   "name": "Mungo Jerry",
+   "unit": "song",
+   "units": 301,
+   "file": "canon/mungo-jerry.json",
+   "generated_at": "2026-12-22T09:43:44+00:00",
+   "wikidata": "Q1427200",
+   "active": [
+    1970,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "lumineers",
+   "name": "The Lumineers",
+   "unit": "song",
+   "units": 103,
+   "file": "canon/lumineers.json",
+   "generated_at": "2026-12-22T09:43:54+00:00",
+   "wikidata": "Q496101",
+   "active": [
+    2005,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "bj-thomas",
+   "name": "B. J. Thomas",
+   "unit": "song",
+   "units": 485,
+   "file": "canon/bj-thomas.json",
+   "generated_at": "2026-12-22T09:44:40+00:00",
+   "wikidata": "Q706518",
+   "active": [
+    1966,
+    2021
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "louis-prima",
+   "name": "Louis Prima",
+   "unit": "song",
+   "units": 662,
+   "file": "canon/louis-prima.json",
+   "generated_at": "2026-12-22T09:46:16+00:00",
+   "wikidata": "Q367447",
+   "active": [
+    1929,
+    1975
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "peter-paul-and-mary",
+   "name": "Peter, Paul and Mary",
+   "unit": "song",
+   "units": 291,
+   "file": "canon/peter-paul-and-mary.json",
+   "generated_at": "2026-12-22T09:46:51+00:00",
+   "wikidata": "Q654716",
+   "active": [
+    1961,
+    2009
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "paul-young",
+   "name": "Paul Young",
+   "unit": "song",
+   "units": 193,
+   "file": "canon/paul-young.json",
+   "generated_at": "2026-12-22T09:47:24+00:00",
+   "wikidata": "Q360501",
+   "active": [
+    1978,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "cab-calloway",
+   "name": "Cab Calloway",
+   "unit": "song",
+   "units": 595,
+   "file": "canon/cab-calloway.json",
+   "generated_at": "2026-12-22T09:37:39+00:00",
+   "wikidata": "Q273079",
+   "active": [
+    1930,
+    1994
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "gene-autry",
+   "name": "Gene Autry",
+   "unit": "song",
+   "units": 508,
+   "file": "canon/gene-autry.json",
+   "generated_at": "2026-12-22T09:38:26+00:00",
+   "wikidata": "Q342723",
+   "active": [
+    1929,
+    1964
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "roberta-flack",
+   "name": "Roberta Flack",
+   "unit": "song",
+   "units": 232,
+   "file": "canon/roberta-flack.json",
+   "generated_at": "2026-12-22T09:38:41+00:00",
+   "wikidata": "Q231484",
+   "active": [
+    1968,
+    2022
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "domenico-modugno",
+   "name": "Domenico Modugno",
+   "unit": "song",
+   "units": 255,
+   "file": "canon/domenico-modugno.json",
+   "generated_at": "2026-12-22T09:40:27+00:00",
+   "wikidata": "Q201392",
+   "active": [
+    1953,
+    1993
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "steppenwolf",
+   "name": "Steppenwolf",
+   "unit": "song",
+   "units": 217,
+   "file": "canon/steppenwolf.json",
+   "generated_at": "2026-12-22T09:40:46+00:00",
+   "wikidata": "Q465862",
+   "active": [
+    1967,
+    2018
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "hank-snow",
+   "name": "Hank Snow",
+   "unit": "song",
+   "units": 849,
+   "file": "canon/hank-snow.json",
+   "generated_at": "2026-12-22T09:42:56+00:00",
+   "wikidata": "Q648366",
+   "active": [
+    1936,
+    1999
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "europe",
+   "name": "Europe",
+   "unit": "song",
+   "units": 173,
+   "file": "canon/europe.json",
+   "generated_at": "2026-12-22T09:43:18+00:00",
+   "wikidata": "Q185144",
+   "active": [
+    1979,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "rick-astley",
+   "name": "Rick Astley",
+   "unit": "song",
+   "units": 139,
+   "file": "canon/rick-astley.json",
+   "generated_at": "2026-12-22T09:43:36+00:00",
+   "wikidata": "Q219237",
+   "active": [
+    1985,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "don-mclean",
+   "name": "Don McLean",
+   "unit": "song",
+   "units": 358,
+   "file": "canon/don-mclean.json",
+   "generated_at": "2026-12-22T09:44:02+00:00",
+   "wikidata": "Q57339",
+   "active": [
+    1969,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "animals",
+   "name": "The Animals",
+   "unit": "song",
+   "units": 329,
+   "file": "canon/animals.json",
+   "generated_at": "2026-12-22T09:45:17+00:00",
+   "wikidata": "Q131422",
+   "active": [
+    1962,
+    1983
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "charlie-rich",
+   "name": "Charlie Rich",
+   "unit": "song",
+   "units": 370,
+   "file": "canon/charlie-rich.json",
+   "generated_at": "2026-12-22T09:45:55+00:00",
+   "wikidata": "Q563057",
+   "active": [
+    1958,
+    1995
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "pete-seeger",
+   "name": "Pete Seeger",
+   "unit": "song",
+   "units": 1508,
+   "file": "canon/pete-seeger.json",
+   "generated_at": "2026-12-22T09:50:56+00:00",
+   "wikidata": "Q244441",
+   "active": [
+    1939,
+    2014
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "bruno-mars",
+   "name": "Bruno Mars",
+   "unit": "song",
+   "units": 138,
+   "file": "canon/bruno-mars.json",
+   "generated_at": "2026-12-22T09:51:17+00:00",
+   "wikidata": "Q1450",
+   "active": [
+    2004,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "steve-miller-band",
+   "name": "Steve Miller Band",
+   "unit": "song",
+   "units": 372,
+   "file": "canon/steve-miller-band.json",
+   "generated_at": "2026-12-22T09:52:05+00:00",
+   "wikidata": "Q750927",
+   "active": [
+    1966,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "hank-williams",
+   "name": "Hank Williams",
+   "unit": "song",
+   "units": 506,
+   "file": "canon/hank-williams.json",
+   "generated_at": "2026-12-22T09:55:27+00:00",
+   "wikidata": "Q206181",
+   "active": [
+    1937,
+    1953
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "don-gibson",
+   "name": "Don Gibson",
+   "unit": "song",
+   "units": 520,
+   "file": "canon/don-gibson.json",
+   "generated_at": "2026-12-22T09:57:10+00:00",
+   "wikidata": "Q1239171",
+   "active": [
+    1948,
+    2003
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "pharrell-williams",
+   "name": "Pharrell Williams",
+   "unit": "song",
+   "units": 496,
+   "file": "canon/pharrell-williams.json",
+   "generated_at": "2026-12-22T09:58:30+00:00",
+   "wikidata": "Q14313",
+   "active": [
+    1992,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "glen-campbell",
+   "name": "Glen Campbell",
+   "unit": "song",
+   "units": 834,
+   "file": "canon/glen-campbell.json",
+   "generated_at": "2026-12-23T09:13:10+00:00",
+   "wikidata": "Q162667",
+   "active": [
+    1958,
+    2017
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "michael-giacchino",
+   "name": "Michael Giacchino",
+   "unit": "song",
+   "units": 2511,
+   "file": "canon/michael-giacchino.json",
+   "generated_at": "2026-12-22T10:22:03+00:00",
+   "wikidata": "Q155124",
+   "active": [
+    1997,
+    2026
+   ],
+   "roles": [
+    "composer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "byrds",
+   "name": "The Byrds",
+   "unit": "song",
+   "units": 365,
+   "file": "canon/byrds.json",
+   "generated_at": "2026-12-22T10:23:41+00:00",
+   "wikidata": "Q211526",
+   "active": [
+    1964,
+    1973
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "imagine-dragons",
+   "name": "Imagine Dragons",
+   "unit": "song",
+   "units": 277,
+   "file": "canon/imagine-dragons.json",
+   "generated_at": "2026-12-22T10:23:59+00:00",
+   "wikidata": "Q391348",
+   "active": [
+    2008,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "jackson-5",
+   "name": "The Jackson 5",
+   "unit": "song",
+   "units": 406,
+   "file": "canon/jackson-5.json",
+   "generated_at": "2026-12-23T09:13:11+00:00",
+   "wikidata": "Q43267",
+   "active": [
+    1964,
+    1989
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "harry-belafonte",
+   "name": "Harry Belafonte",
+   "unit": "song",
+   "units": 520,
+   "file": "canon/harry-belafonte.json",
+   "generated_at": "2026-12-22T10:26:14+00:00",
+   "wikidata": "Q214959",
+   "active": [
+    1949,
+    2023
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "everly-brothers",
+   "name": "The Everly Brothers",
+   "unit": "song",
+   "units": 589,
+   "file": "canon/everly-brothers.json",
+   "generated_at": "2026-12-22T10:30:45+00:00",
+   "wikidata": "Q690138",
+   "active": [
+    1951,
+    2005
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "moody-blues",
+   "name": "The Moody Blues",
+   "unit": "song",
+   "units": 313,
+   "file": "canon/moody-blues.json",
+   "generated_at": "2026-12-22T09:36:57+00:00",
+   "wikidata": "Q211965",
+   "active": [
+    1964,
+    2018
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "shakira",
+   "name": "Shakira",
+   "unit": "song",
+   "units": 275,
+   "file": "canon/shakira.json",
+   "generated_at": "2026-12-22T09:38:12+00:00",
+   "wikidata": "Q34424",
+   "active": [
+    1990,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "sia",
+   "name": "Sia",
+   "unit": "song",
+   "units": 266,
+   "file": "canon/sia.json",
+   "generated_at": "2026-12-23T09:13:21+00:00",
+   "wikidata": "Q181484",
+   "active": [
+    1993,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "simon-and-garfunkel",
+   "name": "Simon & Garfunkel",
+   "unit": "song",
+   "units": 223,
+   "file": "canon/simon-and-garfunkel.json",
+   "generated_at": "2026-12-22T09:40:58+00:00",
+   "wikidata": "Q484918",
+   "active": [
+    1957,
+    1970
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "cliff-richard",
+   "name": "Cliff Richard",
+   "unit": "song",
+   "units": 1518,
+   "file": "canon/cliff-richard.json",
+   "generated_at": "2026-12-23T09:13:02+00:00",
+   "wikidata": "Q82238",
+   "active": [
+    1958,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "marty-robbins",
+   "name": "Marty Robbins",
+   "unit": "song",
+   "units": 789,
+   "file": "canon/marty-robbins.json",
+   "generated_at": "2026-12-22T09:50:55+00:00",
+   "wikidata": "Q919565",
+   "active": [
+    1951,
+    1982
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "police",
+   "name": "The Police",
+   "unit": "song",
+   "units": 171,
+   "file": "canon/police.json",
+   "generated_at": "2026-12-22T09:54:10+00:00",
+   "wikidata": "Q178095",
+   "active": [
+    1977,
+    2008
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "kenny-rogers",
+   "name": "Kenny Rogers",
+   "unit": "song",
+   "units": 802,
+   "file": "canon/kenny-rogers.json",
+   "generated_at": "2026-12-22T09:55:42+00:00",
+   "wikidata": "Q217160",
+   "active": [
+    1957,
+    2020
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "fats-domino",
+   "name": "Fats Domino",
+   "unit": "song",
+   "units": 604,
+   "file": "canon/fats-domino.json",
+   "generated_at": "2026-12-22T09:59:09+00:00",
+   "wikidata": "Q209586",
+   "active": [
+    1947,
+    2017
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "heart",
+   "name": "Heart",
+   "unit": "song",
+   "units": 287,
+   "file": "canon/heart.json",
+   "generated_at": "2026-12-22T09:59:54+00:00",
+   "wikidata": "Q941662",
+   "active": [
+    1973,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "tom-jones",
+   "name": "Tom Jones",
+   "unit": "song",
+   "units": 931,
+   "file": "canon/tom-jones.json",
+   "generated_at": "2026-12-22T10:02:37+00:00",
+   "wikidata": "Q180850",
+   "active": [
+    1963,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "roy-orbison",
+   "name": "Roy Orbison",
+   "unit": "song",
+   "units": 694,
+   "file": "canon/roy-orbison.json",
+   "generated_at": "2026-12-22T10:07:52+00:00",
+   "wikidata": "Q188426",
+   "active": [
+    1953,
+    1988
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "merle-haggard",
+   "name": "Merle Haggard",
+   "unit": "song",
+   "units": 1260,
+   "file": "canon/merle-haggard.json",
+   "generated_at": "2026-12-22T10:17:19+00:00",
+   "wikidata": "Q183092",
+   "active": [
+    1961,
+    2016
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "john-lennon",
+   "name": "John Lennon",
+   "unit": "song",
+   "units": 1311,
+   "file": "canon/john-lennon.json",
+   "generated_at": "2026-12-23T09:13:17+00:00",
+   "wikidata": "Q1203",
+   "active": [
+    1968,
+    1980
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "billy-joel",
+   "name": "Billy Joel",
+   "unit": "song",
+   "units": 465,
+   "file": "canon/billy-joel.json",
+   "generated_at": "2026-12-23T09:12:54+00:00",
+   "wikidata": "Q194333",
+   "active": [
+    1964,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "stevie-wonder",
+   "name": "Stevie Wonder",
+   "unit": "song",
+   "units": 541,
+   "file": "canon/stevie-wonder.json",
+   "generated_at": "2026-12-22T10:51:34+00:00",
+   "wikidata": "Q714",
+   "active": [
+    1961,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "bryan-adams",
+   "name": "Bryan Adams",
+   "unit": "song",
+   "units": 420,
+   "file": "canon/bryan-adams.json",
+   "generated_at": "2026-12-23T09:12:58+00:00",
+   "wikidata": "Q482907",
+   "active": [
+    1976,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "santana",
+   "name": "Santana",
+   "unit": "song",
+   "units": 727,
+   "file": "canon/santana.json",
+   "generated_at": "2026-12-22T10:54:26+00:00",
+   "wikidata": "Q873384",
+   "active": [
+    1966,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "willie-nelson",
+   "name": "Willie Nelson",
+   "unit": "song",
+   "units": 1732,
+   "file": "canon/willie-nelson.json",
+   "generated_at": "2026-12-22T10:59:32+00:00",
+   "wikidata": "Q206112",
+   "active": [
+    1956,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "johnny-cash",
+   "name": "Johnny Cash",
+   "unit": "song",
+   "units": 719,
+   "file": "canon/johnny-cash.json",
+   "generated_at": "2026-12-23T09:13:19+00:00",
+   "wikidata": "Q42775",
+   "active": [
+    1954,
+    2003
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "elton-john",
+   "name": "Elton John",
+   "unit": "song",
+   "units": 1370,
+   "file": "canon/elton-john.json",
+   "generated_at": "2026-12-23T09:13:05+00:00",
+   "wikidata": "Q2808",
+   "active": [
+    1962,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "ennio-morricone",
+   "name": "Ennio Morricone",
+   "unit": "song",
+   "units": 3116,
+   "file": "canon/ennio-morricone.json",
+   "generated_at": "2026-12-23T09:13:08+00:00",
+   "wikidata": "Q23848",
+   "active": [
+    1955,
+    2020
+   ],
+   "roles": [
+    "composer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "queen",
+   "name": "Queen",
+   "unit": "song",
+   "units": 215,
+   "file": "canon/queen.json",
+   "generated_at": "2026-12-22T11:55:52+00:00",
+   "wikidata": "Q15862",
+   "active": [
+    1970,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "bob-dylan",
+   "name": "Bob Dylan",
+   "unit": "song",
+   "units": 494,
+   "file": "canon/bob-dylan.json",
+   "generated_at": "2026-12-23T09:12:56+00:00",
+   "wikidata": "Q392",
+   "active": [
+    1961,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "pink-floyd",
+   "name": "Pink Floyd",
+   "unit": "song",
+   "units": 196,
+   "file": "canon/pink-floyd.json",
+   "generated_at": "2026-12-22T12:40:15+00:00",
+   "wikidata": "Q2306",
+   "active": [
+    1965,
+    2014
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "bruce-springsteen",
+   "name": "Bruce Springsteen",
+   "unit": "song",
+   "units": 324,
+   "file": "canon/bruce-springsteen.json",
+   "generated_at": "2026-12-22T14:12:10+00:00",
+   "wikidata": "Q1225",
+   "active": [
+    1972,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "laxmikant-pyarelal",
+   "name": "Laxmikant-Pyarelal",
+   "unit": "song",
+   "units": 2422,
+   "file": "canon/laxmikant-pyarelal.json",
+   "generated_at": "2026-12-23T09:22:05+00:00",
+   "wikidata": "Q3032420",
+   "active": [
+    1963,
+    1993
+   ],
+   "roles": [
+    "composer"
+   ]
+  },
+  {
+   "slug": "anand-bakshi",
+   "name": "Anand Bakshi",
+   "unit": "song",
+   "units": 3021,
+   "file": "canon/anand-bakshi.json",
+   "generated_at": "2026-12-23T09:22:32+00:00",
+   "wikidata": "Q2723734",
+   "active": [
+    1957,
+    2002
+   ],
+   "roles": [
+    "lyricist"
+   ]
+  },
+  {
+   "slug": "javed-akhtar",
+   "name": "Javed Akhtar",
+   "unit": "song",
+   "units": 815,
+   "file": "canon/javed-akhtar.json",
+   "generated_at": "2026-12-23T09:22:09+00:00",
+   "wikidata": "Q2319562",
+   "active": [
+    1981,
+    2026
+   ],
+   "roles": [
+    "lyricist"
+   ]
+  },
+  {
+   "slug": "arijit-singh",
+   "name": "Arijit Singh",
+   "unit": "song",
+   "units": 283,
+   "file": "canon/arijit-singh.json",
+   "generated_at": "2026-12-23T09:21:55+00:00",
+   "wikidata": "Q4790608",
+   "active": [
+    2011,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ]
+  },
+  {
+   "slug": "atif-aslam",
+   "name": "Atif Aslam",
+   "unit": "song",
+   "units": 219,
+   "file": "canon/atif-aslam.json",
+   "generated_at": "2026-12-23T09:22:35+00:00",
+   "wikidata": "Q755830",
+   "active": [
+    2003,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ]
+  },
+  {
+   "slug": "jagjit-singh",
+   "name": "Jagjit Singh",
+   "unit": "song",
+   "units": 864,
+   "file": "canon/jagjit-singh.json",
+   "generated_at": "2026-12-23T09:22:36+00:00",
+   "wikidata": "Q107067",
+   "active": [
+    1965,
+    2011
+   ],
+   "roles": [
+    "singer"
+   ]
+  },
+  {
+   "slug": "amitabh-bhattacharya",
+   "name": "Amitabh Bhattacharya",
+   "unit": "song",
+   "units": 343,
+   "file": "canon/amitabh-bhattacharya.json",
+   "generated_at": "2026-12-23T09:22:36+00:00",
+   "wikidata": "Q4746910",
+   "active": [
+    2008,
+    2026
+   ],
+   "roles": [
+    "lyricist"
+   ]
+  },
+  {
+   "slug": "shreya-ghoshal",
+   "name": "Shreya Ghoshal",
+   "unit": "song",
+   "units": 603,
+   "file": "canon/shreya-ghoshal.json",
+   "generated_at": "2026-12-23T09:22:37+00:00",
+   "wikidata": "Q2050788",
+   "active": [
+    2002,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ]
+  },
+  {
+   "slug": "irshad-kamil",
+   "name": "Irshad Kamil",
+   "unit": "song",
+   "units": 327,
+   "file": "canon/irshad-kamil.json",
+   "generated_at": "2026-12-23T09:22:42+00:00",
+   "wikidata": "Q6073919",
+   "active": [
+    2004,
+    2026
+   ],
+   "roles": [
+    "lyricist"
+   ]
+  },
+  {
+   "slug": "swanand-kirkire",
+   "name": "Swanand Kirkire",
+   "unit": "song",
+   "units": 183,
+   "file": "canon/swanand-kirkire.json",
+   "generated_at": "2026-12-23T09:22:42+00:00",
+   "wikidata": "Q7653555",
+   "active": [
+    2003,
+    2026
+   ],
+   "roles": [
+    "lyricist"
+   ]
+  },
+  {
+   "slug": "kumaar",
+   "name": "Kumaar",
+   "unit": "song",
+   "units": 466,
+   "file": "canon/kumaar.json",
+   "generated_at": "2026-12-23T09:22:43+00:00",
+   "wikidata": "Q6443363",
+   "active": [
+    2003,
+    2026
+   ],
+   "roles": [
+    "lyricist"
+   ]
+  },
+  {
+   "slug": "vishal-shekhar",
+   "name": "Vishal-Shekhar",
+   "unit": "song",
+   "units": 269,
+   "file": "canon/vishal-shekhar.json",
+   "generated_at": "2026-12-23T09:22:43+00:00",
+   "wikidata": "Q3135937",
+   "active": [
+    1999,
+    2026
+   ],
+   "roles": [
+    "composer"
+   ]
+  },
+  {
+   "slug": "amit-trivedi",
+   "name": "Amit Trivedi",
+   "unit": "song",
+   "units": 323,
+   "file": "canon/amit-trivedi.json",
+   "generated_at": "2026-12-23T09:22:48+00:00",
+   "wikidata": "Q4746891",
+   "active": [
+    2007,
+    2026
+   ],
+   "roles": [
+    "composer"
+   ]
+  },
+  {
+   "slug": "sachin-jigar",
+   "name": "Sachin-Jigar",
+   "unit": "song",
+   "units": 225,
+   "file": "canon/sachin-jigar.json",
+   "generated_at": "2026-12-23T09:22:49+00:00",
+   "wikidata": "Q17080301",
+   "active": [
+    2008,
+    2026
+   ],
+   "roles": [
+    "composer"
+   ]
+  },
+  {
+   "slug": "mithoon",
+   "name": "Mithoon",
+   "unit": "song",
+   "units": 98,
+   "file": "canon/mithoon.json",
+   "generated_at": "2026-12-23T09:22:49+00:00",
+   "wikidata": "Q6881637",
+   "active": [
+    2005,
+    2026
+   ],
+   "roles": [
+    "composer"
+   ]
+  },
+  {
+   "slug": "tanishk-bagchi",
+   "name": "Tanishk Bagchi",
+   "unit": "song",
+   "units": 91,
+   "file": "canon/tanishk-bagchi.json",
+   "generated_at": "2026-12-23T09:22:49+00:00",
+   "wikidata": "Q28675855",
+   "active": [
+    2015,
+    2026
+   ],
+   "roles": [
+    "composer"
+   ]
+  },
+  {
+   "slug": "madan-mohan",
+   "name": "Madan Mohan",
+   "unit": "song",
+   "units": 640,
+   "file": "canon/madan-mohan.json",
+   "generated_at": "2026-12-21T10:19:54+00:00",
+   "wikidata": "Q422999",
+   "active": [
+    1950,
+    1980
+   ],
+   "roles": [
+    "composer"
+   ]
+  },
+  {
+   "slug": "shailendra",
+   "name": "Shailendra",
+   "unit": "song",
+   "units": 792,
+   "file": "canon/shailendra.json",
+   "generated_at": "2026-12-21T10:20:38+00:00",
+   "wikidata": "Q2276478",
+   "active": [
+    1949,
+    1971
+   ],
+   "roles": [
+    "lyricist"
+   ]
+  },
+  {
+   "slug": "shankar-jaikishan",
+   "name": "Shankar-Jaikishan",
+   "unit": "song",
+   "units": 1244,
+   "file": "canon/shankar-jaikishan.json",
+   "generated_at": "2026-12-21T10:20:54+00:00",
+   "wikidata": "Q3631402",
+   "active": [
+    1949,
+    1987
+   ],
+   "roles": [
+    "composer"
+   ]
+  },
+  {
+   "slug": "r-d-burman",
+   "name": "R. D. Burman",
+   "unit": "song",
+   "units": 1594,
+   "file": "canon/r-d-burman.json",
+   "generated_at": "2026-12-21T10:21:10+00:00",
+   "wikidata": "Q3351160",
+   "active": [
+    1961,
+    1994
+   ],
+   "roles": [
+    "composer"
+   ]
+  },
+  {
+   "slug": "majrooh",
+   "name": "Majrooh Sultanpuri",
+   "unit": "song",
+   "units": 1896,
+   "file": "canon/majrooh.json",
+   "generated_at": "2026-12-21T10:22:20+00:00",
+   "wikidata": "Q1715105",
+   "active": [
+    1946,
+    2000
+   ],
+   "roles": [
+    "lyricist"
+   ]
+  },
+  {
+   "slug": "masroor-anwar",
+   "name": "Masroor Anwar",
+   "unit": "song",
+   "units": 499,
+   "file": "canon/masroor-anwar.json",
+   "generated_at": "2026-12-21T10:22:25+00:00",
+   "wikidata": "Q91428917",
+   "active": [
+    1962,
+    1996
+   ],
+   "roles": [
+    "lyricist"
+   ]
+  },
+  {
+   "slug": "salil-chowdhury",
+   "name": "Salil Chowdhury",
+   "unit": "song",
+   "units": 311,
+   "file": "canon/salil-chowdhury.json",
+   "generated_at": "2026-12-21T10:19:53+00:00",
+   "wikidata": "Q3349404",
+   "active": [
+    1953,
+    1982
+   ],
+   "roles": [
+    "composer"
+   ]
+  },
+  {
+   "slug": "ghulam-mohammed",
+   "name": "Ghulam Mohammed",
+   "unit": "song",
+   "units": 299,
+   "file": "canon/ghulam-mohammed.json",
+   "generated_at": "2026-12-21T10:19:58+00:00",
+   "wikidata": "Q5557611",
+   "active": [
+    1937,
+    1971
+   ],
+   "roles": [
+    "composer"
+   ]
+  },
+  {
+   "slug": "c-ramchandra",
+   "name": "C. Ramchandra",
+   "unit": "song",
+   "units": 928,
+   "file": "canon/c-ramchandra.json",
+   "generated_at": "2026-12-21T10:20:04+00:00",
+   "wikidata": "Q1022556",
+   "active": [
+    1942,
+    1971
+   ],
+   "roles": [
+    "composer"
+   ]
+  },
+  {
+   "slug": "jan-nisar-akhtar",
+   "name": "Jan Nisar Akhtar",
+   "unit": "song",
+   "units": 314,
+   "file": "canon/jan-nisar-akhtar.json",
+   "generated_at": "2026-12-21T10:20:31+00:00",
+   "wikidata": "Q3498015",
+   "active": [
+    1950,
+    1984
+   ],
+   "roles": [
+    "lyricist"
+   ]
+  },
+  {
+   "slug": "s-h-bihari",
+   "name": "S. H. Bihari",
+   "unit": "song",
+   "units": 368,
+   "file": "canon/s-h-bihari.json",
+   "generated_at": "2026-12-21T10:20:54+00:00",
+   "wikidata": "Q7387512",
+   "active": [
+    1949,
+    1986
+   ],
+   "roles": [
+    "lyricist"
+   ]
+  },
+  {
+   "slug": "raja-mehdi-ali-khan",
+   "name": "Raja Mehdi Ali Khan",
+   "unit": "song",
+   "units": 458,
+   "file": "canon/raja-mehdi-ali-khan.json",
+   "generated_at": "2026-12-21T10:21:23+00:00",
+   "wikidata": "Q7285486",
+   "active": [
+    1947,
+    1977
+   ],
+   "roles": [
+    "lyricist"
+   ]
+  },
+  {
+   "slug": "shakeel-badayuni",
+   "name": "Shakeel Badayuni",
+   "unit": "song",
+   "units": 722,
+   "file": "canon/shakeel-badayuni.json",
+   "generated_at": "2026-12-21T10:20:23+00:00",
+   "wikidata": "Q2552960",
+   "active": [
+    1947,
+    1982
+   ],
+   "roles": [
+    "lyricist"
+   ]
+  },
+  {
+   "slug": "gulzar",
+   "name": "Gulzar",
+   "unit": "song",
+   "units": 803,
+   "file": "canon/gulzar.json",
+   "generated_at": "2026-12-21T10:20:58+00:00",
+   "wikidata": "Q468339",
+   "active": [
+    1960,
+    2026
+   ],
+   "roles": [
+    "lyricist"
+   ]
+  },
+  {
+   "slug": "rajesh-roshan",
+   "name": "Rajesh Roshan",
+   "unit": "song",
+   "units": 736,
+   "file": "canon/rajesh-roshan.json",
+   "generated_at": "2026-12-21T10:21:05+00:00",
+   "wikidata": "Q2074877",
+   "active": [
+    1974,
+    2026
+   ],
+   "roles": [
+    "composer"
+   ]
+  },
+  {
+   "slug": "hasrat-jaipuri",
+   "name": "Hasrat Jaipuri",
+   "unit": "song",
+   "units": 1068,
+   "file": "canon/hasrat-jaipuri.json",
+   "generated_at": "2026-12-21T10:22:03+00:00",
+   "wikidata": "Q5679443",
+   "active": [
+    1949,
+    1999
+   ],
+   "roles": [
+    "lyricist"
+   ]
+  },
+  {
+   "slug": "indeevar",
+   "name": "Indeevar",
+   "unit": "song",
+   "units": 1568,
+   "file": "canon/indeevar.json",
+   "generated_at": "2026-12-21T10:23:02+00:00",
+   "wikidata": "Q2723276",
+   "active": [
+    1946,
+    1997
+   ],
+   "roles": [
+    "lyricist"
+   ]
+  },
+  {
+   "slug": "rajinder-krishan",
+   "name": "Rajinder Krishan",
+   "unit": "song",
+   "units": 1594,
+   "file": "canon/rajinder-krishan.json",
+   "generated_at": "2026-12-21T10:23:53+00:00",
+   "wikidata": "Q7285993",
+   "active": [
+    1947,
+    1987
+   ],
+   "roles": [
+    "lyricist"
+   ]
   }
  ],
  "registers": [
