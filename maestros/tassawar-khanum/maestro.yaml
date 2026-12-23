@@ -1,0 +1,73 @@
+# Drafted 23 Dec 2026 for the last names in Amitabh's own song folder ("yes", 23 Dec 2026). Template: Masroor Anwar. Status draft until Amitabh approves.
+version: 1
+status: draft
+identity:
+  name: "Tassawar Khanum"
+  slug: tassawar-khanum
+  ids: {wikidata: "Q7687628"}
+  variants: ["Tasawar Khanum", "Tasawur Khanum", "Tassawur Khanum", "تصور خانم"]
+  not_names: []
+  namesakes: ["not checked yet"]
+  active: [1968, 2026]
+  _why:
+    reason: "Ids read from Wikidata Q7687628 on 23 Dec 2026. The start year is approximate until the songs are read."
+    confidence: 0.8
+    evidence: ["https://www.wikidata.org/wiki/Q7687628", "https://pakmag.net/film/artist/TasawurKhanum.php"]
+roles:
+  primary: singer
+  in_scope: ["singer"]
+  out_of_scope: []
+  _why: {reason: "Songs sung. In the canon because songs of theirs are in Amitabh's own song folder: Agar Tum Mil Jao. The page lists 184 songs in 133 films.", confidence: 0.75}
+canon_model:
+  unit: song
+  version_levels: [work, recording, release]
+  container: film
+  container_has_full_listing: true
+  _why: {reason: "Same shape as Mehdi Hassan's and Masroor Anwar's canons: Pakistani film songs, every song of a film listed.", confidence: 0.8}
+tiers:
+  A: {label: "Pakistani film songs sung", target_missing: 0.05}
+  B: {label: "National songs, ghazals and other non-film songs sung", target_missing: report_only}
+  C: {label: "Songs of unreleased films", target_missing: report_only}
+registers:
+  - name: Pakistan Film Magazine, film records of Tassawar Khanum
+    tiers: [A, C]
+    access: crawlable
+    role: ground_truth
+    url: https://pakmag.net/film/artist/TasawurKhanum.php
+    _why: {reason: "184 songs in 133 films (23 Dec 2026), which the site itself calls incomplete.", confidence: 0.7}
+sources:
+  - {id: pakmag, kind: semi, lineage: pakmag, reliability: 0.85, access: crawlable, url: "https://pakmag.net/film/", extractor: pakmag, sweep: {url: "https://pakmag.net/film/artist/TasawurKhanum.php", extractor: pakmag, purpose: spine}, container_url: "https://pakmag.net/film/details.php?pid={xref}", _why: {reason: "Pakistan Film Magazine: the record page lists 184 songs in 133 films (read 23 Dec 2026; the site calls its figures incomplete), and each film page gives the full song list."}}
+  - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+lexicon:
+  people_aliases: [../hindi-films/lexicon/people.tsv]
+  not_people: ../hindi-films/lexicon/not_people.tsv
+  styles: ../hindi-films/lexicon/ragas.tsv
+verification:
+  method: credit
+checksums:
+  - {scope: "Pakistani film songs (Pakistan Film Magazine; incomplete by its own note)", total: 184, source: "https://pakmag.net/film/artist/TasawurKhanum.php", filter: {tiers: [A]}, tolerance: 0.1}
+taxonomies:
+  style: raga
+media_links:
+  lyrics_sites: [rekhta.org]
+  sources: {}
+popularity_signals:
+  contemporary: [pakmag_hit, nigar_awards]
+  enduring: [reissues, wikipedia_articles, youtube, lastfm]
+  esteem: [expert_posts]
+  lists: expert_lists.tsv
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  # Ghazal, qawwali and film song titles are their opening words (the matla or mukhda).
+  lyric_fields: [title, title_hi]
+  audio: derived_features_only
+budget:
+  crawl_requests_per_round: 2000
+  per_domain_rps: 0.1  # pakmag.net and msidb.org ask for a 10 s crawl delay
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "Agar Tum Mil Jao. The page lists 184 songs in 133 films."

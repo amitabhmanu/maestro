@@ -1,0 +1,62 @@
+# Drafted 23 Dec 2026 for the last names in Amitabh's own song folder ("yes", 23 Dec 2026). Template: Bryan Adams. Status draft until Amitabh approves.
+version: 1
+status: draft
+identity:
+  name: "Parmish Verma"
+  slug: parmish-verma
+  ids: {wikidata: "Q98773730", musicbrainz: "18638be6-59d1-4c52-8f3d-d0e69bda47af"}
+  variants: []
+  not_names: []
+  namesakes: ["not checked yet"]
+  active: [2017, 2026]
+  _why:
+    reason: "Ids read from Wikidata Q98773730 on 23 Dec 2026. The start year is approximate until the songs are read."
+    confidence: 0.8
+    evidence: ["https://www.wikidata.org/wiki/Q98773730", "https://musicbrainz.org/artist/18638be6-59d1-4c52-8f3d-d0e69bda47af"]
+roles:
+  primary: singer
+  in_scope: ["singer"]
+  out_of_scope: []
+  _why: {reason: "Songs sung. In the canon because songs of theirs are in Amitabh's own song folder: Gaal Ni Kadni.", confidence: 0.75}
+canon_model:
+  unit: song
+  version_levels: [work, recording, release]
+  container: album
+  container_has_full_listing: true
+  match_titles_across_containers: true
+  year_from_releases: true
+  _why: {reason: "The same song was recorded again and reissued on many compilations, so the song (or work) is the unit and recordings and releases are versions; compilations are never containers of new songs.", confidence: 0.7}
+tiers:
+  A: {label: "Songs on their own albums and singles", target_missing: 0.05}
+  B: {label: "Songs known only from live, guest, bonus or later-issued recordings", target_missing: 0.15}
+  C: {label: "Unissued recordings", target_missing: report_only}
+sources:
+  - {id: musicbrainz, kind: structured, lineage: musicbrainz, reliability: 0.8, access: api, api_rps: 1, distinct_ids: false, default_tier: A, live_tier: B, url: "https://musicbrainz.org/ws/2/", sweep: {url: "https://musicbrainz.org/ws/2/release?artist=18638be6-59d1-4c52-8f3d-d0e69bda47af&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", purpose: spine}, _why: {reason: "Their records: 13 releases as release artist and 4 more as track artist, both read (23 Dec 2026)."}}
+  - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+verification:
+  method: credit
+taxonomies:
+  style: pop_form
+media_links:
+  lyrics_sites: []
+  sources: {}
+popularity_signals:
+  contemporary: []
+  enduring: [reissues, wikipedia_articles, lastfm, youtube]
+  penetration: [covers, samples, film_tv_use]
+  esteem: [critics_lists, hall_of_fame]
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  lyric_fields: []
+  audio: derived_features_only
+budget:
+  crawl_requests_per_round: 2000
+  per_domain_rps: 0.5
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "Gaal Ni Kadni."
+  - "Home city for the atlas: `chandigarh` is general knowledge and needs a source."

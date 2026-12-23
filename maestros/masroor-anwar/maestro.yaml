@@ -49,7 +49,7 @@ collaborators:
 verification:
   method: credit
 checksums:
-  - {scope: "Pakistani film songs (Pakistan Film Magazine; incomplete by its own note)", total: 684, source: "https://pakmag.net/film/artist/MehdiHassan.php", filter: {tiers: [A]}, tolerance: 0.1}
+  - {scope: "Pakistani film songs (Pakistan Film Magazine; incomplete by its own note)", total: 499, source: "https://pakmag.net/film/artist/MasroorAnwar.php", filter: {tiers: [A]}, tolerance: 0.1}
 taxonomies:
   style: raga
 media_links:
