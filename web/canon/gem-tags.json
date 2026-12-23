@@ -296,13 +296,17 @@
    "maestro": "animals",
    "unit": 32,
    "title": "The House of the Rising Sun",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1964,
+   "container": null
   },
   {
    "maestro": "anna-kendrick",
    "unit": 30,
    "title": "Cups (Pitch Perfect’s “When I’m Gone”)",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 2013,
+   "container": null
   },
   {
    "maestro": "ar-rahman",
@@ -788,7 +792,9 @@
    "maestro": "barry-tuckwell",
    "unit": 16,
    "title": "Horn Concerto no. 1 in D major, K. 412: I. Allegro",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1984,
+   "container": null
   },
   {
    "maestro": "beatles",
@@ -810,20 +816,24 @@
    "maestro": "billy-joel",
    "unit": 15,
    "title": "Piano Man",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1973,
+   "container": null
   },
   {
    "maestro": "bj-thomas",
    "unit": 2,
    "title": "Raindrops Keep Fallin' on My Head",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1969,
+   "container": null
   },
   {
    "maestro": "bob-dylan",
    "unit": 12,
    "title": "Blowin’ in the Wind",
-   "year": 2005,
-   "container": "The Bootleg Series, Vol. 7: No Direction Home: The Soundtrack",
+   "year": 1963,
+   "container": null,
    "tagged_at": "2026-12-23T09:30:00.000Z"
   },
   {
@@ -838,63 +848,81 @@
    "maestro": "bobby-goldsboro",
    "unit": 2,
    "title": "Honey",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1968,
+   "container": null
   },
   {
    "maestro": "bobby-mcferrin",
    "unit": 20,
    "title": "Don’t Worry, Be Happy",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1988,
+   "container": null
   },
   {
    "maestro": "bruce-springsteen",
    "unit": 26,
    "title": "Born to Run",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1975,
+   "container": null
   },
   {
    "maestro": "bruce-springsteen",
    "unit": 83,
    "title": "I’m on Fire",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1984,
+   "container": null
   },
   {
    "maestro": "bruno-mars",
    "unit": 17,
    "title": "The Lazy Song",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 2010,
+   "container": null
   },
   {
    "maestro": "bruno-mars",
    "unit": 46,
    "title": "Count on Me",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 2010,
+   "container": null
   },
   {
    "maestro": "bruno-mars",
    "unit": 162,
    "title": "24K Magic",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 2016,
+   "container": null
   },
   {
    "maestro": "bruno-mars",
    "unit": 358,
    "title": "Leave the Door Open (live)",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 2026,
+   "container": null
   },
   {
    "maestro": "bryan-adams",
    "unit": 123,
    "title": "(Everything I Do) I Do It for You",
-   "year": 1991,
-   "container": "(Everything I Do) I Do It for You",
+   "year": 1988,
+   "container": null,
    "tagged_at": "2026-12-23T09:30:00.000Z"
   },
   {
    "maestro": "byrds",
    "unit": 37,
    "title": "Mr. Tambourine Man",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1965,
+   "container": null
   },
   {
    "maestro": "c-ramchandra",
@@ -924,57 +952,73 @@
    "maestro": "cab-calloway",
    "unit": 21,
    "title": "Minnie the Moocher",
-   "year": 1984,
-   "container": "On Film 1934‐1950",
+   "year": 1954,
+   "container": null,
    "tagged_at": "2026-12-23T09:30:00.000Z"
   },
   {
    "maestro": "charlie-rich",
    "unit": 29,
    "title": "The Most Beautiful Girl",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1973,
+   "container": null
   },
   {
    "maestro": "cliff-richard",
    "unit": 43,
    "title": "Theme for a Dream",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1960,
+   "container": null
   },
   {
    "maestro": "daniel-boone",
    "unit": 2,
    "title": "Beautiful Sunday",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1972,
+   "container": null
   },
   {
    "maestro": "dnce",
    "unit": 4,
    "title": "Cake by the Ocean",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 2015,
+   "container": null
   },
   {
    "maestro": "domenico-modugno",
    "unit": 15,
    "title": "Nel blu dipinto di blu",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1958,
+   "container": null
   },
   {
    "maestro": "don-gibson",
    "unit": 24,
    "title": "Sea of Heartbreak",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1961,
+   "container": null
   },
   {
    "maestro": "don-mclean",
    "unit": 30,
    "title": "American Pie",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1971,
+   "container": null
   },
   {
    "maestro": "eddie-cantor",
    "unit": 75,
    "title": "If You Knew Susie",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1994,
+   "container": null
   },
   {
    "maestro": "eddy-arnold",
@@ -988,16 +1032,16 @@
    "maestro": "elton-john",
    "unit": 80,
    "title": "Bennie and the Jets",
-   "year": 2019,
-   "container": "Rocketman: Music From the Motion Picture",
+   "year": 1973,
+   "container": null,
    "tagged_at": "2026-12-23T09:30:00.000Z"
   },
   {
    "maestro": "ennio-morricone",
    "unit": 194,
    "title": "Per un pugno di dollari",
-   "year": 2003,
-   "container": "The Most Beautiful Melody: Cinema Paradiso",
+   "year": 1965,
+   "container": null,
    "tagged_at": "2026-12-23T09:30:00.000Z"
   },
   {
@@ -1012,19 +1056,25 @@
    "maestro": "europe",
    "unit": 12,
    "title": "The Final Countdown",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1986,
+   "container": null
   },
   {
    "maestro": "everly-brothers",
    "unit": 50,
    "title": "All I Have to Do Is Dream",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1958,
+   "container": null
   },
   {
    "maestro": "fats-domino",
    "unit": 298,
    "title": "Jambalaya (On the Bayou)",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1961,
+   "container": null
   },
   {
    "maestro": "geeta-dutt",
@@ -1182,7 +1232,9 @@
    "maestro": "gene-autry",
    "unit": 68,
    "title": "Home on the Range",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1947,
+   "container": null
   },
   {
    "maestro": "ghulam-ali",
@@ -1294,7 +1346,9 @@
    "maestro": "glen-campbell",
    "unit": 382,
    "title": "Rhinestone Cowboy",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1975,
+   "container": null
   },
   {
    "maestro": "gulzar",
@@ -1372,27 +1426,33 @@
    "maestro": "handsome-family",
    "unit": 27,
    "title": "Far From Any Road",
-   "year": 2014,
-   "container": "Far From Any Road (Main Title Theme from \"True Detective\")",
+   "year": 2003,
+   "container": null,
    "tagged_at": "2026-12-23T09:30:00.000Z"
   },
   {
    "maestro": "hank-snow",
    "unit": 337,
    "title": "I’ve Been Everywhere",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1962,
+   "container": null
   },
   {
    "maestro": "hank-williams",
    "unit": 16,
    "title": "I Saw the Light",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1948,
+   "container": null
   },
   {
    "maestro": "harry-belafonte",
    "unit": 633,
    "title": "Banana Boat (Day-o)",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1978,
+   "container": null
   },
   {
    "maestro": "hasrat-jaipuri",
@@ -1494,7 +1554,9 @@
    "maestro": "heart",
    "unit": 12,
    "title": "Magic Man",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1975,
+   "container": null
   },
   {
    "maestro": "hemant",
@@ -3363,7 +3425,9 @@
    "maestro": "imagine-dragons",
    "unit": 204,
    "title": "Believer",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 2017,
+   "container": null
   },
   {
    "maestro": "indeevar",
@@ -3465,7 +3529,9 @@
    "maestro": "jackson-5",
    "unit": 38,
    "title": "ABC",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1970,
+   "container": null
   },
   {
    "maestro": "jagjit-kaur",
@@ -3645,7 +3711,9 @@
    "maestro": "jay-sean",
    "unit": 41,
    "title": "Down",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 2009,
+   "container": null
   },
   {
    "maestro": "jean-wiener",
@@ -3658,21 +3726,24 @@
    "maestro": "jimmy-dean",
    "unit": 92,
    "title": "Big Bad John (Hell of a Man version)",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1961,
+   "container": null
   },
   {
    "maestro": "john-lennon",
    "unit": 20,
    "title": "Imagine",
    "container": "Imagine: John Lennon: Music From the Motion Picture",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1971
   },
   {
    "maestro": "johnny-cash",
    "unit": 22,
    "title": "I Walk the Line",
-   "year": 1970,
-   "container": "I Walk the Line: Original Soundtrack Recording",
+   "year": 1956,
+   "container": null,
    "tagged_at": "2026-12-23T09:30:00.000Z"
   },
   {
@@ -3719,13 +3790,17 @@
    "maestro": "kenny-rogers",
    "unit": 2,
    "title": "Coward of the County",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1979,
+   "container": null
   },
   {
    "maestro": "kenny-rogers",
    "unit": 31,
    "title": "The Gambler",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1978,
+   "container": null
   },
   {
    "maestro": "khayyam",
@@ -5645,7 +5720,9 @@
    "maestro": "leon-redbone",
    "unit": 43,
    "title": "Polly Wolly Doodle",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1975,
+   "container": null
   },
   {
    "maestro": "louis-prima",
@@ -5659,7 +5736,9 @@
    "maestro": "lumineers",
    "unit": 33,
    "title": "Ophelia",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 2016,
+   "container": null
   },
   {
    "maestro": "madan-mohan",
@@ -6473,13 +6552,17 @@
    "maestro": "marty-robbins",
    "unit": 2,
    "title": "El Paso",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1959,
+   "container": null
   },
   {
    "maestro": "marty-robbins",
    "unit": 30,
    "title": "Big Iron",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1959,
+   "container": null
   },
   {
    "maestro": "marx-brothers",
@@ -6573,7 +6656,9 @@
    "maestro": "merle-haggard",
    "unit": 20,
    "title": "Green Green Grass of Home",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1968,
+   "container": null
   },
   {
    "maestro": "michael-giacchino",
@@ -6611,7 +6696,9 @@
    "maestro": "moody-blues",
    "unit": 53,
    "title": "Nights in White Satin",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1967,
+   "container": null
   },
   {
    "maestro": "mukesh",
@@ -6897,7 +6984,9 @@
    "maestro": "mungo-jerry",
    "unit": 2,
    "title": "In the Summertime",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1970,
+   "container": null
   },
   {
    "maestro": "naushad",
@@ -7143,25 +7232,33 @@
    "maestro": "paul-young",
    "unit": 8,
    "title": "Love of the Common People",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1983,
+   "container": null
   },
   {
    "maestro": "perez-prado",
    "unit": 136,
    "title": "Cherry Pink and Apple Blossom White",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1950,
+   "container": null
   },
   {
    "maestro": "pete-seeger",
    "unit": 239,
    "title": "Oh, Susanna",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1957,
+   "container": null
   },
   {
    "maestro": "peter-paul-and-mary",
    "unit": 25,
    "title": "Puff (The Magic Dragon)",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1963,
+   "container": null
   },
   {
    "maestro": "pharrell-williams",
@@ -7183,19 +7280,25 @@
    "maestro": "pink-floyd",
    "unit": 155,
    "title": "Another Brick in the Wall, Part 1",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1979,
+   "container": null
   },
   {
    "maestro": "pink-floyd",
    "unit": 166,
    "title": "Hey You",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1979,
+   "container": null
   },
   {
    "maestro": "police",
    "unit": 23,
    "title": "Every Breath You Take",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1983,
+   "container": null
   },
   {
    "maestro": "pritam",
@@ -7217,16 +7320,16 @@
    "maestro": "queen",
    "unit": 24,
    "title": "Bohemian Rhapsody",
-   "year": 2018,
-   "container": "Bohemian Rhapsody: The Original Soundtrack",
+   "year": 1975,
+   "container": null,
    "tagged_at": "2026-12-23T09:30:00.000Z"
   },
   {
    "maestro": "queen",
    "unit": 138,
    "title": "I Want to Break Free",
-   "year": 2018,
-   "container": "Bohemian Rhapsody: The Original Soundtrack",
+   "year": 1984,
+   "container": null,
    "tagged_at": "2026-12-23T09:30:00.000Z"
   },
   {
@@ -9495,13 +9598,17 @@
    "maestro": "rick-astley",
    "unit": 29,
    "title": "Never Gonna Give You Up",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1987,
+   "container": null
   },
   {
    "maestro": "roberta-flack",
    "unit": 3,
    "title": "Killing Me Softly With His Song",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1973,
+   "container": null
   },
   {
    "maestro": "roshan",
@@ -9667,7 +9774,9 @@
    "maestro": "roy-orbison",
    "unit": 51,
    "title": "Only the Lonely",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1960,
+   "container": null
   },
   {
    "maestro": "s-h-bihari",
@@ -10137,7 +10246,9 @@
    "maestro": "santana",
    "unit": 3,
    "title": "Black Magic Woman / Gypsy Queen",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1970,
+   "container": null
   },
   {
    "maestro": "sd-burman",
@@ -10535,7 +10646,9 @@
    "maestro": "shakira",
    "unit": 281,
    "title": "Hips Don’t Lie",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 2005,
+   "container": null
   },
   {
    "maestro": "shamshad",
@@ -10733,7 +10846,9 @@
    "maestro": "sia",
    "unit": 418,
    "title": "Chandelier",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 2014,
+   "container": null
   },
   {
    "maestro": "simon-and-garfunkel",
@@ -10747,31 +10862,41 @@
    "maestro": "skeeter-davis",
    "unit": 14,
    "title": "The End of the World",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1962,
+   "container": null
   },
   {
    "maestro": "sons-of-the-pioneers",
    "unit": 147,
    "title": "Blue Prairie",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1952,
+   "container": null
   },
   {
    "maestro": "steppenwolf",
    "unit": 13,
    "title": "Born to Be Wild",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1968,
+   "container": null
   },
   {
    "maestro": "steve-miller-band",
    "unit": 19,
    "title": "Fly Like an Eagle",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1976,
+   "container": null
   },
   {
    "maestro": "steve-miller-band",
    "unit": 30,
    "title": "The Joker",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1973,
+   "container": null
   },
   {
    "maestro": "stevie-wonder",
@@ -11055,20 +11180,24 @@
    "maestro": "tokens",
    "unit": 163,
    "title": "Wimoweh (reprise)",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1995,
+   "container": null
   },
   {
    "maestro": "tom-jones",
    "unit": 32,
    "title": "Green Green Grass of Home",
-   "tagged_at": "2026-12-23T09:30:00.000Z"
+   "tagged_at": "2026-12-23T09:30:00.000Z",
+   "year": 1966,
+   "container": null
   },
   {
    "maestro": "tom-lehrer",
    "unit": 17,
    "title": "Poisoning Pigeons in the Park",
-   "year": 1980,
-   "container": "Tomfoolery: The Unoriginal Cast Album",
+   "year": 1959,
+   "container": null,
    "tagged_at": "2026-12-23T09:30:00.000Z"
   },
   {
