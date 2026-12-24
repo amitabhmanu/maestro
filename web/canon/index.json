@@ -3074,6 +3074,397 @@
    "roles": [
     "lyricist"
    ]
+  },
+  {
+   "slug": "piyush-mishra",
+   "name": "Piyush Mishra",
+   "unit": "song",
+   "units": 68,
+   "file": "canon/piyush-mishra.json",
+   "generated_at": "2026-12-24T09:42:34+00:00",
+   "wikidata": "Q3534654",
+   "active": [
+    1998,
+    2026
+   ],
+   "roles": [
+    "lyricist"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "yo-yo-honey-singh",
+   "name": "Yo Yo Honey Singh",
+   "unit": "song",
+   "units": 370,
+   "file": "canon/yo-yo-honey-singh.json",
+   "generated_at": "2026-12-24T09:39:04+00:00",
+   "wikidata": "Q2679233",
+   "active": [
+    2006,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "darshan-raval",
+   "name": "Darshan Raval",
+   "unit": "song",
+   "units": 128,
+   "file": "canon/darshan-raval.json",
+   "generated_at": "2026-12-24T09:42:42+00:00",
+   "wikidata": "Q21066378",
+   "active": [
+    2014,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "kailash-kher",
+   "name": "Kailash Kher",
+   "unit": "song",
+   "units": 380,
+   "file": "canon/kailash-kher.json",
+   "generated_at": "2026-12-24T09:42:36+00:00",
+   "wikidata": "Q1391295",
+   "active": [
+    2003,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "dhvani-bhanushali",
+   "name": "Dhvani Bhanushali",
+   "unit": "song",
+   "units": 58,
+   "file": "canon/dhvani-bhanushali.json",
+   "generated_at": "2026-12-24T09:37:00+00:00",
+   "wikidata": "Q61896827",
+   "active": [
+    2018,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "gajendra-verma",
+   "name": "Gajendra Verma",
+   "unit": "song",
+   "units": 34,
+   "file": "canon/gajendra-verma.json",
+   "generated_at": "2026-12-23T18:20:32+00:00",
+   "wikidata": "Q17994542",
+   "active": [
+    2008,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "hitesh-sonik",
+   "name": "Hitesh Sonik",
+   "unit": "song",
+   "units": 66,
+   "file": "canon/hitesh-sonik.json",
+   "generated_at": "2026-12-24T09:41:46+00:00",
+   "wikidata": "Q24817476",
+   "active": [
+    2005,
+    2026
+   ],
+   "roles": [
+    "composer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "sultan-khan",
+   "name": "Sultan Khan",
+   "unit": "song",
+   "units": 197,
+   "file": "canon/sultan-khan.json",
+   "generated_at": "2026-12-24T09:37:06+00:00",
+   "wikidata": "Q981797",
+   "active": [
+    1960,
+    2011
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "anup-ghoshal",
+   "name": "Anup Ghoshal",
+   "unit": "song",
+   "units": 253,
+   "file": "canon/anup-ghoshal.json",
+   "generated_at": "2026-12-24T09:36:23+00:00",
+   "wikidata": "Q3350306",
+   "active": [
+    1966,
+    2023
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "jagmohan-sursagar",
+   "name": "Jagmohan Sursagar",
+   "unit": "song",
+   "units": 27,
+   "file": "canon/jagmohan-sursagar.json",
+   "generated_at": "2026-12-24T09:36:52+00:00",
+   "wikidata": "Q21605360",
+   "active": [
+    1938,
+    2003
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "p-unnikrishnan",
+   "name": "P. Unnikrishnan",
+   "unit": "song",
+   "units": 246,
+   "file": "canon/p-unnikrishnan.json",
+   "generated_at": "2026-12-24T09:37:17+00:00",
+   "wikidata": null,
+   "active": [
+    1992,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "ahmed-rushdi",
+   "name": "Ahmed Rushdi",
+   "unit": "song",
+   "units": 986,
+   "file": "canon/ahmed-rushdi.json",
+   "generated_at": "2026-12-24T09:36:30+00:00",
+   "wikidata": "Q401467",
+   "active": [
+    1954,
+    1983
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "tassawar-khanum",
+   "name": "Tassawar Khanum",
+   "unit": "song",
+   "units": 184,
+   "file": "canon/tassawar-khanum.json",
+   "generated_at": "2026-12-24T09:37:15+00:00",
+   "wikidata": "Q7687628",
+   "active": [
+    1968,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "iqbal-bano",
+   "name": "Iqbal Bano",
+   "unit": "song",
+   "units": 89,
+   "file": "canon/iqbal-bano.json",
+   "generated_at": "2026-12-24T09:41:48+00:00",
+   "wikidata": "Q6065762",
+   "active": [
+    1952,
+    2009
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "farida-khanum",
+   "name": "Farida Khanum",
+   "unit": "song",
+   "units": 82,
+   "file": "canon/farida-khanum.json",
+   "generated_at": "2026-12-24T09:36:52+00:00",
+   "wikidata": "Q539567",
+   "active": [
+    1950,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "aditya-a",
+   "name": "Aditya A",
+   "unit": "song",
+   "units": 27,
+   "file": "canon/aditya-a.json",
+   "generated_at": "2026-12-24T09:37:22+00:00",
+   "wikidata": null,
+   "active": [
+    2020,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "maninder-buttar",
+   "name": "Maninder Buttar",
+   "unit": "song",
+   "units": 25,
+   "file": "canon/maninder-buttar.json",
+   "generated_at": "2026-12-23T17:13:02+00:00",
+   "wikidata": "Q60736030",
+   "active": [
+    2012,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "mankirt-aulakh",
+   "name": "Mankirt Aulakh",
+   "unit": "song",
+   "units": 9,
+   "file": "canon/mankirt-aulakh.json",
+   "generated_at": "2026-12-23T17:13:18+00:00",
+   "wikidata": "Q97671940",
+   "active": [
+    2014,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "parmish-verma",
+   "name": "Parmish Verma",
+   "unit": "song",
+   "units": 30,
+   "file": "canon/parmish-verma.json",
+   "generated_at": "2026-12-23T17:13:31+00:00",
+   "wikidata": "Q98773730",
+   "active": [
+    2017,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "satinder-sartaaj",
+   "name": "Satinder Sartaaj",
+   "unit": "song",
+   "units": 64,
+   "file": "canon/satinder-sartaaj.json",
+   "generated_at": "2026-12-23T17:12:44+00:00",
+   "wikidata": "Q282053",
+   "active": [
+    2008,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "the-yellow-diary",
+   "name": "The Yellow Diary",
+   "unit": "song",
+   "units": 43,
+   "file": "canon/the-yellow-diary.json",
+   "generated_at": "2026-12-23T17:14:50+00:00",
+   "wikidata": null,
+   "active": [
+    2015,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "shailender-vyas",
+   "name": "Shailender Vyas",
+   "unit": "song",
+   "units": 1,
+   "file": "canon/shailender-vyas.json",
+   "generated_at": "2026-12-23T17:15:03+00:00",
+   "wikidata": null,
+   "active": [
+    2020,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "los-churumbeles-de-espana",
+   "name": "Los Churumbeles de España",
+   "unit": "song",
+   "units": 34,
+   "file": "canon/los-churumbeles-de-espana.json",
+   "generated_at": "2026-12-24T09:37:30+00:00",
+   "wikidata": null,
+   "active": [
+    1947,
+    2026
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
   }
  ],
  "registers": [
