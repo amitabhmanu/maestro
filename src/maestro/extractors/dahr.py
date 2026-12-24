@@ -147,7 +147,8 @@ def _enrich(ctx, claim, rows: list[dict]) -> None:
         if not r["year"] or not r["title"]:
             continue
         cands = index.matches(_title_keys(norm, r["title"]), ENRICH_MATCH)
-        bare = re.sub(r"\s*\([^)]*\)\s*$", "", r["title"]).strip()
+        # "Le geste (The gesture)", "Habbet walla banehi, part 1": the song's own title
+        bare = re.sub(r"\s*\([^)]*\)\s*$|,?\s+part\s+\d+\s*$", "", r["title"], flags=re.I).strip()
         if not cands and bare and bare != r["title"]:
             cands = index.matches(_title_keys(norm, bare), ENRICH_MATCH)
         for uid in cands:
