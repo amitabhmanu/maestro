@@ -23,6 +23,8 @@ canon_model:
   version_levels: [work, recording, release]
   container: film
   container_has_full_listing: true
+  match_titles_across_containers: true
+  year_from_releases: true
   _why:
     reason: "Same shape as Atif Aslam's canon: songs in films. After 1985 Hindi Geetmala lists each film's songs."
     confidence: 0.8

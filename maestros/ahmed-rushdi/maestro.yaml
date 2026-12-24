@@ -24,6 +24,8 @@ canon_model:
   version_levels: [work, recording, release]
   container: film
   container_has_full_listing: true
+  match_titles_across_containers: true
+  year_from_releases: true
   _why: {reason: "Same shape as Mehdi Hassan's and Masroor Anwar's canons: Pakistani film songs, every song of a film listed.", confidence: 0.8}
 tiers:
   A: {label: "Pakistani film songs sung", target_missing: 0.05}

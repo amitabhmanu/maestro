@@ -4,7 +4,7 @@ status: draft
 identity:
   name: "Sultan Khan"
   slug: sultan-khan
-  ids: {wikidata: "Q981797", musicbrainz: "5faadfe6-b622-42bb-bf31-5bf277a85850", discogs: "132582", viaf: "9394149296259480670008", hindigeetmala: ["ustad_sultan_khan", "sultan_khan"]}
+  ids: {wikidata: "Q981797", musicbrainz: "a19b195a-9ba5-4600-8a41-56f373a5b31b", discogs: "132582", viaf: "9394149296259480670008", hindigeetmala: ["ustad_sultan_khan", "sultan_khan"]}
   variants: ["Ustad Sultan Khan", "Sultan Khan"]
   not_names: ["Mir Sultan Khan"]
   namesakes: ["not checked yet"]
@@ -13,7 +13,7 @@ identity:
   _why:
     reason: "Ids read from Wikidata Q981797 on 23 Dec 2026. The start year is approximate until the songs are read."
     confidence: 0.8
-    evidence: ["https://www.wikidata.org/wiki/Q981797", "https://musicbrainz.org/artist/5faadfe6-b622-42bb-bf31-5bf277a85850", "https://www.hindigeetmala.net/singer/ustad_sultan_khan.php"]
+    evidence: ["https://www.wikidata.org/wiki/Q981797", "https://musicbrainz.org/artist/a19b195a-9ba5-4600-8a41-56f373a5b31b", "https://www.hindigeetmala.net/singer/ustad_sultan_khan.php"]
 roles:
   primary: singer
   in_scope: ["singer", "instrumentalist", "composer"]
@@ -24,6 +24,8 @@ canon_model:
   version_levels: [work, recording, release]
   container: film
   container_has_full_listing: true
+  match_titles_across_containers: true
+  year_from_releases: true
   _why:
     reason: "Same shape as Atif Aslam's canon: songs in films. After 1985 Hindi Geetmala lists each film's songs."
     confidence: 0.8
@@ -49,7 +51,7 @@ registers:
       confidence: 0.7
 sources:
   - {id: hindigeetmala, kind: semi, lineage: hindigeetmala, reliability: 0.85, access: crawlable, url: "https://www.hindigeetmala.net", non_film_tier: B, non_film_album_pattern: '\((Album|Non[- ]Film)\)|^Coke Studio|^Mtv Unplugged', extractor: hindigeetmala, sweep: {url: "https://www.hindigeetmala.net/singer/ustad_sultan_khan.php", extractor: hindigeetmala, purpose: spine}, _why: {reason: "The spine: every listed song with its film and credits."}}
-  - {id: musicbrainz, kind: structured, lineage: musicbrainz, reliability: 0.8, access: api, api_rps: 1, distinct_ids: false, default_tier: B, url: "https://musicbrainz.org/ws/2/", sweep: {url: "https://musicbrainz.org/ws/2/release?artist=5faadfe6-b622-42bb-bf31-5bf277a85850&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", purpose: spine}, _why: {reason: "Their records: 31 releases as release artist and 86 more as track artist, both read (23 Dec 2026)."}}
+  - {id: musicbrainz, kind: structured, lineage: musicbrainz, reliability: 0.8, access: api, api_rps: 1, distinct_ids: false, default_tier: B, url: "https://musicbrainz.org/ws/2/", sweep: {url: "https://musicbrainz.org/ws/2/release?artist=a19b195a-9ba5-4600-8a41-56f373a5b31b&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", purpose: spine}, _why: {reason: "Their records: 31 releases as release artist and 86 more as track artist, both read (23 Dec 2026)."}}
   - {id: wikipedia_ragas, kind: semi, lineage: wiki, reliability: 0.6, access: crawlable, url: "https://en.wikipedia.org/wiki/List_of_film_songs_based_on_ragas", unit_mode: enrich, extractor: wikipedia_ragas, sweep: {url: "https://en.wikipedia.org/wiki/List_of_film_songs_based_on_ragas", extractor: wikipedia_ragas, purpose: enrich}}
   - {id: discogs, kind: structured, lineage: discogs, reliability: 0.75, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, sweep: {url: "https://api.discogs.com/artists/132582/releases?sort=year&per_page=100&page=1", extractor: discogs, purpose: spine}, _why: {reason: "Catalogue numbers and issue years on songs the canon already has; adds no songs."}}
   - {id: wikipedia, kind: semi, lineage: wiki, reliability: 0.6, access: crawlable, url: https://en.wikipedia.org/wiki/Filmfare_Awards, _why: {reason: "Popularity evidence: Filmfare award pages and Binaca Geetmala, read with --purpose enrich."}}
