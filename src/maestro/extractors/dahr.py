@@ -98,6 +98,11 @@ def extract(ctx) -> None:
 
     names = {_fold(n) for n in [pack.data["identity"]["name"], *pack.data["identity"].get("variants", [])]}
     own_page = _fold(subject(ctx.page.text)) in names
+    source = next((x for x in pack.data.get("sources", []) if x["id"] == SOURCE), {})
+    if source.get("unit_mode") == "enrich":
+        _enrich(ctx, claim, [r for r in parse(ctx.page.text)
+                             if own_page or any(n and n in _fold(r["performer"]) for n in names)])
+        return
     for r in parse(ctx.page.text):
         roles = {ROLE[x] for x in r["roles"] if x in ROLE}
         if not own_page:
@@ -123,6 +128,48 @@ def extract(ctx) -> None:
             claim(uid, "recorded_as", r["matrix"])
             for role in sorted(written):
                 claim(uid, "credit", {"role": role}, ref=maestro)
+
+
+def _enrich(ctx, claim, rows: list[dict]) -> None:
+    """`unit_mode: enrich` (Piaf, 24 Dec 2026: a canon of songs whose masters are versions of them):
+    no units are made. Each master is matched by title to the canon's units of that title (the
+    discogs enrich index; an English title in brackets, "Le geste (The gesture)", is tried too).
+    Each matching unit gets `year`, the earliest master's; a unit that is the only one of its title
+    also gets that master's `date`, `matrix`, `label` and `dahr_url`. An earlier year stands."""
+    from maestro.extractors.discogs import ENRICH_MATCH, _unit_index
+    from maestro.resolve import _title_keys
+
+    store = ctx.store
+    index, _, norm = _unit_index(store)
+    first: dict[int, dict] = {}
+    alone: set[int] = set()
+    for r in rows:
+        if not r["year"] or not r["title"]:
+            continue
+        cands = index.matches(_title_keys(norm, r["title"]), ENRICH_MATCH)
+        # "Le geste (The gesture)", "Habbet walla banehi, part 1": the song's own title
+        bare = re.sub(r"\s*\([^)]*\)\s*$|,?\s+part\s+\d+\s*$", "", r["title"], flags=re.I).strip()
+        if not cands and bare and bare != r["title"]:
+            cands = index.matches(_title_keys(norm, bare), ENRICH_MATCH)
+        for uid in cands:
+            if len(cands) == 1:
+                alone.add(uid)
+            if uid not in first or (r["date"] or str(r["year"])) < (first[uid]["date"] or str(first[uid]["year"])):
+                first[uid] = r
+    for uid, r in first.items():
+        old = store.conn.execute("SELECT id, value FROM claim WHERE entity_id = %s AND field = 'year' AND source_id = %s"
+                                 " AND status = 'active'", (uid, SOURCE)).fetchall()
+        best = min([r["year"]] + [o["value"] for o in old if isinstance(o["value"], int)])
+        for o in old:
+            if o["value"] != best:
+                store.conn.execute("UPDATE claim SET status = 'superseded' WHERE id = %s", (o["id"],))
+        if best < r["year"]:
+            continue
+        claim(uid, "year", r["year"])
+        if uid in alone:
+            for field, key in (("date", "date"), ("matrix", "matrix"), ("label", "company"), ("dahr_url", "url")):
+                if r[key]:
+                    claim(uid, field, r[key])
 
 
 def _recording(store, pack, claim, maestro, r, roles, kind) -> None:
