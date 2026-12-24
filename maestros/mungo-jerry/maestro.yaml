@@ -6,6 +6,7 @@ identity:
   name: "Mungo Jerry"
   slug: mungo-jerry
   ids: {wikidata: "Q1427200", musicbrainz: "d99a6247-94ab-4685-87df-572ba6ef44b7", discogs: "285204", viaf: "147981949", isni: "000000012342623X"}
+  misdated_releases: {"9385ec09-ec87-483b-8466-ce6bdafdeeba": null, "f5b6afe2-e530-4a4c-bc0b-6d3d57b3c61e": null, "7af678e6-e245-463b-9a76-cd9373787151": null}  # MusicBrainz has these at the wrong date: the right year, or null to ignore it
   variants: ["Mungo Jerry"]
   namesakes: ["not checked yet"]
   active: [1970, 2026]

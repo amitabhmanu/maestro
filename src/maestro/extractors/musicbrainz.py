@@ -45,14 +45,17 @@ def _names(credit: list, mbid: str) -> bool:
 
 
 def parse(data: dict, artist_mbid: str, by: str = "track_artist", own_tracks_on_shared: bool = False,
-          bands: tuple = (), albums_only: bool = False) -> dict:
+          bands: tuple = (), albums_only: bool = False, misdated: dict | None = None) -> dict:
     """Containers and tracks credited to the artist in one page of a release browse.
 
     With `by="artist"` a track whose own credit leaves the maestro out still counts when the
     release's artist credit names them (a band credit such as "Africa 70" on Fela's albums).
     With `own_tracks_on_shared` (work canons: a composer's pieces) that holds only on a release
     credited to the maestro (or their bands) alone: on a shared release ("Yo-Yo Ma, Piazzolla,
-    Copland") only the tracks credited to the maestro are theirs."""
+    Copland") only the tracks credited to the maestro are theirs.
+
+    `misdated` (the pack's `identity.misdated_releases`) maps a release whose date is known to be
+    wrong to its right year, or to None when only its date is to be ignored."""
     containers, tracks = {}, []
     for rel in data.get("releases", []):
         rg = rel.get("release-group") or {}
@@ -62,6 +65,9 @@ def parse(data: dict, artist_mbid: str, by: str = "track_artist", own_tracks_on_
             continue
         soundtrack = "Soundtrack" in (rg.get("secondary-types") or [])
         live = "Live" in (rg.get("secondary-types") or [])
+        issued, first = _year(rel.get("date")), _year(rg.get("first-release-date"))
+        if rel.get("id") in (misdated or {}):
+            issued = first = misdated[rel["id"]]
         release_names = by == "artist" and _names(rel.get("artist-credit"), artist_mbid)
         if release_names and own_tracks_on_shared:
             mine = {artist_mbid, *bands}
@@ -86,10 +92,9 @@ def parse(data: dict, artist_mbid: str, by: str = "track_artist", own_tracks_on_
                     "catalogues": catalogues,
                     "live": live,
                     # The release group's first date dates a reissue by its original album.
-                    "release_year": min((y for y in (_year(rel.get("date")), _year(rg.get("first-release-date")))
-                                         if y), default=None),
+                    "release_year": min((y for y in (issued, first) if y), default=None),
                     # This release's own date: a song added to a later edition is not as old as the album.
-                    "issue_year": _year(rel.get("date")) or _year(rg.get("first-release-date")),
+                    "issue_year": issued or first,
                     "container": rg.get("id") if soundtrack else None,
                 })
     return {"containers": containers, "tracks": [t for t in tracks if t["recording"]],
@@ -115,7 +120,8 @@ def extract(ctx) -> None:
     filters = {k: q[k][0] for k in ("type", "status") if q.get(k)}
     limit = int(q.get("limit", ["100"])[0])
     page = parse(json.loads(ctx.page.text), mbid, by, own_tracks_on_shared=pack.unit == "work",
-                 bands=tuple(ids.get("musicbrainz_bands") or ()), albums_only=filters.get("type") == "album")
+                 bands=tuple(ids.get("musicbrainz_bands") or ()), albums_only=filters.get("type") == "album",
+                 misdated=pack.data["identity"].get("misdated_releases"))
 
     def claim(eid, field, value=None, ref=None):
         store.upsert_claim(eid, field, value=value, ref_entity_id=ref, source_id=SOURCE,

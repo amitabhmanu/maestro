@@ -97,6 +97,9 @@ def test_reissue_dated_by_its_release_group_and_band_browse():
     t = musicbrainz.parse(data, "band", by="artist")["tracks"][0]
     assert t["release_year"] == 1957  # the original album's year, not the 2015 reissue's
     assert t["issue_year"] == 2015  # this edition's own date: a bonus track is no older
+    for right in (1960, None):  # a release whose date is known to be wrong takes the pack's year, or none
+        t = musicbrainz.parse(data, "band", by="artist", misdated={"rel": right})["tracks"][0]
+        assert (t["release_year"], t["issue_year"]) == (right, right)
 
 
 def test_work_canon_keeps_only_own_tracks_on_shared_release():

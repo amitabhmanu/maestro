@@ -6,6 +6,7 @@ identity:
   name: "Merle Haggard"
   slug: merle-haggard
   ids: {wikidata: "Q183092", musicbrainz: "deb2448c-6fdf-4d31-921e-757630515dbd", discogs: "274750", viaf: "56796315", isni: "0000000081360817"}
+  misdated_releases: {"0a969b35-22a3-45fe-9f17-22c95293fc0c": null, "d7597b0f-e1cd-4753-a15e-9e25177731b0": 1976}  # MusicBrainz has these at the wrong date: the right year, or null to ignore it
   variants: ["Merle Haggard"]
   namesakes: ["not checked yet"]
   active: [1961, 2016]

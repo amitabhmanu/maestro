@@ -6,6 +6,7 @@ identity:
   name: "Bruno Mars"
   slug: bruno-mars
   ids: {wikidata: "Q1450", musicbrainz: "afb680f2-b6eb-4cd7-a70b-a63b25c763d5", discogs: "1357693", viaf: "165707945", isni: "0000000117226071"}
+  misdated_releases: {"78a1771b-1099-478e-8a06-688546dc0d22": null}  # MusicBrainz has these at the wrong date: the right year, or null to ignore it
   variants: ["Bruno Mars"]
   namesakes: ["not checked yet"]
   active: [2004, 2026]
