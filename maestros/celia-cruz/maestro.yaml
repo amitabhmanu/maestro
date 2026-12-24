@@ -66,7 +66,7 @@ sources:
   - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
   - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
   - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
-  - {id: diaz_ayala, kind: semi, lineage: diaz_ayala, reliability: 0.95, access: unavailable, url: "http://latinpop.fiu.edu/SECCION01C.doc", _why: {reason: "Session register to 1960 (dates, matrices, Havana studio). Blocked from the sandbox; to be imported from pages the user saves. No extractor yet.", confidence: 0.5}}
+  - {id: diaz_ayala, kind: semi, lineage: diaz_ayala, reliability: 0.95, access: unavailable, unit_mode: enrich, url: "http://latinpop.fiu.edu/SECCION01C.doc", extractor: diaz_ayala, _why: {reason: "Session register to 1960 (dates, matrices, Havana studio) and her later LPs with recording years. Blocked from cloud machines: Amitabh saved the PDFs (24 Dec 2026) into manual-imports/celia-cruz, read by the core diaz_ayala extractor (enrich: year, recorded_at). Her section in 01C part 2 covers her own records; the Sonora Matancera sides of 1950-1960 sit under the Sonora Matancera entry.", confidence: 0.8}}
   - {id: sonoramatancera, kind: semi, lineage: sonoramatancera, reliability: 0.75, access: unavailable, url: "https://sonoramatancera.com/s-m/artistas-grabaron-con-la-sm.html"}
 collaborators:
   bands: ["La Sonora Matancera", "Fania All-Stars", "Tito Puente Orchestra", "Sonora Ponceña"]

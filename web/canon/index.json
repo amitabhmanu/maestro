@@ -380,7 +380,7 @@
    "unit": "song",
    "units": 298,
    "file": "canon/celia-cruz.json",
-   "generated_at": "2026-12-23T14:19:28+00:00",
+   "generated_at": "2026-12-24T10:22:14+00:00",
    "wikidata": "Q474045",
    "active": [
     1948,
@@ -447,7 +447,7 @@
    "unit": "song",
    "units": 338,
    "file": "canon/piaf.json",
-   "generated_at": "2026-12-23T14:20:47+00:00",
+   "generated_at": "2026-12-24T10:19:13+00:00",
    "wikidata": "Q1631",
    "active": [
     1935,
@@ -511,7 +511,7 @@
    "unit": "song",
    "units": 872,
    "file": "canon/ladysmith.json",
-   "generated_at": "2026-12-23T14:20:15+00:00",
+   "generated_at": "2026-12-24T10:22:28+00:00",
    "wikidata": "Q258686",
    "active": [
     1964,
@@ -543,7 +543,7 @@
    "unit": "song",
    "units": 264,
    "file": "canon/shajarian.json",
-   "generated_at": "2026-12-23T15:42:03+00:00",
+   "generated_at": "2026-12-24T10:22:32+00:00",
    "wikidata": "Q1238247",
    "active": [
     1959,
@@ -623,7 +623,7 @@
    "unit": "song",
    "units": 282,
    "file": "canon/beny-more.json",
-   "generated_at": "2026-12-23T14:19:16+00:00",
+   "generated_at": "2026-12-24T10:19:27+00:00",
    "wikidata": "Q560505",
    "active": [
     1944,
@@ -687,7 +687,7 @@
    "unit": "work",
    "units": 126,
    "file": "canon/cartola.json",
-   "generated_at": "2026-12-23T14:19:26+00:00",
+   "generated_at": "2026-12-24T10:22:11+00:00",
    "wikidata": "Q2710419",
    "active": [
     1927,
@@ -767,7 +767,7 @@
    "unit": "work",
    "units": 176,
    "file": "canon/mulatu.json",
-   "generated_at": "2026-12-23T14:20:39+00:00",
+   "generated_at": "2026-12-24T10:22:30+00:00",
    "wikidata": "Q382901",
    "active": [
     1963,
@@ -911,7 +911,7 @@
    "unit": "song",
    "units": 402,
    "file": "canon/camaron.json",
-   "generated_at": "2026-12-23T14:19:24+00:00",
+   "generated_at": "2026-12-24T10:22:09+00:00",
    "wikidata": "Q312093",
    "active": [
     1969,
@@ -1087,7 +1087,7 @@
    "unit": "song",
    "units": 1930,
    "file": "canon/charlie-parker.json",
-   "generated_at": "2026-12-23T14:19:40+00:00",
+   "generated_at": "2026-12-24T10:22:25+00:00",
    "wikidata": "Q103767",
    "active": [
     1940,

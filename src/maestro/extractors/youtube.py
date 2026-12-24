@@ -86,6 +86,14 @@ def sung_by_maestro(store, title: str, description: str) -> bool:
     another song's credit or a playlist plug."""
     if names_maestro(store, title):
         return True
+    # YouTube's art tracks (an artist's "- Topic" channel): "Provided to YouTube by <label>", a blank
+    # line, then "Title · Artist · Artist": the performers follow the title.
+    if (description or "").startswith("Provided to YouTube by"):
+        for line in description.splitlines()[1:6]:
+            if " · " in line:
+                if names_maestro(store, " · ".join(line.split(" · ")[1:])):
+                    return True
+                break
     lines = [SINGER_LINE]
     lines += [ROLE_LINES[r] for r in (store.pack.data.get("roles") or {}).get("in_scope", []) if r in ROLE_LINES]
     return any(names_maestro(store, m.group(1)) for rx in lines for m in rx.finditer(description or ""))
