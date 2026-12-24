@@ -330,6 +330,11 @@ def test_youtube_titles_and_pages():
                                                          "roles": {"in_scope": ["composer"]}}))
     assert yt.sung_by_maestro(naushad, "Madhuban Mein Radhika | Kohinoor | Mohammed Rafi", "Singer: Mohammed Rafi\nMusic Director: Naushad")
     assert not yt.sung_by_maestro(naushad, "Song | Film", "Singer: Rafi\nAlso watch: Naushad hits")
+    celia = SimpleNamespace(pack=SimpleNamespace(data={"identity": {"name": "Celia Cruz"}, "roles": {"in_scope": ["singer"]}}))
+    art = "Provided to YouTube by Sony Music Latin\n\nBurundanga · Celia Cruz · La Sonora Matancera\n\nCelia Cruz Vol. 1\n\n℗ 1953"
+    assert yt.sung_by_maestro(celia, "Burundanga", art)
+    assert not yt.sung_by_maestro(celia, "Burundanga", art.replace("Celia Cruz ·", "Daniel Santos ·"))
+    assert yt.split_title("Burundanga", art) == ("Burundanga", None)
     assert yt.split_title("周杰倫 Jay Chou【告白氣球 Love Confession】Official MV") == ("告白氣球", None)
     assert yt.split_title("山下達郎「クリスマス・イブ」Music Video")[0] == "クリスマス・イブ"
     # An artist's own channel: the name comes first, and words songs are named with stay in the title.

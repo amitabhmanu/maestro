@@ -85,7 +85,7 @@ sources:
   - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
   - {id: encyclopedisque, kind: semi, lineage: encyclopedisque, reliability: 0.85, access: crawlable, url: "http://www.encyclopedisque.fr/artiste/3698.html", _why: {reason: "197 records (1949 on) with label, date and catalogue number; robots.txt disallows only /disque.html and /artiste.html (checked 17 Dec 2026). No extractor yet.", confidence: 0.7}}
   # DAHR's firewall refuses cloud machines: Amitabh saves the "View All" page, loaded with maestro-import --extractor dahr.
-  - {id: dahr, kind: structured, lineage: columbia_ledgers, reliability: 0.95, access: unavailable, default_tier: A, url: "https://adp.library.ucsb.edu/names/337595"}
+  - {id: dahr, kind: structured, lineage: columbia_ledgers, reliability: 0.95, access: unavailable, unit_mode: enrich, url: "https://adp.library.ucsb.edu/names/337595"}
   - {id: bnf, kind: structured, lineage: bnf, reliability: 0.9, access: api, api_rps: 1, url: "https://data.bnf.fr/sparql", _why: {reason: "data.bnf.fr gives only 1 work with Piaf as dcterms:creator (17 Dec 2026), so no works sweep; the BnF sound catalogue (catalogue.bnf.fr, ~20,000 Polydor matrices from a collector) is a later lead."}}
   - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
   - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
