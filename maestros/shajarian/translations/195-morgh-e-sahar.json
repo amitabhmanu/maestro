@@ -10,7 +10,7 @@
   "status": "public_domain",
   "basis": "Bahar died in 1951: public domain in Iran (life + 50, then 30 under the 1970 law) and, as Iran has no copyright treaty with the US, not protected there. Neydavud's melody is not reproduced here. The translation is new work of this project."
  },
- "text_source": "The first band (stanza) of Bahar's tasnif as commonly printed. TO CHECK against a printed edition (Ganjoor) and against Shajarian's recording, which also sings the second band ('Now bahar ast').",
+ "text_source": "The first band (stanza) of Bahar's tasnif, checked against Ganjoor (ganjoor.net/bahar/tasnifbk/sh5, 'Morgh-e Sahar, in dastgah Mahur'). The poem has three bands; TO CHECK how many Shajarian sings, by listening.",
  "meter": {
   "original": "A tasnif (art song): short and long lines in a free pattern set to Neydavud's melody in Mahur; refrain-like rhyme on kon (do, make) closing each part, and -aa in the long middle lines.",
   "singable": "Same syllables a line within one; the closing rhyme kept on one English sound (anew, through, too), the middle lines rhymed on -age."
@@ -21,6 +21,7 @@
   "For a century it has been Iran's song of protest and longing for freedom, sung at concerts as an encore that audiences demand. Shajarian's performances, above all after 2009, made it a national anthem of dissent."
  ],
  "sources": [
+  "https://ganjoor.net/bahar/tasnifbk/sh5",
   "https://en.wikipedia.org/wiki/Mohammad-Taqi_Bahar",
   "https://en.wikipedia.org/wiki/Mohammad-Reza_Shajarian"
  ],

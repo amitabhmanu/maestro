@@ -1,0 +1,132 @@
+{
+ "format": "maestro-translation/1",
+ "unit": 282,
+ "title": "Chandan keh Goftam (Hafez)",
+ "lang": "fa",
+ "dir": "rtl",
+ "title_en": "However Much I Told the Healers",
+ "credits": "Words: Hafez of Shiraz (14th century), ghazal 383 of his Divan. Sung by Mohammad-Reza Shajarian.",
+ "rights": {
+  "status": "public_domain",
+  "basis": "Hafez died in 1390: public domain everywhere. The melody is not reproduced here. The translation is new work of this project."
+ },
+ "text_source": "The ghazal as printed on Ganjoor (ganjoor.net/hafez/ghazal/sh383), all six couplets. TO CHECK which couplets Shajarian sings and in what order, by listening.",
+ "meter": {
+  "original": "Ghazal in a ten-syllable metre (mostaf'elon fa'ulon, twice), monorhyme in -ibaan (tabibaan, gharibaan, andalibaan, habibaan, raqibaan, nasibaan, adibaan), no refrain.",
+  "singable": "Ten syllables a line within one; one rhyme sound kept through the poem on -ee, as the Persian keeps one."
+ },
+ "brief": [
+  "Hafez (about 1315 to 1390) of Shiraz is Persian's best-loved poet; Iranians keep his Divan beside the Quran and open it at random for an omen. His ghazals hold earthly and divine love in the same words, so the beloved can be a person, a patron or God.",
+  "Here the lover is a poor stranger whose grief the healers could not cure. The rose that gives itself to every breeze should be ashamed before the nightingales who love it: the fickle beloved. He prays that lovers may see their loved ones' faces again, that rivals may not have their way, and asks the generous host how long he must sit at the feast with no share. The last couplet turns on himself: Hafez would not have lost his head over the world if he had listened to the wise.",
+  "Shajarian, the master of Persian classical song, sang Hafez more than any other poet, setting the ghazals in the modes of the radif with long, ornamented phrases (tahrir) between the lines."
+ ],
+ "sources": [
+  "https://ganjoor.net/hafez/ghazal/sh383",
+  "https://en.wikipedia.org/wiki/Hafez",
+  "https://en.wikipedia.org/wiki/Mohammad-Reza_Shajarian"
+ ],
+ "notes": [
+  "Miskin gharibaan, 'the poor strangers', is the poet himself: one far from home, and from the beloved.",
+  "Dorj-e mohabbat bar mohr-e khod nist, 'the casket of love is not under its own seal', is read here as: love cannot keep its secret, it is in others' hands. 'Keeps no seal of its own' leaves the image open, as Hafez does.",
+  "Adibaan are the learned and well-mannered: 'the wise'."
+ ],
+ "lines": [
+  {
+   "orig": "چندان که گفتم غم با طبیبان",
+   "translit": "chandaan ke goftam gham baa tabibaan",
+   "gloss": "so-much that I-told grief to healers",
+   "meaning": "However much I told the healers of my grief,",
+   "sing": "However much I told the healers my grief,",
+   "units": 10
+  },
+  {
+   "orig": "درمان نکردند مسکین غریبان",
+   "translit": "darmaan nakardand miskin gharibaan",
+   "gloss": "cure not-did poor strangers",
+   "meaning": "they did not cure this poor stranger.",
+   "sing": "they gave no cure to a stranger like me.",
+   "units": 10
+  },
+  {
+   "orig": "آن گل که هر دم در دست بادیست",
+   "translit": "aan gol ke har dam dar dast-e baadist",
+   "gloss": "that rose which every moment in hand-of wind-is",
+   "meaning": "That rose, which every moment is in the wind's hands,",
+   "sing": "That rose that's held each moment by the breeze,",
+   "units": 10
+  },
+  {
+   "orig": "گو شرم بادش از عندلیبان",
+   "translit": "gu sharm baadash az andalibaan",
+   "gloss": "say shame be-to-her from nightingales",
+   "meaning": "tell her to be ashamed before the nightingales.",
+   "sing": "tell her: shame, before the nightingales' plea.",
+   "units": 10
+  },
+  {
+   "orig": "یا رب امان ده تا بازبیند",
+   "translit": "yaa rab amaan deh taa baaz binad",
+   "gloss": "O Lord safety give so-that again-sees",
+   "meaning": "O Lord, grant safety, so that once again",
+   "sing": "O Lord, keep them safe, so once again",
+   "units": 10
+  },
+  {
+   "orig": "چشم محبان روی حبیبان",
+   "translit": "cheshm-e mohebbaan ru-ye habibaan",
+   "gloss": "eye-of lovers face-of beloveds",
+   "meaning": "the lovers' eyes may see their beloveds' faces.",
+   "sing": "the lovers' eyes their loved ones' faces see.",
+   "units": 10
+  },
+  {
+   "orig": "درج محبت بر مهر خود نیست",
+   "translit": "dorj-e mohabbat bar mohr-e khod nist",
+   "gloss": "casket-of love on seal-of own not-is",
+   "meaning": "The casket of love is not under its own seal;",
+   "sing": "Love's casket keeps no seal of its own;",
+   "units": 10
+  },
+  {
+   "orig": "یا رب مبادا کام رقیبان",
+   "translit": "yaa rab mabaadaa kaam-e raqibaan",
+   "gloss": "O Lord may-not-be wish-of rivals",
+   "meaning": "O Lord, let the rivals not have their wish.",
+   "sing": "Lord, grant my rivals no victory.",
+   "units": 10
+  },
+  {
+   "orig": "ای منعم آخر بر خوان جودت",
+   "translit": "ey mon'em aakher bar khaan-e joodat",
+   "gloss": "O benefactor after-all at table-of your-bounty",
+   "meaning": "O generous one, at the table of your bounty,",
+   "sing": "O generous one, at your bounty's feast,",
+   "units": 10
+  },
+  {
+   "orig": "تا چند باشیم از بی نصیبان",
+   "translit": "taa chand baashim az bi-nasibaan",
+   "gloss": "until how-long we-be of without shares",
+   "meaning": "how long shall we be among those with no share?",
+   "sing": "how long shall none of it be given to me?",
+   "units": 10
+  },
+  {
+   "orig": "حافظ نگشتی شیدای گیتی",
+   "translit": "haafez nagashti sheydaa-ye giti",
+   "gloss": "Hafez not-would-become crazed-of world",
+   "meaning": "Hafez, you would not have gone mad for the world",
+   "sing": "Hafez, you'd not be crazed for this world's ways",
+   "units": 10
+  },
+  {
+   "orig": "گر می‌شنیدی پند ادیبان",
+   "translit": "gar mishenidi pand-e adibaan",
+   "gloss": "if you-heard advice-of wise",
+   "meaning": "if you had listened to the counsel of the wise.",
+   "sing": "had you but heeded what the wise decree.",
+   "units": 10
+  }
+ ],
+ "translator": "Claude (draft), awaiting Amitabh's review"
+}

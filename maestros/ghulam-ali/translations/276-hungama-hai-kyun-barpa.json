@@ -1,0 +1,117 @@
+{
+ "format": "maestro-translation/1",
+ "unit": 276,
+ "title": "Hungama Hai Kyun Barpaa",
+ "lang": "ur",
+ "dir": "rtl",
+ "title_en": "Why All This Uproar?",
+ "year": 1993,
+ "credits": "Words: Akbar Allahabadi (1846 to 1921). Music: first set by Khalil Ahmed for Mehdi Hassan; Ghulam Ali's own setting in raag Darbari. Sung by Ghulam Ali (Hungama, live in concert).",
+ "rights": {
+  "status": "public_domain",
+  "basis": "Akbar Allahabadi died in 1921: public domain in India and Pakistan, and his poems were published before 1931. The melody is not reproduced here. The translation is new work of this project."
+ },
+ "text_source": "The ghazal as printed on Rekhta (rekhta.org), which gives nine couplets: the opening couplet and four that Ghulam Ali usually sings are used here. TO CHECK the couplets on this 1993 concert recording, by listening.",
+ "meter": {
+  "original": "Ghazal in hazaj akhrab (maf'oolu mafaa'eelun, twice), 14 syllables a half-line; refrain hai (is) after a rhyme in -i (pi li, ki, pi, khinchti, bhi, marzi).",
+  "singable": "Fourteen syllables a line within one; the opening couplet and the next rhyme on 'drink', the second couplet shown and the last on 'too', in place of the Urdu rhyme."
+ },
+ "brief": [
+  "Akbar Allahabadi, a judge in British India and the wittiest Urdu poet of his age, mocked Western-style 'progress' and the pieties of preachers alike. This ghazal starts as a tavern joke: why such a fuss over a little drink? I haven't robbed anyone.",
+  "Then it turns. The preacher who condemns wine has never tasted it; the wine the poet means is not the kind that estranges the heart but the one distilled inside it: the Sufi wine of divine love. Every atom shines with God's light and every breath says, since we exist, God does too. Even spots on the sun are nature's wonders, and if idols call us infidels, that too is God's will.",
+  "Mehdi Hassan first sang it in the Pakistani film Aap Ka Khadim; Ghulam Ali's version in raag Darbari Kanada, with its playful pauses on 'thodi si jo pi li hai', made it one of the most loved ghazals in South Asia."
+ ],
+ "sources": [
+  "https://www.rekhta.org/ghazals/hangaama-hai-kyuun-barpaa-thodii-sii-jo-pii-lii-hai-akbar-allahabadi-ghazals",
+  "https://en.wikipedia.org/wiki/Hungama_Hai_Kyon_Barpa",
+  "https://en.wikipedia.org/wiki/Akbar_Allahabadi"
+ ],
+ "notes": [
+  "The vaa'iz is the preacher who warns against wine; Urdu poetry has mocked him for centuries.",
+  "Khinchti, 'is drawn', is the word for distilling: wine distilled in the heart.",
+  "But, 'idols', are in the ghazal both beautiful people and the idols of other faiths; 'call us infidels' keeps the irony that the idols call the believer a kaafir."
+ ],
+ "lines": [
+  {
+   "orig": "ہنگامہ ہے کیوں برپا تھوڑی سی جو پی لی ہے",
+   "translit": "hangaamaa hai kyoon barpaa thodi si jo pi li hai",
+   "gloss": "uproar is why raised, a-little that drunk is",
+   "meaning": "Why is there such an uproar? I've only had a little to drink.",
+   "sing": "Why such a commotion, if I've had a little drink?",
+   "units": 14
+  },
+  {
+   "orig": "ڈاکا تو نہیں مارا چوری تو نہیں کی ہے",
+   "translit": "daakaa to nahin maaraa chori to nahin ki hai",
+   "gloss": "robbery indeed not struck, theft indeed not done is",
+   "meaning": "I haven't committed a robbery, I haven't stolen anything.",
+   "sing": "It's not as if I've robbed a house, or stolen, don't you think?",
+   "units": 14
+  },
+  {
+   "orig": "نا تجربہ کاری سے واعظ کی یہ ہیں باتیں",
+   "translit": "naa-tajraba-kaari se vaa'iz ki ye hain baaten",
+   "gloss": "in-experience from preacher's these are words",
+   "meaning": "The preacher talks like this out of inexperience;",
+   "sing": "The preacher talks like this because he's never tried it;",
+   "units": 14
+  },
+  {
+   "orig": "اس رنگ کو کیا جانے پوچھو تو کبھی پی ہے",
+   "translit": "is rang ko kyaa jaane poochho to kabhi pi hai",
+   "gloss": "this colour what would-he-know, ask: ever drunk is",
+   "meaning": "what does he know of this colour? Ask him if he's ever drunk.",
+   "sing": "What does he know of this colour? Ask him: did he ever drink?",
+   "units": 14
+  },
+  {
+   "orig": "اس مے سے نہیں مطلب دل جس سے ہے بیگانہ",
+   "translit": "us mai se nahin matlab dil jis se hai begaanaa",
+   "gloss": "that wine with not meaning, heart which from is estranged",
+   "meaning": "I don't mean the wine that leaves the heart a stranger;",
+   "sing": "It's not that wine I mean, which leaves the heart a stranger;",
+   "units": 14
+  },
+  {
+   "orig": "مقصود ہے اس مے سے دل ہی میں جو کھنچتی ہے",
+   "translit": "maqsood hai us mai se dil hi mein jo khinchti hai",
+   "gloss": "meant is that wine which heart itself in that is-distilled",
+   "meaning": "I mean the wine that is distilled within the heart itself.",
+   "sing": "I mean the wine drawn in the heart itself, the heart's own drink.",
+   "units": 14
+  },
+  {
+   "orig": "ہر ذرہ چمکتا ہے انوار الٰہی سے",
+   "translit": "har zarraa chamaktaa hai anvaar-e-ilaahi se",
+   "gloss": "every atom shines is lights-of divine with",
+   "meaning": "Every atom shines with the light of God;",
+   "sing": "Each atom of this world shines bright with the light of God;",
+   "units": 14
+  },
+  {
+   "orig": "ہر سانس یہ کہتی ہے ہم ہیں تو خدا بھی ہے",
+   "translit": "har saans ye kahti hai ham hain to khudaa bhi hai",
+   "gloss": "every breath this says is: we are, then God too is",
+   "meaning": "every breath says: since we exist, God exists too.",
+   "sing": "Every breath is saying: since we are, God is too.",
+   "units": 14
+  },
+  {
+   "orig": "سورج میں لگے دھبا فطرت کے کرشمے ہیں",
+   "translit": "sooraj mein lage dhabbaa fitrat ke karishme hain",
+   "gloss": "sun in appear spot, nature's wonders are",
+   "meaning": "If the sun has spots, those are nature's wonders;",
+   "sing": "That the sun has its dark spots is nature's own wonder;",
+   "units": 14
+  },
+  {
+   "orig": "بت ہم کو کہیں کافر اللہ کی مرضی ہے",
+   "translit": "but ham ko kahen kaafir allaah ki marzi hai",
+   "gloss": "idols us call infidel, God's will is",
+   "meaning": "if idols call us infidels, that is God's will.",
+   "sing": "And if idols call us infidels, that is God's will too.",
+   "units": 14
+  }
+ ],
+ "translator": "Claude (draft), awaiting Amitabh's review"
+}

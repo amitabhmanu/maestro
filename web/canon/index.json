@@ -62,7 +62,8 @@
    ],
    "roles": [
     "singer"
-   ]
+   ],
+   "translations": "canon/translations/ghulam-ali.json"
   },
   {
    "slug": "hemant",
