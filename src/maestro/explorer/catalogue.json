@@ -6197,6 +6197,240 @@
     "lyricist"
    ],
    "genre": "Hindi film songs"
+  },
+  {
+   "name": "Piyush Mishra",
+   "wikidata": "Q3534654",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "lyricist"
+   ],
+   "genre": "Hindi film song",
+   "born": 1963
+  },
+  {
+   "name": "Yo Yo Honey Singh",
+   "wikidata": "Q2679233",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindi film song",
+   "born": 1983
+  },
+  {
+   "name": "Darshan Raval",
+   "wikidata": "Q21066378",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindi film song",
+   "born": 1994
+  },
+  {
+   "name": "Kailash Kher",
+   "wikidata": "Q1391295",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindi film song",
+   "born": 1973
+  },
+  {
+   "name": "Dhvani Bhanushali",
+   "wikidata": "Q61896827",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindi film song",
+   "born": 1998
+  },
+  {
+   "name": "Gajendra Verma",
+   "wikidata": "Q17994542",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindi film song",
+   "born": 1990
+  },
+  {
+   "name": "Hitesh Sonik",
+   "wikidata": "Q24817476",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Hindi film song"
+  },
+  {
+   "name": "Sultan Khan",
+   "wikidata": "Q981797",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindustani classical",
+   "born": 1940,
+   "died": 2011
+  },
+  {
+   "name": "Jagmohan Sursagar",
+   "wikidata": "Q21605360",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindi non-film song",
+   "born": 1918,
+   "died": 2003
+  },
+  {
+   "name": "P. Unnikrishnan",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Tamil film song"
+  },
+  {
+   "name": "Ahmed Rushdi",
+   "wikidata": "Q401467",
+   "country": "Pakistan",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Pakistani film song",
+   "born": 1934,
+   "died": 1983
+  },
+  {
+   "name": "Tassawar Khanum",
+   "wikidata": "Q7687628",
+   "country": "Pakistan",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Pakistani film song",
+   "born": 1950
+  },
+  {
+   "name": "Iqbal Bano",
+   "wikidata": "Q6065762",
+   "country": "Pakistan",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Ghazal",
+   "born": 1928,
+   "died": 2009
+  },
+  {
+   "name": "Farida Khanum",
+   "wikidata": "Q539567",
+   "country": "Pakistan",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Ghazal",
+   "born": 1935
+  },
+  {
+   "name": "Aditya A",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Indie pop"
+  },
+  {
+   "name": "Maninder Buttar",
+   "wikidata": "Q60736030",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Punjabi song"
+  },
+  {
+   "name": "Mankirt Aulakh",
+   "wikidata": "Q97671940",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Punjabi song",
+   "born": 1990
+  },
+  {
+   "name": "Parmish Verma",
+   "wikidata": "Q98773730",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Punjabi song",
+   "born": 1990
+  },
+  {
+   "name": "Satinder Sartaaj",
+   "wikidata": "Q282053",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Punjabi song",
+   "born": 1982
+  },
+  {
+   "name": "The Yellow Diary",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Indie rock"
+  },
+  {
+   "name": "Shailender Vyas",
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindi song"
+  },
+  {
+   "name": "Los Churumbeles de España",
+   "country": "Spain",
+   "region": "Europe",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Copla"
   }
  ]
 }

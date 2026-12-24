@@ -275,7 +275,9 @@ def extract(ctx) -> None:
     if "page=" not in ctx.page.url:
         # Later pages of the list this page heads (one of the maestro's names on the site).
         here = re.sub(r"^https?://[^/]+", "", ctx.page.url).split("?")[0]
-        own = here if here in maestro_paths(ctx.store) else maestro_path(ctx.store)
+        # The maestro's page in another role (a singer's music_director page) heads a list of its own.
+        names = {p.rsplit("/", 1)[-1] for p in maestro_paths(ctx.store)}
+        own = here if here.rsplit("/", 1)[-1] in names else maestro_path(ctx.store)
         for p in range(2, data["pages"] + 1):
             ctx.enqueue(urljoin(BASE, f"{own.lstrip('/')}?page={p}"), EXTRACTOR, "spine")
         if here == maestro_path(ctx.store):
