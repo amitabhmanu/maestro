@@ -39,6 +39,7 @@ sources:
   - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
   - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
   - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+  - {id: diaz_ayala, kind: semi, lineage: diaz_ayala, reliability: 0.95, access: unavailable, unit_mode: enrich, url: "http://library.fiu.edu/latinpop/SECCION04Mpt2.pdf", extractor: diaz_ayala, _why: {reason: "Díaz Ayala's Encyclopedic Discography of Cuban Music, his entry (BENNY MORÉ) in section 4 M part 2: sessions in Mexico and Havana, 1947-1963. Blocked from cloud machines: Amitabh saved the PDF (24 Dec 2026), read by the core diaz_ayala extractor (enrich: year, recorded_at).", confidence: 0.8}}
 verification:
   method: credit
 taxonomies:

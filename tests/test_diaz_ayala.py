@@ -46,5 +46,27 @@ def test_section_and_parse():
     assert "Otro" not in tracks  # the next artist's entry
 
 
+GROUP = """
+                             SONORA MATANCERA
+
+CC – Celia Cruz              DS – Daniel Santos
+
+1767  12/15/50  S 7076 CU     Cao cao maní picao / gu     JCM       CC
+               LP ECO 25974                               F. Santana CC
+1768  12/15/50  S 7076 CU     Mata siguaraya / afro       L. Frías  CC
+1957  12/15/51  S 7160 CU     El pai y la mai / seis chorreao  DS           CC,BG
+1958  12/16/51  S 7161 CU     Dos gardenias / b           IC        DS
+
+                             SEPTETO MATANCERO
+"""
+
+
+def test_group_entry_by_singer():
+    tracks = {t["title"]: t for t in d.parse(d.section(GROUP, "Sonora Matancera"), ["CC"])}
+    assert set(tracks) == {"Cao cao maní picao", "Mata siguaraya", "El pai y la mai"}
+    assert tracks["Mata siguaraya"]["year"] == 1950  # the indented LP line is a reissue note
+    assert tracks["Cao cao maní picao"]["date"] == "1950-12-15"
+
+
 def test_text_of_plain():
     assert d.text_of("Lp x".encode()) == "Lp x"

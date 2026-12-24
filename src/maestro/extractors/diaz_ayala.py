@@ -2,7 +2,8 @@
 
 The discography is a set of PDFs, one per letter section (SECCION01C, SECCION06S...), that the
 site keeps from cloud machines: the user saves them (`maestro-import --extractor diaz_ayala --url
-<the PDF's address> <file>.pdf`, `--opt artist="CELIA CRUZ"`). The PDF's text is read with
+<the PDF's address> <file>.pdf`, `--opt artist="CELIA CRUZ"`; for a group's entry add the singer's initials,
+`--opt artist="SONORA MATANCERA" --opt singer=CC`). The PDF's text is read with
 `pdftotext -layout` (poppler; Git for Windows ships it). An artist's entry opens on their name in
 capitals, centred, and runs to the next such heading. In it:
 
@@ -34,14 +35,14 @@ SOURCE = "diaz_ayala"
 EXTRACTOR = "diaz_ayala"
 
 PLACES = {"CU": "Cuba", "NY": "New York", "Me": "Mexico", "Ve": "Venezuela", "PR": "Puerto Rico",
-          "Mx": "Mexico", "Co": "Colombia", "Pa": "Panama", "Es": "Spain", "Ar": "Argentina", "Pe": "Peru",
+          "Mx": "Mexico", "Co": None,  # Colombia or the Columbia label: no place "Pa": "Panama", "Es": "Spain", "Ar": "Argentina", "Pe": "Peru",
           "Mi": "Miami", "FU": "United States"}
 CITIES = ("Nueva York", "New York", "La Habana", "Habana", "México", "Madrid", "Miami", "Caracas",
           "San Juan", "Puerto Rico", "Philadelphia", "Santo Domingo", "Los Ángeles", "Los Angeles")
 CITY_EN = {"Nueva York": "New York", "Habana": "Havana", "La Habana": "Havana", "México": "Mexico City",
            "Los Ángeles": "Los Angeles"}
-DATE = re.compile(r"^(?:[A-Z]{0,4}[ -]?\d{2,6}[A-Z]?\s+)?(?:ca\.\s*)?"
-                  r"(?P<d>\d{1,2}/\d{1,2}/\d{2,4}|\d\d/\d\d|1[89]\d\d(?:-\d\d)?|19\d_\.?)(?=\s)")
+DATE = re.compile(r"^(?:[A-Za-z]{0,4}[ -]?(?:\d+-)*\d{2,6}[A-Z]?\s+)?(?:ca\.?\s*)?"
+                  r"(?P<d>\d{1,2}/\d{1,2}/\d{2,4}|\d\d/\d\d|1[89]\d\d(?:-\d\d)?|19\d_\.?|[3-6]\d-[3-6]\d)(?=\s)")
 PLACE_TITLE = re.compile(r"(?:^|\s)(?:" + "|".join(PLACES) + r")(?:\s+(?:" + "|".join(PLACES) + r"))?\s+(?P<t>\S.*)$")
 HEADER = re.compile(r"^(?:Lp|LP|CD|Cd|EP|Ep)\s*\S")
 COMPILATION = re.compile(r"\bEditado en|\bEd\. en|Contiene|recopilaci|anteriormente|\(varios\)", re.I)
@@ -90,12 +91,18 @@ def _title(part: str) -> str | None:
 def _year_of(d: str) -> tuple[int | None, str | None]:
     if "_" in d:
         return None, None
+    if re.fullmatch(r"\d\d-\d\d", d):  # "ca.47-49": the earliest year
+        return 1900 + int(d[:2]), None
     if re.fullmatch(r"\d\d/\d\d", d):
         mm, yy = d.split("/")
         return 1900 + int(yy), f"19{yy}-{mm}" if 1 <= int(mm) <= 12 else None
     if "/" in d:
-        y = int(d.rsplit("/", 1)[1])
-        return (y if y > 99 else 1900 + y), None
+        a, b, y = (int(x) for x in d.split("/"))
+        y = y if y > 99 else 1900 + y
+        # Day and month order differs between entries ("12/15/50", "21/10/1925"): only a date that
+        # can be read one way is kept.
+        md = (a, b) if b > 12 >= a else (b, a) if a > 12 >= b else None
+        return y, f"{y}-{md[0]:02d}-{md[1]:02d}" if md and md[1] <= 31 else None
     return int(d[:4]), None
 
 
@@ -112,8 +119,11 @@ def _header(par: str) -> tuple[int | None, str | None]:
     return year, CITY_EN.get(city, city) if city else None
 
 
-def parse(lines: list[str]) -> list[dict]:
-    """Tracks in the entry: {title, year, place, date}."""
+def parse(lines: list[str], singers: list[str] | None = None) -> list[dict]:
+    """Tracks in the entry: {title, year, place, date}. With `singers` (a group's entry, whose last
+    column gives each side's singers by initials: "CC" for Celia Cruz in the Sonora Matancera's),
+    only lines that end on one of those initials are kept."""
+    sung = re.compile(r"(?:^|[\s,])(?:" + "|".join(map(re.escape, singers)) + r")(?:,\s*[A-Za-z]*)*\s*$") if singers else None
     out, year, place, date, i = [], None, None, None, 0
     while i < len(lines):
         raw = lines[i]
@@ -121,7 +131,7 @@ def parse(lines: list[str]) -> list[dict]:
         i += 1
         if not line or line.isdigit() or line.startswith("Ver:"):
             continue
-        if HEADER.match(line):
+        if HEADER.match(line) and len(raw) - len(raw.lstrip()) <= 3:  # an indented "LP ..." is a reissue note
             par = [line]
             while i < len(lines) and lines[i].strip() and not re.search(r"\s/\s*[a-z]", lines[i]):
                 par.append(lines[i].strip())
@@ -129,6 +139,8 @@ def parse(lines: list[str]) -> list[dict]:
             year, place = _header(" ".join(par))
             date = None
             continue
+        if HEADER.match(line) or re.match(r"^(?:CD|LP|Lp)[A-Z][a-z]", line):
+            continue  # a reissue of the side above
         m = DATE.match(line)
         if m:
             year, date = _year_of(m.group("d"))
@@ -139,7 +151,7 @@ def parse(lines: list[str]) -> list[dict]:
         else:
             pm = PLACE_TITLE.search(line) if re.match(r"^[A-Z][a-z]{0,8}\s", line) and "/" in line else None
             title = _title(pm.group("t") if pm else line) if ("/" in line or re.search(r"\S\s{2,}\S", line)) else None
-        if title and year:
+        if title and year and (sung is None or sung.search(line)):
             out.append({"title": title, "year": year, "place": place, "date": date})
     return out
 
@@ -149,7 +161,8 @@ def extract(ctx) -> None:
     from maestro.resolve import _title_keys
 
     artist = ctx.options.get("artist") or ctx.store.pack.data["identity"]["name"]
-    tracks = parse(section(text_of(ctx.page.body), artist))
+    singers = [s.strip() for s in ctx.options.get("singer", "").split(",") if s.strip()] or None
+    tracks = parse(section(text_of(ctx.page.body), artist), singers)
     if not tracks:
         return
     index, _, norm = _unit_index(ctx.store)
@@ -168,6 +181,17 @@ def extract(ctx) -> None:
                                extractor_version="1", raw_page_id=ctx.raw_page_id)
 
     for uid, t in first.items():
+        # Another section of the discography (the maestro's own entry, a group's) may have dated the
+        # song already: its earliest year stands, a later one is superseded.
+        old = ctx.store.conn.execute(
+            "SELECT id, value FROM claim WHERE entity_id = %s AND field = 'year' AND source_id = %s AND status = 'active'",
+            (uid, SOURCE)).fetchall()
+        best = min([t["year"]] + [r["value"] for r in old if isinstance(r["value"], int)])
+        for r in old:
+            if r["value"] != best:
+                ctx.store.conn.execute("UPDATE claim SET status = 'superseded' WHERE id = %s", (r["id"],))
+        if best < t["year"]:
+            continue
         claim(uid, "year", t["year"])
         if uid in alone:
             if t["place"]:
