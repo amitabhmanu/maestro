@@ -531,7 +531,9 @@ const ATLAS = (() => {
         <div id="at-map" class="at-map"><p class="muted">Drawing the map…</p></div></div>
       <div class="at-regs"><span class="mono k">REGISTERS</span>
         ${regs.map(([slug, r]) => `<a class="at-reg" href="#films" data-reg="${esc(slug)}"><b>${esc(regName(slug))}</b><span class="mono big">${fmt(sum(r.films))} films</span><span>${fmt(sum(r.songs))} songs · ${fmt(r.watch || 0)} films to watch</span></a>`).join("")}
-        <div class="at-reg muted">Pakistani and Malayalam cinema: canons only for now, no register yet.</div></div>
+        <div class="at-reg muted">Pakistani and Malayalam cinema: canons only for now, no register yet.</div>
+        <span class="mono k">MAESTROS</span>
+        <a class="at-reg" href="#atlas/maestros" data-reg="maestros"><b>Maestros' canons</b><span class="mono big">${fmt(canons.length)} maestros</span><span>${fmt(S.index.reduce((n, m) => n + (m.units || 0), 0))} songs · a duet counts once for each maestro</span></a></div>
     </div></section>
     <div class="at-wrap at-body">
       <section class="at-grid4" aria-label="Ways in">
