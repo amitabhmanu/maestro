@@ -6,6 +6,7 @@ identity:
   name: "Kenny Rogers"
   slug: kenny-rogers
   ids: {wikidata: "Q217160", musicbrainz: "c3d14b41-a48d-488f-bfed-ce0597bb0b1f", discogs: "223131", viaf: "74038776", isni: "0000000073670305"}
+  misdated_releases: {"0b99db43-5e6e-4d55-b9e0-dce3bafda009": null}  # MusicBrainz has these at the wrong date: the right year, or null to ignore it
   variants: ["Kenny Rogers", "Kenneth Donald Rogers", "Kenneth Ray Rogers", "Kenny Ray Rogers"]
   namesakes: ["not checked yet"]
   active: [1957, 2020]

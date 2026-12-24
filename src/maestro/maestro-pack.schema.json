@@ -54,6 +54,7 @@
           },
           "additionalProperties": false
         },
+        "misdated_releases": {"type": "object", "additionalProperties": {"type": ["integer", "null"]}, "description": "MusicBrainz releases whose date is known to be wrong (a 2012 album dated 2010): release id to its right year, or null to take no year from it."},
         "variants": {"type": "array", "items": {"type": "string"}},
         "namesakes": {"type": "array", "items": {"type": "string"}},
         "not_names": {"type": "array", "items": {"type": "string"}, "description": "Other people's names that hold the maestro's name or a variant ('Rajesh Roshan' for Roshan, 'Sahir Bhopali' for Sahir Ludhianvi). Credit lines read by name (awards, charts, video descriptions) take them out before looking for the maestro."},

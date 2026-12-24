@@ -6,6 +6,7 @@ identity:
   name: "Santana"
   slug: santana
   ids: {wikidata: "Q873384", musicbrainz: "9a3bf45c-347d-4630-894d-7cf3e8e0b632", discogs: "30724", viaf: "121287840", isni: "0000000123311694"}
+  misdated_releases: {"a4de4733-2f04-457b-a38e-bd6321658fd8": null}  # MusicBrainz has these at the wrong date: the right year, or null to ignore it
   variants: ["Santana"]
   namesakes: ["not checked yet"]
   active: [1966, 2026]

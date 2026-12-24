@@ -6,6 +6,7 @@ identity:
   name: "Bryan Adams"
   slug: bryan-adams
   ids: {wikidata: "Q482907", musicbrainz: "4dbf5678-7a31-406a-abbe-232f8ac2cd63", discogs: "10933", viaf: "84954385", isni: "0000000122824965"}
+  misdated_releases: {"4ae48c16-ed3e-4555-86c6-59c7d7320362": null, "5ad36818-c1e2-4954-a0f7-343065501360": null}  # MusicBrainz has these at the wrong date: the right year, or null to ignore it
   variants: ["Bryan Adams", "Bryan Guy Adams"]
   namesakes: ["not checked yet"]
   active: [1976, 2026]
