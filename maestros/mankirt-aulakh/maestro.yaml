@@ -35,6 +35,7 @@ sources:
   - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
   - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
   - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+  - {id: lrclib, kind: structured, lineage: lrclib, reliability: 0.7, access: api, api_rps: 1, url: "https://lrclib.net/api/", unit_mode: enrich, extractor: lrclib, _why: {reason: "Lyrics for a word-frequency analysis by place (Amitabh, 26 Nov and 24 Dec 2026): the text stays private (legal.lyrics keeps `lyrics` claims out of the publishable layer) and only aggregate word counts may be published; each song also gets a publishable lyrics_meta (source, script, lines, words)."}}  # plan with python -m maestro.extractors.lrclib, then maestro-crawl
 verification:
   method: credit
 taxonomies:

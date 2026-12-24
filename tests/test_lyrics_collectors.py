@@ -20,7 +20,7 @@ SEED = "https://www.hindigeetmala.net/singer/mohammed_rafi.php"
 INVENTED = "Chanda ki naav chali saagar ke paar\nTaaron ki baat sune koi baar baar\n\nNadiya ke tat par jhoome pawan"
 
 
-def song_page(singer: str = "mohammed_rafi", lyrics: str | None = INVENTED) -> bytes:
+def song_page(singer: str = "mohammed_rafi", lyrics: str | None = INVENTED, composer: str = "roshan") -> bytes:
     """A song page shaped like the site's: navigation menu (which links every big singer), the song's own
     row, then the lyrics block."""
     nav = "".join(f'<a href="/singer/{s}.php">{s}</a>' for s in ("lata_mangeshkar", "mohammed_rafi", "mukesh"))
@@ -29,6 +29,7 @@ def song_page(singer: str = "mohammed_rafi", lyrics: str | None = INVENTED) -> b
            '<a href="/song/chanda_ki_naav.htm" itemprop="url"><span itemprop="name">Chanda Ki Naav</span></a></td>'
            '<td class="w150"><span itemprop="byArtist" itemscope itemtype="http://schema.org/MusicGroup">'
            f'<a itemprop="url" href="/singer/{singer}.php"><span itemprop="name">Someone</span></a></span></td>'
+           f'<td><span itemprop="composer"><a href="/music_director/{composer}.php">Composer</a></span></td>'
            '</tr></table></td></tr></table></div>')
     block = ""
     if lyrics is not None:
@@ -149,3 +150,17 @@ def test_lrclib_plan_and_extract(store_for):
     assert [c["value"] for c in _claims(s, u, "lyrics_meta")] == [
         {"source": "lrclib", "script": "devanagari", "lines": 2, "words": 8}]
     assert check_store(s)["ok"]
+
+
+def test_song_page_credits_a_composer(store_for):
+    """A composer's or lyricist's canon keeps a page whose song row credits them in that role."""
+    assert hl.song_credits(song_page(composer="naushad").decode()) == ["/singer/mohammed_rafi.php",
+                                                                       "/music_director/naushad.php"]
+    s = store_for("naushad")
+    mod = load_extractor(ROOT / "maestros" / "naushad", "hindigeetmala_lyrics")
+    u = song(s, "hindigeetmala", "101", "Chanda Ki Naav Chali", film(s, "hindigeetmala", "100", "Chanda", 1960))
+    url = "https://www.hindigeetmala.net/song/chanda_ki_naav.htm"
+    _run(s, mod, url, song_page(composer="roshan"), {"purpose": "enrich", "entity_id": u})
+    assert not _claims(s, u, "lyrics")
+    _run(s, mod, url, song_page(composer="naushad"), {"purpose": "enrich", "entity_id": u})
+    assert [c["visibility"] for c in _claims(s, u, "lyrics")] == ["private"]

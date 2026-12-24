@@ -4,14 +4,16 @@ Amitabh's decision (26 Nov 2026): lyrics are collected for a word-frequency anal
 and only aggregate word counts may be published. The site's disclaimer restricts lyrics to
 "educational and personal use"; its robots.txt allows everything.
 
-Seed: the maestro's song list, https://www.hindigeetmala.net/singer/<identity.ids.hindigeetmala>.php,
+Seed: the maestro's song list, https://www.hindigeetmala.net/<singer|music_director|lyricist>/<name>.php
+(`hindigeetmala.maestro_path`),
 with this extractor (`--purpose enrich`). List pages are read with `hindigeetmala.parse()`; the first
 page queues the rest. Each film song the canon already holds (placed by `hindigeetmala.place()`, or a
 unit the hindigeetmala extractor created itself, found by its `song:<key>` xref) queues its song page
 with the unit as the job's entity. Non-film and unplaced songs are skipped: the hindigeetmala extractor
 already records those as `listing_gap` claims.
 
-On a song page: if the page's own song row names the maestro as a singer, the lyrics block becomes one
+On a song page: if the page's own song row credits the maestro (as singer, music director or lyricist,
+under any of the pack's site names), the lyrics block becomes one
 `lyrics` claim on the job's unit (line breaks kept). `upsert_claim` makes it private under the pack's
 `legal.lyrics` (no publishable first-line copy is made for the `lyrics` field), and a publishable
 `lyrics_meta` claim records only the source, script and line and word counts. A page whose song row
@@ -82,17 +84,28 @@ def lyrics_text(page: str) -> str | None:
 
 SONG_ROW = re.compile(r'itemtype="https?://schema\.org/MusicRecording"|<tr itemprop="track"')
 BY_ARTIST = re.compile(r'itemprop="byArtist"[^>]*>\s*<a[^>]*href="(/singer/[^"]+)"')
+CREDIT = re.compile(r'href="(/(?:singer|music_director|lyricist)/[^"]+)"')
+
+
+def _song_row(page: str) -> str:
+    """The page's own song row, from its MusicRecording markup to the lyrics heading; the site's
+    navigation menu links singers too."""
+    start = SONG_ROW.search(page)
+    if not start:
+        return ""
+    end = min([i for i in (page.find("<h2", start.end()), page.find('itemprop="lyrics"', start.end())) if i >= 0]
+              or [len(page)])
+    return page[start.start():end]
 
 
 def song_singers(page: str) -> list[str]:
-    """Singer page paths credited (schema.org byArtist) in the page's own song row, which runs from its
-    MusicRecording markup to the lyrics heading; the site's navigation menu links singers too."""
-    start = SONG_ROW.search(page)
-    if not start:
-        return []
-    end = min([i for i in (page.find("<h2", start.end()), page.find('itemprop="lyrics"', start.end())) if i >= 0]
-              or [len(page)])
-    return BY_ARTIST.findall(page[start.start():end])
+    """Singer page paths credited (schema.org byArtist) in the page's own song row."""
+    return BY_ARTIST.findall(_song_row(page))
+
+
+def song_credits(page: str) -> list[str]:
+    """Every singer, music director and lyricist page path the page's own song row links."""
+    return CREDIT.findall(_song_row(page))
 
 
 # ---- list pages -------------------------------------------------------------------------------------------
@@ -115,7 +128,8 @@ def _list_page(ctx, data: dict) -> None:
     store = ctx.store
     if "page=" not in ctx.page.url:
         for p in range(2, data["pages"] + 1):
-            ctx.enqueue(urljoin(BASE, f"{hgm.maestro_path(store).lstrip('/')}?page={p}"), EXTRACTOR, "enrich")
+            # The page's own list: a pack with two site names (Yesudas, Pritam) seeds each one.
+            ctx.enqueue(f"{ctx.page.url.split('?')[0]}?page={p}", EXTRACTOR, "enrich")
     for s in data["songs"]:
         if s["film"] is None or hgm.NON_FILM.match(s["film"]["title"]):
             continue
@@ -127,7 +141,7 @@ def _list_page(ctx, data: dict) -> None:
 
 def extract(ctx) -> None:
     url = ctx.page.url
-    if "/singer/" in url:
+    if any(f"/{kind}/" in url for kind in ("singer", "music_director", "lyricist")):
         _list_page(ctx, hgm.parse(ctx.page.text))
         return
     if "/song/" not in url:
@@ -136,7 +150,7 @@ def extract(ctx) -> None:
     if unit is None:
         raise ValueError("a song page job needs the unit as its entity_id (queued from a list page)")
     page = ctx.page.text
-    if hgm.maestro_path(ctx.store) not in song_singers(page):
+    if not set(hgm.maestro_paths(ctx.store)) & set(song_credits(page)):
         return
     text = lyrics_text(page)
     if text:
