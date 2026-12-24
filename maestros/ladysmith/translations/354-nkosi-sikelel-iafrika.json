@@ -1,0 +1,84 @@
+{
+ "format": "maestro-translation/1",
+ "unit": 354,
+ "title": "N’kosi Sikeleli Afrika (God Bless Africa)",
+ "lang": "xh",
+ "dir": "ltr",
+ "title_en": "Lord, Bless Africa",
+ "year": 1990,
+ "credits": "Words and music: Enoch Sontonga (1897). Sung by Ladysmith Black Mambazo.",
+ "rights": {
+  "status": "public_domain",
+  "basis": "Enoch Sontonga died in 1905; the hymn was written in 1897 and first printed in 1927: public domain in South Africa (life + 50) and in the US (published before 1931). Only Sontonga's own stanza and chorus are used here, not the later stanzas by Mqhayi or Mphahlele. The translation is new work of this project."
+ },
+ "text_source": "Sontonga's stanza and chorus in isiXhosa, as in the en.wikipedia article and the first part of South Africa's anthem. Ladysmith Black Mambazo sing in isiZulu forms (Yizwa for Yiva, Yehla for Yihla). TO CHECK which verses the 1990 recording sings, by listening.",
+ "meter": {
+  "original": "A hymn in four-part harmony, one syllable a note; the lines have 8 to 13 syllables; no rhyme, the prayer carried by repetition (Nkosi sikelela, Yihla Moya).",
+  "singable": "Same syllable counts within one, so the English sits on the same notes; repetition kept in place of rhyme."
+ },
+ "brief": [
+  "Enoch Sontonga, a Methodist mission-school teacher and choirmaster near Johannesburg, wrote the hymn in 1897. It asks God to bless Africa, to raise her 'horn' (a biblical image of strength and dignity) and to send down the Holy Spirit on her children.",
+  "It became the closing anthem of the African National Congress in 1925, was banned under apartheid, and was sung at funerals, rallies and in prisons as a prayer for liberation. Tanzania, Zambia, Zimbabwe and Namibia used it as their anthem, and since 1997 its first lines open South Africa's national anthem.",
+  "Ladysmith Black Mambazo sing it in isicathamiya style: soft, close male harmony, bass voices rolling under a lead tenor. For them, as for millions of South Africans, it is a church hymn and a national prayer at once, sung with reverence rather than as a march."
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Nkosi_Sikelel%27_iAfrika",
+  "https://en.wikipedia.org/wiki/Enoch_Sontonga"
+ ],
+ "notes": [
+  "'Horn of glory' keeps the biblical image (uphondo, horn) instead of flattening it to 'fame'.",
+  "Lusapho means a family, the children of one house: 'her family' says the singers are Africa's children."
+ ],
+ "lines": [
+  {
+   "orig": "Nkosi, sikelel' iAfrika",
+   "gloss": "Lord, bless Africa",
+   "meaning": "Lord, bless Africa;",
+   "sing": "Lord, bless Africa, bless our land,",
+   "units": 9
+  },
+  {
+   "orig": "Maluphakanyisw' uphondo lwayo",
+   "gloss": "may-it-be-raised horn her",
+   "meaning": "may her horn be lifted high.",
+   "sing": "Lift her horn of glory to the sky;",
+   "units": 10
+  },
+  {
+   "orig": "Yiva imithandazo yethu",
+   "gloss": "hear prayers our",
+   "meaning": "Hear our prayers.",
+   "sing": "Hear the prayers we're offering to you;",
+   "units": 9
+  },
+  {
+   "orig": "Nkosi sikelela, thina lusapho lwayo",
+   "gloss": "Lord bless, we family her",
+   "meaning": "Lord, bless us, we who are her family.",
+   "sing": "Lord, bless us, Lord, bless us, we who are her family.",
+   "units": 13
+  },
+  {
+   "orig": "Yihla Moya, yihla Moya",
+   "gloss": "descend Spirit, descend Spirit",
+   "meaning": "Come down, Spirit, come down, Spirit,",
+   "sing": "Come down, Spirit, come down, Spirit,",
+   "units": 8
+  },
+  {
+   "orig": "Yihla Moya Oyingcwele",
+   "gloss": "descend Spirit who-is-holy",
+   "meaning": "come down, Holy Spirit.",
+   "sing": "Come down, O Holy Spirit,",
+   "units": 8
+  },
+  {
+   "orig": "Nkosi sikelela, thina lusapho lwayo",
+   "gloss": "Lord bless, we family her",
+   "meaning": "Lord, bless us, we who are her family.",
+   "sing": "Lord, bless us, Lord, bless us, we who are her family.",
+   "units": 13
+  }
+ ],
+ "translator": "Claude (draft), awaiting Amitabh's review"
+}

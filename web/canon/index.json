@@ -275,7 +275,8 @@
    ],
    "roles": [
     "singer"
-   ]
+   ],
+   "translations": "canon/translations/nusrat.json"
   },
   {
    "slug": "rahat",
@@ -356,7 +357,8 @@
    ],
    "roles": [
     "singer"
-   ]
+   ],
+   "translations": "canon/translations/talat.json"
   },
   {
    "slug": "jobim",
@@ -519,7 +521,8 @@
    ],
    "roles": [
     "singer"
-   ]
+   ],
+   "translations": "canon/translations/ladysmith.json"
   },
   {
    "slug": "khaled",
@@ -551,7 +554,8 @@
    ],
    "roles": [
     "singer"
-   ]
+   ],
+   "translations": "canon/translations/shajarian.json"
   },
   {
    "slug": "orhan-gencebay",
@@ -807,7 +811,8 @@
    ],
    "roles": [
     "singer"
-   ]
+   ],
+   "translations": "canon/translations/leslie-cheung.json"
   },
   {
    "slug": "rhoma-irama",
@@ -1047,7 +1052,8 @@
    ],
    "roles": [
     "composer"
-   ]
+   ],
+   "translations": "canon/translations/schubert.json"
   },
   {
    "slug": "beatles",
