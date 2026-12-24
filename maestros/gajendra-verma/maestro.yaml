@@ -1,0 +1,91 @@
+# Drafted 23 Dec 2026 for the last names in Amitabh's own song folder ("yes", 23 Dec 2026). Template: Atif Aslam. Status draft until Amitabh approves.
+version: 1
+status: draft
+identity:
+  name: "Gajendra Verma"
+  slug: gajendra-verma
+  ids: {wikidata: "Q17994542", musicbrainz: "4f2ea2cb-923d-487e-a517-a2a03089546b", hindigeetmala: "gajendra_verma"}
+  variants: ["गजेन्द्र वर्मा"]
+  not_names: []
+  namesakes: ["not checked yet"]
+  active: [2008, 2026]
+  _why:
+    reason: "Ids read from Wikidata Q17994542 on 23 Dec 2026. The start year is approximate until the songs are read."
+    confidence: 0.8
+    evidence: ["https://www.wikidata.org/wiki/Q17994542", "https://musicbrainz.org/artist/4f2ea2cb-923d-487e-a517-a2a03089546b", "https://www.hindigeetmala.net/singer/gajendra_verma.php"]
+roles:
+  primary: singer
+  in_scope: ["singer", "composer", "lyricist"]
+  out_of_scope: []
+  _why: {reason: "Songs sung or composed or written. In the canon because songs of theirs are in Amitabh's own song folder: Tera Ghata.", confidence: 0.75}
+canon_model:
+  unit: song
+  version_levels: [work, recording, release]
+  container: film
+  container_has_full_listing: true
+  match_titles_across_containers: true
+  year_from_releases: true
+  _why:
+    reason: "Same shape as Atif Aslam's canon: songs in films. After 1985 Hindi Geetmala lists each film's songs."
+    confidence: 0.8
+tiers:
+  A: {label: "Hindi film songs sung or composed or written, from released films", target_missing: 0.05}
+  B: {label: "Other songs sung or composed or written: albums, singles and films in other languages", target_missing: 0.1}
+  C: {label: "Unreleased or shelved films", target_missing: report_only}
+registers:
+  - name: Hindi Geetmala (artist pages)
+    tiers: [A, B]
+    access: crawlable
+    role: ground_truth
+    url: "https://www.hindigeetmala.net/singer/gajendra_verma.php"
+    _why:
+      reason: "HFGK stops at 1985; Hindi Geetmala lists the later songs film by film with credits."
+      confidence: 0.75
+  - name: Hindi film register (maestros/hindi-films), Wikipedia track listings after 1985
+    tiers: [A]
+    access: crawlable
+    role: independent_check
+    _why:
+      reason: "Independent check from the film register; not counted yet (23 Dec 2026). A floor: the register is thin after 1985."
+      confidence: 0.7
+sources:
+  - {id: hindigeetmala, kind: semi, lineage: hindigeetmala, reliability: 0.85, access: crawlable, url: "https://www.hindigeetmala.net", non_film_tier: B, non_film_album_pattern: '\((Album|Non[- ]Film)\)|^Coke Studio|^Mtv Unplugged', extractor: hindigeetmala, sweep: {url: "https://www.hindigeetmala.net/singer/gajendra_verma.php", extractor: hindigeetmala, purpose: spine}, _why: {reason: "The spine: every listed song with its film and credits."}}
+  - {id: musicbrainz, kind: structured, lineage: musicbrainz, reliability: 0.8, access: api, api_rps: 1, distinct_ids: false, default_tier: B, url: "https://musicbrainz.org/ws/2/", sweep: {url: "https://musicbrainz.org/ws/2/release?artist=4f2ea2cb-923d-487e-a517-a2a03089546b&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", purpose: spine}, _why: {reason: "Their records: 14 releases as release artist and 10 more as track artist, both read (23 Dec 2026)."}}
+  - {id: wikipedia_ragas, kind: semi, lineage: wiki, reliability: 0.6, access: crawlable, url: "https://en.wikipedia.org/wiki/List_of_film_songs_based_on_ragas", unit_mode: enrich, extractor: wikipedia_ragas, sweep: {url: "https://en.wikipedia.org/wiki/List_of_film_songs_based_on_ragas", extractor: wikipedia_ragas, purpose: enrich}}
+  - {id: wikipedia, kind: semi, lineage: wiki, reliability: 0.6, access: crawlable, url: https://en.wikipedia.org/wiki/Filmfare_Awards, _why: {reason: "Popularity evidence: Filmfare award pages and Binaca Geetmala, read with --purpose enrich."}}
+  - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+  - {id: atulsongaday, kind: semi, lineage: atul, reliability: 0.75, access: unavailable, url: https://atulsongaday.me}  # bot challenge: reuse the saved "List of songs yearwise" page
+  - {id: songsofyore, kind: prose, lineage: songsofyore, reliability: 0.75, access: unavailable, url: https://www.songsofyore.com}  # robots.txt shuts out AI crawlers: import posts the user saves
+lexicon:
+  people_aliases: [../hindi-films/lexicon/people.tsv]
+  not_people: ../hindi-films/lexicon/not_people.tsv
+  styles: ../hindi-films/lexicon/ragas.tsv
+  lyric_stopwords: ../hindi-films/lexicon/lyric_stopwords.tsv
+  lyric_concepts: ../hindi-films/lexicon/lyric_concepts.tsv
+  lyric_variants: ../hindi-films/lexicon/lyric_variants.tsv
+verification:
+  method: credit
+taxonomies:
+  style: raga
+media_links:
+  lyrics_sites: [hindigeetmala.net, atulsongaday.me]
+  sources: {}
+popularity_signals:
+  contemporary: [filmfare]
+  enduring: [reissues, wikipedia_articles, youtube, lastfm]
+  esteem: [songsofyore, expert_posts, atulsongaday]
+  lists: expert_lists.tsv
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  lyric_fields: [title, title_hi]
+  audio: derived_features_only
+budget:
+  crawl_requests_per_round: 900
+  per_domain_rps: 0.5
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "Tera Ghata."

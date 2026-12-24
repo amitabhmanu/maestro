@@ -65,6 +65,17 @@ def test_extract_queues_pages_and_writes_units(store_for):
     assert roles == {"singer"}
 
 
+def test_a_page_in_another_role_queues_its_own_later_pages(store_for):
+    """A singer's music_director page used to queue the singer page's later pages, so its own were never read."""
+    s = store_for("rafi")
+    _create_mode(s)
+    s.conn.execute("DELETE FROM job")
+    seed = SEED.replace("/singer/", "/music_director/")
+    _run(s, seed, "page1.html")
+    urls = [r["url"] for r in s.conn.execute("SELECT url FROM job ORDER BY id")]
+    assert len(urls) == 455 and urls[0] == seed + "?page=2" and urls[-1] == seed + "?page=456"
+
+
 def test_songs_match_hfgk_films(store_for):
     s = store_for("rafi")
     f = film(s, "hfgk_online", "100", "Chaudhvin Ka Chand", 1960)
