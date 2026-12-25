@@ -19,6 +19,7 @@ Analyses (songs of one film share themes and writers, so films, not songs, are t
   meaning   the company a word keeps in each era, and which words changed company more than chance
   voice     words and grammar of men's and women's solos, by period
   form      length, repetition and variety of words, by year
+  tracks    chosen words by period in women's and men's solos, and with the mix of voices held fixed
   cities    each film city against Bombay songs of the same lyricist and years
 """
 
@@ -58,6 +59,7 @@ chali chal mat bin bina kab kabhi agar magar ya kaisa kaisi diya diye di dekho d
 jana jaana jaane jane hoga hogi honge haa ho mil bas zara tumse mujhse humse hamse unse inse usse isse us use unhe inhe unka unki unke
 iska iski uska uski uske iske jiska jiski itna itni itne kitna kitni kitne o ho are arre are ahaa aha hmm la lala tan tana dha dhin
 ta na ni sa ga ma pa kahe kaha kah keh bole bol bolo sun suno suna baat din aaj kal rang""".split()
+SAME_PERSON = {"indeevar": "indivar"}
 KEEP = {"din", "aaj", "kal", "rang", "baat"}
 
 
@@ -151,7 +153,7 @@ class Corpus:
         self.years = np.array([s["y"] for s in self.songs])
         self.film = np.unique([s["f"] for s in self.songs], return_inverse=True)[1]
         self.place = np.array([s["p"] or "unknown" for s in self.songs])
-        self.lyr = np.array([s["l"][0] if len(s["l"]) == 1 else "" for s in self.songs])
+        self.lyr = np.array([SAME_PERSON.get(s["l"][0], s["l"][0]) if len(s["l"]) == 1 else "" for s in self.songs])
         self.comp = np.array([" & ".join(sorted(s["m"])) for s in self.songs])
         self.voice = np.array([self._voice(s["s"]) for s in self.songs])
         self.genre = np.array([s["g"] or "" for s in self.songs])
@@ -223,11 +225,13 @@ def turning(c: Corpus, rng, half: int = 4, draws: int = 200) -> list[dict[str, A
     out = []
     for y in range(c.years.min() + half, 2020):
         row: dict[str, Any] = {"year": y}
-        for name in ("all", "same_lyricists"):
+        for name in ("all", "same_lyricists", "women_solos", "men_solos"):
             m = (c.years >= y - half) & (c.years < y + half)
             if name == "same_lyricists":
                 both = set(c.lyr[m & (c.years < y)]) & set(c.lyr[m & (c.years >= y)]) - {""}
                 m &= np.isin(c.lyr, list(both))
+            elif name != "all":
+                m &= c.voice == name.split("_")[0].replace("women", "woman").replace("men", "man")
             ix = np.flatnonzero(m)
             side = c.years[ix] >= y
             if min(side.sum(), (~side).sum()) < 120:
@@ -294,8 +298,12 @@ def dating(c: Corpus, rng) -> dict[str, Any]:
     out["unseen_lyricists"] = {"songs": int(ok.sum()), "error_years": r3(np.abs(gp - y)[ok].mean()),
                                "correlation": r3(np.corrcoef(gp[ok], y[ok])[0, 1])}
     # ahead or behind: a held-out writer's predicted year against songs of the same years
-    base = np.array([pred[np.abs(y - v) <= 1].mean() if (np.abs(y - v) <= 1).sum() > 20 else np.nan for v in np.arange(1940, 1996)])
-    lead = gp - base[(y - 1940).astype(int)]
+    lead = np.full(len(y), np.nan)
+    for n in names:
+        for v in np.unique(y[lyr == n]):
+            peers = ok & (lyr != n) & (np.abs(y - v) <= 1)
+            if peers.sum() >= 20:
+                lead[(lyr == n) & (y == v)] = gp[(lyr == n) & (y == v)] - gp[peers].mean()
     rows = []
     for n in names:
         t = (lyr == n) & ~np.isnan(lead)
@@ -381,8 +389,9 @@ def turnover(c: Corpus, rng) -> list[dict[str, Any]]:
         A, B = rate(ma), rate(mb)
         ba, bb = ma & np.isin(c.lyr, both), mb & np.isin(c.lyr, both)
         SA, SB = ba.sum(), bb.sum()
-        within = sum((na[l] / SA + nb[l] / SB) / 2 * (rate(mb & (c.lyr == l)) - rate(ma & (c.lyr == l))) for l in both)
-        stay = (ba.sum() / ma.sum() + bb.sum() / mb.sum()) / 2
+        inner = sum((na[l] / SA + nb[l] / SB) / 2 * (rate(mb & (c.lyr == l)) - rate(ma & (c.lyr == l))) for l in both)
+        stay = (SA / ma.sum() + SB / mb.sum()) / 2
+        within = stay * inner      # what the stayers' own change adds to the change of all songs
         inside = rate(bb) - rate(ba)
         d = B - A
         se = np.sqrt(A * (1 - A) / ma.sum() + B * (1 - B) / mb.sum()) + 1e-9
@@ -390,6 +399,7 @@ def turnover(c: Corpus, rng) -> list[dict[str, Any]]:
         out.append({"from": a, "to": b, "songs": [int(ma.sum()), int(mb.sum())], "stayers": len(both),
                     "stayers_share": r3(stay),
                     "within_share_of_change": r3(np.sum(np.sign(d[o]) * within[o]) / np.sum(np.abs(d[o]))),
+                    "stayers_change_against_all": r3(np.sum(np.sign(d[o]) * inner[o]) / np.sum(np.abs(d[o]))),
                     "words": [{"word": c.lab(words[j]), "before": r3(A[j]), "after": r3(B[j]), "z": round(float(d[j] / se[j]), 1),
                                "same_writers_changed": r3(within[j]), "same_writers_total": r3(inside[j])} for j in o]})
     return out
@@ -610,13 +620,22 @@ def cities(c: Corpus, rng, draws: int = 300) -> dict[str, Any]:
     X = c.matrix(words).tocsr()
     out = {}
     for city in CITIES:
-        for how in ("same lyricist", "same years"):
-            ci = np.flatnonzero((c.place == city) & (c.years <= 1985) & ((c.lyr != "") | (how == "same years")))
+        for how in ("same lyricist", "same years", "same lyricist and voice, no religious films", "placebo"):
+            strict = how.startswith("same lyricist and")
+            secular = ~np.isin(c.genre, ["film-mythological", "film-devotional"])
+            here = c.place == city
+            if how == "placebo":     # Bombay films drawn at random stand in for the city's
+                pool = np.unique(c.film[(c.place == "bombay") & (c.years >= 1955) & (c.years <= 1985)])
+                size = len(np.unique(c.film[here]))
+                here = np.isin(c.film, rng.choice(pool, min(size, len(pool) // 3), replace=False))
+            ci = np.flatnonzero(here & (secular | (not strict)) & (c.years <= 1985) & ((c.lyr != "") | (how == "same years")))
             w = np.zeros(len(c.songs))
             used = []
             for i in ci:
-                m = (c.place == "bombay") & (np.abs(c.years - c.years[i]) <= 3)
-                if how == "same lyricist":
+                m = (c.place == "bombay") & ~here & (np.abs(c.years - c.years[i]) <= 3)
+                if strict:
+                    m &= secular & (c.voice == c.voice[i])
+                if how != "same years":
                     m &= c.lyr == c.lyr[i]
                 n = m.sum()
                 if n >= 5:
@@ -646,11 +665,41 @@ def cities(c: Corpus, rng, draws: int = 300) -> dict[str, Any]:
             o = [j for j in np.argsort(-z) if ok[j]]
             row = lambda j: [c.lab(words[j]), round(float(z[j]), 1), r3(a[j]), r3(b[j])]
             out[f"{city}, {how}"] = {"songs": N, "films": int(fa.max() + 1), "more": [row(j) for j in o[:40]],
-                                     "less": [row(j) for j in o[::-1][:40]], "tested": len(o)}
+                                     "less": [row(j) for j in o[::-1][:40]], "tested": len(o),
+                                     "beyond_3": int(sum(abs(z[j]) > 3 for j in o))}
     return out
 
 
-ANALYSES = {f.__name__: f for f in (counts, turning, dating, drivers, turnover, themes, meaning, voice, form, cities)}
+TRACK = """dil duniya jawani barbad yaad kismat mohabbat ulfat ishq husn khuda bhagwan prabhu julf mehfil wafa jaam sanam piya sajan saiya jiya
+balam gori jadu diwana badan baho ang jism sanso hotho pyas chand chandani taro chanda raat yaar yari dost dosti bhai ladki gadi paisa kam
+sathi jivan zindagi maa watan desh insan dharti pyar prem preet maut gam dard khushi aansu naina najar ghar love shahar waqt pal rab"""
+
+
+def tracks(c: Corpus, rng) -> dict[str, Any]:
+    """Share of songs using each tracked word, by period, for women's solos, men's solos and all songs, and with every
+    period given the same mix of voices."""
+    words = [k for k in dict.fromkeys(lw.key(w) for w in TRACK.split()) if k in set(c.vocab)]
+    X = c.matrix(words).tocsr()
+    voices = ("woman", "man", "both")
+    mix = np.array([(c.voice == v).sum() for v in voices], float)
+    mix /= mix.sum()
+    out: dict[str, Any] = {"songs": {}, "words": defaultdict(dict)}
+    for p in PERIODS:
+        m = (c.years >= p[0]) & (c.years <= p[1])
+        n = [int((m & (c.voice == v)).sum()) for v in voices]
+        if min(n) < 80:
+            continue
+        lab = label_period(p)
+        out["songs"][lab] = dict(zip(voices, n)) | {"all": int(m.sum())}
+        by = [np.asarray(X[m & (c.voice == v)].mean(0)).ravel() for v in voices]
+        al = np.asarray(X[m].mean(0)).ravel()
+        for j, k in enumerate(words):
+            out["words"][c.lab(k)][lab] = {"all": r3(al[j]), "same_mix": r3(sum(w * b[j] for w, b in zip(mix, by))),
+                                           "woman": r3(by[0][j]), "man": r3(by[1][j])}
+    return out
+
+
+ANALYSES = {f.__name__: f for f in (counts, turning, dating, drivers, turnover, themes, meaning, voice, form, cities, tracks)}
 
 
 def analyse(args) -> None:
