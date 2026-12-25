@@ -209,6 +209,14 @@ def songs_from_snapshot(snap: dict[str, Any], tiers: tuple[str, ...] = ("A",)) -
     return out
 
 
+# Lines a lyrics site adds that are not the song ("Lyrics typed by: <name>" on Hindi Geetmala pages).
+SITE_LINE = re.compile(r"^[ \t]*lyrics[ \t]+(?:typed|submitted|contributed|transcribed|added)[ \t]+by\b.*$", re.I | re.M)
+
+
+def clean_lyrics(text: str) -> str:
+    return SITE_LINE.sub("", text)
+
+
 def lyrics_by_unit(store) -> dict[int, str]:
     """The canon's lyrics (private claims), one text per unit (merged records count once; the longest wins)."""
     from maestro.resolve import Groups
@@ -219,6 +227,7 @@ def lyrics_by_unit(store) -> dict[int, str]:
             """SELECT entity_id, value #>> '{}' AS text FROM claim
                WHERE field = 'lyrics' AND status = 'active' AND jsonb_typeof(value) = 'string'""").fetchall():
         root = groups.find(r["entity_id"])
+        r = {**r, "text": clean_lyrics(r["text"] or "")}
         if r["text"] and len(r["text"]) > len(best.get(root, "")):
             best[root] = r["text"]
     return best
