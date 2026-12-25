@@ -19,5 +19,6 @@ while ($true) {
   $reset = $now.Date.AddHours(8).AddMinutes(10)
   if ($reset -le $now) { $reset = $reset.AddDays(1) }
   "$(Get-Date -f s) waiting for the quota reset at $($reset.ToLocalTime().ToString('s'))" | Add-Content $log
-  Start-Sleep -Seconds ([int]($reset - $now).TotalSeconds)
+  # Short naps against the wall clock: one long sleep stops counting while the PC sleeps.
+  while ((Get-Date).ToUniversalTime() -lt $reset) { Start-Sleep -Seconds 300 }
 }
