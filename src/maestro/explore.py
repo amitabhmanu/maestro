@@ -337,6 +337,14 @@ def snapshot(store: Store, include_private: bool = False, draft: bool | str = Fa
         gem = gemness.scores(summary)
         if gem:
             unit["gemness"] = gem
+    # A catalogue too large to browse may show only its popular units (pack canon_model.min_popularity).
+    floor, limited = pack.data["canon_model"].get("min_popularity"), None
+    if floor:
+        kept = [x for x in out_units if ((x.get("pop") or {}).get("score") or 0) >= floor]
+        limited = {"min_popularity": floor, "of": len(out_units)}
+        out_units = kept
+        containers = {x["container"] for x in kept if x["container"] is not None}
+        people = {q for x in kept for ids in [*x["credits"].values(), x.get("on_screen", [])] for q in ids}
     popularity = {k: pop[k] for k in ("signals", "facets_present", "gems", "low_rule", "listed_without_data",
                                        "unmatched_mentions")}
 
@@ -434,6 +442,8 @@ def snapshot(store: Store, include_private: bool = False, draft: bool | str = Fa
         "popularity": popularity,
         "gemness": gemness.describe(),
     }
+    if limited:
+        snap["limited"] = limited
     if draft:  # published before review is done: the picker and overview say so
         snap["draft"] = {"note": draft if isinstance(draft, str) else "",
                          "open_reviews": sum((report or {}).get("open_reviews", {}).values())}

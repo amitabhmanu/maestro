@@ -2182,6 +2182,7 @@ function renderOverview() {
   main.innerHTML = `<section class="band">
       <div class="stagehead">${discHtml(M.name, c)}<div style="min-width:0"><div class="eyebrow">The canon of</div><h1>${esc(M.name)}</h1><div class="who">${esc(who)}</div></div></div>
       ${d.draft ? `<div class="mnote"><div><b>Draft canon.</b> ${d.draft.note ? esc(d.draft.note) + " " : ""}${d.draft.open_reviews ? `${d.draft.open_reviews.toLocaleString()} possible duplicates and close calls are still waiting for review, so some songs may appear twice and counts will change.` : "Counts may still change."}</div></div>` : ""}
+      ${d.limited ? `<div class="mnote"><div><b>Best-known ${esc(U)}s only.</b> This canon shows the ${units.length.toLocaleString()} ${esc(U)}s with a popularity of ${d.limited.min_popularity} or more, out of ${d.limited.of.toLocaleString()} in the full catalogue.</div></div>` : ""}
       <div class="bstats"><div><b>${units.length.toLocaleString()}</b><span>${esc(U)}s</span></div>
         ${conts ? `<div><b>${conts.toLocaleString()}</b><span>${esc(d.contWord)}s</span></div>` : ""}
         <div><b>${people.toLocaleString()}</b><span>collaborators</span></div>
