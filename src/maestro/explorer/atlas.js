@@ -70,6 +70,7 @@ const ATLAS = (() => {
     if (p[1] === "maestro" && p[2]) return [`maestro:${p[2]}`];
     if (p[1] === "maestros") return ["all"];
     if (p[1] === "film") return [];  // the film page has the film itself
+    if (p[1] === "gems" || p[1] === "song") return [];  // the gems page plays its own music
     const up = (table, id) => { const out = []; let k = id; while (k && table[k] && !out.includes(k)) { out.push(k); k = table[k].parent; } return out; };
     if (p[1] === "place" && p[2]) return up(L().places, p[2]).filter(k => !["world", "region"].includes(L().places[k].kind)).map(k => "place:" + k);
     if (p[1] === "genre" && p[2]) return up(L().genres, p[2]).filter(k => L().genres[k].parent).map(k => "genre:" + k);
@@ -236,7 +237,7 @@ const ATLAS = (() => {
     const tab = (id, label, href) => `<a href="${href}" ${active === id ? 'aria-current="page"' : ""}>${label}</a>`;
     return `<header class="at-top"><div class="at-bar">
       <a class="at-brand" href="#atlas"><span class="disc" style="--h:38" aria-hidden="true"></span><span>MAESTRO ATLAS</span></a>
-      <nav class="at-tabs" aria-label="Ways in">${tab("places", "Places", "#atlas/places")}${tab("genres", "Genres", "#atlas/genres")}${tab("waves", "Waves", "#atlas/waves")}${tab("more", "More", "#atlas/more")}${tab("maestros", "Maestros", "#atlas/maestros")}</nav>
+      <nav class="at-tabs" aria-label="Ways in">${tab("places", "Places", "#atlas/places")}${tab("genres", "Genres", "#atlas/genres")}${tab("waves", "Waves", "#atlas/waves")}${tab("gems", "Gems", "#atlas/gems")}${tab("more", "More", "#atlas/more")}${tab("maestros", "Maestros", "#atlas/maestros")}</nav>
       <div class="at-search"><label class="sr" for="at-q">Search the atlas</label>
         <input id="at-q" type="search" autocomplete="off" placeholder="A place, genre, wave or maestro" aria-controls="at-qres">
         <div id="at-qres" class="at-qres" role="listbox" hidden></div></div>
@@ -270,6 +271,13 @@ const ATLAS = (() => {
     else if (p[0] === "decade" && knownDecades().includes(p[1])) { body = decadePage(p[1]); active = "more"; }
     else if (p[0] === "maestros") { body = maestrosPage(); active = "maestros"; }
     else if (p[0] === "maestro" && Object.hasOwn(A.d.canons, p[1] || "")) { body = maestroPage(p[1]); active = "maestros"; }
+    else if (p[0] === "gems") {
+      active = "gems";
+      if (!main.querySelector(".gm-page")) main.innerHTML = header(active) + `<div class="at-wrap at-body"><p class="muted">Loading the gems…</p></div>` + footer();
+      return gemsPage().then(html => { if (route() !== h) return; main.innerHTML = header(active) + html + footer(); wire(main); wireGems(main); if (A.last !== h) { A.last = h; scrollTo(0, 0); } })
+        .catch(() => { if (route() === h) main.innerHTML = header(active) + `<div class="at-wrap at-body"><p class="muted">The gems could not be loaded.</p></div>` + footer(); });
+    }
+    else if (p[0] === "song" && Object.hasOwn(A.d.canons, p[1] || "") && /^\d+$/.test(p[2] || "")) { openSong(p[1], +p[2]); return; }
     else if (p[0] === "lens" && LENSES[p[1]]) {
       active = "more";
       if (!main.querySelector(".at-lens") || A.last !== h) main.innerHTML = header(active) + `<div class="at-wrap at-body at-lens"><p class="muted">Loading…</p></div>` + footer();
@@ -303,6 +311,13 @@ const ATLAS = (() => {
   function leave() {
     document.querySelector("header.top").hidden = false;
     document.getElementById("main").classList.remove("at-main");
+  }
+  // a song in its canon: the maestro's Songs view with the song open
+  function openSong(slug, id) {
+    if (!S.index.some(m => m.slug === slug)) { location.hash = "#home"; return; }
+    S.view = "browse";
+    location.replace("#browse");
+    Promise.resolve(selectMaestro(slug)).then(() => { if (S.slug === slug && S.d && S.d.byId && S.d.byId.has(id)) openUnit(id); });
   }
   function openMaestro(slug, view) {
     if (!S.index.some(m => m.slug === slug)) { location.hash = "#home"; return; }
@@ -801,6 +816,7 @@ const ATLAS = (() => {
       ${section("Decades", `<div class="at-decades">${list.map(d => `<a class="at-card" href="#atlas/decade/${d}"><b>${d}</b><span class="mono muted">${fmt(tot(d))} films</span></a>`).join("")}</div>`, "d-h")}
       ${section("Lenses", `<div class="at-grid3">
         <a class="at-card at-way" href="#films"><span class="k mono">FILMS</span><b>Film registers</b><span>Every Hindi and American film with its songs.</span></a>
+        <a class="at-card at-way" href="#atlas/gems"><span class="k mono">GEMS</span><b>The gem current</b><span>Every song tagged as a gem, flowing on the waves it was made in. Play it.</span></a>
         <a class="at-card at-way" href="#atlas/maestros"><span class="k mono">MAESTROS</span><b>All maestros</b><span>The crate of every canon, with ragas, words and gems inside.</span></a>
         <a class="at-card at-way" href="#atlas/lens/borrowed-tunes"><span class="k mono">LENS · HINDI FILM</span><b>Borrowed tunes</b><span>Songs reported as taken from an earlier tune, from where and when.</span></a>
         <a class="at-card at-way" href="#atlas/lens/ragas"><span class="k mono">LENS · HINDI FILM</span><b>Ragas by decade</b><span>Which ragas each decade's film songs were set in.</span></a>
@@ -1951,6 +1967,316 @@ const ATLAS = (() => {
     studios: [filmsLensPage("banners", "LENS · FILMS", "Studios and banners", "The banners and studios that made the most films, decade by decade. Spellings of one banner are joined.",
       b => [b.name, b.films], "Banner"), wireLensReg],
     languages: [languagesPage] };
+
+  // ---------------------------------------------------------------- gems page (#atlas/gems)
+  // Every song tagged as a gem (lenses/gems.json), flowing on the waves it was made in. Each wave is a ribbon of
+  // silk across the century, swelling where its gems gather; the world's music waves flow fainter around them.
+  // Each gem rides its wave's ribbon at its year: rare gems (little known by every popularity measure) glow gold.
+  // "Play the current" walks the gems that have a free Internet Archive recording, in year order, a short
+  // stretch of each (streamed from archive.org; nothing is copied), and the ribbons move with the music.
+  const GM = { data: null, rare: false, canon: "", q: "", sel: null, playing: false, order: [], at: -1, audio: null, ctx: null, an: null,
+    cors: null, fails: 0, level: 0, timer: 0, raf: 0, cv: null, px: null, pxTo: null, hover: null, t0: 0 };
+  const GM_CLIP = 26;
+  async function gemsData() {
+    if (GM.data) return GM.data;
+    const raw = (await shard("canon/atlas/lenses/gems.json")).gems || [];
+    const W = L().waves, now = new Date().getFullYear();
+    const span = id => ((W[id].end || now) - W[id].start);
+    // one song tagged in several canons (its singer's, composer's and lyricist's) is one gem with all their names
+    const songs = new Map();
+    for (const g of raw) {
+      const k = [String(g.title || "").toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, ""), g.year || "", String(g.c || "").toLowerCase()].join("|");
+      const was = songs.get(k);
+      if (!was) { songs.set(k, { ...g, tags: [g] }); continue; }
+      was.tags.push(g);
+      if (!was.a && g.a) Object.assign(was, { a: g.a, ap: g.ap, e: g.e });
+      if (!was.e && g.e) was.e = g.e;
+      if (!was.v && g.v) was.v = g.v;
+      was.rare = was.rare || g.rare;
+      for (const f of ["p", "g", "w"]) was[f] = [...new Set([...(was[f] || []), ...(g[f] || [])])];
+    }
+    const gems = [...songs.values()].map((g, i) => {
+      const ws = (g.w || []).filter(w => W[w]);
+      // the gem's own wave: the narrowest it sits in (the sharpest picture of its time), a music wave on a tie
+      const pw = ws.sort((a, b) => span(a) - span(b) || (isMusic(b) ? 1 : 0) - (isMusic(a) ? 1 : 0))[0] || "~";
+      const h = hueOf(g.canon + ":" + g.unit);
+      return { ...g, i, pw, yr: Number.isInteger(g.year) && g.year > 1800 ? g.year : null, jx: .15 + (h % 70) / 100, jy: ((h * 7) % 100) / 50 - 1,
+        who: [...new Set(g.tags.map(t => t.reg ? (t.by || []).join(", ") : canonName(t.canon)).filter(Boolean))].join(", ") };
+    });
+    const dated = gems.filter(g => g.yr);
+    const y0 = Math.min(...dated.map(g => g.yr)) - 4, y1 = now + 1;
+    // ribbons: every wave that holds a gem, and the world's music waves of the same years
+    const own = {}; for (const g of dated) (own[g.pw] ??= []).push(g);
+    const rib = id => { const w = W[id] || {}; return { id, name: id === "~" ? "Not yet in a wave" : w.name, gems: own[id] || [],
+      s: id === "~" ? y0 : Math.max(y0, w.start), e: id === "~" ? y1 : Math.min(y1, (w.end || now) + 1), music: id !== "~" && isMusic(id), ind: id === "~" ? "" : w.industry }; };
+    const mine = Object.keys(own).filter(k => k !== "~").map(rib);
+    const world = Object.keys(W).filter(k => isMusic(k) && !own[k] && (W[k].end || now) >= y0 && W[k].start <= y1).map(rib);
+    const pack = list => { const lanes = []; for (const r of list.sort((a, b) => a.s - b.s)) {
+      let l = lanes.find(x => x.end + 3 <= r.s); if (!l) lanes.push(l = { end: 0, rs: [] }); l.rs.push(r); l.end = r.e; } return lanes.map(l => l.rs); };
+    const gl = pack(mine), wl = pack(world), top = wl.slice(0, Math.ceil(wl.length / 2)), bot = wl.slice(Math.ceil(wl.length / 2));
+    const lanes = [...top, ...gl, ...bot, ...(own["~"] ? [[rib("~")]] : [])];
+    const ribbons = [];
+    lanes.forEach((rs, li) => rs.forEach(r => {
+      r.lane = li; r.mine = r.gems.length > 0;
+      r.hue = r.id === "~" ? 250 : r.music ? (hueOf(r.id) * 0.5 + 10) % 360 : r.ind === "bollywood" ? 285 + hueOf(r.id) % 55 : 190 + hueOf(r.id) % 40;
+      r.ph = hueOf(r.id) / 57;
+      // thickness by year: a base, plus the gems gathered near it
+      r.th = []; for (let y = Math.floor(r.s); y <= Math.ceil(r.e); y++) r.th.push(r.gems.reduce((a, g) => a + Math.exp(-(((g.yr + g.jx) - y) ** 2) / 6), 0));
+      r.max = Math.max(1, ...r.th);
+      ribbons.push(r);
+    }));
+    // lane weights: the gems' own waves get room to swell; the world's waves flow as thinner silk around them
+    let acc = 0; const lw = lanes.map(rs => { const w0 = rs.some(r => r.mine) ? (rs[0].id === "~" ? 1.6 : 2.4) : .55; const o = { at: acc + w0 / 2, w: w0 }; acc += w0; return o; });
+    for (const r of ribbons) { r.at = lw[r.lane].at; r.w = lw[r.lane].w; }
+    return (GM.data = { gems, dated, ribbons, lanes: lanes.length, weight: acc, y0, y1, own, tags: raw.length });
+  }
+  const gemOn = g => (!GM.rare || g.rare) && (!GM.canon || g.tags.some(t => t.canon === GM.canon)) && (!GM.q || (g.title + " " + g.who + " " + (g.c || "")).toLowerCase().includes(GM.q));
+  const gemHref = g => g.reg ? (g.film && g.decade ? `#atlas/film/${g.reg}/${g.decade}/${g.film}` : "") : `#atlas/song/${g.canon}/${g.unit}`;
+  const gemYears = id => { const w = L().waves[id]; return w ? `${w.start}–${w.end || "now"}` : ""; };
+  async function gemsPage() {
+    const G = await gemsData();
+    const n = G.gems.length, rare = G.gems.filter(g => g.rare).length, canons = [...new Set(G.gems.flatMap(g => g.tags.map(t => t.canon)))];
+    const play = G.gems.filter(g => g.a).length, waves = Object.keys(G.own).filter(k => k !== "~").length;
+    const world = G.ribbons.filter(r => !r.mine).length;
+    const opts = canons.map(c => [c, A.d.canons[c] ? canonName(c) : regName(c) + " songs"]).sort((a, b) => a[1].localeCompare(b[1]));
+    const byWave = Object.entries(G.own).sort((a, b) => a[0] === "~" ? 1 : b[0] === "~" ? -1 : (L().waves[a[0]].start - L().waves[b[0]].start) || b[1].length - a[1].length);
+    const undated = G.gems.filter(g => !g.yr);
+    const row = g => `<li><button type="button" class="gm-row${g.rare ? " rare" : ""}" data-gm="${g.i}"><span class="gm-j" aria-hidden="true">◆</span><span class="t">${esc(g.title)}</span><span class="m">${esc(g.who)}${g.c ? " · " + esc(g.c) : ""}</span><span class="y mono">${g.yr || "—"}</span></button></li>`;
+    return `<div class="gm-page"><section class="gm-hero" aria-labelledby="gm-h"><div class="gm-stage">
+        <canvas class="gm-cv" role="img" aria-label="${esc(`${fmt(n)} gems riding ${waves} waves across the years ${G.y0 + 4} to now; ${fmt(rare)} rare gems glow gold. The list below holds the same songs.`)}"></canvas>
+        <div class="gm-over"><nav class="at-crumbs mono" aria-label="Breadcrumb"><a href="#atlas/more">More</a><span aria-hidden="true">/</span><span aria-current="page">Gems</span></nav>
+          <span class="k mono">GEMS · THE CURRENT</span><h1 id="gm-h">Gems</h1>
+          <p class="lede">${fmt(n)} songs tagged as gems, each riding the wave it was made in, while ${world} more of the world's music waves flow around them. Gold ones are rare gems: good songs that never became popular.</p>
+          <div class="gm-ctl"><button type="button" class="at-btn gm-play" data-gm-play aria-pressed="false" ${play ? "" : "disabled"}>▶ Play the current</button>
+            <button type="button" class="gm-chip" data-gm-next hidden>Next ▸</button>
+            <button type="button" class="gm-chip" data-gm-rare aria-pressed="false">◆ Rare gems only</button>
+            <label class="sr" for="gm-canon">Whose gems</label><select id="gm-canon" class="gm-chip"><option value="">Every maestro</option>${opts.map(([c, nm]) => `<option value="${esc(c)}">${esc(nm)}</option>`).join("")}</select>
+            <label class="sr" for="gm-q">Find a gem</label><input id="gm-q" class="gm-chip" type="search" placeholder="Find a gem" autocomplete="off"></div>
+          <p class="gm-note small" data-gm-note>${fmt(play)} gems have a free recording on the Internet Archive; the current plays a short stretch of each, oldest first.</p>
+        </div>
+        <div class="gm-tip" hidden></div>
+        <aside class="gm-card" aria-live="polite" hidden></aside>
+        <div class="gm-axis mono" aria-hidden="true"></div>
+      </div></section>
+      <div class="at-wrap at-body">
+        <p class="lede">${fmt(G.tags)} gem tags from ${plural(canons.length, "canon")} and register name ${fmt(n)} songs (a song tagged in its singer's and composer's canons is one gem); ${fmt(rare)} of them are rare gems. Each sits on the narrowest wave it belongs to, below in the order the waves began.</p>
+        ${byWave.map(([id, gs]) => `<section class="at-sec gm-sec"><h2>${id === "~" ? "Not yet in a wave" : `<a href="#atlas/wave/${esc(id)}">${esc(L().waves[id].name)}</a>`} <span class="mono muted small">${id === "~" ? "" : gemYears(id) + " · "}${plural(gs.length, "gem")}</span></h2>
+          <ul class="gm-list">${gs.slice().sort((a, b) => a.yr - b.yr).map(row).join("")}</ul></section>`).join("")}
+        ${undated.length ? section("Gems with no year", `<ul class="gm-list">${undated.map(row).join("")}</ul>`, "gm-nd") : ""}
+      </div></div>`;
+  }
+  function gemCard(g) {
+    const waves = (g.w || []).filter(w => L().waves[w]);
+    const href = gemHref(g);
+    return `<button type="button" class="gm-x" data-gm-close aria-label="Close">✕</button>
+      <span class="k mono">${g.rare ? "RARE GEM" : "GEM"}${g.yr ? " · " + g.yr : ""}</span>
+      <b class="gm-ct">${esc(g.title)}</b>
+      <span>${g.tags.map(t => t.reg ? esc((t.by || []).join(", ")) : `<a href="#atlas/maestro/${esc(t.canon)}">${esc(canonName(t.canon))}</a>`).filter(Boolean).join(", ")}${g.c ? ` · ${esc(g.c)}` : ""}</span>
+      ${waves.length ? `<span class="gm-ws">${waves.map(w => `<a href="#atlas/wave/${esc(w)}">${esc(L().waves[w].name)}</a>`).join("")}</span>` : ""}
+      <span class="gm-acts">${g.a ? `<button type="button" class="at-btn" data-gm-listen="${g.i}">${GM.playing && GM.order[GM.at] === g ? "♪ Playing" : "▶ Listen"}</button>` : ""}
+        ${g.e && !g.a ? `<button type="button" class="at-btn" data-dock='${esc(JSON.stringify({ e: g.e, t: g.title, h: href || "#atlas/gems" }))}'>▶ Watch</button>` : ""}
+        ${href ? `<a class="at-btn ghost" href="${esc(href)}">${g.reg ? "The film" : "The song"}</a>` : ""}
+        ${g.v ? `<a class="at-btn ghost" href="${esc(g.v)}" target="_blank" rel="noopener noreferrer">YouTube</a>` : ""}
+        ${g.ap ? `<a class="at-btn ghost" href="${esc(g.ap)}" target="_blank" rel="noopener noreferrer">archive.org</a>` : ""}</span>`;
+  }
+  function gemSelect(g, scroll) {
+    GM.sel = g;
+    const card = document.querySelector(".gm-card"); if (!card) return;
+    if (!g) { card.hidden = true; card.innerHTML = ""; return; }
+    card.innerHTML = gemCard(g); card.hidden = false;
+    if (g.yr && !GM.playing) GM.pxTo = g.yr + g.jx;
+    if (scroll) document.querySelector(".gm-hero")?.scrollIntoView({ behavior: motionOK() ? "smooth" : "auto", block: "start" });
+  }
+  function gemStop() {
+    GM.playing = false; clearTimeout(GM.timer); GM.timer = 0;
+    const a = GM.audio; if (a && !a.paused) { const t0 = performance.now(), v0 = a.volume; const f = () => { const k = Math.min(1, (performance.now() - t0) / 600); a.volume = v0 * (1 - k); if (k < 1) requestAnimationFrame(f); else a.pause(); }; f(); }
+    document.documentElement.classList.remove("at-playing");
+    const b = document.querySelector("[data-gm-play]"); if (b) { b.textContent = "▶ Play the current"; b.setAttribute("aria-pressed", "false"); }
+    const nx = document.querySelector("[data-gm-next]"); if (nx) nx.hidden = true;
+  }
+  // the audio element: with archive.org's CORS headers the music drives the ribbons (an analyser); without them
+  // the recording still plays and the ribbons follow a soft pulse instead
+  function gemAudio(cors) {
+    if (GM.audio && GM.audio.dataset.cors === String(cors)) return GM.audio;
+    if (GM.audio) GM.audio.pause();
+    const a = new Audio(); a.preload = "auto"; a.dataset.cors = String(cors);
+    if (cors) {
+      a.crossOrigin = "anonymous";
+      try { GM.ctx ??= new (window.AudioContext || window.webkitAudioContext)(); const src = GM.ctx.createMediaElementSource(a); GM.an = GM.ctx.createAnalyser(); GM.an.fftSize = 1024; src.connect(GM.an); GM.an.connect(GM.ctx.destination); }
+      catch { GM.an = null; }
+    } else GM.an = null;
+    return (GM.audio = a);
+  }
+  function gemPlay(i) {
+    const g = GM.order[i]; if (!g) return gemStop();
+    GM.at = i; GM.playing = true; clearTimeout(GM.timer);
+    if (typeof soundStop === "function") soundStop();
+    if (D.cur) { D.cur = null; drawDock(); }
+    const b = document.querySelector("[data-gm-play]"); if (b) { b.textContent = "■ Stop"; b.setAttribute("aria-pressed", "true"); }
+    const nx = document.querySelector("[data-gm-next]"); if (nx) nx.hidden = false;
+    GM.pxTo = g.yr ? g.yr + g.jx : GM.pxTo;
+    gemSelect(g);
+    const note = document.querySelector("[data-gm-note]");
+    const start = cors => {
+      const a = gemAudio(cors);
+      a.onerror = () => {
+        if (cors && GM.cors !== true) { GM.cors = false; return start(false); }
+        if (!GM.playing || GM.order[GM.at] !== g) return;
+        // a recording archive.org cannot serve just now: try the next, but stop after a few in a row
+        if (++GM.fails >= 4) { gemStop(); if (note) note.textContent = "The recordings could not be reached on archive.org just now."; return; }
+        GM.timer = setTimeout(() => gemPlay(GM.at + 1), 400);
+      };
+      a.onloadedmetadata = () => { if (isFinite(a.duration) && a.duration > 60) a.currentTime = Math.min(35, a.duration * .2); };
+      a.onplaying = () => { if (cors) GM.cors = true; GM.fails = 0; document.documentElement.classList.add("at-playing"); };
+      a.onended = () => { if (GM.playing && GM.order[GM.at] === g) gemPlay(GM.at + 1); };
+      a.volume = 0; a.src = g.a;
+      if (GM.ctx && GM.ctx.state === "suspended") GM.ctx.resume().catch(() => {});
+      a.play().then(() => {
+        const t0 = performance.now(); const up = () => { const k = Math.min(1, (performance.now() - t0) / 900); a.volume = .75 * k; if (k < 1) requestAnimationFrame(up); }; up();
+        GM.timer = setTimeout(() => { if (GM.playing && GM.order[GM.at] === g) gemPlay(GM.at + 1); }, GM_CLIP * 1000);
+      }).catch(err => {
+        if (err && err.name === "NotAllowedError") { gemStop(); if (note) note.textContent = "Your browser held the music back: press Play the current again."; }
+      });
+    };
+    start(GM.cors !== false);
+    if (note) note.innerHTML = `Now: <b>${esc(g.title)}</b> · ${esc(g.who)}${g.yr ? " (" + g.yr + ")" : ""}. ${GM.at + 1} of ${GM.order.length}, from the Internet Archive.`;
+  }
+  function gemOrder() { return (GM.data ? GM.data.gems : []).filter(g => g.a && gemOn(g)).sort((a, b) => (a.yr || 9999) - (b.yr || 9999)); }
+  function wireGems(main) {
+    const G = GM.data; if (!G) return;
+    const cv = main.querySelector(".gm-cv"), stage = main.querySelector(".gm-stage"), tip = main.querySelector(".gm-tip"), axis = main.querySelector(".gm-axis");
+    GM.cv = cv; GM.hover = null; GM.t0 = performance.now();
+    const ctx = cv.getContext("2d");
+    let W = 0, H = 0, dpr = 1, padT = 0, padB = 34, pos = new Float32Array(G.gems.length * 2).fill(-1);
+    const sprite = (r, c0, c1) => { const s = document.createElement("canvas"), k = Math.ceil(r * 4 * dpr); s.width = s.height = k; const x = s.getContext("2d"), m = k / 2;
+      const gl = x.createRadialGradient(m, m, 0, m, m, m); gl.addColorStop(0, c0); gl.addColorStop(.25, c1); gl.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = gl; x.fillRect(0, 0, k, k);
+      x.translate(m, m); x.rotate(Math.PI / 4); const d = r * dpr * .62; x.fillStyle = "#fff"; x.globalAlpha = .95; x.fillRect(-d / 2, -d / 2, d, d); return s; };
+    let SP = {};
+    function size() {
+      dpr = Math.min(2, devicePixelRatio || 1); W = stage.clientWidth; H = stage.clientHeight;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + "px"; cv.style.height = H + "px";
+      padT = Math.min(H * .42, main.querySelector(".gm-over").offsetHeight + 8);
+      if (W < 700) padT = Math.min(padT, H * .55);
+      SP = { rare: sprite(9, "rgba(255,240,200,1)", "rgba(242,178,60,.55)"), gem: sprite(6, "rgba(235,230,255,.95)", "rgba(169,156,255,.35)"),
+        sel: sprite(13, "rgba(255,255,255,1)", "rgba(255,210,120,.7)") };
+      const ticks = []; for (let y = Math.ceil(G.y0 / 10) * 10; y < G.y1; y += 10) ticks.push(y);
+      axis.innerHTML = ticks.map(y => `<span style="left:${X(y).toFixed(1)}px">${y}s</span>`).join("");
+    }
+    const X = y => 14 + (y - G.y0) / (G.y1 - G.y0) * (W - 28);
+    const YR = x => G.y0 + (x - 14) / (W - 28) * (G.y1 - G.y0);
+    const U = () => (H - padT - padB - 10) / G.weight;
+    const laneY = r => padT + 6 + r.at * U();
+    const thAt = (r, y) => { const k = y - Math.floor(r.s); const i = Math.max(0, Math.min(r.th.length - 1, Math.floor(k))), j = Math.min(r.th.length - 1, i + 1), f = Math.max(0, Math.min(1, k - i)); return r.th[i] * (1 - f) + r.th[j] * f; };
+    const taper = (r, y) => Math.min(1, Math.max(0, (y - r.s) / 2.5), Math.max(0, (r.e - y) / 2.5));
+    function geom(r, y, t, lvl, phx) {
+      const u = U(), near = phx == null ? 0 : Math.exp(-(((X(y) - phx) / 160) ** 2));
+      const amp = u * (r.mine ? .42 : .5) * (1 + 1.4 * lvl * near);
+      const yc = laneY(r) + amp * (.62 * Math.sin(y * .23 + t * .55 + r.ph) + .38 * Math.sin(y * .071 - t * .31 + r.ph * 2.1));
+      const th = taper(r, y) * (r.mine ? u * (.22 + 1.9 * Math.sqrt(thAt(r, y) / r.max)) : u * .42) * (1 + .7 * lvl * near);
+      return [yc, th];
+    }
+    function frame(now) {
+      if (!cv.isConnected) { cancelAnimationFrame(GM.raf); GM.raf = 0; gemStop(); return; }
+      if (GM.playing && D.cur) gemStop();  // a film or video in the dock wins
+      const moving = motionOK(), t = moving ? (now - GM.t0) / 1000 : 0;
+      // the music's level: the analyser's loudness, else a soft pulse while a recording plays
+      let lvl = 0;
+      if (GM.playing && GM.an) { const buf = new Uint8Array(GM.an.fftSize); GM.an.getByteTimeDomainData(buf); let s = 0; for (const v of buf) s += ((v - 128) / 128) ** 2; lvl = Math.min(1, Math.sqrt(s / buf.length) * 3.2); }
+      else if (GM.playing && GM.audio && !GM.audio.paused) lvl = .45 + .3 * Math.sin(t * 5.3) * Math.sin(t * 1.7);
+      GM.level += (lvl - GM.level) * .15;
+      if (GM.pxTo != null) { GM.px = GM.px == null || !moving ? GM.pxTo : GM.px + (GM.pxTo - GM.px) * .06; }
+      const phx = GM.px != null ? X(GM.px) : null;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+      ctx.globalCompositeOperation = "lighter";
+      const step = W < 700 ? 6 : 4, hov = GM.hover && GM.hover.r;
+      for (const r of G.ribbons) {
+        const xs = [], top = [], bot = [], mid = [];
+        for (let x = X(r.s); x <= X(r.e) + .1; x += step) { const y = YR(x), [yc, th] = geom(r, y, t, GM.level, phx); xs.push(x); mid.push(yc); top.push(yc - th / 2); bot.push(yc + th / 2); }
+        if (xs.length < 2) continue;
+        const lit = r === hov || (GM.sel && GM.sel.pw === r.id);
+        const a = r.mine ? (lit ? .42 : .24) : (lit ? .32 : .13), l = r.mine ? 62 : 58;
+        const gr = ctx.createLinearGradient(xs[0], 0, xs[xs.length - 1], 0);
+        gr.addColorStop(0, `hsla(${r.hue},70%,${l}%,0)`); gr.addColorStop(.08, `hsla(${r.hue},75%,${l}%,${a})`);
+        gr.addColorStop(.5, `hsla(${(r.hue + 25) % 360},80%,${l + 6}%,${a})`); gr.addColorStop(.92, `hsla(${(r.hue + 45) % 360},75%,${l}%,${a})`); gr.addColorStop(1, `hsla(${(r.hue + 45) % 360},70%,${l}%,0)`);
+        ctx.beginPath(); ctx.moveTo(xs[0], top[0]); for (let i = 1; i < xs.length; i++) ctx.lineTo(xs[i], top[i]);
+        for (let i = xs.length - 1; i >= 0; i--) ctx.lineTo(xs[i], bot[i]); ctx.closePath(); ctx.fillStyle = gr; ctx.fill();
+        // silk threads inside the ribbon
+        ctx.strokeStyle = gr; ctx.lineWidth = r.mine ? 1 : .7;
+        for (const k of r.mine ? [-.36, -.12, .12, .36] : [-.25, .25]) {
+          ctx.beginPath(); for (let i = 0; i < xs.length; i++) { const yy = mid[i] + k * (bot[i] - top[i]) * (1 + .25 * Math.sin(xs[i] * .02 + t * .9 + k * 5)); i ? ctx.lineTo(xs[i], yy) : ctx.moveTo(xs[i], yy); } ctx.stroke();
+        }
+      }
+      // the playhead
+      if (phx != null) { const g = ctx.createLinearGradient(phx - 40, 0, phx + 40, 0); g.addColorStop(0, "rgba(255,214,140,0)"); g.addColorStop(.5, `rgba(255,214,140,${.12 + .25 * GM.level})`); g.addColorStop(1, "rgba(255,214,140,0)");
+        ctx.fillStyle = g; ctx.fillRect(phx - 40, padT - 10, 80, H - padT - padB + 10); }
+      // the gems
+      ctx.globalCompositeOperation = "source-over";
+      const lanesOf = {}; for (const r of G.ribbons) lanesOf[r.id] = r;
+      for (const g of G.dated) {
+        const r = lanesOf[g.pw]; if (!r) continue;
+        const y = g.yr + g.jx, [yc, th] = geom(r, y, t, GM.level, phx), x = X(y), gy = yc + g.jy * th * .4;
+        pos[g.i * 2] = x; pos[g.i * 2 + 1] = gy;
+        const on = gemOn(g), near = phx == null ? 0 : Math.exp(-(((x - phx) / 26) ** 2));
+        const sp = g === GM.sel ? SP.sel : g.rare ? SP.rare : SP.gem;
+        const tw = moving ? .78 + .22 * Math.sin(t * 2.2 + g.i) : 1;
+        ctx.globalAlpha = on ? tw : .1;
+        const s = sp.width / dpr * (1 + .7 * near * (.5 + GM.level));
+        ctx.drawImage(sp, x - s / 2, gy - s / 2, s, s);
+      }
+      ctx.globalAlpha = 1;
+      if (moving || GM.playing || GM.pxTo !== GM.px) GM.raf = requestAnimationFrame(frame); else GM.raf = 0;
+    }
+    const kick = () => { if (!GM.raf) GM.raf = requestAnimationFrame(frame); };
+    size(); cancelAnimationFrame(GM.raf); GM.raf = 0; kick();
+    const ro = new ResizeObserver(() => { if (!cv.isConnected) return ro.disconnect(); size(); kick(); }); ro.observe(stage);
+    const hit = ev => {
+      const b = cv.getBoundingClientRect(), mx = ev.clientX - b.left, my = ev.clientY - b.top;
+      let best = null, bd = 14 * 14;
+      for (const g of G.dated) { if (!gemOn(g)) continue; const dx = pos[g.i * 2] - mx, dy = pos[g.i * 2 + 1] - my, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = g; } }
+      let rb = null;
+      if (!best && my > padT - 10 && my < H - padB) { const y = YR(mx); for (const r of G.ribbons) { if (y < r.s || y > r.e) continue; const [yc, th] = geom(r, y, motionOK() ? (performance.now() - GM.t0) / 1000 : 0, GM.level, GM.px != null ? X(GM.px) : null); if (Math.abs(my - yc) < Math.max(7, th / 2 + 3)) { rb = r; break; } } }
+      return { g: best, r: rb, mx, my };
+    };
+    cv.addEventListener("pointermove", ev => {
+      const h = hit(ev); GM.hover = h; kick();
+      cv.style.cursor = h.g || h.r ? "pointer" : "";
+      if (h.g || h.r) {
+        tip.hidden = false;
+        tip.innerHTML = h.g ? `<b>${esc(h.g.title)}</b><span>${esc(h.g.who)}${h.g.yr ? " · " + h.g.yr : ""}${h.g.rare ? " · rare gem" : ""}</span>`
+          : `<b>${esc(h.r.name)}</b><span>${h.r.id === "~" ? "" : gemYears(h.r.id) + " · "}${h.r.mine ? plural(h.r.gems.length, "gem") : "a music wave of the world"}</span>`;
+        tip.style.left = Math.min(W - 240, h.mx + 14) + "px"; tip.style.top = Math.max(8, h.my - 44) + "px";
+      } else tip.hidden = true;
+    });
+    cv.addEventListener("pointerleave", () => { tip.hidden = true; GM.hover = null; kick(); });
+    cv.addEventListener("click", ev => { const h = hit(ev); if (h.g) gemSelect(h.g); else if (h.r && h.r.id !== "~") location.hash = "#atlas/wave/" + h.r.id; });
+    main.querySelector("[data-gm-play]").onclick = () => {
+      if (GM.playing) return gemStop();
+      GM.order = gemOrder();
+      if (!GM.order.length) { const n = main.querySelector("[data-gm-note]"); if (n) n.textContent = "None of the gems chosen has a free recording yet."; return; }
+      // start from the chosen gem when it has a recording, else from the oldest
+      const k = GM.sel ? GM.order.indexOf(GM.sel) : -1;
+      GM.fails = 0; gemPlay(Math.max(0, k)); kick();
+    };
+    main.querySelector("[data-gm-next]").onclick = () => { if (GM.playing) gemPlay(GM.at + 1); };
+    const rb = main.querySelector("[data-gm-rare]"); rb.setAttribute("aria-pressed", GM.rare);
+    rb.onclick = () => { GM.rare = !GM.rare; rb.setAttribute("aria-pressed", GM.rare); filt(); };
+    const sel = main.querySelector("#gm-canon"); sel.value = GM.canon; sel.onchange = () => { GM.canon = sel.value; filt(); };
+    const q = main.querySelector("#gm-q"); q.value = GM.q; q.oninput = () => { GM.q = q.value.trim().toLowerCase(); filt(); };
+    function filt() {
+      main.querySelectorAll("[data-gm]").forEach(b => { b.parentNode.hidden = !gemOn(G.gems[+b.dataset.gm]); });
+      main.querySelectorAll(".gm-sec, .at-sec").forEach(s => { const l = s.querySelector(".gm-list"); if (l) s.hidden = ![...l.children].some(li => !li.hidden); });
+      if (GM.playing) { const cur = GM.order[GM.at]; GM.order = gemOrder(); GM.at = Math.max(0, GM.order.indexOf(cur)); }
+      kick();
+    }
+    filt();
+    main.querySelector(".gm-page").addEventListener("click", ev => {
+      const b = ev.target.closest("[data-gm]"); if (b) { gemSelect(G.gems[+b.dataset.gm], true); kick(); return; }
+      if (ev.target.closest("[data-gm-close]")) { gemSelect(null); kick(); return; }
+      const l = ev.target.closest("[data-gm-listen]");
+      if (l) { const g = G.gems[+l.dataset.gmListen]; if (GM.playing && GM.order[GM.at] === g) return; GM.order = gemOrder(); if (!GM.order.includes(g)) GM.order.unshift(g); gemPlay(GM.order.indexOf(g)); kick(); }
+    });
+    if (GM.sel) gemSelect(GM.sel);
+  }
 
   // ---------------------------------------------------------------- docked player and queue
   // Free films (Commons and archive.org embeds only) play in a dock that stays while you move around the atlas.

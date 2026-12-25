@@ -433,12 +433,40 @@ def build_canon(at: A.Atlas, snap: dict[str, Any], regs: dict[str, A.RegisterInd
 
 # ---- lenses ----------------------------------------------------------------------
 
-def gem_lens(tags: list[dict[str, Any]], snaps: dict[str, dict[str, Any]], shards: dict[str, dict[str, Any]]
-             ) -> dict[str, Any]:
-    """The gem tags visitors see, each with its song's tags and whether it is a rare gem (low popularity)."""
+def _gem_media(u: dict[str, Any]) -> dict[str, str]:
+    """A gem's ways to hear it: a free Internet Archive recording (`a` streamable file, `ap` its page, `e` its
+    embed), else a YouTube video that may be embedded (`e`), and the watch link (`v`). Links only."""
+    out: dict[str, str] = {}
+    for m in u.get("media") or []:
+        if m.get("site") == "Internet Archive" and m.get("embed") and "a" not in out:
+            mt = re.match(r"^https://archive\.org/embed/(.+)$", m["embed"])
+            if mt and "/" in mt.group(1):
+                out.update({"a": "https://archive.org/download/" + mt.group(1), "ap": m.get("url") or "", "e": m["embed"]})
+        elif m.get("kind") == "watch" and m.get("site") == "YouTube":
+            out.setdefault("v", m.get("url") or "")
+            if m.get("embed") and "e" not in out:
+                out["e"] = m["embed"]
+    return {k: v for k, v in out.items() if v}
+
+
+def gem_lens(tags: list[dict[str, Any]], snaps: dict[str, dict[str, Any]], shards: dict[str, dict[str, Any]],
+             reg_films: dict[str, dict[int, dict[str, Any]]] | None = None) -> dict[str, Any]:
+    """The gem tags visitors see, each with its song's tags, whether it is a rare gem (low popularity), its
+    container and how to hear it. A register song's tag (`maestro` = the register slug) takes its film's tags
+    from `reg_films` ({register: {film id: film shard row}}) and carries `reg`, `film` and `decade` for its film page."""
     out = []
     for t in tags:
         slug, uid = t.get("maestro"), str(t.get("unit"))
+        if reg_films and slug in reg_films:
+            f = reg_films[slug].get(t.get("film")) if isinstance(t.get("film"), int) else None
+            y = t.get("year") if isinstance(t.get("year"), int) else (f or {}).get("y")
+            g = {"canon": slug, "unit": t.get("unit"), "title": t.get("title"), "year": y, "rare": False,
+                 "p": (f or {}).get("p") or [], "g": (f or {}).get("g") or [], "w": (f or {}).get("w") or [],
+                 "reg": slug, "c": t.get("container") or (f or {}).get("t") or "", "by": t.get("singers") or []}
+            if f:
+                g.update({"film": f["id"], "decade": _dec(f.get("y") if isinstance(f.get("y"), int) else None)})
+            out.append(g)
+            continue
         snap = snaps.get(slug)
         if not snap:
             continue
@@ -446,9 +474,17 @@ def gem_lens(tags: list[dict[str, Any]], snaps: dict[str, dict[str, Any]], shard
         if not u:
             continue
         p, g, w = (shards[slug]["units"].get(uid) or [[], [], []])
-        out.append({"canon": slug, "unit": u["id"], "title": u.get("title"), "year": u.get("year"),
-                    "rare": bool((u.get("pop") or {}).get("low")), "p": p, "g": g, "w": w})
-    return {"format": "maestro-atlas-gems/1", "gems": out}
+        c = (snap.get("containers") or {}).get(str(u.get("container"))) or {}
+        pop = u.get("pop") or {}
+        row = {"canon": slug, "unit": u["id"], "title": u.get("title"), "year": u.get("year"),
+               "rare": bool(pop.get("low")), "p": p, "g": g, "w": w}
+        if c.get("title"):
+            row["c"] = c["title"]
+        if isinstance(pop.get("reach"), (int, float)):
+            row["reach"] = round(pop["reach"])
+        row.update(_gem_media(u))
+        out.append(row)
+    return {"format": "maestro-atlas-gems/2", "gems": out}
 
 
 def _song_key(title: str) -> str:
@@ -873,7 +909,8 @@ def observations(at: A.Atlas, regs: dict[str, dict[str, Any]], canons: dict[str,
     gems = lenses.get("gems", {}).get("gems") or []
     by_canon: dict[str, list[dict[str, Any]]] = {}
     for g in gems:
-        by_canon.setdefault(g["canon"], []).append(g)
+        if not g.get("reg"):  # a register song's tag has no canon to speak of
+            by_canon.setdefault(g["canon"], []).append(g)
     for slug, gs in by_canon.items():
         if len(gs) >= MIN_COUNT:
             rare = sum(g["rare"] for g in gs)
@@ -1002,7 +1039,8 @@ def build(web: Path, atlas_dir: Path = A.DEFAULT_DIR, catalogue: Path | None = N
     lenses: dict[str, Any] = {}
     gem_file = web / "canon" / "gem-tags.json"
     tags = json.loads(gem_file.read_text(encoding="utf-8")).get("tags", []) if gem_file.exists() else []
-    lenses["gems"] = gem_lens(tags, snaps, canon_shards)
+    reg_films = {slug: {f["id"]: f for films in sh.values() for f in films} for slug, sh in reg_shards.items()}
+    lenses["gems"] = gem_lens(tags, snaps, canon_shards, reg_films)
     words = {}
     for slug in snaps:
         wp = web / "canon" / "words" / f"{slug}.json"
