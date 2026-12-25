@@ -805,6 +805,7 @@ const ATLAS = (() => {
         <a class="at-card at-way" href="#atlas/lens/borrowed-tunes"><span class="k mono">LENS · HINDI FILM</span><b>Borrowed tunes</b><span>Songs reported as taken from an earlier tune, from where and when.</span></a>
         <a class="at-card at-way" href="#atlas/lens/ragas"><span class="k mono">LENS · HINDI FILM</span><b>Ragas by decade</b><span>Which ragas each decade's film songs were set in.</span></a>
         <a class="at-card at-way" href="#atlas/lens/people"><span class="k mono">LENS · PEOPLE</span><b>Degrees of Lata</b><span>Who worked with whom: chains between any two people, most partners, bridges.</span></a>
+        <a class="at-card at-way" href="world.html"><span class="k mono">LENS · PEOPLE</span><b>The world as a network</b><span>Over 100,000 musicians in one connected web: find anyone, and the chain between any two.</span></a>
         <a class="at-card at-way" href="#atlas/lens/teams"><span class="k mono">LENS · FILMS</span><b>Teams</b><span>Composers and lyricists who worked together most, film by film.</span></a>
         <a class="at-card at-way" href="#atlas/lens/studios"><span class="k mono">LENS · FILMS</span><b>Studios and banners</b><span>The banners that made the most films, by decade.</span></a>
         <a class="at-card at-way" href="#atlas/lens/languages"><span class="k mono">LENS · SONGS</span><b>Languages</b><span>The languages each canon sang in.</span></a></div>`, "l-h")}</div>`;

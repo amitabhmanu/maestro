@@ -456,7 +456,7 @@ def write_page(out: Path) -> list[Path]:
     """The page itself and the catalogue of maestros its picker offers (explorer/catalogue.json)."""
     out.mkdir(parents=True, exist_ok=True)
     written = []
-    for name in ("index.html", "catalogue.json", "atlas.js", "atlas.css", "geo/world-india-view.topo.json"):
+    for name in ("index.html", "catalogue.json", "atlas.js", "atlas.css", "world.html", "geo/world-india-view.topo.json"):
         (out / name).parent.mkdir(parents=True, exist_ok=True)
         (out / name).write_text(resources.files("maestro").joinpath(f"explorer/{name}").read_text("utf-8"), "utf-8")
         written.append(out / name)

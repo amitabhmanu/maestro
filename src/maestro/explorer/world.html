@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The world of music as a network</title>
+<meta name="claude:search" content="An interactive network map of musicians across the world, drawn as a night sky of communities on a dark indigo page. Search any musician to see who they worked with, colour the map by steps from them, and find the shortest chain between two people. Rankings show who is closest to everyone and who bridges the regions.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* One night palette in both themes: the map is a sky. Same type and stage colours as the atlas. */
+:root { color-scheme: dark; --bg: #14111f; --stage: #1b1730; --panel: #241f3f; --line: #3d3663; --ink: #f3f0ff; --ink-2: #b9b2d6; --brass: #e2b75a;
+  --display: "Big Shoulders Display", "Arial Narrow", sans-serif; --body: Figtree, system-ui, sans-serif; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--body); overflow-x: clip; }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1.05; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(34px, 5vw, 52px); } h2 { font-size: 30px; } h3 { font: 700 16px/1.3 var(--body); }
+p { margin: 0; max-width: 70ch; } a { color: var(--brass); } button, input { font: inherit; color: inherit; }
+button { cursor: pointer; } :focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+header .wrap { padding-block: 22px 16px; display: grid; gap: 10px; }
+header p, .soft { color: var(--ink-2); } .small { font-size: 14px; }
+.back { font-size: 14px; }
+.figs { display: flex; flex-wrap: wrap; gap: 6px 28px; margin: 0; }
+.figs div { display: flex; align-items: baseline; gap: 8px; } .figs dd { margin: 0; font: 800 26px/1 var(--display); color: var(--brass); order: -1; } .figs dt { color: var(--ink-2); font-size: 14px; }
+.stage { background: var(--stage); border-block: 1px solid var(--line); }
+.stage .in { max-width: 1600px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) 360px; }
+.mapbox { position: relative; height: min(78vh, 860px); min-height: 460px; overflow: hidden; }
+.mapbox canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.mapbox canvas.drag { cursor: grabbing; } .mapbox canvas.hit { cursor: pointer; }
+#tip { position: absolute; pointer-events: none; background: #0c0a16ee; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 14px; max-width: 260px; z-index: 3; }
+#tip small { display: block; color: var(--ink-2); }
+.zoom { position: absolute; right: 12px; top: 12px; display: grid; gap: 6px; } .zoom button { width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--line); background: #1b1730dd; font-size: 20px; }
+#wait { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 10px; background: var(--stage); z-index: 4; padding: 16px; } #wait progress { width: 260px; accent-color: var(--brass); }
+.keys { display: flex; flex-wrap: wrap; gap: 4px 6px; padding: 10px 12px; border-top: 1px solid var(--line); grid-column: 1; }
+.keys button, .keys span { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 10px; border: 1px solid transparent; border-radius: 8px; background: none; font-size: 14px; }
+.keys button[aria-pressed=true] { border-color: var(--ink-2); background: var(--panel); } .keys i { width: 11px; height: 11px; border-radius: 50%; flex: none; }
+aside { border-left: 1px solid var(--line); padding: 16px; overflow-y: auto; max-height: calc(min(78vh, 860px) + 57px); min-height: 100%; grid-row: 1 / span 2; grid-column: 2; display: grid; gap: 14px; align-content: start; }
+.field { position: relative; } .field label { display: block; font-size: 14px; color: var(--ink-2); margin-bottom: 4px; }
+input[type=search] { width: 100%; min-height: 44px; font-size: 16px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); }
+.sug { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 8; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; max-height: 330px; overflow: auto; box-shadow: 0 14px 30px #0008; }
+.sug button { display: block; width: 100%; min-height: 44px; padding: 6px 12px; text-align: left; border: 0; background: none; } .sug button:hover, .sug button.at { background: var(--line); } .sug small { color: var(--ink-2); }
+.btn { min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--brass); background: none; color: var(--brass); font-weight: 600; } .btn.on { background: var(--brass); color: #1b1730; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+#who h2 { font-size: 32px; } .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; } .facts dt { font-size: 13px; color: var(--ink-2); line-height: 1.25; } .facts dd { margin: 0; font: 800 26px/1 var(--display); } .facts div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 3px; }
+.nb { list-style: none; margin: 4px 0 12px; padding: 0; } .nb li { padding: 6px 0; border-top: 1px solid var(--line); font-size: 15px; } .nb small { display: block; color: var(--ink-2); overflow-wrap: anywhere; }
+.lk { border: 0; background: none; padding: 0; color: var(--ink); font-weight: 600; text-align: left; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; } .lk:hover { text-decoration-color: var(--brass); }
+section { padding: 44px 0 0; } section > .wrap { display: grid; gap: 14px; } section:last-of-type { padding-bottom: 56px; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 24px 40px; }
+.pick { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end; }
+.chain { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 0; } .chain li { display: flex; align-items: center; } .chain b { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; }
+.chain .via { width: 190px; padding: 0 10px; text-align: center; font-size: 13px; line-height: 1.3; color: var(--ink-2); border-top: 2px solid var(--brass); margin-block: 14px; padding-top: 6px; overflow-wrap: anywhere; }
+.bars { display: grid; gap: 2px; } .bars div { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 54px; gap: 10px; align-items: center; min-height: 32px; } .bars .b { height: 12px; } .bars .b i { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--brass); } .bars .v { text-align: right; font-variant-numeric: tabular-nums; } .bars small { color: var(--ink-2); }
+.hist { display: flex; align-items: flex-end; gap: 2px; height: 190px; } .hist div { flex: 1; display: grid; align-content: end; height: 100%; text-align: center; font-size: 13px; color: var(--ink-2); } .hist i { display: block; background: var(--brass); border-radius: 4px 4px 0 0; min-height: 1px; } .hist b { font-weight: 500; }
+.scroll { overflow-x: auto; } table { border-collapse: separate; border-spacing: 2px; font-size: 14px; } th { font-weight: 600; text-align: left; padding: 6px 8px; line-height: 1.2; vertical-align: bottom; } td { padding: 8px; text-align: center; border-radius: 4px; font-variant-numeric: tabular-nums; }
+#canons { width: 100%; border-spacing: 0; } #canons td, #canons th { text-align: right; border-radius: 0; border-top: 1px solid var(--line); } #canons td:first-child, #canons th:first-child { text-align: left; } #canons th button { border: 0; background: none; font-weight: 600; padding: 6px 0; min-height: 40px; text-align: inherit; } #canons th[aria-sort] button { color: var(--brass); }
+@media (max-width: 900px) { .stage .in { grid-template-columns: minmax(0, 1fr); } aside { grid-column: 1; grid-row: auto; border-left: 0; border-top: 1px solid var(--line); max-height: none; } .mapbox { height: 62vh; min-height: 380px; } .pick { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .chain { display: block; } .chain li { display: block; } .chain .via { width: auto; text-align: left; border-top: 0; border-left: 2px solid var(--brass); margin: 0 0 0 18px; padding: 8px 10px; } td, th { padding: 6px 5px; } table { font-size: 13px; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="back" id="back" href="./#atlas" hidden>Back to the atlas</a>
+  <h1>The world of music as a network</h1>
+  <p id="lead">Every dot is a musician or a group. Two are linked when a song or record credits both, when one was a member of the other, when one taught the other, or when they are family.</p>
+  <dl class="figs" id="figs"></dl>
+</div></header>
+
+<div class="stage"><div class="in">
+  <div class="mapbox"><canvas id="map" tabindex="0" role="img" aria-label="Map of the network. Search for a person beside it, or use the lists below."></canvas>
+    <div id="tip" hidden></div>
+    <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zall" aria-label="Show the whole map">⤢</button></div>
+    <div id="wait"><span id="waitt">Loading the network</span><progress id="bar" max="100" value="0"></progress></div></div>
+  <div class="keys" id="keys" aria-label="Colours"></div>
+  <aside>
+    <div class="field"><label for="find">Find a musician</label><input type="search" id="find" placeholder="Umm Kulthum, Beatles, Rafi" autocomplete="off"><div class="sug" hidden></div></div>
+    <div id="who" aria-live="polite"></div>
+  </aside>
+</div></div>
+
+<section><div class="wrap"><h2>The chain between any two musicians</h2>
+  <p class="soft">The shortest way from one to the other, with what joins each pair. Where several chains are equally short, it takes the best-known people.</p>
+  <div class="pick"><div class="field"><label for="from">From</label><input type="search" id="from" autocomplete="off"><div class="sug" hidden></div></div>
+    <div class="field"><label for="to">To</label><input type="search" id="to" autocomplete="off"><div class="sug" hidden></div></div><button class="btn" id="swap">Swap</button></div>
+  <div class="row" id="tries"></div>
+  <label class="small"><input type="checkbox" id="loose"> Also follow influence, and performers of a standard or of a dead author's work</label>
+  <p id="chaint" aria-live="polite"></p><ol class="chain" id="chain"></ol></div></section>
+
+<section><div class="wrap"><h2>Who sits at the centre</h2>
+  <div class="two"><div><h3>Fewest steps to everyone</h3><p class="small soft">The average number of links to a randomly chosen musician.</p><div class="bars" id="close"></div></div>
+    <div><h3>The bridges</h3><p class="small soft">The share of all shortest chains that run through this one person.</p><div class="bars" id="bridge"></div></div></div>
+  <div class="row" id="regs" role="group" aria-label="Region"></div>
+  <p class="soft" id="checkt"></p></div></section>
+
+<section><div class="wrap two"><div><h2>How far apart two musicians are</h2><p class="small soft" id="histt"></p><div class="hist" id="hist"></div></div>
+  <div><h2>The great teachers</h2><p class="small soft">Pupils who are themselves on record as musicians. Teaching links hold the classical world together.</p><div class="bars" id="teach"></div></div></div></section>
+
+<section><div class="wrap"><h2>How far apart the regions are</h2><p class="soft">Average steps from a musician in the row to one in the column. The more gold, the closer.</p><div class="scroll"><table id="steps"></table></div></div></section>
+
+<section><div class="wrap"><h2>Our maestros in the network</h2><p class="soft" id="canont"></p><div class="scroll"><table id="canons"></table></div></div></section>
+
+<section><div class="wrap"><h2>How to read this</h2><div class="two small" id="notes"></div></div></section>
+
+<script>
+{
+const $ = id => document.getElementById(id), fmt = n => n.toLocaleString("en"), esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const BASE = document.documentElement.dataset.base || "canon/world/";
+const REG = [["europe", "Europe", "#338ced"], ["north-america", "US and Canada", "#e76624"], ["latin-america", "Latin America", "#00a888"], ["south-asia", "South Asia", "#d28e05"], ["mena", "Middle East, N Africa", "#9887ef"], ["africa", "Africa", "#eb6263"], ["east-asia", "East Asia", "#e24d8b"], ["southeast-asia", "SE Asia, Pacific", "#0aac23"], ["oceania", "SE Asia, Pacific", "#0aac23"]];
+const RNAME = { ...Object.fromEntries(REG.map(r => [r[0], r[1]])), "southeast-asia": "Southeast Asia", oceania: "Oceania" };
+const GREY = "#77718f", STEP = ["#ffffff", "#ffe9b0", "#f5c95c", "#e08d3c", "#c2573f", "#933a5c", "#66346c", "#483066", "#352a55"];
+const K = { w: 1, b: 2, t: 4, f: 8, p: 16, i: 32 }, FWD = 64, CONTACT = 15;
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let D, F, P, N, X, Y, off, nb, eid, kind, cnt, E = null, col, keyOf, lower, loose = false;
+let sel = -1, dist = null, par = null, stepMode = false, only = -1, hover = -1, chain = [], ends = [-1, -1], region = "";
+
+// ---------------------------------------------------------------- the graph
+function bfs(src, mask) {  // steps from src; among equal parents the best known one leads the chain
+  const d = new Int16Array(N).fill(-1), p = new Int32Array(N).fill(-1); let q = [src]; d[src] = 0;
+  while (q.length) { const next = []; q.sort((a, b) => fame[b] - fame[a]);
+    for (const v of q) for (let e = off[v]; e < off[v + 1]; e++) { if (!(kind[eid[e]] & mask)) continue; const w = nb[e]; if (d[w] < 0) { d[w] = d[v] + 1; p[w] = v; next.push(w); } }
+    q = next; }
+  return [d, p];
+}
+const mask = () => loose ? 63 : CONTACT;
+const edge = (a, b) => { for (let e = off[a]; e < off[a + 1]; e++) if (nb[e] === b) return eid[e]; return -1; };
+function why(a, b) {  // what joins a and b, said from a's side
+  const e = edge(a, b), k = kind[e], n = cnt[e], first = a < b, toB = !!(k & FWD) === first, ex = E ? E.text[E.of[e]].split("\t") : null;
+  const song = ex && ex[0] ? `“${esc(ex[0])}”${ex[1] && ex[1] !== ex[0] ? ` (${esc(ex[1])}${ex[2] ? ", " + ex[2] : ""})` : ex[2] ? ` (${ex[2]})` : ""}` : "", out = [];
+  if (k & K.b) out.push(toB ? "a member of" : "had as a member");
+  if (k & K.t) out.push(toB ? "a pupil of" : "taught");
+  if (k & K.f) out.push("family");
+  if (k & K.w) out.push(`${n > 1 ? `${fmt(n)} songs or records${song ? ", such as " + song : ""}` : song || "a song or record"}`);
+  if (k & K.p && !(k & K.w)) out.push(`${toB ? "performs work of" : "work performed by"}${song ? ": " + song : ""}`);
+  if (k & K.i && (loose || !(k & CONTACT))) out.push(toB ? "influenced by" : "influenced");
+  return out.join("; ");
+}
+const years = i => { const b = P.born[i], d = P.died[i], s = P.seen[i]; return b ? (d ? `${b} to ${d}` : `${P.flags[i] & 1 ? "from" : "born"} ${b}`) : s ? (s[0] === s[1] ? `songs in ${s[0]}` : `songs ${s[0]} to ${s[1]}`) : ""; };
+const line = i => [D.countries[P.country[i]], years(i)].filter(Boolean).join(", ");
+const lk = i => `<button class="lk" data-i="${i}">${esc(P.name[i])}</button>`;
+const deg = i => { let n = 0; for (let e = off[i]; e < off[i + 1]; e++) if (kind[eid[e]] & CONTACT) n++; return n; };
+
+// ---------------------------------------------------------------- the map
+const cv = $("map"), cx = cv.getContext("2d"); let W = 0, H = 0, dpr = 1, z = 1, tx = 0, ty = 0, zmin = 1, queued = false, buckets, glinks;
+const sx = i => X[i] * z + tx, sy = i => Y[i] * z + ty;
+function home() { zmin = Math.min(W / mapW, H / mapH) * .97; z = W < 600 ? H / mapH * .8 : zmin; tx = (W - mapW * z) / 2; ty = (H - mapH * z) / 2; draw(); }
+function size() { const r = cv.getBoundingClientRect(), first = !W; const ow = W, oh = H; W = r.width; H = r.height; dpr = Math.min(2, devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr; if (!D) return; if (first || !ow) home(); else { tx += (W - ow) / 2; ty += (H - oh) / 2; draw(); } }
+function draw() { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; paint(); }); } }
+function colours() {
+  buckets = new Map(); const put = (c, i) => { let b = buckets.get(c); if (!b) buckets.set(c, b = []); b.push(i); };
+  if (stepMode && dist) for (let i = N - 1; i >= 0; i--) put(dist[i] < 0 ? "#2b2547" : STEP[Math.min(8, dist[i])], i);
+  else for (let i = N - 1; i >= 0; i--) { const r = P.region[i], c = r < 0 ? GREY : REG[r][2]; put(only >= 0 && c !== REG[only][2] ? "#342d55" : c, i); }
+  const o = stepMode ? ["#2b2547", ...STEP.slice().reverse()] : ["#342d55", GREY]; buckets = [...buckets].sort((a, b) => o.indexOf(b[0]) < 0 || o.indexOf(a[0]) < 0 ? (o.indexOf(a[0]) < 0 ? 1 : 0) - (o.indexOf(b[0]) < 0 ? 1 : 0) : o.indexOf(a[0]) - o.indexOf(b[0]));
+}
+function curve(ax, ay, bx, by) { const mx = (ax + bx) / 2 - (by - ay) * .12, my = (ay + by) / 2 + (bx - ax) * .12; cx.moveTo(ax, ay); cx.quadraticCurveTo(mx, my, bx, by); }
+function text(s, x, y, px, c, w = 600) { cx.font = `${w} ${px}px Figtree, system-ui, sans-serif`; cx.lineWidth = 4; cx.strokeStyle = "#1b1730d9"; cx.lineJoin = "round"; cx.strokeText(s, x, y); cx.fillStyle = c; cx.fillText(s, x, y); }
+function paint() {
+  if (!D || !W) return;
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.fillStyle = "#1b1730"; cx.fillRect(0, 0, W, H);
+  const rel = z / zmin, vis = [], pad = 6;
+  if (rel < 6) { const m = glinks[0]?.[2] || 1; cx.strokeStyle = "#a79ddc"; for (const [a, b, n] of glinks) { cx.globalAlpha = (sel < 0 && !stepMode ? .5 : .18) * Math.sqrt(n / m); cx.lineWidth = .6 + 3.5 * Math.sqrt(n / m); cx.beginPath(); const A = D.groups[a].c, B = D.groups[b].c; curve(A[0] * z + tx, A[1] * z + ty, B[0] * z + tx, B[1] * z + ty); cx.stroke(); } cx.globalAlpha = 1; }
+  const base = Math.max(.9, Math.min(3.2, .75 * Math.sqrt(rel))) ;
+  for (let i = 0; i < N; i++) { const x = sx(i), y = sy(i); if (x > -pad && y > -pad && x < W + pad && y < H + pad) vis.push(i); if (vis.length > 9000) break; }
+  if (vis.length < 2600) { const on = new Uint8Array(N); vis.forEach(i => on[i] = 1); cx.strokeStyle = "#8d83c4"; cx.globalAlpha = .22; cx.lineWidth = .7; cx.beginPath();
+    for (const i of vis) for (let e = off[i]; e < off[i + 1]; e++) { const j = nb[e]; if (kind[eid[e]] & CONTACT && (j > i || !on[j])) { cx.moveTo(sx(i), sy(i)); cx.lineTo(sx(j), sy(j)); } } cx.stroke(); cx.globalAlpha = 1; }
+  if (sel >= 0) { cx.strokeStyle = "#e2b75a"; cx.globalAlpha = deg(sel) > 300 ? .28 : .5; cx.lineWidth = .9; cx.beginPath(); for (let e = off[sel]; e < off[sel + 1]; e++) if (kind[eid[e]] & CONTACT) curve(sx(sel), sy(sel), sx(nb[e]), sy(nb[e])); cx.stroke(); cx.globalAlpha = 1; }
+  for (const [c, list] of buckets) { cx.fillStyle = c;
+    for (const i of list) { const x = sx(i), y = sy(i); if (x < -pad || y < -pad || x > W + pad || y > H + pad) continue; const s = base * size1[i]; if (s < 2.6) cx.fillRect(x - s / 2, y - s / 2, s, s); else { cx.beginPath(); cx.arc(x, y, s / 2, 0, 6.3); cx.fill(); } } }
+  if (chain.length > 1) { cx.strokeStyle = "#fff"; cx.lineWidth = 2; cx.beginPath(); for (let k = 1; k < chain.length; k++) curve(sx(chain[k - 1]), sy(chain[k - 1]), sx(chain[k]), sy(chain[k])); cx.stroke(); }
+  // names: communities from afar, people from near; none over another
+  const boxes = [], fit = (s, x, y, px) => { cx.font = `600 ${px}px Figtree, system-ui, sans-serif`; const w = cx.measureText(s).width, b = [x - w / 2 - 3, y - px * .85, x + w / 2 + 3, y + px * .28]; if (b[0] < 4 || b[2] > W - 4 || b[1] < 2 || b[3] > H || boxes.some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1])) return false; boxes.push(b); return true; };
+  cx.textAlign = "center";
+  const must = [...new Set([sel, hover, ...chain].filter(i => i >= 0))];
+  for (const i of must) { cx.beginPath(); cx.arc(sx(i), sy(i), i === sel ? 6 : 4.5, 0, 6.3); cx.fillStyle = "#fff"; cx.fill(); if (fit(P.name[i], sx(i), sy(i) - 9, 15)) text(P.name[i], sx(i), sy(i) - 9, 15, "#fff", 700); }
+  if (rel < 3.2) D.groups.forEach(g => { if (g.r * z < 24) return; const px = Math.max(12, Math.min(17, g.r * z / 5.5)), x = g.c[0] * z + tx, y = g.c[1] * z + ty; g.label.forEach((s, k) => { const yy = y + (k - (g.label.length - 1) / 2) * px * 1.2; if (fit(s, x, yy, px)) text(s, x, yy, px, k ? "#d6cff0" : "#fff", k ? 500 : 700); }); });
+  if (rel > 1.9) { let k = 0; for (const i of vis) { if (k > (W < 600 ? 22 : 60)) break; if (P.flags[i] & 2) continue; if (fit(P.name[i], sx(i), sy(i) - 6, 13)) { text(P.name[i], sx(i), sy(i) - 6, 13, "#e9e4fb", 500); k++; } } }
+}
+function zoomAt(x, y, f) { const nz = Math.max(zmin * .8, Math.min(zmin * 90, z * f)); tx = x - (x - tx) * nz / z; ty = y - (y - ty) * nz / z; z = nz; draw(); }
+function goTo(pts, most = 9) { const xs = pts.map(i => X[i]), ys = pts.map(i => Y[i]), a = Math.min(...xs), b = Math.max(...xs), c = Math.min(...ys), d = Math.max(...ys);
+  const nz = Math.min(zmin * most, .7 * W / (b - a + 1), .7 * H / (d - c + 1)), nx = W / 2 - (a + b) / 2 * nz, ny = H / 2 - (c + d) / 2 * nz, s = [z, tx, ty], t0 = performance.now();
+  if (still) { z = nz; tx = nx; ty = ny; return draw(); }
+  const mx0 = (W / 2 - s[1]) / s[0], my0 = (H / 2 - s[2]) / s[0], mx1 = (a + b) / 2, my1 = (c + d) / 2;
+  const go = t => { const u = Math.min(1, (t - t0) / 650), v = u * u * (3 - 2 * u); z = s[0] * Math.pow(nz / s[0], v); tx = W / 2 - (mx0 + (mx1 - mx0) * v) * z; ty = H / 2 - (my0 + (my1 - my0) * v) * z; draw(); if (u < 1) requestAnimationFrame(go); }; requestAnimationFrame(go); }
+function near(x, y) { let best = -1, bd = 14 * 14; for (let i = 0; i < N; i++) { const dx = sx(i) - x, dy = sy(i) - y, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = i; } } return best; }
+const ptr = new Map(); let moved = 0, pinch = 0;
+const at = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+cv.addEventListener("pointerdown", e => { cv.setPointerCapture(e.pointerId); ptr.set(e.pointerId, at(e)); moved = 0; pinch = 0; cv.classList.add("drag"); $("tip").hidden = true; });
+cv.addEventListener("pointermove", e => { const p = at(e), o = ptr.get(e.pointerId);
+  if (o) { if (ptr.size === 1) { tx += p[0] - o[0]; ty += p[1] - o[1]; moved += Math.abs(p[0] - o[0]) + Math.abs(p[1] - o[1]); ptr.set(e.pointerId, p); draw(); }
+    else { ptr.set(e.pointerId, p); const [a, b] = [...ptr.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) zoomAt((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, d / pinch); pinch = d; moved = 99; } return; }
+  if (!D || e.pointerType === "touch") return; const i = near(...p); if (i !== hover) { hover = i; cv.classList.toggle("hit", i >= 0); draw(); }
+  const t = $("tip"); t.hidden = i < 0; if (i >= 0) { t.innerHTML = `${esc(P.name[i])}<small>${esc(line(i))}</small><small>${fmt(deg(i))} links${dist && stepMode && sel >= 0 ? `, ${dist[i]} steps from ${esc(P.name[sel])}` : ""}</small>`; t.style.left = Math.min(W - 230, p[0] + 14) + "px"; t.style.top = Math.min(H - 80, p[1] + 14) + "px"; } });
+const up = e => { const had = ptr.delete(e.pointerId); if (!ptr.size) cv.classList.remove("drag"); pinch = 0; if (had && e.type === "pointerup" && moved < 6 && D) { const i = near(...at(e)); if (i >= 0) choose(i, false); } };
+cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up); cv.addEventListener("pointerleave", () => { hover = -1; $("tip").hidden = true; draw(); });
+cv.addEventListener("wheel", e => { if (!D) return; e.preventDefault(); zoomAt(...at(e), Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0016))); }, { passive: false });
+cv.addEventListener("keydown", e => { const m = { ArrowLeft: [60, 0], ArrowRight: [-60, 0], ArrowUp: [0, 60], ArrowDown: [0, -60] }[e.key]; if (m) { tx += m[0]; ty += m[1]; draw(); e.preventDefault(); } else if (e.key === "+" || e.key === "=") zoomAt(W / 2, H / 2, 1.5); else if (e.key === "-") zoomAt(W / 2, H / 2, 1 / 1.5); });
+$("zin").onclick = () => zoomAt(W / 2, H / 2, 1.7); $("zout").onclick = () => zoomAt(W / 2, H / 2, 1 / 1.7); $("zall").onclick = () => home();
+
+function keys() {
+  $("keys").innerHTML = stepMode && dist ? [0, 1, 2, 3, 4, 5, 6, 7, 8].map(d => `<span><i style="background:${STEP[d]}"></i>${d === 0 ? esc(P.name[sel]) : d === 8 ? "8 or more steps" : d === 1 ? "1 step" : d}</span>`).join("")
+    : REG.slice(0, 8).map((r, i) => `<button data-r="${i}" aria-pressed="${only === i}"><i style="background:${r[2]}"></i>${r[1]}</button>`).join("") + `<span><i style="background:${GREY}"></i>Country not known</span>`;
+}
+$("keys").onclick = e => { const b = e.target.closest("[data-r]"); if (!b) return; only = only === +b.dataset.r ? -1 : +b.dataset.r; keys(); colours(); draw(); };
+
+// ---------------------------------------------------------------- one person
+function choose(i, move = true) {
+  sel = i; chain = []; [dist, par] = bfs(i, CONTACT); who(); keys(); colours(); if (move) goTo([i], 7); else draw();
+}
+function who() {
+  const i = sel; if (i < 0) { $("who").innerHTML = `<p class="soft">Search, or click any dot. The map then shows everyone they are linked to and how many steps away the rest of the world is.</p>`; return; }
+  const g = D.groups[P.group[i]], rows = []; for (let e = off[i]; e < off[i + 1]; e++) rows.push([nb[e], kind[eid[e]], cnt[eid[e]]]);
+  let far = 0, two = 0; for (let j = 0; j < N; j++) { if (dist[j] > far) far = dist[j]; if (dist[j] > 0 && dist[j] <= 3) two++; }
+  const sec = (t, f, s) => { const r = rows.filter(f).sort(s); return r.length ? `<h3>${t} <span class="soft">${fmt(r.length)}</span></h3><ul class="nb">${r.slice(0, 8).map(x => `<li>${lk(x[0])}<small>${why(i, x[0])}</small></li>`).join("")}</ul>` : ""; };
+  const kn = (a, b) => P.known[b[0]] - P.known[a[0]];
+  $("who").innerHTML = `<h2>${esc(P.name[i])}</h2><p class="soft">${esc(line(i))}</p>
+    <dl class="facts"><div><dt>links</dt><dd>${fmt(deg(i))}</dd></div><div><dt>average steps to anyone</dt><dd>${(P.mean[i] / 100).toFixed(2)}</dd></div><div><dt>people within 3 steps</dt><dd>${fmt(two)}</dd></div></dl>
+    <p class="small soft">${P.through[i] ? `On ${(P.through[i] / 1000).toFixed(P.through[i] < 100 ? 3 : 2)}% of all shortest chains. ` : ""}The farthest person is ${far} steps away.${g ? ` Community: ${esc(g.label.join(", "))}.` : ""}</p>
+    <div class="row" style="margin:12px 0"><button class="btn${stepMode ? " on" : ""}" id="bstep" aria-pressed="${stepMode}">Colour by steps</button><button class="btn" id="bchain">Chain from here</button></div>
+    ${sec("Shared songs and records", x => x[1] & K.w, (a, b) => b[2] - a[2] || kn(a, b))}${sec("Groups and members", x => x[1] & K.b, kn)}${sec("Teachers and pupils", x => x[1] & K.t, kn)}${sec("Family", x => x[1] & K.f, kn)}${sec("Influence", x => x[1] & K.i, kn)}${sec("Performed work, never met", x => x[1] & K.p && !(x[1] & CONTACT), (a, b) => b[2] - a[2] || kn(a, b))}
+    <p class="small">${P.id[i] ? `<a href="https://www.wikidata.org/wiki/Q${P.id[i]}" target="_blank" rel="noopener">Wikidata record</a>` : `<span class="soft">Known only from song credits in our own data.</span>`}</p>`;
+  $("bstep").onclick = () => { stepMode = !stepMode; keys(); colours(); draw(); who(); if (stepMode) home(); };
+  $("bchain").onclick = () => { ends[0] = i; $("from").value = P.name[i]; route(false); $("from").closest("section").scrollIntoView({ behavior: still ? "auto" : "smooth" }); };
+}
+
+// ---------------------------------------------------------------- the chain
+function route(show = true) {
+  const [a, b] = ends; if (a < 0 || b < 0) return; const [d, p] = bfs(a, mask());
+  if (d[b] < 0) { $("chain").innerHTML = ""; $("chaint").textContent = "No chain joins them."; return; }
+  const s = [b]; while (s[0] !== a) s.unshift(p[s[0]]);
+  $("chaint").innerHTML = a === b ? "That is the same person." : `<b>${esc(P.name[a])}</b> and <b>${esc(P.name[b])}</b> are <b>${d[b]} step${d[b] > 1 ? "s" : ""}</b> apart.`;
+  $("chain").innerHTML = s.map((i, k) => `<li>${k ? `<span class="via">${why(s[k - 1], i)}</span>` : ""}<b>${lk(i)}</b></li>`).join("");
+  if (show) { chain = s; sel = -1; who(); stepMode = false; keys(); colours(); goTo(s, 7); }
+}
+function suggest(inp, pick) {
+  const box = inp.parentElement.querySelector(".sug"); let hits = [], on = 0;
+  const show = () => { box.innerHTML = hits.map((i, k) => `<button type="button" data-k="${k}" class="${k === on ? "at" : ""}">${esc(P.name[i])} <small>${esc(line(i))}</small></button>`).join("") || `<p class="small soft" style="padding:10px 12px">Not in the connected web.</p>`; box.hidden = false; };
+  const take = k => { const i = hits[k]; if (i === undefined) return; inp.value = P.name[i]; box.hidden = true; pick(i); };
+  inp.addEventListener("input", () => { if (!D) return; const q = fold(inp.value); if (q.length < 2) { box.hidden = true; return; }
+    const a = []; for (let i = 0; i < N; i++) { const k = lower[i].indexOf(q); if (k < 0) continue; const s = lower[i], w = k === 0 || s[k - 1] === " ", end = k + q.length === s.length; a.push([(s === q ? 4 : 0) + (w ? 2 : 0) + (end && w ? 1 : 0), P.known[i] + Math.min(60, (off[i + 1] - off[i]) / 5), i]); }
+    a.sort((x, y) => y[0] >= 4 !== x[0] >= 4 ? y[0] - x[0] : (y[0] >= 2 ? 1 : 0) - (x[0] >= 2 ? 1 : 0) || y[1] - x[1]); hits = a.slice(0, 9).map(x => x[2]); on = 0; show(); });
+  inp.addEventListener("keydown", e => { if (box.hidden) return; if (e.key === "ArrowDown" || e.key === "ArrowUp") { on = (on + (e.key === "ArrowDown" ? 1 : hits.length - 1)) % (hits.length || 1); show(); e.preventDefault(); } else if (e.key === "Enter") { take(on); e.preventDefault(); } else if (e.key === "Escape") box.hidden = true; });
+  box.addEventListener("pointerdown", e => e.preventDefault()); box.addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) take(+b.dataset.k); }); inp.addEventListener("blur", () => box.hidden = true); inp.addEventListener("focus", () => inp.select());
+}
+const fold = s => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[øłđðıß]/g, c => ({ ø: "o", ł: "l", đ: "d", ð: "d", ı: "i", ß: "ss" }[c])).replace(/[’'.\-]/g, "").trim();
+document.addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b && D) { choose(+b.dataset.i); if (!b.closest("aside")) document.querySelector(".stage").scrollIntoView({ behavior: still ? "auto" : "smooth" }); } });
+
+// ---------------------------------------------------------------- the findings
+const bars = (rows, v, show, sub) => { const m = Math.max(...rows.map(v)); return rows.map(r => `<div><span>${r.i == null ? esc(r.name) : lk(r.i)} <small>${esc(sub(r))}</small></span><span class="b"><i style="width:${100 * v(r) / m}%"></i></span><span class="v">${show(r)}</span></div>`).join(""); };
+function centre() {
+  const c = region ? F.closest_by_region[region] : F.closest.slice(0, 12), b = region ? F.bridges_by_region[region] : F.bridges.slice(0, 12);
+  $("close").innerHTML = c.map((r, k) => `<div style="grid-template-columns:28px minmax(0,1fr) 54px"><span class="soft">${k + 1}</span><span>${lk(r.i)} <small>${fmt(r.links)} links</small></span><span class="v">${r.mean.toFixed(2)}</span></div>`).join("");
+  $("bridge").innerHTML = bars(b, r => r.through, r => r.through.toFixed(2) + "%", r => region ? "" : RNAME[r.region] || "");
+  $("regs").innerHTML = [["", "Whole world"], ...REG.map(r => [r[0], RNAME[r[0]]])].map(([k, n]) => `<button class="btn${region === k ? " on" : ""}" aria-pressed="${region === k}" data-g="${k}">${n}</button>`).join("");
+}
+$("regs").onclick = e => { const b = e.target.closest("[data-g]"); if (b) { region = b.dataset.g; centre(); } };
+let by = "mean";
+function canons() {
+  const r = F.canons.slice().sort((a, b) => by === "name" ? a.name.localeCompare(b.name) : by === "mean" ? a.mean - b.mean : b[by] - a[by]);
+  $("canons").innerHTML = `<thead><tr>${[["name", "Maestro"], ["links", "Links"], ["mean", "Average steps"], ["through", "Chains through them"]].map(([k, n]) => `<th${by === k ? ' aria-sort="other"' : ""}><button data-s="${k}">${n}</button></th>`).join("")}</tr></thead><tbody>${r.slice(0, more ? 999 : 15).map(x => `<tr><td>${lk(x.i)}</td><td>${fmt(x.links)}</td><td>${x.mean.toFixed(2)}</td><td>${x.through.toFixed(2)}%</td></tr>`).join("")}</tbody>${more ? "" : `<tfoot><tr><td colspan="4"><button class="btn" id="all">Show all ${r.length}</button></td></tr></tfoot>`}`;
+}
+let more = false; $("canons").onclick = e => { const s = e.target.closest("[data-s]"); if (s) { by = s.dataset.s; canons(); } else if (e.target.id === "all") { more = true; canons(); } };
+function page() {
+  const pct = d => 100 * (F.hist[d] || 0), up = Object.keys(F.hist).map(Number);
+  $("figs").innerHTML = [[fmt(F.people), "musicians and groups in one connected web"], [fmt(F.links), "links"], [F.average.toFixed(1), "steps between two of them, on average"], [fmt(F.communities), "communities"]].map(([d, t]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join("");
+  centre();
+  const top = F.bridges[0], wo = F.wikidata_only;
+  $("checkt").textContent = `Our own canons add many links around South Asia and around the maestros we have studied. Without them, on Wikidata's records alone, the three people closest to everyone are ${wo.closest.slice(0, 3).join(", ")}, and the three biggest bridges are ${wo.bridges.slice(0, 3).join(", ")}.`;
+  const mode = up.reduce((a, d) => F.hist[d] > F.hist[a] ? d : a, up[0]), within = up.filter(d => d <= 6).reduce((a, d) => a + pct(d), 0);
+  $("histt").textContent = `Percentage of pairs at each number of steps. ${mode} steps is the commonest; ${Math.round(within)}% of pairs are within six.`;
+  const last = up.filter(d => pct(d) >= .5).pop(), mx = Math.max(...up.map(pct)); $("hist").innerHTML = up.filter(d => d <= last).map(d => `<div title="${pct(d).toFixed(1)}% of pairs are ${d} steps apart"><b>${pct(d) >= 1 ? Math.round(pct(d)) : ""}</b><i style="height:${140 * pct(d) / mx}px"></i>${d}</div>`).join("");
+  $("teach").innerHTML = bars(F.teachers.slice(0, 8), r => r.n, r => r.n, () => "");
+  const R = REG.map(r => r[0]), all = R.flatMap(a => R.map(b => F.steps[a][b])), lo = Math.min(...all), hi = Math.max(...all);
+  $("steps").innerHTML = `<tr><th class="name"></th>${R.map(r => `<th>${RNAME[r]}</th>`).join("")}</tr>` + R.map(a => `<tr><th class="name">${RNAME[a]}</th>${R.map(b => { const v = (F.steps[a][b] + F.steps[b][a]) / 2, t = (hi - v) / (hi - lo); return `<td style="background:color-mix(in oklab,#e2b75a ${Math.round(8 + 87 * t)}%,#241f3f);color:${t > .5 ? "#1b1730" : "#f3f0ff"}">${v.toFixed(1)}</td>`; }).join("")}</tr>`).join("");
+  $("canont").textContent = `${F.canons.length} of our ${F.canons.length + F.canons_outside.length} maestros are in the connected web.${F.canons_outside.length ? ` Not yet joined to it, for want of any recorded link: ${F.canons_outside.join(", ")}.` : ""}`;
+  canons();
+  const rp = F.report;
+  $("notes").innerHTML = [`<b>It shows what is written down.</b> A country whose musicians are well documented has more links and looks more central. Africa has ${fmt(F.by_region.africa)} people here against Europe's ${fmt(F.by_region.europe)}. A rank compares records, not worth.`,
+    `<b>Sources.</b> Wikidata's musicians (as of ${F.built}), plus the credits of ${fmt(rp.canons.songs)} songs in our ${rp.canons.canons} canons and ${fmt(rp.register.songs)} songs in our Hindi film register. ${fmt(F.outside)} more musicians have links but sit in ${fmt(F.islands)} small islands with no recorded way to this web.`,
+    `<b>What counts as a link.</b> Sharing a song does not prove that two people met: a singer and a living songwriter whose song they covered are linked. A song with more than three performers is treated as a standard, so its singers are not linked to each other. Someone who died before the other could work is never a step.`,
+    `<b>What is left out.</b> Orchestras, choirs and groups with more than 60 members, because two players a century apart never met. Influence is shown for each person but never counted as a step unless you ask for it in the chain.`,
+    `<b>Names.</b> A credit joins a Wikidata musician only when one person of that name fits the song's year. ${fmt(rp.ambiguous_names.length)} names were too ambiguous to join. Some people may still appear twice, or share a dot with a namesake.`,
+    `<b>Measures.</b> Average steps and bridges are estimated from ${fmt(F.samples)} random starting people. Communities are found by the links alone (Leiden method); their names come from the commonest country and genres inside.`].map(t => `<p>${t}</p>`).join("");
+}
+
+// ---------------------------------------------------------------- load
+let size1, fame, mapW, mapH;  // fame: how many articles, with people who are not musicians behind
+async function get(name, from, to) {
+  const r = await fetch(BASE + name); if (!r.ok) throw new Error(name + " " + r.status);
+  if (!r.body || from === undefined) return r.json();
+  const rd = r.body.getReader(), parts = []; let got = 0; for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; $("bar").value = from + (to - from) * Math.min(1, got / 10e6); $("waitt").textContent = `Loading the network, ${(got / 1e6).toFixed(1)} MB`; }
+  return JSON.parse(await new Blob(parts).text());
+}
+function build(d) {
+  D = d; P = d.people; N = P.name.length; X = Float32Array.from(P.x); Y = Float32Array.from(P.y); lower = P.name.map(fold);
+  const L = d.links, m = L.b.length, A = new Int32Array(m); let a = 0; for (let e = 0; e < m; e++) A[e] = a += L.a[e];
+  kind = Uint8Array.from(L.kind); cnt = L.n; off = new Int32Array(N + 1); for (let e = 0; e < m; e++) { off[A[e] + 1]++; off[L.b[e] + 1]++; } for (let i = 0; i < N; i++) off[i + 1] += off[i];
+  const at = off.slice(); nb = new Int32Array(2 * m); eid = new Int32Array(2 * m); for (let e = 0; e < m; e++) { const u = A[e], v = L.b[e]; nb[at[u]] = v; eid[at[u]++] = e; nb[at[v]] = u; eid[at[v]++] = e; }
+  mapW = P.x.reduce((a, b) => Math.max(a, b), 1); mapH = P.y.reduce((a, b) => Math.max(a, b), 1);
+  fame = P.known.map((k, i) => P.flags[i] & 2 ? k - 1000 : k);
+  size1 = Float32Array.from({ length: N }, (_, i) => 1 + Math.min(3.2, Math.sqrt(off[i + 1] - off[i]) / 7));
+  // communities: centre, radius, label, and the strongest links between them
+  const G = Math.max(...P.group.slice(0, 50000)) + 1, cs = d.groups.map(() => [0, 0, 0]); for (let i = 0; i < N; i++) { const c = cs[P.group[i]]; if (c) { c[0] += X[i]; c[1] += Y[i]; c[2]++; } }
+  d.groups.forEach((g, k) => { g.c = [cs[k][0] / cs[k][2], cs[k][1] / cs[k][2]]; g.r = 0; g.label = label(g); }); for (let i = 0; i < N; i++) { const g = d.groups[P.group[i]]; if (g) g.r = Math.max(g.r, Math.hypot(X[i] - g.c[0], Y[i] - g.c[1])); }
+  const t = new Map(), g0 = d.groups.length; for (let e = 0; e < m; e++) { if (!(kind[e] & CONTACT)) continue; const u = P.group[A[e]], v = P.group[L.b[e]]; if (u === v || u >= g0 || v >= g0) continue; const k = Math.min(u, v) * 1000 + Math.max(u, v); t.set(k, (t.get(k) || 0) + 1); }
+  glinks = [...t].sort((x, y) => y[1] - x[1]).slice(0, 170).map(([k, n]) => [Math.floor(k / 1000), k % 1000, n]);
+}
+const DROP = new Set(["pop music", "rock music", "song", "verse", "music", "popular music", "symphony", "hip-hop", "middle of the road", "sonata"]);
+function label(g) {
+  const [a, b] = g.countries, place = !a ? "" : a[1] >= 50 ? a[0] : b && a[1] + b[1] >= 45 ? `${a[0]} and ${b[0]}` : "", gs = g.genres.filter(x => !DROP.has(x)), use = (gs.length ? gs : g.genres).slice(0, 2);
+  const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s, old = g.born && g.born[1] < 1945 ? `born ${g.born[0]} to ${g.born[1]}` : "";
+  return [...new Set([place, ...use.map(cap), old])].filter(Boolean).slice(0, 4);
+}
+async function start() {
+  if (/netlify|localhost|127\.0\.0\.1/.test(location.hostname)) $("back").hidden = false;
+  get("findings.json").then(f => { F = f; if (D) page(); }).catch(() => {});
+  try { build(await get("map.json", 2, 96)); } catch (e) { $("waitt").textContent = "The network did not load. Reload the page to try again."; $("bar").hidden = true; return; }
+  $("bar").value = 100; colours(); keys(); who(); $("wait").hidden = true; $("wait").style.display = "none"; new ResizeObserver(size).observe(cv); if (F) page();
+  document.fonts?.ready.then(draw);
+  suggest($("find"), i => choose(i)); suggest($("from"), i => { ends[0] = i; route(); }); suggest($("to"), i => { ends[1] = i; route(); });
+  const best = q => { let b = -1; lower.forEach((s, i) => { if (s === q && (b < 0 || P.known[i] > P.known[b])) b = i; }); return b; };
+  const TRY = [["fela kuti", "ludwig van beethoven"], ["umm kulthum", "mohammed rafi"], ["asha bhosle", "bjork"], ["bob marley", "ravi shankar"], ["edith piaf", "jay chou"], ["lata mangeshkar", "ella fitzgerald"]].map(t => t.map(q => best(q))).filter(t => t[0] >= 0 && t[1] >= 0);
+  const set = (t, show) => { ends = t.slice(); $("from").value = P.name[t[0]]; $("to").value = P.name[t[1]]; route(show); };
+  $("tries").innerHTML = TRY.map((t, k) => `<button class="btn small" data-t="${k}">${esc(P.name[t[0]])} to ${esc(P.name[t[1]])}</button>`).join(""); $("tries").onclick = e => { const b = e.target.closest("[data-t]"); if (b) set(TRY[+b.dataset.t], true); };
+  $("swap").onclick = () => { if (ends[0] >= 0 && ends[1] >= 0) set([ends[1], ends[0]], true); }; $("loose").onchange = e => { loose = e.target.checked; route(); };
+  if (TRY[0]) set(TRY[0], false);
+  get("examples.json").then(x => { E = x; if (sel >= 0) who(); route(false); }).catch(() => {});
+}
+start();
+}
+</script>
+</body>
+</html>

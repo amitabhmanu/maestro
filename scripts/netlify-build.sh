@@ -9,6 +9,8 @@ rm -rf site
 mkdir -p site
 cp src/maestro/explorer/index.html src/maestro/explorer/catalogue.json src/maestro/explorer/atlas.js src/maestro/explorer/atlas.css site/
 cp -r src/maestro/explorer/geo site/geo
+# The world network page (maestro-world build writes its data to web/canon/world)
+if [ -f web/canon/world/map.json ]; then cp src/maestro/explorer/world.html site/; fi
 # Image credits page (maestro-images site), beside the page
 if [ -f web/credits.html ]; then cp web/credits.html site/; fi
 if [ -f web/canon/index.json ]; then

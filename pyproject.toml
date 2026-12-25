@@ -15,6 +15,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8"]
 translate = ["pronouncing>=0.2"]
+world = ["igraph>=0.11", "numpy>=1.26"]
 
 [project.scripts]
 maestro-mcp = "maestro.mcp_server:main"
@@ -44,6 +45,7 @@ maestro-atlas = "maestro.atlas:main"
 maestro-images = "maestro.images:main"
 maestro-media = "maestro.media:main"
 maestro-network = "maestro.network:main"
+maestro-world = "maestro.worldnet:main"
 
 [build-system]
 requires = ["hatchling>=1.25"]
