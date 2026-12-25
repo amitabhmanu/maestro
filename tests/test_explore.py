@@ -175,3 +175,25 @@ def test_slim_film_leaves_out_empty_fields_but_keeps_zero():
     from maestro.explore import slim_film
 
     assert slim_film(f) == {"id": 1, "title": "Awara", "lyr": ["Shailendra"], "songs": 0}
+
+
+def test_min_popularity_limits_the_snapshot(store_for, monkeypatch):
+    s = store_for("rafi")
+    a, b, f, lata = build(s)
+    pops = {u["id"]: (u.get("pop") or {}).get("score") or 0 for u in snapshot(s)["units"]}
+    monkeypatch.setitem(s.pack.data["canon_model"], "min_popularity", 100)
+    snap = snapshot(s)
+    kept = {i for i, p in pops.items() if p >= 100}
+    assert {u["id"] for u in snap["units"]} == kept
+    assert snap["limited"] == {"min_popularity": 100, "of": 2}
+    assert snap["coverage"]["canon_units"] == 2  # coverage still counts the whole catalogue
+    import maestro.explore as explore
+    monkeypatch.setattr(explore, "unit_summary", lambda sc, low: {"score": 60 if sc["_id"] == a else 40})
+    monkeypatch.setattr(explore, "score_canon", lambda store, include_private=False: {
+        "units": {a: {"_id": a}, b: {"_id": b}}, "low_rule": {"count_thresholds": {}},
+        **{k: {} for k in ("signals", "facets_present", "gems", "listed_without_data", "unmatched_mentions")}})
+    monkeypatch.setattr(explore.gemness, "scores", lambda summary: None)
+    monkeypatch.setitem(s.pack.data["canon_model"], "min_popularity", 50)
+    snap = snapshot(s)
+    assert [u["id"] for u in snap["units"]] == [a]
+    assert list(snap["containers"]) == [str(f)] and str(lata) not in snap["people"]
