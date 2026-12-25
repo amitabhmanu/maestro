@@ -13,7 +13,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8"]
+dev = ["pytest>=8", "igraph>=0.11", "numpy>=1.26"]
 translate = ["pronouncing>=0.2"]
 world = ["igraph>=0.11", "numpy>=1.26"]
 

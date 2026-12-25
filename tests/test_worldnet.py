@@ -80,7 +80,6 @@ def test_song_after_death_is_no_meeting(raw):
 
 
 def test_build_writes_the_map(raw, tmp_path, monkeypatch):
-    pytest.importorskip("igraph")
     nodes, links = W.load_nodes(raw), W.Links()
     W.wikidata_links(raw, nodes, links)
     ids, es, outside, islands = W.giant(links)
