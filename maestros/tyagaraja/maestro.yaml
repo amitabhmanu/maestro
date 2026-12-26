@@ -1,7 +1,8 @@
 # Drafted 26 Dec 2026 for the Indian classical batch (Amitabh: "Yes, build the 12 as proposed", 26 Dec 2026). Status draft until Amitabh approves.
+# Approved by Amitabh 26 Dec 2026 14:36 IST ("all of them"): every open question takes its recommended default.
 # Dossier: maestros/tyagaraja/dossier.md. Home city for the atlas: places.tsv `thanjavur`.
 version: 1
-status: draft
+status: approved
 identity:
   name: "Tyagaraja"
   slug: tyagaraja

@@ -3390,8 +3390,7 @@
    ],
    "roles": [
     "instrumentalist"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "allauddin-khan",
@@ -3407,8 +3406,7 @@
    ],
    "roles": [
     "instrumentalist"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "bhimsen-joshi",
@@ -3424,8 +3422,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "bismillah-khan",
@@ -3433,7 +3430,7 @@
    "unit": "recording",
    "units": 251,
    "file": "canon/bismillah-khan.json",
-   "generated_at": "2026-12-26T04:56:04+00:00",
+   "generated_at": "2026-12-26T09:10:04+00:00",
    "wikidata": "Q379707",
    "active": [
     1937,
@@ -3441,8 +3438,7 @@
    ],
    "roles": [
     "instrumentalist"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "hariprasad-chaurasia",
@@ -3458,8 +3454,7 @@
    ],
    "roles": [
     "instrumentalist"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "kishori-amonkar",
@@ -3475,8 +3470,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "kumar-gandharva",
@@ -3492,8 +3486,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "l-subramaniam",
@@ -3509,8 +3502,7 @@
    ],
    "roles": [
     "instrumentalist"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "ms-subbulakshmi",
@@ -3526,8 +3518,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "ravi-shankar",
@@ -3535,7 +3526,7 @@
    "unit": "recording",
    "units": 1360,
    "file": "canon/ravi-shankar.json",
-   "generated_at": "2026-12-26T04:56:04+00:00",
+   "generated_at": "2026-12-26T09:10:04+00:00",
    "wikidata": "Q103774",
    "active": [
     1939,
@@ -3543,16 +3534,15 @@
    ],
    "roles": [
     "instrumentalist"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "tyagaraja",
    "name": "Tyagaraja",
    "unit": "work",
-   "units": 416,
+   "units": 397,
    "file": "canon/tyagaraja.json",
-   "generated_at": "2026-12-26T04:56:05+00:00",
+   "generated_at": "2026-12-26T09:10:21+00:00",
    "wikidata": "Q2044389",
    "active": [
     1785,
@@ -3560,8 +3550,7 @@
    ],
    "roles": [
     "composer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "zakir-hussain",
@@ -3577,8 +3566,7 @@
    ],
    "roles": [
     "instrumentalist"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "dk-pattammal",
@@ -3594,8 +3582,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "kv-narayanaswamy",
@@ -3611,8 +3598,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "lalgudi-jayaraman",
@@ -3628,8 +3614,7 @@
    ],
    "roles": [
     "instrumentalist"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "balamuralikrishna",
@@ -3645,16 +3630,15 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "muthuswami-dikshitar",
    "name": "Muthuswami Dikshitar",
    "unit": "work",
-   "units": 392,
+   "units": 361,
    "file": "canon/muthuswami-dikshitar.json",
-   "generated_at": "2026-12-26T07:36:50+00:00",
+   "generated_at": "2026-12-26T09:10:08+00:00",
    "wikidata": "Q1771067",
    "active": [
     1800,
@@ -3662,8 +3646,7 @@
    ],
    "roles": [
     "composer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "n-ramani",
@@ -3679,8 +3662,7 @@
    ],
    "roles": [
     "instrumentalist"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "purandara-dasa",
@@ -3696,8 +3678,7 @@
    ],
    "roles": [
     "composer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "semmangudi",
@@ -3713,8 +3694,7 @@
    ],
    "roles": [
     "singer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "syama-sastri",
@@ -3730,8 +3710,7 @@
    ],
    "roles": [
     "composer"
-   ],
-   "draft": true
+   ]
   },
   {
    "slug": "u-srinivas",
@@ -3747,8 +3726,7 @@
    ],
    "roles": [
     "instrumentalist"
-   ],
-   "draft": true
+   ]
   }
  ],
  "registers": [
