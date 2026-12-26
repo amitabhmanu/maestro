@@ -354,7 +354,7 @@ def wikidata_links(raw: Path, nodes: dict[str, Node], links: Links) -> Counter:
 
 
 # ---------------------------------------------------------------- our canons and the film register
-SPLIT = re.compile(r"\s*(?:&|\+|,|/|\bfeat\.?|\bft\.?|\bfeaturing\b|\bwith\b|\bcon\b|\band\b|\by\b|\bet\b|\bund\b|\bvs\.?|\bpresents\b)\s+", re.I)
+SPLIT = re.compile(r"\s*(?:&|\+|,|/|;|·|\*|\s-|\bfeat\.?|\bft\.?|\bfeaturing\b|\bwith\b|\bcon\b|\band\b|\by\b|\bet\b|\bund\b|\bvs\.?|\bpresents\b)\s+", re.I)
 NOT_NAMES = N.SKIP | {"anonymous", "orchestra", "his orchestra", "band", "trad", "no artist", "friends", "duet", "data",
                       "bothered com", "public domain", "arranged", "adapted", "copyright control", "unknown artist",
                       "various artists", "original cast", "studio orchestra", "choir"}
@@ -362,6 +362,14 @@ NOT_NAMES = N.SKIP | {"anonymous", "orchestra", "his orchestra", "band", "trad",
 PASTED = re.compile(r"mash.?up|mega.?mix|medley|\bre-?mix|\bmix\)|\bmix\]| / .+ / ", re.I)
 ENSEMBLE = re.compile(r"\b(orchestra|orquesta|orchestre|choir|chorus|ensemble|his|quartet|quintet|trio|sextet|"
                       r"all stars|conjunto|philharmonic|symphony|cast|singers)\b")
+
+
+# credits that name nobody ("Female voice", "Lyrics-Shabbir Ahmed"): never a node of their own
+NOBODY = re.compile(r"\b(voices?|(?:fe)?male|stree|chorus|lyrics|productions?|traditional|instrumental|orch|conducted|composer|"
+                    r"(?:guest|film|folk|various) artists|folk song|awaaz)\b")
+# forms of address that lead a South Asian credit ("Pt. Hariprasad Chaurasia", "Ustad Alla Rakha")
+HONORIFIC = re.compile(r"^(?:(?:pandit|pt|ustad|ust|vidwan|vidushi|padma\w+|sangee?tha kalanidhi|maestro|dr|prof|smt|sri|shri)\s+)+"
+                       r"(?=\S+\s+\S)")
 
 
 class Matcher:
@@ -373,19 +381,31 @@ class Matcher:
         for q, n in nodes.items():
             if n.name and (n.musical or n.slug) and not n.big:
                 self.by[self.key(n.name)].append(q)
+        self.squeezed: dict[str, list[str]] = defaultdict(list)  # "Shiv Kumar Sharma" is Shivkumar Sharma
+        for k, qs in self.by.items():
+            if len(k.split()) > 1:
+                self.squeezed[k.replace(" ", "")] += qs
         self.fixed: dict[str, str] = {}  # a canon maestro's own names
+        self.meant: dict[tuple[str, str], str] = {}  # (region, name) -> the one meant there (picker names, spellings)
+        self.own: dict[tuple[str, str], str] = {}  # (region, squeezed name) -> the node made for it
         self.count: Counter = Counter()
         self.clash: Counter = Counter()
 
     @staticmethod
     def key(name: str) -> str:
-        return re.sub(r"^the ", "", fold(name or ""))
+        return HONORIFIC.sub("", re.sub(r"^the ", "", fold(name or "")))
+
+    def mean(self, name: str, q: str) -> None:
+        self.meant.setdefault((self.nodes[q].region, self.key(name).replace(" ", "")), q)
 
     def pick(self, name: str, years: list[int], region: str | None, home: str = "") -> str | None:
         k = self.key(name)
         if k in self.fixed and self._fits(self.nodes[self.fixed[k]], years, None):
             return self.fixed[k]
-        c = [q for q in self.by.get(k, ()) if self._fits(self.nodes[q], years, region)
+        q = self.meant.get((region or home, k.replace(" ", "")))
+        if q and self._fits(self.nodes[q], years, None):
+            return q
+        c = [q for q in self.by.get(k) or self.squeezed.get(k.replace(" ", ""), ()) if self._fits(self.nodes[q], years, region)
              and (region or q[0] != "Q" or self.nodes[q].slug or self._likely(self.nodes[q], home, " " in k))]
         if len(c) > 1:
             c.sort(key=lambda q: -self.nodes[q].known)
@@ -417,7 +437,10 @@ class Matcher:
         if len(k.split()) < words:
             self.count["short name left out"] += 1
             return None
-        nid = f"n:{region}:{k}"
+        if NOBODY.search(k):
+            self.count["not a name"] += 1
+            return None
+        nid = self.own.setdefault((region, k.replace(" ", "")), f"n:{region}:{k}")
         if nid not in self.nodes:
             self.nodes[nid] = Node(nid, name, region=region, human=True, musical=True)
             self.count["own node"] += 1
@@ -480,6 +503,7 @@ def canon_links(web: Path, catalogue: dict[str, Any], nodes: dict[str, Node], m:
     for q, s in snaps:
         me, people = nodes[q], s["people"]
         own = {m.key(v) for v in [me.name, *(s["maestro"].get("variants") or [])]}
+        squeezed = {k.replace(" ", "") for k in own if " " in k}
         songs: list[tuple[list[set[str]], tuple[str, str, int]]] = []
         years: dict[str, list[int]] = defaultdict(list)
         shown: dict[str, str] = {}
@@ -490,7 +514,7 @@ def canon_links(web: Path, catalogue: dict[str, Any], nodes: dict[str, Node], m:
             for x in raw:
                 x = re.sub(r"\s*\([^)]*\)", "", x).strip()
                 k = m.key(x)
-                if len(k) < 3 or k in own or k in NOT_NAMES or ENSEMBLE.search(k) or any(ch.isdigit() for ch in k):
+                if len(k) < 3 or k in own or k.replace(" ", "") in squeezed or k in NOT_NAMES or ENSEMBLE.search(k) or any(ch.isdigit() for ch in k):
                     continue
                 shown.setdefault(k, x)
                 out_.add(k)
@@ -526,6 +550,41 @@ def canon_links(web: Path, catalogue: dict[str, Any], nodes: dict[str, Node], m:
     return out
 
 
+def meant_names(m: Matcher, catalogue: dict[str, Any], lexicon: Path, regions: dict[str, str]) -> None:
+    """Whom a name means in its own region: the picker's maestros, and the spellings of `network_names.tsv`."""
+    for x in catalogue["maestros"]:
+        q = x.get("wikidata")
+        if q and q not in m.nodes:  # not a musician on Wikidata (Annamacharya is a poet there)
+            m.nodes[q] = Node(q, x["name"], born=x.get("born"), died=x.get("died"), human=not x.get("group"),
+                              group=bool(x.get("group")))
+        if q:
+            m.nodes[q].region = m.nodes[q].region or regions.get(q, "")
+            m.nodes[q].musical = True
+            m.mean(x["name"], q)
+    p = lexicon / "network_names.tsv"
+    for r in _rows(p) if p.exists() else []:
+        if len(r) > 1 and r[1] in m.nodes:
+            m.mean(r[0], r[1])
+
+
+def lineage_links(path: Path, nodes: dict[str, Node], m: Matcher, links: Links, region: str = "south-asia") -> Counter:
+    """The cited teacher and pupil table of the Indian classical canons (`lineages.tsv`). A row is itself the evidence that
+    the two met, so no dates are tested; `parent` rows are family."""
+    out: Counter = Counter()
+    rows = [r for r in _rows(path) if len(r) > 4 and r[4].startswith("https://")] if path.exists() else []
+    for teacher, pupil, relation, _, _ in (r[:5] for r in rows):
+        a, b = (m.node(x, [], region) for x in (teacher, pupil))
+        if not a or not b:
+            out["name not placed"] += 1
+        elif relation == "parent":
+            links.add(a, b, "f")
+            out["family"] += 1
+        else:
+            links.add(a, b, "t", to=a)
+            out["teaching"] += 1
+    return out
+
+
 # ---------------------------------------------------------------- measure
 def gather(raw: Path, web: Path, catalogue: Path, lexicon: Path = LEXICON, register: str = "hindi-films",
            ) -> tuple[dict[str, Node], Links, dict[str, Any]]:
@@ -539,6 +598,11 @@ def gather(raw: Path, web: Path, catalogue: Path, lexicon: Path = LEXICON, regis
     regions = {x["wikidata"]: country.get(x.get("country"), "") for x in cat["maestros"] if x.get("wikidata")}
     regions.update({f"c:{s}": r for s, r in CANON_REGIONS.items()})
     m = Matcher(nodes)
+    meant_names(m, cat, lexicon, regions)
+    report["lineages"] = dict(lineage_links(lexicon / "lineages.tsv", nodes, m, links))
+    report["shelves"] = shelves(cat)
+    report["cited"] = dict(cited_links(lexicon / "maestro_links.tsv", nodes, links))
+    m.count.clear()
     report["canons"] = dict(canon_links(web, cat, nodes, m, links, regions))
     report["canon_names"] = dict(m.count)
     m.count.clear()
@@ -547,6 +611,9 @@ def gather(raw: Path, web: Path, catalogue: Path, lexicon: Path = LEXICON, regis
         report["register"] = dict(register_links(snap, Path("maestros") / register / "lexicon", m, links))
         report["register_names"] = dict(m.count)
     report["ambiguous_names"] = sorted(m.clash)
+    report["maestros"] = [x["wikidata"] for x in cat["maestros"] if x.get("wikidata") in nodes]
+    report["maestros"] += [q for q, n in nodes.items() if n.slug and q not in set(report["maestros"])]
+    report["maestro_pairs"] = maestro_pairs(links, nodes, report["maestros"])
     for n in nodes.values():
         if n.born is None and n.years:
             n.years.sort()
@@ -556,6 +623,71 @@ def gather(raw: Path, web: Path, catalogue: Path, lexicon: Path = LEXICON, regis
 # canons with no Wikidata id have no catalogue country either
 CANON_REGIONS = {"p-unnikrishnan": "south-asia", "aditya-a": "south-asia", "the-yellow-diary": "south-asia",
                  "shailender-vyas": "south-asia", "los-churumbeles-de-espana": "europe"}
+
+
+def cited_links(path: Path, nodes: dict[str, Node], links: Links) -> Counter:
+    """Links between a maestro and someone else that Wikidata and our credits lack, each with the page that states it
+    (`maestro_links.tsv`: person, id, relation, other, id, source, evidence). `pupil of`, `taught`, `worked with`,
+    `member of` and `family` are contacts; `influenced by` never counts as a step."""
+    kinds = {"pupil of": "t", "taught": "t", "worked with": "w", "member of": "b", "family": "f", "influenced by": "i"}
+    out: Counter = Counter()
+    for r in _rows(path) if path.exists() else []:
+        if len(r) < 6 or not r[5].startswith("https://") or r[2] not in kinds:
+            continue
+        a, k, b = r[1], kinds[r[2]], r[4]
+        for q, name in ((a, r[0]), (b, r[3])):
+            n = nodes.setdefault(q, Node(q, name, human=True))
+            n.name, n.musical = n.name or name, True
+        links.add(a, b, k, to={"pupil of": b, "taught": a, "member of": b, "influenced by": b}.get(r[2]))
+        out[r[2]] += 1
+    return out
+
+
+def maestro_pairs(links: Links, nodes: dict[str, Node], qs: list[str]) -> dict[str, Any]:
+    """How our maestros reach each other, with a canon or not: straight, through one person they both met (a shared
+    teacher, bandmate, collaborator, relative), or further. `between` ranks the people who stand between two maestros."""
+    adj: dict[str, dict[str, dict[str, Any]]] = defaultdict(dict)
+    for (a, b), v in links.e.items():
+        if set(v) & set(CONTACT):
+            adj[a][b] = adj[b][a] = v
+    ours = [q for q in dict.fromkeys(qs) if q in nodes]
+    mine = set(ours)
+    steps: Counter = Counter()
+    reach: dict[str, dict[int, int]] = {}
+    for q in ours:
+        seen, ring, d = {q}, [q], 0
+        mine_at: Counter = Counter()
+        while ring and len(seen & mine) < len(mine):
+            d += 1
+            ring = [w for w in {w for v in ring for w in adj[v]} if w not in seen]
+            seen.update(ring)
+            mine_at[d] += sum(w in mine for w in ring)
+        reach[q] = {k: n for k, n in mine_at.items() if n}
+        steps.update(reach[q])
+
+    def taught(teacher: str, pupil: str) -> bool:
+        return teacher in links.to.get((min(teacher, pupil), max(teacher, pupil), "t"), ())
+
+    between, teachers = [], []
+    for x in list(adj):
+        near = [q for q in adj[x] if q in mine]
+        if len(near) > 1:
+            between.append((len(near), x))
+        pupils = [q for q in near if taught(x, q)]
+        if len(pupils) > 1:
+            teachers.append({"id": x, "name": nodes[x].name, "pupils": sorted(nodes[q].name for q in pupils)})
+    between.sort(key=lambda t: (-t[0], nodes[t[1]].name))
+    n = len(ours)
+    return {"maestros": n, "pairs": n * (n - 1) // 2, "steps": {str(d): k // 2 for d, k in sorted(steps.items())},
+            "reach": reach, "between": [{"id": x, "name": nodes[x].name, "n": k} for k, x in between if x not in mine][:40],
+            "shared_teachers": sorted(teachers, key=lambda t: (-len(t["pupils"]), t["name"])),
+            "alone": sorted(nodes[q].name for q in ours if not adj[q])}
+
+
+def shelves(catalogue: dict[str, Any], genres: Iterable[str] = ("hindustani", "carnatic")) -> dict[str, list[str]]:
+    """The picker's Indian classical maestros by tradition, canon or not: the page lists them on their own."""
+    return {g: [x["wikidata"] for x in catalogue["maestros"] if x.get("atlas_genre") == g and x.get("wikidata")]
+            for g in genres}
 
 
 def giant(links: Links, kinds: str = CONTACT) -> tuple[list[str], list[tuple[str, str]], int, int]:
@@ -732,6 +864,14 @@ def modern(country: str) -> str:
     return MODERN.get(country, country)
 
 
+def _pairs_shown(p: dict[str, Any] | None, ix: dict[str, int], nodes: dict[str, Node]) -> dict[str, Any] | None:
+    if not p:
+        return None
+    point = lambda rows: [{"i": ix.get(x["id"]), **{k: v for k, v in x.items() if k != "id"}} for x in rows]
+    return {**{k: p[k] for k in ("maestros", "pairs", "steps", "alone")}, "between": point(p["between"]),
+            "shared_teachers": point(p["shared_teachers"]), "outside": sorted(nodes[q].name for q in p["reach"] if q not in ix)}
+
+
 def export(out: Path, nodes: dict[str, Node], links: Links, report: dict[str, Any], ids: list[str],
            es: list[tuple[str, str]], outside: int, islands: int, m: dict[str, Any], pos: list[tuple[float, float]],
            labels: dict[str, tuple[str, int]], genre: dict[str, str], alone: dict[str, Any], built: str) -> dict[str, Any]:
@@ -765,6 +905,7 @@ def export(out: Path, nodes: dict[str, Node], links: Links, report: dict[str, An
         "mean": [round(m["mean"][i] * 100) for i in order],
         "through": [round(m["through"][i] * 1000) for i in order],
         "known": [n.known for n in ns],
+        "maestros": sorted(ix[q] for q in set(report.get("maestros") or ()) if q in ix),
         "canon": {str(j): n.slug for j, n in enumerate(ns) if n.slug},
         "seen": {str(j): [min(n.years), max(n.years)] for j, n in enumerate(ns) if n.id[0] != "Q" and n.years},
     }
@@ -845,9 +986,15 @@ def export(out: Path, nodes: dict[str, Node], links: Links, report: dict[str, An
         "steps": m["steps"], "between": {f"{a}|{b}": k for (a, b), k in pairs.most_common()},
         "teachers": [{"name": nodes[q].name, "i": ix.get(q), "n": k} for q, k in pupils.most_common(25)],
         "influences": [{"name": nodes[q].name, "i": ix.get(q), "n": k} for q, k in fans.most_common(25)],
+        "shelves": {g: [who(ix[q], slug=nodes[q].slug, pupils=pupils[q]) for q in qs if q in ix]
+                    for g, qs in (report.get("shelves") or {}).items()},
+        "shelves_outside": sorted(nodes[q].name for qs in (report.get("shelves") or {}).values() for q in qs
+                                  if q in nodes and q not in ix),
+        "maestros": _pairs_shown(report.get("maestro_pairs"), ix, nodes),
         "canons": [who(j, slug=n.slug) for j, n in enumerate(ns) if n.slug],
         "canons_outside": sorted(n.name for q, n in nodes.items() if n.slug and q not in ix),
-        "wikidata_only": alone, "report": report,
+        "wikidata_only": alone,
+        "report": {k: v for k, v in report.items() if k not in ("maestros", "maestro_pairs", "shelves")},
     }
     dump("findings.json", find)
     return find
