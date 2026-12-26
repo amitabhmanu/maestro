@@ -1,7 +1,8 @@
 # Drafted 26 Dec 2026 for the Carnatic batch (Amitabh: "we should have carnatic classical maestros", 26 Dec 2026). Status draft until Amitabh approves.
+# Approved by Amitabh 26 Dec 2026 14:36 IST ("all of them"): every open question takes its recommended default.
 # Dossier: maestros/n-ramani/dossier.md. Home city for the atlas: places.tsv `madras`.
 version: 1
-status: draft
+status: approved
 identity:
   name: "N. Ramani"
   slug: n-ramani
