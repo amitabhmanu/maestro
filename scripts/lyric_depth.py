@@ -163,6 +163,16 @@ class Corpus:
         self.songs = [s for s in rows[1:] if 1931 <= s["y"] <= 2026]
         lab = {k: v for k, v in self.labels.items()}
         self.stop = stop | {lw.key(w) for w in FUNCTION if w not in KEEP}
+        # Newer pages write the nasal of an oblique plural (aankhon, baatein), older ones leave it out (aankho, baate)
+        seen = Counter(k for s in self.songs for k in {k for ln in s["w"] for k in ln})
+        plain = {}
+        for k in seen:
+            for end, cut in (("on", 1), ("ein", 2), ("en", 1)):
+                if k.endswith(end) and len(k) - cut >= 4 and k[:-cut] in seen:
+                    plain[k] = k[:-cut]
+                    break
+        for s in self.songs:
+            s["w"] = [[plain.get(k, k) for k in ln] for ln in s["w"]]
         self.sets = [set(k for ln in s["w"] for k in ln) for s in self.songs]
         df = Counter(k for t in self.sets for k in t)
         films = defaultdict(set)
@@ -249,18 +259,28 @@ def turning(c: Corpus, rng, half: int = 4, draws: int = 200) -> list[dict[str, A
     out = []
     for y in range(c.years.min() + half, 2020):
         row: dict[str, Any] = {"year": y}
-        for name in ("all", "same_lyricists", "women_solos", "men_solos", "other_singers"):
+        for name in ("all", "same_lyricists", "women_solos", "men_solos", "other_singers", "first_singers_same_size"):
             m = (c.years >= y - half) & (c.years < y + half)
             if name == "same_lyricists":
                 both = set(c.lyr[m & (c.years < y)]) & set(c.lyr[m & (c.years >= y)]) - {""}
                 m &= np.isin(c.lyr, list(both))
             elif name == "other_singers":     # songs none of the first run's singers sings: an independent repeat
                 m &= c.fresh
+            elif name == "first_singers_same_size":
+                m &= ~c.fresh & (c.voice != "")
             elif name != "all":
                 m &= c.voice == name.split("_")[0].replace("women", "woman").replace("men", "man")
             ix = np.flatnonzero(m)
             side = c.years[ix] >= y
             if min(side.sum(), (~side).sum()) < 120:
+                continue
+            if name == "first_singers_same_size":     # is a flat result for the others only a smaller sample?
+                want = row.get("other_singers", {}).get("sides")
+                if want:
+                    got = [_shift(X, c.film, ix, side, want, rng) for _ in range(8)]
+                    row[name] = {"z": round(float(np.mean([g[0] for g in got])), 1),
+                                 "z_low": round(float(min(g[0] for g in got)), 1),
+                                 "ratio": round(float(np.mean([g[1] for g in got])), 2)}
                 continue
             fl = np.unique(c.film[ix], return_inverse=True)[1]
             nf = fl.max() + 1
@@ -275,7 +295,7 @@ def turning(c: Corpus, rng, half: int = 4, draws: int = 200) -> list[dict[str, A
                 return _jsd(a + .1, tot - a + .1)
             obs = dist(fs)
             null = np.array([dist(rng.permutation(fs)) for _ in range(draws)])
-            row[name] = {"songs": int(len(ix)), "distance": r3(obs), "chance": r3(null.mean()),
+            row[name] = {"songs": int(len(ix)), "sides": [int((~side).sum()), int(side.sum())], "distance": r3(obs), "chance": r3(null.mean()),
                          "z": round(float((obs - null.mean()) / null.std()), 1)}
             if name == "all":
                 na, nb = side.sum(), (~side).sum()
@@ -290,6 +310,31 @@ def turning(c: Corpus, rng, half: int = 4, draws: int = 200) -> list[dict[str, A
         if len(row) > 1:
             out.append(row)
     return out
+
+
+def _shift(X, film: np.ndarray, ix: np.ndarray, side: np.ndarray, want: list[int], rng, draws: int = 50) -> tuple[float, float]:
+    """The turning test on whole films drawn at random until each side has the wanted number of songs."""
+    from scipy.sparse import csr_matrix
+
+    take = []
+    for s, n in ((False, want[0]), (True, want[1])):
+        here = ix[side == s]
+        order = rng.permutation(np.unique(film[here]))
+        size = np.array([(film[here] == f).sum() for f in order])
+        take.append(here[np.isin(film[here], order[:np.searchsorted(np.cumsum(size), n) + 1])])
+    jx = np.concatenate(take)
+    late = np.concatenate([np.zeros(len(take[0]), bool), np.ones(len(take[1]), bool)])
+    fl = np.unique(film[jx], return_inverse=True)[1]
+    F = csr_matrix((np.ones(len(jx)), (fl, np.arange(len(jx)))), shape=(fl.max() + 1, len(jx))) @ X[jx]
+    fs = np.zeros(fl.max() + 1, bool)
+    fs[fl[late]] = True
+    tot = np.asarray(F.sum(0)).ravel()
+
+    def dist(s: np.ndarray) -> float:
+        a = np.asarray(F[s].sum(0)).ravel()
+        return _jsd(a + .1, tot - a + .1)
+    null = np.array([dist(rng.permutation(fs)) for _ in range(draws)])
+    return (dist(fs) - null.mean()) / null.std(), dist(fs) / null.mean()
 
 
 def _folds(film: np.ndarray, k: int, rng) -> np.ndarray:
