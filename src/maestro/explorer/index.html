@@ -2051,7 +2051,8 @@ document.getElementById("clearbtn").onclick = () => { document.getElementById("q
 document.getElementById("backdrop").onclick = () => { S.sel = null; FS.sel = null; render(); };
 document.addEventListener("keydown", e => { if (e.key === "Escape" && S.view === "films" && FS.sel != null) { FS.sel = null; render(); return; } if (e.key === "Escape" && S.sel != null) { S.sel = null; render(); } if (e.key === "/" && document.activeElement.tagName !== "INPUT") { e.preventDefault(); document.getElementById(S.view === "home" ? "hq" : S.view === "films" ? "fq" : "q")?.focus(); } });
 addEventListener("hashchange", () => typeof ATLAS !== "undefined" ? ATLAS.navigate(render) : render());
-let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(render, 200); });
+// Something shown full screen (the gem ride, a film's player) must not be drawn anew under it, nor when it comes back to the size it left.
+let rz, rzAt = innerWidth + "x" + innerHeight; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { const at = innerWidth + "x" + innerHeight; if (document.fullscreenElement || document.webkitFullscreenElement || at === rzAt) return; rzAt = at; render(); }, 200); });
 document.getElementById("file").onchange = async e => { const f = e.target.files[0]; if (!f) return; try { addSnapshot(JSON.parse(await f.text())); } catch (err) { alertBox(`That file is not a canon snapshot (${err.message}).`); } };
 addEventListener("dragover", e => e.preventDefault());
 addEventListener("drop", async e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (!f) return; try { addSnapshot(JSON.parse(await f.text())); } catch (err) { alertBox(`That file is not a canon snapshot (${err.message}).`); } });

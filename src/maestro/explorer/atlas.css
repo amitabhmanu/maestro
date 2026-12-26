@@ -886,3 +886,138 @@ svg.medium a:hover .vn, svg.medium a:focus .vn { text-decoration: underline; }
 @keyframes at-tile { 50% { opacity: .45; } }
 @keyframes at-sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
 @keyframes at-drift { 50% { transform: translateX(6px); opacity: .5; } }
+
+/* gems page (#atlas/gems): the gem ride, a window on painted country (ride.js) with the controls on the wall below it */
+.gr { position: relative; scroll-margin-top: 62px; height: calc(100vh - 80px); height: calc(100dvh - 80px); min-height: 560px; max-height: 1100px; overflow: hidden; background: #0b0a10; color: #f6f1e6; user-select: none; -webkit-user-select: none; }
+.gr canvas { display: block; }
+.gr-scene, .gr-frame, .gr-folk { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.gr-frame { will-change: transform; }
+.gr [hidden] { display: none !important; }
+.gr a { color: inherit; text-decoration-color: rgba(255, 255, 255, .4); text-underline-offset: 3px; }
+.gr a:hover { text-decoration-color: currentColor; }
+.gr-sill { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1.6fr) auto minmax(0, 1fr); grid-template-areas: "now ctl clock" "years years years" "lines lines lines"; gap: 6px 24px; align-items: center; padding: 16px max(16px, calc((100vw - 1320px) / 2)) 12px; }
+.gr-now { grid-area: now; display: flex; gap: 16px; align-items: center; min-width: 0; }
+.gr-yr { font: 800 44px/1 var(--f-display); letter-spacing: .01em; color: #ffd98c; font-variant-numeric: tabular-nums; min-width: 2.3em; }
+.gr-song { min-width: 0; display: flex; flex-direction: column; gap: 1px; font-size: 14px; }
+.gr-song > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gr-title { font-size: 18px; line-height: 1.25; }
+.gr-title a { text-decoration: none; }
+.gr-title a:hover { text-decoration: underline; }
+.gr-who { color: #d9d2e4; }
+.gr-way { color: #b7afc6; font-size: 13px; }
+.gr-song > .gr-mood { white-space: normal; }
+.gr-song > .gr-who { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.gr-way strong { color: #ffd98c; font-weight: 500; }
+.gr-rare { color: #ffd06a; }
+.gr-ctl { grid-area: ctl; display: flex; gap: 6px; align-items: center; touch-action: none; }
+.gr-ctl button { width: 46px; height: 46px; border-radius: 99px; border: 1px solid rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .07); color: #f6f1e6; display: grid; place-items: center; cursor: pointer; touch-action: none; padding: 0; }
+.gr-ctl button:hover { background: rgba(255, 255, 255, .16); }
+.gr-ctl button:active { background: #ffd98c; color: #1b1730; }
+.gr-ctl .gr-pp { width: 58px; height: 58px; background: #ffd98c; border-color: #ffd98c; color: #1b1730; }
+.gr-ctl .gr-pp:hover { background: #ffe8b8; }
+.gr button:focus-visible, .gr input:focus-visible, .gr-years canvas:focus-visible, .gr a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.gr-clock { grid-area: clock; display: flex; gap: 10px; align-items: center; justify-self: end; width: min(100%, 340px); font-size: 12px; color: #cfc7dc; }
+.gr-clock .mono { min-width: 34px; }
+.gr-clock input { flex: 1; min-width: 0; height: 28px; margin: 0; appearance: none; -webkit-appearance: none; background: linear-gradient(90deg, #ffd98c var(--p, 0%), rgba(255, 255, 255, .24) var(--p, 0%)) center / 100% 4px no-repeat; cursor: pointer; }
+.gr-clock input::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 99px; background: #fff; }
+.gr-clock input::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 99px; background: #fff; }
+.gr-clock input:disabled { opacity: .35; cursor: default; }
+.gr-fs { flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 8px; background: none; color: #f6f1e6; cursor: pointer; }
+.gr-fs:hover { background: rgba(255, 255, 255, .16); }
+/* full screen: the window takes it all, the controls lie over its foot and leave when nothing stirs */
+html.gr-full { overflow: hidden; }
+.gr:focus { outline: none; }
+.gr.full { position: fixed; inset: 0; z-index: 10000; width: 100%; height: 100%; min-height: 0; max-height: none; }
+.gr.full .gr-sill { background: linear-gradient(transparent, rgba(9, 7, 15, .8) 34%, rgba(9, 7, 15, .94)); padding-top: 56px; padding-bottom: max(12px, env(safe-area-inset-bottom)); pointer-events: none; transition: opacity .5s, transform .5s; }
+.gr.full .gr-sill > * { pointer-events: auto; }
+.gr.full.rest, .gr.full.rest * { cursor: none; }
+.gr.full.rest .gr-sill { opacity: 0; transform: translateY(24px); }
+.gr.full.rest .gr-sill > * { pointer-events: none; }
+.gr-years { grid-area: years; height: 52px; }
+.gr-years canvas { width: 100%; height: 52px; cursor: ew-resize; touch-action: none; border-radius: 6px; }
+.gr-lines { grid-area: lines; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; position: relative; padding: 3px; margin: 0 -3px; }
+.gr-lines::-webkit-scrollbar { display: none; }
+.gr-lines button { flex: none; display: grid; grid-template-columns: auto auto; gap: 0 8px; align-items: center; text-align: left; min-height: 44px; padding: 4px 14px 4px 10px; border-radius: 8px; border: 1px solid transparent; background: rgba(255, 255, 255, .06); color: #e6dff0; font: inherit; font-size: 14px; cursor: pointer; }
+.gr-lines button i { grid-row: 1 / 3; width: 12px; height: 12px; border-radius: 99px; border: 3px solid hsl(var(--h) 75% 66%); }
+.gr-lines button b { font-weight: 600; line-height: 1.2; }
+.gr-lines button span { font-size: 11px; color: #b7afc6; }
+.gr-lines button:hover { background: rgba(255, 255, 255, .13); }
+.gr-lines button[aria-pressed="true"] { background: hsl(var(--h) 45% 24%); border-color: hsl(var(--h) 75% 66%); color: #fff; }
+.gr-lines button[aria-pressed="true"] i { background: #fff; }
+.gr-lines button[aria-pressed="true"] span { color: #e9e2f2; }
+.gr-lines button:disabled { opacity: .4; cursor: default; }
+.gr-start { position: absolute; z-index: 2; left: 50%; top: calc((100% - var(--sill, 190px)) / 2); transform: translate(-50%, -50%); width: min(460px, calc(100% - 48px)); box-sizing: border-box; padding: 24px 28px 26px; border-radius: 14px; background: rgba(12, 10, 18, .78); backdrop-filter: blur(8px); text-align: center; }
+.gr-start h1 { font: 800 clamp(34px, 5vw, 52px)/1 var(--f-display); margin: 6px 0 8px; color: #fff; }
+.gr-start .k { color: #ffd98c; }
+.gr-start p { margin: 0 0 16px; color: #e0d9ea; }
+.gr-go { background: #ffd98c; color: #1b1730 !important; cursor: pointer; font-size: 17px; min-height: 50px; padding: 0 24px; }
+.gr-yt { position: absolute; z-index: 2; right: max(28px, 7%); top: 44px; width: min(320px, 30%); min-width: 240px; border-radius: 8px; overflow: hidden; background: #000; box-shadow: 0 8px 30px rgba(0, 0, 0, .5); border: 3px solid rgba(20, 16, 22, .9); }
+.gr-yt .v { aspect-ratio: 16 / 9; min-height: 200px; width: 100%; }
+.gr-yt iframe { width: 100%; height: 100%; border: 0; display: block; }
+.gr-ytm { width: 100%; min-height: 36px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; border: 0; background: #1b1722; color: #f3eef8; font: 600 13px/1 var(--f-body); cursor: pointer; }
+.gr-ytm:hover { background: #2c2638; }
+.gr-ytm:focus-visible { outline: 3px solid #ffd98c; outline-offset: -3px; }
+/* minimized: a round icon with the picture still running small behind it */
+.gr-yt.min { width: 60px; min-width: 0; height: 60px; border-radius: 50%; }
+.gr-yt.min .v { position: absolute; left: 50%; top: 50%; width: 320px; height: 200px; aspect-ratio: auto; transform: translate(-50%, -50%) scale(.32); pointer-events: none; }
+.gr-yt.min .gr-ytm { position: absolute; inset: 0; z-index: 1; height: 100%; padding: 0; justify-content: center; border-radius: 50%; background: rgba(20, 16, 22, .3); }
+.gr-yt.min .gr-ytm:hover { background: rgba(20, 16, 22, .1); }
+/* the station board that comes past as a song begins, painted as the ride's own country paints them */
+.gr-sign { position: absolute; z-index: 1; left: 0; top: calc((100% - var(--sill, 190px)) * .3); width: max-content; max-width: min(480px, 60%); display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 28px; text-align: center; background: #f4c327; color: #17130a; border: 3px solid #17130a; border-radius: 4px; box-shadow: 0 6px 20px rgba(0, 0, 0, .35); animation: gr-pass 6.5s linear both; pointer-events: none; }
+.gr-sign b { font: 700 24px/1.15 var(--f-body); }
+.gr-sign span { font: 600 14px/1.3 var(--f-body); }
+.gr-sign[data-style="hill"] { background: #f3efe2; border-color: #f3efe2; border-top: 14px solid #f0b51f; }
+.gr-sign[data-style="uk"] { background: #7a1f2b; color: #fff6e4; border-color: #fff6e4; border-radius: 99px; padding: 12px 40px; }
+.gr-sign[data-style="us"] { background: #156043; color: #fff; border-color: #fff; border-radius: 10px; }
+.gr-sign[data-style="mx"] { background: #f7efdd; color: #1f4f8a; border-color: #1f4f8a; border-radius: 10px; }
+.gr-sign[data-style="eu"] { background: #1f4f8a; color: #fff; border-color: #fff; }
+.gr-sign[data-style="metro"] { background: #10151d; color: #ffb545; border-color: #3a4552; border-radius: 6px; }
+@keyframes gr-pass { 0% { left: 100%; transform: translateX(0); } 14%, 80% { left: 50%; transform: translateX(-50%); } 100% { left: 0; transform: translateX(-105%); } }
+.gr.run .gr-yr { color: #fff; }
+.gr.run .gr-song { opacity: .35; }
+.gr-tt { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; justify-content: space-between; }
+.gr-tt h2 { margin: 0; }
+.gr-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.gr-filters > button, .gr-filters select, .gr-filters input { min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel, transparent); color: inherit; font: inherit; max-width: 230px; }
+.gr-filters > button { cursor: pointer; }
+.gr-filters > button[aria-pressed="true"] { border-color: var(--brass); box-shadow: inset 0 0 0 1px var(--brass); }
+.gr-seat { margin: -4px 0 8px; }
+.gm-sec h2 a { color: inherit; }
+.gm-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 4px 16px; }
+.gm-row { width: 100%; display: grid; grid-template-columns: 18px 1fr auto; grid-template-areas: "j t y" "j m y"; gap: 0 8px; text-align: left; align-items: center;
+  padding: 8px 10px; border: 0; border-radius: 10px; background: transparent; color: var(--ink); font: inherit; cursor: pointer; }
+.gm-row:hover, .gm-row:focus-visible { background: var(--hover); }
+.gm-row .gm-j { grid-area: j; color: var(--seq-3); font-size: 12px; }
+.gm-row.rare .gm-j { color: var(--brass); }
+.gm-row .t { grid-area: t; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gm-row .m { grid-area: m; color: var(--muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gm-row .y { grid-area: y; color: var(--muted); font-size: 12px; }
+.gm-row.now { background: var(--hover); box-shadow: inset 3px 0 0 var(--brass); }
+@media (max-width: 900px) {
+  body:has(.gr) .at-top { position: static; }
+  .gr { height: 100vh; height: 100dvh; min-height: 600px; scroll-margin-top: 0; }
+  .gr-sill { grid-template-columns: minmax(0, 1fr); grid-template-areas: "now" "clock" "ctl" "years" "lines"; gap: 6px; padding: 12px 14px 10px; }
+  .gr-ctl { justify-self: center; gap: 10px; }
+  .gr-clock { justify-self: stretch; width: 100%; }
+  .gr-yr { font-size: 36px; }
+  .gr-now { gap: 10px; }
+  .gr-title { font-size: 16px; }
+  .gr-song > .gr-who { -webkit-line-clamp: 3; }
+  .gr-years, .gr-years canvas { height: 44px; }
+  .gr-start { padding: 16px 18px 18px; }
+  .gr-start p { font-size: 14px; margin-bottom: 12px; }
+  .gr-yt { right: 50%; transform: translateX(50%); top: 26px; width: 300px; }
+  .gr-yt.min { right: 16px; transform: none; }
+  .gr-ytm { min-height: 44px; }
+  .gr-sign { max-width: 84%; padding: 8px 16px; top: calc((100% - var(--sill, 290px)) * .66); }
+  .gr-sign b { font-size: 17px; }
+}
+@media (max-width: 900px) { .gr.full .gr-sign { top: 24%; } }
+/* a phone on its side: what is playing and its buttons, without the years and the lines */
+@media (max-height: 480px) and (orientation: landscape) {
+  .gr.full .gr-sill { grid-template-columns: minmax(0, 1fr) auto minmax(0, .8fr); grid-template-areas: "now ctl clock"; padding-top: 40px; }
+  .gr.full .gr-years, .gr.full .gr-lines, .gr.full .gr-mood { display: none; }
+  .gr.full .gr-ctl { gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .gr.full .gr-sill { transition: none; } .gr.full.rest .gr-sill { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .gr-sign { animation: none; left: 50%; transform: translateX(-50%); } }

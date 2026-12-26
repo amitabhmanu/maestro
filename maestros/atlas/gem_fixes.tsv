@@ -1,0 +1,1315 @@
+# Corrections of tagged gems from the audit of 26 Dec 2026 (src/maestro/gemfacts.py says what each field does).
+canon	unit	field	value	source
+aditya-a	8	composer	Aditya A	user's song list
+aditya-a	8	lyricist	Aditya A	user's song list
+aditya-a	8	place	ind	the film's or the singer's own country or city, not its distributor's
+amit-trivedi	6	song	sawaar-loon-2	the same song in the film register and the canons: film, singers and opening agree
+amit-trivedi	6	composer	Amit Trivedi	user's song list
+amit-trivedi	6	lyricist	Amitabh Bhattacharya	user's song list
+amit-trivedi	74	song	manjha-3	the same song in the film register and the canons: film, singers and opening agree
+amit-trivedi	74	composer	Amit Trivedi	user's song list
+amit-trivedi	74	lyricist	Swanand Kirkire	user's song list
+amit-trivedi	97	song	ikk-kudi-4	the same song in the film register and the canons: film, singers and opening agree
+amit-trivedi	97	composer	Amit Trivedi	user's song list
+amit-trivedi	97	lyricist	Shiv Kumar Batalvi	user's song list
+amit-trivedi	188	song	gal-mitthi-mitthi-5	the same song in the film register and the canons: film, singers and opening agree
+amit-trivedi	188	take	a remix	YouTube's own title, description and length (video NzWMkzF2nzI): Bombay Bounce Dhol Mix
+amit-trivedi	300	song	qaafirana-6	the same song in the film register and the canons: film, singers and opening agree
+amit-trivedi	300	composer	Amit Trivedi	user's song list
+amit-trivedi	300	lyricist	Amitabh Bhattacharya	user's song list
+amit-trivedi	459	take	a short clip	YouTube's own title, description and length (video PrGylftXLnw): 91 seconds
+amit-trivedi	555	song	rubaaiyaan-9	the same song in the film register and the canons: film, singers and opening agree
+amitabh-bhattacharya	47	song	gerua-11	the same song in the film register and the canons: film, singers and opening agree
+amitabh-bhattacharya	47	composer	Pritam	user's song list
+amitabh-bhattacharya	47	lyricist	Amitabh Bhattacharya	user's song list
+amitabh-bhattacharya	60	song	sawaar-loon-2	the same song in the film register and the canons: film, singers and opening agree
+amitabh-bhattacharya	60	composer	Amit Trivedi	user's song list
+amitabh-bhattacharya	60	lyricist	Amitabh Bhattacharya	user's song list
+amitabh-bhattacharya	250	song	zaalima-12	the same song in the film register and the canons: film, singers and opening agree
+amitabh-bhattacharya	305	song	kalank-title-track-duet-version-13	the same song in the film register and the canons: film, singers and opening agree
+amitabh-bhattacharya	305	composer	Pritam	Wikipedia: Kalank
+amitabh-bhattacharya	305	lyricist	Amitabh Bhattacharya	Wikipedia: Kalank
+amitabh-bhattacharya	385	song	apna-bana-le-14	the same song in the film register and the canons: film, singers and opening agree
+amitabh-bhattacharya	385	composer	Sachin-Jigar	user's song list
+amitabh-bhattacharya	385	lyricist	Amitabh Bhattacharya	user's song list
+amitabh-bhattacharya	385	singers	Arijit Singh	user's song list
+amitabh-bhattacharya	385	title	Apna Bana Le	the title it was released under
+amitabh-bhattacharya	425	song	qaafirana-6	the same song in the film register and the canons: film, singers and opening agree
+amitabh-bhattacharya	425	composer	Amit Trivedi	user's song list
+amitabh-bhattacharya	425	lyricist	Amitabh Bhattacharya	user's song list
+amitabh-bhattacharya	469	title	Kabira (Unplugged)	MTV Unplugged recording
+amitabh-bhattacharya	469	film	MTV Unplugged Season 3	one spelling for one film
+amitabh-bhattacharya	577	take	a short clip	YouTube's own title, description and length (video PrGylftXLnw): 91 seconds
+amitabh-bhattacharya	616	song	kesariya-16	the same song in the film register and the canons: film, singers and opening agree
+amitabh-bhattacharya	616	composer	Pritam	user's song list
+amitabh-bhattacharya	616	lyricist	Amitabh Bhattacharya	user's song list
+amitabh-bhattacharya	616	film	Brahmāstra: Part One – Shiva	user's song list
+amitabh-bhattacharya	616	title	Kesariya	the title it was released under
+amitabh-bhattacharya	747	song	tere-vaaste-17	the same song in the film register and the canons: film, singers and opening agree
+amitabh-bhattacharya	747	composer	Sachin-Jigar	user's song list
+amitabh-bhattacharya	747	lyricist	Amitabh Bhattacharya	user's song list
+amitabh-bhattacharya	747	singers	Varun Jain; Altamash Faridi; Shadab Faridi	user's song list
+amitabh-bhattacharya	747	title	Tere Vaaste	the title it was released under
+amitabh-bhattacharya	759	song	phir-aur-kya-chahiye-18	the same song in the film register and the canons: film, singers and opening agree
+amitabh-bhattacharya	759	composer	Sachin-Jigar	user's song list
+amitabh-bhattacharya	759	lyricist	Amitabh Bhattacharya	user's song list
+amitabh-bhattacharya	759	title	Phir Aur Kya Chahiye	the title it was released under
+amitabh-bhattacharya	807	title	Ilahi (Unplugged)	MTV Unplugged recording
+amitabh-bhattacharya	807	film	MTV Unplugged Season 3	one spelling for one film
+anand-bakshi	956	song	mere-mehboob-21	the same song in the film register and the canons: film, singers and opening agree
+anand-bakshi	1718	year	1971	film register: year of release
+anand-bakshi	2145	take	a short clip	YouTube's own title, description and length (video 2AlS7e55NWE): Part 3, 72 seconds
+anand-bakshi	2492	film	Julie	one spelling for one film
+anand-bakshi	2526	title	Ye Dostee Ham Naheen Todenge	the opening line as sung; the source cut it or ran it together
+anand-bakshi	3087	film	Abdullah	one spelling for one film
+anand-bakshi	3499	title	Ye Zameen Ga Rahee Hai Asaman Ga Raha Hai	the opening line as sung; the source cut it or ran it together
+anand-bakshi	3499	film	Teri Kasam	one spelling for one film
+anand-bakshi	4069	singers	Lata Mangeshkar; Babla Mehta	Wikipedia: Babla Mehta (Chandni, 1989)
+animals	32	composer	Traditional; Alan Price (arrangement)	Wikipedia
+animals	32	year	1964	Wikipedia
+animals	32	take	live, 1983	YouTube's own title, description and length (video 8AppAjl88e0): the 1983 reunion concert
+anna-kendrick	30	composer	A. P. Carter; Luisa Gerstein; Heloise Tunstall-Behrens	Wikipedia
+anna-kendrick	30	lyricist	A. P. Carter; Luisa Gerstein; Heloise Tunstall-Behrens	Wikipedia
+anna-kendrick	30	year	2013	Wikipedia
+anna-kendrick	30	title	Cups (When I’m Gone)	Wikipedia
+anup-ghoshal	127	composer	Satyajit Ray	Wikipedia: Goopy Gyne Bagha Byne
+anup-ghoshal	127	lyricist	Satyajit Ray	Wikipedia: Goopy Gyne Bagha Byne
+anup-ghoshal	127	film	Goopy Gyne Bagha Byne	Wikipedia: Goopy Gyne Bagha Byne
+anup-ghoshal	127	year	1969	Wikipedia: Goopy Gyne Bagha Byne
+anup-ghoshal	127	place	calcutta	the film's or the singer's own country or city, not its distributor's
+ar-rahman	1251	song	kabhi-kabhi-aditi-38	the same song in the film register and the canons: film, singers and opening agree
+ar-rahman	1251	composer	A R Rahman	user's song list
+ar-rahman	1251	lyricist	Abbas Tyrewala	user's song list
+ar-rahman	1251	film	Jaane Tu... Ya Jaane Na	user's song list
+ar-rahman	1251	year	2008	user's song list
+ar-rahman	1251	title	Kabhi Kabhi Aditi	user's song list
+arijit-singh	2	song	chahun-main-ya-naa-39	the same song in the film register and the canons: film, singers and opening agree
+arijit-singh	57	song	gerua-11	the same song in the film register and the canons: film, singers and opening agree
+arijit-singh	57	composer	Pritam	user's song list
+arijit-singh	57	lyricist	Amitabh Bhattacharya	user's song list
+arijit-singh	188	song	khamoshiyan-title-track-40	the same song in the film register and the canons: film, singers and opening agree
+arijit-singh	188	youtube	-	YouTube's own title, description and length (video 5x2itWoudIA): all the songs of the film in one, 38 minutes
+arijit-singh	192	song	bolna-41	the same song in the film register and the canons: film, singers and opening agree
+arijit-singh	210	song	suno-na-sangemarmar-42	the same song in the film register and the canons: film, singers and opening agree
+arijit-singh	305	song	zaalima-12	the same song in the film register and the canons: film, singers and opening agree
+arijit-singh	311	song	hawayein-43	the same song in the film register and the canons: film, singers and opening agree
+arijit-singh	311	composer	Pritam	user's song list
+arijit-singh	311	lyricist	Irshad Kamil	user's song list
+arijit-singh	311	title	Hawayein	the title it was released under
+arijit-singh	373	song	kalank-title-track-duet-version-13	the same song in the film register and the canons: film, singers and opening agree
+arijit-singh	373	composer	Pritam	Wikipedia: Kalank
+arijit-singh	373	lyricist	Amitabh Bhattacharya	Wikipedia: Kalank
+arijit-singh	385	song	ve-maahi-44	the same song in the film register and the canons: film, singers and opening agree
+arijit-singh	385	singers	Arijit Singh; Asees Kaur	user's song list
+arijit-singh	428	song	apna-bana-le-14	the same song in the film register and the canons: film, singers and opening agree
+arijit-singh	428	composer	Sachin-Jigar	user's song list
+arijit-singh	428	lyricist	Amitabh Bhattacharya	user's song list
+arijit-singh	428	singers	Arijit Singh	user's song list
+arijit-singh	428	title	Apna Bana Le	the title it was released under
+arijit-singh	487	song	qaafirana-6	the same song in the film register and the canons: film, singers and opening agree
+arijit-singh	487	composer	Amit Trivedi	user's song list
+arijit-singh	487	lyricist	Amitabh Bhattacharya	user's song list
+arijit-singh	542	song	tum-hi-ho-45	the same song in the film register and the canons: film, singers and opening agree
+arijit-singh	542	title	Tum Hi Ho	the title it was released under
+arijit-singh	699	song	kesariya-16	the same song in the film register and the canons: film, singers and opening agree
+arijit-singh	699	composer	Pritam	user's song list
+arijit-singh	699	lyricist	Amitabh Bhattacharya	user's song list
+arijit-singh	699	film	Brahmāstra: Part One – Shiva	user's song list
+arijit-singh	699	title	Kesariya	the title it was released under
+arijit-singh	811	song	shayad-46	the same song in the film register and the canons: film, singers and opening agree
+arijit-singh	811	composer	Pritam	user's song list
+arijit-singh	811	lyricist	Irshad Kamil	user's song list
+arijit-singh	811	title	Shayad	the title it was released under
+arijit-singh	860	song	phir-aur-kya-chahiye-18	the same song in the film register and the canons: film, singers and opening agree
+arijit-singh	860	composer	Sachin-Jigar	user's song list
+arijit-singh	860	lyricist	Amitabh Bhattacharya	user's song list
+arijit-singh	860	title	Phir Aur Kya Chahiye	the title it was released under
+arijit-singh	893	title	Ilahi (Unplugged)	MTV Unplugged recording
+arijit-singh	893	film	MTV Unplugged Season 3	one spelling for one film
+asha	2474	song	pyar-par-bas-to-nahin-hai-mera-lekin-47	the same song in the film register and the canons: film, singers and opening agree
+asha	2582	song	abhee-na-jao-chhod-kar-ki-dil-abhee-48	the same song in the film register and the canons: film, singers and opening agree
+asha	2582	film	Hum Dono	one spelling for one film
+asha	2642	song	leke-pahala-pahala-pyar-bhar-ke-ankh-49	the same song in the film register and the canons: film, singers and opening agree
+asha	4850	song	bahut-shukriya-badee-meharabanee-mer-52	the same song in the film register and the canons: film, singers and opening agree
+asha	4851	song	aap-yoon-hee-agar-hamase-milate-rahe-53	the same song in the film register and the canons: film, singers and opening agree
+asha	4852	song	main-pyar-ka-rahee-hoon-teree-zulf-k-54	the same song in the film register and the canons: film, singers and opening agree
+asha	4869	song	in-havaon-men-in-fizaon-men-tujhako-56	the same song in the film register and the canons: film, singers and opening agree
+asha	4869	composer	Ravi	user's song list
+asha	4869	lyricist	Sahir Ludhianvi	user's song list
+asha	4869	title	Tujhko Mera Pyar Pukare	user's song list
+asha	4872	song	in-havaon-men-in-fizaon-men-tujhako-56	the same song in the film register and the canons: film, singers and opening agree
+asha	4872	composer	Ravi	user's song list
+asha	4872	lyricist	Sahir Ludhianvi	user's song list
+asha	4872	title	Tujhko Mera Pyar Pukare	user's song list
+asha	4905	song	ham-jab-simat-ke-aapakee-bahon-men-a-59	the same song in the film register and the canons: film, singers and opening agree
+asha	4906	song	kaun-aaya-ki-nigahon-men-chamak-jag-60	the same song in the film register and the canons: film, singers and opening agree
+asha	4949	song	jaie-aap-kahan-jayenge-ye-nazar-laut-63	the same song in the film register and the canons: film, singers and opening agree
+asha	5148	song	ho-mere-sona-re-sona-re-sona-re-de-d-64	the same song in the film register and the canons: film, singers and opening agree
+asha	5637	song	3-chura-liya-hai-tumane-jo-dil-ko-na-67	the same song in the film register and the canons: film, singers and opening agree
+asha	5914	title	Reshmi Shalwar Kurta Jali Ka	the opening line as sung; the source cut it or ran it together
+asha	5915	song	mang-ke-sath-tumhara-mainne-mang-liy-69	the same song in the film register and the canons: film, singers and opening agree
+asha	6301	song	in-ankhon-kee-mastee-ke-mastane-haza-70	the same song in the film register and the canons: film, singers and opening agree
+asha	6301	composer	Khayyam	user's song list
+asha	6301	lyricist	Shahryar	user's song list
+asha	6301	film	Umrao Jaan	one spelling for one film
+asha	6341	song	kisee-mod-pe-bhee-na-ye-sath-toote-l-71	the same song in the film register and the canons: film, singers and opening agree
+asha	6341	film	Yeh Vaada Raha	one spelling for one film
+atif-aslam	16	song	tera-hone-laga-hoon	the same song in the register and the canon
+atif-aslam	16	composer	Pritam	user's song list
+atif-aslam	16	lyricist	Ashish Pandit	user's song list
+atif-aslam	16	singers	Atif Aslam; Alisha Chinai	user's song list
+atif-aslam	18	song	tu-jaane-na-tu-jaane-na-81	the same song in the film register and the canons: film, singers and opening agree
+atif-aslam	18	composer	Pritam	user's song list
+atif-aslam	18	lyricist	Irshad Kamil	user's song list
+atif-aslam	18	singers	Atif Aslam	user's song list
+atif-aslam	90	song	main-rang-sharbato-ka-tu-mithe-ghat-82	the same song in the film register and the canons: film, singers and opening agree
+atif-aslam	90	film	Phata Poster Nikhla Hero	one spelling for one film
+atif-aslam	90	youtube	-	YouTube's own title, description and length (video GnzZyGQi2ps): 146 seconds; the other video holds the whole song
+atif-aslam	99	composer	Pritam	user's song list
+atif-aslam	99	lyricist	Amitabh Bhattacharya	user's song list
+atif-aslam	104	song	jine-laga-hoon-84	the same song in the film register and the canons: film, singers and opening agree
+atif-aslam	119	song	jeena-jeena-85	the same song in the film register and the canons: film, singers and opening agree
+barry-tuckwell	16	composer	Wolfgang Amadeus Mozart	Mozart catalogue
+beatles	61	composer	John Lennon; Paul McCartney	Wikipedia
+beatles	61	lyricist	John Lennon; Paul McCartney	Wikipedia
+beatles	61	year	1966	Wikipedia
+beatles	87	composer	George Harrison	Wikipedia
+beatles	87	lyricist	George Harrison	Wikipedia
+beatles	87	year	1969	Wikipedia
+billy-joel	15	composer	Billy Joel	Wikipedia
+billy-joel	15	lyricist	Billy Joel	Wikipedia
+billy-joel	15	year	1973	Wikipedia
+bj-thomas	2	composer	Burt Bacharach	Wikipedia
+bj-thomas	2	lyricist	Hal David	Wikipedia
+bj-thomas	2	year	1969	Wikipedia
+bob-dylan	12	composer	Bob Dylan	Wikipedia
+bob-dylan	12	lyricist	Bob Dylan	Wikipedia
+bob-dylan	12	year	1963	Wikipedia
+bob-dylan	352	composer	Bob Dylan	Wikipedia
+bob-dylan	352	lyricist	Bob Dylan	Wikipedia
+bob-dylan	352	year	1973	Wikipedia
+bob-dylan	352	film	Pat Garrett and Billy the Kid	Wikipedia
+bobby-goldsboro	2	composer	Bobby Russell	Wikipedia
+bobby-goldsboro	2	lyricist	Bobby Russell	Wikipedia
+bobby-goldsboro	2	year	1968	Wikipedia
+bobby-mcferrin	20	composer	Bobby McFerrin	Wikipedia
+bobby-mcferrin	20	lyricist	Bobby McFerrin	Wikipedia
+bobby-mcferrin	20	year	1988	Wikipedia
+bruce-springsteen	26	composer	Bruce Springsteen	Wikipedia
+bruce-springsteen	26	lyricist	Bruce Springsteen	Wikipedia
+bruce-springsteen	26	year	1975	Wikipedia
+bruce-springsteen	83	composer	Bruce Springsteen	Wikipedia
+bruce-springsteen	83	lyricist	Bruce Springsteen	Wikipedia
+bruce-springsteen	83	year	1984	Wikipedia
+bruno-mars	17	composer	Bruno Mars; Philip Lawrence; Ari Levine; K’naan	Wikipedia
+bruno-mars	17	lyricist	Bruno Mars; Philip Lawrence; Ari Levine; K’naan	Wikipedia
+bruno-mars	17	year	2010	Wikipedia
+bruno-mars	46	composer	Bruno Mars; Philip Lawrence; Ari Levine	Wikipedia
+bruno-mars	46	lyricist	Bruno Mars; Philip Lawrence; Ari Levine	Wikipedia
+bruno-mars	46	year	2010	Wikipedia
+bruno-mars	162	composer	Bruno Mars; Philip Lawrence; Christopher Brody Brown	Wikipedia
+bruno-mars	162	lyricist	Bruno Mars; Philip Lawrence; Christopher Brody Brown	Wikipedia
+bruno-mars	162	year	2016	Wikipedia
+bruno-mars	358	composer	Bruno Mars; Anderson .Paak; D’Mile; Christopher Brody Brown	Wikipedia
+bruno-mars	358	lyricist	Bruno Mars; Anderson .Paak; D’Mile; Christopher Brody Brown	Wikipedia
+bruno-mars	358	year	2021	Wikipedia
+bruno-mars	358	title	Leave the Door Open	Wikipedia
+bruno-mars	358	singers	Bruno Mars; Anderson .Paak	Wikipedia
+bryan-adams	123	composer	Bryan Adams; Michael Kamen; Robert John “Mutt” Lange	Wikipedia
+bryan-adams	123	lyricist	Bryan Adams; Michael Kamen; Robert John “Mutt” Lange	Wikipedia
+bryan-adams	123	year	1991	Wikipedia
+bryan-adams	123	film	Robin Hood: Prince of Thieves	Wikipedia
+bryan-adams	123	take	live, 1996	YouTube's own title, description and length (video La0IJPt0t4Q): Live At Wembley 1996
+byrds	37	composer	Bob Dylan	Wikipedia
+byrds	37	lyricist	Bob Dylan	Wikipedia
+byrds	37	year	1965	Wikipedia
+cab-calloway	21	composer	Cab Calloway; Irving Mills; Clarence Gaskill	Wikipedia
+cab-calloway	21	lyricist	Cab Calloway; Irving Mills; Clarence Gaskill	Wikipedia
+cab-calloway	21	year	1931	Wikipedia
+charlie-rich	29	composer	Billy Sherrill; Norro Wilson; Rory Bourke	user's song list
+charlie-rich	29	lyricist	Billy Sherrill; Norro Wilson; Rory Bourke	user's song list
+charlie-rich	29	year	1973	user's song list
+cliff-richard	43	composer	Mort Garson	Wikipedia
+cliff-richard	43	lyricist	Earl Shuman	Wikipedia
+cliff-richard	43	year	1961	Wikipedia
+daniel-boone	2	composer	Daniel Boone; Rod McQueen	Wikipedia
+daniel-boone	2	lyricist	Daniel Boone; Rod McQueen	Wikipedia
+daniel-boone	2	year	1972	Wikipedia
+darshan-raval	12	composer	Darshan Raval	Wikipedia: Darshan Raval
+darshan-raval	12	lyricist	A. M. Turaz	Wikipedia: Darshan Raval
+darshan-raval	95	composer	Darshan Raval	Wikipedia: Darshan Raval
+darshan-raval	95	lyricist	Youngveer	Wikipedia: Darshan Raval
+darshan-raval	95	take	a short clip	YouTube's own title, description and length (video E159x3XAhBw): 59 seconds
+dhvani-bhanushali	33	composer	Tanishk Bagchi	user's song list
+dhvani-bhanushali	33	lyricist	Arafat Mehmood	user's song list
+dhvani-bhanushali	33	take	live, a short clip	YouTube's own title, description and length (video 6dCJLoBVeAQ): VAASTE (Live), 73 seconds
+dnce	4	composer	Joe Jonas; Justin Tranter; Mattias Larsson; Robin Fredriksson	Wikipedia
+dnce	4	lyricist	Joe Jonas; Justin Tranter; Mattias Larsson; Robin Fredriksson	Wikipedia
+dnce	4	year	2015	Wikipedia
+domenico-modugno	15	composer	Domenico Modugno	Wikipedia
+domenico-modugno	15	lyricist	Franco Migliacci; Domenico Modugno	Wikipedia
+domenico-modugno	15	year	1958	Wikipedia
+don-gibson	24	composer	Paul Hampton	Wikipedia
+don-gibson	24	lyricist	Hal David	Wikipedia
+don-gibson	24	year	1961	Wikipedia
+don-mclean	30	composer	Don McLean	Wikipedia
+don-mclean	30	lyricist	Don McLean	Wikipedia
+don-mclean	30	year	1971	Wikipedia
+eddie-cantor	75	composer	Joseph Meyer	Wikipedia
+eddie-cantor	75	lyricist	Buddy DeSylva	Wikipedia
+eddie-cantor	75	year	1925	Wikipedia
+eddy-arnold	596	composer	Tex Owens	Wikipedia
+eddy-arnold	596	lyricist	Tex Owens	Wikipedia
+eddy-arnold	596	film	-	Wikipedia
+eddy-arnold	596	title	Cattle Call	Wikipedia
+eddy-arnold	614	composer	Bob Nolan	Wikipedia
+eddy-arnold	614	lyricist	Bob Nolan	Wikipedia
+eddy-arnold	614	film	-	Wikipedia
+eddy-arnold	614	title	Cool Water	Wikipedia
+elton-john	80	composer	Elton John	Wikipedia
+elton-john	80	lyricist	Bernie Taupin	Wikipedia
+elton-john	80	year	1973	Wikipedia
+ennio-morricone	194	composer	Ennio Morricone	Wikipedia
+ennio-morricone	194	year	1964	Wikipedia
+ennio-morricone	194	film	A Fistful of Dollars	Wikipedia
+ennio-morricone	194	title	Per un pugno di dollari	Wikipedia
+ennio-morricone	4357	composer	Ennio Morricone	Wikipedia
+ennio-morricone	4357	year	1966	Wikipedia
+ennio-morricone	4357	film	The Good, the Bad and the Ugly	Wikipedia
+ennio-morricone	4357	youtube	-	YouTube's own title, description and length (video AVUZiLFPJhc): The Ecstasy of Gold, another piece of the film
+europe	12	composer	Joey Tempest	Wikipedia
+europe	12	lyricist	Joey Tempest	Wikipedia
+europe	12	year	1986	Wikipedia
+everly-brothers	50	composer	Boudleaux Bryant; Felice Bryant	Wikipedia
+everly-brothers	50	lyricist	Boudleaux Bryant; Felice Bryant	Wikipedia
+everly-brothers	50	year	1958	Wikipedia
+farida-khanum	105	composer	Sohail Rana	Wikipedia: Aaj Jaane Ki Zid Na Karo
+farida-khanum	105	lyricist	Fayyaz Hashmi	Wikipedia: Aaj Jaane Ki Zid Na Karo
+farida-khanum	105	film	Coke Studio Season 8	user's file is this recording
+farida-khanum	105	year	2015	user's file is this recording
+farida-khanum	105	place	pak	the film's or the singer's own country or city, not its distributor's
+fats-domino	298	composer	Hank Williams; Moon Mullican	Wikipedia
+fats-domino	298	lyricist	Hank Williams; Moon Mullican	Wikipedia
+fats-domino	298	year	1961	Wikipedia
+gajendra-verma	5	composer	Gajendra Verma	user's song list
+gajendra-verma	5	lyricist	Gajendra Verma	user's song list
+geeta-dutt	4353	film	Mr. & Mrs. '55	one spelling for one film
+geeta-dutt	4354	song	jane-kahan-mera-jigar-gaya-ji-140	the same song in the film register and the canons: film, singers and opening agree
+geeta-dutt	4354	composer	O P Nayyar	user's song list
+geeta-dutt	4354	lyricist	Majrooh Sultanpuri	user's song list
+geeta-dutt	4354	film	Mr. & Mrs. '55	one spelling for one film
+geeta-dutt	4361	film	Mr. & Mrs. '55	one spelling for one film
+geeta-dutt	5411	song	hum-aap-ki-ankhon-mein-146	the same song in the film register and the canons: film, singers and opening agree
+geeta-dutt	5411	film	Pyaasa	one spelling for one film
+geeta-dutt	8170	song	jane-kahan-mera-jigar-gaya-ji-140	the same song in the film register and the canons: film, singers and opening agree
+geeta-dutt	8170	composer	O P Nayyar	user's song list
+geeta-dutt	8170	lyricist	Majrooh Sultanpuri	user's song list
+geeta-dutt	8170	film	Mr. & Mrs. '55	one spelling for one film
+geeta-dutt	8182	composer	O P Nayyar	user's song list
+geeta-dutt	8182	lyricist	Majrooh Sultanpuri	user's song list
+gene-autry	68	composer	Daniel E. Kelley	Wikipedia
+gene-autry	68	lyricist	Brewster Higley	Wikipedia
+ghulam-ali	9	year	1982	film register: year of release
+ghulam-ali	9	film	Nikaah	one spelling for one film
+ghulam-ali	16	lyricist	Mohsin Naqvi	the poem is by Mohsin Naqvi
+ghulam-ali	145	lyricist	Akbar Allahabadi	user's song list
+ghulam-ali	147	lyricist	Nasir Kazmi	user's song list
+ghulam-ali	153	lyricist	Masroor Anwar	user's song list
+ghulam-ali	221	film	Live in Concert 2	one spelling for one film
+ghulam-ali	221	lyricist	Adeem Hashmi	rekhta.org
+ghulam-mohammed	630	film	Dil-E-Nadan	one spelling for one film
+ghulam-mohammed	712	title	Nuktachin Hai Gham-E-Dil, Usako Sunaye Na Bane	the opening line as sung; the source cut it or ran it together
+ghulam-mohammed	720	title	Dil-E-Nadan Tujhe Hua Kya Hai, Akhir Is Dard Ki Dava	the opening line as sung; the source cut it or ran it together
+ghulam-mohammed	858	title	Chalate Chalate, Yoon Hee Koee Mil Gaya Tha	the opening line as sung; the source cut it or ran it together
+glen-campbell	382	composer	Larry Weiss	Wikipedia
+glen-campbell	382	lyricist	Larry Weiss	Wikipedia
+glen-campbell	382	year	1975	Wikipedia
+gulzar	525	composer	R. D. Burman	HFGK
+gulzar	525	lyricist	Gulzar	HFGK
+gulzar	974	song	bol-na-halke-halke-173	the same song in the film register and the canons: film, singers and opening agree
+handsome-family	27	composer	Brett Sparks	Wikipedia
+handsome-family	27	lyricist	Rennie Sparks	Wikipedia
+handsome-family	27	year	2003	Wikipedia
+hank-snow	337	composer	Geoff Mack	Wikipedia
+hank-snow	337	lyricist	Geoff Mack	Wikipedia
+hank-snow	337	year	1962	Wikipedia
+hank-williams	16	composer	Hank Williams	Wikipedia
+hank-williams	16	lyricist	Hank Williams	Wikipedia
+hank-williams	16	year	1948	Wikipedia
+harry-belafonte	633	composer	Traditional; Harry Belafonte; Lord Burgess; William Attaway	Wikipedia
+harry-belafonte	633	lyricist	Traditional; Harry Belafonte; Lord Burgess; William Attaway	Wikipedia
+harry-belafonte	633	year	1956	Wikipedia
+harry-belafonte	633	title	Banana Boat (Day-O)	Wikipedia
+hasrat-jaipuri	1950	song	mujhko-apne-gale-laga-lo-185	the same song in the film register and the canons: film, singers and opening agree
+hasrat-jaipuri	2457	song	raat-aur-din-lata	HFGK lists Lata's and Mukesh's recordings apart
+hasrat-jaipuri	2457	singers	Lata Mangeshkar	HFGK lists Lata's and Mukesh's recordings apart
+heart	12	composer	Ann Wilson; Nancy Wilson	Wikipedia
+heart	12	lyricist	Ann Wilson; Nancy Wilson	Wikipedia
+heart	12	year	1975	Wikipedia
+heart	12	take	live	YouTube's own title, description and length (video bwxJRcCGXbM): LIVE
+hemant	974	title	Teri Duniya Men Jine Se To Behatar Hai Ki Mar Jayen	the opening line as sung; the source cut it or ran it together
+hemant	1514	film	Pyaasa	one spelling for one film
+hemant	1913	title	Na Tum Hamen Jano	user's song list
+hindi-films	40136	film	Shahjehan	one spelling for one film
+hindi-films	51514	title	Nuktachin Hai Gham-E-Dil, Usako Sunaye Na Bane	the opening line as sung; the source cut it or ran it together
+hindi-films	51520	title	Dil-E-Nadan Tujhe Hua Kya Hai, Akhir Is Dard Ki Dava	the opening line as sung; the source cut it or ran it together
+hindi-films	53010	composer	O P Nayyar	film register
+hindi-films	53010	lyricist	Saroj Mohini Nayyar	film register
+hindi-films	53010	film	Mr. & Mrs. '55	one spelling for one film
+hindi-films	58442	title	Salam-E-Hasarat Qabul Kar Lo, Meri Muhabbat Qabul Kar Lo	the opening line as sung; the source cut it or ran it together
+hindi-films	61851	song	mujhko-apne-gale-laga-lo-185	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	62695	film	Geet Gaya Pattharon Ne	one spelling for one film
+hindi-films	64209	song	kaun-aaya-ki-nigahon-men-chamak-jag-60	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	68781	singers	Kavi Pradeep	HFGK
+hindi-films	68781	title	Sukh Dukh Donon Rahate Jisamen Jeevan Hai Vo Ganv, Kabhee Dhoop Kabhee Chhanv	the opening line as sung; the source cut it or ran it together
+hindi-films	72914	film	Julie	one spelling for one film
+hindi-films	78994	song	hontho-se-chhu-lo-tum-mera-geet-amar-226	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	79330	song	zindagee-jab-bhee-teree-bazm-men-lat-227	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	79330	film	Umrao Jaan	one spelling for one film
+hindi-films	79405	title	Hoga Tumase Pyara Kaun	the opening line as sung; the source cut it or ran it together
+hindi-films	79531	song	tum-itna-jo-muskura-rahe-ho-arth-229	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	79531	year	1982	film register: year of release
+hindi-films	79531	film	Arth	HFGK
+hindi-films	79531	composer	Jagjit Singh	user's song list
+hindi-films	79531	lyricist	Kaifi Azmi	user's song list
+hindi-films	79531	title	Tum Itna Jo Muskura Rahe Ho	the opening line as sung; the source cut it or ran it together
+hindi-films	79532	song	jhuki-jhuki-si-nazar-beqarar-hai-ke-230	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	79532	year	1982	film register: year of release
+hindi-films	79532	film	Arth	HFGK
+hindi-films	79532	composer	Jagjit Singh; Chitra Singh	HFGK
+hindi-films	80047	title	Huzoor Is Qadar Bhee Na Itara Ke Chalie	the opening line as sung; the source cut it or ran it together
+hindi-films	80104	film	Nikaah	one spelling for one film
+hindi-films	80105	film	Nikaah	one spelling for one film
+hindi-films	80350	song	tumako-dekhaa-to-ye-khayaal-aayaa-zi-235	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	80350	year	1982	film register: year of release
+hindi-films	80350	film	Saath Saath	HFGK
+hindi-films	80356	song	yun-zindagi-ki-raah-mein-236	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	80356	year	1982	film register: year of release
+hindi-films	80356	film	Saath Saath	HFGK
+hindi-films	80356	composer	Kuldeep Singh	HFGK
+hindi-films	80356	singers	Chitra Singh	HFGK
+hindi-films	80554	title	Ye Zameen Ga Rahee Hai Asaman Ga Raha Hai	the opening line as sung; the source cut it or ran it together
+hindi-films	80554	film	Teri Kasam	one spelling for one film
+hindi-films	81531	film	Razia Sultan	one spelling for one film
+hindi-films	82995	title	Sanjh Dhale Gagan Tale Ham Kitane Ekakee	the opening line as sung; the source cut it or ran it together
+hindi-films	91929	song	phir-aur-kya-chahiye-18	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	91929	composer	Sachin-Jigar	user's song list
+hindi-films	91929	lyricist	Amitabh Bhattacharya	user's song list
+hindi-films	91929	title	Phir Aur Kya Chahiye	the title it was released under
+hindi-films	91930	song	tere-vaaste-17	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	91930	composer	Sachin-Jigar	user's song list
+hindi-films	91930	lyricist	Amitabh Bhattacharya	user's song list
+hindi-films	91930	singers	Varun Jain; Altamash Faridi; Shadab Faridi	user's song list
+hindi-films	91930	title	Tere Vaaste	the title it was released under
+hindi-films	92220	song	kesariya-16	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	92220	composer	Pritam	user's song list
+hindi-films	92220	lyricist	Amitabh Bhattacharya	user's song list
+hindi-films	92220	film	Brahmāstra: Part One – Shiva	user's song list
+hindi-films	92220	title	Kesariya	the title it was released under
+hindi-films	92420	song	apna-bana-le-14	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	92420	composer	Sachin-Jigar	user's song list
+hindi-films	92420	lyricist	Amitabh Bhattacharya	user's song list
+hindi-films	92420	singers	Arijit Singh	user's song list
+hindi-films	92420	title	Apna Bana Le	the title it was released under
+hindi-films	92680	song	rubaaiyaan-9	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	93193	song	shayad-46	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	93193	composer	Pritam	user's song list
+hindi-films	93193	lyricist	Irshad Kamil	user's song list
+hindi-films	93193	title	Shayad	the title it was released under
+hindi-films	93636	song	ve-maahi-44	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	93636	singers	Arijit Singh; Asees Kaur	user's song list
+hindi-films	93718	song	kalank-title-track-duet-version-13	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	93718	composer	Pritam	Wikipedia: Kalank
+hindi-films	93718	lyricist	Amitabh Bhattacharya	Wikipedia: Kalank
+hindi-films	93835	composer	Pritam	user's song list
+hindi-films	93835	lyricist	Amitabh Bhattacharya	user's song list
+hindi-films	94349	song	qaafirana-6	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	94349	composer	Amit Trivedi	user's song list
+hindi-films	94349	lyricist	Amitabh Bhattacharya	user's song list
+hindi-films	94818	song	zaalima-12	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	95010	song	hawayein-43	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	95010	composer	Pritam	user's song list
+hindi-films	95010	lyricist	Irshad Kamil	user's song list
+hindi-films	95010	title	Hawayein	the title it was released under
+hindi-films	95566	composer	Amaal Mallik	user's song list
+hindi-films	95566	lyricist	Kumaar	user's song list
+hindi-films	95566	singers	Arijit Singh; Tulsi Kumar; Amaal Mallik	user's song list
+hindi-films	95599	song	bolna-41	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	95611	song	ikk-kudi-4	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	95611	composer	Amit Trivedi	user's song list
+hindi-films	95611	lyricist	Shiv Kumar Batalvi	user's song list
+hindi-films	96339	song	jeena-jeena-85	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	96413	composer	A R Rahman	user's song list
+hindi-films	96413	lyricist	Irshad Kamil	user's song list
+hindi-films	96430	song	khamoshiyan-title-track-40	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	96449	composer	Pritam	user's song list
+hindi-films	96449	lyricist	Amitabh Bhattacharya	user's song list
+hindi-films	96616	song	gerua-11	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	96616	composer	Pritam	user's song list
+hindi-films	96616	lyricist	Amitabh Bhattacharya	user's song list
+hindi-films	97101	song	zehnaseeb-tujhe-chahu-betahasha-269	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	97101	composer	Vishal-Shekhar	Wikipedia: Hasee Toh Phasee
+hindi-films	97101	lyricist	Amitabh Bhattacharya	Wikipedia: Hasee Toh Phasee
+hindi-films	97133	place	ind	the film's or the singer's own country or city, not its distributor's
+hindi-films	97173	song	suno-na-sangemarmar-42	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	97282	lyricist	Sayeed Quadri	user's song list
+hindi-films	97386	composer	Mithoon	Wikipedia: Ek Villain
+hindi-films	97386	lyricist	Mithoon	Wikipedia: Ek Villain
+hindi-films	97386	singers	Mohammed Irfan	Wikipedia: Ek Villain
+hindi-films	97387	singers	Mustafa Zahid	Mithoon composed it
+hindi-films	97748	song	tum-hi-ho-45	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	97748	title	Tum Hi Ho	the title it was released under
+hindi-films	97750	song	chahun-main-ya-naa-39	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	97874	composer	Ram Sampath	user's song list
+hindi-films	97874	lyricist	Munna Dhiman	user's song list
+hindi-films	97955	song	manjha-3	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	97955	composer	Amit Trivedi	user's song list
+hindi-films	97955	lyricist	Swanand Kirkire	user's song list
+hindi-films	97979	song	sawaar-loon-2	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	97979	composer	Amit Trivedi	user's song list
+hindi-films	97979	lyricist	Amitabh Bhattacharya	user's song list
+hindi-films	98035	song	main-rang-sharbato-ka-tu-mithe-ghat-82	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	98035	film	Phata Poster Nikhla Hero	one spelling for one film
+hindi-films	98056	song	tum-tak-tum-tak-284	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	98056	film	Raanjhanaa	one spelling for one film
+hindi-films	98067	song	jine-laga-hoon-84	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	98164	composer	Pritam	user's song list
+hindi-films	98164	lyricist	Amitabh Bhattacharya	user's song list
+hindi-films	98165	composer	Pritam	user's song list
+hindi-films	98165	lyricist	Amitabh Bhattacharya	user's song list
+hindi-films	98541	composer	Pritam	user's song list
+hindi-films	98541	lyricist	Neelesh Misra	user's song list
+hindi-films	98542	song	chal-banaye-aashiyaa-duet-288	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	98542	composer	Pritam	user's song list
+hindi-films	98542	lyricist	Swanand Kirkire	user's song list
+hindi-films	98581	composer	Pritam	user's song list
+hindi-films	98581	lyricist	Amitabh Bhattacharya	user's song list
+hindi-films	99077	composer	Vishal-Shekhar	user's song list
+hindi-films	99077	lyricist	Panchhi Jalonvi	user's song list
+hindi-films	99197	composer	Vishal-Shekhar	user's song list
+hindi-films	99197	lyricist	Rajat Arora	user's song list
+hindi-films	99260	composer	A R Rahman	user's song list
+hindi-films	99260	lyricist	Irshad Kamil	user's song list
+hindi-films	99260	singers	Harshdeep Kaur	user's song list
+hindi-films	99260	place	ind	the film's or the singer's own country or city, not its distributor's
+hindi-films	99725	composer	Shankar-Ehsaan-Loy	user's song list
+hindi-films	99725	lyricist	Niranjan Iyengar	user's song list
+hindi-films	99725	place	ind	the film's or the singer's own country or city, not its distributor's
+hindi-films	99768	song	ho-tora-saajan-aayo-tore-des-bahara-295	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	99768	composer	Vishal-Shekhar	Wikipedia: I Hate Luv Storys
+hindi-films	99768	lyricist	Kumaar	Wikipedia: I Hate Luv Storys
+hindi-films	99768	title	Bahara	Wikipedia: I Hate Luv Storys
+hindi-films	99815	song	gal-mitthi-mitthi-5	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	100314	composer	Rajesh Roshan	Wikipedia: Kites (lyrics by Nasir Faraaz and Asif Ali Beg)
+hindi-films	100314	lyricist	Nasir Faraaz	Wikipedia: Kites (lyrics by Nasir Faraaz and Asif Ali Beg)
+hindi-films	100432	song	aaj-din-chadheya-tere-rang-warga-299	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	100432	composer	Pritam	user's song list
+hindi-films	100432	lyricist	Irshad Kamil	user's song list
+hindi-films	100453	song	tu-jaane-na-tu-jaane-na-81	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	100453	composer	Pritam	user's song list
+hindi-films	100453	lyricist	Irshad Kamil	user's song list
+hindi-films	100453	singers	Atif Aslam	user's song list
+hindi-films	100455	song	tera-hone-laga-hoon	the same song in the register and the canon
+hindi-films	100455	composer	Pritam	user's song list
+hindi-films	100455	lyricist	Ashish Pandit	user's song list
+hindi-films	100455	singers	Atif Aslam; Alisha Chinai	user's song list
+hindi-films	100490	composer	A R Rahman	user's song list
+hindi-films	100490	lyricist	Prasoon Joshi	user's song list
+hindi-films	100496	composer	A R Rahman	user's song list
+hindi-films	100496	lyricist	Prasoon Joshi	user's song list
+hindi-films	100992	song	kehne-ko-jashn-e-bahaara-hai-302	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	100992	composer	A R Rahman	user's song list
+hindi-films	100992	lyricist	Javed Akhtar	user's song list
+hindi-films	101012	song	khuda-jaane-ke-main-fida-hu-303	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	101012	composer	Vishal-Shekhar	user's song list
+hindi-films	101012	lyricist	Anvita Dutt Guptan	user's song list
+hindi-films	101045	composer	Salim-Sulaiman	user's song list
+hindi-films	101045	lyricist	Jaideep Sahni	user's song list
+hindi-films	101049	song	kabhi-kabhi-aditi-38	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	101049	composer	A R Rahman	user's song list
+hindi-films	101049	lyricist	Abbas Tyrewala	user's song list
+hindi-films	101049	film	Jaane Tu... Ya Jaane Na	user's song list
+hindi-films	101049	year	2008	user's song list
+hindi-films	101049	title	Kabhi Kabhi Aditi	user's song list
+hindi-films	101521	composer	Vishal-Shekhar	user's song list
+hindi-films	101521	lyricist	Vishal Dadlani	user's song list
+hindi-films	101521	place	ind	the film's or the singer's own country or city, not its distributor's
+hindi-films	101525	composer	Vishal-Shekhar	user's song list
+hindi-films	101525	lyricist	Kumaar	user's song list
+hindi-films	101525	place	ind	the film's or the singer's own country or city, not its distributor's
+hindi-films	101617	composer	A R Rahman	user's song list
+hindi-films	101617	lyricist	Gulzar	user's song list
+hindi-films	101661	composer	Pritam	user's song list
+hindi-films	101661	lyricist	Irshad Kamil	user's song list
+hindi-films	102113	song	mitwa-kahe-dhadkane-tujhase-kya-312	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	102113	composer	Shankar-Ehsaan-Loy	user's song list
+hindi-films	102113	lyricist	Javed Akhtar	user's song list
+hindi-films	102142	composer	Shantanu Moitra	user's song list
+hindi-films	102142	lyricist	Swanand Kirkire	user's song list
+hindi-films	103308	composer	Anu Malik	user's song list
+hindi-films	103308	lyricist	Javed Akhtar	user's song list
+hindi-films	104193	song	allah-ke-bande-hans-de-315	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	105021	composer	Harris Jayaraj	Wikipedia: Rehnaa Hai Terre Dil Mein
+hindi-films	105021	lyricist	Sameer	Wikipedia: Rehnaa Hai Terre Dil Mein
+hindi-films	105663	composer	Ismail Darbar	user's song list
+hindi-films	105663	lyricist	Mehboob Kotwal	user's song list
+hindi-films	105663	singers	KK; Dominique Cerejo	user's song list
+hindi-films	106554	song	sandese-aate-hain-ki-ghar-kab-aaoge-319	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	106554	composer	Anu Malik	user's song list
+hindi-films	106554	lyricist	Javed Akhtar	user's song list
+hindi-films	107755	composer	Anand-Milind	user's song list
+hindi-films	107755	lyricist	Sameer	user's song list
+hindi-films	108406	title	Dil Hoom Hoom Kare (Male)	the opening line as sung; the source cut it or ran it together
+hindi-films	109700	song	yaad-piya-ki-aaye-haye-raam-322	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	109700	composer	Laxmikant-Pyarelal	user's song list
+hindi-films	110342	composer	Raam Laxman	user's song list
+hindi-films	110342	lyricist	Dev Kohli	user's song list
+hindi-films	110809	song	so-gaya-ye-jaha-so-gaya-aasama-324	the same song in the film register and the canons: film, singers and opening agree
+hindi-films	110809	composer	Laxmikant-Pyarelal	user's song list
+hindi-films	110809	lyricist	Javed Akhtar	user's song list
+hindi-films	110809	singers	Nitin Mukesh; Shabbir Kumar; Alka Yagnik	user's song list
+hitesh-sonik	131	film	Coke Studio at MTV Season 3	one spelling for one film
+imagine-dragons	204	composer	Imagine Dragons; Justin Tranter; Mattias Larsson; Robin Fredriksson	Wikipedia
+imagine-dragons	204	lyricist	Imagine Dragons; Justin Tranter; Mattias Larsson; Robin Fredriksson	Wikipedia
+imagine-dragons	204	year	2017	Wikipedia
+irshad-kamil	2	song	chahun-main-ya-naa-39	the same song in the film register and the canons: film, singers and opening agree
+irshad-kamil	27	song	main-rang-sharbato-ka-tu-mithe-ghat-82	the same song in the film register and the canons: film, singers and opening agree
+irshad-kamil	27	film	Phata Poster Nikhla Hero	one spelling for one film
+irshad-kamil	49	song	tum-tak-tum-tak-284	the same song in the film register and the canons: film, singers and opening agree
+irshad-kamil	49	film	Raanjhanaa	one spelling for one film
+irshad-kamil	109	song	tu-jaane-na-tu-jaane-na-81	the same song in the film register and the canons: film, singers and opening agree
+irshad-kamil	109	composer	Pritam	user's song list
+irshad-kamil	109	lyricist	Irshad Kamil	user's song list
+irshad-kamil	109	singers	Atif Aslam	user's song list
+irshad-kamil	133	song	isq-risk-332	the same song in the film register and the canons: film, singers and opening agree
+irshad-kamil	133	composer	Sohail Sen	user's song list
+irshad-kamil	133	lyricist	Irshad Kamil	user's song list
+irshad-kamil	176	song	aaj-din-chadheya-tere-rang-warga-299	the same song in the film register and the canons: film, singers and opening agree
+irshad-kamil	176	composer	Pritam	user's song list
+irshad-kamil	176	lyricist	Irshad Kamil	user's song list
+irshad-kamil	289	song	hawayein-43	the same song in the film register and the canons: film, singers and opening agree
+irshad-kamil	289	composer	Pritam	user's song list
+irshad-kamil	289	lyricist	Irshad Kamil	user's song list
+irshad-kamil	289	title	Hawayein	the title it was released under
+irshad-kamil	709	song	shayad-46	the same song in the film register and the canons: film, singers and opening agree
+irshad-kamil	709	composer	Pritam	user's song list
+irshad-kamil	709	lyricist	Irshad Kamil	user's song list
+irshad-kamil	709	title	Shayad	the title it was released under
+irshad-kamil	807	title	Tum Se Hi (Unplugged)	MTV Unplugged recording
+irshad-kamil	807	film	MTV Unplugged Season 1	one spelling for one film
+jackson-5	38	composer	Berry Gordy; Freddie Perren; Alphonzo Mizell; Deke Richards	Wikipedia
+jackson-5	38	lyricist	Berry Gordy; Freddie Perren; Alphonzo Mizell; Deke Richards	Wikipedia
+jackson-5	38	year	1970	Wikipedia
+jagjit-kaur	294	year	1982	film register: year of release
+jagjit-kaur	294	film	Bazaar	film register
+jagjit-kaur	294	place	bombay	the film's or the singer's own country or city, not its distributor's
+jagjit-singh	28	song	yun-zindagi-ki-raah-mein-236	the same song in the film register and the canons: film, singers and opening agree
+jagjit-singh	28	year	1982	film register: year of release
+jagjit-singh	28	film	Saath Saath	HFGK
+jagjit-singh	28	composer	Kuldeep Singh	HFGK
+jagjit-singh	28	singers	Chitra Singh	HFGK
+jagjit-singh	63	song	tum-itna-jo-muskura-rahe-ho-arth-229	the same song in the film register and the canons: film, singers and opening agree
+jagjit-singh	63	year	1982	film register: year of release
+jagjit-singh	63	film	Arth	HFGK
+jagjit-singh	63	composer	Jagjit Singh	user's song list
+jagjit-singh	63	lyricist	Kaifi Azmi	user's song list
+jagjit-singh	63	title	Tum Itna Jo Muskura Rahe Ho	the opening line as sung; the source cut it or ran it together
+jagjit-singh	178	song	tumako-dekhaa-to-ye-khayaal-aayaa-zi-235	the same song in the film register and the canons: film, singers and opening agree
+jagjit-singh	178	year	1982	film register: year of release
+jagjit-singh	178	film	Saath Saath	HFGK
+jagjit-singh	184	song	hontho-se-chhu-lo-tum-mera-geet-amar-226	the same song in the film register and the canons: film, singers and opening agree
+jagjit-singh	189	song	jhuki-jhuki-si-nazar-beqarar-hai-ke-230	the same song in the film register and the canons: film, singers and opening agree
+jagjit-singh	189	year	1982	film register: year of release
+jagjit-singh	189	film	Arth	HFGK
+jagjit-singh	189	composer	Jagjit Singh; Chitra Singh	HFGK
+jagmohan-sursagar	2	film	-	not a film song
+jan-nisar-akhtar	818	song	yeh-dil-aur-unki-nigahon-ke-saye-347	the same song in the film register and the canons: film, singers and opening agree
+jan-nisar-akhtar	818	year	1973	film register: year of release
+jan-nisar-akhtar	818	composer	Jaidev	user's song list
+jan-nisar-akhtar	818	lyricist	Jan Nisar Akhtar	user's song list
+jan-nisar-akhtar	955	song	5-ap-yoon-asalon-se-guzarate-rahe-di-348	the same song in the film register and the canons: film, singers and opening agree
+jan-nisar-akhtar	955	year	1977	film register: year of release
+jan-nisar-akhtar	1027	title	Ai Dil-E-Nadan, Arazoo Kya Hai, Justajoo Kya Hai	the opening line as sung; the source cut it or ran it together
+jan-nisar-akhtar	1027	film	Razia Sultan	one spelling for one film
+javed-akhtar	50	song	tumako-dekhaa-to-ye-khayaal-aayaa-zi-235	the same song in the film register and the canons: film, singers and opening agree
+javed-akhtar	50	year	1982	film register: year of release
+javed-akhtar	50	film	Saath Saath	HFGK
+javed-akhtar	60	song	yun-zindagi-ki-raah-mein-236	the same song in the film register and the canons: film, singers and opening agree
+javed-akhtar	60	year	1982	film register: year of release
+javed-akhtar	60	film	Saath Saath	HFGK
+javed-akhtar	60	composer	Kuldeep Singh	HFGK
+javed-akhtar	60	singers	Chitra Singh	HFGK
+javed-akhtar	133	song	sandese-aate-hain-ki-ghar-kab-aaoge-319	the same song in the film register and the canons: film, singers and opening agree
+javed-akhtar	133	composer	Anu Malik	user's song list
+javed-akhtar	133	lyricist	Javed Akhtar	user's song list
+javed-akhtar	193	song	mitwa-kahe-dhadkane-tujhase-kya-312	the same song in the film register and the canons: film, singers and opening agree
+javed-akhtar	193	composer	Shankar-Ehsaan-Loy	user's song list
+javed-akhtar	193	lyricist	Javed Akhtar	user's song list
+javed-akhtar	254	song	kehne-ko-jashn-e-bahaara-hai-302	the same song in the film register and the canons: film, singers and opening agree
+javed-akhtar	254	composer	A R Rahman	user's song list
+javed-akhtar	254	lyricist	Javed Akhtar	user's song list
+javed-akhtar	316	song	so-gaya-ye-jaha-so-gaya-aasama-324	the same song in the film register and the canons: film, singers and opening agree
+javed-akhtar	316	composer	Laxmikant-Pyarelal	user's song list
+javed-akhtar	316	lyricist	Javed Akhtar	user's song list
+javed-akhtar	316	singers	Nitin Mukesh; Shabbir Kumar; Alka Yagnik	user's song list
+javed-akhtar	762	song	gal-mitthi-mitthi-5	the same song in the film register and the canons: film, singers and opening agree
+javed-akhtar	762	take	a remix	YouTube's own title, description and length (video NzWMkzF2nzI): Bombay Bounce Dhol Mix
+javed-akhtar	1043	title	Main Jahaan Rahoon (Unplugged)	MTV Unplugged recording
+javed-akhtar	1043	film	MTV Unplugged Season 5	one spelling for one film
+javed-akhtar	1043	youtube	-	YouTube's own title, description and length (video ZQlH0D_GPiE): the film's version, sung by Krishna Beuraa, not the Unplugged one
+jay-sean	41	composer	Jay Sean and others	Wikipedia
+jay-sean	41	year	2009	Wikipedia
+jean-wiener	24	composer	Jean Wiener	BnF record
+jean-wiener	24	year	1954	BnF record
+jean-wiener	24	film	Touchez pas au grisbi	BnF record
+jean-wiener	24	singers	Jean Wetzel	BnF record
+jimmy-dean	92	composer	Jimmy Dean	Wikipedia
+jimmy-dean	92	lyricist	Jimmy Dean	Wikipedia
+jimmy-dean	92	year	1961	Wikipedia
+jimmy-dean	92	title	Big Bad John	Wikipedia
+john-lennon	20	composer	John Lennon	Wikipedia
+john-lennon	20	lyricist	John Lennon; Yoko Ono	Wikipedia
+john-lennon	20	year	1971	Wikipedia
+john-lennon	20	film	Imagine	Wikipedia
+johnny-cash	22	composer	Johnny Cash	Wikipedia
+johnny-cash	22	lyricist	Johnny Cash	Wikipedia
+johnny-cash	22	year	1956	Wikipedia
+kaifi-azmi	577	song	main-ye-soch-kar-usake-dar-se-utha-t-361	the same song in the film register and the canons: film, singers and opening agree
+kaifi-azmi	577	year	1964	film register: year of release
+kaifi-azmi	911	title	Chalate Chalate, Yoon Hee Koee Mil Gaya Tha	the opening line as sung; the source cut it or ran it together
+kaifi-azmi	1184	song	jhuki-jhuki-si-nazar-beqarar-hai-ke-230	the same song in the film register and the canons: film, singers and opening agree
+kaifi-azmi	1184	year	1982	film register: year of release
+kaifi-azmi	1184	film	Arth	HFGK
+kaifi-azmi	1184	composer	Jagjit Singh; Chitra Singh	HFGK
+kenny-rogers	2	composer	Roger Bowling; Billy Edd Wheeler	Wikipedia
+kenny-rogers	2	lyricist	Roger Bowling; Billy Edd Wheeler	Wikipedia
+kenny-rogers	2	year	1979	Wikipedia
+kenny-rogers	31	composer	Don Schlitz	Wikipedia
+kenny-rogers	31	lyricist	Don Schlitz	Wikipedia
+kenny-rogers	31	year	1978	Wikipedia
+khayyam	215	title	Sham-E-Gham Ki Qasam, Aj Ghamagin Hain Ham	the opening line as sung; the source cut it or ran it together
+khayyam	468	film	Kabhie Kabhie	one spelling for one film
+khayyam	489	song	5-ap-yoon-asalon-se-guzarate-rahe-di-348	the same song in the film register and the canons: film, singers and opening agree
+khayyam	489	year	1977	film register: year of release
+khayyam	569	year	1982	film register: year of release
+khayyam	569	film	Dil-E-Nadaan	one spelling for one film
+khayyam	597	song	in-ankhon-kee-mastee-ke-mastane-haza-70	the same song in the film register and the canons: film, singers and opening agree
+khayyam	597	composer	Khayyam	user's song list
+khayyam	597	lyricist	Shahryar	user's song list
+khayyam	597	film	Umrao Jaan	one spelling for one film
+khayyam	598	song	zindagee-jab-bhee-teree-bazm-men-lat-227	the same song in the film register and the canons: film, singers and opening agree
+khayyam	598	film	Umrao Jaan	one spelling for one film
+khayyam	598	youtube	-	YouTube's own title, description and length (video Ff4FIPLqhR0): sung by Nirnay Baghel for a stage musical, not Talat Aziz
+khayyam	620	song	phir-chhidee-rat-bat-phoolon-kee-rat-375	the same song in the film register and the canons: film, singers and opening agree
+khayyam	620	year	1982	film register: year of release
+khayyam	620	film	Bazaar	film register
+khayyam	662	title	Ai Dil-E-Nadan, Arazoo Kya Hai, Justajoo Kya Hai	the opening line as sung; the source cut it or ran it together
+khayyam	662	film	Razia Sultan	one spelling for one film
+khayyam	752	song	paon-padun-tore-shyam-376	the same song in the film register and the canons: film, singers and opening agree
+khayyam	752	composer	Khayyam	HFGK non-film list
+khayyam	752	lyricist	Madhukar Rajasthani	HFGK non-film list
+khayyam	752	film	-	HFGK non-film list
+khayyam	752	title	Paon Padun Tore Shyam	HFGK non-film list
+khayyam	871	song	paon-padun-tore-shyam-376	the same song in the film register and the canons: film, singers and opening agree
+khayyam	871	composer	Khayyam	HFGK non-film list
+khayyam	871	lyricist	Madhukar Rajasthani	HFGK non-film list
+khayyam	871	film	-	HFGK non-film list
+khayyam	871	title	Paon Padun Tore Shyam	HFGK non-film list
+kishore	2564	song	khvab-ho-tum	HFGK lists the song twice in Teen Deviyan
+kishore	3072	year	1971	film register: year of release
+kishore	3073	year	1971	film register: year of release
+kishore	3079	year	1971	film register: year of release
+kishore	3134	title	Phoolon Ke Rang Se, Dil Kee Kalam Se	the opening line as sung; the source cut it or ran it together
+kishore	3954	title	Gum Hai Kisee Ke Pyar Men Dil Subah-Sham	the opening line as sung; the source cut it or ran it together
+kishore	4801	title	Mera Jeevan Kora Kagaz Kora Hee Rah Gaya	the opening line as sung; the source cut it or ran it together
+kishore	4988	title	Dil Aisa Kisee Ne Mera Toda	the opening line as sung; the source cut it or ran it together
+kishore	5207	title	Ye Dostee Ham Naheen Todenge	the opening line as sung; the source cut it or ran it together
+kishore	6286	composer	R. D. Burman	HFGK
+kishore	6286	lyricist	Gulzar	HFGK
+kishore	8037	song	kisee-mod-pe-bhee-na-ye-sath-toote-l-71	the same song in the film register and the canons: film, singers and opening agree
+kishore	8037	film	Yeh Vaada Raha	one spelling for one film
+kishore	9479	song	mere-mehboob-21	the same song in the film register and the canons: film, singers and opening agree
+kishore	12563	composer	R. D. Burman	user's song list
+kishore	12563	lyricist	Rajinder Krishan	user's song list
+kishore	12563	title	Mere Bhole Balam	user's song list
+kumaar	126	song	ho-tora-saajan-aayo-tore-des-bahara-295	the same song in the film register and the canons: film, singers and opening agree
+kumaar	126	composer	Vishal-Shekhar	Wikipedia: I Hate Luv Storys
+kumaar	126	lyricist	Kumaar	Wikipedia: I Hate Luv Storys
+kumaar	126	title	Bahara	Wikipedia: I Hate Luv Storys
+lata	2692	youtube	-	YouTube's own title, description and length (video GIuOyJImcyM): credited to Hemant Kumar alone: his solo, not the duet
+lata	3008	title	Is Intazar-E-Shauq Ko	the opening line as sung; the source cut it or ran it together
+lata	3012	archive	-	the file is "Yeh Duniya Usi Ki" (Gharana, 1961)
+lata	3915	youtube	-	YouTube's own title, description and length (video _6ZlWLtN0Gk): titled as Talat Mehmood's version
+lata	7443	take	a remix	YouTube's own title, description and length (video 6tmDC24OuhU): Jab Saiyaan x Tadpaoge Tadpa Lo, 133 seconds
+lata	7539	archive	-	the file is "Teri Nazron Ka Ishara" (Zindagi Aur Maut, 1965)
+lata	8052	title	Chanda Re Mori Patiyan Le Ja	user's song list
+lata	9388	lyricist	Gulzar	the song is Gulzar's; Shailendra wrote the film's others
+lata	9693	song	jo-wada-kiya-woh-nibhana-padega-pt-2-476	the same song in the film register and the canons: film, singers and opening agree
+lata	9888	song	zara-si-aahat-hoti-hai-482	the same song in the film register and the canons: film, singers and opening agree
+lata	9888	year	1964	film register: year of release
+lata	9888	composer	Madan Mohan	HFGK
+lata	9888	lyricist	Kaifi Azmi	HFGK
+lata	10134	youtube	-	YouTube's own title, description and length (video DE7M8M-vcTQ): a 2018 remake sung by Jonita Gandhi
+lata	11269	song	raat-aur-din-lata	HFGK lists Lata's and Mukesh's recordings apart
+lata	11269	singers	Lata Mangeshkar	HFGK lists Lata's and Mukesh's recordings apart
+lata	11457	song	tumhari-nazar-kyon-khafa-ho-gayi-505	the same song in the film register and the canons: film, singers and opening agree
+lata	11729	youtube	-	YouTube's own title, description and length (video oi2rxULAAX8): Part 2; the other video holds part 1
+lata	12417	youtube	-	YouTube's own title, description and length (video VIAZFX5rLdY): a new rendition by Deepshikha Raina
+lata	12772	title	Chalate Chalate, Yoon Hee Koee Mil Gaya Tha	the opening line as sung; the source cut it or ran it together
+lata	13215	title	Gum Hai Kisee Ke Pyar Men Dil Subah-Sham	the opening line as sung; the source cut it or ran it together
+lata	13684	song	yeh-dil-aur-unki-nigahon-ke-saye-347	the same song in the film register and the canons: film, singers and opening agree
+lata	13684	year	1973	film register: year of release
+lata	13684	composer	Jaidev	user's song list
+lata	13684	lyricist	Jan Nisar Akhtar	user's song list
+lata	13962	title	Roz Sham Atee Thee Magar Aisee Na Thee	the opening line as sung; the source cut it or ran it together
+lata	14143	title	Is Mod Se Jate Hain, Kuchh Sust Qadam Raste, Kuchh Tez Qadam Rahen	the opening line as sung; the source cut it or ran it together
+lata	14288	film	Julie	one spelling for one film
+lata	15123	song	5-ap-yoon-asalon-se-guzarate-rahe-di-348	the same song in the film register and the canons: film, singers and opening agree
+lata	15123	year	1977	film register: year of release
+lata	15125	title	Pal Bhar Men Ye Kya Ho Gaya, Vo Main Gaee Vo Man Gaya	the opening line as sung; the source cut it or ran it together
+lata	15710	title	Rimajhim Gire Savan, Sulag Sulag Jae Man	the opening line as sung; the source cut it or ran it together
+lata	16213	year	1982	film register: year of release
+lata	16213	film	Dil-E-Nadaan	one spelling for one film
+lata	16535	song	phir-chhidee-rat-bat-phoolon-kee-rat-375	the same song in the film register and the canons: film, singers and opening agree
+lata	16535	year	1982	film register: year of release
+lata	16535	film	Bazaar	film register
+lata	16538	year	1982	film register: year of release
+lata	16538	film	Bazaar	film register
+lata	16538	place	bombay	the film's or the singer's own country or city, not its distributor's
+lata	17038	title	Ai Dil-E-Nadan, Arazoo Kya Hai, Justajoo Kya Hai	the opening line as sung; the source cut it or ran it together
+lata	17038	film	Razia Sultan	one spelling for one film
+lata	17039	title	Jalata Hai Badan, Pyas Bhadakee Hai	the opening line as sung; the source cut it or ran it together
+lata	17039	film	Razia Sultan	one spelling for one film
+lata	17393	year	1984	film register: year of release
+lata	17393	film	Utsav	film register
+lata	17393	composer	Laxmikant-Pyarelal	film register
+lata	17393	lyricist	Vasant Dev	film register
+lata	17393	singers	Lata Mangeshkar; Asha Bhosle	film register
+lata	17393	place	bombay	the film's or the singer's own country or city, not its distributor's
+lata	18306	singers	Lata Mangeshkar; Babla Mehta	Wikipedia: Babla Mehta (Chandni, 1989)
+lata	18503	year	1991	film register: year of release
+lata	19737	song	jo-wada-kiya-woh-nibhana-padega-pt-2-476	the same song in the film register and the canons: film, singers and opening agree
+lata	19737	take	the sad version	YouTube's own title, description and length (video JnBS20Z0uLM): Jo Wada Kiya Woh Nibhana Padega (Sad)
+lata	19766	youtube	-	YouTube's own title, description and length (video By8CtGgRjfE): a new rendition by Arpita Chakraborty
+lata	19957	song	tumhari-nazar-kyon-khafa-ho-gayi-505	the same song in the film register and the canons: film, singers and opening agree
+lata	20448	song	kabhi-kabhi-duet	two recordings: the duet, and Mukesh alone
+lata	20448	title	Kabhi Kabhi Mere Dil Mein	Wikipedia: Kabhie Kabhie
+lata	20448	film	Kabhie Kabhie	one spelling for one film
+lata	21042	year	1983	film register: year of release
+lata	21042	composer	R. D. Burman	film register
+lata	21042	lyricist	Gulzar	film register
+lata	21042	place	bombay	the film's or the singer's own country or city, not its distributor's
+lata	22078	song	2-banhon-men-chale-a-o-ho-hamase-san-554	the same song in the film register and the canons: film, singers and opening agree
+lata	22078	composer	R. D. Burman	Wikipedia: Anamika (1973 film)
+lata	22078	lyricist	Majrooh Sultanpuri	Wikipedia: Anamika (1973 film)
+lata	22078	film	Anamika	Wikipedia: Anamika (1973 film)
+lata	22078	year	1973	Wikipedia: Anamika (1973 film)
+lata	50118	song	yeh-dil-aur-unki-nigahon-ke-saye-347	the same song in the film register and the canons: film, singers and opening agree
+lata	50118	year	1973	film register: year of release
+lata	50118	composer	Jaidev	user's song list
+lata	50118	lyricist	Jan Nisar Akhtar	user's song list
+lata	50185	song	zara-si-aahat-hoti-hai-482	the same song in the film register and the canons: film, singers and opening agree
+lata	50185	year	1964	film register: year of release
+lata	50185	composer	Madan Mohan	HFGK
+lata	50185	lyricist	Kaifi Azmi	HFGK
+laxmikant-pyarelal	2167	title	Sanjh Dhale Gagan Tale Ham Kitane Ekakee	the opening line as sung; the source cut it or ran it together
+laxmikant-pyarelal	2822	song	mere-mehboob-21	the same song in the film register and the canons: film, singers and opening agree
+laxmikant-pyarelal	3207	song	hui-sham-unka-khayal-aa-gaya-557	the same song in the film register and the canons: film, singers and opening agree
+laxmikant-pyarelal	3389	song	yaad-piya-ki-aaye-haye-raam-322	the same song in the film register and the canons: film, singers and opening agree
+laxmikant-pyarelal	3389	composer	Laxmikant-Pyarelal	user's song list
+laxmikant-pyarelal	3431	song	so-gaya-ye-jaha-so-gaya-aasama-324	the same song in the film register and the canons: film, singers and opening agree
+laxmikant-pyarelal	3431	composer	Laxmikant-Pyarelal	user's song list
+laxmikant-pyarelal	3431	lyricist	Javed Akhtar	user's song list
+laxmikant-pyarelal	3431	singers	Nitin Mukesh; Shabbir Kumar; Alka Yagnik	user's song list
+leon-redbone	43	composer	Traditional	Wikipedia
+leon-redbone	43	year	1975	Wikipedia
+leon-redbone	43	place	usa	the film's or the singer's own country or city, not its distributor's
+los-churumbeles-de-espana	18	composer	Juan Solano; Basilio García Cabello; Ricardo Freire	UCLA Frontera Collection: Victor 23-6248
+los-churumbeles-de-espana	18	lyricist	Juan Solano; Basilio García Cabello; Ricardo Freire	UCLA Frontera Collection: Victor 23-6248
+los-churumbeles-de-espana	18	year	-	1999 is a reissue; the first issue is undated
+louis-prima	183	composer	Richard M. Sherman; Robert B. Sherman	Wikipedia
+louis-prima	183	lyricist	Richard M. Sherman; Robert B. Sherman	Wikipedia
+louis-prima	183	year	1967	Wikipedia
+louis-prima	183	film	The Jungle Book	Wikipedia
+louis-prima	183	title	I Wan’na Be Like You	Wikipedia
+lumineers	33	composer	Wesley Schultz; Jeremiah Fraites	Wikipedia
+lumineers	33	lyricist	Wesley Schultz; Jeremiah Fraites	Wikipedia
+lumineers	33	year	2016	Wikipedia
+madan-mohan	1095	song	main-ye-soch-kar-usake-dar-se-utha-t-361	the same song in the film register and the canons: film, singers and opening agree
+madan-mohan	1095	year	1964	film register: year of release
+madan-mohan	1146	film	Sharabi	one spelling for one film
+madan-mohan	1147	film	Sharabi	one spelling for one film
+madan-mohan	1324	youtube	-	YouTube's own title, description and length (video xi0aooZDD6w): Part 2; the other video holds part 1
+mahendra-kapoor	2136	song	in-havaon-men-in-fizaon-men-tujhako-56	the same song in the film register and the canons: film, singers and opening agree
+mahendra-kapoor	2136	composer	Ravi	user's song list
+mahendra-kapoor	2136	lyricist	Sahir Ludhianvi	user's song list
+mahendra-kapoor	2136	title	Tujhko Mera Pyar Pukare	user's song list
+mahendra-kapoor	2347	film	Geet Gaya Pattharon Ne	one spelling for one film
+mahendra-kapoor	2754	song	ham-jab-simat-ke-aapakee-bahon-men-a-59	the same song in the film register and the canons: film, singers and opening agree
+mahendra-kapoor	3216	song	he-sss-neele-gagan-ke-tale-dharatee-585	the same song in the film register and the canons: film, singers and opening agree
+mahendra-kapoor	3216	year	1967	film register: year of release
+mahendra-kapoor	3218	year	1967	film register: year of release
+mahendra-kapoor	3220	year	1967	film register: year of release
+mahendra-kapoor	3221	song	tum-agar-sath-dene-ka-vada-karo-main-588	the same song in the film register and the canons: film, singers and opening agree
+mahendra-kapoor	3221	year	1967	film register: year of release
+majrooh	347	film	Shahjehan	one spelling for one film
+majrooh	689	title	Sham-E-Gham Ki Qasam, Aj Ghamagin Hain Ham	the opening line as sung; the source cut it or ran it together
+majrooh	927	film	Mr. & Mrs. '55	one spelling for one film
+majrooh	931	song	jane-kahan-mera-jigar-gaya-ji-140	the same song in the film register and the canons: film, singers and opening agree
+majrooh	931	composer	O P Nayyar	user's song list
+majrooh	931	lyricist	Majrooh Sultanpuri	user's song list
+majrooh	931	film	Mr. & Mrs. '55	one spelling for one film
+majrooh	1393	youtube	-	YouTube's own title, description and length (video ZNlNujLkePI): a cover by the band SANAM
+majrooh	1815	title	Na Tum Hamen Jano	user's song list
+majrooh	2053	song	jaie-aap-kahan-jayenge-ye-nazar-laut-63	the same song in the film register and the canons: film, singers and opening agree
+majrooh	2084	song	khvab-ho-tum	HFGK lists the song twice in Teen Deviyan
+majrooh	2093	song	khvab-ho-tum	HFGK lists the song twice in Teen Deviyan
+majrooh	2181	song	ho-mere-sona-re-sona-re-sona-re-de-d-64	the same song in the film register and the canons: film, singers and opening agree
+majrooh	2299	song	hui-sham-unka-khayal-aa-gaya-557	the same song in the film register and the canons: film, singers and opening agree
+majrooh	2335	youtube	-	YouTube's own title, description and length (video xi0aooZDD6w): Part 2; the other video holds part 1
+majrooh	2653	song	2-banhon-men-chale-a-o-ho-hamase-san-554	the same song in the film register and the canons: film, singers and opening agree
+majrooh	2653	composer	R. D. Burman	Wikipedia: Anamika (1973 film)
+majrooh	2653	lyricist	Majrooh Sultanpuri	Wikipedia: Anamika (1973 film)
+majrooh	2653	film	Anamika	Wikipedia: Anamika (1973 film)
+majrooh	2653	year	1973	Wikipedia: Anamika (1973 film)
+makhdoom	64	song	phir-chhidee-rat-bat-phoolon-kee-rat-375	the same song in the film register and the canons: film, singers and opening agree
+makhdoom	64	year	1982	film register: year of release
+makhdoom	64	film	Bazaar	film register
+maninder-buttar	11	composer	MixSingh	Wikipedia: Maninder Buttar
+maninder-buttar	11	lyricist	Babbu	Wikipedia: Maninder Buttar
+maninder-buttar	11	youtube	-	YouTube's own title, description and length (video PO6nynliE0Q): Sakhiyan2.0, the BellBottom remake with Zara Khan
+mankirt-aulakh	3	composer	DJ Flow	Wikipedia: Singga; lyricsraag.com
+mankirt-aulakh	3	lyricist	Singga	Wikipedia: Singga; lyricsraag.com
+manna-dey	6449	year	1971	film register: year of release
+manna-dey	7240	year	1974	film register: year of release
+marty-robbins	2	composer	Marty Robbins	Wikipedia
+marty-robbins	2	lyricist	Marty Robbins	Wikipedia
+marty-robbins	2	year	1959	Wikipedia
+marty-robbins	30	composer	Marty Robbins	Wikipedia
+marty-robbins	30	lyricist	Marty Robbins	Wikipedia
+marty-robbins	30	year	1959	Wikipedia
+marx-brothers	4	composer	Harry Ruby	Wikipedia
+marx-brothers	4	lyricist	Bert Kalmar	Wikipedia
+marx-brothers	4	year	1932	Wikipedia
+marx-brothers	4	film	Horse Feathers	Wikipedia
+marx-brothers	5	composer	Harry Ruby	Wikipedia
+marx-brothers	5	lyricist	Bert Kalmar	Wikipedia
+marx-brothers	5	year	1932	Wikipedia
+marx-brothers	5	film	Horse Feathers	Wikipedia
+mehdi-hassan	71	year	1964	film register: year of release
+merle-haggard	20	composer	Curly Putman	Wikipedia
+merle-haggard	20	lyricist	Curly Putman	Wikipedia
+michael-giacchino	430	composer	Lalo Schifrin	Wikipedia
+michael-giacchino	430	year	2006	Wikipedia
+michael-giacchino	430	singers	Michael Giacchino	Wikipedia
+mithoon	2	lyricist	Sayeed Quadri	user's song list
+mithoon	138	song	tum-hi-ho-45	the same song in the film register and the canons: film, singers and opening agree
+mithoon	138	title	Tum Hi Ho	the title it was released under
+mithoon	231	title	Banjaara (Unplugged)	MTV Unplugged recording
+mithoon	231	film	MTV Unplugged Season 4	one spelling for one film
+moody-blues	53	composer	Justin Hayward	Wikipedia
+moody-blues	53	lyricist	Justin Hayward	Wikipedia
+moody-blues	53	year	1967	Wikipedia
+mukesh	2929	song	saranga-mukesh	HFGK: two recordings in the film
+mukesh	2929	singers	Mukesh	HFGK: two recordings in the film
+mukesh	2929	year	1961	film register
+mukesh	3706	song	dil-jo-bhi-kahega	MusicBrainz recording f8ae11c6: track 1 of the 1963 record is 'Dil Jo Bhi Kahega', the same recording a later issue calls 'Dil Hi To Hai'
+mukesh	3706	title	Dil Jo Bhee Kahega Manenge, Duniya Men Hamara Dil Hee To Hai	MusicBrainz recording f8ae11c6: track 1 of the 1963 record is 'Dil Jo Bhi Kahega', the same recording a later issue calls 'Dil Hi To Hai'
+mukesh	4897	year	1971	film register: year of release
+mukesh	4898	year	1971	film register: year of release
+mukesh	5986	film	Kabhie Kabhie	one spelling for one film
+mukesh	5992	film	Kabhie Kabhie	one spelling for one film
+mukesh	6582	song	dil-jo-bhi-kahega	MusicBrainz recording f8ae11c6: track 1 of the 1963 record is 'Dil Jo Bhi Kahega', the same recording a later issue calls 'Dil Hi To Hai'
+mukesh	6582	title	Dil Jo Bhee Kahega Manenge, Duniya Men Hamara Dil Hee To Hai	MusicBrainz recording f8ae11c6: track 1 of the 1963 record is 'Dil Jo Bhi Kahega', the same recording a later issue calls 'Dil Hi To Hai'
+mukesh	6963	song	kabhi-kabhi-mukesh	two recordings: the duet, and Mukesh alone
+mukesh	6963	title	Kabhi Kabhi Mere Dil Mein	Wikipedia: Kabhie Kabhie
+mukesh	6963	film	Kabhie Kabhie	one spelling for one film
+mungo-jerry	2	composer	Ray Dorset	Wikipedia
+mungo-jerry	2	lyricist	Ray Dorset	Wikipedia
+mungo-jerry	2	year	1970	Wikipedia
+naushad	393	film	Shahjehan	one spelling for one film
+nusrat	900001	composer	Nusrat Fateh Ali Khan	user's song list
+nusrat	900001	lyricist	Akhtar Hussain Akhtar	saregama.com credits
+op-nayyar	205	film	Mr. & Mrs. '55	one spelling for one film
+op-nayyar	209	song	jane-kahan-mera-jigar-gaya-ji-140	the same song in the film register and the canons: film, singers and opening agree
+op-nayyar	209	composer	O P Nayyar	user's song list
+op-nayyar	209	lyricist	Majrooh Sultanpuri	user's song list
+op-nayyar	209	film	Mr. & Mrs. '55	one spelling for one film
+op-nayyar	426	song	mang-ke-sath-tumhara-mainne-mang-liy-69	the same song in the film register and the canons: film, singers and opening agree
+op-nayyar	673	song	bahut-shukriya-badee-meharabanee-mer-52	the same song in the film register and the canons: film, singers and opening agree
+op-nayyar	676	song	aap-yoon-hee-agar-hamase-milate-rahe-53	the same song in the film register and the canons: film, singers and opening agree
+op-nayyar	692	song	main-pyar-ka-rahee-hoon-teree-zulf-k-54	the same song in the film register and the canons: film, singers and opening agree
+op-nayyar	745	song	jaie-aap-kahan-jayenge-ye-nazar-laut-63	the same song in the film register and the canons: film, singers and opening agree
+p-unnikrishnan	171	composer	A R Rahman	user's song list
+p-unnikrishnan	171	lyricist	Vairamuthu	user's song list
+p-unnikrishnan	171	film	Kadhalan	user's song list
+p-unnikrishnan	171	year	1994	user's song list
+p-unnikrishnan	171	place	madras	the film's or the singer's own country or city, not its distributor's
+parmish-verma	10	composer	Desi Crew	user's song list
+paul-young	8	composer	John Hurley; Ronnie Wilkins	Wikipedia
+paul-young	8	lyricist	John Hurley; Ronnie Wilkins	Wikipedia
+paul-young	8	year	1983	Wikipedia
+perez-prado	136	composer	Louiguy	Wikipedia
+perez-prado	136	year	1954	Wikipedia
+perez-prado	136	singers	Pérez Prado	Wikipedia
+pete-seeger	239	composer	Stephen Foster	Wikipedia; MusicBrainz for the recording
+pete-seeger	239	lyricist	Stephen Foster	Wikipedia; MusicBrainz for the recording
+pete-seeger	239	year	1958	Wikipedia; MusicBrainz for the recording
+peter-paul-and-mary	25	composer	Peter Yarrow	Wikipedia
+peter-paul-and-mary	25	lyricist	Leonard Lipton; Peter Yarrow	Wikipedia
+peter-paul-and-mary	25	year	1963	Wikipedia
+pharrell-williams	248	composer	Pharrell Williams	Wikipedia
+pharrell-williams	248	lyricist	Pharrell Williams	Wikipedia
+pharrell-williams	248	year	2013	Wikipedia
+pharrell-williams	248	film	Despicable Me 2	Wikipedia
+phil-harris	68	composer	Terry Gilkyson	Wikipedia
+phil-harris	68	lyricist	Terry Gilkyson	Wikipedia
+phil-harris	68	year	1967	Wikipedia
+phil-harris	68	film	The Jungle Book	Wikipedia
+pink-floyd	155	composer	Roger Waters	Wikipedia
+pink-floyd	155	lyricist	Roger Waters	Wikipedia
+pink-floyd	155	year	1979	Wikipedia
+pink-floyd	155	youtube	-	YouTube's own title, description and length (video krYK1jWz0Lo): Part 2 of the song, live (PULSE), not Part 1
+pink-floyd	166	composer	Roger Waters	Wikipedia
+pink-floyd	166	lyricist	Roger Waters	Wikipedia
+pink-floyd	166	year	1979	Wikipedia
+piyush-mishra	126	film	Coke Studio at MTV Season 3	one spelling for one film
+piyush-mishra	196	lyricist	Piyush Mishra	user's song list
+police	23	composer	Sting	Wikipedia
+police	23	lyricist	Sting	Wikipedia
+police	23	year	1983	Wikipedia
+pritam	106	song	main-rang-sharbato-ka-tu-mithe-ghat-82	the same song in the film register and the canons: film, singers and opening agree
+pritam	106	film	Phata Poster Nikhla Hero	one spelling for one film
+pritam	321	song	aaj-din-chadheya-tere-rang-warga-299	the same song in the film register and the canons: film, singers and opening agree
+pritam	321	composer	Pritam	user's song list
+pritam	321	lyricist	Irshad Kamil	user's song list
+queen	24	composer	Freddie Mercury	Wikipedia
+queen	24	lyricist	Freddie Mercury	Wikipedia
+queen	24	year	1975	Wikipedia
+queen	138	composer	John Deacon	Wikipedia
+queen	138	lyricist	John Deacon	Wikipedia
+queen	138	year	1984	Wikipedia
+r-d-burman	680	song	ho-mere-sona-re-sona-re-sona-re-de-d-64	the same song in the film register and the canons: film, singers and opening agree
+r-d-burman	855	year	1971	film register: year of release
+r-d-burman	1151	song	2-banhon-men-chale-a-o-ho-hamase-san-554	the same song in the film register and the canons: film, singers and opening agree
+r-d-burman	1151	composer	R. D. Burman	Wikipedia: Anamika (1973 film)
+r-d-burman	1151	lyricist	Majrooh Sultanpuri	Wikipedia: Anamika (1973 film)
+r-d-burman	1151	film	Anamika	Wikipedia: Anamika (1973 film)
+r-d-burman	1151	year	1973	Wikipedia: Anamika (1973 film)
+r-d-burman	1472	title	Ye Dostee Ham Naheen Todenge	the opening line as sung; the source cut it or ran it together
+r-d-burman	1797	film	Abdullah	one spelling for one film
+r-d-burman	2191	song	kisee-mod-pe-bhee-na-ye-sath-toote-l-71	the same song in the film register and the canons: film, singers and opening agree
+r-d-burman	2191	film	Yeh Vaada Raha	one spelling for one film
+rafi	463	film	Shahjehan	one spelling for one film
+rafi	922	take	part 2	YouTube's own title, description and length (video mCCPwTj4vLk): Ye Zindagi Ke Mele (Part 2), 141 seconds
+rafi	2973	title	Man Tarapat Hari Darshan Ko Aj	the opening line as sung; the source cut it or ran it together
+rafi	2975	title	O Duniya Ke Rakhavale, Sun Dard Bhare Mere Nale	the opening line as sung; the source cut it or ran it together
+rafi	3394	title	Devta Tum Ho Mera Sahara	user's song list
+rafi	4512	film	Mr. & Mrs. '55	one spelling for one film
+rafi	4514	song	jane-kahan-mera-jigar-gaya-ji-140	the same song in the film register and the canons: film, singers and opening agree
+rafi	4514	composer	O P Nayyar	user's song list
+rafi	4514	lyricist	Majrooh Sultanpuri	user's song list
+rafi	4514	film	Mr. & Mrs. '55	one spelling for one film
+rafi	4519	film	Mr. & Mrs. '55	one spelling for one film
+rafi	5086	song	yeh-hai-bombay-meri-jaan-714	the same song in the film register and the canons: film, singers and opening agree
+rafi	5086	composer	O P Nayyar	HFGK
+rafi	5086	lyricist	Majrooh Sultanpuri	HFGK
+rafi	5086	title	Yeh Hai Bombay Meri Jaan	HFGK
+rafi	5342	song	main-koi-jhoot-boleya-716	the same song in the film register and the canons: film, singers and opening agree
+rafi	5342	composer	Salil Chowdhury	HFGK
+rafi	5342	lyricist	Prem Dhawan	HFGK
+rafi	5342	title	Main Koi Jhoot Boleya	HFGK
+rafi	6264	song	mang-ke-sath-tumhara-mainne-mang-liy-69	the same song in the film register and the canons: film, singers and opening agree
+rafi	6375	film	Pyaasa	one spelling for one film
+rafi	6383	song	yeh-duniya-agar-milbhi-jaye-to-719	the same song in the film register and the canons: film, singers and opening agree
+rafi	6383	composer	S D Burman	user's song list
+rafi	6383	lyricist	Sahir Ludhianvi	user's song list
+rafi	6383	title	Yeh Duniya Agar Mil Bhi Jaye To	the opening line as sung; the source cut it or ran it together
+rafi	6383	film	Pyaasa	one spelling for one film
+rafi	8194	youtube	SwasEdyZv-A	YouTube's own title, description and length (video SwasEdyZv-A): Mohammed Rafi alone, 277 seconds
+rafi	8200	youtube	-	YouTube's own title, description and length (video SwasEdyZv-A): Mohammed Rafi alone, not the duet
+rafi	8200	archive	-	Internet Archive's file is 255 seconds, as long as Rafi's solo, not the duet
+rafi	8296	title	Chaudahvin Ka Chand Ho Ya Aftab Ho	the opening line as sung; the source cut it or ran it together
+rafi	8300	archive	-	the file is "Zindagi Kya Hai Gham"
+rafi	8746	song	saranga-rafi	HFGK: two recordings in the film
+rafi	8746	singers	Mohammed Rafi	HFGK: two recordings in the film
+rafi	8746	year	1961	film register
+rafi	9119	song	abhee-na-jao-chhod-kar-ki-dil-abhee-48	the same song in the film register and the canons: film, singers and opening agree
+rafi	9119	film	Hum Dono	one spelling for one film
+rafi	9120	film	Hum Dono	one spelling for one film
+rafi	9121	film	Hum Dono	one spelling for one film
+rafi	9779	song	bahut-shukriya-badee-meharabanee-mer-52	the same song in the film register and the canons: film, singers and opening agree
+rafi	9780	song	aap-yoon-hee-agar-hamase-milate-rahe-53	the same song in the film register and the canons: film, singers and opening agree
+rafi	9791	song	main-pyar-ka-rahee-hoon-teree-zulf-k-54	the same song in the film register and the canons: film, singers and opening agree
+rafi	10683	song	jo-wada-kiya-woh-nibhana-padega-pt-2-476	the same song in the film register and the canons: film, singers and opening agree
+rafi	10683	take	the sad version	YouTube's own title, description and length (video JnBS20Z0uLM): Jo Wada Kiya Woh Nibhana Padega (Sad)
+rafi	10709	title	Sau Baar Janam Lenge	user's song list
+rafi	10987	title	Taj Tere Liye Ik Mazhar-E-Ulfat Hi Sahi	HFGK opening line
+rafi	11005	song	main-ye-soch-kar-usake-dar-se-utha-t-361	the same song in the film register and the canons: film, singers and opening agree
+rafi	11005	year	1964	film register: year of release
+rafi	11311	film	Sharabi	one spelling for one film
+rafi	11312	film	Sharabi	one spelling for one film
+rafi	11313	film	Sharabi	one spelling for one film
+rafi	11980	archive	-	the file is "Aise To Na Dekho" of Bheegi Raat, by Rafi and Suman
+rafi	12618	song	ho-mere-sona-re-sona-re-sona-re-de-d-64	the same song in the film register and the canons: film, singers and opening agree
+rafi	12752	youtube	-	YouTube's own title, description and length (video iPx5cZOjIvE): the duet with Asha Bhosle
+rafi	13262	song	tumhari-nazar-kyon-khafa-ho-gayi-505	the same song in the film register and the canons: film, singers and opening agree
+rafi	13440	take	part 1	YouTube's own title, description and length (video c0ExNqgXkXk): Babul Ki Duwayein Leti Jaa (Part 1), 138 seconds
+rafi	13720	take	Rafi's version	YouTube's own title, description and length (video pmeiqIsgKOs): Mohammed Rafi alone
+rafi	14880	year	1971	film register: year of release
+rafi	16109	song	3-chura-liya-hai-tumane-jo-dil-ko-na-67	the same song in the film register and the canons: film, singers and opening agree
+rafi	17645	year	1977	film register: year of release
+rafi	18611	film	Abdullah	one spelling for one film
+rafi	20521	song	yeh-hai-bombay-meri-jaan-714	the same song in the film register and the canons: film, singers and opening agree
+rafi	20521	composer	O P Nayyar	HFGK
+rafi	20521	lyricist	Majrooh Sultanpuri	HFGK
+rafi	20521	title	Yeh Hai Bombay Meri Jaan	HFGK
+rafi	20782	song	mujhko-apne-gale-laga-lo-185	the same song in the film register and the canons: film, singers and opening agree
+rafi	20946	song	hui-sham-unka-khayal-aa-gaya-557	the same song in the film register and the canons: film, singers and opening agree
+rafi	21238	composer	S D Burman	HFGK
+rafi	21238	lyricist	Sahir Ludhianvi	HFGK
+rafi	21238	film	Pyaasa	one spelling for one film
+rafi	21238	place	bombay	the film's or the singer's own country or city, not its distributor's
+rafi	21239	song	hum-aap-ki-ankhon-mein-146	the same song in the film register and the canons: film, singers and opening agree
+rafi	21239	film	Pyaasa	one spelling for one film
+rafi	21241	song	yeh-duniya-agar-milbhi-jaye-to-719	the same song in the film register and the canons: film, singers and opening agree
+rafi	21241	composer	S D Burman	user's song list
+rafi	21241	lyricist	Sahir Ludhianvi	user's song list
+rafi	21241	title	Yeh Duniya Agar Mil Bhi Jaye To	the opening line as sung; the source cut it or ran it together
+rafi	21241	film	Pyaasa	one spelling for one film
+rafi	21283	song	paon-padun-tore-shyam-376	the same song in the film register and the canons: film, singers and opening agree
+rafi	21283	composer	Khayyam	HFGK non-film list
+rafi	21283	lyricist	Madhukar Rajasthani	HFGK non-film list
+rafi	21283	film	-	HFGK non-film list
+rafi	21283	title	Paon Padun Tore Shyam	HFGK non-film list
+rafi	21903	song	main-koi-jhoot-boleya-716	the same song in the film register and the canons: film, singers and opening agree
+rafi	21903	composer	Salil Chowdhury	HFGK
+rafi	21903	lyricist	Prem Dhawan	HFGK
+rafi	21903	title	Main Koi Jhoot Boleya	HFGK
+rafi	22487	composer	Roshan	HFGK
+rafi	22487	lyricist	Sahir Ludhianvi	HFGK
+rafi	22492	composer	O P Nayyar	user's song list
+rafi	22492	lyricist	Majrooh Sultanpuri	user's song list
+rafi	22805	composer	Hemant Kumar	user's song list
+rafi	22805	lyricist	Rajinder Krishan	user's song list
+rafi	22805	title	Yeh Mard Bade Dil Sard Bade (Male)	user's song list
+rafi	22805	take	with Lata's version	YouTube's own title, description and length (video Pj3En6RiI8I): Lata Mangeshkar, Mohd. Rafi, 326 seconds
+rahat	8	title	O Re Piya	the opening line as sung; the source cut it or ran it together
+rahat	8	lyricist	Jaideep Sahni	Wikipedia: Aaja Nachle
+rahat	75	song	teri-ore-teri-ore-833	the same song in the film register and the canons: film, singers and opening agree
+rahat	78	composer	Vishal-Shekhar	user's song list
+rahat	78	lyricist	Kumaar	user's song list
+rahat	78	place	ind	the film's or the singer's own country or city, not its distributor's
+rahat	83	composer	Shahi	Wikipedia: Paap (2003 film)
+rahat	90	song	bol-na-halke-halke-173	the same song in the film register and the canons: film, singers and opening agree
+rahat	159	song	aaj-din-chadheya-tere-rang-warga-299	the same song in the film register and the canons: film, singers and opening agree
+rahat	159	composer	Pritam	user's song list
+rahat	159	lyricist	Irshad Kamil	user's song list
+rahat	648	composer	Pritam	user's song list
+rahat	648	lyricist	Irshad Kamil	user's song list
+rahat	648	film	Once Upon a Time in Mumbaai	user's song list
+rahat	648	place	ind	the film's or the singer's own country or city, not its distributor's
+rahat	651	composer	Shankar-Ehsaan-Loy	user's song list
+rahat	651	lyricist	Niranjan Iyengar	user's song list
+rahat	651	place	ind	the film's or the singer's own country or city, not its distributor's
+rahat	668	composer	Jawad Ahmad	Wikipedia: Virsa (film), Samjhawan
+rahat	668	lyricist	Ahmad Anees	Wikipedia: Virsa (film), Samjhawan
+rahat	668	place	pak	the film's or the singer's own country or city, not its distributor's
+rahat	688	song	isq-risk-332	the same song in the film register and the canons: film, singers and opening agree
+rahat	688	composer	Sohail Sen	user's song list
+rahat	688	lyricist	Irshad Kamil	user's song list
+rahat	701	composer	Pritam	user's song list
+rahat	701	lyricist	Irshad Kamil	user's song list
+rahat	701	title	Rabba Main Toh Mar Gaya Oye (Rahat)	user's song list
+rahat	701	place	ind	the film's or the singer's own country or city, not its distributor's
+raja-mehdi-ali-khan	1559	song	aap-yoon-hee-agar-hamase-milate-rahe-53	the same song in the film register and the canons: film, singers and opening agree
+raja-mehdi-ali-khan	1576	song	main-pyar-ka-rahee-hoon-teree-zulf-k-54	the same song in the film register and the canons: film, singers and opening agree
+raja-mehdi-ali-khan	1753	youtube	-	YouTube's own title, description and length (video HIlurNj5FDU): a 2018 remake sung by Jonita Gandhi
+rajesh-roshan	81	film	Julie	one spelling for one film
+rajesh-roshan	84	film	Julie	one spelling for one film
+rajinder-krishan	903	song	yeh-hawa-yeh-raat-yeh-chandni-840	the same song in the film register and the canons: film, singers and opening agree
+rajinder-krishan	903	year	1952	film register: year of release
+rajinder-krishan	903	composer	Sajjad Hussain	HFGK
+rajinder-krishan	903	lyricist	Rajinder Krishan	HFGK
+rajinder-krishan	903	film	Sangdil	one spelling for one film
+rajinder-krishan	1771	take	a remix	YouTube's own title, description and length (video 6tmDC24OuhU): Jab Saiyaan x Tadpaoge Tadpa Lo, 133 seconds
+rajinder-krishan	2263	film	Sharabi	one spelling for one film
+rajinder-krishan	2264	film	Sharabi	one spelling for one film
+ravi	616	title	Chaudahvin Ka Chand Ho Ya Aftab Ho	the opening line as sung; the source cut it or ran it together
+ravi	886	youtube	-	YouTube's own title, description and length (video 3rMZhb6F7Y0): the duet with Mohammed Rafi
+ravi	938	song	in-havaon-men-in-fizaon-men-tujhako-56	the same song in the film register and the canons: film, singers and opening agree
+ravi	938	composer	Ravi	user's song list
+ravi	938	lyricist	Sahir Ludhianvi	user's song list
+ravi	938	title	Tujhko Mera Pyar Pukare	user's song list
+ravi	1013	title	Sau Baar Janam Lenge	user's song list
+ravi	1113	song	kaun-aaya-ki-nigahon-men-chamak-jag-60	the same song in the film register and the canons: film, singers and opening agree
+ravi	1118	song	ham-jab-simat-ke-aapakee-bahon-men-a-59	the same song in the film register and the canons: film, singers and opening agree
+ravi	1220	song	he-sss-neele-gagan-ke-tale-dharatee-585	the same song in the film register and the canons: film, singers and opening agree
+ravi	1220	year	1967	film register: year of release
+ravi	1226	song	tum-agar-sath-dene-ka-vada-karo-main-588	the same song in the film register and the canons: film, singers and opening agree
+ravi	1226	year	1967	film register: year of release
+ravi	1515	youtube	-	YouTube's own title, description and length (video iW6SaYgVyNo): sung by Kishore Kumar, not Lata Mangeshkar
+ravi	1577	film	Nikaah	one spelling for one film
+rick-astley	29	composer	Mike Stock; Matt Aitken; Pete Waterman	Wikipedia
+rick-astley	29	lyricist	Mike Stock; Matt Aitken; Pete Waterman	Wikipedia
+rick-astley	29	year	1987	Wikipedia
+roberta-flack	3	composer	Charles Fox	Wikipedia
+roberta-flack	3	lyricist	Norman Gimbel	Wikipedia
+roberta-flack	3	year	1973	Wikipedia
+roshan	748	title	Salam-E-Hasarat Qabul Kar Lo, Meri Muhabbat Qabul Kar Lo	the opening line as sung; the source cut it or ran it together
+roshan	1003	title	Taj Tere Liye Ik Mazhar-E-Ulfat Hi Sahi	HFGK opening line
+roy-orbison	51	composer	Roy Orbison; Joe Melson	Wikipedia
+roy-orbison	51	lyricist	Roy Orbison; Joe Melson	Wikipedia
+roy-orbison	51	year	1960	Wikipedia
+roy-orbison	51	take	live, 1987	YouTube's own title, description and length (video D6Aw3ZnqQrY): Black & White Night 30: the 1987 concert
+s-h-bihari	708	song	bahut-shukriya-badee-meharabanee-mer-52	the same song in the film register and the canons: film, singers and opening agree
+s-h-bihari	816	youtube	-	YouTube's own title, description and length (video VXKBUZnLWN0): Twilight Mix, sung by Bhavya Pandit and Abhay Jodhpurkar
+sachin-jigar	2	song	jine-laga-hoon-84	the same song in the film register and the canons: film, singers and opening agree
+sachin-jigar	16	song	jeena-jeena-85	the same song in the film register and the canons: film, singers and opening agree
+sachin-jigar	280	song	apna-bana-le-14	the same song in the film register and the canons: film, singers and opening agree
+sachin-jigar	280	composer	Sachin-Jigar	user's song list
+sachin-jigar	280	lyricist	Amitabh Bhattacharya	user's song list
+sachin-jigar	280	singers	Arijit Singh	user's song list
+sachin-jigar	280	title	Apna Bana Le	the title it was released under
+sachin-jigar	512	song	tere-vaaste-17	the same song in the film register and the canons: film, singers and opening agree
+sachin-jigar	512	composer	Sachin-Jigar	user's song list
+sachin-jigar	512	lyricist	Amitabh Bhattacharya	user's song list
+sachin-jigar	512	singers	Varun Jain; Altamash Faridi; Shadab Faridi	user's song list
+sachin-jigar	512	title	Tere Vaaste	the title it was released under
+sachin-jigar	522	song	phir-aur-kya-chahiye-18	the same song in the film register and the canons: film, singers and opening agree
+sachin-jigar	522	composer	Sachin-Jigar	user's song list
+sachin-jigar	522	lyricist	Amitabh Bhattacharya	user's song list
+sachin-jigar	522	title	Phir Aur Kya Chahiye	the title it was released under
+sahir	434	title	Teri Duniya Men Jine Se To Behatar Hai Ki Mar Jayen	the opening line as sung; the source cut it or ran it together
+sahir	576	song	mang-ke-sath-tumhara-mainne-mang-liy-69	the same song in the film register and the canons: film, singers and opening agree
+sahir	756	title	Salam-E-Hasarat Qabul Kar Lo, Meri Muhabbat Qabul Kar Lo	the opening line as sung; the source cut it or ran it together
+sahir	925	youtube	-	YouTube's own title, description and length (video 3rMZhb6F7Y0): the duet with Mohammed Rafi
+sahir	979	song	in-havaon-men-in-fizaon-men-tujhako-56	the same song in the film register and the canons: film, singers and opening agree
+sahir	979	composer	Ravi	user's song list
+sahir	979	lyricist	Sahir Ludhianvi	user's song list
+sahir	979	title	Tujhko Mera Pyar Pukare	user's song list
+sahir	1088	title	Taj Tere Liye Ik Mazhar-E-Ulfat Hi Sahi	HFGK opening line
+sahir	1142	song	kaun-aaya-ki-nigahon-men-chamak-jag-60	the same song in the film register and the canons: film, singers and opening agree
+sahir	1145	song	ham-jab-simat-ke-aapakee-bahon-men-a-59	the same song in the film register and the canons: film, singers and opening agree
+sahir	1168	song	he-sss-neele-gagan-ke-tale-dharatee-585	the same song in the film register and the canons: film, singers and opening agree
+sahir	1168	year	1967	film register: year of release
+sahir	1173	song	tum-agar-sath-dene-ka-vada-karo-main-588	the same song in the film register and the canons: film, singers and opening agree
+sahir	1173	year	1967	film register: year of release
+sahir	1449	youtube	-	YouTube's own title, description and length (video iW6SaYgVyNo): sung by Kishore Kumar, not Lata Mangeshkar
+sahir	1465	film	Kabhie Kabhie	one spelling for one film
+salil-chowdhury	533	year	1971	film register: year of release
+salil-chowdhury	533	youtube	-	YouTube's own title, description and length (video HoADbhCND48): a cover by Jagjit Singh
+santana	3	composer	Peter Green; Gábor Szabó	Wikipedia
+santana	3	lyricist	Peter Green	Wikipedia
+santana	3	year	1970	Wikipedia
+satinder-sartaaj	82	composer	Satinder Sartaaj	user's song list
+satinder-sartaaj	82	lyricist	Satinder Sartaaj	user's song list
+sd-burman	548	title	Teri Duniya Men Jine Se To Behatar Hai Ki Mar Jayen	the opening line as sung; the source cut it or ran it together
+sd-burman	753	youtube	-	YouTube's own title, description and length (video ZNlNujLkePI): a cover by the band SANAM
+sd-burman	902	title	Na Tum Hamen Jano	user's song list
+sd-burman	1045	song	khvab-ho-tum	HFGK lists the song twice in Teen Deviyan
+sd-burman	1054	song	khvab-ho-tum	HFGK lists the song twice in Teen Deviyan
+sd-burman	1206	take	a short clip	YouTube's own title, description and length (video 2AlS7e55NWE): Part 3, 72 seconds
+shailender-vyas	3	film	JL50	Wikipedia: JL50
+shailender-vyas	3	place	ind	the film's or the singer's own country or city, not its distributor's
+shakeel-badayuni	608	film	Dil-E-Nadan	one spelling for one film
+shakeel-badayuni	869	title	Chaudahvin Ka Chand Ho Ya Aftab Ho	the opening line as sung; the source cut it or ran it together
+shakira	281	composer	Shakira; Wyclef Jean and others	Wikipedia
+shakira	281	year	2006	Wikipedia
+shakira	281	youtube	-	YouTube's own title, description and length (video 41ZY18JqI2A): the anniversary version with Ed Sheeran and Beele
+shamshad	5422	song	leke-pahala-pahala-pyar-bhar-ke-ankh-49	the same song in the film register and the canons: film, singers and opening agree
+shamshad	6916	singers	Lata Mangeshkar; Shamshad Begum	HFGK and MusicBrainz
+shankar-jaikishan	1022	song	mujhko-apne-gale-laga-lo-185	the same song in the film register and the canons: film, singers and opening agree
+shankar-jaikishan	1353	song	raat-aur-din-lata	HFGK lists Lata's and Mukesh's recordings apart
+shankar-jaikishan	1353	singers	Lata Mangeshkar	HFGK lists Lata's and Mukesh's recordings apart
+shreya-ghoshal	26	song	jine-laga-hoon-84	the same song in the film register and the canons: film, singers and opening agree
+shreya-ghoshal	231	song	ho-tora-saajan-aayo-tore-des-bahara-295	the same song in the film register and the canons: film, singers and opening agree
+shreya-ghoshal	231	composer	Vishal-Shekhar	Wikipedia: I Hate Luv Storys
+shreya-ghoshal	231	lyricist	Kumaar	Wikipedia: I Hate Luv Storys
+shreya-ghoshal	231	title	Bahara	Wikipedia: I Hate Luv Storys
+shreya-ghoshal	286	song	teri-ore-teri-ore-833	the same song in the film register and the canons: film, singers and opening agree
+shreya-ghoshal	633	song	chal-banaye-aashiyaa-duet-288	the same song in the film register and the canons: film, singers and opening agree
+shreya-ghoshal	633	composer	Pritam	user's song list
+shreya-ghoshal	633	lyricist	Swanand Kirkire	user's song list
+sia	418	composer	Sia; Jesse Shatkin	Wikipedia
+sia	418	lyricist	Sia; Jesse Shatkin	Wikipedia
+sia	418	year	2014	Wikipedia
+simon-and-garfunkel	6	composer	Paul Simon	Wikipedia
+simon-and-garfunkel	6	lyricist	Paul Simon	Wikipedia
+simon-and-garfunkel	6	year	1968	Wikipedia
+simon-and-garfunkel	6	film	The Graduate	Wikipedia
+skeeter-davis	14	composer	Arthur Kent	Wikipedia
+skeeter-davis	14	lyricist	Sylvia Dee	Wikipedia
+skeeter-davis	14	year	1962	Wikipedia
+sons-of-the-pioneers	147	composer	Bob Nolan; Tim Spencer	user's song list
+sons-of-the-pioneers	147	lyricist	Bob Nolan; Tim Spencer	user's song list
+steppenwolf	13	composer	Mars Bonfire	Wikipedia
+steppenwolf	13	lyricist	Mars Bonfire	Wikipedia
+steppenwolf	13	year	1968	Wikipedia
+steve-miller-band	19	composer	Steve Miller	Wikipedia
+steve-miller-band	19	lyricist	Steve Miller	Wikipedia
+steve-miller-band	19	year	1976	Wikipedia
+steve-miller-band	30	composer	Steve Miller; Eddie Curtis; Ahmet Ertegun	Wikipedia
+steve-miller-band	30	lyricist	Steve Miller; Eddie Curtis; Ahmet Ertegun	Wikipedia
+steve-miller-band	30	year	1973	Wikipedia
+stevie-wonder	420	composer	Stevie Wonder	Wikipedia
+stevie-wonder	420	lyricist	Stevie Wonder	Wikipedia
+stevie-wonder	420	year	1984	Wikipedia
+stevie-wonder	420	film	The Woman in Red	Wikipedia
+sultan-khan	13	film	Piya Basanti	one spelling for one film
+swanand-kirkire	81	song	manjha-3	the same song in the film register and the canons: film, singers and opening agree
+swanand-kirkire	81	composer	Amit Trivedi	user's song list
+swanand-kirkire	81	lyricist	Swanand Kirkire	user's song list
+swanand-kirkire	167	song	chal-banaye-aashiyaa-duet-288	the same song in the film register and the canons: film, singers and opening agree
+swanand-kirkire	167	composer	Pritam	user's song list
+swanand-kirkire	167	lyricist	Swanand Kirkire	user's song list
+swanand-kirkire	381	song	rubaaiyaan-9	the same song in the film register and the canons: film, singers and opening agree
+talat	1131	song	yeh-hawa-yeh-raat-yeh-chandni-840	the same song in the film register and the canons: film, singers and opening agree
+talat	1131	year	1952	film register: year of release
+talat	1131	composer	Sajjad Hussain	HFGK
+talat	1131	lyricist	Rajinder Krishan	HFGK
+talat	1131	film	Sangdil	one spelling for one film
+talat	1350	film	Dil-E-Nadan	one spelling for one film
+talat	1376	title	Sham-E-Gham Ki Qasam, Aj Ghamagin Hain Ham	the opening line as sung; the source cut it or ran it together
+talat	1793	title	Dil-E-Nadan Tujhe Hua Kya Hai, Akhir Is Dard Ki Dava	the opening line as sung; the source cut it or ran it together
+talat	2756	song	pyar-par-bas-to-nahin-hai-mera-lekin-47	the same song in the film register and the canons: film, singers and opening agree
+talat	3968	song	yeh-hawa-yeh-raat-yeh-chandni-840	the same song in the film register and the canons: film, singers and opening agree
+talat	3968	year	1952	film register: year of release
+talat	3968	composer	Sajjad Hussain	HFGK
+talat	3968	lyricist	Rajinder Krishan	HFGK
+talat	3968	film	Sangdil	one spelling for one film
+talat	3977	year	1952	film register: year of release
+talat	3977	composer	Shankar-Jaikishan	user's song list
+talat	3977	lyricist	Shailendra	user's song list
+talat	3977	place	bombay	the film's or the singer's own country or city, not its distributor's
+tanishk-bagchi	2	song	bolna-41	the same song in the film register and the canons: film, singers and opening agree
+tanishk-bagchi	33	song	ve-maahi-44	the same song in the film register and the canons: film, singers and opening agree
+tanishk-bagchi	33	singers	Arijit Singh; Asees Kaur	user's song list
+the-yellow-diary	20	composer	The Yellow Diary	user's song list
+the-yellow-diary	20	place	ind	the film's or the singer's own country or city, not its distributor's
+tokens	163	composer	Solomon Linda	Wikipedia
+tokens	163	lyricist	Solomon Linda	Wikipedia
+tom-jones	32	composer	Curly Putman	Wikipedia
+tom-jones	32	lyricist	Curly Putman	Wikipedia
+tom-jones	32	year	1966	Wikipedia
+tom-jones	32	take	live on television, 1970	YouTube's own title, description and length (video jUJLfAWi76M): This Is Tom Jones, 1970
+tom-lehrer	17	composer	Tom Lehrer	Wikipedia
+tom-lehrer	17	lyricist	Tom Lehrer	Wikipedia
+tom-lehrer	17	year	1959	Wikipedia
+vishal-shekhar	136	song	zehnaseeb-tujhe-chahu-betahasha-269	the same song in the film register and the canons: film, singers and opening agree
+vishal-shekhar	136	composer	Vishal-Shekhar	Wikipedia: Hasee Toh Phasee
+vishal-shekhar	136	lyricist	Amitabh Bhattacharya	Wikipedia: Hasee Toh Phasee
+vishal-shekhar	140	song	khuda-jaane-ke-main-fida-hu-303	the same song in the film register and the canons: film, singers and opening agree
+vishal-shekhar	140	composer	Vishal-Shekhar	user's song list
+vishal-shekhar	140	lyricist	Anvita Dutt Guptan	user's song list
+vishal-shekhar	143	song	allah-ke-bande-hans-de-315	the same song in the film register and the canons: film, singers and opening agree
+vishal-shekhar	145	song	ho-tora-saajan-aayo-tore-des-bahara-295	the same song in the film register and the canons: film, singers and opening agree
+vishal-shekhar	145	composer	Vishal-Shekhar	Wikipedia: I Hate Luv Storys
+vishal-shekhar	145	lyricist	Kumaar	Wikipedia: I Hate Luv Storys
+vishal-shekhar	145	title	Bahara	Wikipedia: I Hate Luv Storys
+willie-nelson	305	composer	Willie Nelson	Wikipedia
+willie-nelson	305	lyricist	Willie Nelson	Wikipedia
+willie-nelson	305	year	1980	Wikipedia
+willie-nelson	305	film	Honeysuckle Rose	Wikipedia
+yo-yo-honey-singh	190	composer	Yo Yo Honey Singh	user's song list
+yo-yo-honey-singh	190	lyricist	Yo Yo Honey Singh	user's song list
