@@ -44,7 +44,7 @@ calcutta	Kolkata	city	in-wb	Q1348	22.5675	88.3700	Calcutta|Calcatta|Culcutta|ক
 madras	Chennai	city	in-tn	Q1352	13.0825	80.2750	Madras			film_centre|music_centre	Gemini, AVM and Prasad made many Hindi films from the late 1940s. Seat of Malayalam cinema too from the late 1940s until it returned to Kerala in the late 1980s.
 lahore	Lahore	city	pk-pb	Q11739	31.5497	74.3436	Lahore (Panjab)			film_centre|music_centre	Hindi-Urdu film centre before Partition; after 1947 the main seat of Pakistani cinema (Lollywood).
 faisalabad	Faisalabad	city	pk-pb	Q173985	31.4180	73.0790	Lyallpur				Qawwali: home of Nusrat Fateh Ali Khan and his family party (Lyallpur until 1979).
-poona	Pune	city	in-mh	Q1538	18.5211	73.8553	Poona|Puna|पुणे			film_centre	Prabhat Film Company.
+poona	Pune	city	in-mh	Q1538	18.5211	73.8553	Poona|Puna|पुणे			film_centre|music_centre	Prabhat Film Company. Kirana gharana singers and the Sawai Gandharva festival (from 1953).
 kolhapur	Kolhapur	city	in-mh	Q209698	16.7000	74.2333	Kolhapure			film_centre	
 hyderabad	Hyderabad	city	in-ts	Q1361	17.3617	78.4747				film_centre	
 bangalore	Bengaluru	city	in-ka	Q1355	12.9791	77.5913	Bangalore|Banglore			film_centre	
@@ -127,6 +127,8 @@ cordoba	Córdoba	city	esp	Q5818	37.8900	-4.7800	Cordoba			music_centre	Andalusi 
 granada	Granada	city	esp	Q8810	37.1750	-3.6000				music_centre	Nasrid court; Andalusi nuba.
 istanbul	Istanbul	city	tur	Q406	41.0100	28.9603	Constantinople|Stamboul			music_centre	Ottoman makam art music; later arabesk and Turkish pop.
 gwalior	Gwalior	city	in-mp	Q158467	26.2125	78.1775				music_centre	Tansen's town; Gwalior gharana; UNESCO City of Music (2023).
+maihar	Maihar	city	in-mp	Q747140	24.2700	80.7500				music_centre	Allauddin Khan's town (from 1918); Maihar gharana and the Maihar Band.
+dewas	Dewas	city	in-mp	Q1266413	22.9667	76.0667				music_centre	Kumar Gandharva's home from 1948.
 thanjavur	Thanjavur	city	in-tn	Q41496	10.7870	79.1378	Tanjore			music_centre	Carnatic music's Trinity.
 varanasi	Varanasi	city	in-up	Q79980	25.3189	83.0128	Benares|Banaras|Kashi			music_centre	Benares gharana; UNESCO City of Music (2015).
 beijing	Beijing	city	chn	Q956	39.9040	116.4075	Peking|Peiping			music_centre	Peking opera (from 1790).

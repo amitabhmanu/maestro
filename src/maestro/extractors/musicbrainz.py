@@ -1,6 +1,8 @@
 """MusicBrainz web service (ws/2): every release on which the maestro is a track artist.
 
-Seed with `release_url(mbid)`; each page queues the next. A `release?artist=` browse (`release_url(mbid,
+Seed with `release_url(mbid)`; each page queues the next. Packs whose `canon_model.kind_tiers` name `own_release`, `band_release` or `guest_track` get that `work_kind` on each
+recording (whose release holds it), and `canon_model.style_from_titles` adds `raga`, `tala`, `form` and `length_s`
+read from the title (`maestro.ragatitle`). A `release?artist=` browse (`release_url(mbid,
 by="artist")`) reads the releases the maestro is the release artist of instead: `track_artist=` leaves
 those out for some artists (Fela Kuti, whose own albums credit his bands on the tracks), and there a
 track also counts when the release's own artist credit names the maestro. For each track credited to the maestro
@@ -68,7 +70,8 @@ def parse(data: dict, artist_mbid: str, by: str = "track_artist", own_tracks_on_
         issued, first = _year(rel.get("date")), _year(rg.get("first-release-date"))
         if rel.get("id") in (misdated or {}):
             issued = first = misdated[rel["id"]]
-        release_names = by == "artist" and _names(rel.get("artist-credit"), artist_mbid)
+        own_release = _names(rel.get("artist-credit"), artist_mbid)
+        release_names = by == "artist" and own_release
         if release_names and own_tracks_on_shared:
             mine = {artist_mbid, *bands}
             release_names = all((c.get("artist") or {}).get("id") in mine for c in rel.get("artist-credit") or [])
@@ -86,11 +89,13 @@ def parse(data: dict, artist_mbid: str, by: str = "track_artist", own_tracks_on_
                 tracks.append({
                     "recording": rec.get("id"),
                     "title": rec.get("title") or t.get("title"),
+                    "length": round(rec["length"] / 1000) if rec.get("length") else None,
                     "track_title": t.get("title"),
                     "credit": "".join(c.get("name", "") + c.get("joinphrase", "") for c in credit).strip(),
                     "release": rel.get("id"),
                     "catalogues": catalogues,
                     "live": live,
+                    "own_release": own_release,
                     # The release group's first date dates a reissue by its original album.
                     "release_year": min((y for y in (issued, first) if y), default=None),
                     # This release's own date: a song added to a later edition is not as old as the album.
@@ -136,6 +141,15 @@ def extract(ctx) -> None:
         cids[rg] = cid
     maestro = store.maestro_entity()
     role = pack.data["roles"]["primary"]
+    # An Indian classical canon reads each recital's raga, tala and form out of its title.
+    # A pack whose kind_tiers name release kinds tiers each recording by whose release holds it: the
+    # maestro's own (alone or shared), a band's they played in, or someone else's (a guest track).
+    release_kinds = {"own_release", "band_release", "guest_track"} & set(pack.data["canon_model"].get("kind_tiers") or {})
+    names = None
+    if pack.data["canon_model"].get("style_from_titles"):
+        from maestro.ragatitle import read as read_title
+        from maestro.styles import Names, load_table, table_path
+        names = Names(load_table(table_path(pack.data, pack.path.parent)))
     for t in page["tracks"]:
         uid = store.find_or_create_by_xref(pack.unit, SOURCE, t["recording"], t["title"])
         claim(uid, "title", t["title"])
@@ -152,6 +166,18 @@ def extract(ctx) -> None:
             claim(uid, "issue_year", t["issue_year"])
         if t["container"]:
             claim(uid, "part_of", {}, ref=cids[t["container"]])
+        if release_kinds:
+            claim(uid, "work_kind", "band_release" if mbid != own else "own_release" if t["own_release"] else "guest_track")
+        if names is not None:
+            got = read_title(t["title"], names)
+            if got.get("raga"):
+                claim(uid, "raga", got["raga_as"])
+            for tala in got.get("tala", []):
+                claim(uid, "tala", tala)
+            for form in got.get("form", []):
+                claim(uid, "form", form)
+            if t["length"]:
+                claim(uid, "length_s", t["length"])
 
     nxt = page["offset"] + page["page_size"]
     if page["page_size"] and nxt < page["count"]:

@@ -1642,6 +1642,20 @@ const ATLAS = (() => {
   }
 
   // ---------------------------------------------------------------- maestro page (#atlas/maestro/<slug>)
+  // Teachers and pupils (atlas.json `lineages`, from maestros/atlas/lexicon/lineages.tsv): each link with the page
+  // that states it; a name with a canon of its own links to its page.
+  function lineageHtml(name) {
+    const rows = A.d.lineages || [];
+    const bySlug = {}; for (const [k, c] of Object.entries(A.d.canons || {})) bySlug[c.name] = k;
+    const who = n => bySlug[n] ? `<a href="#atlas/maestro/${esc(bySlug[n])}">${esc(n)}</a>` : esc(n);
+    const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
+    const item = (other, r) => `<li><b>${who(other)}</b>${r.relation === "parent" ? ` <span class="muted small">(${r.teacher === name ? "child" : "parent"})</span>` : ""}${r.school ? ` <span class="muted small">${esc(r.school.replace(/-/g, " ").replace(/\b\w/g, ch => ch.toUpperCase()))}</span>` : ""} <a class="small" href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">${esc(host(r.source))}</a></li>`;
+    const up = rows.filter(r => r.pupil === name), down = rows.filter(r => r.teacher === name);
+    if (!up.length && !down.length) return "";
+    const list = (title, rs, side) => rs.length ? `<div><h3 class="small mono">${title}</h3><ul class="pp-list">${rs.map(r => item(r[side], r)).join("")}</ul></div>` : "";
+    return `<div class="at-split">${list("LEARNED FROM", up, "teacher")}${list("TAUGHT", down, "pupil")}</div><p class="muted small">Each link names the page that states it. A parent link means the source names the family tie but not yet the teaching.</p>`;
+  }
+
   function maestroPage(slug) {
     const c = A.d.canons[slug];
     const pick = kind => Object.entries(A.d.entries[kind]).map(([k, e]) => [k, sum((e.songs || {})[slug])]).filter(r => r[1]);
@@ -1669,6 +1683,7 @@ const ATLAS = (() => {
         ${section("Genres", bars(genres.slice(0, 12).map(([k, n]) => [genreName(k), n, k]), { href: k => "#atlas/genre/" + k }), "g-h")}
         ${section("Waves", waves.length ? chips(waves.map(([k, n]) => ["#atlas/wave/" + k, `${L().waves[k].name} · ${fmt(n)}`])) : `<p class="muted">Album and other non-film songs have no wave.</p>`, "w-h")}
       </div>
+      ${section("Teachers and pupils", lineageHtml(c.name), "tp-h")}
       ${section("In the people network", `<div data-people-slug="${esc(slug)}"><p class="muted small">Loading…</p></div>`, "pp-h")}
       ${section("Noticed", obsCards(obs), "o-h")}
     </div>`;

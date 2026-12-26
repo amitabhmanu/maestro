@@ -928,6 +928,17 @@ def apply_decisions(obs: list[dict[str, Any]], path: Path = DECISIONS) -> list[d
 
 # ---- the build -------------------------------------------------------------------
 
+def build_lineages(path: Path) -> list[dict[str, Any]]:
+    """The cited teacher and pupil links (`lineages.tsv`, the guru-shishya parampara of the Indian classical
+    canons, 26 Dec 2026): each maestro page lists its teachers and pupils with the page that says so."""
+    out = []
+    for r in _rows(path):
+        if r.get("teacher") and r.get("pupil") and (r.get("source") or "").startswith("https://"):
+            out.append({"teacher": r["teacher"], "pupil": r["pupil"], "relation": r.get("relation") or "teacher",
+                        "school": r.get("school") or None, "source": r["source"]})
+    return out
+
+
 def build(web: Path, atlas_dir: Path = A.DEFAULT_DIR, catalogue: Path | None = None,
           images: Path | None = None, media: Path | None = None, recordings: Path | None = None,
           log=print) -> dict[str, Any]:
@@ -1106,6 +1117,7 @@ def build(web: Path, atlas_dir: Path = A.DEFAULT_DIR, catalogue: Path | None = N
                    for slug, c in canon_aggs.items()},
         "shelves": [{"id": s["id"], "name": s["name"], "members": len(s["members"])} for s in lenses["shelves"]["shelves"]],
         "observations": [o for o in obs if o["status"] in ("keep", "reword")],
+        "lineages": build_lineages(atlas_dir / "lineages.tsv"),
         "shards": shards,
     }
     p = out / "atlas.json"

@@ -1,0 +1,71 @@
+# Drafted 26 Dec 2026 for the Indian classical batch (Amitabh: "Yes, build the 12 as proposed", 26 Dec 2026). Status draft until Amitabh approves.
+# Dossier: maestros/bhimsen-joshi/dossier.md. Home city for the atlas: places.tsv `poona`.
+version: 1
+status: draft
+identity:
+  name: "Bhimsen Joshi"
+  slug: bhimsen-joshi
+  ids: {wikidata: "Q121077", musicbrainz: "75f331df-f740-4997-9913-71c6be48594a", discogs: "1666684", viaf: "121882804", isni: "0000000355720462", bnf: "15572039p"}
+  variants: ["Bhimsen Joshi", "Pandit Bhimsen Joshi", "Pt. Bhimsen Joshi", "Bhimsen Gururaj Joshi", "भीमसेन जोशी", "ಭೀಮಸೇನ ಜೋಶಿ"]
+  namesakes: ["none found on Wikidata or MusicBrainz"]
+  active: [1941, 2011]
+  died: 2011
+  _why:
+    reason: "Ids read from Wikidata Q121077 on 26 Dec 2026 (MusicBrainz, Discogs, VIAF, ISNI, BnF where it holds them). The start year is the first public performance or recording as Wikipedia gives it, approximate."
+    confidence: 0.8
+    evidence: ["https://www.wikidata.org/wiki/Q121077", "https://musicbrainz.org/artist/75f331df-f740-4997-9913-71c6be48594a"]
+roles:
+  primary: singer
+  in_scope: ["singer"]
+  out_of_scope: [actor]
+  _why: {reason: "Khayal singer of the Kirana gharana, pupil of Sawai Gandharva; also abhangs, Kannada dasa songs and bhajans (Santavani), and playback for a few films (Basant Bahar 1956 with Manna Dey). He founded the Sawai Gandharva festival in Pune (1953). Bharat Ratna 2008.", confidence: 0.75}
+canon_model:
+  unit: recording
+  version_levels: [recording, release]
+  container: album
+  container_has_full_listing: false
+  match_titles_across_containers: false
+  year_from_releases: true
+  style_from_titles: true
+  kind_tiers: {own_release: A, guest_track: B, band_release: B}
+  _why: {reason: "A classical performer's canon is a list of performances, not songs: each recording of a raga is a new improvisation, so the unit is the recording (a MusicBrainz recording id) and its reissues are releases of it. Raga, tala and form are read from the title (Amitabh chose this shape, 26 Dec 2026).", confidence: 0.7}
+tiers:
+  A: {label: "Recitals: khayal, thumri and bhajan (on their own releases, alone or shared)", target_missing: 0.1}
+  B: {label: "On other artists' releases and groups' records: devotional albums, Marathi and Kannada songs, and film playback", target_missing: 0.2}
+  C: {label: "Broadcasts known only from lists", target_missing: report_only}
+sources:
+  - {id: musicbrainz, kind: structured, lineage: musicbrainz, reliability: 0.8, access: api, api_rps: 1, distinct_ids: false, default_tier: A, live_tier: A, url: "https://musicbrainz.org/ws/2/", sweep: {url: "https://musicbrainz.org/ws/2/release?artist=75f331df-f740-4997-9913-71c6be48594a&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", purpose: spine}, _why: {reason: "Their own releases (release artist). A live recital is the canon's main form, so live recordings stay Tier A."}}
+  - {id: musicbrainz_tracks, kind: structured, lineage: musicbrainz, reliability: 0.75, access: api, api_rps: 1, distinct_ids: false, default_tier: B, live_tier: B, url: "https://musicbrainz.org/ws/2/", extractor: musicbrainz, sweep: {url: "https://musicbrainz.org/ws/2/release?track_artist=75f331df-f740-4997-9913-71c6be48594a&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", extractor: musicbrainz, purpose: spine}, _why: {reason: "Tracks credited to them on others' releases (jugalbandis, compilations, partnerships): Tier B unless their own release also holds the recording."}}
+  - {id: discogs, kind: structured, lineage: discogs, reliability: 0.75, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, sweep: {url: "https://api.discogs.com/artists/1666684/releases?sort=year&per_page=100&page=1", extractor: discogs, purpose: spine}, _why: {reason: "Details only (catalogue numbers, first-issue years); needs DISCOGS_TOKEN (401 without one since Dec 2026)."}}
+  - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+lexicon:
+  styles: ["../hindi-films/lexicon/ragas.tsv", "../indian-classical/lexicon/hindustani-ragas.tsv", "../indian-classical/lexicon/carnatic-ragas.tsv"]  # raga names, thaat or melakarta, time of day, for the explorer's Ragas view
+verification:
+  method: credit
+taxonomies:
+  style: raga
+media_links:
+  lyrics_sites: []
+  sources: {}
+popularity_signals:
+  contemporary: []
+  enduring: [reissues, wikipedia_articles, lastfm, youtube]
+  penetration: [covers, samples, film_tv_use]
+  esteem: [critics_lists, hall_of_fame]
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  lyric_fields: []
+  audio: derived_features_only
+budget:
+  crawl_requests_per_round: 2000
+  per_domain_rps: 0.5
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "Unit = each recorded performance, grouped by raga (Amitabh, 26 Dec 2026). A recital issued as several tracks (alap, jor, gat) stays several units until a person joins them; MusicBrainz sometimes holds one performance twice under two recording ids."
+  - "Home city for the atlas: `poona` (recommended); a record's session place wins where a source gives one."
+  - "Discogs needs DISCOGS_TOKEN (PC only); until then MusicBrainz alone, and the canon stays a draft."
+  - "Expert gem lists: none found in this pass; name trusted critics or give 10-15 calibration picks later."
