@@ -3375,6 +3375,210 @@
    "roles": [
     "singer"
    ]
+  },
+  {
+   "slug": "ali-akbar-khan",
+   "name": "Ali Akbar Khan",
+   "unit": "recording",
+   "units": 283,
+   "file": "canon/ali-akbar-khan.json",
+   "generated_at": "2026-12-26T04:56:04+00:00",
+   "wikidata": "Q468356",
+   "active": [
+    1936,
+    2009
+   ],
+   "roles": [
+    "instrumentalist"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "allauddin-khan",
+   "name": "Allauddin Khan",
+   "unit": "recording",
+   "units": 36,
+   "file": "canon/allauddin-khan.json",
+   "generated_at": "2026-12-26T04:56:03+00:00",
+   "wikidata": "Q2837826",
+   "active": [
+    1918,
+    1972
+   ],
+   "roles": [
+    "instrumentalist"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "bhimsen-joshi",
+   "name": "Bhimsen Joshi",
+   "unit": "recording",
+   "units": 309,
+   "file": "canon/bhimsen-joshi.json",
+   "generated_at": "2026-12-26T04:56:04+00:00",
+   "wikidata": "Q121077",
+   "active": [
+    1941,
+    2011
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "bismillah-khan",
+   "name": "Bismillah Khan",
+   "unit": "recording",
+   "units": 251,
+   "file": "canon/bismillah-khan.json",
+   "generated_at": "2026-12-26T04:56:04+00:00",
+   "wikidata": "Q379707",
+   "active": [
+    1937,
+    2006
+   ],
+   "roles": [
+    "instrumentalist"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "hariprasad-chaurasia",
+   "name": "Hariprasad Chaurasia",
+   "unit": "recording",
+   "units": 519,
+   "file": "canon/hariprasad-chaurasia.json",
+   "generated_at": "2026-12-26T04:56:04+00:00",
+   "wikidata": "Q212512",
+   "active": [
+    1957,
+    2026
+   ],
+   "roles": [
+    "instrumentalist"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "kishori-amonkar",
+   "name": "Kishori Amonkar",
+   "unit": "recording",
+   "units": 133,
+   "file": "canon/kishori-amonkar.json",
+   "generated_at": "2026-12-26T04:56:04+00:00",
+   "wikidata": "Q2117321",
+   "active": [
+    1950,
+    2017
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "kumar-gandharva",
+   "name": "Kumar Gandharva",
+   "unit": "recording",
+   "units": 139,
+   "file": "canon/kumar-gandharva.json",
+   "generated_at": "2026-12-26T04:56:04+00:00",
+   "wikidata": "Q121122",
+   "active": [
+    1934,
+    1992
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "l-subramaniam",
+   "name": "L. Subramaniam",
+   "unit": "recording",
+   "units": 344,
+   "file": "canon/l-subramaniam.json",
+   "generated_at": "2026-12-26T04:56:05+00:00",
+   "wikidata": "Q571598",
+   "active": [
+    1958,
+    2026
+   ],
+   "roles": [
+    "instrumentalist"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "ms-subbulakshmi",
+   "name": "M. S. Subbulakshmi",
+   "unit": "recording",
+   "units": 524,
+   "file": "canon/ms-subbulakshmi.json",
+   "generated_at": "2026-12-26T04:56:05+00:00",
+   "wikidata": "Q465067",
+   "active": [
+    1926,
+    2004
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "ravi-shankar",
+   "name": "Ravi Shankar",
+   "unit": "recording",
+   "units": 1360,
+   "file": "canon/ravi-shankar.json",
+   "generated_at": "2026-12-26T04:56:04+00:00",
+   "wikidata": "Q103774",
+   "active": [
+    1939,
+    2012
+   ],
+   "roles": [
+    "instrumentalist"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "tyagaraja",
+   "name": "Tyagaraja",
+   "unit": "work",
+   "units": 416,
+   "file": "canon/tyagaraja.json",
+   "generated_at": "2026-12-26T04:56:05+00:00",
+   "wikidata": "Q2044389",
+   "active": [
+    1785,
+    1847
+   ],
+   "roles": [
+    "composer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "zakir-hussain",
+   "name": "Zakir Hussain",
+   "unit": "recording",
+   "units": 641,
+   "file": "canon/zakir-hussain.json",
+   "generated_at": "2026-12-26T04:56:05+00:00",
+   "wikidata": "Q144719",
+   "active": [
+    1963,
+    2024
+   ],
+   "roles": [
+    "instrumentalist"
+   ],
+   "draft": true
   }
  ],
  "registers": [

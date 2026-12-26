@@ -60,7 +60,7 @@
         "not_names": {"type": "array", "items": {"type": "string"}, "description": "Other people's names that hold the maestro's name or a variant ('Rajesh Roshan' for Roshan, 'Sahir Bhopali' for Sahir Ludhianvi). Credit lines read by name (awards, charts, video descriptions) take them out before looking for the maestro."},
         "active": {
           "type": "array",
-          "items": {"type": "integer", "minimum": 1800, "maximum": 2100},
+          "items": {"type": "integer", "minimum": 1400, "maximum": 2100},
           "minItems": 2,
           "maxItems": 2
         },
@@ -97,6 +97,8 @@
         "kind_tiers": {"type": "object", "additionalProperties": {"type": "string"}, "description": "Tier for a unit with no tier of its own, by the kind of work a source says it is (`work_kind` claim), e.g. {film_score: B}."},
         "year_from_releases": {"type": "boolean", "description": "Date a unit by its first release, and leave out a container dated over a year later (a later soundtrack that reuses an old song). For catalogues swept from a release database. Default false."},
         "match_titles_across_containers": {"type": "boolean", "description": "Match a unit that no container holds (e.g. a release database's recording) to the one contained unit of the same title anywhere in the canon. Default false."},
+        "match_title_openings": {"type": "boolean", "description": "With match_titles_across_containers: also match two works when the shorter title opens the longer (9 letters or more, aspirates and a leading track number ignored), for works known by their opening words, such as Carnatic kritis by their pallavi. Default false."},
+        "style_from_titles": {"type": "boolean", "description": "Read each recording's raga, tala and form out of its title (`maestro.ragatitle`, with the pack's `lexicon.styles` table), for Indian classical recitals that release databases name \"Raga Yaman - Alap and Gat\": `raga`, `tala`, `form` and `length_s` claims from the musicbrainz extractor. Default false."},
         "min_popularity": {"type": "integer", "minimum": 1, "maximum": 100, "description": "Show only units with at least this popularity score in the explorer, for a catalogue too large to browse. The store keeps every unit, and coverage counts them all. Default: show all."},
         "container_has_full_listing": {
           "type": "boolean",

@@ -11,6 +11,7 @@
  },
  "collections": {
   "Rare and revered": "Singers, classical masters, composers and lyricists of Hindi cinema with a small film output, few or no chart hits, and lasting esteem.",
+  "Indian classical": "Hindustani and Carnatic masters, their gurus and pupils, and the musicians who took the ragas to the world.",
   "World: South Asia": "Classical, devotional, regional film and diaspora masters of South Asia beyond Hindi film.",
   "World: Middle East and North Africa": "Cairo, Beirut, Istanbul, Tehran, Oran: the voices and composers of the region.",
   "World: Africa": "Congolese rumba, highlife, Afrobeat, Mande song, South African and Ethiopian masters.",
@@ -445,7 +446,11 @@
    "roles": [
     "singer"
    ],
-   "genre": "Carnatic"
+   "genre": "Carnatic",
+   "atlas_genre": "carnatic",
+   "city": "madras",
+   "collection": "Indian classical",
+   "note": "First musician given the Bharat Ratna; sang at the UN in 1966"
   },
   {
    "name": "Bhimsen Joshi",
@@ -458,8 +463,11 @@
     "singer"
    ],
    "genre": "Hindustani classical",
-   "collection": "Rare and revered",
-   "note": "Ketaki gulab juhi (Basant Bahar) and Ankahee."
+   "collection": "Indian classical",
+   "note": "Kirana gharana khayal; abhangs and Santavani",
+   "film_note": "Ketaki gulab juhi (Basant Bahar) and Ankahee.",
+   "atlas_genre": "hindustani",
+   "city": "poona"
   },
   {
    "name": "Ravi Shankar",
@@ -473,8 +481,11 @@
     "composer"
    ],
    "genre": "Hindustani classical, sitar",
-   "collection": "Rare and revered",
-   "note": "Neecha Nagar, Anuradha, Godaan, Meera."
+   "collection": "Indian classical",
+   "note": "Sitar; West Meets East, Monterey, Woodstock, teacher of George Harrison",
+   "film_note": "Neecha Nagar, Anuradha, Godaan, Meera.",
+   "atlas_genre": "hindustani",
+   "city": "delhi"
   },
   {
    "name": "Noor Jehan",
@@ -1297,8 +1308,10 @@
     "singer"
    ],
    "genre": "Hindustani classical",
-   "collection": "Rare and revered",
-   "note": "Indore gharana master: Baiju Bawra, Jhanak Jhanak Payal Baaje, Goonj Uthi Shehnai."
+   "collection": "Indian classical",
+   "note": "Indore gharana master: Baiju Bawra, Jhanak Jhanak Payal Baaje, Goonj Uthi Shehnai.",
+   "film_note": "Indore gharana master: Baiju Bawra, Jhanak Jhanak Payal Baaje, Goonj Uthi Shehnai.",
+   "atlas_genre": "hindustani"
   },
   {
    "name": "D. V. Paluskar",
@@ -1311,8 +1324,10 @@
     "singer"
    ],
    "genre": "Hindustani classical",
-   "collection": "Rare and revered",
-   "note": "Aaj gaawat man mero with Amir Khan (Baiju Bawra)."
+   "collection": "Indian classical",
+   "note": "Aaj gaawat man mero with Amir Khan (Baiju Bawra).",
+   "film_note": "Aaj gaawat man mero with Amir Khan (Baiju Bawra).",
+   "atlas_genre": "hindustani"
   },
   {
    "name": "Bade Ghulam Ali Khan",
@@ -1325,8 +1340,10 @@
     "singer"
    ],
    "genre": "Hindustani classical",
-   "collection": "Rare and revered",
-   "note": "Prem jogan ban ke, Mughal-e-Azam: his only film songs."
+   "collection": "Indian classical",
+   "note": "Prem jogan ban ke, Mughal-e-Azam: his only film songs.",
+   "film_note": "Prem jogan ban ke, Mughal-e-Azam: his only film songs.",
+   "atlas_genre": "hindustani"
   },
   {
    "name": "Kishori Amonkar",
@@ -1340,8 +1357,11 @@
     "composer"
    ],
    "genre": "Hindustani classical",
-   "collection": "Rare and revered",
-   "note": "Title song of Geet Gaya Pattharon Ne; composed Drishti."
+   "collection": "Indian classical",
+   "note": "Jaipur-Atrauli khayal; pupil of her mother Mogubai Kurdikar",
+   "film_note": "Title song of Geet Gaya Pattharon Ne; composed Drishti.",
+   "atlas_genre": "hindustani",
+   "city": "bombay"
   },
   {
    "name": "Pandit Jasraj",
@@ -1354,8 +1374,10 @@
     "singer"
    ],
    "genre": "Hindustani classical",
-   "collection": "Rare and revered",
-   "note": "Vandana karo (Ladki Sahyadri Ki)."
+   "collection": "Indian classical",
+   "note": "Vandana karo (Ladki Sahyadri Ki).",
+   "film_note": "Vandana karo (Ladki Sahyadri Ki).",
+   "atlas_genre": "hindustani"
   },
   {
    "name": "Begum Akhtar",
@@ -1368,8 +1390,10 @@
     "singer"
    ],
    "genre": "Hindustani classical",
-   "collection": "Rare and revered",
-   "note": "Queen of ghazal; Roti (1942)."
+   "collection": "Indian classical",
+   "note": "Queen of ghazal; Roti (1942).",
+   "film_note": "Queen of ghazal; Roti (1942).",
+   "atlas_genre": "hindustani"
   },
   {
    "name": "Shobha Gurtu",
@@ -1382,8 +1406,10 @@
     "singer"
    ],
    "genre": "Hindustani classical",
-   "collection": "Rare and revered",
-   "note": "Thumri queen: Phagun, Main Tulsi Tere Aangan Ki."
+   "collection": "Indian classical",
+   "note": "Thumri queen: Phagun, Main Tulsi Tere Aangan Ki.",
+   "film_note": "Thumri queen: Phagun, Main Tulsi Tere Aangan Ki.",
+   "atlas_genre": "hindustani"
   },
   {
    "name": "Parveen Sultana",
@@ -1395,8 +1421,10 @@
     "singer"
    ],
    "genre": "Hindustani classical",
-   "collection": "Rare and revered",
-   "note": "Hamen tumse pyar kitna (Kudrat), Pakeezah."
+   "collection": "Indian classical",
+   "note": "Hamen tumse pyar kitna (Kudrat), Pakeezah.",
+   "film_note": "Hamen tumse pyar kitna (Kudrat), Pakeezah.",
+   "atlas_genre": "hindustani"
   },
   {
    "name": "Lakshmi Shankar",
@@ -1409,8 +1437,10 @@
     "singer"
    ],
    "genre": "Hindustani classical",
-   "collection": "Rare and revered",
-   "note": "Thumri and bhajan voice from Dharti Ke Lal (1946)."
+   "collection": "Indian classical",
+   "note": "Thumri and bhajan voice from Dharti Ke Lal (1946).",
+   "film_note": "Thumri and bhajan voice from Dharti Ke Lal (1946).",
+   "atlas_genre": "hindustani"
   },
   {
    "name": "Ghulam Mustafa Khan",
@@ -1423,8 +1453,10 @@
     "singer"
    ],
    "genre": "Hindustani classical",
-   "collection": "Rare and revered",
-   "note": "Umrao Jaan, Badnam Basti, Aagman."
+   "collection": "Indian classical",
+   "note": "Umrao Jaan, Badnam Basti, Aagman.",
+   "film_note": "Umrao Jaan, Badnam Basti, Aagman.",
+   "atlas_genre": "hindustani"
   },
   {
    "name": "Bismillah Khan",
@@ -1436,9 +1468,12 @@
    "roles": [
     "instrumentalist"
    ],
-   "genre": "Hindustani classical",
-   "collection": "Rare and revered",
-   "note": "The shehnai of Goonj Uthi Shehnai."
+   "genre": "Hindustani classical, shehnai",
+   "collection": "Indian classical",
+   "note": "Shehnai of Benares; played at the Red Fort in 1947",
+   "film_note": "The shehnai of Goonj Uthi Shehnai.",
+   "atlas_genre": "hindustani",
+   "city": "varanasi"
   },
   {
    "name": "Sajjad Hussain",
@@ -1623,12 +1658,15 @@
     "instrumentalist",
     "composer"
    ],
-   "genre": "Hindi film music",
-   "collection": "Rare and revered",
-   "note": "Aandhiyan, Hamsafar, The Householder.",
+   "genre": "Hindustani classical, sarod",
+   "collection": "Indian classical",
+   "note": "Sarod; the first Indian classical LP made in the US (1955)",
    "waves": [
     "mw-sound-film"
-   ]
+   ],
+   "film_note": "Aandhiyan, Hamsafar, The Householder.",
+   "atlas_genre": "hindustani",
+   "city": "calcutta"
   },
   {
    "name": "Pannalal Ghosh",
@@ -2021,12 +2059,14 @@
    "died": 2024,
    "country": "India",
    "region": "South Asia",
-   "collection": "Rare and revered",
+   "collection": "Indian classical",
    "roles": [
     "singer"
    ],
    "genre": "Hindustani classical",
-   "note": "Aaoge jab tum (Jab We Met); Rampur-Sahaswan gharana."
+   "note": "Aaoge jab tum (Jab We Met); Rampur-Sahaswan gharana.",
+   "film_note": "Aaoge jab tum (Jab We Met); Rampur-Sahaswan gharana.",
+   "atlas_genre": "hindustani"
   },
   {
    "name": "Tyagaraja",
@@ -2041,7 +2081,7 @@
    ],
    "genre": "Carnatic",
    "atlas_genre": "carnatic",
-   "collection": "World: South Asia",
+   "collection": "Indian classical",
    "note": "One of the Trinity; his kritis are the core repertoire"
   },
   {
@@ -2058,7 +2098,7 @@
    ],
    "genre": "Carnatic",
    "atlas_genre": "carnatic",
-   "collection": "World: South Asia",
+   "collection": "Indian classical",
    "note": "Created new ragas and crossed into film"
   },
   {
@@ -6284,7 +6324,9 @@
    ],
    "genre": "Hindustani classical",
    "born": 1940,
-   "died": 2011
+   "died": 2011,
+   "collection": "Indian classical",
+   "atlas_genre": "hindustani"
   },
   {
    "name": "Jagmohan Sursagar",
@@ -6431,6 +6473,406 @@
     "singer"
    ],
    "genre": "Copla"
+  },
+  {
+   "name": "Allauddin Khan",
+   "wikidata": "Q2837826",
+   "born": 1881,
+   "died": 1972,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "instrumentalist",
+    "composer"
+   ],
+   "genre": "Hindustani classical, sarod",
+   "atlas_genre": "hindustani",
+   "city": "maihar",
+   "collection": "Indian classical",
+   "note": "Maihar guru of Ravi Shankar, Ali Akbar Khan and Annapurna Devi"
+  },
+  {
+   "name": "Kumar Gandharva",
+   "wikidata": "Q121122",
+   "born": 1924,
+   "died": 1992,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer",
+    "composer"
+   ],
+   "genre": "Hindustani classical",
+   "atlas_genre": "hindustani",
+   "city": "dewas",
+   "collection": "Indian classical",
+   "note": "New ragas from Malwa folk; Kabir's Nirguni bhajans"
+  },
+  {
+   "name": "Hariprasad Chaurasia",
+   "wikidata": "Q212512",
+   "born": 1938,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "instrumentalist",
+    "composer"
+   ],
+   "genre": "Hindustani classical, flute",
+   "atlas_genre": "hindustani",
+   "city": "bombay",
+   "collection": "Indian classical",
+   "note": "Bansuri; Call of the Valley and the Shiv-Hari film scores"
+  },
+  {
+   "name": "Zakir Hussain",
+   "wikidata": "Q144719",
+   "born": 1951,
+   "died": 2024,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "instrumentalist",
+    "composer"
+   ],
+   "genre": "Hindustani classical, tabla",
+   "atlas_genre": "hindustani",
+   "city": "bombay",
+   "collection": "Indian classical",
+   "note": "Tabla; Shakti with John McLaughlin, Planet Drum"
+  },
+  {
+   "name": "L. Subramaniam",
+   "wikidata": "Q571598",
+   "born": 1947,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "instrumentalist",
+    "composer"
+   ],
+   "genre": "Carnatic, violin",
+   "atlas_genre": "carnatic",
+   "city": "madras",
+   "collection": "Indian classical",
+   "note": "Carnatic violin with Menuhin, Grappelli and orchestras"
+  },
+  {
+   "name": "Annapurna Devi",
+   "wikidata": "Q2440940",
+   "born": 1927,
+   "died": 2018,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "instrumentalist"
+   ],
+   "genre": "Hindustani classical, surbahar",
+   "atlas_genre": "hindustani",
+   "city": "bombay",
+   "collection": "Indian classical",
+   "note": "Maihar surbahar; teacher of Hariprasad Chaurasia and Nikhil Banerjee"
+  },
+  {
+   "name": "Vilayat Khan",
+   "wikidata": "Q1395417",
+   "born": 1928,
+   "died": 2004,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "instrumentalist"
+   ],
+   "genre": "Hindustani classical, sitar",
+   "atlas_genre": "hindustani",
+   "city": "calcutta",
+   "collection": "Indian classical",
+   "note": "Imdadkhani gharana sitar; the gayaki ang"
+  },
+  {
+   "name": "Nikhil Banerjee",
+   "wikidata": "Q1371007",
+   "born": 1931,
+   "died": 1986,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "instrumentalist"
+   ],
+   "genre": "Hindustani classical, sitar",
+   "atlas_genre": "hindustani",
+   "city": "calcutta",
+   "collection": "Indian classical",
+   "note": "Maihar sitar, pupil of Allauddin Khan"
+  },
+  {
+   "name": "Alla Rakha",
+   "wikidata": "Q1392049",
+   "born": 1919,
+   "died": 2000,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "instrumentalist"
+   ],
+   "genre": "Hindustani classical, tabla",
+   "atlas_genre": "hindustani",
+   "city": "bombay",
+   "collection": "Indian classical",
+   "note": "Punjab gharana tabla; Ravi Shankar's partner at Monterey and Woodstock"
+  },
+  {
+   "name": "Shivkumar Sharma",
+   "wikidata": "Q1391960",
+   "born": 1938,
+   "died": 2022,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "instrumentalist",
+    "composer"
+   ],
+   "genre": "Hindustani classical, santoor",
+   "atlas_genre": "hindustani",
+   "city": "bombay",
+   "collection": "Indian classical",
+   "note": "Took the santoor to the concert stage; Shiv-Hari film scores"
+  },
+  {
+   "name": "Amjad Ali Khan",
+   "wikidata": "Q2748525",
+   "born": 1945,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "instrumentalist"
+   ],
+   "genre": "Hindustani classical, sarod",
+   "atlas_genre": "hindustani",
+   "city": "gwalior",
+   "collection": "Indian classical",
+   "note": "Senia Bangash sarod"
+  },
+  {
+   "name": "Ram Narayan",
+   "wikidata": "Q41074",
+   "born": 1927,
+   "died": 2024,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "instrumentalist"
+   ],
+   "genre": "Hindustani classical, sarangi",
+   "atlas_genre": "hindustani",
+   "city": "bombay",
+   "collection": "Indian classical",
+   "note": "Took the sarangi from accompaniment to solo"
+  },
+  {
+   "name": "Gangubai Hangal",
+   "wikidata": "Q731422",
+   "born": 1913,
+   "died": 2009,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindustani classical",
+   "atlas_genre": "hindustani",
+   "collection": "Indian classical",
+   "note": "Kirana gharana, pupil of Sawai Gandharva"
+  },
+  {
+   "name": "Mallikarjun Mansur",
+   "wikidata": "Q3181884",
+   "born": 1910,
+   "died": 1992,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindustani classical",
+   "atlas_genre": "hindustani",
+   "collection": "Indian classical",
+   "note": "Jaipur-Atrauli khayal of rare ragas"
+  },
+  {
+   "name": "Kesarbai Kerkar",
+   "wikidata": "Q3630917",
+   "born": 1892,
+   "died": 1977,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindustani classical",
+   "atlas_genre": "hindustani",
+   "city": "bombay",
+   "collection": "Indian classical",
+   "note": "Jaipur-Atrauli; her Jaat Kahan Ho is on the Voyager Golden Record"
+  },
+  {
+   "name": "Girija Devi",
+   "wikidata": "Q3107617",
+   "born": 1929,
+   "died": 2017,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindustani classical",
+   "atlas_genre": "hindustani",
+   "city": "varanasi",
+   "collection": "Indian classical",
+   "note": "Benares thumri, chaiti and kajri"
+  },
+  {
+   "name": "Abdul Karim Khan",
+   "wikidata": "Q3595270",
+   "born": 1872,
+   "died": 1937,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindustani classical",
+   "atlas_genre": "hindustani",
+   "collection": "Indian classical",
+   "note": "Founder of the Kirana gharana; early 78s"
+  },
+  {
+   "name": "Alladiya Khan",
+   "wikidata": "Q4730273",
+   "born": 1855,
+   "died": 1946,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindustani classical",
+   "atlas_genre": "hindustani",
+   "collection": "Indian classical",
+   "note": "Founder of the Jaipur-Atrauli gharana"
+  },
+  {
+   "name": "Gauhar Jaan",
+   "wikidata": "Q5527642",
+   "born": 1873,
+   "died": 1930,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Hindustani classical",
+   "atlas_genre": "hindustani",
+   "city": "calcutta",
+   "collection": "Indian classical",
+   "note": "The first Indian voice on a gramophone record (1902)"
+  },
+  {
+   "name": "Muthuswami Dikshitar",
+   "wikidata": "Q1771067",
+   "born": 1775,
+   "died": 1835,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Carnatic",
+   "atlas_genre": "carnatic",
+   "city": "thanjavur",
+   "collection": "Indian classical",
+   "note": "One of the Trinity; the navavarna kritis"
+  },
+  {
+   "name": "Syama Sastri",
+   "wikidata": "Q3519351",
+   "born": 1762,
+   "died": 1827,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "composer"
+   ],
+   "genre": "Carnatic",
+   "atlas_genre": "carnatic",
+   "city": "thanjavur",
+   "collection": "Indian classical",
+   "note": "One of the Trinity; swarajatis"
+  },
+  {
+   "name": "Purandara Dasa",
+   "wikidata": "Q2350157",
+   "born": 1470,
+   "died": 1564,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "composer",
+    "lyricist"
+   ],
+   "genre": "Carnatic",
+   "atlas_genre": "carnatic",
+   "collection": "Indian classical",
+   "note": "Father of Carnatic music; the graded lessons every pupil still learns"
+  },
+  {
+   "name": "Semmangudi Srinivasa Iyer",
+   "wikidata": "Q3525273",
+   "born": 1908,
+   "died": 2003,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Carnatic",
+   "atlas_genre": "carnatic",
+   "city": "madras",
+   "collection": "Indian classical",
+   "note": "Teacher of M. S. Subbulakshmi and T. M. Krishna"
+  },
+  {
+   "name": "Lalgudi Jayaraman",
+   "wikidata": "Q3519943",
+   "born": 1930,
+   "died": 2013,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "instrumentalist",
+    "composer"
+   ],
+   "genre": "Carnatic, violin",
+   "atlas_genre": "carnatic",
+   "city": "madras",
+   "collection": "Indian classical",
+   "note": "Carnatic violin; tillanas and varnams"
+  },
+  {
+   "name": "U. Srinivas",
+   "wikidata": "Q2038634",
+   "born": 1969,
+   "died": 2014,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "instrumentalist"
+   ],
+   "genre": "Carnatic, mandolin",
+   "atlas_genre": "carnatic",
+   "city": "madras",
+   "collection": "Indian classical",
+   "note": "Carnatic mandolin; Remember Shakti"
   }
  ]
 }
