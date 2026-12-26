@@ -257,12 +257,73 @@ def test_title_scene_reads_hour_weather_and_place():
     # looking back is dusk, unless the title names its own hour
     assert of("Vo Jab Yaad Aae Bahut Yad Aae")[0] == of("Bachapan Ke Din Bhi Kya Din The")[0] == of("Yesterday")[0] == "dusk"
     assert of("Apakee Yad Atee Rahee Rat Bhar")[0] == "night" and of("Rimajhim Ke Tarane Yad Ae")[:2] == ("dusk", "rain")
+    assert of("Ambarsariya")[2] == "mustard" and of("Nanhin Kali Sone Chali, Nind Bhare Pankh Lie")[2] == "flowers"
     # words that only look like clues
     assert of("Qismat Ki Hawa Kabhi Naram") == (None, None, None) and of("House of the Rising Sun") == (None, None, "town")
     assert title_scene("Pal Pal Dil Ke Pas", rules) == {} == title_scene("Tera Ghata", rules)
     assert of("Raindrops Keep Fallin' on My Head") == (None, "rain", None)
     assert of("Badal Jae Agar Malee")[1] is None and of("Vrindavan Ka Krishn Kanhaiya Sabaki Ankhon Ka Tara")[0] is None
     assert of("Khamoshee Barason Hai") == (None, None, None)
+
+
+def test_title_windows_say_which_window_a_song_asks_for():
+    from maestro.atlasbuild import TITLE_WINDOWS, title_rules, title_scene
+
+    rules = title_rules(TITLE_WINDOWS)
+
+    def of(title):
+        return title_scene(title, rules).get("w")
+
+    assert of("Neelagagan Kee Chhanv Men") == of("Chalo Diladar Chalo, Chand Ke Par Chalo") == of("Nel blu dipinto di blu") == "jet"
+    assert of("Tere Ghar Ke Samane") == of("Mere Samnewali Khidki Mein") == of("Kisaka Rasta Dekhe Ai Dil") == "home"
+    assert of("Musafir Hoon Yaro, Na Ghar Hai Na Thikana") == of("Zindagee Ka Safar Hai") == of("Ham Hain Rahi Pyar Ke") == "road"
+    assert of("Babu Ji Dhire Chalana") == "taxi"
+    # words that only look like clues: door is far, rahee goes on, wits fly, a child's wings
+    for t in ("Kaheen Door Jab Din Dhal Jae", "Apakee Yad Atee Rahee Rat Bhar", "Mere Hosh Ud Gae", "Nind Bhare Pankh Lie", "Knockin\u2019 On Heaven\u2019s Door", "Home on the Range"):
+        assert of(t) is None, t
+
+
+def test_songs_take_the_window_that_suits_them():
+    import json
+    import shutil
+    import subprocess
+
+    import pytest
+
+    if not shutil.which("node"):
+        pytest.skip("node is not installed")
+    js = """const fs=require("fs");const src=fs.readFileSync("src/maestro/explorer/ride.js","utf8").replace("const RIDE ","globalThis.RIDE ");(0,eval)(src);
+      console.log(JSON.stringify(JSON.parse(fs.readFileSync(0,"utf8")).map(l=>RIDE.seats(l).map(x=>[x.ride,x.by]))))"""
+
+    def g(year, genres=(), at=None, asks=None, wave="bw-golden-age"):
+        return {"wave": wave, "country": "ind", "year": year, "place": "bombay", "genres": list(genres), "at": at, "asks": asks}
+
+    wait = ["theme-waiting"]
+    lines = [
+        [g(1955, asks={"w": "home"}), g(1962, asks={"w": "jet"}), g(1950, asks={"w": "jet"}), g(1955, wait, asks={"w": "road"}), g(1955, wait, at="river"),
+         g(1955, at="river", asks={"w": "home", "c": True})],
+        [g(1955, wait) for _ in range(6)],
+        [g(1955) for _ in range(20)]]
+    r = subprocess.run(["node", "-e", js], input=json.dumps(lines), capture_output=True, text=True, check=True)
+    asked, paced, plain = json.loads(r.stdout)
+    # the title decides, flights only in the jet age; a song of the road or of a named place keeps the wave's ride
+    assert asked == [["home", "title"], ["jet", "title"], ["golden", ""], ["golden", "road"], ["golden", ""], ["golden", ""]]
+    # what a song is about moves it only after a stretch of the wave's own ride, and nothing moves without a reason
+    assert [x[0] for x in paced] == ["home"] + ["golden"] * 5 and {x[0] for x in plain} == {"golden"}
+
+
+def test_every_ride_has_passengers_and_every_file_of_the_ride_is_published():
+    import re
+    from pathlib import Path
+
+    here = Path("src/maestro/explorer")
+    ride, folk = ((here / f).read_text(encoding="utf-8") for f in ("ride.js", "folk.js"))
+    rides = set(re.findall(r"^    (\w+): \{ (?:sign: \"\w+\", )?name:", ride, re.M)) | set(re.findall(r"RIDES\.(\w+) = ", ride))
+    cast = set(re.findall(r"^    (\w+): \[\[", folk.split("const CAST = {")[1].split("};")[0], re.M))
+    assert {"jet", "home", "golden"} <= rides and rides <= cast
+    loaded = re.search(r"Promise\.all\(\[([^\]]+)\]\.map\(src", (here / "atlas.js").read_text(encoding="utf-8")).group(1)
+    for f in re.findall(r'"(\w+\.js)"', loaded):
+        assert f"explorer/{f}" in Path("scripts/netlify-build.sh").read_text() and f'"{f}"' in Path("src/maestro/explore.py").read_text()
 
 
 def test_title_scenes_name_places_and_airs_the_ride_can_draw():

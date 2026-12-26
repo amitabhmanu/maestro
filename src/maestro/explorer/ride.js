@@ -291,7 +291,7 @@ const RIDE = (() => {
     temples: { crops: ["earth", "paddy", "meadow"], near: [["folk", 3], ["lampOld", 1], ["bush", 2]], mid: [["temple", 4], ["shrine", 3], ["banyan", 2], ["neem", 3], ["palmyra", 2], ["hut2", 1]], far: [["temple", 3], ["mango", 7], ["palmyra", 4]], rate: [5, 8, 12] },
     agra: { crops: ["meadow", "tulip", "meadow"], row: ["meadowRow", "tulipRow"], near: [["bush", 2], ["walkers", 2], ["lampOld", 1]], mid: [["cypress", 7], ["bush", 3], ["blossom", 1]], far: [["cypress", 5], ["mango", 7], ["neem", 5]], rate: [4, 8, 12], taj: 1 } };
   // a place a song's title names, as stretches of the way: in South Asia, and elsewhere (none: the ride's own way)
-  const AT = { sea: [["sea"], ["riviera"]], river: [["riverside"], ["bayou"]], hills: [["kashmir", "pines"], ["pines"]], flowers: [["garden"], ["garden"]], village: [["village", "fields"], []], town: [["CITY"], []], bombay: [["bombay"], ["bombay"]], farm: [["fields", "mustard"], ["tennessee"]], mustard: [["mustard"], ["mustard"]], desert: [["dryland"], ["desertUS"]], prairie: [["prairie"], ["prairie"]], forest: [["ghats"], ["pines"]], temple: [["temples"], []], taj: [["agra"], ["agra"]] };
+  const AT = { sky: [[], []], sea: [["sea"], ["riviera"]], river: [["riverside"], ["bayou"]], hills: [["kashmir", "pines"], ["pines"]], flowers: [["garden"], ["garden"]], village: [["village", "fields"], []], town: [["CITY"], []], bombay: [["bombay"], ["bombay"]], farm: [["fields", "mustard"], ["tennessee"]], mustard: [["mustard"], ["mustard"]], desert: [["dryland"], ["desertUS"]], prairie: [["prairie"], ["prairie"]], forest: [["ghats"], ["pines"]], temple: [["temples"], []], taj: [["agra"], ["agra"]] };
   const HW = 3.1;  // how far the strip of hills is drawn out sideways
   const HILLS = { none: null, plains: { h: .035, c: "#7f9a8a", k: 1.2 }, ghats: { h: .17, c: "#5f7f62", k: 1.1, flat: 1 }, snow: { h: .3, c: "#6f84a2", k: 1.6, snow: 1 }, downs: { h: .07, c: "#7f9d78", k: .7 }, appal: { h: .1, c: "#5f7f8a", k: .8 }, mesa: { h: .13, c: "#b56f4e", k: .9, flat: 2 }, volcano: { h: .2, c: "#6d7894", k: 1, snow: .5, cone: 1 }, coast: { h: .09, c: "#6f93a8", k: 1.3 } };
 
@@ -313,11 +313,17 @@ const RIDE = (() => {
     highway: { sign: "us", name: "Greyhound-era coach", seat: "from a chrome coach on a long American highway", window: "coach", kmh: 78, sway: "smooth", hills: "mesa", route: [["desertUS", 760], ["roadside", 380], ["prairie", 560], ["newyork", 520], ["tennessee", 420]], tods: ["gold", "dusk", "noon", "night"], film: y => y < 1955 ? "sepia(.45) saturate(.7) contrast(1.05)" : "saturate(1.16) contrast(1.04)" },
     riviera: { name: "Little coast car", seat: "from a small car on a southern European coast road", window: "cabrio", paint: "#e4d3a2", kmh: 40, sway: "road", hills: "coast", route: [["riviera", 620], ["italy", 620], ["borgo", 420], ["riviera", 380]], tods: ["noon", "gold", "morning", "dusk"], film: () => "saturate(1.22) contrast(1.03)" },
     byroad: { name: "Country bus", seat: "from a country bus on a tree-lined road", window: "bus", kmh: 44, sway: "rough", hills: "plains", route: [["fields", 520], ["COUNTRY", 620], ["village", 400], ["CITY", 480], ["dryland", 420]], tods: ["gold", "moon", "dusk", "dawn", "morning"], film: y => y < 1965 ? "sepia(.35) saturate(.85)" : "saturate(1.12)" } };
+  // two windows that belong to no road (views.js draws what is special to them): `air` flies over the land, `fixed`
+  // stands still above a street of the song's own city; hz: how high in the window the horizon lies
+  RIDES.jet = { sign: "air", name: "Airliner", seat: "from the window of an airliner above the clouds", window: "cabin", kmh: 860, sway: "smooth", hills: "none", route: [["sea", 1e6]], tods: ["morning", "gold", "dusk", "noon", "sunrise", "moon"], film: y => y < 1960 ? "sepia(.3) saturate(.85)" : "saturate(1.3) contrast(1.04)", air: 1, hz: .4 };
+  RIDES.home = { sign: "in", name: "Apartment window", seat: "from an apartment window above the street", window: "shutters", kmh: 0, sway: "none", hills: "none", route: [["CITY", 400]], tods: ["dawn", "morning", "noon", "dusk", "moon"], film: y => y < 1955 ? "sepia(.5) saturate(.7)" : y < 1965 ? "sepia(.3) saturate(.9)" : "saturate(1.14)", fixed: 1, high: 5.6, hz: .36, wide: .93 };
   STRETCH.chawls = { ...STRETCH.bombay, city: ["chawl", "chawl", "flats"], tall: ["mill", "chawl", "tower"], near: [["lampSodium", 3], ["walkers", 3]] };
   // the song's place in the terms of the ride: its city, the country round it and its coast
   const HERE = ["steam", "golden", "hills", "taxi", "express", "local", "metro", "painted"];  // the rides of South Asia
   const PLACES = { bombay: ["bombay", "ghats", "sea"], calcutta: ["calcutta", "delta", "river"], madras: ["madras", "south", "sea"], lahore: ["lahore", "canal", "canal"], karachi: ["lahore", "dryland", "sea"], ind: ["bombay", "mustard", "sea"] };
+  const TOWN = { highway: "newyork", pickup: "newyork", boxcar: "newyork", british: "terraces", riviera: "borgo", mambo: "puebla" };  // CITY, outside South Asia
   function stretchOf(name, place, year, to = "", ride = "") {
+    if (name === "CITY" && TOWN[ride]) return TOWN[ride];
     const P = PLACES[place] || PLACES.ind, led = (AT[to] || [[], []])[HERE.includes(ride) || ride === "byroad" && PLACES[place] ? 0 : 1]; if (led.length) name = led[name.length % led.length];
     let k = name === "CITY" ? P[0] : name === "COUNTRY" ? P[1] : name === "COAST" ? P[2] : name;
     if (["bombay", "calcutta", "madras"].includes(k) && year >= 1994) k = "metro";
@@ -337,9 +343,12 @@ const RIDE = (() => {
 
   function create(cv, fv) {
     const ctx = cv.getContext("2d"), fx = fv && fv.getContext("2d");
-    const S = { W: 0, H: 0, sill: 0, q: 1, cam: 0, speed: 0, want: 1, warp: 1, year: 1955, ride: "golden", place: "bombay", tod: "gold", t: 0, seed: 1, light: null, from: null, mixT: 1, still: false, wipe: 0, cost: 0, n: 0, pace: 1, wantPace: 1, bpm: 0, beat: 0, weather: "", to: "", then: null, veil: 0, veilIn: 1, veilOut: 1, mixD: 5, fresh: false, wx: { rain: 0, over: 0, mist: 0, leaf: 0, petal: 0 } };
+    const S = { W: 0, H: 0, sill: 0, q: 1, cam: 0, speed: 0, want: 1, warp: 1, year: 1955, ride: "golden", place: "bombay", tod: "gold", t: 0, seed: 1, light: null, from: null, mixT: 1, still: false, wipe: 0, cost: 0, n: 0, pace: 1, wantPace: 1, bpm: 0, beat: 0, weather: "", to: "", then: null, veil: 0, veilIn: 1, veilOut: 1, mixD: 5, fresh: false, wx: { rain: 0, over: 0, mist: 0, leaf: 0, petal: 0 }, base: "byroad", late: 0 };
     let ridge = "", hillsWas = null, hillsAt = -99, sprites = new Map(), chunks = new Map(), movers = [], hills = null, marks = [], sky = [], drops = [], noise = null, verge = null, beam = null, routeLen = 1, foc = 1, hy = 0, hc = 2.5, top = 0;
-    const rd = () => RIDES[S.ride];
+    const rd = () => RIDES[S.ride], road = () => rd().fixed ? S.base : S.ride;
+    // where the horizon lies and how wide the window sees
+    function lay() { const R = rd(), vh = S.H - S.sill - top; hy = top + vh * (R.hz || .56); foc = Math.max(vh * 1.12, S.W * .52) * (R.wide || 1); }
+    const kit = { ctx, S, css, mix, lite, rng, hash, canvas, lit: (...a) => lit(...a), PX: (X, z) => PX(X, z), PY: z => PY(z), at: () => ({ hy, foc, top }), abroad: () => !!TOWN[S.base] }, aloft = VIEWS.sky(kit), street = VIEWS.street(kit);
 
     // a sprite's day picture, and its night picture: the same shape in moon-blue shade with its own lights on
     function sprite(name, v, year = S.year) {
@@ -353,7 +362,9 @@ const RIDE = (() => {
         if (b == null) { const q = n.createRadialGradient(x, -y, 0, x, -y, a); q.addColorStop(0, css("#ffffff", .95)); q.addColorStop(.12, css(f, .85)); q.addColorStop(.4, css(f, .22)); q.addColorStop(1, css(f, 0)); n.fillStyle = q; n.fillRect(x - a, -y - a, 2 * a, 2 * a); }
         else { n.globalCompositeOperation = "source-over"; n.fillStyle = f.startsWith("#") ? css(f, .82) : f; n.shadowColor = f.startsWith("#") ? css(f, .8) : f; n.shadowBlur = res * .5; n.fillRect(x, -y - b, a, b); n.shadowBlur = 0; n.globalCompositeOperation = "lighter"; }
       }
-      s = { day, night, w, h, beams: g.beams }; sprites.set(key, s); if (sprites.size > 230) sprites.delete(sprites.keys().next().value);
+      // the same house in the small hours, when nearly everyone has put out the light
+      let late = null; if (rd().fixed && FACE[name]) { late = canvas(day.width, day.height); const m = late.getContext("2d"); m.drawImage(day, 0, 0); m.globalCompositeOperation = "source-atop"; m.fillStyle = "rgba(14,22,58,.66)"; m.fillRect(0, 0, late.width, late.height); m.globalCompositeOperation = "source-over"; m.scale(res, res); m.translate(w / 2, h); g.L.forEach(([x, y, a, b, f], i) => { if (b != null && a < 2 && y > 2.6 && hash(name + v + i) % 8 === 0) { m.fillStyle = css(f, .8); m.shadowColor = css(f, .8); m.shadowBlur = res * .4; m.fillRect(x, -y - b, a, b); m.shadowBlur = 0; } }); }
+      s = { day, night, late, w, h, beams: g.beams }; sprites.set(key, s); if (sprites.size > 230) sprites.delete(sprites.keys().next().value);
       return s;
     }
 
@@ -393,7 +404,7 @@ const RIDE = (() => {
     }
 
     // ---- the way: where each stretch begins and ends, and the things set out along it
-    function build() { const R = rd(); routeLen = R.route.reduce((a, x) => a + x[1], 0); chunks.clear(); movers = []; marks = [{ ...here() }]; makeHills(); hillsWas = null; hillsAt = -99; makeSky(); S.cam = (hash(S.seed) % 1000) / 1000 * R.route[0][1] * .5; }
+    function build() { const R = rd(); lay(); S.kmh = R.kmh; street.reset(); S.next = .4; routeLen = R.route.reduce((a, x) => a + x[1], 0); chunks.clear(); movers = []; marks = [{ ...here() }]; makeHills(); hillsWas = null; hillsAt = -99; makeSky(); S.cam = (hash(S.seed) % 1000) / 1000 * R.route[0][1] * .5; }
     function at(X) { const R = rd(); let m = ((X % routeLen) + routeLen) % routeLen; for (const [n, l] of R.route) { if (m < l) return n; m -= l; } return R.route[0][0]; }
     // Where the songs' places meet: a new song's country begins at a mark beyond what can be seen, and the ride
     // rolls into it, so that nothing in view ever changes under one's eyes. The latest mark that covers X rules it.
@@ -405,11 +416,11 @@ const RIDE = (() => {
       m.d = d; m.X = S.cam + d * (S.W * .56 * 460 / foc + 30); if (marks.push(m) > 14) marks.shift();
       for (const key of [...chunks.keys()]) { const b = Math.floor(key / 1e7 + .5), len = BAND[b][2], x = (key - b * 1e7) * len; if (d > 0 ? x + len > m.X : x < m.X) chunks.delete(key); }
     }
-    const kind = X => { const m = land(X); return stretchOf(at(X), m.place, m.year, m.to, S.ride); };
+    const kind = X => { const m = land(X); return stretchOf(at(X), m.place, m.year, rd().fixed ? "" : m.to, road()); };
     function spans(a, b) {
       const R = rd(), out = []; let x = Math.floor(a / routeLen) * routeLen;
       while (x < b) for (const [n, l] of R.route) {
-        if (x + l > a && x < b) { let p = x; for (const c of marks.map(m => m.X).filter(c => c > x && c < x + l).sort((i, j) => i - j).concat(x + l)) { if (c <= p) continue; const m = land((p + c) / 2), k = stretchOf(n, m.place, m.year, m.to, S.ride), o = out[out.length - 1]; if (o && o[1] === p && o[2] === k && p > x) o[1] = c; else out.push([p, c, k]); p = c; } }
+        if (x + l > a && x < b) { let p = x; for (const c of marks.map(m => m.X).filter(c => c > x && c < x + l).sort((i, j) => i - j).concat(x + l)) { if (c <= p) continue; const m = land((p + c) / 2), k = stretchOf(n, m.place, m.year, rd().fixed ? "" : m.to, road()), o = out[out.length - 1]; if (o && o[1] === p && o[2] === k && p > x) o[1] = c; else out.push([p, c, k]); p = c; } }
         x += l;
       }
       return out;
@@ -425,7 +436,7 @@ const RIDE = (() => {
         if (b === 1) { let x = X0; while (x < X0 + len) { const n = pick(r, set), w = SPR[n][0]; put(n, x + w / 2, (n === "tower" ? 44 : 27) + r() * 1.2); x += w * (K.tight ? .9 : 1) + (K.tight ? 0 : r() * 3); } if (r() < .55) put(pick(r, K.mark), X0 + r() * len, 42 + r() * 12); }
         else if (b === 2) { let x = X0; while (x < X0 + len) { const n = pick(r, set), w = SPR[n][0]; put(n, x + w / 2, 70 + r() * 60); x += w * (.8 + r() * .5); } }
         else if (b === 3) { let x = X0; while (x < X0 + len) { const n = pick(r, set.concat(K.city)), w = SPR[n][0]; put(n, x + w / 2, 230 + r() * 160); x += w * (.7 + r() * .8); } if (m.place === "calcutta" && k !== "metro" && r() < .3) put("bridge", X0 + len / 2, 430); }
-        else { for (let q = 0; q < 6; q++) if (r() < .8) put(choose(r, K.near), X0 + r() * len, 19.5 + r() * 4); }
+        else { for (let q = 0; q < 6; q++) if (r() < .8) put(choose(r, rd().fixed ? K.near.filter(x => !["walkers", "suits"].includes(x[0])) : K.near), X0 + r() * len, 19.5 + r() * 4); }
       } else {
         const wet = K.water, n = (K.rate[Math.min(b, 2)] || 0) * (b === 3 ? .55 : 1) * len / 100, list = b === 0 ? K.near : b === 1 ? K.mid : K.far;
         if (list && list.length) for (let q = 0; q < n; q++) { if (r() > .92) continue; let z = z0 + (z1 - z0) * r() ** (b ? 1.1 : .8); if (!b) z = Math.max(z, 9.4); const nm = choose(r, list); if (wet && b === 0) z = Math.min(z, wet[0] - .6); if (wet && k === "canal" && b === 1) z = Math.max(z, wet[1] + 3); put(nm, X0 + (q + r()) * len / Math.max(1, n), z); }
@@ -470,8 +481,8 @@ const RIDE = (() => {
       const sc = W / 1400; bx *= k * sc; by *= k * sc; rot *= k; S.shake = [bx, by, rot];
       const q = S.q; ctx.setTransform(q, 0, 0, q, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
       ctx.translate(W / 2 + bx, hy + by); ctx.rotate(rot); ctx.scale(1.02, 1.02); ctx.translate(-W / 2, -hy);
-      drawSky(L, W, t); drawGround(L, W, H); drawThings(L, W, H, dt, v);
-      ctx.setTransform(q, 0, 0, q, 0, 0); drawAir(L, W, H, dt, v, real); ahead(v);
+      drawSky(L, W, t); if (R.air) aloft.draw(L, W, H, dt); else { drawGround(L, W, H); drawThings(L, W, H, dt, v); }
+      ctx.setTransform(q, 0, 0, q, 0, 0); drawAir(L, W, H, dt, v, real); if (!R.air) ahead(v);
       cv.style.filter = film(R.film(S.year), dt); if (fv) for (const f of old ? [old, fv] : [fv]) { f.style.transform = `translate(${(-bx * .35).toFixed(2)}px,${(-by * .5).toFixed(2)}px)`; f.style.filter = `brightness(${(1 - .5 * L.night).toFixed(2)})`; }
       // the next vehicle's window comes over the last one, which then goes from under it
       if (old) { S.fade += dt / S.fadeD; fv.style.opacity = ease(clamp(S.fade * 2, 0, 1)); old.style.opacity = 1 - ease(clamp(S.fade * 2 - 1, 0, 1)); if (S.fade >= 1) dropOld(); }
@@ -488,16 +499,16 @@ const RIDE = (() => {
     function reframe(secs) { if (!fx) return; dropOld(); if (secs && fv.width && fv.parentNode) { old = fv.cloneNode(); old.getContext("2d").drawImage(fv, 0, 0); fv.before(old); S.fade = 0; S.fadeD = secs; fv.style.opacity = 0; } drawFrame(); }
     // Another ride, or a jump by hand: mist closes over the land, far things first, the country and the vehicle
     // change inside it, and it lifts again. The sky's light turns all the while.
-    function change() { const o = S.then, ride = o.ride !== S.ride; S.then = null; S.ride = o.ride; S.place = o.place; S.year = o.year; S.seed = o.seed; S.to = o.to; if (ride) sprites.clear(); build(); if (ride || S.mirror) reframe(S.veilOut); S.fresh = true; }
+    function change() { const o = S.then, ride = o.ride !== S.ride; S.then = null; S.ride = o.ride; S.place = o.place; S.year = o.year; S.seed = o.seed; S.to = o.to; S.base = o.base; if (ride) sprites.clear(); build(); if (ride || S.mirror) reframe(S.veilOut); S.fresh = true; }
     function setQ(q) { S.q = q; cv.width = Math.round(S.W * q); cv.height = Math.round(S.H * q); }
 
     function drawSky(L, W, t) {
       const g = ctx.createLinearGradient(0, top - 20, 0, hy); g.addColorStop(0, css(L.top)); g.addColorStop(.58, css(L.mid)); g.addColorStop(1, css(L.hor)); ctx.fillStyle = g; ctx.fillRect(-40, -40, W + 80, hy + 60);
       const vh = hy - top;
       if (L.night > .6 && !(L.rain > .4)) { const r = rng(9); for (let i = 0; i < 150; i++) { const x = r() * W, y = top + r() * vh * .85, a = (L.night - .6) * 2 * (.35 + .65 * r()) * (.75 + .25 * Math.sin(t * (1 + r()) + i)); ctx.fillStyle = `rgba(255,250,235,${a})`; ctx.fillRect(x, y, r() < .12 ? 2 : 1.2, r() < .12 ? 2 : 1.2); } }
-      if (L.sun && L.sunA > .01) { const x = W * .69, y = hy - vh * L.sy * .94, m = L.moon, rr = vh * (m ? .055 : .06 + .03 * (1 - L.sy)); ctx.globalAlpha = L.sunA; const q = ctx.createRadialGradient(x, y, 0, x, y, vh * (m ? .7 : 1.25)); q.addColorStop(0, css(L.sun, m ? .5 : .85)); q.addColorStop(.12, css(L.sun, m ? .18 : .3 * L.glow)); q.addColorStop(1, css(L.sun, 0)); ctx.fillStyle = q; ctx.fillRect(-40, -40, W + 80, hy + 60); ctx.fillStyle = css(L.sun); ctx.beginPath(); ctx.arc(x, y, rr, 0, TAU); ctx.fill(); if (m) { ctx.fillStyle = "rgba(150,160,190,.22)"; for (const [a, b, c] of [[-.3, -.2, .22], [.2, .1, .3], [-.1, .45, .16], [.35, -.4, .12]]) { ctx.beginPath(); ctx.arc(x + a * rr, y + b * rr, c * rr, 0, TAU); ctx.fill(); } } ctx.globalAlpha = 1; }
-      const cover = L.rain || L.over; for (const c of sky) { const w = c.c.width * c.k * W / 900 * (1 + cover * .9), h = c.c.height * c.k * W / 900 * (1 + cover * .5), x = ((c.x * (W + w * 2) - S.cam * .05 * c.v - t * 3 * c.v) % (W + w * 2) + W + w * 2) % (W + w * 2) - w; tint(c.c, L.cloud); ctx.globalAlpha = lerp(.72, .95, cover) * (1 - .45 * L.night); ctx.drawImage(tinted(c, L.cloud), x, top + c.y * vh * (1 - cover * .4) - h * .4, w, h); } ctx.globalAlpha = 1;
-      if (L.night < .4 && !cover) { ctx.strokeStyle = css(mix(L.top, "#1a1a24", .55), .6 * clamp((.4 - L.night) * 6, 0, 1)); ctx.lineWidth = 1.4; for (let i = 0; i < 7; i++) { const x = ((W * 1.3 - (t * 14 + i * 26 + Math.sin(i * 9) * 20)) % (W * 1.5) + W * 1.5) % (W * 1.5) - W * .1, y = top + vh * (.36 + .05 * Math.sin(i * 2.3) + .02 * Math.sin(t + i)), f = Math.sin(t * 6 + i) * 2.4; ctx.beginPath(); ctx.moveTo(x - 6, y - 2 - f); ctx.quadraticCurveTo(x - 2, y - 3, x, y); ctx.quadraticCurveTo(x + 2, y - 3, x + 6, y - 2 - f); ctx.stroke(); } }
+      if (L.sun && L.sunA > .01) { const x = W * (rd().fixed ? .6 : .69), y = hy - vh * (rd().fixed ? Math.min(.88, L.sy * 1.85) : L.sy) * .94, m = L.moon, rr = vh * (m ? .055 : .06 + .03 * (1 - L.sy)); ctx.globalAlpha = L.sunA; const q = ctx.createRadialGradient(x, y, 0, x, y, vh * (m ? .7 : 1.25)); q.addColorStop(0, css(L.sun, m ? .5 : .85)); q.addColorStop(.12, css(L.sun, m ? .18 : .3 * L.glow)); q.addColorStop(1, css(L.sun, 0)); ctx.fillStyle = q; ctx.fillRect(-40, -40, W + 80, hy + 60); ctx.fillStyle = css(L.sun); ctx.beginPath(); ctx.arc(x, y, rr, 0, TAU); ctx.fill(); if (m) { ctx.fillStyle = "rgba(150,160,190,.22)"; for (const [a, b, c] of [[-.3, -.2, .22], [.2, .1, .3], [-.1, .45, .16], [.35, -.4, .12]]) { ctx.beginPath(); ctx.arc(x + a * rr, y + b * rr, c * rr, 0, TAU); ctx.fill(); } } ctx.globalAlpha = 1; }
+      const cover = L.rain || L.over; if (!rd().air) for (const c of sky) { const w = c.c.width * c.k * W / 900 * (1 + cover * .9), h = c.c.height * c.k * W / 900 * (1 + cover * .5), x = ((c.x * (W + w * 2) - S.cam * .05 * c.v - t * 3 * c.v) % (W + w * 2) + W + w * 2) % (W + w * 2) - w; tint(c.c, L.cloud); ctx.globalAlpha = lerp(.72, .95, cover) * (1 - .45 * L.night); ctx.drawImage(tinted(c, L.cloud), x, top + c.y * vh * (1 - cover * .4) - h * .4, w, h); } ctx.globalAlpha = 1;
+      if (L.night < .4 && !cover && !rd().air) { ctx.strokeStyle = css(mix(L.top, "#1a1a24", .55), .6 * clamp((.4 - L.night) * 6, 0, 1)); ctx.lineWidth = 1.4; for (let i = 0; i < 7; i++) { const x = ((W * 1.3 - (t * 14 + i * 26 + Math.sin(i * 9) * 20)) % (W * 1.5) + W * 1.5) % (W * 1.5) - W * .1, y = top + vh * (.36 + .05 * Math.sin(i * 2.3) + .02 * Math.sin(t + i)), f = Math.sin(t * 6 + i) * 2.4; ctx.beginPath(); ctx.moveTo(x - 6, y - 2 - f); ctx.quadraticCurveTo(x - 2, y - 3, x, y); ctx.quadraticCurveTo(x + 2, y - 3, x + 6, y - 2 - f); ctx.stroke(); } }
       if (ridge !== ridgeOf()) { hillsWas = hills; makeHills(); hillsAt = S.still ? -99 : S.t; }
       const ridges = [[hillsWas, 1 - clamp((S.t - hillsAt) / 7, 0, 1)], [hills, clamp((S.t - hillsAt) / 7, 0, 1)]]; for (const [hills, a] of ridges) if (hills && a > 0) { const hh = vh * hills.h * 2.6, ww = hh * 2400 / 420 * HW, ox = ((S.cam * .035 * foc / 900) % ww + ww) % ww; ctx.globalAlpha = a; for (let x = -ox - 40; x < W + 40; x += ww) { ctx.drawImage(hills.c, x, hy - hh + 1, ww + 1, hh); if (L.night > .03) { ctx.globalAlpha = a * L.night; ctx.drawImage(hills.n, x, hy - hh + 1, ww + 1, hh); ctx.globalAlpha = a; } } const f = ctx.createLinearGradient(0, hy - hh, 0, hy); f.addColorStop(0, css(L.haze, .02)); f.addColorStop(1, css(L.haze, .6)); ctx.fillStyle = f; ctx.fillRect(-40, hy - hh, W + 80, hh + 2); ctx.globalAlpha = 1; }
     }
@@ -520,16 +531,23 @@ const RIDE = (() => {
       // water: rivers, lakes and the sea lie between their near and far shores and hold the colours of the sky
       for (const [a, b, n] of spans(S.cam - 900, S.cam + 900)) { const w = STRETCH[n].water, pools = STRETCH[n].pools; if (w) water(L, a, b, w[0], w[1]); if (pools) for (let X = Math.ceil(a / 90) * 90; X < b - 40; X += 90) if (hash(X) % 3) water(L, X, X + 26 + hash(X + 1) % 34, 25, 44, 1); }
       // the road beside us, where there is one
-      for (const [a, b, n] of spans(S.cam - 60, S.cam + 60)) { const K = STRETCH[n], xa = Math.max(-50, PX(a, 17)), xb = Math.min(W + 50, PX(b, 17)); if (xb <= xa || !(K.road || K.lane)) continue; const y0 = PY(K.road ? 9.5 : 15.5), y1 = PY(K.road ? 19 : 18.5); ctx.fillStyle = css(lit(K.road ? "#5d5c62" : "#b0936c", L, 14)); ctx.fillRect(xa, y1, xb - xa, y0 - y1); if (K.road) { ctx.fillStyle = css(lit("#b9b2a2", L, 14)); ctx.fillRect(xa, y1 - 2, xb - xa, 3); ctx.fillStyle = css(lit("#e6dfc8", L, 14), .7); const y = PY(13.4), len = 3; for (let X = Math.floor((S.cam - 60) / 9) * 9; X < S.cam + 60; X += 9) { const p = PX(X, 13.4); if (p > xa - 200 && p < xb) ctx.fillRect(p, y, len * foc / 13.4, 3); } } }
-      if (L.night > .4) for (const [a, b, n] of spans(S.cam - 60, S.cam + 60)) if (STRETCH[n].city) { const xa = Math.max(-50, PX(a, 17)), xb = Math.min(W + 50, PX(b, 17)), y1 = PY(24), y0 = PY(7.6), wet = L.rain > .4 ? 1 : .4; if (xb <= xa) continue; ctx.save(); ctx.beginPath(); ctx.rect(xa, y1, xb - xa, y0 - y1); ctx.clip(); ctx.globalCompositeOperation = "lighter"; const gap = 7, zz = 22; for (let X = Math.floor((S.cam - 34) / gap) * gap; X < S.cam + 34; X += gap) { const h = hash(X), x = PX(X + (h % 50) / 10, zz), w = 14 + h % 46, f = ["#ffb45a", "#ff8a4a", "#ffd79a", "#6fc6ff", "#ff5a7a"][h % 11 > 8 ? h % 5 : h % 3], q = ctx.createLinearGradient(0, y1, 0, y0), al = L.night * clamp((L.night - .4) * 8, 0, 1) * wet * (.2 + .16 * Math.sin(S.t * 5 + h)); q.addColorStop(0, css(f, al)); q.addColorStop(1, css(f, 0)); ctx.fillStyle = q; ctx.beginPath(); ctx.moveTo(x + w * .2, y1); ctx.lineTo(x + w * .8, y1); ctx.quadraticCurveTo(x + w * 1.15, (y0 + y1) / 2, x + w * .6, y0); ctx.lineTo(x + w * .4, y0); ctx.quadraticCurveTo(x - w * .15, (y0 + y1) / 2, x + w * .2, y1); ctx.fill(); ctx.fillStyle = css(f, al * .3); for (let k = 0; k < 5; k++) ctx.fillRect(x - 5 + 3 * Math.sin(S.t * 3 + k + h), y1 + (y0 - y1) * (.12 + k * .17), w + 10, 1.6); } ctx.restore(); }
+      for (const [a, b, n] of spans(S.cam - 60, S.cam + 60)) { const K = STRETCH[n], xa = Math.max(-50, PX(a, 17)), xb = Math.min(W + 50, PX(b, 17)); if (xb <= xa || !(K.road || K.lane)) continue; const st = rd().fixed, y0 = PY(K.road ? st ? 11 : 9.5 : 15.5), y1 = PY(K.road ? st ? 18.6 : 19 : 18.5); ctx.fillStyle = css(lit(K.road ? "#5d5c62" : "#b0936c", L, 14)); ctx.fillRect(xa, y1, xb - xa, y0 - y1); if (K.road) { ctx.fillStyle = css(lit("#b9b2a2", L, 14)); ctx.fillRect(xa, y1 - 2, xb - xa, 3); ctx.fillStyle = css(lit("#e6dfc8", L, 14), .7); const y = PY(st ? 14.8 : 13.4), len = 3; for (let X = Math.floor((S.cam - 60) / 9) * 9; X < S.cam + 60; X += 9) { const p = PX(X, 13.4); if (p > xa - 200 && p < xb) ctx.fillRect(p, y, len * foc / 13.4, 3); } } }
+      if (L.night > .4) for (const [a, b, n] of spans(S.cam - 60, S.cam + 60)) if (STRETCH[n].city) { const xa = Math.max(-50, PX(a, 17)), xb = Math.min(W + 50, PX(b, 17)), y1 = PY(24), y0 = PY(7.6), wet = (L.rain > .4 ? 1 : .4) * (1 - .92 * S.late); if (xb <= xa) continue; ctx.save(); ctx.beginPath(); ctx.rect(xa, y1, xb - xa, y0 - y1); ctx.clip(); ctx.globalCompositeOperation = "lighter"; const gap = 7, zz = 22; for (let X = Math.floor((S.cam - 34) / gap) * gap; X < S.cam + 34; X += gap) { const h = hash(X), x = PX(X + (h % 50) / 10, zz), w = 14 + h % 46, f = ["#ffb45a", "#ff8a4a", "#ffd79a", "#6fc6ff", "#ff5a7a"][h % 11 > 8 ? h % 5 : h % 3], q = ctx.createLinearGradient(0, y1, 0, y0), al = L.night * clamp((L.night - .4) * 8, 0, 1) * wet * (.2 + .16 * Math.sin(S.t * 5 + h)); q.addColorStop(0, css(f, al)); q.addColorStop(1, css(f, 0)); ctx.fillStyle = q; ctx.beginPath(); ctx.moveTo(x + w * .2, y1); ctx.lineTo(x + w * .8, y1); ctx.quadraticCurveTo(x + w * 1.15, (y0 + y1) / 2, x + w * .6, y0); ctx.lineTo(x + w * .4, y0); ctx.quadraticCurveTo(x - w * .15, (y0 + y1) / 2, x + w * .2, y1); ctx.fill(); ctx.fillStyle = css(f, al * .3); for (let k = 0; k < 5; k++) ctx.fillRect(x - 5 + 3 * Math.sin(S.t * 3 + k + h), y1 + (y0 - y1) * (.12 + k * .17), w + 10, 1.6); } ctx.restore(); }
       // the verge that rushes by under the window: too fast to see, so it is drawn as streaks
       // from a car or bus the near lane with its painted edge, from a train the other track on its bed of stones
+      if (rd().fixed) return pavement(L, W, H);
       const K0 = STRETCH[kind(S.cam)], v0 = PY(9), R = rd(), road = R.sway === "road" || R.sway === "rough" && R.window !== "boxcar" || R.window === "coach", wet = K0.water && K0.water[0] < 7, grass = S.verge = mix(S.verge || "#76834c", K0.city ? "#75706a" : wet ? "#55606a" : "#76834c", .03);
       const gg = ctx.createLinearGradient(0, v0, 0, H); gg.addColorStop(0, css(lit(grass, L, 9))); gg.addColorStop(.3, css(lit(road ? "#6d6a68" : "#8a847c", L, 7))); gg.addColorStop(1, css(lit(road ? "#4c4b52" : "#6b665f", L, 4))); ctx.fillStyle = gg; ctx.fillRect(-40, v0 - 1, W + 80, H - v0 + 40);
       verge ??= vergeTile(); for (const [z0, z1] of [[9, 7.2], [7.2, 5]]) { const y = PY(z0), h = PY(z1) - y, s = foc / z1 / 34, w = 1024 * s, ox = ((S.cam * foc / z1) % w + w) % w; ctx.globalAlpha = (road ? .45 : .8) * (1 - .55 * L.night); for (let x = -ox - 40; x < W + 40; x += w) ctx.drawImage(verge, x, y, w + 1, h + 1); }
       ctx.globalAlpha = 1; if (road) { ctx.fillStyle = css(lit("#ece4cc", L, 6), .8); ctx.fillRect(-40, PY(7.6), W + 80, Math.max(2, foc / 7.6 * .035)); }
       else if (!R.high && !wet) for (const z of [7.4, 6.1]) { const y = PY(z), t = foc / z; const sp = .62; ctx.fillStyle = css(lit("#4a3d35", L, 6), .5 / (1 + Math.abs(S.speed) * 2.4)); if (z < 7) for (let X = Math.floor((S.cam - W * .6 * z / foc) / sp) * sp; X < S.cam + W * .6 * z / foc; X += sp) { const x = PX(X, z), x2 = PX(X, 7.7); ctx.beginPath(); ctx.moveTo(x, PY(5.9)); ctx.lineTo(x + t * .22, PY(5.9)); ctx.lineTo(x2 + t * .17, PY(7.7)); ctx.lineTo(x2, PY(7.7)); ctx.fill(); } ctx.fillStyle = css(lit("#4b4644", L, 6)); ctx.fillRect(-40, y - t * .05, W + 80, t * .12); ctx.fillStyle = css(lit("#d9dcdf", L, 6)); ctx.fillRect(-40, y - t * .06, W + 80, Math.max(1.5, t * .035)); }
       ctx.globalAlpha = 1;
+    }
+    // under the apartment's window: the near pavement in slabs, its kerb, and the far kerb across the road
+    function pavement(L, W, H) {
+      const y0 = PY(11), g = ctx.createLinearGradient(0, y0, 0, H); g.addColorStop(0, css(lit(mix("#a39a8b", [16, 24, 60], .5 * L.night), L, 9))); g.addColorStop(1, css(lit(mix("#857c70", [16, 24, 60], .5 * L.night), L, 4))); ctx.fillStyle = g; ctx.fillRect(-40, y0, W + 80, H - y0 + 40);
+      ctx.strokeStyle = "rgba(40,32,28,.28)"; ctx.lineWidth = 1.2; ctx.beginPath(); for (const z of [10.2, 9.5, 8.9, 8.3, 7.7]) { ctx.moveTo(-40, PY(z)); ctx.lineTo(W + 40, PY(z)); } for (let i = -22; i < 22; i++) { ctx.moveTo(PX(S.cam + i, 11), y0); ctx.lineTo(PX(S.cam + i, 7), PY(7)); } ctx.stroke();
+      for (const z of [11, 18.6]) { const h = foc / z * .16; ctx.fillStyle = css(lit(mix("#d6cdbb", [16, 24, 60], .55 * L.night), L, z)); ctx.fillRect(-40, PY(z) - (z > 12 ? h : 0), W + 80, h * .6); ctx.fillStyle = "rgba(20,16,18,.4)"; ctx.fillRect(-40, PY(z) - (z > 12 ? h * .4 : -h * .1 + h), W + 80, h * .4); }
     }
     function water(L, a, b, z0, z1, small) {
       const W = S.W, y0 = PY(z0), y1 = z1 > 2000 ? hy : PY(z1), ax = clamp(PX(a, z0), -9e3, 9e3), bx = clamp(PX(b, z0), -9e3, 9e3), cx = clamp(PX(b, z1), -9e3, 9e3), dx = clamp(PX(a, z1), -9e3, 9e3); if (Math.max(ax, bx, cx, dx) < -40 || Math.min(ax, bx, cx, dx) > W + 40) return;
@@ -543,7 +561,7 @@ const RIDE = (() => {
     function put(s, X, z, L, flip, up = 0, drives = false) {
       const k = foc / z, w = s.w * k, h = s.h * k, x = PX(X, z) - w / 2, y = PY(z) - h - up * k; if (x > S.W + 40 || x + w < -40) return;
       const n = L.night, dr = im => { if (flip) { ctx.save(); ctx.translate(x + w, y); ctx.scale(-1, 1); ctx.drawImage(im, 0, 0, w, h); ctx.restore(); } else ctx.drawImage(im, x, y, w, h); };
-      if (n < .97) dr(s.day); if (n > .03) { ctx.globalAlpha = Math.min(1, n * 1.03); dr(s.night); ctx.globalAlpha = 1; }
+      if (n < .97) dr(s.day); if (n > .03) { ctx.globalAlpha = Math.min(1, n * 1.03); dr(s.night); if (s.late && S.late > .02) { ctx.globalAlpha = Math.min(1, n * 1.1) * S.late; dr(s.late); } ctx.globalAlpha = 1; }
       const lamps = Math.min(1, Math.max(n, (L.rain || 0) * .5) * 1.1);
       if (drives && lamps > .15) for (const [bx, by] of s.beams) { beam ??= beamTile(); ctx.save(); ctx.translate(x + w / 2 + (flip ? -bx : bx) * k, y + h - by * k); if (flip) ctx.scale(-1, 1); ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = lamps * .6; ctx.drawImage(beam, 0, -.8 * k, 8 * k, 2.4 * k); ctx.restore(); }
     }
@@ -552,14 +570,17 @@ const RIDE = (() => {
       for (let b = 0; b < 4; b++) { const [z0, z1, len] = BAND[b], half = W * .52 * z1 / foc + 20, i0 = Math.floor((S.cam - half) / len), i1 = Math.floor((S.cam + half) / len); for (let i = i0; i <= i1; i++) for (const o of chunk(b, i)) { if (Math.abs(o.X - S.cam) < W * .52 * o.z / foc + SPR[o.n][0]) list.push(o); } }
       if (chunks.size > 160) for (const key of [...chunks.keys()]) { const b = Math.floor(key / 1e7 + .5), i = key - b * 1e7, len = BAND[b][2]; if (Math.abs(i * len - S.cam) > 1800) chunks.delete(key); }
       // traffic on the road beside us, some our way, some against
-      const K = STRETCH[kind(S.cam)]; if (K.road || K.lane) { S.next = (S.next ?? 0) - dt * (.5 + Math.min(3, Math.abs(S.speed))); if (S.next <= 0 && movers.length < 7) { S.next = .8 + Math.random() * 2.2; const n = pick(Math.random, K.lane ? ["cyclist", "cart", ...traffic(S.ride, S.year)] : traffic(S.ride, S.year)), way = Math.random() < .5 ? 1 : -1, slow = ["cart", "cyclist"].includes(n), sp = slow ? 2.4 : 8 + Math.random() * 7; const rel = way * sp - v; movers.push({ n, X: S.cam + (rel > 0 ? -1 : 1) * (W * .6 * 16 / foc + 9), z: K.road ? (way > 0 ? 15.6 : 11.8) : 17, v: Math.floor(Math.random() * 4), s: way * sp, f: way < 0 }); } }
-      movers = movers.filter(m => { m.X += m.s * dt * Math.min(1.4, .4 + Math.abs(S.speed)); return Math.abs(m.X - S.cam) < W * .62 * m.z / foc + 26; }); for (const m of movers) list.push(m);
+      const K = STRETCH[kind(S.cam)], day = R.fixed && street.day(); if (day) { S.late = lerp(S.late, day.late || 0, S.still || S.wipe > .9 || S.veil > .9 ? 1 : Math.min(1, dt * .25)); S.next = (S.next ?? 0) - dt * day.cars; if (S.next <= 0 && movers.length < 7) { S.next = .8 + Math.random() * 2; const n = pick(Math.random, traffic(road(), S.year).filter(n => n !== "cyclist")), way = Math.random() < .5 ? 1 : -1, sp = n === "cart" ? 1.6 : 5 + Math.random() * 4; movers.push({ n, X: S.cam - way * (W * .6 * 16 / foc + 9), z: way > 0 ? 16.1 : 13.2, v: Math.floor(Math.random() * 4), s: way * sp, f: way < 0 }); } }
+      else S.late = 0; if (!day && (K.road || K.lane)) { S.next = (S.next ?? 0) - dt * (.5 + Math.min(3, Math.abs(S.speed))); if (S.next <= 0 && movers.length < 7) { S.next = .8 + Math.random() * 2.2; const n = pick(Math.random, K.lane ? ["cyclist", "cart", ...traffic(S.ride, S.year)] : traffic(S.ride, S.year)), way = Math.random() < .5 ? 1 : -1, slow = ["cart", "cyclist"].includes(n), sp = slow ? 2.4 : 8 + Math.random() * 7; const rel = way * sp - v; movers.push({ n, X: S.cam + (rel > 0 ? -1 : 1) * (W * .6 * 16 / foc + 9), z: K.road ? (way > 0 ? 15.6 : 11.8) : 17, v: Math.floor(Math.random() * 4), s: way * sp, f: way < 0 }); } }
+      movers = movers.filter(m => { m.X += m.s * dt * Math.min(1.4, .4 + Math.abs(S.speed)); return Math.abs(m.X - S.cam) < W * .62 * m.z / foc + 26; }); for (const m of movers) list.push(m); if (day) for (const o of street.list(dt, L)) list.push(o);
       list.sort((a, b) => b.z - a.z);
       const cuts = [205, 64, 24]; let c = 0;
       const haze = z => { const y = PY(z), h = hy - top, a = Math.min(1, (z > 150 ? .5 : z > 50 ? .3 : .12) + (L.rain || 0) * .14 + S.wx.mist * .3 + ease(S.veil) * (z > 150 ? 1.4 : z > 50 ? .9 : .5)), g = ctx.createLinearGradient(0, hy - h * .5, 0, y); g.addColorStop(0, css(L.haze, 0)); g.addColorStop(.62, css(L.haze, a)); g.addColorStop(1, css(L.haze, a * .5)); ctx.fillStyle = g; ctx.fillRect(-40, hy - h * .5, W + 80, y - hy + h * .5); };
-      for (const o of list) { if ((S.wipe > .7 || S.fresh) && performance.now() - S.built > 40) { S.short = true; break; } while (c < cuts.length && o.z < cuts[c]) haze(cuts[c++]); const s = sprite(o.n, o.v, o.y); if (s) { if (o.z < 60 && L.night < .7 && !["parapet", "shikara", "houseboat", "dhow", "yacht"].includes(o.n) && s.h > 1.5) { const w = s.w * foc / o.z; ctx.fillStyle = `rgba(20,20,30,${.2 * (1 - L.night)})`; ctx.beginPath(); ctx.ellipse(PX(o.X, o.z) - w * .06, PY(o.z), w * .42, foc / o.z * .32, 0, 0, TAU); ctx.fill(); } put(s, o.X, o.z, L, o.f, o.up, o.s != null); } }
+      for (const o of list) { if ((S.wipe > .7 || S.fresh) && performance.now() - S.built > 40) { S.short = true; break; } while (c < cuts.length && o.z < cuts[c]) haze(cuts[c++]); if (o.draw) { o.draw(); continue; } const s = sprite(o.n, o.v, o.y); if (s) { if (o.z < 60 && L.night < .7 && !["parapet", "shikara", "houseboat", "dhow", "yacht"].includes(o.n) && s.h > 1.5) { const w = s.w * foc / o.z; ctx.fillStyle = `rgba(20,20,30,${.2 * (1 - L.night)})`; ctx.beginPath(); ctx.ellipse(PX(o.X, o.z) - w * .06, PY(o.z), w * .42, foc / o.z * .32, 0, 0, TAU); ctx.fill(); } put(s, o.X, o.z, L, o.f, o.up, o.s != null); } }
       while (c < cuts.length) haze(cuts[c++]);
       lines(L, W, H, K);
+      // the midday sun straight overhead: the walls glare and the air above the road is white with heat
+      if (day && !(L.rain > .2)) { S.beat0 = lerp(S.beat0 ?? 0, S.tod === "noon" ? 1 - (L.over || 0) : 0, S.still ? 1 : Math.min(1, dt * .4)); if (S.beat0 > .02) { const g = ctx.createLinearGradient(0, top, 0, H - S.sill); g.addColorStop(0, `rgba(255,250,226,${.34 * S.beat0})`); g.addColorStop(.45, `rgba(255,244,206,${.2 * S.beat0})`); g.addColorStop(1, `rgba(255,240,200,${.16 * S.beat0})`); ctx.globalCompositeOperation = "lighter"; ctx.fillStyle = g; ctx.fillRect(-40, -40, W + 80, H + 80); ctx.globalCompositeOperation = "source-over"; } }
       // sunlight over everything when the sun is low
       if (L.sun && !L.moon && L.glow > .8) { const x = W * .69, y = hy - (hy - top) * L.sy, g = ctx.createRadialGradient(x, y, 0, x, y, W * .6); g.addColorStop(0, css(L.sun, .15 * L.sunA * (L.glow - .4) * Math.min(1, (L.glow - .8) * 9))); g.addColorStop(1, css(L.sun, 0)); ctx.globalCompositeOperation = "lighter"; ctx.fillStyle = g; ctx.fillRect(-40, -40, W + 80, H + 80); ctx.globalCompositeOperation = "source-over"; }
     }
@@ -579,7 +600,7 @@ const RIDE = (() => {
     function drawAir(L, W, H, dt, v, real) {
       const R = rd();
       if (R.steam && S.speed > .1) { for (let i = 0; i < 7; i++) { const u = ((S.t * .16 * Math.max(.5, S.speed) + i / 7) % 1), x = W * (1.1 - u * 1.35), y = top + (hy - top) * (.12 + .2 * Math.sin(i * 2.1) + u * .16), r = W * (.05 + u * .13), g = ctx.createRadialGradient(x, y, 0, x, y, r), a = .2 * Math.sin(u * Math.PI) * (.5 + .5 * Math.sin(S.t * .25 + i)); g.addColorStop(0, css(mix(L.haze, "#ffffff", .3), Math.max(0, a))); g.addColorStop(1, css(L.haze, 0)); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, 2 * r, 2 * r); } }
-      if (L.rain > .05) {
+      if (L.rain > .05 && !R.air) {
         const slant = clamp(v * .035, -.9, .9); ctx.strokeStyle = `rgba(215,228,238,${.26 * L.rain})`; ctx.lineWidth = 1.1; ctx.beginPath(); for (let i = 0; i < 150; i++) { const s = 900 + (i % 5) * 190, l = 24 + (i % 4) * 12, y = ((i * 137.5 + S.t * s) % (H + 80)) - 40, x = (((i * 271.3 - S.t * s * slant) % (W + 160)) + W + 160) % (W + 160) - 80; ctx.moveTo(x, y); ctx.lineTo(x - l * slant, y + l); } ctx.stroke();
         // drops run back along the glass
         while (drops.length < 90) drops.push({ x: Math.random() * W, y: top + Math.random() * (H - S.sill - top), r: 1 + Math.random() * 3.2, w: Math.random() }); for (const d of drops) { if (d.r > 2.3) { d.y += dt * (18 + d.r * 16) * (.5 + .5 * Math.sin(S.t * 2 + d.w * 9)); d.x -= dt * v * d.r * 1.6; } if (d.y > H || d.x < -10) { d.x = Math.random() * W * 1.1; d.y = top + Math.random() * (H - top) * .6; } ctx.globalAlpha = L.rain; ctx.fillStyle = "rgba(230,240,248,.3)"; ctx.beginPath(); ctx.ellipse(d.x, d.y, d.r, d.r * 1.35, 0, 0, TAU); ctx.fill(); ctx.fillStyle = "rgba(255,255,255,.6)"; ctx.fillRect(d.x - d.r * .4, d.y - d.r * .7, Math.max(.8, d.r * .4), Math.max(.8, d.r * .4)); } ctx.globalAlpha = 1; }
@@ -599,7 +620,7 @@ const RIDE = (() => {
 
     // ---- the vehicle one sits in, drawn once for each size: a wall with an opening for the window
     function drawFrame() {
-      if (!fx) return; const W = S.W, H = S.H, d = Math.min(2, devicePixelRatio || 1); fv.width = W * d; fv.height = H * d; fx.setTransform(d, 0, 0, d, 0, 0); fx.clearRect(0, 0, W, H);
+      if (!fx || !S.W) return; const W = S.W, H = S.H, d = Math.min(2, devicePixelRatio || 1); fv.width = W * d; fv.height = H * d; fx.setTransform(d, 0, 0, d, 0, 0); fx.clearRect(0, 0, W, H);
       const c = fx, R = rd(), y1 = H - S.sill, phone = W < 700, u = Math.min(W, 1500) / 1500, m = 30, r = rng(41);
       const panel = (path, fill) => { c.save(); c.beginPath(); c.rect(-m, -m, W + 2 * m, H + 2 * m); path(c); c.fillStyle = fill; c.fill("evenodd"); c.restore(); };
       const vgrad = (...s) => { const g = c.createLinearGradient(0, 0, 0, H); s.forEach(([a, b]) => g.addColorStop(a, b)); return g; };
@@ -622,6 +643,30 @@ const RIDE = (() => {
         if (K === "coach") { chrome(-m, y1 - (phone ? 9 : 15), W + 2 * m, phone ? 7 : 11); const g = c.createLinearGradient(0, y, 0, y + h * .22); g.addColorStop(0, "rgba(30,90,80,.55)"); g.addColorStop(1, "rgba(30,90,80,0)"); c.save(); c.beginPath(); c.roundRect(x, y, w, h * .3, q); c.clip(); c.fillStyle = g; c.fillRect(x, y, w, h * .22); c.restore(); if (!phone) { c.fillStyle = "#3b4149"; c.fillRect(x + w * .66 - 12, y, 24, h); chrome(x + w * .66 - 12, y + h * .5, 24, 5); } }
         if (K === "metro") { if (!phone) { c.fillStyle = "#6d767f"; c.fillRect(x + w * .5 - 10, y, 20, h); c.fillStyle = "rgba(255,255,255,.3)"; c.fillRect(x + w * .5 - 10, y, 3, h); } c.fillStyle = "rgba(255,250,235,.5)"; c.fillRect(W * .1, 6, W * .8, 5); c.strokeStyle = "rgba(255,255,255,.16)"; c.lineWidth = 30; c.beginPath(); c.moveTo(x + w * .08, y + h * .2); c.lineTo(x + w * .4, y + h * .2); c.stroke(); for (let i = 0; i < 6; i++) { const X = x + w * (.1 + i * .16); c.strokeStyle = "rgba(230,235,240,.13)"; c.lineWidth = 5; c.beginPath(); c.moveTo(X, y); c.lineTo(X, y + h * .17); c.stroke(); c.beginPath(); c.arc(X, y + h * .17 + 16, 15, 0, TAU); c.stroke(); } }
         if (K === "painted") { const cs = ["#f2b632", "#2f9d8f", "#f07a4a", "#f7e9c8", "#3f74b8", "#e8447a"]; const flower = (X, Y, s) => { for (let i = 0; i < 8; i++) { c.fillStyle = cs[(i % 2) * 2]; c.beginPath(); c.ellipse(X + Math.cos(i * .785) * s, Y + Math.sin(i * .785) * s, s * .62, s * .36, i * .785, 0, TAU); c.fill(); } c.fillStyle = cs[5]; c.beginPath(); c.arc(X, Y, s * .5, 0, TAU); c.fill(); c.fillStyle = cs[3]; c.beginPath(); c.arc(X, Y, s * .2, 0, TAU); c.fill(); }; const s = phone ? 6 : 11; for (let X = x; X <= x + w; X += s * 4.2) { flower(X, y - s * .9, s * .62); c.fillStyle = cs[1]; c.beginPath(); c.moveTo(X + s * 1.2, y - s * 1.5); c.lineTo(X + s * 3, y - s * 1.5); c.lineTo(X + s * 2.1, y - s * .3); c.fill(); } for (let Y = y + 26; Y < y1 - 30; Y += s * 4.4) { flower(x - s * 1.5, Y, s * .72); flower(x + w + s * 1.5, Y, s * .72); } for (let X = x + 6, i = 0; X < x + w; X += phone ? 11 : 17, i++) { const l = (phone ? 13 : 24) + 7 * Math.sin(i * .7); c.strokeStyle = cs[i % 6]; c.lineWidth = 2; c.beginPath(); c.moveTo(X, y); c.lineTo(X, y + l); c.stroke(); c.fillStyle = cs[(i + 2) % 6]; c.beginPath(); c.arc(X, y + l, phone ? 2.4 : 4, 0, TAU); c.fill(); } }
+      } else if (K === "cabin") {
+        // an airliner's wall: large rounded windows of the first jets, each with its blind, and curtains between
+        const n = phone ? 1 : 3, gap = phone ? 0 : W * .035, w = phone ? W * .84 : (W * .95 - gap * 2) / 3, y = phone ? 22 : 34, h = y1 - y - (phone ? 16 : 22), x0 = (W - n * w - (n - 1) * gap) / 2, q = Math.min(w, h) * (S.year < 1959 ? .5 : .3), at = i => x0 + i * (w + gap);
+        panel(c2 => { for (let i = 0; i < n; i++) c2.roundRect(at(i), y, w, h, q); }, vgrad([0, "#e9e2d2"], [.55, "#d8cfbc"], [1, "#6d6557"]));
+        for (let X = -m; X < W + m; X += 9) { c.fillStyle = "rgba(120,100,70,.05)"; c.fillRect(X, -m, 3, H); }
+        for (let i = 0; i < n; i++) { const x = at(i), b = phone ? 9 : 15; c.lineWidth = b; const g = c.createLinearGradient(x, y, x + w * .4, y + h); g.addColorStop(0, "#b7ad98"); g.addColorStop(.5, "#f4eee0"); g.addColorStop(1, "#fffaf0"); c.strokeStyle = g; c.beginPath(); c.roundRect(x - b / 2, y - b / 2, w + b, h + b, q + b / 2); c.stroke(); c.lineWidth = 2; c.strokeStyle = "rgba(70,58,40,.45)"; c.beginPath(); c.roundRect(x - b, y - b, w + 2 * b, h + 2 * b, q + b); c.stroke(); shadow(x, y, w, h, q, .55); inset(x, y, w, h, q, "rgba(255,255,255,.5)", "rgba(40,32,24,.5)", 3);
+          c.save(); c.beginPath(); c.roundRect(x, y, w, h, q); c.clip(); gleam(x, y, w, h); const down = h * (phone ? .07 : [.2, .06, .12][i]); c.fillStyle = "#e4dbc6"; c.fillRect(x, y, w, down); c.fillStyle = "rgba(90,74,50,.25)"; for (let Y = y + 8; Y < y + down - 4; Y += 10) c.fillRect(x, Y, w, 1.4); c.fillStyle = "#b9ae97"; c.fillRect(x, y + down - 5, w, 5); c.fillStyle = "#8d8068"; c.beginPath(); c.roundRect(x + w / 2 - 22, y + down - 4, 44, 8, 4); c.fill(); c.fillStyle = "rgba(0,0,0,.22)"; c.fillRect(x, y + down, w, 4); c.restore(); }
+        if (!phone) for (const i of [0, 1]) { const X = at(i) + w + gap / 2; c.fillStyle = "rgba(90,74,50,.4)"; c.fillRect(X - 1, -m, 2, H); }
+      } else if (K === "shutters") {
+        // a room above the street: plaster, a deep sill with a pot plant, shutters thrown open (a sash window abroad)
+        const sa = !TOWN[S.base], x = W * (phone ? .05 : .085), w = W - 2 * x, y = phone ? 16 : 30, h = y1 - y - (phone ? 10 : 18), wood = sa ? ["#2f6b60", "#24544c", "#3f8375", "#7a4a2a"][hash(S.place) % 4] : "#e9e4d8", b = phone ? 8 : 16;
+        panel(rr(x, y, w, h, 2), vgrad([0, sa ? "#c9b48c" : "#a9b0a4"], [.6, sa ? "#b59d76" : "#959c90"], [1, "#4a3d2f"])); for (let i = 0; i < 60; i++) { c.fillStyle = `rgba(${r() < .5 ? "255,240,210" : "70,50,30"},.05)`; const X = r() < .5 ? r() * x : W - r() * x; c.fillRect(X - 20, r() * H, 20 + r() * 50, 2 + r() * 30); }
+        shadow(x, y, w, h, 2, .6);
+        for (const s of [0, 1]) { c.save(); if (s) { c.translate(W, 0); c.scale(-1, 1); }
+          if (sa) { const sw = w * (phone ? .055 : .075), k1 = h * .035, top0 = y, bot = y + h, P2 = (a, t) => [x + sw * a, lerp(top0 + k1 * a, bot - k1 * a * 1.6, t)]; const f = (pts, col) => { c.fillStyle = col; c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.fill(); }; f([P2(0, 0), P2(1, 0), P2(1, 1), P2(0, 1)], css(lite(wood, -.2))); for (const [t0, t1] of [[.03, .47], [.52, .97]]) { f([P2(.14, t0), P2(.86, t0), P2(.86, t1), P2(.14, t1)], css(lite(wood, -.5))); const m = phone ? 12 : 18; for (let i = 0; i < m; i++) { const a = lerp(t0, t1, i / m), e = lerp(t0, t1, (i + .62) / m); f([P2(.14, a), P2(.86, a), P2(.86, e), P2(.14, e)], css(lite(wood, i % 2 ? .02 : .08))); } } f([P2(.94, 0), P2(1, 0), P2(1, 1), P2(.94, 1)], css(lite(wood, .22))); }
+          c.fillStyle = css(lite(wood, -.08)); c.fillRect(x - b, y - b, b, h + b); c.fillStyle = "rgba(255,255,255,.2)"; c.fillRect(x - b, y - b, 2.5, h + b);
+          // a cotton curtain drawn to the side
+          if (!phone) { const cw = x * .98, g = c.createLinearGradient(0, 0, cw, 0); for (let i = 0; i <= 10; i++) g.addColorStop(i / 10, i % 2 ? (sa ? "#d9a86a" : "#cfd6cf") : (sa ? "#b9793f" : "#aab4ad")); c.fillStyle = g; c.beginPath(); c.moveTo(-m, -m); c.lineTo(cw, -m); c.bezierCurveTo(cw * 1.12, y1 * .3, cw * .95, y1 * .55, cw * .52, y1 * .68); c.bezierCurveTo(cw * .72, y1 * .8, cw * .78, y1 * .9, cw * .74, y1 + 30); c.lineTo(-m, y1 + 30); c.fill(); c.fillStyle = sa ? "#7a2f2a" : "#6a7a70"; c.fillRect(-m, y1 * .67, cw * .56 + m, 8); }
+          c.restore(); }
+        c.fillStyle = css(lite(wood, -.05)); c.fillRect(x - b, y - b, w + 2 * b, b); c.fillStyle = "rgba(255,255,255,.22)"; c.fillRect(x - b, y - b, w + 2 * b, 2.5); if (!sa) { c.fillStyle = "#e9e4d8"; c.fillRect(x, y + h * .2, w, phone ? 6 : 11); c.fillStyle = "rgba(0,0,0,.28)"; c.fillRect(x, y + h * .2 + (phone ? 6 : 11), w, 3); } gleam(x, y, w, h * .5);
+        const sg = c.createLinearGradient(0, y + h - 4, 0, y1 + 8); sg.addColorStop(0, sa ? "#e0d2b2" : "#f0ece2"); sg.addColorStop(1, sa ? "#a48f6a" : "#b8b4a8"); c.fillStyle = sg; c.fillRect(x - b * 1.6, y + h - 4, w + b * 3.2, y1 - y - h + 14); c.fillStyle = "rgba(60,40,20,.35)"; c.fillRect(x - b * 1.6, y1 + 8, w + b * 3.2, 4);
+        // the pot plant on the sill
+        const ph = phone ? 26 : 50, px = x + w * (phone ? .84 : .765), py = y1 + 2; c.fillStyle = "#a9552f"; c.beginPath(); c.moveTo(px - ph * .42, py - ph * .8); c.lineTo(px + ph * .42, py - ph * .8); c.lineTo(px + ph * .3, py); c.lineTo(px - ph * .3, py); c.fill(); c.fillStyle = "#c26a3e"; c.fillRect(px - ph * .47, py - ph * .92, ph * .94, ph * .17); c.fillStyle = "rgba(0,0,0,.2)"; c.fillRect(px + ph * .12, py - ph * .76, ph * .2, ph * .74);
+        for (let i = 0; i < 90; i++) { const a = r() * Math.PI, l = Math.sqrt(r()) * ph * .95, X = px + Math.cos(a) * l * .85, Y = py - ph * 1.0 - Math.sin(a) * l * 1.05; c.fillStyle = ["#2f5a34", "#437a42", "#5c9350", "#24482a"][i % 4]; c.beginPath(); c.ellipse(X, Y, ph * .11, ph * .06, r() * 3, 0, TAU); c.fill(); if (!(i % 11)) { c.fillStyle = sa ? "#d8486a" : "#e0483e"; c.beginPath(); c.arc(X, Y - 2, ph * .06, 0, TAU); c.fill(); } }
       } else if (["door", "local", "boxcar"].includes(K)) {
         const w = phone ? W * .9 : W * (K === "boxcar" ? .84 : .8), x = (W - w) / 2, y = K === "boxcar" ? (phone ? 8 : 16) : phone ? 12 : 24, h = y1 - y, skin = { door: vgrad([0, "#35566e"], [.6, "#2b475b"], [1, "#101a22"]), local: vgrad([0, "#6e6a5c"], [.6, "#4f4c43"], [1, "#14130f"]), boxcar: vgrad([0, "#3a2015"], [.6, "#4a2a1b"], [1, "#1c0e08"]) }[K];
         panel(c2 => { c2.roundRect(x, y, w, h, K === "boxcar" ? 2 : [18, 18, 0, 0]); }, skin); if (K === "boxcar") { for (let X = -m; X < W + m; X += phone ? 20 : 34) if (X < x - 4 || X > x + w) { c.fillStyle = "rgba(0,0,0,.4)"; c.fillRect(X, 0, 2, H); } woodgrain(-m, 0, x + m, H, .4, 1); woodgrain(x + w, 0, W - x - w + m, H, .4, 1); c.fillStyle = "#241711"; c.fillRect(-m, y1 - 6, W + 2 * m, H - y1 + 36); for (let i = 0; i < 9; i++) { c.fillStyle = i % 2 ? "rgba(255,210,160,.05)" : "rgba(0,0,0,.2)"; c.fillRect(-m, y1 - 6 + i * S.sill / 9, W + 2 * m, S.sill / 18); } c.fillStyle = "#6b6f72"; c.fillRect(-m, y1 - 10, W + 2 * m, 5); rivets(0, W, y1 - 8, 60); if (!phone) { c.save(); c.translate(x + w * .9, y1 - 8); c.rotate(.16); c.beginPath(); c.moveTo(0, 4); c.bezierCurveTo(-58, 6, -54, -62, -26, -72); c.bezierCurveTo(-18, -78, -40, -88, -34, -112); c.bezierCurveTo(-28, -136, 28, -136, 34, -112); c.bezierCurveTo(40, -88, 18, -78, 26, -72); c.bezierCurveTo(54, -62, 58, 6, 0, 4); const gg = c.createLinearGradient(-50, -120, 50, 0); gg.addColorStop(0, "#c98a45"); gg.addColorStop(.5, "#9a5a26"); gg.addColorStop(1, "#4d2811"); c.fillStyle = gg; c.fill(); c.strokeStyle = "#2a140a"; c.lineWidth = 3; c.stroke(); c.fillStyle = "#170b06"; c.beginPath(); c.arc(0, -78, 13, 0, TAU); c.fill(); c.fillRect(-19, -34, 38, 6); c.fillStyle = "#3a2013"; c.fillRect(-6, -252, 12, 164); c.fillStyle = "#241309"; c.fillRect(-10, -286, 20, 36); c.fillStyle = "#cfc6b0"; for (const yy of [-280, -269, -258]) { c.fillRect(-15, yy, 5, 4); c.fillRect(10, yy, 5, 4); } c.strokeStyle = "rgba(240,230,205,.6)"; c.lineWidth = .8; for (const xx of [-4, -1.4, 1.4, 4]) { c.beginPath(); c.moveTo(xx, -252); c.lineTo(xx, -32); c.stroke(); } c.restore(); } }
@@ -645,24 +690,67 @@ const RIDE = (() => {
 
     return {
       S, frame, night: () => S.light ? S.light.night : 0,
-      resize(w, h, sill) { S.W = w; S.H = h; S.sill = sill; S.qMax = Math.min(1.5, devicePixelRatio || 1) * (w > 1700 ? .8 : 1); S.auto = true; top = w < 700 ? 14 : 24; const vh = h - sill - top; hy = top + vh * .56; foc = Math.max(vh * 1.12, w * .52); setQ(Math.min(S.q || 1, S.qMax) === S.q && S.n ? S.q : S.qMax); drops = []; reframe(0); },
+      resize(w, h, sill) { S.W = w; S.H = h; S.sill = sill; S.qMax = Math.min(1.5, devicePixelRatio || 1) * (w > 1700 ? .8 : 1); S.auto = true; top = w < 700 ? 14 : 24; lay(); setQ(Math.min(S.q || 1, S.qMax) === S.q && S.n ? S.q : S.qMax); drops = []; reframe(0); },
       // The song's ride, place, year and light. `auto` (the ride went on by itself) turns everything slowly: on the
       // same ride the light and weather over some ten seconds, and the new place comes up along the way; another
       // ride comes through mist. A jump by hand does the same quickly; `cut` (running through the years) at once.
       set(o) {
-        const n = { ride: o.ride || S.ride, place: o.place || S.place, year: o.year || S.year, seed: o.seed ?? S.seed, to: o.to || "" }, first = !S.light, now = first || S.still || o.cut, ride = n.ride !== S.ride, was = here();
+        const n = { ride: o.ride || S.ride, place: o.place || S.place, year: o.year || S.year, seed: o.seed ?? S.seed, to: o.to || "", base: o.land == null ? S.base : LAND[o.land] || "byroad" }, fixed = RIDES[n.ride].fixed, first = !S.light, now = first || S.still || o.cut, ride = n.ride !== S.ride, was = here();
         S.weather = o.weather || ""; if (o.pace) S.wantPace = o.pace; S.bpm = 0; S.veilIn = o.auto ? 3 : .7; S.veilOut = o.auto ? 4 : 1.3;
         if (o.tod && o.tod !== S.tod) { S.from = S.light || TOD[S.tod]; S.tod = o.tod; S.mixT = now ? 1 : 0; S.mixD = !o.auto ? 2 : ride ? 7 : 10; S.lightTod = null; if (!now && !ride && S.mirror) reframe(S.mixD); }
         if (now && (ride || first)) { S.then = null; S.veil = 0; Object.assign(S, n); sprites.clear(); S.light = null; S.wipe = S.still ? 0 : 1; build(); reframe(0); }
-        else if (ride || !now && !o.auto && !alike(was, { ...n, spring: S.weather === "spring" })) S.then = n;
-        else { S.then = null; Object.assign(S, n); roll(); }
+        else if (ride || !now && (!o.auto || fixed) && !alike(was, { ...n, spring: S.weather === "spring" })) S.then = n;
+        // a standing view has no road along which a new place could come: it is set out afresh
+        else { S.then = null; Object.assign(S, n); if (S.still || fixed && !alike(was, here())) build(); else if (!fixed) roll(); }
       },
-      setYear(y) { S.then = null; const far = Math.floor(y / 5) !== Math.floor(S.year / 5); S.year = y; if (far) roll(); },
+      // the hour moves on by itself, as at the apartment's window while a song plays
+      turn(tod, secs = 10) { if (S.then || tod === S.tod || !S.light) return false; S.from = S.light; S.tod = tod; S.mixT = S.still ? 1 : 0; S.mixD = secs; S.lightTod = null; return true; },
+      setYear(y) { S.then = null; const far = Math.floor(y / 5) !== Math.floor(S.year / 5); S.year = y; if (far) rd().fixed ? build() : roll(); },
       here: () => kind(S.cam), veiled: () => S.veil, destroy() { dropOld(); sprites.clear(); chunks.clear(); } };
   }
   // which ride a wave takes; a wave not named here, and songs in no wave, ride by their country
   const WAVE = { "bw-early-sound": "steam", "bw-golden-age": "golden", "bw-romantic-musicals": "hills", "bw-classic": "taxi", "bw-new-bollywood": "express", "bw-mumbai-noir": "local", "bw-ott": "metro", "mw-partition": "painted", "mw-nashville-sound": "pickup", "mw-folk-protest": "boxcar", "mw-british-invasion": "british", "mw-mambo-bolero": "mambo" };
   const LAND = { usa: "highway", can: "highway", aus: "highway", gbr: "british", irl: "british", swe: "british", pak: "painted", fra: "riviera", ita: "riviera", esp: "riviera", mex: "mambo", cub: "mambo", col: "mambo" };
   const of = (wave, country) => WAVE[wave] || LAND[country] || "byroad";
-  return { create, of, WX_NAME, RIDES, TOD, TOD_NAME, SPR };
+  // Most songs look out of their wave's own window. Another one needs a reason, and the page tells it:
+  // 1. what the title, else the film's title, asks for (`o`, title_windows.tsv): a flight in the jet age, a house or
+  //    a lane, a cab. A song of the road, or one whose title names a place out there (`at`), keeps its ride.
+  // 2. what the song is about (KIN, by its genres: first row that fits), never sooner than GAP stops after the last
+  //    change on its line, so the wave's own ride stays the rule and the change stays an event.
+  const JET = [1955, 1985], GAP = 4, HINDI = ["bw-early-sound", "bw-golden-age", "bw-romantic-musicals", "bw-classic", "bw-new-bollywood", "bw-ott"], COLOUR = ["bw-golden-age", "bw-romantic-musicals", "bw-classic", "~"];
+  const KIN = [
+    { is: ["theme-waiting"], to: "home", why: "a song of waiting" }, { is: ["filmi-lori"], to: "home", why: "a lullaby" },
+    { is: ["ghazal", "filmi-ghazal"], to: "home", why: "a ghazal, sung indoors" }, { is: ["filmi-mujra", "filmi-qawwali", "qawwali"], to: "home", why: "a song of the city's evening gatherings" },
+    { is: ["filmi-folk"], to: "byroad", why: "a folk song, out among the villages", on: HINDI, from: 1950 },
+    { is: ["beat-music"], to: "jet", why: "a beat-group song of the jet age", on: COLOUR, from: 1960, till: 1985 },
+    { is: ["theme-party", "filmi-disco", "filmi-dance"], to: "jet", why: "a dance song of the jet age", on: COLOUR, from: 1960, till: 1985 },
+    { is: ["theme-party", "filmi-disco", "filmi-dance", "filmi-item", "theme-playful", "theme-funny"], to: "metro", why: "a lively song of today's city", on: ["bw-new-bollywood"], from: 2005 },
+    { is: ["theme-dream", "theme-happy"], not: ["theme-sad", "filmi-classical"], to: "jet", why: "head in the clouds", on: COLOUR, from: 1958, till: 1985 },
+    { is: ["theme-playful", "theme-teasing", "theme-funny"], to: "taxi", why: "a playful song, about town", on: ["bw-golden-age", "bw-romantic-musicals"], from: 1950, place: "bombay" },
+    { is: ["theme-romantic"], not: ["theme-sad", "filmi-classical"], to: "hills", why: "a love song, up in the hills", on: ["bw-golden-age", "bw-classic"], from: 1960, till: 1980 },
+    { is: ["film-social", "theme-complaint"], not: ["filmi-classical"], to: "home", why: "a story of home and family" },
+    { is: ["theme-sad", "theme-haunting"], to: "home", why: "a sad song, alone at the window" },
+    // no genre to go by (most newer and foreign songs have none): only after a long unbroken stretch, by the time alone
+    { rest: 1, to: "metro", why: "by now the big cities ride the metro", on: ["bw-new-bollywood"], from: 2008 },
+    { rest: 1, to: "jet", why: "the years when the world took to flying", on: ["~"], from: 1960, till: 1979, land: ["usa", "gbr", "fra", "ita"] }];
+  // the windows along one line, for its stops in order ({wave, country, year, place, genres, at, asks}): [{ride, by, why}]
+  function seats(stops) {
+    let since = GAP, last = "";
+    return stops.map(g => {
+      const own = of(g.wave, g.country), y = g.year || 0, o = g.asks && !(g.asks.c && g.at) ? g.asks : {}, flies = y >= JET[0] && y <= JET[1];
+      const asked = o.w === "home" || o.w === "taxi" ? o.w : o.w === "jet" && flies ? "jet" : !o.w && g.at === "town" ? "home" : "";
+      let ride = own, by = "", why = "";
+      if (asked) { ride = asked; by = o.w ? o.c ? "film" : "title" : "title"; }
+      else if (o.w === "road") by = "road";
+      else if (since >= GAP && !g.at) {
+        // of several reasons the first that is not the last change over again
+        const fit = KIN.filter(k => k.to !== own && (k.rest ? since >= GAP * 2 : (g.genres || []).some(t => k.is.includes(t))) && !(k.not && g.genres.some(t => k.not.includes(t))) && !(k.on && !k.on.includes(g.wave)) && !(k.from && !(y >= k.from)) && !(k.till && y > k.till) && !(k.place && k.place !== g.place) && !(k.land && !k.land.includes(g.country)));
+        const k = fit.find(k => k.to !== last) || (since >= GAP * 2 ? fit[0] : null);
+        if (k) { ride = k.to; by = "mood"; why = k.why; }
+      }
+      if (ride === own) since++; else { since = 0; last = ride; }
+      return { ride, by, why };
+    });
+  }
+  return { create, of, seats, WX_NAME, RIDES, TOD, TOD_NAME, SPR };
 })();

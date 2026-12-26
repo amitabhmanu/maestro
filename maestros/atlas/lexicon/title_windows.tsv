@@ -1,0 +1,19 @@
+# Which window of the gem ride (#atlas/gems) a song's title asks for, and failing that the title of its film:
+# atlasbuild.gem_lens reads it (patterns as in title_scenes.tsv; the first row that matches wins).
+# jet: an airliner (only in the jet age, 1955 to 1985). home: an apartment window above a street. road: a song of
+# travelling, which keeps its wave's own train, car or bus whatever its mood (titles only). taxi: a city cab.
+# - means the words ask for nothing.
+pattern	window	note
+rasta dekhe*|raste dekhe*	home	watching the road for someone is waiting
+nel blu|volare|chand ke par	jet	flying in the blue, over the moon
+na ghar hai	road	no home and no address
+hosh ud*	-	losing one's wits, not flying
+nind bhare pankh	-	a butterfly's or a child's wings, in a lullaby
+heaven s door	-	no house on any street
+gagan|neelagagan|nilagagan|asman|asaman|aasman|aasaman|aasamaan|ambar|akash|aakash|pankh|udan|udaan|sky|skies|fly|flying|aeroplane|airplane|airlift	jet	the sky
+akela hoon|akele hain|tanha*	home	alone
+paris|london|tokyo|purab aur paschim|hare rama hare krishna|around the world|international	jet	films that went abroad
+gali|galee|galiyon|galiyan|galliyan|mohalla|khidki|khidkee|jharokha|darvaza|darwaza|chaukhat|angan|aangan|ghar|makan|house|the door|window	home	houses, lanes and doors (door alone is far, in Hindi)
+taxi*|babu ji dhire	taxi	taxi films; Aar Paar's song of the city's roads
+musafir|safar|ka rahi|rahi pyar|rahi milate|rahi badal*|humsafar|hamasafar|karavan|karvan|manzil|raste|rasta|rahon|rahgujar|rahaguzar|chal den|le chal|kahin aur chal	road	the road and those who travel it (rahi alone folds with rahee, goes on)
+road|highway|train|railway|express|travel*|ride|walk the line|born to run	road	

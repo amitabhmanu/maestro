@@ -924,6 +924,8 @@ svg.medium a:hover .vn, svg.medium a:focus .vn { text-decoration: underline; }
 .gr-clock input:disabled { opacity: .35; cursor: default; }
 .gr-fs { flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 8px; background: none; color: #f6f1e6; cursor: pointer; }
 .gr-fs:hover { background: rgba(255, 255, 255, .16); }
+.gr-folkb[aria-pressed="false"] { color: #b7afc6; }
+.gr-clock .gr-fs + .gr-fs { margin-left: -8px; }
 /* full screen: the window takes it all, the controls lie over its foot and leave when nothing stirs */
 html.gr-full { overflow: hidden; }
 .gr:focus { outline: none; }

@@ -17,6 +17,8 @@ const FOLK = (() => {
     express: [["sip", { cup: "kulhad", hair: "short", sleeve: "watch" }], ["gaze", { hair: "long", woman: 1 }], ["wave", { sleeve: "bangles" }], ["point", { sleeve: "shirt" }], ["child", { hair: "short" }], ["phone", { sleeve: "bangles" }, 2006], ["tap", { sleeve: "bare" }]],
     byroad: [["sip", { cup: "kulhad", hair: "short", tache: 1, sleeve: "shirt" }], ["point", { sleeve: "bangles" }], ["gaze", { hair: "pallu", woman: 1 }, 0, 1995], ["child", { hair: "plaits" }], ["wave", { sleeve: "bangles" }], ["radio", { sleeve: "shirt" }, 1958, 1992], ["phone", { sleeve: "shirt" }, 2008], ["tap", { sleeve: "watch" }]],
     abroad: [["sip", { cup: "mug", hair: "short", sleeve: "shirt" }], ["point", { sleeve: "shirt" }], ["gaze", { hair: "bob", woman: 1 }], ["child", { hair: "short" }], ["paper", { sleeve: "coat" }, 0, 1990], ["wave", { sleeve: "bare" }], ["phone", { sleeve: "bare" }, 2008], ["tap", { sleeve: "watch" }]],
+    jet: [["gaze", { hair: "bob", woman: 1, shades: 1 }], ["sip", { cup: "tea", hair: "short", sleeve: "coat" }], ["point", { sleeve: "bangles" }], ["camera", { sleeve: "watch" }], ["paper", { sleeve: "coat" }], ["child", { hair: "short" }], ["gaze", { hair: "short", tache: 1 }], ["tap", { sleeve: "watch" }]],
+    home: [["sip", { cup: "glass", hair: "short", tache: 1, sleeve: "kurta" }], ["gaze", { hair: "long", woman: 1 }], ["wave", { sleeve: "bangles" }], ["paper", { sleeve: "kurta" }], ["sip", { cup: "tea", hair: "bun", woman: 1, sleeve: "bangles" }], ["radio", { sleeve: "shirt" }, 1958, 1995], ["fan", { sleeve: "bangles" }, 0, 1985], ["child", { hair: "plaits" }], ["knit", { sleeve: "bangles" }], ["phone", { sleeve: "bare" }, 2008], ["tap", { sleeve: "watch" }]],
     painted: [["sip", { cup: "glass", hair: "karakul", tache: 1, sleeve: "kurta" }], ["point", { sleeve: "kurta" }], ["gaze", { hair: "pallu", woman: 1 }], ["radio", { sleeve: "kurta" }, 1958], ["wave", { sleeve: "bangles" }], ["sip", { cup: "glass", hair: "turban", beard: 1, sleeve: "kurta" }], ["tap", { sleeve: "watch" }]],
     local: [["strap", { sleeve: "watch" }], ["phone", { sleeve: "bare" }, 2006], ["gaze", { hair: "short" }], ["strap", { sleeve: "bangles" }], ["paper", { sleeve: "shirt" }, 0, 2012], ["tap", { sleeve: "shirt" }]],
     metro: [["phone", { sleeve: "bare" }], ["gaze", { hair: "long", woman: 1, cans: 1 }], ["sip", { cup: "paper", hair: "bun", woman: 1, sleeve: "shirt" }], ["strap", { sleeve: "shirt" }], ["point", { sleeve: "bangles" }], ["tap", { sleeve: "watch" }]],
@@ -39,9 +41,9 @@ const FOLK = (() => {
   // lantern where there was no electric light, and greet the sunrise with joined hands on the older rides of India
   function also(ride, year, list) {
     const faces = list.filter(x => x[1].hair && x[0] !== "child").map(x => x[1]), arms = list.filter(x => x[0] === "point" || x[0] === "wave").map(x => x[1]), f = i => ({ ...(faces[i % faces.length] || { hair: "short" }), shades: 0, cans: 0 }), out = [["doze", f(0)], ["doze", f(1)], ["yawn", f(1)], ["shade", f(0)]];
-    if (ride !== "metro") for (const a of arms) out.push(["drops", a]);
-    if (year < { steam: 9999, golden: 1958, painted: 1965, byroad: 1970, boxcar: 1960 }[ride]) out.push(["lamp", arms[0] || { sleeve: "shirt" }]);
-    if (["steam", "golden", "byroad", "express"].includes(ride)) out.push(["pray", { sleeve: "bangles" }]);
+    if (ride === "jet") return [["doze", f(0)], ["doze", f(1)], ["yawn", f(1)], ["shade", f(0)]]; if (ride !== "metro") for (const a of arms) out.push(["drops", a]);
+    if (year < { steam: 9999, golden: 1958, painted: 1965, home: 1945, byroad: 1970, boxcar: 1960 }[ride]) out.push(["lamp", arms[0] || { sleeve: "shirt" }]);
+    if (["steam", "golden", "byroad", "express", "home"].includes(ride)) out.push(["pray", { sleeve: "bangles" }]);
     return out;
   }
   const HOLD = { doze: 16, yawn: 5.5, shade: 9, lamp: 12, pray: 8, drops: 10, sip: 11, point: 6, wave: 5.5, gaze: 12, scarf: 13, child: 11, bar: 10, fan: 9, paper: 13, radio: 12, phone: 10, camera: 9, harp: 12, strum: 13, knit: 12, strap: 14, tap: 11 };
@@ -137,8 +139,8 @@ const FOLK = (() => {
   }
 
   function create(cv, ride, view) {
-    const c = cv.getContext("2d"), S = { W: 0, H: 0, sill: 0, q: 1, a: 0, ride: "", year: 0, all: [], slot: [null, null], wait: [1.2, 8], last: ["", ""], n: 0, want: null, t: 0 };
-    const cast = o => (CAST[o.ride === "byroad" && !SOUTH_ASIA.includes(o.place) ? "abroad" : o.ride] || CAST.abroad).filter(x => o.year >= (x[2] || 0) && o.year <= (x[3] || 9999));
+    const c = cv.getContext("2d"), S = { W: 0, H: 0, sill: 0, q: 1, a: 0, ride: "", year: 0, all: [], slot: [null, null], wait: [1.2, 8], last: ["", ""], n: 0, want: null, t: 0, off: false };
+    const cast = o => (CAST[["byroad", "home"].includes(o.ride) && !SOUTH_ASIA.includes(o.place) ? "abroad" : o.ride] || CAST.abroad).filter(x => o.year >= (x[2] || 0) && o.year <= (x[3] || 9999));
     const people = o => { const l = cast(o); return l.concat(also(o.ride, o.year, l)); }, chance = m => { const w = (WHEN[m] || [1, 1, 1, 1, 1])[hourOf(ride.S)]; return wetness(ride.S) ? m === "drops" ? WET.drops : w * (WET[m] ?? 1) : w; };
     function next(side) {
       const other = S.slot[1 - side], busy = m => other && (other.m === m || m === "sip" && other.m === "harp"), pool = S.all.filter(x => x[0] !== S.last[side] && !busy(x[0]) && !(side && S.ride === "boxcar" && x[0] === "strum")); if (!pool.length) return null;
@@ -228,8 +230,8 @@ const FOLK = (() => {
       frame(dt) {
         const { W, H, sill, q } = S, R = ride.S; if (!W || !H) return; dt = Math.min(dt, .1); S.t += dt;
         // on the same ride they stay; another carriage has other people, who come once the mist has brought it
-        const w = S.want; if (w && w.ride === S.ride) { S.all = people(w); S.year = w.year; S.want = null; } const go = !!S.want; S.a = R.still ? 1 : clamp(S.a + (go ? -dt / 1.2 : dt / 1.6), 0, 1);
-        if (go && (S.a <= 0 || !S.ride || R.still) && w.ride === R.ride) { S.ride = w.ride; S.year = w.year; S.seed = w.seed; S.all = people(w); S.slot = [null, null]; S.last = ["", ""]; S.n = 0; S.wait = [1.4, 8.5]; S.wheel = 0; S.want = null; }
+        const w = S.want; if (w && w.ride === S.ride) { S.all = people(w); S.year = w.year; S.want = null; } const go = !!S.want; S.a = R.still ? +!S.off : clamp(S.a + (S.off ? -dt / .5 : go ? -dt / 1.2 : dt / 1.6), 0, 1);
+        if (go && !S.off && (S.a <= 0 || !S.ride || R.still) && w.ride === R.ride) { S.ride = w.ride; S.year = w.year; S.seed = w.seed; S.all = people(w); S.slot = [null, null]; S.last = ["", ""]; S.n = 0; S.wait = [1.4, 8.5]; S.wheel = 0; S.want = null; }
         c.setTransform(q, 0, 0, q, 0, 0); c.clearRect(0, 0, W, H); const L = R.light; if (!S.ride || S.a <= 0 || !L) return; cv.style.opacity = ease(S.a);
         const phone = W < 700, y1 = H - sill, vh = y1 - (phone ? 14 : 24), u = Math.min(vh * .37, W * (phone ? .5 : .2)), P = u * .43, night = L.night, car = CAR[S.ride];
         // life size: a head is about a third of a carriage window, a hand as long as a face
