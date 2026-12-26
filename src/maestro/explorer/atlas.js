@@ -2019,7 +2019,7 @@ const ATLAS = (() => {
       // the song's own city where a tag names one, else its country, else the maestro's home
       const ps = g.p || [], place = ps.find(p => (L().places[p] || {}).parent && !["ind", "usa", "gbr", "pak"].includes(p)) || ps[0] || home.city || home.place || "";
       const cr = { by: g.by || [], cm: g.cm || [], ly: g.ly || [], more: !!g.more };
-      return { ...g, ...cr, i, pw, yr, yt, place, country: ps.length ? countryOf(place) : home.place || "", at: (yr || 0) + .15 + (h % 70) / 100, h,
+      return { ...g, ...cr, i, pw, yr, yt, v: yt ? `https://www.youtube.com/watch?v=${yt.slice(-11)}` : g.v, place, country: ps.length ? countryOf(place) : home.place || "", at: (yr || 0) + .15 + (h % 70) / 100, h,
         who: gemWho(cr) || canonName(g.canon) };
     });
     const lines = [...new Set(gems.map(g => g.pw))].map(id => {
@@ -2180,7 +2180,7 @@ const ATLAS = (() => {
     const R = RIDE.RIDES[gemRide(g)], href = gemHref(g), pl = L().places[g.place];
     const none = !gemPlays(g), link = n => GM.slugs.has(n) ? `<a href="#atlas/maestro/${esc(GM.slugs.get(n))}">${esc(n)}</a>` : esc(n), who = g.by.length ? gemAll(g.by, g.more, link) : g.cm.length ? gemAll(g.cm, 0, link) : link(g.who);
     box.innerHTML = `<b class="gr-title" title="${esc(gemTitle(g))}">${href ? `<a href="${esc(href)}">${esc(gemTitle(g))}</a>` : esc(gemTitle(g))}</b><span class="gr-who">${g.rare ? `<span class="gr-rare">◆ Rare gem</span> ` : ""}${who}${g.c ? ` · ${esc(g.c)}` : ""}${gemMade(g, link)}</span>
-      <span class="gr-way">${GM.msg ? `<strong>${esc(GM.msg)}</strong>` : none ? `<strong>No recording to play here, so the ride moves on in a few seconds.</strong>` : `${esc(R.name)}${pl ? " · " + esc(pl.name) : ""} · ${esc(RIDE.TOD_NAME[GM.ride ? GM.ride.S.tod : gemSky(g, gemRide(g))])}`}${g.a ? (g.ap ? ` · <a href="${esc(g.ap)}" target="_blank" rel="noopener noreferrer">Internet Archive ↗</a>` : "") : g.v ? ` · <a href="${esc(g.v)}" target="_blank" rel="noopener noreferrer">YouTube ↗</a>` : ""}</span><span class="gr-way gr-mood"></span>`; gemMood(g);
+      <span class="gr-way">${GM.msg ? `<strong>${esc(GM.msg)}</strong>` : none ? `<strong>No recording to play here, so the ride moves on in a few seconds.</strong>` : `${esc(R.name)}${pl ? " · " + esc(pl.name) : ""} · ${esc(RIDE.TOD_NAME[GM.ride ? GM.ride.S.tod : gemSky(g, gemRide(g))])}`}${g.a ? (g.ap ? ` · <a href="${esc(g.ap)}" target="_blank" rel="noopener noreferrer">Internet Archive ↗</a>` : "") : g.v ? ` · <a href="${esc(g.v)}" target="_blank" rel="noopener noreferrer">YouTube ↗</a>${g.tk ? ` (${esc(g.tk)})` : ""}` : ""}</span><span class="gr-way gr-mood"></span>`; gemMood(g);
     const pp = grEl(".gr-pp"); pp.setAttribute("aria-label", GM.on ? "Pause" : "Play"); pp.querySelector("path").setAttribute("d", GM.on ? "M7 5h3.6v14H7zm6.4 0H17v14h-3.6z" : "M8 5v14l11-7z");
     grEl(".gr-start").hidden = GM.begun;
     document.querySelectorAll(".gr-lines button").forEach(b => { const l = GM.data.lines.find(x => x.id === b.dataset.line), on = l.all.filter(gemOn), p = on.filter(gemPlays).length, me = l === GM.line; b.disabled = !on.length; b.querySelector("span").textContent = `${gemYears(l) ? gemYears(l) + " · " : ""}${p ? "♪ " + fmt(p) : on.length ? "silent" : "none"}`; if ((b.getAttribute("aria-pressed") === "true") !== me) { b.setAttribute("aria-pressed", me); if (me) { const s = b.parentNode; s.scrollTo({ left: b.offsetLeft - s.clientWidth / 2 + b.offsetWidth / 2, behavior: motionOK() ? "smooth" : "auto" }); } } });

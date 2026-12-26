@@ -13,9 +13,11 @@ amit-trivedi	97	song	ikk-kudi-4	the same song in the film register and the canon
 amit-trivedi	97	composer	Amit Trivedi	user's song list
 amit-trivedi	97	lyricist	Shiv Kumar Batalvi	user's song list
 amit-trivedi	188	song	gal-mitthi-mitthi-5	the same song in the film register and the canons: film, singers and opening agree
+amit-trivedi	188	take	a remix	YouTube's own title, description and length (video NzWMkzF2nzI): Bombay Bounce Dhol Mix
 amit-trivedi	300	song	qaafirana-6	the same song in the film register and the canons: film, singers and opening agree
 amit-trivedi	300	composer	Amit Trivedi	user's song list
 amit-trivedi	300	lyricist	Amitabh Bhattacharya	user's song list
+amit-trivedi	459	take	a short clip	YouTube's own title, description and length (video PrGylftXLnw): 91 seconds
 amit-trivedi	555	song	rubaaiyaan-9	the same song in the film register and the canons: film, singers and opening agree
 amitabh-bhattacharya	47	song	gerua-11	the same song in the film register and the canons: film, singers and opening agree
 amitabh-bhattacharya	47	composer	Pritam	user's song list
@@ -37,6 +39,7 @@ amitabh-bhattacharya	425	composer	Amit Trivedi	user's song list
 amitabh-bhattacharya	425	lyricist	Amitabh Bhattacharya	user's song list
 amitabh-bhattacharya	469	title	Kabira (Unplugged)	MTV Unplugged recording
 amitabh-bhattacharya	469	film	MTV Unplugged Season 3	one spelling for one film
+amitabh-bhattacharya	577	take	a short clip	YouTube's own title, description and length (video PrGylftXLnw): 91 seconds
 amitabh-bhattacharya	616	song	kesariya-16	the same song in the film register and the canons: film, singers and opening agree
 amitabh-bhattacharya	616	composer	Pritam	user's song list
 amitabh-bhattacharya	616	lyricist	Amitabh Bhattacharya	user's song list
@@ -55,6 +58,7 @@ amitabh-bhattacharya	807	title	Ilahi (Unplugged)	MTV Unplugged recording
 amitabh-bhattacharya	807	film	MTV Unplugged Season 3	one spelling for one film
 anand-bakshi	956	song	mere-mehboob-21	the same song in the film register and the canons: film, singers and opening agree
 anand-bakshi	1718	year	1971	film register: year of release
+anand-bakshi	2145	take	a short clip	YouTube's own title, description and length (video 2AlS7e55NWE): Part 3, 72 seconds
 anand-bakshi	2492	film	Julie	one spelling for one film
 anand-bakshi	2526	title	Ye Dostee Ham Naheen Todenge	the opening line as sung; the source cut it or ran it together
 anand-bakshi	3087	film	Abdullah	one spelling for one film
@@ -63,6 +67,7 @@ anand-bakshi	3499	film	Teri Kasam	one spelling for one film
 anand-bakshi	4069	singers	Lata Mangeshkar; Babla Mehta	Wikipedia: Babla Mehta (Chandni, 1989)
 animals	32	composer	Traditional; Alan Price (arrangement)	Wikipedia
 animals	32	year	1964	Wikipedia
+animals	32	take	live, 1983	YouTube's own title, description and length (video 8AppAjl88e0): the 1983 reunion concert
 anna-kendrick	30	composer	A. P. Carter; Luisa Gerstein; Heloise Tunstall-Behrens	Wikipedia
 anna-kendrick	30	lyricist	A. P. Carter; Luisa Gerstein; Heloise Tunstall-Behrens	Wikipedia
 anna-kendrick	30	year	2013	Wikipedia
@@ -83,6 +88,7 @@ arijit-singh	57	song	gerua-11	the same song in the film register and the canons:
 arijit-singh	57	composer	Pritam	user's song list
 arijit-singh	57	lyricist	Amitabh Bhattacharya	user's song list
 arijit-singh	188	song	khamoshiyan-title-track-40	the same song in the film register and the canons: film, singers and opening agree
+arijit-singh	188	youtube	-	YouTube's own title, description and length (video 5x2itWoudIA): all the songs of the film in one, 38 minutes
 arijit-singh	192	song	bolna-41	the same song in the film register and the canons: film, singers and opening agree
 arijit-singh	210	song	suno-na-sangemarmar-42	the same song in the film register and the canons: film, singers and opening agree
 arijit-singh	305	song	zaalima-12	the same song in the film register and the canons: film, singers and opening agree
@@ -158,6 +164,7 @@ atif-aslam	18	lyricist	Irshad Kamil	user's song list
 atif-aslam	18	singers	Atif Aslam	user's song list
 atif-aslam	90	song	main-rang-sharbato-ka-tu-mithe-ghat-82	the same song in the film register and the canons: film, singers and opening agree
 atif-aslam	90	film	Phata Poster Nikhla Hero	one spelling for one film
+atif-aslam	90	youtube	-	YouTube's own title, description and length (video GnzZyGQi2ps): 146 seconds; the other video holds the whole song
 atif-aslam	99	composer	Pritam	user's song list
 atif-aslam	99	lyricist	Amitabh Bhattacharya	user's song list
 atif-aslam	104	song	jine-laga-hoon-84	the same song in the film register and the canons: film, singers and opening agree
@@ -212,6 +219,7 @@ bryan-adams	123	composer	Bryan Adams; Michael Kamen; Robert John “Mutt” Lang
 bryan-adams	123	lyricist	Bryan Adams; Michael Kamen; Robert John “Mutt” Lange	Wikipedia
 bryan-adams	123	year	1991	Wikipedia
 bryan-adams	123	film	Robin Hood: Prince of Thieves	Wikipedia
+bryan-adams	123	take	live, 1996	YouTube's own title, description and length (video La0IJPt0t4Q): Live At Wembley 1996
 byrds	37	composer	Bob Dylan	Wikipedia
 byrds	37	lyricist	Bob Dylan	Wikipedia
 byrds	37	year	1965	Wikipedia
@@ -231,8 +239,10 @@ darshan-raval	12	composer	Darshan Raval	Wikipedia: Darshan Raval
 darshan-raval	12	lyricist	A. M. Turaz	Wikipedia: Darshan Raval
 darshan-raval	95	composer	Darshan Raval	Wikipedia: Darshan Raval
 darshan-raval	95	lyricist	Youngveer	Wikipedia: Darshan Raval
+darshan-raval	95	take	a short clip	YouTube's own title, description and length (video E159x3XAhBw): 59 seconds
 dhvani-bhanushali	33	composer	Tanishk Bagchi	user's song list
 dhvani-bhanushali	33	lyricist	Arafat Mehmood	user's song list
+dhvani-bhanushali	33	take	live, a short clip	YouTube's own title, description and length (video 6dCJLoBVeAQ): VAASTE (Live), 73 seconds
 dnce	4	composer	Joe Jonas; Justin Tranter; Mattias Larsson; Robin Fredriksson	Wikipedia
 dnce	4	lyricist	Joe Jonas; Justin Tranter; Mattias Larsson; Robin Fredriksson	Wikipedia
 dnce	4	year	2015	Wikipedia
@@ -266,6 +276,7 @@ ennio-morricone	194	title	Per un pugno di dollari	Wikipedia
 ennio-morricone	4357	composer	Ennio Morricone	Wikipedia
 ennio-morricone	4357	year	1966	Wikipedia
 ennio-morricone	4357	film	The Good, the Bad and the Ugly	Wikipedia
+ennio-morricone	4357	youtube	-	YouTube's own title, description and length (video AVUZiLFPJhc): The Ecstasy of Gold, another piece of the film
 europe	12	composer	Joey Tempest	Wikipedia
 europe	12	lyricist	Joey Tempest	Wikipedia
 europe	12	year	1986	Wikipedia
@@ -335,6 +346,7 @@ hasrat-jaipuri	2457	singers	Lata Mangeshkar	HFGK lists Lata's and Mukesh's recor
 heart	12	composer	Ann Wilson; Nancy Wilson	Wikipedia
 heart	12	lyricist	Ann Wilson; Nancy Wilson	Wikipedia
 heart	12	year	1975	Wikipedia
+heart	12	take	live	YouTube's own title, description and length (video bwxJRcCGXbM): LIVE
 hemant	974	title	Teri Duniya Men Jine Se To Behatar Hai Ki Mar Jayen	the opening line as sung; the source cut it or ran it together
 hemant	1514	film	Pyaasa	one spelling for one film
 hemant	1913	title	Na Tum Hamen Jano	user's song list
@@ -641,8 +653,10 @@ javed-akhtar	316	composer	Laxmikant-Pyarelal	user's song list
 javed-akhtar	316	lyricist	Javed Akhtar	user's song list
 javed-akhtar	316	singers	Nitin Mukesh; Shabbir Kumar; Alka Yagnik	user's song list
 javed-akhtar	762	song	gal-mitthi-mitthi-5	the same song in the film register and the canons: film, singers and opening agree
+javed-akhtar	762	take	a remix	YouTube's own title, description and length (video NzWMkzF2nzI): Bombay Bounce Dhol Mix
 javed-akhtar	1043	title	Main Jahaan Rahoon (Unplugged)	MTV Unplugged recording
 javed-akhtar	1043	film	MTV Unplugged Season 5	one spelling for one film
+javed-akhtar	1043	youtube	-	YouTube's own title, description and length (video ZQlH0D_GPiE): the film's version, sung by Krishna Beuraa, not the Unplugged one
 jay-sean	41	composer	Jay Sean and others	Wikipedia
 jay-sean	41	year	2009	Wikipedia
 jean-wiener	24	composer	Jean Wiener	BnF record
@@ -685,6 +699,7 @@ khayyam	597	lyricist	Shahryar	user's song list
 khayyam	597	film	Umrao Jaan	one spelling for one film
 khayyam	598	song	zindagee-jab-bhee-teree-bazm-men-lat-227	the same song in the film register and the canons: film, singers and opening agree
 khayyam	598	film	Umrao Jaan	one spelling for one film
+khayyam	598	youtube	-	YouTube's own title, description and length (video Ff4FIPLqhR0): sung by Nirnay Baghel for a stage musical, not Talat Aziz
 khayyam	620	song	phir-chhidee-rat-bat-phoolon-kee-rat-375	the same song in the film register and the canons: film, singers and opening agree
 khayyam	620	year	1982	film register: year of release
 khayyam	620	film	Bazaar	film register
@@ -721,8 +736,11 @@ kumaar	126	song	ho-tora-saajan-aayo-tore-des-bahara-295	the same song in the fil
 kumaar	126	composer	Vishal-Shekhar	Wikipedia: I Hate Luv Storys
 kumaar	126	lyricist	Kumaar	Wikipedia: I Hate Luv Storys
 kumaar	126	title	Bahara	Wikipedia: I Hate Luv Storys
+lata	2692	youtube	-	YouTube's own title, description and length (video GIuOyJImcyM): credited to Hemant Kumar alone: his solo, not the duet
 lata	3008	title	Is Intazar-E-Shauq Ko	the opening line as sung; the source cut it or ran it together
 lata	3012	archive	-	the file is "Yeh Duniya Usi Ki" (Gharana, 1961)
+lata	3915	youtube	-	YouTube's own title, description and length (video _6ZlWLtN0Gk): titled as Talat Mehmood's version
+lata	7443	take	a remix	YouTube's own title, description and length (video 6tmDC24OuhU): Jab Saiyaan x Tadpaoge Tadpa Lo, 133 seconds
 lata	7539	archive	-	the file is "Teri Nazron Ka Ishara" (Zindagi Aur Maut, 1965)
 lata	8052	title	Chanda Re Mori Patiyan Le Ja	user's song list
 lata	9388	lyricist	Gulzar	the song is Gulzar's; Shailendra wrote the film's others
@@ -993,6 +1011,7 @@ rafi	6383	composer	S D Burman	user's song list
 rafi	6383	lyricist	Sahir Ludhianvi	user's song list
 rafi	6383	title	Yeh Duniya Agar Mil Bhi Jaye To	the opening line as sung; the source cut it or ran it together
 rafi	6383	film	Pyaasa	one spelling for one film
+rafi	8194	youtube	-	YouTube's own title, description and length (video xO1luzq_z68): the duet, not the solo
 rafi	8296	title	Chaudahvin Ka Chand Ho Ya Aftab Ho	the opening line as sung; the source cut it or ran it together
 rafi	8300	archive	-	the file is "Zindagi Kya Hai Gham"
 rafi	8746	song	saranga-rafi	HFGK: two recordings in the film
@@ -1090,6 +1109,7 @@ rajinder-krishan	903	year	1952	film register: year of release
 rajinder-krishan	903	composer	Sajjad Hussain	HFGK
 rajinder-krishan	903	lyricist	Rajinder Krishan	HFGK
 rajinder-krishan	903	film	Sangdil	one spelling for one film
+rajinder-krishan	1771	take	a remix	YouTube's own title, description and length (video 6tmDC24OuhU): Jab Saiyaan x Tadpaoge Tadpa Lo, 133 seconds
 rajinder-krishan	2263	film	Sharabi	one spelling for one film
 rajinder-krishan	2264	film	Sharabi	one spelling for one film
 ravi	616	title	Chaudahvin Ka Chand Ho Ya Aftab Ho	the opening line as sung; the source cut it or ran it together
@@ -1158,6 +1178,7 @@ sd-burman	548	title	Teri Duniya Men Jine Se To Behatar Hai Ki Mar Jayen	the open
 sd-burman	902	title	Na Tum Hamen Jano	user's song list
 sd-burman	1045	song	khvab-ho-tum	HFGK lists the song twice in Teen Deviyan
 sd-burman	1054	song	khvab-ho-tum	HFGK lists the song twice in Teen Deviyan
+sd-burman	1206	take	a short clip	YouTube's own title, description and length (video 2AlS7e55NWE): Part 3, 72 seconds
 shailender-vyas	3	film	JL50	Wikipedia: JL50
 shailender-vyas	3	place	ind	the film's or the singer's own country or city, not its distributor's
 shakeel-badayuni	608	film	Dil-E-Nadan	one spelling for one film

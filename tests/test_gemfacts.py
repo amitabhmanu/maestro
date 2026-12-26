@@ -55,3 +55,11 @@ def test_ledger_files_are_sound(tmp_path):
         bad.write_text(head + row, encoding="utf-8")
         with pytest.raises(ValueError):
             read_fixes(bad)
+
+
+def test_a_video_that_is_another_take_is_named_and_a_wrong_one_goes():
+    rows = [{"canon": "a", "unit": 1, "title": "Magic Man", "year": 1975, "by": ["Heart"], "v": "https://www.youtube.com/watch?v=x", "e": "https://www.youtube-nocookie.com/embed/x"},
+            {"canon": "a", "unit": 2, "title": "Mera Gana", "year": 1981, "v": "https://www.youtube.com/watch?v=y", "e": "https://www.youtube-nocookie.com/embed/y"}]
+    live, gone = settle(rows, {("a", "1"): {"take": "live"}, ("a", "2"): {"youtube": "-"}})
+    assert live["tk"] == "live" and live["e"]
+    assert "v" not in gone and "e" not in gone

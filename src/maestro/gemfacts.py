@@ -13,6 +13,7 @@ the same facts, and applies the audit's ledger last, so a rebuild keeps every co
   raga      as names; "-" when none is sure
   place     places of the atlas (`places.tsv` ids), where a tag has the wrong one
   archive, youtube                 "-" takes a recording or video of another song away
+  take      what the video plays, when it is the song but not the recording of the year shown ("live, 1996")
 `gem_names.tsv` (spelling, name): one name for each person, and credit lines that are not names."""
 
 from __future__ import annotations
@@ -25,7 +26,7 @@ from typing import Any
 
 from .resolve import fold, skeleton
 
-FIELDS = ("song", "title", "year", "film", "singers", "composer", "lyricist", "raga", "place", "archive", "youtube")
+FIELDS = ("song", "title", "year", "film", "singers", "composer", "lyricist", "raga", "place", "archive", "youtube", "take")
 _LISTS = {"singers": "by", "composer": "cm", "lyricist": "ly", "raga": "r", "place": "p"}
 # words that set two versions of a song in one film apart
 _VERSION = re.compile(r"\b(?:part|pt|version|unplugged|remix|live|reprise|sad|happy|male|female|duet|solo|slow|fast)\b[ .-]*\w{0,3}", re.I)
@@ -136,7 +137,9 @@ def settle(rows: list[dict[str, Any]], fixes: dict[tuple[str, str], dict[str, st
                 now["c"] = "" if value == "-" else value
             elif field == "title":
                 now["title"] = value
-            elif field in ("archive", "youtube"):
+            elif field == "take":
+                now["tk"] = value
+            elif field in ("archive", "youtube", "take"):
                 keep = (lambda u: "archive.org" in u) if field == "youtube" else (lambda u: "archive.org" not in u)
                 for k in ("a", "ap") if field == "archive" else ("v",):
                     g.pop(k, None)
@@ -191,6 +194,8 @@ def settle(rows: list[dict[str, Any]], fixes: dict[tuple[str, str], dict[str, st
         for k in ("r", "p"):
             if told(k):
                 facts[k] = first(k)
+        if told("tk"):
+            facts["tk"] = first("tk")
         full = max((t["title"] for t in tags), key=len)
         for t in tags:
             t["j"], t["full"] = j, full

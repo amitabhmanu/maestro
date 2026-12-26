@@ -488,7 +488,7 @@ const RIDE = (() => {
     function reframe(secs) { if (!fx) return; dropOld(); if (secs && fv.width && fv.parentNode) { old = fv.cloneNode(); old.getContext("2d").drawImage(fv, 0, 0); fv.before(old); S.fade = 0; S.fadeD = secs; fv.style.opacity = 0; } drawFrame(); }
     // Another ride, or a jump by hand: mist closes over the land, far things first, the country and the vehicle
     // change inside it, and it lifts again. The sky's light turns all the while.
-    function change() { const o = S.then, ride = o.ride !== S.ride; S.then = null; S.ride = o.ride; S.place = o.place; S.year = o.year; S.seed = o.seed; if (ride) sprites.clear(); build(); if (ride || S.mirror) reframe(S.veilOut); S.fresh = true; }
+    function change() { const o = S.then, ride = o.ride !== S.ride; S.then = null; S.ride = o.ride; S.place = o.place; S.year = o.year; S.seed = o.seed; S.to = o.to; if (ride) sprites.clear(); build(); if (ride || S.mirror) reframe(S.veilOut); S.fresh = true; }
     function setQ(q) { S.q = q; cv.width = Math.round(S.W * q); cv.height = Math.round(S.H * q); }
 
     function drawSky(L, W, t) {
