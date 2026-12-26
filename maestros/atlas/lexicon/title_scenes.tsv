@@ -3,7 +3,7 @@
 # folded alike (Raat = Rat, Chaandni = Chandni, Hawa = Hava). For each of hour, air and place the first row that
 # matches and fills it wins, so phrases stand above words; - means the words say nothing of it.
 # hour: sunrise dawn morning noon gold dusk moon night. air: clear rain overcast mist breeze spring.
-# place: sea river hills flowers village town farm mustard desert prairie forest temple taj bombay sky (flying; the ride takes a plane in the jet age only).
+# place: sea river hills flowers village town farm mustard desert prairie forest temple taj bombay.
 pattern	hour	air	place	note
 # phrases whose words would mislead, or that say more than their words
 badal ke|badal jae|badal gae|karavaten badal*		-		badal here is 'to change', not a cloud
@@ -83,7 +83,5 @@ galiyon|gali|galee|galliyan|galiyan|shahar|bazar|bazaar|city|street			town
 banjara*|banjaara|registan|sahara re|desert			desert	
 khet|kheton			farm	the earth
 jangal|jungle|forest			forest	
-gagan|neelagagan|nilagagan|asman|asaman|aasman|aasaman|aasamaan|ambar|akash|aakash|pankh|paravaz|udan|udaan|sky|skies|fly|flying|aeroplane|airplane|jet plane			sky	
-chand ke par			sky	over the moon
 # nostalgia rides at dusk unless the title names another hour above (Amitabh, 26 Dec 2026)
 yad*|yaad*|bhuli|bhooli|bhule bisar*|bachapan*|bachpan*|guzara zamana|gaya zamana|beete din*|bite din*|purane din*|bichhade|bichhare|yesterday*|remember*|memor*|nostalg*|old days|were the days|recuerd*|souvenir*|saudade*	dusk			looking back

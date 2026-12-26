@@ -2113,11 +2113,22 @@ const ATLAS = (() => {
   const gemHref = g => g.reg ? (g.film && g.decade ? `#atlas/film/${g.reg}/${g.decade}/${g.film}` : "") : `#atlas/song/${g.canon}/${g.unit}`;
   const gemYears = l => l.id === "~" ? "" : `${l.start}–${l.end || "now"}`;
   const gemStops = l => { const on = l.all.filter(gemOn), p = on.filter(gemPlays); return p.length ? p : on; };
-  const gemRide = g => RIDE.of(g.pw, g.country, { year: g.yr, at: (g.s || {}).at, seed: g.h, window: GM.win });
+  // which window a song looks out of: the reader's choice, else the song's own seat (RIDE.seats), given out line by line
+  // in the order the ride stops, first to the songs that play, since the ride passes the others by
+  const gemRide = g => GM.win === "own" || !g.seat ? RIDE.of(g.pw, g.country) : GM.win || g.seat.ride;
+  function gemSeats(G) {
+    if (G.seated) return; G.seated = true;
+    for (const l of G.lines) for (const some of [l.all.filter(gemPlays), l.all.filter(g => !gemPlays(g))])
+      RIDE.seats(some.map(g => ({ wave: g.pw, country: g.country, year: g.yr, place: g.place, genres: g.g || [], at: (g.s || {}).at, asks: g.o }))).forEach((x, i) => { some[i].seat = x; });
+  }
+  // why a song has left its wave's own window, said in a few words
+  const GM_WINDOW = { home: "An apartment window", jet: "An airplane window", taxi: "A taxi", hills: "The hill road", byroad: "The country bus" };
+  const gemWhy = g => { const x = g.seat; if (GM.win || !x || !x.by || x.by === "road") return ""; const q = ((x.by === "film" || (g.o || {}).w) ? g.o : g.s || {}).q || []; return `${GM_WINDOW[x.ride] || RIDE.RIDES[x.ride].name}: ${x.by === "mood" ? x.why : `${x.by === "film" ? `the film is ${esc(g.c)}` : `the title says ${q.map(w => `<i>${esc(w)}</i>`).join(", ")}`}`}`; };
   // At the apartment's window the day goes by while a song plays, from the milkman's round to the moonlit street,
   // unless the song's title or its raga names an hour, which then holds.
   const GM_DAY = [[0, "dawn"], [.1, "sunrise"], [.22, "morning"], [.4, "noon"], [.55, "gold"], [.7, "dusk"], [.86, "moon"]];
-  const gemDays = g => gemPlays(g) && gemRide(g) === "home" && !(g.s || {}).t && !(gemRaga(g) || {}).time;
+  const GM_NIGHT = ["filmi-lori", "theme-moon", "theme-haunting", "filmi-mujra", "filmi-qawwali", "qawwali"];  // these keep their own hour
+  const gemDays = g => gemPlays(g) && gemRide(g) === "home" && !(g.s || {}).t && !(gemRaga(g) || {}).time && !(g.g || []).some(t => GM_NIGHT.includes(t));
   const gemTitle = g => String(g.title || "").replace(/[\s.…]+$/, "");
   // a dark night only where there are lights to see; out in the country the moon is up
   const gemRaga = g => { const n = (g.r || []).find(r => (GM.ragas[r] || {}).time || (GM.ragas[r] || {}).season) || (g.r || [])[0]; return n ? { n, ...GM.ragas[n] } : null; };
@@ -2126,10 +2137,12 @@ const ATLAS = (() => {
   const gemGuess = g => { const b = (g.g || []).map(t => GM_PACE[t]).filter(Boolean); return b.length ? b.reduce((x, y) => x + y) / b.length : 0; };
   const gemPace = bpm => Math.max(.5, Math.min(1.8, bpm / 96));
   const gemSky = (g, ride) => { if (ride === "home" && gemDays(g)) return "dawn"; const t = (g.s || {}).t; if (t) return t === "night" && !["taxi", "metro", "highway", "local", "home"].includes(ride) ? "moon" : t; const raga = gemRaga(g); if (raga && raga.time) return GM_PRAHAR[raga.time]; for (const t of g.g || []) if (GM_MOOD[t] && ride !== "local") { const m = GM_MOOD[t][g.h % GM_MOOD[t].length]; return m === "night" && !["taxi", "metro", "highway"].includes(ride) ? "moon" : m; } const T = RIDE.RIDES[ride].tods; return T[g.h % T.length]; };
+  // the other windows a line's songs look out of, most songs first
+  const gemElse = l => { if (l.id === "~" || GM.win) return ""; const n = {}; for (const g of l.all) if (g.seat && g.seat.by && g.seat.by !== "road") n[g.seat.ride] = (n[g.seat.ride] || 0) + 1; const own = l.all.map(g => RIDE.of(l.id, g.country)); const w = Object.keys(n).filter(r => !own.includes(r)).sort((a, b) => n[b] - n[a]); return w.length ? `; ${w.map(r => `${n[r]} ${RIDE.RIDES[r].seat}`).join(", ")}` : ""; };
   let rideLoad = null;
   const loadRide = () => rideLoad ??= Promise.all(["views.js", "ride.js", "tempo.js", "folk.js"].map(src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => { rideLoad = null; no(new Error("Could not load the ride.")); }; document.head.appendChild(s); })));
   async function gemsPage() {
-    const [G] = await Promise.all([gemsData(), loadRide()]);
+    const [G] = await Promise.all([gemsData(), loadRide()]); gemSeats(G);
     const n = G.gems.length, rare = G.gems.filter(g => g.rare).length, play = G.gems.filter(gemPlays).length, canons = [...new Set(G.gems.flatMap(g => g.tags.map(t => t.canon)))];
     const opts = canons.map(c => [c, A.d.canons[c] ? canonName(c) : regName(c) + " songs"]).sort((a, b) => a[1].localeCompare(b[1]));
     const undated = G.gems.filter(g => !g.yr);
@@ -2155,12 +2168,12 @@ const ATLAS = (() => {
           <div class="gr-lines" role="group" aria-label="Change waves">${G.lines.map(l => `<button type="button" data-line="${esc(l.id)}" aria-pressed="false" style="--h:${l.hue}"><i aria-hidden="true"></i><b>${esc(l.name)}</b><span class="mono"></span></button>`).join("")}</div>
         </div></section>
       <div class="at-wrap at-body">
-        <div class="gr-tt"><h2>Every stop</h2><div class="gr-filters"><label class="sr" for="gm-win">Window to look out of</label><select id="gm-win"><option value="">Each song's own window</option><option value="jet">Airplane window</option><option value="home">Apartment window</option></select><button type="button" class="at-chip" data-gm-rare aria-pressed="${GM.rare}">◆ Rare gems only</button>
+        <div class="gr-tt"><h2>Every stop</h2><div class="gr-filters"><label class="sr" for="gm-win">Window to look out of</label><select id="gm-win"><option value="">The window that suits each song</option><option value="own">Always the wave's own ride</option><option value="jet">Airplane window</option><option value="home">Apartment window</option></select><button type="button" class="at-chip" data-gm-rare aria-pressed="${GM.rare}">◆ Rare gems only</button>
           <label class="sr" for="gm-canon">Whose gems</label><select id="gm-canon"><option value="">Every maestro</option>${opts.map(([c, nm]) => `<option value="${esc(c)}">${esc(nm)}</option>`).join("")}</select>
           <label class="sr" for="gm-q">Find a gem</label><input id="gm-q" type="search" placeholder="Find a gem" autocomplete="off"></div></div>
         <p class="lede">Pick any song to ride with it. ♪ marks the ${fmt(play)} that play here, from the Internet Archive or YouTube; the ride stops at those. ◆ marks the ${fmt(rare)} rare gems: good songs that never became popular.</p>
-        <p class="muted small">The scenery is drawn, not filmed. Some songs of the 1960s and 1970s fly, and some city songs stay at an apartment window, where a day goes by as the song plays. It follows the wave, the place tagged on the song (for a film song, mostly the city its film was made in), its year and its mood; a raga-based song takes the raga's traditional hour, and its season or mood sets the weather. The speed follows the tempo heard in an Internet Archive recording; a YouTube video's sound cannot be read, so its speed is guessed from the song's genre and mood. The view does not show where a song was recorded or picturised.</p>
-        ${G.lines.map(l => `<section class="at-sec gm-sec"><h2>${l.id === "~" ? esc(l.name) : `<a href="#atlas/wave/${esc(l.id)}">${esc(l.name)}</a>`} <span class="mono muted small">${l.id === "~" ? "" : gemYears(l) + " · "}${plural(l.all.length, "gem")}</span></h2><p class="muted small gr-seat">Seen ${esc(RIDE.RIDES[RIDE.of(l.id, l.all[l.all.length >> 1].country)].seat)}${l.id === "~" ? ", or whatever suits the song's part of the world" : ""}${l.all.some(g => ["jet", "home"].includes(gemRide(g))) ? `, and now and then ${[["jet", "from an airliner"], ["home", "from an apartment window"]].filter(([r]) => l.all.some(g => gemRide(g) === r)).map(x => x[1]).join(" or ")}` : ""}.</p>
+        <p class="muted small">The scenery is drawn, not filmed. Each wave has its own train, car or bus. A song leaves it when its title or its film names another place to look from (a house or a lane, the sky in the jet age), and now and then for what it is about: a song of waiting stays at an apartment window, where a day goes by as it plays, a dance song of the 1960s flies. The line under the song says why. The scenery follows the wave, the place tagged on the song (for a film song, mostly the city its film was made in), its year and its mood; a raga-based song takes the raga's traditional hour, and its season or mood sets the weather. The speed follows the tempo heard in an Internet Archive recording; a YouTube video's sound cannot be read, so its speed is guessed from the song's genre and mood. The view does not show where a song was recorded or picturised.</p>
+        ${G.lines.map(l => `<section class="at-sec gm-sec"><h2>${l.id === "~" ? esc(l.name) : `<a href="#atlas/wave/${esc(l.id)}">${esc(l.name)}</a>`} <span class="mono muted small">${l.id === "~" ? "" : gemYears(l) + " · "}${plural(l.all.length, "gem")}</span></h2><p class="muted small gr-seat">Mostly seen ${esc(RIDE.RIDES[RIDE.of(l.id, l.all[l.all.length >> 1].country)].seat)}${l.id === "~" ? ", or whatever suits the song's part of the world" : ""}${gemElse(l)}.</p>
           <ul class="gm-list">${l.all.map(row).join("")}</ul></section>`).join("")}
         ${undated.length ? section("Gems with no year", `<ul class="gm-list">${undated.map(row).join("")}</ul>`, "gm-nd") : ""}
       </div></div>`;
@@ -2227,7 +2240,8 @@ const ATLAS = (() => {
   // the line that says what sets the hour, the weather and the speed
   function gemMood(g) {
     const el = grEl(".gr-mood"); if (!el) return; const r = gemRaga(g), air = gemAir(g), guess = gemGuess(g), out = [], s = g.s;
-    if (s && (s.t || s.x || s.at !== "sky" || gemRide(g) === "jet")) out.push(`The title says ${s.q.map(q => `<i>${esc(q)}</i>`).join(", ")}: ${[GM_TIME[s.t], GM_WEATHER[s.x], s.at === "sky" ? gemRide(g) === "jet" && "up in the sky" : gemRide(g) === "home" && s.at === "town" ? "a street in town" : GM_AT[s.at]].filter(Boolean).join(", ")}`);
+    const why = gemWhy(g), told = g.seat && g.seat.by === "title" && !GM.win, at = s && s.at && !(told && s.at === "town") && gemRide(g) !== "jet" ? gemRide(g) === "home" && s.at === "town" ? "a street in town" : GM_AT[s.at] : "";
+    if (why) out.push(why); if (s && (s.t || s.x || at)) out.push(`The title says ${s.q.map(q => `<i>${esc(q)}</i>`).join(", ")}: ${[GM_TIME[s.t], GM_WEATHER[s.x], at].filter(Boolean).join(", ")}`);
     if (r) out.push(`<a href="${esc(ragaHref(r.n))}">Raga ${esc(r.n)}</a>${r.time && !(s && s.t) ? `, sung ${GM_HOUR[r.time]}` : ""}${air && !(s && s.x) ? `: ${esc(RIDE.WX_NAME[air])}` : ""}`);
     if (gemRide(g) === "home") { if (gemDays(g)) out.push("the day goes by outside as the song plays"); } else if (gemRide(g) === "jet") {} else out.push(GM.bpm ? `about ${Math.round(GM.bpm)} beats a minute, heard as it plays` : guess ? `${guess < 86 ? "a slow" : guess > 108 ? "a quick" : "a middling"} pace, guessed from its mood` : "an even pace");
     el.innerHTML = out.join(" · "); el.title = el.textContent;

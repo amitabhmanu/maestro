@@ -711,16 +711,46 @@ const RIDE = (() => {
   // which ride a wave takes; a wave not named here, and songs in no wave, ride by their country
   const WAVE = { "bw-early-sound": "steam", "bw-golden-age": "golden", "bw-romantic-musicals": "hills", "bw-classic": "taxi", "bw-new-bollywood": "express", "bw-mumbai-noir": "local", "bw-ott": "metro", "mw-partition": "painted", "mw-nashville-sound": "pickup", "mw-folk-protest": "boxcar", "mw-british-invasion": "british", "mw-mambo-bolero": "mambo" };
   const LAND = { usa: "highway", can: "highway", aus: "highway", gbr: "british", irl: "british", swe: "british", pak: "painted", fra: "riviera", ita: "riviera", esp: "riviera", mex: "mambo", cub: "mambo", col: "mambo" };
-  // Some songs look out of another window than their wave's. A title that names the sky, or the lanes and houses of a
-  // town (`at`, from title_scenes.tsv), decides it; else, by the song's own number, a quarter of the jet age (1960 to
-  // 1979, on the colourful waves and in no wave) flies, and one city song in six stays at home. A title that names
-  // another place on the ground keeps its ride.
-  const JET = [1955, 1985], JETSET = ["bw-romantic-musicals", "bw-classic", "mw-british-invasion", "~"], CITIES = ["bw-early-sound", "bw-golden-age", "bw-classic", "bw-new-bollywood", "bw-ott", "~"];
-  function of(wave, country, o = {}) {
-    const own = WAVE[wave] || LAND[country] || "byroad", y = o.year || 0; if (o.window) return o.window; if (o.seed == null) return own;
-    if (o.at === "sky" && y >= JET[0] && y <= JET[1]) return "jet"; if (o.at === "town") return "home"; if (o.at && o.at !== "sky") return own;
-    if (y >= 1960 && y < 1980 && JETSET.includes(wave) && o.seed % 4 === 0) return "jet";
-    return CITIES.includes(wave) && o.seed % 6 === 1 ? "home" : own;
+  const of = (wave, country) => WAVE[wave] || LAND[country] || "byroad";
+  // Most songs look out of their wave's own window. Another one needs a reason, and the page tells it:
+  // 1. what the title, else the film's title, asks for (`o`, title_windows.tsv): a flight in the jet age, a house or
+  //    a lane, a cab. A song of the road, or one whose title names a place out there (`at`), keeps its ride.
+  // 2. what the song is about (KIN, by its genres: first row that fits), never sooner than GAP stops after the last
+  //    change on its line, so the wave's own ride stays the rule and the change stays an event.
+  const JET = [1955, 1985], GAP = 4, HINDI = ["bw-early-sound", "bw-golden-age", "bw-romantic-musicals", "bw-classic", "bw-new-bollywood", "bw-ott"], COLOUR = ["bw-golden-age", "bw-romantic-musicals", "bw-classic", "~"];
+  const KIN = [
+    { is: ["theme-waiting"], to: "home", why: "a song of waiting" }, { is: ["filmi-lori"], to: "home", why: "a lullaby" },
+    { is: ["ghazal", "filmi-ghazal"], to: "home", why: "a ghazal, sung indoors" }, { is: ["filmi-mujra", "filmi-qawwali", "qawwali"], to: "home", why: "a song of the city's evening gatherings" },
+    { is: ["filmi-folk"], to: "byroad", why: "a folk song, out among the villages", on: HINDI, from: 1950 },
+    { is: ["beat-music"], to: "jet", why: "a beat-group song of the jet age", on: COLOUR, from: 1960, till: 1985 },
+    { is: ["theme-party", "filmi-disco", "filmi-dance"], to: "jet", why: "a dance song of the jet age", on: COLOUR, from: 1960, till: 1985 },
+    { is: ["theme-party", "filmi-disco", "filmi-dance", "filmi-item", "theme-playful", "theme-funny"], to: "metro", why: "a lively song of today's city", on: ["bw-new-bollywood"], from: 2005 },
+    { is: ["theme-dream", "theme-happy"], not: ["theme-sad", "filmi-classical"], to: "jet", why: "head in the clouds", on: COLOUR, from: 1958, till: 1985 },
+    { is: ["theme-playful", "theme-teasing", "theme-funny"], to: "taxi", why: "a playful song, about town", on: ["bw-golden-age", "bw-romantic-musicals"], from: 1950, place: "bombay" },
+    { is: ["theme-romantic"], not: ["theme-sad", "filmi-classical"], to: "hills", why: "a love song, up in the hills", on: ["bw-golden-age", "bw-classic"], from: 1960, till: 1980 },
+    { is: ["film-social", "theme-complaint"], not: ["filmi-classical"], to: "home", why: "a story of home and family" },
+    { is: ["theme-sad", "theme-haunting"], to: "home", why: "a sad song, alone at the window" },
+    // no genre to go by (most newer and foreign songs have none): only after a long unbroken stretch, by the time alone
+    { rest: 1, to: "metro", why: "by now the big cities ride the metro", on: ["bw-new-bollywood"], from: 2008 },
+    { rest: 1, to: "jet", why: "the years when the world took to flying", on: ["~"], from: 1960, till: 1979, land: ["usa", "gbr", "fra", "ita"] }];
+  // the windows along one line, for its stops in order ({wave, country, year, place, genres, at, asks}): [{ride, by, why}]
+  function seats(stops) {
+    let since = GAP, last = "";
+    return stops.map(g => {
+      const own = of(g.wave, g.country), y = g.year || 0, o = g.asks && !(g.asks.c && g.at) ? g.asks : {}, flies = y >= JET[0] && y <= JET[1];
+      const asked = o.w === "home" || o.w === "taxi" ? o.w : o.w === "jet" && flies ? "jet" : !o.w && g.at === "town" ? "home" : "";
+      let ride = own, by = "", why = "";
+      if (asked) { ride = asked; by = o.w ? o.c ? "film" : "title" : "title"; }
+      else if (o.w === "road") by = "road";
+      else if (since >= GAP && !g.at) {
+        // of several reasons the first that is not the last change over again
+        const fit = KIN.filter(k => k.to !== own && (k.rest ? since >= GAP * 2 : (g.genres || []).some(t => k.is.includes(t))) && !(k.not && g.genres.some(t => k.not.includes(t))) && !(k.on && !k.on.includes(g.wave)) && !(k.from && !(y >= k.from)) && !(k.till && y > k.till) && !(k.place && k.place !== g.place) && !(k.land && !k.land.includes(g.country)));
+        const k = fit.find(k => k.to !== last) || (since >= GAP * 2 ? fit[0] : null);
+        if (k) { ride = k.to; by = "mood"; why = k.why; }
+      }
+      if (ride === own) since++; else { since = 0; last = ride; }
+      return { ride, by, why };
+    });
   }
-  return { create, of, WX_NAME, RIDES, TOD, TOD_NAME, SPR };
+  return { create, of, seats, WX_NAME, RIDES, TOD, TOD_NAME, SPR };
 })();
