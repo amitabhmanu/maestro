@@ -273,6 +273,8 @@ const ATLAS = (() => {
     else if (p[0] === "maestro" && Object.hasOwn(A.d.canons, p[1] || "")) { body = maestroPage(p[1]); active = "maestros"; }
     else if (p[0] === "gems") {
       active = "gems";
+      // a window that only changes size (full screen, a phone's address bar) keeps the ride it has: it fits itself
+      if (A.last === h && GM.ride && main.querySelector(".gr")) return;
       if (!main.querySelector(".gm-page")) main.innerHTML = header(active) + `<div class="at-wrap at-body"><p class="muted">Loading the gems…</p></div>` + footer();
       return gemsPage().then(html => { if (route() !== h) return; main.innerHTML = header(active) + html + footer(); wire(main); wireGems(main); if (A.last !== h) { A.last = h; scrollTo(0, 0); } })
         .catch(() => { if (route() === h) main.innerHTML = header(active) + `<div class="at-wrap at-body"><p class="muted">The gems could not be loaded.</p></div>` + footer(); });
