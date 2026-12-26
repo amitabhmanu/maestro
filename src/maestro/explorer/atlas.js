@@ -2105,7 +2105,7 @@ const ATLAS = (() => {
       GM.src = "y"; const box = grEl(".gr-yt"); if (!box) return;
       box.hidden = false; gemYtSize(); const v = box.querySelector(".v"); v.innerHTML = `<iframe src="${esc(g.yt)}?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" title="${esc(g.title)} on YouTube" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
       const f = v.firstChild, y = GM.yt = { f, t: 0, d: 0, state: -1, say: (func, ...args) => f.contentWindow && f.contentWindow.postMessage(JSON.stringify({ event: "command", func, args }), "https://www.youtube-nocookie.com") };
-      f.onload = () => { let n = 0; const hello = () => { if (!live() || y.heard || n++ > 20) return; f.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "https://www.youtube-nocookie.com"); setTimeout(hello, 400); }; hello(); };
+      f.onload = () => { let n = 0; const hello = () => { if (!live() || y.heard || !f.contentWindow || n++ > 20) return; f.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "https://www.youtube-nocookie.com"); setTimeout(hello, 400); }; hello(); };
       y.failed = failed; watch(() => GM.yt === y && y.state < 1 && !y.d, 8);  // a video that is only waiting behind an advert already tells its length
     };
     const canEmbed = /^https?:$/.test(location.protocol) && !/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname);
