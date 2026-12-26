@@ -258,6 +258,7 @@ def test_title_scene_reads_hour_weather_and_place():
     assert of("Vo Jab Yaad Aae Bahut Yad Aae")[0] == of("Bachapan Ke Din Bhi Kya Din The")[0] == of("Yesterday")[0] == "dusk"
     assert of("Apakee Yad Atee Rahee Rat Bhar")[0] == "night" and of("Rimajhim Ke Tarane Yad Ae")[:2] == ("dusk", "rain")
     # words that only look like clues
+    assert of("Qismat Ki Hawa Kabhi Naram") == (None, None, None) and of("House of the Rising Sun") == (None, None, "town")
     assert title_scene("Pal Pal Dil Ke Pas", rules) == {} == title_scene("Tera Ghata", rules)
     assert of("Raindrops Keep Fallin' on My Head") == (None, "rain", None)
     assert of("Badal Jae Agar Malee")[1] is None and of("Vrindavan Ka Krishn Kanhaiya Sabaki Ankhon Ka Tara")[0] is None

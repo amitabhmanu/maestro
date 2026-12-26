@@ -7,6 +7,9 @@
 pattern	hour	air	place	note
 # phrases whose words would mislead, or that say more than their words
 badal ke|badal jae|badal gae|karavaten badal*		-		badal here is 'to change', not a cloud
+house of the rising sun	-		town	a house in New Orleans, not a sunrise
+qismat ki hava|qismat ki hawa		-		the wind of luck
+ishq ka sitara	-			the star of his fate
 =tera ghata		-		ghaata, a loss, not ghata, a cloud
 barabadi ki tara	-			tarah, like, not a star
 rat kali|nanhin kali|ke kali			flowers	a bud, where kali elsewhere is black
@@ -42,7 +45,7 @@ el paso|big iron|per un pugno di dollari|far from any road|the good the bad and 
 green green grass	morning	clear	farm	
 on the bayou			river	
 bare necessities|be like you|wimoweh			forest	the jungle
-here comes the sun|rising sun	sunrise	clear		
+here comes the sun	sunrise	clear		
 beautiful sunday	morning	clear		
 in the summertime	noon	clear		
 banana boat	dawn	clear	sea	daylight come
@@ -78,7 +81,7 @@ phul|phool|phoolon|phulon|phulava|bagiya|bagh|baag|gulshan|gulistan|chaman|kali 
 ganv|gaon|babul|basti|panghat			village	
 galiyon|gali|galee|galliyan|galiyan|shahar|bazar|bazaar|city|street			town	
 banjara*|banjaara|registan|sahara re|desert			desert	
-dharati|dharti|khet|kheton			farm	the earth
+khet|kheton			farm	the earth
 jangal|jungle|forest			forest	
 # nostalgia rides at dusk unless the title names another hour above (Amitabh, 26 Dec 2026)
 yad*|yaad*|bhuli|bhooli|bhule bisar*|bachapan*|bachpan*|guzara zamana|gaya zamana|beete din*|bite din*|purane din*|bichhade|bichhare|yesterday*|remember*|memor*|nostalg*|old days|were the days|recuerd*|souvenir*|saudade*	dusk			looking back

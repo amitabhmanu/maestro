@@ -35,6 +35,7 @@ from pathlib import Path
 from typing import Any
 
 from maestro import atlas as A
+from maestro.gemfacts import read_fixes, read_names, settle
 from maestro.resolve import fold, skeleton
 
 OUT = Path("canon/atlas")
@@ -45,6 +46,8 @@ TUNE_ORIGINS = {"western": "Western pop", "latin": "Latin and Caribbean", "midea
                 "asian": "East and Southeast Asian", "pakistani": "Pakistani", "folk": "Folk and traditional",
                 "classical": "Classical and film scores"}
 ONE_HIT = Path("maestros/atlas/one-hit-wonders.csv")
+GEM_FIXES = Path("maestros/atlas/gem_fixes.tsv")  # the gem audit's corrections, each with its source
+GEM_NAMES = Path("maestros/atlas/gem_names.tsv")  # one spelling for each person a gem credits
 TITLE_SCENES = Path("maestros/atlas/lexicon/title_scenes.tsv")  # what words in a title say of the scene
 NETWORK = Path("maestros/atlas/network.tsv")  # register<TAB>centre: registers whose people network the atlas shows
 NETWORK_SAMPLES = 300  # betweenness sources sampled per register
@@ -558,13 +561,16 @@ def gem_credits(u: dict[str, Any], people: dict[str, Any], known: dict[str, str]
 
 
 def gem_lens(tags: list[dict[str, Any]], snaps: dict[str, dict[str, Any]], shards: dict[str, dict[str, Any]],
-             reg_films: dict[str, dict[int, dict[str, Any]]] | None = None, scenes: Any = (), known: dict[str, str] | None = None) -> dict[str, Any]:
+             reg_films: dict[str, dict[int, dict[str, Any]]] | None = None, scenes: Any = (), known: dict[str, str] | None = None,
+             reg_songs: dict[str, dict[int, list[dict[str, Any]]]] | None = None, fixes: Any = None, spelt: Any = None) -> dict[str, Any]:
     """The gem tags visitors see, each with its song's tags, whether it is a rare gem (low popularity), its
     container and how to hear it. A register song's tag (`maestro` = the register slug) takes its film's tags
     from `reg_films` ({register: {film id: film shard row}}) and carries `reg`, `film` and `decade` for its film page.
     Every song names all its singers (`by`), composers and lyricists (`gem_credits`), in the canons' own spelling.
     A raga-based song names its ragas (`r`); `ragas` gives each one's traditional time, season and mood. What a
-    title says of its scene (`title_scene`, with the rules `scenes`) is `s`."""
+    title says of its scene (`title_scene`, with the rules `scenes`) is `s`. A register song takes its composers and
+    lyricists from its own row in `reg_songs` ({register: {film id: song rows}}). `gemfacts.settle` joins the tags of
+    one song (`j`) and gives them the same facts, the audit's corrections (`fixes`, `spelt`) last."""
     out = []
     ragas: dict[str, Any] = {}
     known = known_names(snaps) if known is None else known
@@ -578,6 +584,10 @@ def gem_lens(tags: list[dict[str, Any]], snaps: dict[str, dict[str, Any]], shard
                  "reg": slug, "c": t.get("container") or (f or {}).get("t") or "", "by": [known.get(fold(n), n) for n in t.get("singers") or [] if not _CREW.match(n)]}
             if any(_CREW.match(n) for n in t.get("singers") or []):
                 g["more"] = True
+            song = next((x for x in ((reg_songs or {}).get(slug) or {}).get(t.get("film"), []) if x.get("id") == t.get("unit")), {})
+            for k, col in (("cm", "m"), ("ly", "l")):
+                if ns := [known.get(fold(n), n) for n in song.get(col) or [] if not _CREW.match(n)]:
+                    g[k] = ns
             if f:
                 g.update({"film": f["id"], "decade": _dec(f.get("y") if isinstance(f.get("y"), int) else None)})
             out.append(g)
@@ -606,10 +616,12 @@ def gem_lens(tags: list[dict[str, Any]], snaps: dict[str, dict[str, Any]], shard
                 info = (style.get("table") or {}).get(n) or {}
                 ragas.setdefault(n, {k: info[k] for k in ("time", "season", "mood") if info.get(k)})
         out.append(row)
+    settle(out, fixes, spelt, set(known.values()))
     for g in out:
-        if said := title_scene(g.get("title") or "", scenes):
+        full = g.pop("full", "")
+        if said := title_scene(g.get("title") or "", scenes) or title_scene(full, scenes):
             g["s"] = said
-    return {"format": "maestro-atlas-gems/2", "gems": out, "ragas": ragas}
+    return {"format": "maestro-atlas-gems/3", "gems": out, "ragas": ragas}
 
 
 def _song_key(title: str) -> str:
@@ -1165,7 +1177,8 @@ def build(web: Path, atlas_dir: Path = A.DEFAULT_DIR, catalogue: Path | None = N
     gem_file = web / "canon" / "gem-tags.json"
     tags = json.loads(gem_file.read_text(encoding="utf-8")).get("tags", []) if gem_file.exists() else []
     reg_films = {slug: {f["id"]: f for films in sh.values() for f in films} for slug, sh in reg_shards.items()}
-    lenses["gems"] = gem_lens(tags, snaps, canon_shards, reg_films, title_rules(atlas_dir / "title_scenes.tsv"))
+    lenses["gems"] = gem_lens(tags, snaps, canon_shards, reg_films, title_rules(atlas_dir / "title_scenes.tsv"),
+                              reg_songs=reg_songs, fixes=read_fixes(GEM_FIXES), spelt=read_names(GEM_NAMES))
     words = {}
     for slug in snaps:
         wp = web / "canon" / "words" / f"{slug}.json"

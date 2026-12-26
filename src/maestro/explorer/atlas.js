@@ -1989,40 +1989,26 @@ const ATLAS = (() => {
   const GM_WEATHER = { clear: "a clear sky", rain: "rain", overcast: "low cloud", mist: "mist", breeze: "a breeze", spring: "spring blossom" };
   const GM_AT = { sea: "by the sea", river: "by a river", hills: "in the mountains", flowers: "among flowers", village: "through a village", town: "through the town", farm: "through farmland", mustard: "through mustard fields", desert: "across dry country", prairie: "across the prairie", forest: "through forest", temple: "past temples", taj: "past the Taj Mahal", bombay: "through Bombay" };
   const GM_AIR = [[/pathos|renunciation|grave|serious/, "overcast"], [/longing|devotional|seren|meditative|tender/, "mist"], [/joy|cheerful|playful|passionate|heroic|restless/, "breeze"], [/romantic/, "clear"]];
-  const gemKey = s => String(s || "").toLowerCase().normalize("NFD").replace(/[^a-z\u0900-\u097f]+/g, "").replace(/ph/g, "f").replace(/[aeiouyh]+/g, "").replace(/(.)\1+/g, "$1");
   async function gemsData() {
     if (GM.data) return GM.data;
     const lens = await shard("canon/atlas/lenses/gems.json"), raw = lens.gems || []; GM.ragas = lens.ragas || {};
     const W = L().waves, now = new Date().getFullYear();
     const span = id => ((W[id].end || now) - W[id].start);
-    // one song tagged in several canons (its singer's, composer's and lyricist's) is one gem with all their names;
-    // films are compared by their consonants, since canons spell them differently (Shahjehan, Shahjahan)
-    // two versions of a song in one film (his and hers) are two gems: a tag joins only a gem that shares a singer and
-    // holds no other song of its canon, exact line-ups first
-    const songs = [], keyed = new Map(), names = g => (g.by || []).map(gemKey);
-    const near = (a, b) => a === b || (Math.min(a.length, b.length) > 2 && (a.startsWith(b) || b.startsWith(a)));
-    const meet = (a, b) => { const x = names(a), y = names(b); return !x.length || !y.length ? 1 : x.length === y.length && x.every(n => y.some(m => near(n, m))) ? 2 : x.some(n => y.some(m => near(n, m))) ? 1 : 0; };
-    const join = level => g => {
-      const k = [String(g.title || "").toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, ""), g.year || "", gemKey(g.c)].join("|");
-      const all = keyed.get(k) || [], was = all.find(o => o.tags.some(t => meet(t, g) >= level) && (level === 2 || !o.tags.some(t => g.tags.some(u => u.canon === t.canon))));
-      if (!was) { const o = { ...g, tags: g.tags || [g] }; songs.push(o); keyed.set(k, [...all, o]); return; }
-      was.tags.push(...(g.tags || [g]));
+    // one song tagged in several canons (its singer's, composer's and lyricist's) is one gem: the build joins its tags
+    // (`j`, the song's number) and gives them the same title, year, film and credits (gemfacts.py)
+    const songs = [], keyed = new Map();
+    for (const g of raw) {
+      const j = g.j ?? `${g.canon}:${g.unit}`, was = keyed.get(j);
+      if (!was) { const o = { ...g, tags: [g] }; songs.push(o); keyed.set(j, o); continue; }
+      was.tags.push(g);
       if (!was.a && g.a) Object.assign(was, { a: g.a, ap: g.ap });
       if (g.e && !/youtube/.test(was.e || "")) was.e = g.e;
-      if (!was.v && g.v) was.v = g.v; if (!was.s && g.s) was.s = g.s;
+      if (!was.v && g.v) was.v = g.v;
       if (was.reg && !g.reg) Object.assign(was, { reg: null, canon: g.canon, unit: g.unit });
       was.rare = was.rare || g.rare;
       for (const f of ["p", "g", "w", "r"]) was[f] = [...new Set([...(was[f] || []), ...(g[f] || [])])];
-    };
-    for (const g of raw) join(2)(g);
-    const exact = songs.splice(0); keyed.clear(); for (const g of exact) join(1)(g);
+    }
     const slugs = GM.slugs = new Map(Object.entries(A.d.canons).map(([slug, c]) => [c.name, slug]));
-    // everyone the song credits: its singers from the fullest tag, a fuller spelling in place of a short one
-    const credits = tags => {
-      const by = []; for (const t of [...tags].sort((a, b) => (b.by || []).length - (a.by || []).length)) for (const n of t.by || []) { const i = by.findIndex(o => near(gemKey(o), gemKey(n))); if (i < 0) by.push(n); else if (n.length > by[i].length && !slugs.has(by[i])) by[i] = n; }
-      const one = f => (tags.find(t => (t[f] || []).some(n => slugs.has(n))) || tags.find(t => (t[f] || []).length) || {})[f] || [];
-      return { by, cm: one("cm"), ly: one("ly"), more: tags.some(t => t.more) };
-    };
     const gems = songs.map((g, i) => {
       const ws = (g.w || []).filter(w => W[w]);
       // the gem's own wave: the narrowest it sits in (the sharpest picture of its time), a music wave on a tie
@@ -2032,7 +2018,7 @@ const ATLAS = (() => {
       const yt = /^https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]{11}$/.test(g.e || "") ? g.e : "";
       // the song's own city where a tag names one, else its country, else the maestro's home
       const ps = g.p || [], place = ps.find(p => (L().places[p] || {}).parent && !["ind", "usa", "gbr", "pak"].includes(p)) || ps[0] || home.city || home.place || "";
-      const cr = credits(g.tags);
+      const cr = { by: g.by || [], cm: g.cm || [], ly: g.ly || [], more: !!g.more };
       return { ...g, ...cr, i, pw, yr, yt, place, country: ps.length ? countryOf(place) : home.place || "", at: (yr || 0) + .15 + (h % 70) / 100, h,
         who: gemWho(cr) || canonName(g.canon) };
     });
@@ -2046,6 +2032,11 @@ const ATLAS = (() => {
   // who sings it, then who composed and wrote it; a name with a canon here leads to its page
   const gemAll = (ns, more, f = x => x) => ns.map(f).join(", ").replace(/, (?=[^,]*$)/, more ? ", " : " and ") + (more ? " and others" : "");
   const gemWho = g => g.by.length ? gemAll(g.by, g.more) : g.cm.length ? gemAll(g.cm) : "";
+  // who made it: one line where the same people wrote the music and the words
+  const gemMade = (g, link) => {
+    if (g.cm.length && g.cm.join("|") === g.ly.join("|")) return ` · music and words ${gemAll(g.cm, 0, link)}`;
+    return (g.by.length && g.cm.length ? ` · music ${gemAll(g.cm, 0, link)}` : "") + (g.ly.length ? ` · words ${gemAll(g.ly, 0, link)}` : "");
+  };
   const gemOn = g => (!GM.rare || g.rare) && (!GM.canon || g.tags.some(t => t.canon === GM.canon));
   const gemPlays = g => !!(g.a || g.yt);
   const gemHref = g => g.reg ? (g.film && g.decade ? `#atlas/film/${g.reg}/${g.decade}/${g.film}` : "") : `#atlas/song/${g.canon}/${g.unit}`;
@@ -2188,7 +2179,7 @@ const ATLAS = (() => {
     const g = GM.cur, box = grEl(".gr-song"); if (!box || !g) return;
     const R = RIDE.RIDES[gemRide(g)], href = gemHref(g), pl = L().places[g.place];
     const none = !gemPlays(g), link = n => GM.slugs.has(n) ? `<a href="#atlas/maestro/${esc(GM.slugs.get(n))}">${esc(n)}</a>` : esc(n), who = g.by.length ? gemAll(g.by, g.more, link) : g.cm.length ? gemAll(g.cm, 0, link) : link(g.who);
-    box.innerHTML = `<b class="gr-title" title="${esc(gemTitle(g))}">${href ? `<a href="${esc(href)}">${esc(gemTitle(g))}</a>` : esc(gemTitle(g))}</b><span class="gr-who">${g.rare ? `<span class="gr-rare">◆ Rare gem</span> ` : ""}${who}${g.c ? ` · ${esc(g.c)}` : ""}${g.by.length && g.cm.length ? ` · music ${gemAll(g.cm, 0, link)}` : ""}${g.ly.length ? ` · words ${gemAll(g.ly, 0, link)}` : ""}</span>
+    box.innerHTML = `<b class="gr-title" title="${esc(gemTitle(g))}">${href ? `<a href="${esc(href)}">${esc(gemTitle(g))}</a>` : esc(gemTitle(g))}</b><span class="gr-who">${g.rare ? `<span class="gr-rare">◆ Rare gem</span> ` : ""}${who}${g.c ? ` · ${esc(g.c)}` : ""}${gemMade(g, link)}</span>
       <span class="gr-way">${GM.msg ? `<strong>${esc(GM.msg)}</strong>` : none ? `<strong>No recording to play here, so the ride moves on in a few seconds.</strong>` : `${esc(R.name)}${pl ? " · " + esc(pl.name) : ""} · ${esc(RIDE.TOD_NAME[GM.ride ? GM.ride.S.tod : gemSky(g, gemRide(g))])}`}${g.a ? (g.ap ? ` · <a href="${esc(g.ap)}" target="_blank" rel="noopener noreferrer">Internet Archive ↗</a>` : "") : g.v ? ` · <a href="${esc(g.v)}" target="_blank" rel="noopener noreferrer">YouTube ↗</a>` : ""}</span><span class="gr-way gr-mood"></span>`; gemMood(g);
     const pp = grEl(".gr-pp"); pp.setAttribute("aria-label", GM.on ? "Pause" : "Play"); pp.querySelector("path").setAttribute("d", GM.on ? "M7 5h3.6v14H7zm6.4 0H17v14h-3.6z" : "M8 5v14l11-7z");
     grEl(".gr-start").hidden = GM.begun;
