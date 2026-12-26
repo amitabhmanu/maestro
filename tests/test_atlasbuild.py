@@ -254,6 +254,9 @@ def test_title_scene_reads_hour_weather_and_place():
     assert of("Ye Parbaton Ke Dayare Ye Sham Ka Dhuan") == ("dusk", "mist", "hills")
     assert of("Zindagi Bhar Nahin Bhulegi Vo Barasat Ki Rat")[:2] == ("night", "rain")
     assert title_scene("Ye Rat Ye Chandani", rules)["q"] == ["Chandani"]
+    # looking back is dusk, unless the title names its own hour
+    assert of("Vo Jab Yaad Aae Bahut Yad Aae")[0] == of("Bachapan Ke Din Bhi Kya Din The")[0] == of("Yesterday")[0] == "dusk"
+    assert of("Apakee Yad Atee Rahee Rat Bhar")[0] == "night" and of("Rimajhim Ke Tarane Yad Ae")[:2] == ("dusk", "rain")
     # words that only look like clues
     assert title_scene("Pal Pal Dil Ke Pas", rules) == {} == title_scene("Tera Ghata", rules)
     assert of("Raindrops Keep Fallin' on My Head") == (None, "rain", None)
