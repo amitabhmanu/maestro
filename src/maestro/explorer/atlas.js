@@ -1974,7 +1974,7 @@ const ATLAS = (() => {
   // Recordings stream from archive.org, or play in YouTube's own player in the corner of the window; nothing is
   // copied. A wave with no recording to play rides in silence, a stop at a time, with links out.
   const GM = { data: null, rare: false, canon: "", q: "", line: null, cur: null, year: 0, on: false, begun: false, run: 0, held: false, ride: null, raf: 0, audio: null, yt: null, timer: 0, fails: 0, last: 0 };
-  const GM_SILENT = 24;  // seconds a song without a recording stays at its stop
+  const GM_SILENT = 5;  // seconds a song without a recording stays at its stop
   const GM_MOOD = { "theme-moon": ["moon"], "theme-rain": ["rain"], "theme-sad": ["dusk", "cloudy", "moon", "night"], "theme-haunting": ["night", "moon"], "theme-waiting": ["dusk", "moon"], "theme-dream": ["moon", "dawn"], "filmi-lori": ["moon"],
     "theme-festivals": ["dusk"], "theme-party": ["night"], "theme-wedding": ["dusk"], "filmi-mujra": ["night"], "filmi-qawwali": ["night"], "ghazal": ["dusk", "night"], "filmi-ghazal": ["dusk", "moon"], "filmi-bhajan": ["dawn"], "theme-praise": ["gold", "moon"], "theme-happy": ["morning", "noon"], "theme-playful": ["morning", "noon"], "theme-romantic": ["gold", "dawn", "moon", "morning"] };
   // how fast a song of this kind usually goes, in beats a minute: only a guess, used until the recording is heard
@@ -2094,12 +2094,14 @@ const ATLAS = (() => {
     gemHush(); const token = GM.token, live = () => GM.token === token && GM.cur === g; GM.src = "";
     const failed = () => { if (!live()) return; if (g.yt && GM.src === "a") return tube(); if (++GM.fails >= 4) { GM.on = false; gemHush(); GM.msg = "The recordings could not be reached just now. The scenery still runs; try again in a while."; gemDraw(); return; } gemNext(1); };
     const silent = () => { GM.src = ""; GM.left = GM_SILENT; const t0 = performance.now(); GM.timer = setTimeout(() => { if (live() && GM.on) gemNext(1); }, GM_SILENT * 1000); GM.t0 = t0; };
+    // a recording that never starts (taken down, or its site out of reach) is given up on; a paused ride waits
+    const watch = (dead, secs) => { clearTimeout(GM.timer); GM.timer = setTimeout(() => { if (!live() || !dead()) return; if (GM.on && !GM.held) failed(); else watch(dead, secs); }, secs * 1000); };
     const tube = () => {
       GM.src = "y"; const box = grEl(".gr-yt"); if (!box) return;
       box.hidden = false; gemYtSize(); const v = box.querySelector(".v"); v.innerHTML = `<iframe src="${esc(g.yt)}?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" title="${esc(g.title)} on YouTube" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
       const f = v.firstChild, y = GM.yt = { f, t: 0, d: 0, state: -1, say: (func, ...args) => f.contentWindow && f.contentWindow.postMessage(JSON.stringify({ event: "command", func, args }), "https://www.youtube-nocookie.com") };
       f.onload = () => { let n = 0; const hello = () => { if (!live() || y.heard || n++ > 20) return; f.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "https://www.youtube-nocookie.com"); setTimeout(hello, 400); }; hello(); };
-      y.failed = failed;
+      y.failed = failed; watch(() => GM.yt === y && y.state < 1 && !y.d, 8);  // a video that is only waiting behind an advert already tells its length
     };
     const canEmbed = /^https?:$/.test(location.protocol) && !/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname);
     if (g.a && canEmbed) {
@@ -2112,7 +2114,7 @@ const ATLAS = (() => {
         a.onended = () => { if (live() && GM.on) gemNext(1); }; a.onerror = () => { if (!live() || GM.audio !== a) return; if (cors) start(false); else failed(); }; a.src = g.a;
         a.play().catch(e => { if (live() && GM.audio === a && e && e.name === "NotAllowedError") { GM.on = false; GM.msg = "Your browser held the music back: press play."; gemDraw(); } });
       };
-      start(!!GM.ctx);
+      start(!!GM.ctx); watch(() => GM.src === "a" && GM.audio && GM.audio.readyState < 2, 15);
     } else if (g.yt && canEmbed) tube(); else silent();
   }
   // hear the tempo: the sound is led through Web Audio only once that is running, so it can never fall silent
@@ -2155,13 +2157,13 @@ const ATLAS = (() => {
   }
   function gemLand() { const s = gemStops(GM.line); if (s.length) gemGo(s.reduce((a, g) => Math.abs(g.at - GM.year) < Math.abs(a.at - GM.year) ? g : a)); }
   // the station sign that comes past as a song begins
-  function gemSign(g) { const el = grEl(".gr-sign"); if (!el) return; el.hidden = true; void el.offsetWidth; el.dataset.style = RIDE.RIDES[gemRide(g)].sign || "in"; el.innerHTML = `<b>${esc(gemTitle(g))}</b><span>${[g.yr, g.c && g.c.length < 40 ? esc(g.c) : ""].filter(Boolean).join(" · ")}</span>`; el.hidden = false; clearTimeout(GM.signT); GM.signT = setTimeout(() => { el.hidden = true; }, 6500); }
+  function gemSign(g) { const el = grEl(".gr-sign"); if (!el) return; el.hidden = true; void el.offsetWidth; el.dataset.style = RIDE.RIDES[gemRide(g)].sign || "in"; el.innerHTML = `<b>${esc(gemTitle(g))}</b><span>${[g.yr, g.c && g.c.length < 40 ? esc(g.c) : ""].filter(Boolean).join(" · ")}</span>`; el.hidden = false; clearTimeout(GM.signT); GM.signT = setTimeout(() => { el.hidden = true; }, 6500); el.style.animationDuration = GM.src ? "" : GM_SILENT - .3 + "s"; }
   function gemDraw() {
     const g = GM.cur, box = grEl(".gr-song"); if (!box || !g) return;
     const R = RIDE.RIDES[gemRide(g)], href = gemHref(g), pl = L().places[g.place];
     const none = !gemPlays(g);
     box.innerHTML = `<b class="gr-title" title="${esc(gemTitle(g))}">${href ? `<a href="${esc(href)}">${esc(gemTitle(g))}</a>` : esc(gemTitle(g))}</b><span class="gr-who">${g.rare ? `<span class="gr-rare">◆ Rare gem</span> ` : ""}${g.tags.map(t => t.reg ? esc((t.by || []).join(", ")) : `<a href="#atlas/maestro/${esc(t.canon)}">${esc(canonName(t.canon))}</a>`).filter((x, i, a) => x && a.indexOf(x) === i).join(", ")}${g.c ? ` · ${esc(g.c)}` : ""}</span>
-      <span class="gr-way">${GM.msg ? `<strong>${esc(GM.msg)}</strong>` : none ? `<strong>No recording to play here, so this stop is silent.</strong>` : `${esc(R.name)}${pl ? " · " + esc(pl.name) : ""} · ${esc(RIDE.TOD_NAME[GM.ride ? GM.ride.S.tod : gemSky(g, gemRide(g))])}`}${g.a ? (g.ap ? ` · <a href="${esc(g.ap)}" target="_blank" rel="noopener noreferrer">Internet Archive ↗</a>` : "") : g.v ? ` · <a href="${esc(g.v)}" target="_blank" rel="noopener noreferrer">YouTube ↗</a>` : ""}</span><span class="gr-way gr-mood"></span>`; gemMood(g);
+      <span class="gr-way">${GM.msg ? `<strong>${esc(GM.msg)}</strong>` : none ? `<strong>No recording to play here, so the ride moves on in a few seconds.</strong>` : `${esc(R.name)}${pl ? " · " + esc(pl.name) : ""} · ${esc(RIDE.TOD_NAME[GM.ride ? GM.ride.S.tod : gemSky(g, gemRide(g))])}`}${g.a ? (g.ap ? ` · <a href="${esc(g.ap)}" target="_blank" rel="noopener noreferrer">Internet Archive ↗</a>` : "") : g.v ? ` · <a href="${esc(g.v)}" target="_blank" rel="noopener noreferrer">YouTube ↗</a>` : ""}</span><span class="gr-way gr-mood"></span>`; gemMood(g);
     const pp = grEl(".gr-pp"); pp.setAttribute("aria-label", GM.on ? "Pause" : "Play"); pp.querySelector("path").setAttribute("d", GM.on ? "M7 5h3.6v14H7zm6.4 0H17v14h-3.6z" : "M8 5v14l11-7z");
     grEl(".gr-start").hidden = GM.begun;
     document.querySelectorAll(".gr-lines button").forEach(b => { const l = GM.data.lines.find(x => x.id === b.dataset.line), on = l.all.filter(gemOn), p = on.filter(gemPlays).length, me = l === GM.line; b.disabled = !on.length; b.querySelector("span").textContent = `${gemYears(l) ? gemYears(l) + " · " : ""}${p ? "♪ " + fmt(p) : on.length ? "silent" : "none"}`; if ((b.getAttribute("aria-pressed") === "true") !== me) { b.setAttribute("aria-pressed", me); if (me) { const s = b.parentNode; s.scrollTo({ left: b.offsetLeft - s.clientWidth / 2 + b.offsetWidth / 2, behavior: motionOK() ? "smooth" : "auto" }); } } });
