@@ -3430,7 +3430,7 @@
    "unit": "recording",
    "units": 251,
    "file": "canon/bismillah-khan.json",
-   "generated_at": "2026-12-26T04:56:04+00:00",
+   "generated_at": "2026-12-26T09:10:04+00:00",
    "wikidata": "Q379707",
    "active": [
     1937,
@@ -3526,7 +3526,7 @@
    "unit": "recording",
    "units": 1360,
    "file": "canon/ravi-shankar.json",
-   "generated_at": "2026-12-26T04:56:04+00:00",
+   "generated_at": "2026-12-26T09:10:04+00:00",
    "wikidata": "Q103774",
    "active": [
     1939,
@@ -3540,9 +3540,9 @@
    "slug": "tyagaraja",
    "name": "Tyagaraja",
    "unit": "work",
-   "units": 416,
+   "units": 397,
    "file": "canon/tyagaraja.json",
-   "generated_at": "2026-12-26T04:56:05+00:00",
+   "generated_at": "2026-12-26T09:10:21+00:00",
    "wikidata": "Q2044389",
    "active": [
     1785,
@@ -3636,9 +3636,9 @@
    "slug": "muthuswami-dikshitar",
    "name": "Muthuswami Dikshitar",
    "unit": "work",
-   "units": 392,
+   "units": 361,
    "file": "canon/muthuswami-dikshitar.json",
-   "generated_at": "2026-12-26T07:36:50+00:00",
+   "generated_at": "2026-12-26T09:10:08+00:00",
    "wikidata": "Q1771067",
    "active": [
     1800,
