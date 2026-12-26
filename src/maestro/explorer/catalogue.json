@@ -1,6 +1,6 @@
 {
  "format": "maestro-catalogue/1",
- "about": "Maestros the explorer offers. A maestro whose canon snapshot is loaded (matched by Wikidata id) opens; status 'building' marks a canon under way; the rest are planned. Birth and death years and ids from Wikidata. A collection (e.g. 'Rare and revered': small output, few or no chart hits, high esteem) groups maestros on a shelf of their own, each with a one-line note. `city` is the home city (a places.tsv id: where the maestro lived and worked, not the birthplace); a non-film song with no recorded place takes it. `atlas_genre` names the atlas genre directly (genres.tsv id) where the label alone does not; `waves` lists the music waves the maestro's genre, home and working years meet (maestro_waves); `group` marks a band or partnership (years are its founding and end).",
+ "about": "Maestros the explorer offers. A maestro whose canon snapshot is loaded (matched by Wikidata id) opens; status 'building' marks a canon under way; the rest are planned. Birth and death years and ids from Wikidata. A collection (e.g. 'Rare and revered': small output, few or no chart hits, high esteem) groups maestros on a shelf of their own, each with a one-line note. `city` is the home city (a places.tsv id: where the maestro lived and worked, not the birthplace); a non-film song with no recorded place takes it. `atlas_genre` names the atlas genre directly (genres.tsv id) where the label alone does not; `waves` lists the music waves the maestro's genre, home and working years meet (maestro_waves); `group` marks a band or partnership (years are its founding and end). `hall` files a maestro under a group of the maestros page (maestros/atlas/lexicon/maestro_halls.tsv) where its rules would not.",
  "regions": {
   "SA": "South Asia",
   "AM": "The Americas",
@@ -423,7 +423,8 @@
     "composer"
    ],
    "genre": "Tamil and Hindi film music",
-   "status": "building"
+   "status": "building",
+   "hall": "hindi-film-composers"
   },
   {
    "name": "Ilaiyaraaja",
@@ -450,7 +451,11 @@
    "atlas_genre": "carnatic",
    "city": "madras",
    "collection": "Indian classical",
-   "note": "First musician given the Bharat Ratna; sang at the UN in 1966"
+   "note": "First musician given the Bharat Ratna; sang at the UN in 1966",
+   "waves": [
+    "mw-classical-gramophone",
+    "mw-classical-radio-stage"
+   ]
   },
   {
    "name": "Bhimsen Joshi",
@@ -467,7 +472,10 @@
    "note": "Kirana gharana khayal; abhangs and Santavani",
    "film_note": "Ketaki gulab juhi (Basant Bahar) and Ankahee.",
    "atlas_genre": "hindustani",
-   "city": "poona"
+   "city": "poona",
+   "waves": [
+    "mw-classical-radio-stage"
+   ]
   },
   {
    "name": "Ravi Shankar",
@@ -485,7 +493,12 @@
    "note": "Sitar; West Meets East, Monterey, Woodstock, teacher of George Harrison",
    "film_note": "Neecha Nagar, Anuradha, Godaan, Meera.",
    "atlas_genre": "hindustani",
-   "city": "delhi"
+   "city": "delhi",
+   "waves": [
+    "mw-counterculture",
+    "mw-classical-radio-stage",
+    "mw-indian-classical-west"
+   ]
   },
   {
    "name": "Noor Jehan",
@@ -628,7 +641,8 @@
    "roles": [
     "singer"
    ],
-   "genre": "Morna"
+   "genre": "Morna",
+   "hall": "west-africa"
   },
   {
    "name": "Youssou N'Dour",
@@ -1311,7 +1325,11 @@
    "collection": "Indian classical",
    "note": "Indore gharana master: Baiju Bawra, Jhanak Jhanak Payal Baaje, Goonj Uthi Shehnai.",
    "film_note": "Indore gharana master: Baiju Bawra, Jhanak Jhanak Payal Baaje, Goonj Uthi Shehnai.",
-   "atlas_genre": "hindustani"
+   "atlas_genre": "hindustani",
+   "waves": [
+    "mw-classical-gramophone",
+    "mw-classical-radio-stage"
+   ]
   },
   {
    "name": "D. V. Paluskar",
@@ -1327,7 +1345,10 @@
    "collection": "Indian classical",
    "note": "Aaj gaawat man mero with Amir Khan (Baiju Bawra).",
    "film_note": "Aaj gaawat man mero with Amir Khan (Baiju Bawra).",
-   "atlas_genre": "hindustani"
+   "atlas_genre": "hindustani",
+   "waves": [
+    "mw-classical-radio-stage"
+   ]
   },
   {
    "name": "Bade Ghulam Ali Khan",
@@ -1343,7 +1364,11 @@
    "collection": "Indian classical",
    "note": "Prem jogan ban ke, Mughal-e-Azam: his only film songs.",
    "film_note": "Prem jogan ban ke, Mughal-e-Azam: his only film songs.",
-   "atlas_genre": "hindustani"
+   "atlas_genre": "hindustani",
+   "waves": [
+    "mw-classical-gramophone",
+    "mw-classical-radio-stage"
+   ]
   },
   {
    "name": "Kishori Amonkar",
@@ -1361,7 +1386,10 @@
    "note": "Jaipur-Atrauli khayal; pupil of her mother Mogubai Kurdikar",
    "film_note": "Title song of Geet Gaya Pattharon Ne; composed Drishti.",
    "atlas_genre": "hindustani",
-   "city": "bombay"
+   "city": "bombay",
+   "waves": [
+    "mw-classical-radio-stage"
+   ]
   },
   {
    "name": "Pandit Jasraj",
@@ -1377,7 +1405,10 @@
    "collection": "Indian classical",
    "note": "Vandana karo (Ladki Sahyadri Ki).",
    "film_note": "Vandana karo (Ladki Sahyadri Ki).",
-   "atlas_genre": "hindustani"
+   "atlas_genre": "hindustani",
+   "waves": [
+    "mw-classical-radio-stage"
+   ]
   },
   {
    "name": "Begum Akhtar",
@@ -1393,7 +1424,11 @@
    "collection": "Indian classical",
    "note": "Queen of ghazal; Roti (1942).",
    "film_note": "Queen of ghazal; Roti (1942).",
-   "atlas_genre": "hindustani"
+   "atlas_genre": "hindustani",
+   "waves": [
+    "mw-classical-gramophone",
+    "mw-classical-radio-stage"
+   ]
   },
   {
    "name": "Shobha Gurtu",
@@ -1409,7 +1444,10 @@
    "collection": "Indian classical",
    "note": "Thumri queen: Phagun, Main Tulsi Tere Aangan Ki.",
    "film_note": "Thumri queen: Phagun, Main Tulsi Tere Aangan Ki.",
-   "atlas_genre": "hindustani"
+   "atlas_genre": "hindustani",
+   "waves": [
+    "mw-classical-radio-stage"
+   ]
   },
   {
    "name": "Parveen Sultana",
@@ -1424,7 +1462,10 @@
    "collection": "Indian classical",
    "note": "Hamen tumse pyar kitna (Kudrat), Pakeezah.",
    "film_note": "Hamen tumse pyar kitna (Kudrat), Pakeezah.",
-   "atlas_genre": "hindustani"
+   "atlas_genre": "hindustani",
+   "waves": [
+    "mw-classical-radio-stage"
+   ]
   },
   {
    "name": "Lakshmi Shankar",
@@ -1440,7 +1481,10 @@
    "collection": "Indian classical",
    "note": "Thumri and bhajan voice from Dharti Ke Lal (1946).",
    "film_note": "Thumri and bhajan voice from Dharti Ke Lal (1946).",
-   "atlas_genre": "hindustani"
+   "atlas_genre": "hindustani",
+   "waves": [
+    "mw-classical-radio-stage"
+   ]
   },
   {
    "name": "Ghulam Mustafa Khan",
@@ -1456,7 +1500,10 @@
    "collection": "Indian classical",
    "note": "Umrao Jaan, Badnam Basti, Aagman.",
    "film_note": "Umrao Jaan, Badnam Basti, Aagman.",
-   "atlas_genre": "hindustani"
+   "atlas_genre": "hindustani",
+   "waves": [
+    "mw-classical-radio-stage"
+   ]
   },
   {
    "name": "Bismillah Khan",
@@ -1473,7 +1520,11 @@
    "note": "Shehnai of Benares; played at the Red Fort in 1947",
    "film_note": "The shehnai of Goonj Uthi Shehnai.",
    "atlas_genre": "hindustani",
-   "city": "varanasi"
+   "city": "varanasi",
+   "waves": [
+    "mw-classical-gramophone",
+    "mw-classical-radio-stage"
+   ]
   },
   {
    "name": "Sajjad Hussain",
@@ -1662,7 +1713,8 @@
    "collection": "Indian classical",
    "note": "Sarod; the first Indian classical LP made in the US (1955)",
    "waves": [
-    "mw-sound-film"
+    "mw-classical-radio-stage",
+    "mw-indian-classical-west"
    ],
    "film_note": "Aandhiyan, Hamsafar, The Householder.",
    "atlas_genre": "hindustani",
@@ -2066,7 +2118,10 @@
    "genre": "Hindustani classical",
    "note": "Aaoge jab tum (Jab We Met); Rampur-Sahaswan gharana.",
    "film_note": "Aaoge jab tum (Jab We Met); Rampur-Sahaswan gharana.",
-   "atlas_genre": "hindustani"
+   "atlas_genre": "hindustani",
+   "waves": [
+    "mw-classical-radio-stage"
+   ]
   },
   {
    "name": "Tyagaraja",
@@ -2099,7 +2154,10 @@
    "genre": "Carnatic",
    "atlas_genre": "carnatic",
    "collection": "Indian classical",
-   "note": "Created new ragas and crossed into film"
+   "note": "Created new ragas and crossed into film",
+   "waves": [
+    "mw-classical-radio-stage"
+   ]
   },
   {
    "name": "Abida Parveen",
@@ -2290,7 +2348,8 @@
    "note": "The Asian Underground's figurehead (Mercury Prize 1999)",
    "waves": [
     "mw-diaspora-fusion"
-   ]
+   ],
+   "hall": "south-asian-pop"
   },
   {
    "name": "Malkit Singh",
@@ -2308,7 +2367,8 @@
    "note": "British bhangra's first global hit, \"Gur Nalo Ishq Mitha\"",
    "waves": [
     "mw-diaspora-fusion"
-   ]
+   ],
+   "hall": "south-asian-pop"
   },
   {
    "name": "Mohammed Abdel Wahab",
@@ -3546,7 +3606,8 @@
    "note": "\"Gasolina\" (2004) took reggaeton global",
    "waves": [
     "mw-reggaeton"
-   ]
+   ],
+   "hall": "mexico-spanish"
   },
   {
    "name": "Bad Bunny",
@@ -3564,7 +3625,8 @@
    "note": "The most streamed artist of the early 2020s, in Spanish",
    "waves": [
     "mw-reggaeton"
-   ]
+   ],
+   "hall": "mexico-spanish"
   },
   {
    "name": "Claudio Monteverdi",
@@ -4492,7 +4554,8 @@
    "note": "The 1973 Bronx party that began hip hop",
    "waves": [
     "mw-hip-hop"
-   ]
+   ],
+   "hall": "hip-hop-electronic"
   },
   {
    "name": "Grandmaster Flash",
@@ -4510,7 +4573,8 @@
    "note": "Turntable technique",
    "waves": [
     "mw-hip-hop"
-   ]
+   ],
+   "hall": "hip-hop-electronic"
   },
   {
    "name": "Tupac Shakur",
@@ -4529,7 +4593,8 @@
    "note": "The two coasts at their peak",
    "waves": [
     "mw-hip-hop"
-   ]
+   ],
+   "hall": "hip-hop-electronic"
   },
   {
    "name": "The Notorious B.I.G.",
@@ -4548,7 +4613,8 @@
    "note": "The two coasts at their peak",
    "waves": [
     "mw-hip-hop"
-   ]
+   ],
+   "hall": "hip-hop-electronic"
   },
   {
    "name": "Kendrick Lamar",
@@ -4566,7 +4632,8 @@
    "note": "Pulitzer Prize for Music (2018)",
    "waves": [
     "mw-hip-hop"
-   ]
+   ],
+   "hall": "hip-hop-electronic"
   },
   {
    "name": "Frankie Knuckles",
@@ -4585,7 +4652,8 @@
    "note": "\"Godfather of house\"",
    "waves": [
     "mw-electronic"
-   ]
+   ],
+   "hall": "hip-hop-electronic"
   },
   {
    "name": "Juan Atkins",
@@ -4604,7 +4672,8 @@
    "note": "The Belleville Three of Detroit techno",
    "waves": [
     "mw-electronic"
-   ]
+   ],
+   "hall": "hip-hop-electronic"
   },
   {
    "name": "Derrick May",
@@ -4622,7 +4691,8 @@
    "note": "The Belleville Three of Detroit techno",
    "waves": [
     "mw-electronic"
-   ]
+   ],
+   "hall": "hip-hop-electronic"
   },
   {
    "name": "Kevin Saunderson",
@@ -4640,7 +4710,8 @@
    "note": "The Belleville Three of Detroit techno",
    "waves": [
     "mw-electronic"
-   ]
+   ],
+   "hall": "hip-hop-electronic"
   },
   {
    "name": "Michael Jackson",
@@ -4659,7 +4730,8 @@
    "note": "Thriller and the video age",
    "waves": [
     "mw-mtv"
-   ]
+   ],
+   "hall": "soul-funk"
   },
   {
    "name": "Madonna",
@@ -4713,7 +4785,8 @@
    "genre": "Film score",
    "atlas_genre": "film-score",
    "collection": "World: North America",
-   "note": "The blockbuster score"
+   "note": "The blockbuster score",
+   "hall": "stage-screen"
   },
   {
    "name": "Stephen Sondheim",
@@ -4992,7 +5065,8 @@
    "genre": "Anime and film",
    "atlas_genre": "film-score",
    "collection": "World: East and Southeast Asia",
-   "note": "The Studio Ghibli scores"
+   "note": "The Studio Ghibli scores",
+   "hall": "japan"
   },
   {
    "name": "Seo Taiji and Boys",
@@ -5180,7 +5254,8 @@
    "genre": "Hawaiian",
    "atlas_genre": "hawaiian",
    "collection": "World: Oceania and the Pacific",
-   "note": "Led the Hawaiian Renaissance"
+   "note": "Led the Hawaiian Renaissance",
+   "hall": "oceania-all"
   },
   {
    "name": "Israel Kamakawiwoʻole",
@@ -5196,7 +5271,8 @@
    "genre": "Hawaiian",
    "atlas_genre": "hawaiian",
    "collection": "World: Oceania and the Pacific",
-   "note": "Hawaii's best-known modern voice"
+   "note": "Hawaii's best-known modern voice",
+   "hall": "oceania-all"
   },
   {
    "name": "Yothu Yindi",
@@ -5238,7 +5314,8 @@
    "region": "The Americas",
    "roles": [
     "singer"
-   ]
+   ],
+   "hall": "stage-screen"
   },
   {
    "name": "Anna Kendrick",
@@ -5248,7 +5325,8 @@
    "roles": [
     "singer"
    ],
-   "born": 1985
+   "born": 1985,
+   "hall": "stage-screen"
   },
   {
    "name": "Phil Harris",
@@ -5259,7 +5337,8 @@
     "singer"
    ],
    "born": 1904,
-   "died": 1995
+   "died": 1995,
+   "hall": "stage-screen"
   },
   {
    "name": "Daniel Boone",
@@ -5281,7 +5360,8 @@
     "singer"
    ],
    "born": 1892,
-   "died": 1964
+   "died": 1964,
+   "hall": "stage-screen"
   },
   {
    "name": "The Tokens",
@@ -5311,7 +5391,8 @@
    "roles": [
     "singer"
    ],
-   "born": 1993
+   "born": 1993,
+   "hall": "country-folk"
   },
   {
    "name": "Barry Tuckwell",
@@ -5332,7 +5413,8 @@
     "singer"
    ],
    "born": 1949,
-   "died": 2019
+   "died": 2019,
+   "hall": "blues-jazz"
   },
   {
    "name": "Jimmy Dean",
@@ -5343,7 +5425,8 @@
     "singer"
    ],
    "born": 1928,
-   "died": 2010
+   "died": 2010,
+   "hall": "country-folk"
   },
   {
    "name": "Bobby Goldsboro",
@@ -5362,7 +5445,8 @@
    "region": "The Americas",
    "roles": [
     "singer"
-   ]
+   ],
+   "hall": "country-folk"
   },
   {
    "name": "Bobby McFerrin",
@@ -5372,7 +5456,8 @@
    "roles": [
     "singer"
    ],
-   "born": 1950
+   "born": 1950,
+   "hall": "blues-jazz"
   },
   {
    "name": "Tom Lehrer",
@@ -5383,7 +5468,8 @@
     "singer"
    ],
    "born": 1928,
-   "died": 2025
+   "died": 2025,
+   "hall": "stage-screen"
   },
   {
    "name": "Skeeter Davis",
@@ -5394,7 +5480,8 @@
     "singer"
    ],
    "born": 1931,
-   "died": 2004
+   "died": 2004,
+   "hall": "country-folk"
   },
   {
    "name": "Jay Sean",
@@ -5446,7 +5533,8 @@
     "singer"
    ],
    "born": 1910,
-   "died": 1978
+   "died": 1978,
+   "hall": "blues-jazz"
   },
   {
    "name": "Peter, Paul and Mary",
@@ -5456,7 +5544,8 @@
    "roles": [
     "singer"
    ],
-   "born": 1961
+   "born": 1961,
+   "hall": "country-folk"
   },
   {
    "name": "Paul Young",
@@ -5477,7 +5566,8 @@
     "singer"
    ],
    "born": 1907,
-   "died": 1994
+   "died": 1994,
+   "hall": "blues-jazz"
   },
   {
    "name": "Gene Autry",
@@ -5488,7 +5578,8 @@
     "singer"
    ],
    "born": 1907,
-   "died": 1998
+   "died": 1998,
+   "hall": "country-folk"
   },
   {
    "name": "Roberta Flack",
@@ -5499,7 +5590,8 @@
     "singer"
    ],
    "born": 1937,
-   "died": 2025
+   "died": 2025,
+   "hall": "soul-funk"
   },
   {
    "name": "Domenico Modugno",
@@ -5531,7 +5623,8 @@
     "singer"
    ],
    "born": 1914,
-   "died": 1999
+   "died": 1999,
+   "hall": "country-folk"
   },
   {
    "name": "Europe",
@@ -5562,7 +5655,8 @@
     "singer"
    ],
    "born": 1945,
-   "died": 2026
+   "died": 2026,
+   "hall": "country-folk"
   },
   {
    "name": "The Animals",
@@ -5583,7 +5677,8 @@
     "singer"
    ],
    "born": 1932,
-   "died": 1995
+   "died": 1995,
+   "hall": "country-folk"
   },
   {
    "name": "Pete Seeger",
@@ -5594,7 +5689,8 @@
     "singer"
    ],
    "born": 1919,
-   "died": 2014
+   "died": 2014,
+   "hall": "country-folk"
   },
   {
    "name": "Bruno Mars",
@@ -5604,7 +5700,8 @@
    "roles": [
     "singer"
    ],
-   "born": 1985
+   "born": 1985,
+   "hall": "soul-funk"
   },
   {
    "name": "Steve Miller Band",
@@ -5625,7 +5722,8 @@
     "singer"
    ],
    "born": 1928,
-   "died": 2003
+   "died": 2003,
+   "hall": "country-folk"
   },
   {
    "name": "Pharrell Williams",
@@ -5635,7 +5733,8 @@
    "roles": [
     "singer"
    ],
-   "born": 1973
+   "born": 1973,
+   "hall": "soul-funk"
   },
   {
    "name": "Glen Campbell",
@@ -5646,7 +5745,8 @@
     "singer"
    ],
    "born": 1936,
-   "died": 2017
+   "died": 2017,
+   "hall": "country-folk"
   },
   {
    "name": "Michael Giacchino",
@@ -5656,7 +5756,8 @@
    "roles": [
     "composer"
    ],
-   "born": 1967
+   "born": 1967,
+   "hall": "stage-screen"
   },
   {
    "name": "The Byrds",
@@ -5686,7 +5787,8 @@
    "roles": [
     "singer"
    ],
-   "born": 1964
+   "born": 1964,
+   "hall": "soul-funk"
   },
   {
    "name": "Harry Belafonte",
@@ -5768,7 +5870,8 @@
     "singer"
    ],
    "born": 1925,
-   "died": 1982
+   "died": 1982,
+   "hall": "country-folk"
   },
   {
    "name": "The Police",
@@ -5790,7 +5893,8 @@
     "singer"
    ],
    "born": 1938,
-   "died": 2020
+   "died": 2020,
+   "hall": "country-folk"
   },
   {
    "name": "Fats Domino",
@@ -5843,7 +5947,8 @@
     "singer"
    ],
    "born": 1937,
-   "died": 2016
+   "died": 2016,
+   "hall": "country-folk"
   },
   {
    "name": "John Lennon",
@@ -5894,7 +5999,8 @@
    "roles": [
     "singer"
    ],
-   "born": 1933
+   "born": 1933,
+   "hall": "country-folk"
   },
   {
    "name": "Elton John",
@@ -6326,7 +6432,11 @@
    "born": 1940,
    "died": 2011,
    "collection": "Indian classical",
-   "atlas_genre": "hindustani"
+   "atlas_genre": "hindustani",
+   "hall": "hindustani-instrumental",
+   "waves": [
+    "mw-classical-radio-stage"
+   ]
   },
   {
    "name": "Jagmohan Sursagar",
@@ -6489,7 +6599,11 @@
    "atlas_genre": "hindustani",
    "city": "maihar",
    "collection": "Indian classical",
-   "note": "Maihar guru of Ravi Shankar, Ali Akbar Khan and Annapurna Devi"
+   "note": "Maihar guru of Ravi Shankar, Ali Akbar Khan and Annapurna Devi",
+   "waves": [
+    "mw-classical-gramophone",
+    "mw-classical-radio-stage"
+   ]
   },
   {
    "name": "Kumar Gandharva",
@@ -6506,7 +6620,10 @@
    "atlas_genre": "hindustani",
    "city": "dewas",
    "collection": "Indian classical",
-   "note": "New ragas from Malwa folk; Kabir's Nirguni bhajans"
+   "note": "New ragas from Malwa folk; Kabir's Nirguni bhajans",
+   "waves": [
+    "mw-classical-radio-stage"
+   ]
   },
   {
    "name": "Hariprasad Chaurasia",
@@ -6522,7 +6639,10 @@
    "atlas_genre": "hindustani",
    "city": "bombay",
    "collection": "Indian classical",
-   "note": "Bansuri; Call of the Valley and the Shiv-Hari film scores"
+   "note": "Bansuri; Call of the Valley and the Shiv-Hari film scores",
+   "waves": [
+    "mw-classical-radio-stage"
+   ]
   },
   {
    "name": "Zakir Hussain",
@@ -6539,7 +6659,11 @@
    "atlas_genre": "hindustani",
    "city": "bombay",
    "collection": "Indian classical",
-   "note": "Tabla; Shakti with John McLaughlin, Planet Drum"
+   "note": "Tabla; Shakti with John McLaughlin, Planet Drum",
+   "waves": [
+    "mw-classical-radio-stage",
+    "mw-indian-classical-west"
+   ]
   },
   {
    "name": "L. Subramaniam",
@@ -6555,7 +6679,11 @@
    "atlas_genre": "carnatic",
    "city": "madras",
    "collection": "Indian classical",
-   "note": "Carnatic violin with Menuhin, Grappelli and orchestras"
+   "note": "Carnatic violin with Menuhin, Grappelli and orchestras",
+   "waves": [
+    "mw-classical-radio-stage",
+    "mw-indian-classical-west"
+   ]
   },
   {
    "name": "Annapurna Devi",
@@ -6571,7 +6699,10 @@
    "atlas_genre": "hindustani",
    "city": "bombay",
    "collection": "Indian classical",
-   "note": "Maihar surbahar; teacher of Hariprasad Chaurasia and Nikhil Banerjee"
+   "note": "Maihar surbahar; teacher of Hariprasad Chaurasia and Nikhil Banerjee",
+   "waves": [
+    "mw-classical-radio-stage"
+   ]
   },
   {
    "name": "Vilayat Khan",
@@ -6587,7 +6718,10 @@
    "atlas_genre": "hindustani",
    "city": "calcutta",
    "collection": "Indian classical",
-   "note": "Imdadkhani gharana sitar; the gayaki ang"
+   "note": "Imdadkhani gharana sitar; the gayaki ang",
+   "waves": [
+    "mw-classical-radio-stage"
+   ]
   },
   {
    "name": "Nikhil Banerjee",
@@ -6603,7 +6737,10 @@
    "atlas_genre": "hindustani",
    "city": "calcutta",
    "collection": "Indian classical",
-   "note": "Maihar sitar, pupil of Allauddin Khan"
+   "note": "Maihar sitar, pupil of Allauddin Khan",
+   "waves": [
+    "mw-classical-radio-stage"
+   ]
   },
   {
    "name": "Alla Rakha",
@@ -6619,7 +6756,11 @@
    "atlas_genre": "hindustani",
    "city": "bombay",
    "collection": "Indian classical",
-   "note": "Punjab gharana tabla; Ravi Shankar's partner at Monterey and Woodstock"
+   "note": "Punjab gharana tabla; Ravi Shankar's partner at Monterey and Woodstock",
+   "waves": [
+    "mw-classical-radio-stage",
+    "mw-indian-classical-west"
+   ]
   },
   {
    "name": "Shivkumar Sharma",
@@ -6636,7 +6777,10 @@
    "atlas_genre": "hindustani",
    "city": "bombay",
    "collection": "Indian classical",
-   "note": "Took the santoor to the concert stage; Shiv-Hari film scores"
+   "note": "Took the santoor to the concert stage; Shiv-Hari film scores",
+   "waves": [
+    "mw-classical-radio-stage"
+   ]
   },
   {
    "name": "Amjad Ali Khan",
@@ -6651,7 +6795,10 @@
    "atlas_genre": "hindustani",
    "city": "gwalior",
    "collection": "Indian classical",
-   "note": "Senia Bangash sarod"
+   "note": "Senia Bangash sarod",
+   "waves": [
+    "mw-classical-radio-stage"
+   ]
   },
   {
    "name": "Ram Narayan",
@@ -6667,7 +6814,10 @@
    "atlas_genre": "hindustani",
    "city": "bombay",
    "collection": "Indian classical",
-   "note": "Took the sarangi from accompaniment to solo"
+   "note": "Took the sarangi from accompaniment to solo",
+   "waves": [
+    "mw-classical-radio-stage"
+   ]
   },
   {
    "name": "Gangubai Hangal",
@@ -6682,7 +6832,11 @@
    "genre": "Hindustani classical",
    "atlas_genre": "hindustani",
    "collection": "Indian classical",
-   "note": "Kirana gharana, pupil of Sawai Gandharva"
+   "note": "Kirana gharana, pupil of Sawai Gandharva",
+   "waves": [
+    "mw-classical-gramophone",
+    "mw-classical-radio-stage"
+   ]
   },
   {
    "name": "Mallikarjun Mansur",
@@ -6697,7 +6851,11 @@
    "genre": "Hindustani classical",
    "atlas_genre": "hindustani",
    "collection": "Indian classical",
-   "note": "Jaipur-Atrauli khayal of rare ragas"
+   "note": "Jaipur-Atrauli khayal of rare ragas",
+   "waves": [
+    "mw-classical-gramophone",
+    "mw-classical-radio-stage"
+   ]
   },
   {
    "name": "Kesarbai Kerkar",
@@ -6713,7 +6871,11 @@
    "atlas_genre": "hindustani",
    "city": "bombay",
    "collection": "Indian classical",
-   "note": "Jaipur-Atrauli; her Jaat Kahan Ho is on the Voyager Golden Record"
+   "note": "Jaipur-Atrauli; her Jaat Kahan Ho is on the Voyager Golden Record",
+   "waves": [
+    "mw-classical-gramophone",
+    "mw-classical-radio-stage"
+   ]
   },
   {
    "name": "Girija Devi",
@@ -6729,7 +6891,10 @@
    "atlas_genre": "hindustani",
    "city": "varanasi",
    "collection": "Indian classical",
-   "note": "Benares thumri, chaiti and kajri"
+   "note": "Benares thumri, chaiti and kajri",
+   "waves": [
+    "mw-classical-radio-stage"
+   ]
   },
   {
    "name": "Abdul Karim Khan",
@@ -6744,7 +6909,11 @@
    "genre": "Hindustani classical",
    "atlas_genre": "hindustani",
    "collection": "Indian classical",
-   "note": "Founder of the Kirana gharana; early 78s"
+   "note": "Founder of the Kirana gharana; early 78s",
+   "waves": [
+    "mw-classical-gramophone",
+    "mw-classical-radio-stage"
+   ]
   },
   {
    "name": "Alladiya Khan",
@@ -6759,7 +6928,11 @@
    "genre": "Hindustani classical",
    "atlas_genre": "hindustani",
    "collection": "Indian classical",
-   "note": "Founder of the Jaipur-Atrauli gharana"
+   "note": "Founder of the Jaipur-Atrauli gharana",
+   "waves": [
+    "mw-classical-gramophone",
+    "mw-classical-radio-stage"
+   ]
   },
   {
    "name": "Gauhar Jaan",
@@ -6775,7 +6948,10 @@
    "atlas_genre": "hindustani",
    "city": "calcutta",
    "collection": "Indian classical",
-   "note": "The first Indian voice on a gramophone record (1902)"
+   "note": "The first Indian voice on a gramophone record (1902)",
+   "waves": [
+    "mw-classical-gramophone"
+   ]
   },
   {
    "name": "Muthuswami Dikshitar",
@@ -6839,7 +7015,11 @@
    "atlas_genre": "carnatic",
    "city": "madras",
    "collection": "Indian classical",
-   "note": "Teacher of M. S. Subbulakshmi and T. M. Krishna"
+   "note": "Teacher of M. S. Subbulakshmi and T. M. Krishna",
+   "waves": [
+    "mw-classical-gramophone",
+    "mw-classical-radio-stage"
+   ]
   },
   {
    "name": "Lalgudi Jayaraman",
@@ -6856,7 +7036,10 @@
    "atlas_genre": "carnatic",
    "city": "madras",
    "collection": "Indian classical",
-   "note": "Carnatic violin; tillanas and varnams"
+   "note": "Carnatic violin; tillanas and varnams",
+   "waves": [
+    "mw-classical-radio-stage"
+   ]
   },
   {
    "name": "U. Srinivas",
@@ -6872,7 +7055,548 @@
    "atlas_genre": "carnatic",
    "city": "madras",
    "collection": "Indian classical",
-   "note": "Carnatic mandolin; Remember Shakti"
+   "note": "Carnatic mandolin; Remember Shakti",
+   "waves": [
+    "mw-classical-radio-stage"
+   ]
+  },
+  {
+   "name": "K. V. Narayanaswamy",
+   "wikidata": "Q15493252",
+   "born": 1923,
+   "died": 2002,
+   "country": "India",
+   "city": "madras",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Carnatic",
+   "atlas_genre": "carnatic",
+   "collection": "Indian classical",
+   "note": "Pupil of Ariyakudi, called the Perfect Knight of Carnatic music",
+   "waves": [
+    "mw-classical-radio-stage"
+   ]
+  },
+  {
+   "name": "D. K. Pattammal",
+   "wikidata": "Q464887",
+   "born": 1919,
+   "died": 2009,
+   "country": "India",
+   "city": "madras",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Carnatic",
+   "atlas_genre": "carnatic",
+   "collection": "Indian classical",
+   "note": "With M. S. Subbulakshmi and M. L. Vasanthakumari, the female trinity; known for Dikshitar's kritis",
+   "waves": [
+    "mw-classical-radio-stage"
+   ]
+  },
+  {
+   "name": "N. Ramani",
+   "wikidata": "Q2117026",
+   "born": 1934,
+   "died": 2015,
+   "country": "India",
+   "city": "madras",
+   "region": "South Asia",
+   "roles": [
+    "instrumentalist"
+   ],
+   "genre": "Carnatic",
+   "atlas_genre": "carnatic",
+   "collection": "Indian classical",
+   "note": "Flautist, pupil of T. R. Mahalingam; brought the long flute into Carnatic music",
+   "waves": [
+    "mw-classical-radio-stage"
+   ]
+  },
+  {
+   "name": "Annamacharya",
+   "wikidata": "Q3536517",
+   "born": 1408,
+   "died": 1503,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "composer",
+    "lyricist"
+   ],
+   "genre": "Carnatic",
+   "atlas_genre": "carnatic",
+   "collection": "Indian classical",
+   "note": "Telugu saint poet, composer of sankirtanas"
+  },
+  {
+   "name": "Swathi Thirunal",
+   "wikidata": "Q2283372",
+   "born": 1813,
+   "died": 1846,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "composer",
+    "lyricist"
+   ],
+   "genre": "Carnatic",
+   "atlas_genre": "carnatic",
+   "collection": "Indian classical",
+   "note": "Maharaja of Travancore and composer"
+  },
+  {
+   "name": "Papanasam Sivan",
+   "wikidata": "Q117881",
+   "born": 1890,
+   "died": 1973,
+   "country": "India",
+   "city": "madras",
+   "region": "South Asia",
+   "roles": [
+    "composer",
+    "lyricist"
+   ],
+   "genre": "Carnatic",
+   "atlas_genre": "carnatic",
+   "collection": "Indian classical",
+   "note": "Composer of Tamil kritis and film songs",
+   "waves": [
+    "mw-classical-gramophone",
+    "mw-classical-radio-stage"
+   ]
+  },
+  {
+   "name": "Ariyakudi Ramanuja Iyengar",
+   "wikidata": "Q3530897",
+   "born": 1890,
+   "died": 1967,
+   "country": "India",
+   "city": "madras",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Carnatic",
+   "atlas_genre": "carnatic",
+   "collection": "Indian classical",
+   "note": "Vocalist, teacher of K. V. Narayanaswamy",
+   "waves": [
+    "mw-classical-gramophone",
+    "mw-classical-radio-stage"
+   ]
+  },
+  {
+   "name": "Chembai Vaidyanatha Bhagavatar",
+   "wikidata": "Q3537017",
+   "born": 1896,
+   "died": 1974,
+   "country": "India",
+   "city": "madras",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Carnatic",
+   "atlas_genre": "carnatic",
+   "collection": "Indian classical",
+   "note": "Vocalist from Palghat",
+   "waves": [
+    "mw-classical-gramophone",
+    "mw-classical-radio-stage"
+   ]
+  },
+  {
+   "name": "G. N. Balasubramaniam",
+   "wikidata": "Q3537274",
+   "born": 1910,
+   "died": 1965,
+   "country": "India",
+   "city": "madras",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Carnatic",
+   "atlas_genre": "carnatic",
+   "collection": "Indian classical",
+   "note": "GNB, vocalist, teacher of M. L. Vasanthakumari",
+   "waves": [
+    "mw-classical-gramophone",
+    "mw-classical-radio-stage"
+   ]
+  },
+  {
+   "name": "Madurai Mani Iyer",
+   "wikidata": "Q6728813",
+   "born": 1912,
+   "died": 1968,
+   "country": "India",
+   "city": "madras",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Carnatic",
+   "atlas_genre": "carnatic",
+   "collection": "Indian classical",
+   "note": "Vocalist",
+   "waves": [
+    "mw-classical-gramophone",
+    "mw-classical-radio-stage"
+   ]
+  },
+  {
+   "name": "M. L. Vasanthakumari",
+   "wikidata": "Q541607",
+   "born": 1928,
+   "died": 1990,
+   "country": "India",
+   "city": "madras",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Carnatic",
+   "atlas_genre": "carnatic",
+   "collection": "Indian classical",
+   "note": "Pupil of G. N. Balasubramaniam, teacher of Sudha Ragunathan",
+   "waves": [
+    "mw-classical-radio-stage"
+   ]
+  },
+  {
+   "name": "Maharajapuram Santhanam",
+   "wikidata": "Q3525375",
+   "born": 1928,
+   "died": 1992,
+   "country": "India",
+   "city": "madras",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Carnatic",
+   "atlas_genre": "carnatic",
+   "collection": "Indian classical",
+   "note": "Vocalist, taught by his father",
+   "waves": [
+    "mw-classical-radio-stage"
+   ]
+  },
+  {
+   "name": "T. Brinda",
+   "wikidata": "Q7668166",
+   "born": 1912,
+   "died": 1996,
+   "country": "India",
+   "city": "madras",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Carnatic",
+   "atlas_genre": "carnatic",
+   "collection": "Indian classical",
+   "note": "Granddaughter of Veena Dhanammal, keeper of her padams and javalis",
+   "waves": [
+    "mw-classical-gramophone",
+    "mw-classical-radio-stage"
+   ]
+  },
+  {
+   "name": "T. N. Seshagopalan",
+   "wikidata": "Q7668541",
+   "born": 1948,
+   "country": "India",
+   "city": "madras",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Carnatic",
+   "atlas_genre": "carnatic",
+   "collection": "Indian classical",
+   "note": "Vocalist",
+   "waves": [
+    "mw-classical-radio-stage"
+   ]
+  },
+  {
+   "name": "Sudha Ragunathan",
+   "wikidata": "Q3532755",
+   "born": 1968,
+   "country": "India",
+   "city": "madras",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Carnatic",
+   "atlas_genre": "carnatic",
+   "collection": "Indian classical",
+   "note": "Pupil of M. L. Vasanthakumari",
+   "waves": [
+    "mw-classical-radio-stage"
+   ]
+  },
+  {
+   "name": "Bombay Jayashri",
+   "wikidata": "Q3519929",
+   "born": 1964,
+   "country": "India",
+   "city": "madras",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Carnatic",
+   "atlas_genre": "carnatic",
+   "collection": "Indian classical",
+   "note": "Pupil of Lalgudi Jayaraman and T. R. Balamani; Sangeetha Kalanidhi 2023",
+   "waves": [
+    "mw-classical-radio-stage"
+   ]
+  },
+  {
+   "name": "Aruna Sairam",
+   "wikidata": "Q2866036",
+   "born": 1960,
+   "country": "India",
+   "city": "madras",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Carnatic",
+   "atlas_genre": "carnatic",
+   "collection": "Indian classical",
+   "note": "Pupil of T. Brinda",
+   "waves": [
+    "mw-classical-radio-stage"
+   ]
+  },
+  {
+   "name": "Nithyasree Mahadevan",
+   "wikidata": "Q4526771",
+   "born": 1973,
+   "country": "India",
+   "city": "madras",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Carnatic",
+   "atlas_genre": "carnatic",
+   "collection": "Indian classical",
+   "note": "Granddaughter and pupil of D. K. Pattammal"
+  },
+  {
+   "name": "T. M. Krishna",
+   "wikidata": "Q7668495",
+   "born": 1976,
+   "country": "India",
+   "city": "madras",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Carnatic",
+   "atlas_genre": "carnatic",
+   "collection": "Indian classical",
+   "note": "Vocalist and writer"
+  },
+  {
+   "name": "Sanjay Subrahmanyan",
+   "wikidata": "Q7418484",
+   "born": 1968,
+   "country": "India",
+   "city": "madras",
+   "region": "South Asia",
+   "roles": [
+    "singer"
+   ],
+   "genre": "Carnatic",
+   "atlas_genre": "carnatic",
+   "collection": "Indian classical",
+   "note": "Vocalist",
+   "waves": [
+    "mw-classical-radio-stage"
+   ]
+  },
+  {
+   "name": "Veena Dhanammal",
+   "wikidata": "Q7918085",
+   "born": 1867,
+   "died": 1938,
+   "country": "India",
+   "city": "madras",
+   "region": "South Asia",
+   "roles": [
+    "instrumentalist"
+   ],
+   "genre": "Carnatic",
+   "atlas_genre": "carnatic",
+   "collection": "Indian classical",
+   "note": "Veena player whose family kept the padam and javali",
+   "waves": [
+    "mw-classical-gramophone",
+    "mw-classical-radio-stage"
+   ]
+  },
+  {
+   "name": "Dwaram Venkataswamy Naidu",
+   "wikidata": "Q5317881",
+   "born": 1893,
+   "died": 1964,
+   "country": "India",
+   "city": "madras",
+   "region": "South Asia",
+   "roles": [
+    "instrumentalist"
+   ],
+   "genre": "Carnatic",
+   "atlas_genre": "carnatic",
+   "collection": "Indian classical",
+   "note": "Violinist",
+   "waves": [
+    "mw-classical-gramophone",
+    "mw-classical-radio-stage"
+   ]
+  },
+  {
+   "name": "Palghat Mani Iyer",
+   "wikidata": "Q3361411",
+   "born": 1912,
+   "died": 1981,
+   "country": "India",
+   "city": "madras",
+   "region": "South Asia",
+   "roles": [
+    "instrumentalist"
+   ],
+   "genre": "Carnatic",
+   "atlas_genre": "carnatic",
+   "collection": "Indian classical",
+   "note": "Mridangam player",
+   "waves": [
+    "mw-classical-gramophone",
+    "mw-classical-radio-stage"
+   ]
+  },
+  {
+   "name": "T. R. Mahalingam",
+   "wikidata": "Q1260530",
+   "born": 1926,
+   "died": 1986,
+   "country": "India",
+   "city": "madras",
+   "region": "South Asia",
+   "roles": [
+    "instrumentalist"
+   ],
+   "genre": "Carnatic",
+   "atlas_genre": "carnatic",
+   "collection": "Indian classical",
+   "note": "Mali, who remade Carnatic flute playing",
+   "waves": [
+    "mw-classical-radio-stage"
+   ]
+  },
+  {
+   "name": "S. Balachander",
+   "wikidata": "Q617926",
+   "born": 1927,
+   "died": 1990,
+   "country": "India",
+   "city": "madras",
+   "region": "South Asia",
+   "roles": [
+    "instrumentalist"
+   ],
+   "genre": "Carnatic",
+   "atlas_genre": "carnatic",
+   "collection": "Indian classical",
+   "note": "Veena player",
+   "waves": [
+    "mw-classical-radio-stage"
+   ]
+  },
+  {
+   "name": "T. N. Krishnan",
+   "wikidata": "Q2116984",
+   "born": 1928,
+   "died": 2020,
+   "country": "India",
+   "city": "madras",
+   "region": "South Asia",
+   "roles": [
+    "instrumentalist"
+   ],
+   "genre": "Carnatic",
+   "atlas_genre": "carnatic",
+   "collection": "Indian classical",
+   "note": "Violinist",
+   "waves": [
+    "mw-classical-radio-stage"
+   ]
+  },
+  {
+   "name": "T. H. Vinayakram",
+   "wikidata": "Q279759",
+   "born": 1944,
+   "country": "India",
+   "city": "madras",
+   "region": "South Asia",
+   "roles": [
+    "instrumentalist"
+   ],
+   "genre": "Carnatic",
+   "atlas_genre": "carnatic",
+   "collection": "Indian classical",
+   "note": "Ghatam player, member of Shakti",
+   "waves": [
+    "mw-classical-radio-stage"
+   ]
+  },
+  {
+   "name": "L. Shankar",
+   "wikidata": "Q1396801",
+   "born": 1950,
+   "country": "India",
+   "region": "South Asia",
+   "roles": [
+    "instrumentalist"
+   ],
+   "genre": "Carnatic",
+   "atlas_genre": "carnatic",
+   "collection": "Indian classical",
+   "note": "Violinist, member of Shakti; brother of L. Subramaniam",
+   "waves": [
+    "mw-classical-radio-stage"
+   ]
+  },
+  {
+   "name": "Umayalpuram K. Sivaraman",
+   "wikidata": "Q3108773",
+   "born": 1935,
+   "country": "India",
+   "city": "madras",
+   "region": "South Asia",
+   "roles": [
+    "instrumentalist"
+   ],
+   "genre": "Carnatic",
+   "atlas_genre": "carnatic",
+   "collection": "Indian classical",
+   "note": "Mridangam player",
+   "waves": [
+    "mw-classical-radio-stage"
+   ]
   }
  ]
 }

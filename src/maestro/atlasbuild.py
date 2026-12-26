@@ -423,6 +423,8 @@ def build_canon(at: A.Atlas, snap: dict[str, Any], regs: dict[str, A.RegisterInd
         for s in u.get("styles") or []:
             if s.get("st") in ("confirmed", "sourced") and s.get("n"):
                 _bump(agg["ragas"], s["n"], d)
+    if not agg["film"]:  # a canon with no film song belongs to no film industry (Ravi Shankar is not Hindi cinema)
+        ind = agg["industry"] = None
     containers = {cid: {"film": c["atlas"]["film"], "industry": c["atlas"].get("industry"),
                         "p": _ids(c["atlas"]["place"]), "g": _ids(c["atlas"]["genre"]), "w": _ids(c["atlas"]["wave"])}
                   for cid, c in conts.items() if c.get("atlas")}
@@ -942,6 +944,7 @@ def build_lineages(path: Path) -> list[dict[str, Any]]:
 def build(web: Path, atlas_dir: Path = A.DEFAULT_DIR, catalogue: Path | None = None,
           images: Path | None = None, media: Path | None = None, recordings: Path | None = None,
           log=print) -> dict[str, Any]:
+    from maestro import halls as H
     from maestro import media as M
 
     at = A.load(atlas_dir)
@@ -1093,6 +1096,13 @@ def build(web: Path, atlas_dir: Path = A.DEFAULT_DIR, catalogue: Path | None = N
     pj = web / "canon" / "images.json"
     if pj.exists():
         portraits = json.loads(pj.read_text(encoding="utf-8")).get("maestros", {})
+    hall_rows = H.load(atlas_dir / H.FILE)
+    halls = H.build(at, hall_rows, cat, {s: {"name": names[s], "qid": c["home"].get("qid") or A._qid_of(snaps[s]),
+                                             "n": sum(c["songs"].values())} for s, c in canon_aggs.items()}, portraits)
+    p = out / "lenses" / "maestros.json"
+    wrote(p, "lens", _dump(p, halls))
+    hall_of = {g["id"]: {"id": h["id"], "name": h["name"]} for h in halls["halls"] for g in h["groups"]}
+    canon_hall = {m["slug"]: hall_of.get(m["group"]) for m in halls["maestros"] if m.get("slug")}
     atlas_file = {
         "format": "maestro-atlas/1",
         "lexicon": {
@@ -1112,6 +1122,7 @@ def build(web: Path, atlas_dir: Path = A.DEFAULT_DIR, catalogue: Path | None = N
         "canons": {slug: {"name": names[slug], "industry": c["industry"], "home": c["home"], "songs": c["songs"],
                           "film": c["film"], "portrait": portraits.get((snaps[slug].get("maestro") or {}).get("ids", {})
                                                                      .get("wikidata") or "", {}).get("thumb"),
+                          "hall": canon_hall.get(slug),
                           "role": (((snaps[slug].get("maestro") or {}).get("roles") or {}).get("primary")),
                           "coverage": lenses["coverage"]["canons"].get(slug)}
                    for slug, c in canon_aggs.items()},

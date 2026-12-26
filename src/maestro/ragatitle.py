@@ -77,7 +77,7 @@ def _strip_extras(part: str) -> str:
         lw = re.sub(r"[^a-z]", "", w.lower())
         if lw in FORMS or lw in TALAS or lw in {"in", "and", "tal", "taal", "tala", "&", "with", "on", "of", "the",
                                                  "fast", "slow", "medium", "composition", "comosition", "part",
-                                                 "theme", "based", "a", "morning", "evening", "night"}:
+                                                 "theme", "based", "vocal", "thanam", "tanam", "thilana", "tisra", "swaram", "a", "morning", "evening", "night"}:
             break
         keep.append(w)
     return " ".join(keep).strip(" .'\"")
@@ -100,9 +100,9 @@ def read(title: str, names: Any) -> dict[str, Any]:
             m = MARK.search(plain)
             if m:
                 cand = _strip_extras(re.sub(r"(?i)^in\s+", "", SPLIT.split(plain[m.end():])[0]))
-                if cand and not re.fullmatch(r"(?i)mala|malika|s|m", cand):
+                if cand and not re.fullmatch(r"(?i)mala|malika|s|m|ragam|raga", cand):
                     known = names.names(cand)
-                    raga, raga_as = (known[0] if known else cand), plain[m.start():m.end()].strip(" :-–") + " " + cand
+                    raga, raga_as = (known[0] if known else cand), cand
         if raga is None:
             for part in SPLIT.split(plain):
                 cand = part.strip()

@@ -3579,6 +3579,176 @@
     "instrumentalist"
    ],
    "draft": true
+  },
+  {
+   "slug": "dk-pattammal",
+   "name": "D. K. Pattammal",
+   "unit": "recording",
+   "units": 29,
+   "file": "canon/dk-pattammal.json",
+   "generated_at": "2026-12-26T07:36:50+00:00",
+   "wikidata": "Q464887",
+   "active": [
+    1929,
+    2009
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "kv-narayanaswamy",
+   "name": "K. V. Narayanaswamy",
+   "unit": "recording",
+   "units": 710,
+   "file": "canon/kv-narayanaswamy.json",
+   "generated_at": "2026-12-26T07:36:50+00:00",
+   "wikidata": "Q15493252",
+   "active": [
+    1940,
+    2002
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "lalgudi-jayaraman",
+   "name": "Lalgudi Jayaraman",
+   "unit": "recording",
+   "units": 115,
+   "file": "canon/lalgudi-jayaraman.json",
+   "generated_at": "2026-12-26T07:36:50+00:00",
+   "wikidata": "Q3519943",
+   "active": [
+    1942,
+    2013
+   ],
+   "roles": [
+    "instrumentalist"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "balamuralikrishna",
+   "name": "M. Balamuralikrishna",
+   "unit": "recording",
+   "units": 214,
+   "file": "canon/balamuralikrishna.json",
+   "generated_at": "2026-12-26T07:36:50+00:00",
+   "wikidata": "Q2880506",
+   "active": [
+    1938,
+    2016
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "muthuswami-dikshitar",
+   "name": "Muthuswami Dikshitar",
+   "unit": "work",
+   "units": 392,
+   "file": "canon/muthuswami-dikshitar.json",
+   "generated_at": "2026-12-26T07:36:50+00:00",
+   "wikidata": "Q1771067",
+   "active": [
+    1800,
+    1835
+   ],
+   "roles": [
+    "composer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "n-ramani",
+   "name": "N. Ramani",
+   "unit": "recording",
+   "units": 121,
+   "file": "canon/n-ramani.json",
+   "generated_at": "2026-12-26T07:36:50+00:00",
+   "wikidata": "Q2117026",
+   "active": [
+    1942,
+    2015
+   ],
+   "roles": [
+    "instrumentalist"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "purandara-dasa",
+   "name": "Purandara Dasa",
+   "unit": "work",
+   "units": 17,
+   "file": "canon/purandara-dasa.json",
+   "generated_at": "2026-12-26T07:36:50+00:00",
+   "wikidata": "Q2350157",
+   "active": [
+    1500,
+    1564
+   ],
+   "roles": [
+    "composer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "semmangudi",
+   "name": "Semmangudi Srinivasa Iyer",
+   "unit": "recording",
+   "units": 75,
+   "file": "canon/semmangudi.json",
+   "generated_at": "2026-12-26T07:36:50+00:00",
+   "wikidata": "Q3525273",
+   "active": [
+    1926,
+    2003
+   ],
+   "roles": [
+    "singer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "syama-sastri",
+   "name": "Syama Sastri",
+   "unit": "work",
+   "units": 35,
+   "file": "canon/syama-sastri.json",
+   "generated_at": "2026-12-26T07:36:50+00:00",
+   "wikidata": "Q3519351",
+   "active": [
+    1780,
+    1827
+   ],
+   "roles": [
+    "composer"
+   ],
+   "draft": true
+  },
+  {
+   "slug": "u-srinivas",
+   "name": "U. Srinivas",
+   "unit": "recording",
+   "units": 224,
+   "file": "canon/u-srinivas.json",
+   "generated_at": "2026-12-26T07:36:50+00:00",
+   "wikidata": "Q2038634",
+   "active": [
+    1978,
+    2014
+   ],
+   "roles": [
+    "instrumentalist"
+   ],
+   "draft": true
   }
  ],
  "registers": [
