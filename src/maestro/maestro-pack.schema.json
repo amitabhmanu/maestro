@@ -65,7 +65,7 @@
           "maxItems": 2
         },
         "died": {
-          "type": "integer", "minimum": 1800, "maximum": 2100,
+          "type": "integer", "minimum": 1400, "maximum": 2100,
           "description": "Year of death, if the maestro has died. The explorer marks units dated later as released after the maestro's death."
         },
         "reissues_after": {

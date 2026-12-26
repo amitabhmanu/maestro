@@ -1,0 +1,71 @@
+# Drafted 26 Dec 2026 for the Carnatic batch (Amitabh: "we should have carnatic classical maestros", 26 Dec 2026). Status draft until Amitabh approves.
+# Dossier: maestros/kv-narayanaswamy/dossier.md. Home city for the atlas: places.tsv `madras`.
+version: 1
+status: draft
+identity:
+  name: "K. V. Narayanaswamy"
+  slug: kv-narayanaswamy
+  ids: {wikidata: "Q15493252", musicbrainz: "50b4f46a-77f8-4392-afff-6ef67c93b907", discogs: "1873926", viaf: "24145346"}
+  variants: ["K. V. Narayanaswamy", "K.V. Narayanaswamy", "Palghat K. V. Narayanaswamy", "Palghat K.V. Narayanaswamy", "KVN", "K. V. Narayanaswami"]
+  namesakes: ["none found on Wikidata or MusicBrainz"]
+  active: [1940, 2002]
+  died: 2002
+  _why:
+    reason: "Ids read from Wikidata Q15493252 on 26 Dec 2026 (MusicBrainz, Discogs, VIAF, ISNI, BnF where it holds them). The start year is the first public performance or recording as Wikipedia gives it, approximate."
+    confidence: 0.8
+    evidence: ["https://www.wikidata.org/wiki/Q15493252", "https://musicbrainz.org/artist/50b4f46a-77f8-4392-afff-6ef67c93b907"]
+roles:
+  primary: singer
+  in_scope: ["singer"]
+  out_of_scope: [actor]
+  _why: {reason: "Carnatic vocalist from Palghat, pupil of Ariyakudi Ramanuja Iyengar from 1942; Sangeetha Kalanidhi 1986. He taught and performed in North America.", confidence: 0.75}
+canon_model:
+  unit: recording
+  version_levels: [recording, release]
+  container: album
+  container_has_full_listing: false
+  match_titles_across_containers: false
+  year_from_releases: true
+  style_from_titles: true
+  kind_tiers: {own_release: A, guest_track: B, band_release: B}
+  _why: {reason: "A classical performer's canon is a list of performances, not songs: each recording of a raga is a new improvisation, so the unit is the recording (a MusicBrainz recording id) and its reissues are releases of it. Raga, tala and form are read from the title (the shape Amitabh chose for the Indian classical batch, 26 Dec 2026).", confidence: 0.7}
+tiers:
+  A: {label: "Concert and studio recordings: kritis, varnams and ragam tanam pallavi (on their own releases, alone or shared)", target_missing: 0.1}
+  B: {label: "On other artists' releases and groups' records: recordings with others", target_missing: 0.2}
+  C: {label: "Broadcasts and concert tapes known only from lists", target_missing: report_only}
+sources:
+  - {id: musicbrainz, kind: structured, lineage: musicbrainz, reliability: 0.8, access: api, api_rps: 1, distinct_ids: false, default_tier: A, live_tier: A, url: "https://musicbrainz.org/ws/2/", sweep: {url: "https://musicbrainz.org/ws/2/release?artist=50b4f46a-77f8-4392-afff-6ef67c93b907&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", purpose: spine}, _why: {reason: "Their own releases (release artist). A live recital is the canon's main form, so live recordings stay Tier A."}}
+  - {id: musicbrainz_tracks, kind: structured, lineage: musicbrainz, reliability: 0.75, access: api, api_rps: 1, distinct_ids: false, default_tier: B, live_tier: B, url: "https://musicbrainz.org/ws/2/", extractor: musicbrainz, sweep: {url: "https://musicbrainz.org/ws/2/release?track_artist=50b4f46a-77f8-4392-afff-6ef67c93b907&limit=100&offset=0&fmt=json&inc=recordings+release-groups+artist-credits+labels", extractor: musicbrainz, purpose: spine}, _why: {reason: "Tracks credited to them on others' releases (jugalbandis, compilations, partnerships): Tier B unless their own release also holds the recording."}}
+  - {id: discogs, kind: structured, lineage: discogs, reliability: 0.75, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, sweep: {url: "https://api.discogs.com/artists/1873926/releases?sort=year&per_page=100&page=1", extractor: discogs, purpose: spine}, _why: {reason: "Details only (catalogue numbers, first-issue years); needs DISCOGS_TOKEN (401 without one since Dec 2026)."}}
+  - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+lexicon:
+  styles: ["../indian-classical/lexicon/carnatic-ragas.tsv", "../hindi-films/lexicon/ragas.tsv", "../indian-classical/lexicon/hindustani-ragas.tsv"]  # raga names, thaat or melakarta, time of day, for the explorer's Ragas view
+verification:
+  method: credit
+taxonomies:
+  style: raga
+media_links:
+  lyrics_sites: []
+  sources: {}
+popularity_signals:
+  contemporary: []
+  enduring: [reissues, wikipedia_articles, lastfm, youtube]
+  penetration: [covers, samples, film_tv_use]
+  esteem: [critics_lists, hall_of_fame]
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  lyric_fields: []
+  audio: derived_features_only
+budget:
+  crawl_requests_per_round: 2000
+  per_domain_rps: 0.5
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "Unit = each recorded performance, grouped by raga (Amitabh, 26 Dec 2026). A recital issued as several tracks (alap, jor, gat) stays several units until a person joins them; MusicBrainz sometimes holds one performance twice under two recording ids."
+  - "Home city for the atlas: `madras` (recommended); a record's session place wins where a source gives one."
+  - "Discogs needs DISCOGS_TOKEN (PC only); until then MusicBrainz alone, and the canon stays a draft."
+  - "Expert gem lists: none found in this pass; name trusted critics or give 10-15 calibration picks later."
