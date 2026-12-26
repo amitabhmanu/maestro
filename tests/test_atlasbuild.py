@@ -203,7 +203,10 @@ def test_build_years_counts_films_and_waves_per_year():
 
 def test_gem_lens_media_and_register_songs():
     from maestro.atlasbuild import gem_lens
-    snaps = {"rafi": {"units": [{"id": 7, "title": "Song", "year": 1955, "container": 3, "pop": {"low": True, "reach": 12},
+    snaps = {"rafi": {"style": {"taxonomy": "raga", "table": {"Yaman": {"thaat": "Kalyan", "time": "n1", "mood": "romantic"}}},
+                      "units": [{"id": 7, "title": "Song", "year": 1955, "container": 3, "pop": {"low": True, "reach": 12},
+                                 "styles": [{"n": "Desh", "src": ["audio"], "st": "inferred"},
+                                            {"n": "Yaman", "src": ["hindigeetmala"], "st": "sourced"}],
                                  "media": [{"kind": "listen", "site": "Internet Archive", "url": "https://archive.org/details/x",
                                             "embed": "https://archive.org/embed/x/a%20b.mp3"},
                                            {"kind": "watch", "site": "YouTube", "url": "https://www.youtube.com/watch?v=abcdefghijk",
@@ -213,7 +216,9 @@ def test_gem_lens_media_and_register_songs():
     reg = {"hindi-films": {920: {"id": 920, "t": "Shahjehan", "y": 1946, "p": ["bombay"], "g": [], "w": ["bw-early-sound"]}}}
     tags = [{"maestro": "rafi", "unit": 7}, {"maestro": "hindi-films", "unit": 5, "title": "Gham Diye", "year": 1946,
                                            "container": "Shahjehan", "film": 920, "singers": ["K L Saigal"]}]
-    out = gem_lens(tags, snaps, shards, reg)["gems"]
+    lens = gem_lens(tags, snaps, shards, reg)
+    out = lens["gems"]
+    assert out[0]["r"] == ["Yaman"] and lens["ragas"] == {"Yaman": {"time": "n1", "mood": "romantic"}}
     assert out[0]["a"] == "https://archive.org/download/x/a%20b.mp3" and out[0]["e"].startswith("https://archive.org/embed/")
     assert out[0]["v"].endswith("abcdefghijk") and out[0]["c"] == "Film" and out[0]["rare"] and out[0]["reach"] == 12
     assert out[1]["w"] == ["bw-early-sound"] and out[1]["film"] == 920 and out[1]["decade"] == "1940s" and out[1]["by"] == ["K L Saigal"]

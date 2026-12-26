@@ -449,12 +449,23 @@ def _gem_media(u: dict[str, Any]) -> dict[str, str]:
     return {k: v for k, v in out.items() if v}
 
 
+def _gem_ragas(u: dict[str, Any]) -> list[str]:
+    """The ragas a source or the user names for a song, the surest first (confirmed, then by how many sources
+    agree); a raga only inferred, or one whose sources share nothing, is left out."""
+    if u.get("style_disputed"):
+        return []
+    rows = [s for s in u.get("styles") or [] if s.get("st") in ("confirmed", "sourced")]
+    return [s["n"] for s in sorted(rows, key=lambda s: (s["st"] != "confirmed", -len(s.get("src") or [])))]
+
+
 def gem_lens(tags: list[dict[str, Any]], snaps: dict[str, dict[str, Any]], shards: dict[str, dict[str, Any]],
              reg_films: dict[str, dict[int, dict[str, Any]]] | None = None) -> dict[str, Any]:
     """The gem tags visitors see, each with its song's tags, whether it is a rare gem (low popularity), its
     container and how to hear it. A register song's tag (`maestro` = the register slug) takes its film's tags
-    from `reg_films` ({register: {film id: film shard row}}) and carries `reg`, `film` and `decade` for its film page."""
+    from `reg_films` ({register: {film id: film shard row}}) and carries `reg`, `film` and `decade` for its film page.
+    A raga-based song names its ragas (`r`); `ragas` gives each one's traditional time, season and mood."""
     out = []
+    ragas: dict[str, Any] = {}
     for t in tags:
         slug, uid = t.get("maestro"), str(t.get("unit"))
         if reg_films and slug in reg_films:
@@ -483,8 +494,14 @@ def gem_lens(tags: list[dict[str, Any]], snaps: dict[str, dict[str, Any]], shard
         if isinstance(pop.get("reach"), (int, float)):
             row["reach"] = round(pop["reach"])
         row.update(_gem_media(u))
+        style = snap.get("style") or {}
+        if style.get("taxonomy") == "raga" and (names := _gem_ragas(u)):
+            row["r"] = names
+            for n in names:
+                info = (style.get("table") or {}).get(n) or {}
+                ragas.setdefault(n, {k: info[k] for k in ("time", "season", "mood") if info.get(k)})
         out.append(row)
-    return {"format": "maestro-atlas-gems/2", "gems": out}
+    return {"format": "maestro-atlas-gems/2", "gems": out, "ragas": ragas}
 
 
 def _song_key(title: str) -> str:

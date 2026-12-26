@@ -222,17 +222,22 @@ const RIDE = (() => {
 
   // ---- light: each time of day gives the sky, the haze, the light on the land and how far the night has come
   const TOD = {
+    sunrise: { top: "#5f9ac8", mid: "#c9d3c4", hor: "#ffe6a8", sun: "#fff6d0", sy: .2, haze: "#f3ddb0", land: [1.02, .96, .84], night: 0, glow: 1, cloud: "#fff0d4" },
     dawn: { top: "#5d7fae", mid: "#e9b7a0", hor: "#ffdcae", sun: "#fff0c8", sy: .07, haze: "#f2c9ab", land: [1, .86, .78], night: .12, glow: .9, cloud: "#ffd9c4" },
     morning: { top: "#3f86c4", mid: "#93c3dd", hor: "#e6eedd", sun: "#fffbe6", sy: .34, haze: "#cfe0dc", land: [1, 1, .97], night: 0, glow: .5, cloud: "#ffffff" },
     noon: { top: "#2f78bd", mid: "#7fb6da", hor: "#d5e6e6", sun: "#ffffff", sy: .62, haze: "#c9dbe0", land: [1.02, 1.01, .98], night: 0, glow: .35, cloud: "#ffffff" },
     gold: { top: "#4a7fb0", mid: "#c9c0a4", hor: "#ffd296", sun: "#fff1c0", sy: .13, haze: "#f0c889", land: [1.04, .9, .7], night: .06, glow: 1.15, cloud: "#ffdfae" },
     dusk: { top: "#26305f", mid: "#a85a7e", hor: "#ff9d62", sun: "#ffcb8a", sy: .02, haze: "#b9728a", land: [.8, .6, .66], night: .5, glow: 1.2, cloud: "#e58a86" },
-    night: { top: "#070b1e", mid: "#1b2650", hor: "#4a5688", sun: null, sy: 0, haze: "#1d2547", land: [.44, .5, .74], night: 1, glow: 0, cloud: "#2b3358" },
+    night: { top: "#0b1230", mid: "#24346a", hor: "#6272a8", sun: null, sy: 0, haze: "#2f3d6e", land: [.6, .67, .95], night: 1, glow: 0, cloud: "#2b3358" },
     moon: { top: "#0b1430", mid: "#22386a", hor: "#6f88b0", sun: "#f3f0dc", sy: .5, moon: 1, haze: "#425a8a", land: [.46, .55, .78], night: .88, glow: .7, cloud: "#6f83ae" },
     rain: { top: "#4f5d6c", mid: "#7f8d97", hor: "#b4bdb9", sun: null, sy: 0, haze: "#98a5a6", land: [.7, .78, .78], night: .3, glow: 0, cloud: "#5a6671", rain: 1 },
     cloudy: { top: "#8296a6", mid: "#b3c0c6", hor: "#dfe2da", sun: null, sy: 0, haze: "#c3cdcb", land: [.88, .91, .92], night: .04, glow: 0, cloud: "#eef1f0", over: 1 },
     rainNight: { top: "#0a0d18", mid: "#1b2030", hor: "#4a3a3c", sun: null, sy: 0, haze: "#2b2a38", land: [.34, .35, .46], night: 1, glow: 0, cloud: "#22283a", rain: 1 } };
-  const TOD_NAME = { dawn: "first light", morning: "morning", noon: "midday", gold: "golden hour", dusk: "dusk", night: "night", moon: "moonlight", rain: "rain", cloudy: "grey skies", rainNight: "a wet night" };
+  const TOD_NAME = { sunrise: "early morning", dawn: "first light", morning: "morning", noon: "midday", gold: "golden hour", dusk: "dusk", night: "night", moon: "moonlight", rain: "rain", cloudy: "grey skies", rainNight: "a wet night" };
+
+  // weather laid over any time of day: how much rain, cloud, mist, blossom and blown leaf is in the air
+  const WX = { clear: {}, rain: { rain: 1, over: .6 }, overcast: { over: .8 }, mist: { mist: 1 }, breeze: { leaf: 1 }, spring: { petal: 1 } };
+  const WX_NAME = { clear: "clear air", rain: "monsoon rain", overcast: "low cloud", mist: "mist", breeze: "a breeze", spring: "spring blossom" };
 
   // ---- the country: each stretch says what the land is and what stands near, further off and far away.
   // crops: [colour, furrow spacing in metres]; near/mid/far: [sprite, how often]; rate: things per 100 metres
@@ -313,7 +318,7 @@ const RIDE = (() => {
 
   function create(cv, fv) {
     const ctx = cv.getContext("2d"), fx = fv && fv.getContext("2d");
-    const S = { W: 0, H: 0, sill: 0, q: 1, cam: 0, speed: 0, want: 1, warp: 1, year: 1955, ride: "golden", place: "bombay", tod: "gold", t: 0, seed: 1, light: null, from: null, mixT: 1, still: false, wipe: 0, cost: 0, n: 0 };
+    const S = { W: 0, H: 0, sill: 0, q: 1, cam: 0, speed: 0, want: 1, warp: 1, year: 1955, ride: "golden", place: "bombay", tod: "gold", t: 0, seed: 1, light: null, from: null, mixT: 1, still: false, wipe: 0, cost: 0, n: 0, pace: 1, wantPace: 1, bpm: 0, beat: 0, weather: "", wx: { rain: 0, over: 0, mist: 0, leaf: 0, petal: 0 } };
     let sprites = new Map(), chunks = new Map(), movers = [], hills = null, sky = [], drops = [], noise = null, verge = null, routeLen = 1, foc = 1, hy = 0, hc = 2.5, top = 0;
     const rd = () => RIDES[S.ride];
 
@@ -383,6 +388,7 @@ const RIDE = (() => {
         if (b === 0 && K.row && !(wet && wet[0] < 8)) { const nm = pick(r, K.row), deep = hash(`${k}|${Math.floor(i / 3)}`) % 5; if (deep < 3) for (const z of (wet ? [Math.min(8.6, wet[0] - .4)] : [[10.5, 13, 16], [14, 17.5], [19, 21]][deep])) for (let x = X0; x < X0 + len; x += SPR[nm][0] * .92) put(nm, x, z + r() * .5); }
         if (b === 0 && K.wall) for (let x = X0; x < X0 + len; x += 6) out.push({ n: "parapet", X: x + 3, z: 7.4, v: 0, up: 0 });
         if (b === 0 && r() < .3) put(rd().window === "taxi" || rd().sway === "road" ? "kmstone" : "scrub", X0 + r() * len, 7);
+        if (S.weather === "spring" && b === 1 && !wet) for (let q = 0; q < 3; q++) put("blossom", X0 + r() * len, 24 + r() * 30);
         if (b === 3 && wet && wet[1] > 400) out.length = 0;
         if (b === 3 && wet && wet[1] <= 400) for (let q = 0; q < 26; q++) put(pick(r, k === "lake" ? ["deodar", "pine", "poplar", "hillHouse"] : ["mango", "palm", "neem"]), X0 + r() * len, 270 + r() * 90);
       }
@@ -393,7 +399,13 @@ const RIDE = (() => {
     function lightNow(dt) {
       const to = TOD[S.tod], a = S.light || (S.light = blend(to, to, 1));
       if (S.mixT < 1) { S.mixT = Math.min(1, S.mixT + dt / 5); S.light = blend(S.from, to, S.mixT); } else if (S.lightTod !== S.tod) { S.light = blend(to, to, 1); S.lightTod = S.tod; }
-      return S.light || a;
+      return weather(S.light || a, dt);
+    }
+    // the weather comes and goes over a few seconds; rain and cloud take the colour out of the sky
+    function weather(L, dt) {
+      const to = WX[S.weather] || {}, w = S.wx; let any = 0; for (const k in w) { const d = (to[k] || 0) - w[k]; w[k] += S.still || S.wipe > .9 ? d : d * Math.min(1, dt * .7); any += w[k]; } if (any < .01) return L;
+      const k = Math.min(.8, Math.max(w.rain * .75, w.over * .7 * (1 - L.night * .6))), g = { ...L }, d = TOD[S.tod].night > .6 ? TOD.rainNight : TOD.rain;
+      for (const c of ["top", "mid", "hor", "haze", "cloud"]) g[c] = mix(L[c], mix(d[c], L[c], .25), k); g.haze = mix(g.haze, "#e6e4dc", w.mist * .3 * (1 - L.night)); g.sunA = L.sunA * (1 - k); g.glow = L.glow * (1 - k); g.rain = Math.max(L.rain, w.rain); g.over = Math.max(L.over, w.over); g.land = L.land.map(v => v * (1 - .16 * k)); return g;
     }
     function blend(a, b, t) { const o = {}; for (const k of ["top", "mid", "hor", "haze", "cloud"]) o[k] = mix(a[k], b[k], t); o.sun = b.sun && a.sun ? mix(a.sun, b.sun, t) : b.sun ? col(b.sun) : a.sun ? col(a.sun) : null; o.sunA = b.sun && a.sun ? 1 : b.sun ? t : a.sun ? 1 - t : 0; o.moon = t < .5 ? a.moon : b.moon; for (const k of ["sy", "night", "glow", "rain", "over"]) o[k] = lerp(a[k] || 0, b[k] || 0, t); o.land = a.land.map((v, i) => lerp(v, b.land[i], t)); return o; }
 
@@ -401,10 +413,11 @@ const RIDE = (() => {
       const R = rd(), W = S.W, H = S.H; if (!W || !H) return;
       const real = dt; dt = Math.min(dt, .1); S.t += dt; S.built = performance.now(); S.short = false;
       S.speed += ((S.still ? 0 : S.want * S.warp) - S.speed) * Math.min(1, dt * (S.warp > 1 ? 4 : 1.3)); if (Math.abs(S.speed) < .002) S.speed = 0;
-      const v = R.kmh / 3.6 * S.speed; S.cam += v * dt; const L = lightNow(dt), t = S.t;
+      S.pace += (S.wantPace - S.pace) * Math.min(1, dt * .8); const v = R.kmh / 3.6 * S.speed * (S.warp === 1 ? S.pace : 1); S.cam += v * dt; const L = lightNow(dt), t = S.t;
       hc = R.high || (R.sway === "road" ? 1.75 : 2.5);
       // the vehicle's own motion
-      const k = Math.min(1, Math.abs(S.speed)), joint = (S.cam % 13) / 13; let bx = 0, by = 0, rot = 0;
+      // where the beat is known, the wheels click in its time, one click to two beats
+      S.beat = (S.beat + dt * S.bpm / 120) % 1; const k = Math.min(1, Math.abs(S.speed)), joint = S.bpm && S.warp === 1 ? S.beat : (S.cam % 13) / 13; let bx = 0, by = 0, rot = 0;
       if (R.sway === "rail") { by = (Math.exp(-joint * 26) + Math.exp(-Math.abs(joint - .16) * 34)) * 1.6 + Math.sin(t * 2.1) * 1.3; bx = Math.sin(t * 1.3) * 1.6; rot = Math.sin(t * 1.05) * .0016; }
       else if (R.sway === "road") { by = Math.sin(t * 1.7) * 2.4 + Math.sin(t * 5.3 + 1) * .8; bx = Math.sin(t * .9) * 2; rot = Math.sin(t * .7) * .003; }
       else if (R.sway === "rough") { by = Math.sin(t * 2.3) * 2.6 + Math.sin(t * 11) * .9 + Math.exp(-joint * 20) * 2.5; bx = Math.sin(t * 1.9) * 2; rot = Math.sin(t * 1.4) * .0036; } else by = Math.sin(t * 1.1) * .6;
@@ -481,7 +494,7 @@ const RIDE = (() => {
       movers = movers.filter(m => { m.X += m.s * dt * Math.min(1.4, .4 + Math.abs(S.speed)); return Math.abs(m.X - S.cam) < W * .62 * m.z / foc + 26; }); for (const m of movers) list.push(m);
       list.sort((a, b) => b.z - a.z);
       const cuts = [205, 64, 24]; let c = 0;
-      const haze = z => { const y = PY(z), h = hy - top, a = (z > 150 ? .5 : z > 50 ? .3 : .12) + (L.rain || 0) * .14, g = ctx.createLinearGradient(0, hy - h * .5, 0, y); g.addColorStop(0, css(L.haze, 0)); g.addColorStop(.62, css(L.haze, a)); g.addColorStop(1, css(L.haze, a * .5)); ctx.fillStyle = g; ctx.fillRect(-40, hy - h * .5, W + 80, y - hy + h * .5); };
+      const haze = z => { const y = PY(z), h = hy - top, a = (z > 150 ? .5 : z > 50 ? .3 : .12) + (L.rain || 0) * .14 + S.wx.mist * .3, g = ctx.createLinearGradient(0, hy - h * .5, 0, y); g.addColorStop(0, css(L.haze, 0)); g.addColorStop(.62, css(L.haze, a)); g.addColorStop(1, css(L.haze, a * .5)); ctx.fillStyle = g; ctx.fillRect(-40, hy - h * .5, W + 80, y - hy + h * .5); };
       for (const o of list) { if (S.wipe > .7 && performance.now() - S.built > 40) { S.short = true; break; } while (c < cuts.length && o.z < cuts[c]) haze(cuts[c++]); const s = sprite(o.n, o.v); if (s) { if (o.z < 60 && L.night < .7 && !["parapet", "shikara", "houseboat", "dhow", "yacht"].includes(o.n) && s.h > 1.5) { const w = s.w * foc / o.z; ctx.fillStyle = `rgba(20,20,30,${.2 * (1 - L.night)})`; ctx.beginPath(); ctx.ellipse(PX(o.X, o.z) - w * .06, PY(o.z), w * .42, foc / o.z * .32, 0, 0, TAU); ctx.fill(); } put(s, o.X, o.z, L, o.f, o.up); } }
       while (c < cuts.length) haze(cuts[c++]);
       lines(L, W, H, K);
@@ -508,6 +521,10 @@ const RIDE = (() => {
         const slant = clamp(v * .035, -.9, .9); ctx.strokeStyle = `rgba(215,228,238,${.26 * L.rain})`; ctx.lineWidth = 1.1; ctx.beginPath(); for (let i = 0; i < 150; i++) { const s = 900 + (i % 5) * 190, l = 24 + (i % 4) * 12, y = ((i * 137.5 + S.t * s) % (H + 80)) - 40, x = (((i * 271.3 - S.t * s * slant) % (W + 160)) + W + 160) % (W + 160) - 80; ctx.moveTo(x, y); ctx.lineTo(x - l * slant, y + l); } ctx.stroke();
         // drops run back along the glass
         while (drops.length < 90) drops.push({ x: Math.random() * W, y: top + Math.random() * (H - S.sill - top), r: 1 + Math.random() * 3.2, w: Math.random() }); for (const d of drops) { if (d.r > 2.3) { d.y += dt * (18 + d.r * 16) * (.5 + .5 * Math.sin(S.t * 2 + d.w * 9)); d.x -= dt * v * d.r * 1.6; } if (d.y > H || d.x < -10) { d.x = Math.random() * W * 1.1; d.y = top + Math.random() * (H - top) * .6; } ctx.globalAlpha = L.rain; ctx.fillStyle = "rgba(230,240,248,.3)"; ctx.beginPath(); ctx.ellipse(d.x, d.y, d.r, d.r * 1.35, 0, 0, TAU); ctx.fill(); ctx.fillStyle = "rgba(255,255,255,.6)"; ctx.fillRect(d.x - d.r * .4, d.y - d.r * .7, Math.max(.8, d.r * .4), Math.max(.8, d.r * .4)); } ctx.globalAlpha = 1; }
+      // blossom or leaves on the wind, near ones larger and faster
+      for (const [k, cols] of [["petal", ["#f6c3d5", "#fff0f3", "#e88fb0", "#ffd84a"]], ["leaf", ["#a5a04a", "#c98a3a", "#7f9446", "#d9b45a"]]]) { const a = S.wx[k]; if (a < .02) continue; const n = k === "petal" ? 70 : 34; for (let i = 0; i < n; i++) { const h = hash(k + i), z = 5 + (h % 100) / 9, s = foc / z * .045, span = W + 200; S.drift ??= {}; const o = S.drift[k + i] ??= [h % 1e4 / 1e4 * span, h % 997 / 997]; o[0] -= dt * (v * foc / z * .5 + 30 + h % 50); o[1] += dt * (.03 + h % 7 / 160); o[0] = (o[0] % span + span) % span; o[1] %= 1; const x = o[0] - 100, y = top + o[1] * (H - S.sill - top) + Math.sin(S.t * 1.7 + h) * 14; ctx.save(); ctx.translate(x, y); ctx.rotate(S.t * (1 + h % 3) + h); ctx.scale(1, .45 + .4 * Math.sin(S.t * 2.6 + h)); ctx.globalAlpha = a * .9 * (1 - .4 * L.night); ctx.fillStyle = css(lit(cols[h % cols.length], L, 5)); ctx.beginPath(); ctx.ellipse(0, 0, s * 1.5, s, 0, 0, TAU); ctx.fill(); ctx.restore(); } }
+      // mist lying on the fields
+      if (S.wx.mist > .02) for (let i = 0; i < 6; i++) { const w = W * (.5 + i % 3 * .16), x = ((i * W * .37 - S.cam * (3 + i) - S.t * 6) % (W + w) + W + w) % (W + w) - w, y = hy + (H - hy - S.sill) * (.02 + i * .07), h = (hy - top) * .2, g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, css(mix(L.haze, "#ffffff", .3 * (1 - L.night)), .4 * S.wx.mist)); g.addColorStop(1, css(L.haze, 0)); ctx.save(); ctx.translate(x + w / 2, y); ctx.scale(w / 2, h); ctx.fillStyle = g; ctx.fillRect(-1, -1, 2, 2); ctx.restore(); }
       if (S.warp !== 1 && Math.abs(S.speed) > 3) { ctx.globalAlpha = clamp((Math.abs(S.speed) - 3) / 14, 0, .5); verge ??= vergeTile(); for (let i = 0; i < 3; i++) { const ox = (S.cam * (60 + i * 45)) % 1024; ctx.drawImage(verge, ((ox % 1024) + 1024) % 1024 / 2, 0, 512, 96, 0, hy - (hy - top) * .3 + i * (H - hy) * .4, W, (H - hy) * .5); } ctx.globalAlpha = 1; }
       noise ??= noiseTile(); if (R.grain || R.old || S.year < 1965) { ctx.globalAlpha = R.old ? .85 : R.grain ? .5 : .38; const o = Math.floor(S.t * 16) * 53 % 180; for (let x = -o; x < W; x += 180) for (let y = -(o * 7 % 180); y < H; y += 180) ctx.drawImage(noise, x, y); ctx.globalAlpha = 1; }
       if (R.old) { const f = Math.floor(S.t * 14), r = rng(f); ctx.fillStyle = `rgba(255,240,210,${r() * .06})`; ctx.fillRect(0, 0, W, H); for (let i = 0; i < 2; i++) if (r() < .4) { ctx.fillStyle = "rgba(255,248,225,.24)"; ctx.fillRect(r() * W, 0, 1, H); } if (r() < .25) { ctx.fillStyle = "rgba(20,10,5,.5)"; ctx.beginPath(); ctx.ellipse(r() * W, r() * H, 1 + r() * 4, 1 + r() * 3, 0, 0, TAU); ctx.fill(); } }
@@ -565,7 +582,7 @@ const RIDE = (() => {
       resize(w, h, sill) { S.W = w; S.H = h; S.sill = sill; S.qMax = Math.min(1.5, devicePixelRatio || 1) * (w > 1700 ? .8 : 1); S.auto = true; top = w < 700 ? 14 : 24; const vh = h - sill - top; hy = top + vh * .56; foc = Math.max(vh * 1.12, w * .52); setQ(Math.min(S.q || 1, S.qMax) === S.q && S.n ? S.q : S.qMax); drops = []; drawFrame(); },
       // the song's ride, place, year and light; a new ride fades in, the same ride lets its light turn slowly
       set(o) {
-        const other = o.ride && o.ride !== S.ride || !S.light, place = o.place && o.place !== S.place; if (o.year) S.year = o.year; if (o.place) S.place = o.place; if (o.seed != null) S.seed = o.seed;
+        const other = o.ride && o.ride !== S.ride || !S.light, place = o.place && o.place !== S.place || (o.weather || "") !== S.weather; S.weather = o.weather || ""; if (o.pace) S.wantPace = o.pace; S.bpm = 0; if (o.year) S.year = o.year; if (o.place) S.place = o.place; if (o.seed != null) S.seed = o.seed;
         if (o.tod && o.tod !== S.tod) { S.from = S.light || TOD[S.tod]; if (S.from === S.light) S.from = { ...S.light, sun: S.light.sun }; S.tod = o.tod; S.mixT = other || S.still ? 1 : 0; S.lightTod = null; }
         if (other) { if (o.ride) S.ride = o.ride; sprites.clear(); S.light = null; S.wipe = S.still ? 0 : 1; build(); drawFrame(); }
         else if (place) for (const key of [...chunks.keys()]) { const b = Math.floor(key / 1e7 + .5), i = key - b * 1e7; if (Math.abs(i * BAND[b][2] - S.cam) > S.W * .55 * BAND[b][1] / foc) chunks.delete(key); }
@@ -577,5 +594,5 @@ const RIDE = (() => {
   const WAVE = { "bw-early-sound": "steam", "bw-golden-age": "golden", "bw-romantic-musicals": "hills", "bw-classic": "taxi", "bw-new-bollywood": "express", "bw-mumbai-noir": "local", "bw-ott": "metro", "mw-partition": "painted", "mw-nashville-sound": "pickup", "mw-folk-protest": "boxcar", "mw-british-invasion": "british", "mw-mambo-bolero": "mambo" };
   const LAND = { usa: "highway", can: "highway", aus: "highway", gbr: "british", irl: "british", swe: "british", pak: "painted", fra: "riviera", ita: "riviera", esp: "riviera", mex: "mambo", cub: "mambo", col: "mambo" };
   const of = (wave, country) => WAVE[wave] || LAND[country] || "byroad";
-  return { create, of, RIDES, TOD, TOD_NAME, SPR };
+  return { create, of, WX_NAME, RIDES, TOD, TOD_NAME, SPR };
 })();

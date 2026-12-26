@@ -1977,10 +1977,16 @@ const ATLAS = (() => {
   const GM_SILENT = 24;  // seconds a song without a recording stays at its stop
   const GM_MOOD = { "theme-moon": ["moon"], "theme-rain": ["rain"], "theme-sad": ["dusk", "cloudy", "moon", "night"], "theme-haunting": ["night", "moon"], "theme-waiting": ["dusk", "moon"], "theme-dream": ["moon", "dawn"], "filmi-lori": ["moon"],
     "theme-festivals": ["dusk"], "theme-party": ["night"], "theme-wedding": ["dusk"], "filmi-mujra": ["night"], "filmi-qawwali": ["night"], "ghazal": ["dusk", "night"], "filmi-ghazal": ["dusk", "moon"], "filmi-bhajan": ["dawn"], "theme-praise": ["gold", "moon"], "theme-happy": ["morning", "noon"], "theme-playful": ["morning", "noon"], "theme-romantic": ["gold", "dawn", "moon", "morning"] };
+  // how fast a song of this kind usually goes, in beats a minute: only a guess, used until the recording is heard
+  const GM_PACE = { "filmi-lori": 66, "theme-sad": 72, "theme-haunting": 74, "ghazal": 74, "filmi-ghazal": 76, "theme-waiting": 78, "theme-dream": 80, "theme-moon": 82, "theme-complaint": 84, "theme-philosophical": 84, "filmi-bhajan": 84, "theme-praise": 90, "filmi-classical": 88, "theme-romantic": 94, "country": 100, "folk-rock": 104, "filmi-mujra": 106, "filmi-patriotic": 108, "filmi-folk": 112, "theme-motivational": 112, "filmi-children": 116, "theme-teasing": 116, "theme-happy": 118, "theme-wedding": 118, "filmi-qawwali": 118, "qawwali": 118, "theme-funny": 120, "theme-playful": 120, "beat-music": 122, "filmi-disco": 122, "filmi-dance": 126, "filmi-item": 126, "mambo": 126, "theme-party": 128 };
+  // a raga's traditional hour (its prahar) as the ride's time of day, and its season or mood as the weather
+  const GM_PRAHAR = { d1: "sunrise", d2: "morning", d3: "noon", d4: "gold", n1: "dusk", n2: "moon", n3: "night", n4: "dawn" };
+  const GM_HOUR = { d1: "6 to 9 am", d2: "9 am to noon", d3: "noon to 3 pm", d4: "3 to 6 pm", n1: "6 to 9 pm", n2: "9 pm to midnight", n3: "midnight to 3 am", n4: "3 to 6 am" };
+  const GM_AIR = [[/pathos|renunciation|grave|serious/, "overcast"], [/longing|devotional|seren|meditative|tender/, "mist"], [/joy|cheerful|playful|passionate|heroic|restless/, "breeze"], [/romantic/, "clear"]];
   const gemKey = s => String(s || "").toLowerCase().normalize("NFD").replace(/[^a-z\u0900-\u097f]+/g, "").replace(/ph/g, "f").replace(/[aeiouyh]+/g, "").replace(/(.)\1+/g, "$1");
   async function gemsData() {
     if (GM.data) return GM.data;
-    const raw = (await shard("canon/atlas/lenses/gems.json")).gems || [];
+    const lens = await shard("canon/atlas/lenses/gems.json"), raw = lens.gems || []; GM.ragas = lens.ragas || {};
     const W = L().waves, now = new Date().getFullYear();
     const span = id => ((W[id].end || now) - W[id].start);
     // one song tagged in several canons (its singer's, composer's and lyricist's) is one gem with all their names;
@@ -1996,7 +2002,7 @@ const ATLAS = (() => {
       if (!was.v && g.v) was.v = g.v;
       if (was.reg && !g.reg) Object.assign(was, { reg: null, canon: g.canon, unit: g.unit });
       was.rare = was.rare || g.rare;
-      for (const f of ["p", "g", "w"]) was[f] = [...new Set([...(was[f] || []), ...(g[f] || [])])];
+      for (const f of ["p", "g", "w", "r"]) was[f] = [...new Set([...(was[f] || []), ...(g[f] || [])])];
     }
     const gems = [...songs.values()].map((g, i) => {
       const ws = (g.w || []).filter(w => W[w]);
@@ -2025,9 +2031,13 @@ const ATLAS = (() => {
   const gemRide = g => RIDE.of(g.pw, g.country, g.place);
   const gemTitle = g => String(g.title || "").replace(/[\s.…]+$/, "");
   // a dark night only where there are lights to see; out in the country the moon is up
-  const gemSky = (g, ride) => { for (const t of g.g || []) if (GM_MOOD[t] && ride !== "local") { const m = GM_MOOD[t][g.h % GM_MOOD[t].length]; return m === "night" && !["taxi", "metro", "highway"].includes(ride) ? "moon" : m; } const T = RIDE.RIDES[ride].tods; return T[g.h % T.length]; };
+  const gemRaga = g => { const n = (g.r || []).find(r => (GM.ragas[r] || {}).time || (GM.ragas[r] || {}).season) || (g.r || [])[0]; return n ? { n, ...GM.ragas[n] } : null; };
+  const gemAir = g => { const r = gemRaga(g); if (!r) return ""; if (r.season === "monsoon") return "rain"; if (r.season === "spring") return "spring"; const first = String(r.mood || "").split(/[,;]/)[0]; return (GM_AIR.find(([re]) => re.test(first)) || [0, ""])[1]; };
+  const gemGuess = g => { const b = (g.g || []).map(t => GM_PACE[t]).filter(Boolean); return b.length ? b.reduce((x, y) => x + y) / b.length : 0; };
+  const gemPace = bpm => Math.max(.5, Math.min(1.8, bpm / 96));
+  const gemSky = (g, ride) => { const raga = gemRaga(g); if (raga && raga.time) return GM_PRAHAR[raga.time]; for (const t of g.g || []) if (GM_MOOD[t] && ride !== "local") { const m = GM_MOOD[t][g.h % GM_MOOD[t].length]; return m === "night" && !["taxi", "metro", "highway"].includes(ride) ? "moon" : m; } const T = RIDE.RIDES[ride].tods; return T[g.h % T.length]; };
   let rideLoad = null;
-  const loadRide = () => rideLoad ??= new Promise((ok, no) => { const s = document.createElement("script"); s.src = "ride.js"; s.onload = ok; s.onerror = () => { rideLoad = null; no(new Error("Could not load the ride.")); }; document.head.appendChild(s); });
+  const loadRide = () => rideLoad ??= Promise.all(["ride.js", "tempo.js"].map(src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => { rideLoad = null; no(new Error("Could not load the ride.")); }; document.head.appendChild(s); })));
   async function gemsPage() {
     const [G] = await Promise.all([gemsData(), loadRide()]);
     const n = G.gems.length, rare = G.gems.filter(g => g.rare).length, play = G.gems.filter(gemPlays).length, canons = [...new Set(G.gems.flatMap(g => g.tags.map(t => t.canon)))];
@@ -2059,7 +2069,7 @@ const ATLAS = (() => {
           <label class="sr" for="gm-canon">Whose gems</label><select id="gm-canon"><option value="">Every maestro</option>${opts.map(([c, nm]) => `<option value="${esc(c)}">${esc(nm)}</option>`).join("")}</select>
           <label class="sr" for="gm-q">Find a gem</label><input id="gm-q" type="search" placeholder="Find a gem" autocomplete="off"></div></div>
         <p class="lede">Pick any song to ride with it. ♪ marks the ${fmt(play)} that play here, from the Internet Archive or YouTube; the ride stops at those. ◆ marks the ${fmt(rare)} rare gems: good songs that never became popular.</p>
-        <p class="muted small">The scenery is drawn, not filmed. It follows the wave, the place tagged on the song (for a film song, mostly the city its film was made in), its year and its mood; it does not show where a song was recorded or picturised.</p>
+        <p class="muted small">The scenery is drawn, not filmed. It follows the wave, the place tagged on the song (for a film song, mostly the city its film was made in), its year and its mood; a raga-based song takes the raga's traditional hour, and its season or mood sets the weather. The speed follows the tempo heard in an Internet Archive recording; a YouTube video's sound cannot be read, so its speed is guessed from the song's genre and mood. The view does not show where a song was recorded or picturised.</p>
         ${G.lines.map(l => `<section class="at-sec gm-sec"><h2>${l.id === "~" ? esc(l.name) : `<a href="#atlas/wave/${esc(l.id)}">${esc(l.name)}</a>`} <span class="mono muted small">${l.id === "~" ? "" : gemYears(l) + " · "}${plural(l.all.length, "gem")}</span></h2><p class="muted small gr-seat">Seen ${esc(RIDE.RIDES[gemRide(l.all[l.all.length >> 1])].seat)}${l.id === "~" ? ", or whatever suits the song's part of the world" : ""}.</p>
           <ul class="gm-list">${l.all.map(row).join("")}</ul></section>`).join("")}
         ${undated.length ? section("Gems with no year", `<ul class="gm-list">${undated.map(row).join("")}</ul>`, "gm-nd") : ""}
@@ -2069,7 +2079,7 @@ const ATLAS = (() => {
   const clock = s => isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}` : "";
   // ---- the music: one recording at a time, whole
   function gemHush() {
-    clearTimeout(GM.timer); GM.timer = 0; GM.token = {};
+    clearTimeout(GM.timer); GM.timer = 0; GM.token = {}; GM.bpm = 0; if (GM.ear) { GM.ear.stop(); GM.ear = null; }
     if (GM.audio) { GM.audio.pause(); GM.audio.removeAttribute("src"); GM.audio.load(); GM.audio = null; }
     GM.yt = null; const y = grEl(".gr-yt"); if (y) { y.hidden = true; y.innerHTML = ""; }
     document.documentElement.classList.remove("at-playing");
@@ -2087,11 +2097,31 @@ const ATLAS = (() => {
     };
     const canEmbed = /^https?:$/.test(location.protocol) && !/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname);
     if (g.a && canEmbed) {
-      GM.src = "a"; const a = GM.audio = new Audio(); a.preload = "auto"; a.volume = .85;
-      a.onplaying = () => { GM.fails = 0; document.documentElement.classList.add("at-playing"); };
-      a.onended = () => { if (live() && GM.on) gemNext(1); }; a.onerror = failed; a.src = g.a;
-      a.play().catch(e => { if (live() && e && e.name === "NotAllowedError") { GM.on = false; GM.msg = "Your browser held the music back: press play."; gemDraw(); } });
+      // archive.org lets a page read its sound (CORS), so the tempo can be heard; where that is refused the
+      // recording still plays, and the speed stays with the guess
+      const start = cors => {
+        GM.src = "a"; const a = GM.audio = new Audio(); a.preload = "auto"; a.volume = .85; if (cors) a.crossOrigin = "anonymous";
+        a.onplaying = () => { GM.fails = 0; document.documentElement.classList.add("at-playing"); if (cors) gemListen(a, g, live); };
+        a.onseeked = () => { if (GM.ear) GM.ear.reset(); };
+        a.onended = () => { if (live() && GM.on) gemNext(1); }; a.onerror = () => { if (!live() || GM.audio !== a) return; if (cors) start(false); else failed(); }; a.src = g.a;
+        a.play().catch(e => { if (live() && GM.audio === a && e && e.name === "NotAllowedError") { GM.on = false; GM.msg = "Your browser held the music back: press play."; gemDraw(); } });
+      };
+      start(!!GM.ctx);
     } else if (g.yt && canEmbed) tube(); else silent();
+  }
+  // hear the tempo: the sound is led through Web Audio only once that is running, so it can never fall silent
+  function gemListen(a, g, live) {
+    const c = GM.ctx; if (!c || GM.ear || a.dataset.led) return;
+    if (c.state !== "running") { c.resume().then(() => { if (live() && GM.audio === a && !a.paused && c.state === "running") gemListen(a, g, live); }).catch(() => {}); return; }
+    try { a.dataset.led = "1"; const n = c.createMediaElementSource(a); n.connect(c.destination);
+      GM.ear = TEMPO.listen(c, n, { prior: gemGuess(g) || 96, on: bpm => { if (!live() || !GM.ride) return; GM.bpm = bpm; GM.ride.S.bpm = bpm; GM.ride.S.wantPace = gemPace(bpm); gemMood(g); } }); } catch {}
+  }
+  // the line that says what sets the hour, the weather and the speed
+  function gemMood(g) {
+    const el = grEl(".gr-mood"); if (!el) return; const r = gemRaga(g), air = gemAir(g), guess = gemGuess(g), out = [];
+    if (r) out.push(`<a href="${esc(ragaHref(r.n))}">Raga ${esc(r.n)}</a>${r.time ? `, sung ${GM_HOUR[r.time]}` : ""}${air ? `: ${esc(RIDE.WX_NAME[air])}` : ""}`);
+    out.push(GM.bpm ? `about ${Math.round(GM.bpm)} beats a minute, heard as it plays` : guess ? `${guess < 86 ? "a slow" : guess > 108 ? "a quick" : "a middling"} pace, guessed from its mood` : "an even pace");
+    el.innerHTML = out.join(" · "); el.title = el.textContent;
   }
   addEventListener("message", ev => {
     const y = GM.yt; if (!y || ev.source !== y.f.contentWindow || !/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(ev.origin)) return;
@@ -2106,7 +2136,7 @@ const ATLAS = (() => {
   // ---- the ride: which song, which line, which year
   function gemGo(g, on = GM.on) {
     const G = GM.data; GM.cur = g; GM.msg = ""; GM.on = on; GM.line = G.lines.find(l => l.id === g.pw) || GM.line || G.lines[0]; GM.year = g.yr ? g.at : (GM.line.all[0] || {}).at;
-    if (GM.ride) { const ride = gemRide(g); GM.ride.set({ ride, year: g.yr || 1960, place: g.place, tod: gemSky(g, ride), seed: g.h }); GM.dirty = true; }
+    if (GM.ride) { const ride = gemRide(g); GM.ride.set({ ride, year: g.yr || 1960, place: g.place, tod: gemSky(g, ride), weather: gemAir(g), pace: gemPace(gemGuess(g) || 96), seed: g.h }); GM.dirty = true; }
     if (on) { if (typeof soundStop === "function") soundStop(); if (D.cur) { D.cur = null; drawDock(); } gemMedia(g); gemSign(g); } else gemHush();
     gemDraw();
   }
@@ -2125,7 +2155,7 @@ const ATLAS = (() => {
     const R = RIDE.RIDES[gemRide(g)], href = gemHref(g), pl = L().places[g.place];
     const none = !gemPlays(g);
     box.innerHTML = `<b class="gr-title" title="${esc(gemTitle(g))}">${href ? `<a href="${esc(href)}">${esc(gemTitle(g))}</a>` : esc(gemTitle(g))}</b><span class="gr-who">${g.rare ? `<span class="gr-rare">◆ Rare gem</span> ` : ""}${g.tags.map(t => t.reg ? esc((t.by || []).join(", ")) : `<a href="#atlas/maestro/${esc(t.canon)}">${esc(canonName(t.canon))}</a>`).filter((x, i, a) => x && a.indexOf(x) === i).join(", ")}${g.c ? ` · ${esc(g.c)}` : ""}</span>
-      <span class="gr-way">${GM.msg ? `<strong>${esc(GM.msg)}</strong>` : none ? `<strong>No recording to play here, so this stop is silent.</strong>` : `${esc(R.name)}${pl ? " · " + esc(pl.name) : ""} · ${esc(RIDE.TOD_NAME[GM.ride ? GM.ride.S.tod : gemSky(g, gemRide(g))])}`}${g.a ? (g.ap ? ` · <a href="${esc(g.ap)}" target="_blank" rel="noopener noreferrer">Internet Archive ↗</a>` : "") : g.v ? ` · <a href="${esc(g.v)}" target="_blank" rel="noopener noreferrer">YouTube ↗</a>` : ""}</span>`;
+      <span class="gr-way">${GM.msg ? `<strong>${esc(GM.msg)}</strong>` : none ? `<strong>No recording to play here, so this stop is silent.</strong>` : `${esc(R.name)}${pl ? " · " + esc(pl.name) : ""} · ${esc(RIDE.TOD_NAME[GM.ride ? GM.ride.S.tod : gemSky(g, gemRide(g))])}`}${g.a ? (g.ap ? ` · <a href="${esc(g.ap)}" target="_blank" rel="noopener noreferrer">Internet Archive ↗</a>` : "") : g.v ? ` · <a href="${esc(g.v)}" target="_blank" rel="noopener noreferrer">YouTube ↗</a>` : ""}</span><span class="gr-way gr-mood"></span>`; gemMood(g);
     const pp = grEl(".gr-pp"); pp.setAttribute("aria-label", GM.on ? "Pause" : "Play"); pp.querySelector("path").setAttribute("d", GM.on ? "M7 5h3.6v14H7zm6.4 0H17v14h-3.6z" : "M8 5v14l11-7z");
     grEl(".gr-start").hidden = GM.begun;
     document.querySelectorAll(".gr-lines button").forEach(b => { const l = GM.data.lines.find(x => x.id === b.dataset.line), on = l.all.filter(gemOn), p = on.filter(gemPlays).length, me = l === GM.line; b.disabled = !on.length; b.querySelector("span").textContent = `${gemYears(l) ? gemYears(l) + " · " : ""}${p ? "♪ " + fmt(p) : on.length ? "silent" : "none"}`; if ((b.getAttribute("aria-pressed") === "true") !== me) { b.setAttribute("aria-pressed", me); if (me) { const s = b.parentNode; s.scrollTo({ left: b.offsetLeft - s.clientWidth / 2 + b.offsetWidth / 2, behavior: motionOK() ? "smooth" : "auto" }); } } });
@@ -2176,7 +2206,9 @@ const ATLAS = (() => {
     }
     cancelAnimationFrame(GM.raf); GM.raf = requestAnimationFrame(frame);
     seek.oninput = () => { GM.seeking = true; seek.style.setProperty("--p", seek.value / 10 + "%"); }; seek.onchange = () => { GM.seeking = false; const k = seek.value / 1000; if (GM.audio && isFinite(GM.audio.duration)) GM.audio.currentTime = k * GM.audio.duration; if (GM.yt && GM.yt.d) GM.yt.say("seekTo", k * GM.yt.d, true); };
-    const toggle = () => { if (!GM.begun || !GM.on) { const first = !GM.begun; GM.begun = true; GM.fails = 0; if (first || (!GM.audio && !GM.yt)) gemGo(GM.cur, true); else { GM.on = true; GM.msg = ""; if (typeof soundStop === "function") soundStop(); if (D.cur) { D.cur = null; drawDock(); } gemPause(false); gemDraw(); } if (first && innerWidth <= 900) root.scrollIntoView({ behavior: motionOK() ? "smooth" : "auto", block: "start" }); } else { GM.on = false; gemPause(true); gemDraw(); } };
+    const wake = () => { try { GM.ctx ??= new (window.AudioContext || window.webkitAudioContext)(); if (GM.ctx.state === "suspended") GM.ctx.resume().catch(() => {}); } catch { GM.ctx = null; } };
+    root.addEventListener("pointerdown", wake); root.addEventListener("keydown", wake); main.querySelector(".at-body").addEventListener("pointerdown", wake);
+    const toggle = () => { wake(); if (!GM.begun || !GM.on) { const first = !GM.begun; GM.begun = true; GM.fails = 0; if (first || (!GM.audio && !GM.yt)) gemGo(GM.cur, true); else { GM.on = true; GM.msg = ""; if (typeof soundStop === "function") soundStop(); if (D.cur) { D.cur = null; drawDock(); } gemPause(false); gemDraw(); } if (first && innerWidth <= 900) root.scrollIntoView({ behavior: motionOK() ? "smooth" : "auto", block: "start" }); } else { GM.on = false; gemPause(true); gemDraw(); } };
     const skip = d => { const on = GM.on; GM.begun = GM.begun || on; GM.fails = 0; gemNext(d); };
     const yearStep = d => { const y = Math.floor(GM.year), s = gemStops(GM.line), n = d > 0 ? s.find(g => g.yr > y) : s.filter(g => g.yr < y).pop(); if (n) gemGo(d > 0 ? n : s.find(g => g.yr === n.yr)); else gemNext(d); };
     root.addEventListener("click", ev => { const b = ev.target.closest("[data-gr],[data-line]"); if (!b) return; const k = b.dataset.gr;

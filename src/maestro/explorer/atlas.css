@@ -867,6 +867,7 @@ svg.medium a:hover .vn, svg.medium a:focus .vn { text-decoration: underline; }
 .gr-title a:hover { text-decoration: underline; }
 .gr-who { color: #d9d2e4; }
 .gr-way { color: #b7afc6; font-size: 13px; }
+.gr-song > .gr-mood { white-space: normal; }
 .gr-way strong { color: #ffd98c; font-weight: 500; }
 .gr-rare { color: #ffd06a; }
 .gr-ctl { grid-area: ctl; display: flex; gap: 6px; align-items: center; touch-action: none; }
