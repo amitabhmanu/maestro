@@ -191,6 +191,14 @@ const RIDE = (() => {
     temple: [9, 13, g => { g.wall(-3.6, 0, 7.2, 3.6, "#e2cfae"); for (let i = 0; i < 26; i++) { const t = i / 26, w = 2.9 * (1 - t) ** .62 * (1 + .02 * (i % 2)); g.R(-w, 3.6 + t * 7.4, 2 * w, .3, i % 2 ? "#e8d8ba" : "#cdb48c"); } for (let k = -2; k <= 2; k++) g.l([[k * 1.2, 3.6], [k * .5, 9.4]], .1, "rgba(90,60,30,.28)"); g.E(0, 11.2, .75, .34, "#d8b768"); g.l([[0, 11.4], [0, 12.8]], .06, "#8a6431"); g.P([[0, 12.8], [1.2, 12.45], [0, 12.1]], "#e8622c"); g.R(-.7, 0, 1.4, 2.4, "#3a261c"); g.L.push([-.6, .1, 1.2, 2.1, "#ffb04a"]); }],
     gopuram: [13, 21, g => { const r = g.r; g.wall(-5.6, 0, 11.2, 4.4, "#c9ac84"); g.R(-1.2, 0, 2.4, 3.6, "#2e2019"); for (let f = 0; f < 7; f++) { const w = 5.2 - f * .55, y = 4.4 + f * 1.95; g.R(-w, y, 2 * w, 1.8, pick(r, ["#d9785a", "#5f9f9a", "#e2b45a", "#c0607f", "#7f9f5a"])); g.R(-w - .2, y + 1.62, 2 * w + .4, .24, "#f0e2c0"); for (let i = 0; i < w * 3.4; i++) { const x = -w + .3 + i * .6; g.E(x, y + .85, .17, .42, pick(r, ["#f4d9b0", "#3f6f9a", "#c43c3c", "#f0c03c", "#e9e2d2"])); g.E(x, y + 1.38, .11, .12, "#6a4a34"); } } g.E(0, 18.4, 1.9, .9, "#d9b45a"); for (let i = -2; i <= 2; i++) g.l([[i * .7, 18.9], [i * .7, 20]], .1, "#f2d27a"); g.L.push([-1, .1, 2, 3.2, "#ffb04a"]); }],
     mosque: [18, 17, g => { g.wall(-7, 0, 14, 6, "#e9dfc8"); for (let i = -2; i <= 2; i++) { const x = i * 2.7, c = g.c; c.fillStyle = "#4d3b31"; c.beginPath(); c.moveTo(x - .9, 0); c.lineTo(x - .9, -2.6); c.quadraticCurveTo(x - .8, -3.8, x, -4.4); c.quadraticCurveTo(x + .8, -3.8, x + .9, -2.6); c.lineTo(x + .9, 0); c.fill(); g.L.push([x - .7, .1, 1.4, 2.6, "#ffcf86"]); } g.R(-7.2, 5.8, 14.4, .4, "#cbbd9c"); for (const [x, s] of [[-4, .7], [4, .7], [0, 1.1]]) { const c = g.c; c.fillStyle = "#f2ead8"; c.beginPath(); c.moveTo(x - 1.8 * s, -6.2); c.bezierCurveTo(x - 2.8 * s, -8.4 * 1, x - .8 * s, -6.2 - 2.9 * s, x, -6.2 - 3.6 * s); c.bezierCurveTo(x + .8 * s, -6.2 - 2.9 * s, x + 2.8 * s, -8.4, x + 1.8 * s, -6.2); c.fill(); g.E(x + .6 * s, 7.3, .7 * s, .9 * s, "rgba(60,40,60,.12)"); g.l([[x, 6.2 + 3.6 * s], [x, 7.2 + 3.6 * s]], .07, "#b08d3c"); } for (const x of [-8, 8]) { g.R(x - .45, 0, .9, 13, "#e9dfc8"); g.R(x, 0, .45, 13, "rgba(60,40,60,.15)"); for (const y of [5, 9, 12.6]) g.R(x - .7, y, 1.4, .3, "#cbbd9c"); g.E(x, 13.6, .6, .9, "#f2ead8"); g.lamp(x, 12.4, .8); } }],
+    taj: [66, 46, g => {
+      const c = g.c, m = "#f6f1ea", sh = "#d9d3d3"; g.R(-33, 0, 66, 2.4, "#b9715a"); g.R(-31, 2.4, 62, 2.6, m); g.R(-31, 4.7, 62, .3, sh);
+      const bulb = (x, y, s, a, b) => { c.beginPath(); c.moveTo(x + a * s, -y); if (a < 0) c.bezierCurveTo(x - 7 * s, -y - 5.4 * s, x - 3 * s, -y - 9 * s, x, -y - 11.6 * s); else c.bezierCurveTo(x + 3 * s, -y - 5.4 * s, x + 2 * s, -y - 9 * s, x, -y - 11.6 * s); c.bezierCurveTo(x + 3 * s, -y - 9 * s, x + 7 * s, -y - 5.4 * s, x + 4.6 * s, -y); c.fillStyle = b; c.fill(); };
+      const dome = (x, y, s) => { bulb(x, y, s, -4.6, m); bulb(x, y, s, .8, "rgba(90,80,110,.14)"); g.l([[x, y + 11.4 * s], [x, y + 14.4 * s]], .28 * s, "#b98f3c"); g.E(x, y + 12.6 * s, .4 * s, .5 * s, "#c79f48"); };
+      const arch = (x, y, w, h, f) => { c.fillStyle = css(f); c.beginPath(); c.moveTo(x - w / 2, -y); c.lineTo(x - w / 2, -y - h * .62); c.quadraticCurveTo(x - w / 2, -y - h * .86, x, -y - h); c.quadraticCurveTo(x + w / 2, -y - h * .86, x + w / 2, -y - h * .62); c.lineTo(x + w / 2, -y); c.fill(); };
+      for (const x of [-29.5, 29.5]) { g.P([[x - 1.35, 5], [x + 1.35, 5], [x + .95, 27], [x - .95, 27]], m); g.P([[x + .2, 5], [x + 1.35, 5], [x + .95, 27], [x + .2, 27]], sh); for (const y of [12, 19, 26.4]) g.R(x - 1.6, y, 3.2, .5, sh); dome(x, 27, .26); }
+      g.R(-13.5, 5, 27, 14.5, m); g.R(9.4, 5, 4.1, 14.5, sh); g.R(-13.5, 5, .3, 14.5, sh); for (const s of [-1, 1]) { g.R(s * 8.4 - 2.2, 19.5, 4.4, 1.6, m); dome(s * 8.4, 21, .4); for (const y of [6, 12.6]) { arch(s * 7.6, y, 2.8, 5.4, "#a9a2b4"); arch(s * 11.4, y, 2.2, 5.4, "#b5aebb"); } }
+      g.R(-5.2, 5, 10.4, 17, m); g.l([[-4.6, 5], [-4.6, 21.2], [4.6, 21.2], [4.6, 5]], .22, "#a9988a"); arch(0, 5, 7.4, 14, "#a29bb0"); arch(0, 5, 4, 7.4, "#5f586f"); g.R(-4.9, 19.5, 9.8, 4.4, m); g.R(1.6, 22, 3.3, 1.9, sh); dome(0, 23.6, 1.12); }],
     shrine: [4, 3.6, g => { g.wall(-1.2, 0, 2.4, 1.7, "#f0ead8"); g.P([[-1.4, 1.7], [1.4, 1.7], [0, 3.2]], "#f0ead8"); g.R(-.5, .2, 1, 1.1, "#5a2c1c"); g.l([[.9, 1.7], [.9, 3.5]], .06, "#6b4a30"); g.P([[.9, 3.5], [1.9, 3.2], [.9, 2.9]], "#e8582c"); g.L.push([-.45, .25, .9, .9, "#ffa94a"]); }],
     mill: [34, 29, g => { g.wall(-16, 0, 26, 9, "#9a6a50", .5); for (let i = 0; i < 6; i++) { const x = -16 + i * 4.34; g.P([[x, 9], [x + 4.34, 9], [x + 4.34, 11.6]], "#6b4a3c"); g.P([[x + 3.7, 9.3], [x + 4.3, 9.3], [x + 4.3, 11.2]], "#a8bcc6"); } for (let f = 0; f < 2; f++) for (let i = 0; i < 10; i++) g.win(-15 + i * 2.5, 1.2 + f * 4, 1.4, 2.4); g.P([[10.6, 0], [11.3, 25], [13, 25], [13.8, 0]], "#8a4f3c"); g.P([[12.4, 0], [12.3, 25], [13, 25], [13.8, 0]], "rgba(0,0,0,.22)"); g.R(11.1, 24.2, 2.1, .9, "#4b3129"); smoke(g, 12, 25.4, 16, 3.4, .3); }],
     cinema: [16, 12, g => { g.wall(-7, 0, 14, 9, pick(g.r, ["#e2c9a0", "#d9a58a", "#b7cbbf"])); g.R(-7.4, 8.8, 14.8, .6, "#f3ead6"); board(g, -6, 4, 12, 4.4); g.R(-6.6, 0, 13.2, 2.9, "#33211c"); g.L.push([-6.2, .2, 12.4, 2.4, "#ffc06a"]); g.R(-7.4, 3, 14.8, .8, "#a8322b"); for (let i = 0; i < 24; i++) { g.E(-7.1 + i * .62, 3.4, .13, .13, "#ffe9b0"); g.lamp(-7.1 + i * .62, 3.4, .42, "#ffe2a0"); } for (let k = 0; k < 5; k++) g.c.save(), g.c.translate(-5 + k * 2.4, 0), person(g, 0, 1, pick(g.r, ["sari", "man", "man"])), g.c.restore(); }],
@@ -275,7 +283,15 @@ const RIDE = (() => {
     italy: { crops: ["vines", "ripe", "meadow", "vines"], row: ["meadowRow", "wheatRow"], near: [["olive", 2], ["bougain", 1], ["bush", 2]], mid: [["cypress", 6], ["olive", 5], ["umbrellaPine", 3], ["ranch", 2]], far: [["cypress", 9], ["umbrellaPine", 4], ["campanile", 1], ["ranch", 3], ["olive", 4]], rate: [6, 10, 15] },
     borgo: { city: ["italy", "italy", "italy"], tight: 1, tall: ["italy", "campanile"], near: [["umbrellaPine", 1], ["lampOld", 2], ["suits", 3]], mark: ["campanile"], road: 1 },
     riviera: { sign: "eu", water: [14, 3000], crops: ["sand"], near: [["umbrellaPine", 2], ["bougain", 2], ["lampOld", 1]], mid: [["yacht", 4]], far: [["yacht", 2]], rate: [6, 1.6, .8], wall: 1 },
-    river: { water: [5, 260], crops: ["sand"], near: [], mid: [["dhow", 3]], far: [["dhow", 1]], rate: [0, 1, .6], truss: 1 } };
+    river: { water: [5, 260], crops: ["sand"], near: [], mid: [["dhow", 3]], far: [["dhow", 1]], rate: [0, 1, .6], truss: 1 },
+    // where only a song's title leads (AT below)
+    riverside: { water: [11, 190], crops: ["meadow", "paddy"], row: ["reeds", "meadowRow"], near: [["reeds", 4], ["folk", 1], ["bush", 1]], mid: [["dhow", 3], ["shikara", 3]], far: [["dhow", 1]], rate: [5, 2.6, 1] },
+    bayou: { water: [11, 150], crops: ["pasture"], row: ["reeds", "meadowRow"], near: [["reeds", 5], ["oak", 1], ["bush", 1]], mid: [], far: [], rate: [6, 0, 0] },
+    garden: { crops: ["tulip", "meadow", "tulip2", "meadow"], row: ["tulipRow", "tulipRow", "meadowRow"], near: [["bougain", 3], ["lantana", 3], ["bush", 1]], mid: [["blossom", 6], ["gulmohar", 3], ["bougain", 4], ["mango", 1], ["jacaranda", 1]], far: [["blossom", 4], ["mango", 7], ["gulmohar", 2], ["neem", 4]], rate: [6, 10, 15] },
+    temples: { crops: ["earth", "paddy", "meadow"], near: [["folk", 3], ["lampOld", 1], ["bush", 2]], mid: [["temple", 4], ["shrine", 3], ["banyan", 2], ["neem", 3], ["palmyra", 2], ["hut2", 1]], far: [["temple", 3], ["mango", 7], ["palmyra", 4]], rate: [5, 8, 12] },
+    agra: { crops: ["meadow", "tulip", "meadow"], row: ["meadowRow", "tulipRow"], near: [["bush", 2], ["walkers", 2], ["lampOld", 1]], mid: [["cypress", 7], ["bush", 3], ["blossom", 1]], far: [["cypress", 5], ["mango", 7], ["neem", 5]], rate: [4, 8, 12], taj: 1 } };
+  // a place a song's title names, as stretches of the way: in South Asia, and elsewhere (none: the ride's own way)
+  const AT = { sea: [["sea"], ["riviera"]], river: [["riverside"], ["bayou"]], hills: [["kashmir", "pines"], ["pines"]], flowers: [["garden"], ["garden"]], village: [["village", "fields"], []], town: [["CITY"], []], bombay: [["bombay"], ["bombay"]], farm: [["fields", "mustard"], ["tennessee"]], mustard: [["mustard"], ["mustard"]], desert: [["dryland"], ["desertUS"]], prairie: [["prairie"], ["prairie"]], forest: [["ghats"], ["pines"]], temple: [["temples"], []], taj: [["agra"], ["agra"]] };
   const HW = 3.1;  // how far the strip of hills is drawn out sideways
   const HILLS = { none: null, plains: { h: .035, c: "#7f9a8a", k: 1.2 }, ghats: { h: .17, c: "#5f7f62", k: 1.1, flat: 1 }, snow: { h: .3, c: "#6f84a2", k: 1.6, snow: 1 }, downs: { h: .07, c: "#7f9d78", k: .7 }, appal: { h: .1, c: "#5f7f8a", k: .8 }, mesa: { h: .13, c: "#b56f4e", k: .9, flat: 2 }, volcano: { h: .2, c: "#6d7894", k: 1, snow: .5, cone: 1 }, coast: { h: .09, c: "#6f93a8", k: 1.3 } };
 
@@ -299,9 +315,10 @@ const RIDE = (() => {
     byroad: { name: "Country bus", seat: "from a country bus on a tree-lined road", window: "bus", kmh: 44, sway: "rough", hills: "plains", route: [["fields", 520], ["COUNTRY", 620], ["village", 400], ["CITY", 480], ["dryland", 420]], tods: ["gold", "moon", "dusk", "dawn", "morning"], film: y => y < 1965 ? "sepia(.35) saturate(.85)" : "saturate(1.12)" } };
   STRETCH.chawls = { ...STRETCH.bombay, city: ["chawl", "chawl", "flats"], tall: ["mill", "chawl", "tower"], near: [["lampSodium", 3], ["walkers", 3]] };
   // the song's place in the terms of the ride: its city, the country round it and its coast
+  const HERE = ["steam", "golden", "hills", "taxi", "express", "local", "metro", "painted"];  // the rides of South Asia
   const PLACES = { bombay: ["bombay", "ghats", "sea"], calcutta: ["calcutta", "delta", "river"], madras: ["madras", "south", "sea"], lahore: ["lahore", "canal", "canal"], karachi: ["lahore", "dryland", "sea"], ind: ["bombay", "mustard", "sea"] };
-  function stretchOf(name, place, year) {
-    const P = PLACES[place] || PLACES.ind;
+  function stretchOf(name, place, year, to = "", ride = "") {
+    const P = PLACES[place] || PLACES.ind, led = (AT[to] || [[], []])[HERE.includes(ride) || ride === "byroad" && PLACES[place] ? 0 : 1]; if (led.length) name = led[name.length % led.length];
     let k = name === "CITY" ? P[0] : name === "COUNTRY" ? P[1] : name === "COAST" ? P[2] : name;
     if (["bombay", "calcutta", "madras"].includes(k) && year >= 1994) k = "metro";
     return STRETCH[k] ? k : "fields";
@@ -320,8 +337,8 @@ const RIDE = (() => {
 
   function create(cv, fv) {
     const ctx = cv.getContext("2d"), fx = fv && fv.getContext("2d");
-    const S = { W: 0, H: 0, sill: 0, q: 1, cam: 0, speed: 0, want: 1, warp: 1, year: 1955, ride: "golden", place: "bombay", tod: "gold", t: 0, seed: 1, light: null, from: null, mixT: 1, still: false, wipe: 0, cost: 0, n: 0, pace: 1, wantPace: 1, bpm: 0, beat: 0, weather: "", then: null, veil: 0, veilIn: 1, veilOut: 1, mixD: 5, fresh: false, wx: { rain: 0, over: 0, mist: 0, leaf: 0, petal: 0 } };
-    let sprites = new Map(), chunks = new Map(), movers = [], hills = null, marks = [], sky = [], drops = [], noise = null, verge = null, beam = null, routeLen = 1, foc = 1, hy = 0, hc = 2.5, top = 0;
+    const S = { W: 0, H: 0, sill: 0, q: 1, cam: 0, speed: 0, want: 1, warp: 1, year: 1955, ride: "golden", place: "bombay", tod: "gold", t: 0, seed: 1, light: null, from: null, mixT: 1, still: false, wipe: 0, cost: 0, n: 0, pace: 1, wantPace: 1, bpm: 0, beat: 0, weather: "", to: "", then: null, veil: 0, veilIn: 1, veilOut: 1, mixD: 5, fresh: false, wx: { rain: 0, over: 0, mist: 0, leaf: 0, petal: 0 } };
+    let ridge = "", hillsWas = null, hillsAt = -99, sprites = new Map(), chunks = new Map(), movers = [], hills = null, marks = [], sky = [], drops = [], noise = null, verge = null, beam = null, routeLen = 1, foc = 1, hy = 0, hc = 2.5, top = 0;
     const rd = () => RIDES[S.ride];
 
     // a sprite's day picture, and its night picture: the same shape in moon-blue shade with its own lights on
@@ -349,9 +366,11 @@ const RIDE = (() => {
     function noiseTile() { const c = canvas(180, 180), x = c.getContext("2d"), d = x.createImageData(180, 180); for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 26; } x.putImageData(d, 0, 0); return c; }
     function vergeTile() { const c = canvas(1024, 96), x = c.getContext("2d"), r = rng(5); for (let i = 0; i < 2600; i++) { x.fillStyle = `rgba(${r() < .5 ? "255,250,220" : "20,22,10"},${r() * .06})`; const w = 60 + r() * 260, a = r() * 1024, b = r() * 96; x.fillRect(a, b, w, 1 + r() * 2); if (a + w > 1024) x.fillRect(a - 1024, b, w, 1 + r() * 2); } return c; }
     // the far hills, a strip that joins its own end; light falls on the slopes that face it
+    // a title that names mountains raises snow peaks on any ride, and they sink away again after it
+    const ridgeOf = () => land(S.cam).to === "hills" ? "snow" : rd().hills;
     function makeHills() {
-      const K = HILLS[rd().hills]; hills = null; if (!K) return;
-      const w = 2400, h = 420, c = canvas(w, h), x = c.getContext("2d"), r = rng(hash(S.ride) + 3), base = col(K.c);
+      ridge = ridgeOf(); const K = HILLS[ridge]; hills = null; if (!K) return;
+      const w = 2400, h = 420, c = canvas(w, h), x = c.getContext("2d"), r = rng(hash(S.ride + (ridge === rd().hills ? "" : ridge)) + 3), base = col(K.c);
       const waves = Array.from({ length: 9 }, (_, i) => [Math.round(2 * 1.75 ** i * K.k), r() * TAU, 1 / 1.55 ** i]);
       const f = (u, s) => { let v = 0, a = 0; for (const [n, p, m] of waves) { v += m * (1 - Math.abs(Math.sin(u * n * Math.PI + p + s))); a += m; } return v / a; };
       for (const [ly, sh] of [[0, .3], [1, 0]]) {
@@ -374,23 +393,23 @@ const RIDE = (() => {
     }
 
     // ---- the way: where each stretch begins and ends, and the things set out along it
-    function build() { const R = rd(); routeLen = R.route.reduce((a, x) => a + x[1], 0); chunks.clear(); movers = []; makeHills(); makeSky(); marks = [{ ...here() }]; S.cam = (hash(S.seed) % 1000) / 1000 * R.route[0][1] * .5; }
+    function build() { const R = rd(); routeLen = R.route.reduce((a, x) => a + x[1], 0); chunks.clear(); movers = []; marks = [{ ...here() }]; makeHills(); hillsWas = null; hillsAt = -99; makeSky(); S.cam = (hash(S.seed) % 1000) / 1000 * R.route[0][1] * .5; }
     function at(X) { const R = rd(); let m = ((X % routeLen) + routeLen) % routeLen; for (const [n, l] of R.route) { if (m < l) return n; m -= l; } return R.route[0][0]; }
     // Where the songs' places meet: a new song's country begins at a mark beyond what can be seen, and the ride
     // rolls into it, so that nothing in view ever changes under one's eyes. The latest mark that covers X rules it.
-    const here = () => ({ place: S.place, year: S.year, spring: S.weather === "spring" });
+    const here = () => ({ place: S.place, year: S.year, spring: S.weather === "spring", to: S.to });
     const land = X => { for (let i = marks.length - 1; i > 0; i--) if (marks[i].d > 0 ? X >= marks[i].X : X < marks[i].X) return marks[i]; return marks[0]; };
-    const alike = (a, b) => a.place === b.place && a.spring === b.spring && Math.floor(a.year / 10) === Math.floor(b.year / 10) && a.year >= 1994 === b.year >= 1994;
+    const alike = (a, b) => a.place === b.place && a.to === b.to && a.spring === b.spring && Math.floor(a.year / 10) === Math.floor(b.year / 10) && a.year >= 1994 === b.year >= 1994;
     function roll() {
       const d = S.speed < -.5 ? -1 : 1, m = here(); if (!marks.length || alike(m, marks[marks.length - 1])) return;
       m.d = d; m.X = S.cam + d * (S.W * .56 * 460 / foc + 30); if (marks.push(m) > 14) marks.shift();
       for (const key of [...chunks.keys()]) { const b = Math.floor(key / 1e7 + .5), len = BAND[b][2], x = (key - b * 1e7) * len; if (d > 0 ? x + len > m.X : x < m.X) chunks.delete(key); }
     }
-    const kind = X => { const m = land(X); return stretchOf(at(X), m.place, m.year); };
+    const kind = X => { const m = land(X); return stretchOf(at(X), m.place, m.year, m.to, S.ride); };
     function spans(a, b) {
       const R = rd(), out = []; let x = Math.floor(a / routeLen) * routeLen;
       while (x < b) for (const [n, l] of R.route) {
-        if (x + l > a && x < b) { let p = x; for (const c of marks.map(m => m.X).filter(c => c > x && c < x + l).sort((i, j) => i - j).concat(x + l)) { if (c <= p) continue; const m = land((p + c) / 2), k = stretchOf(n, m.place, m.year), o = out[out.length - 1]; if (o && o[1] === p && o[2] === k && p > x) o[1] = c; else out.push([p, c, k]); p = c; } }
+        if (x + l > a && x < b) { let p = x; for (const c of marks.map(m => m.X).filter(c => c > x && c < x + l).sort((i, j) => i - j).concat(x + l)) { if (c <= p) continue; const m = land((p + c) / 2), k = stretchOf(n, m.place, m.year, m.to, S.ride), o = out[out.length - 1]; if (o && o[1] === p && o[2] === k && p > x) o[1] = c; else out.push([p, c, k]); p = c; } }
         x += l;
       }
       return out;
@@ -400,7 +419,7 @@ const RIDE = (() => {
     function chunk(b, i) {
       const key = b * 1e7 + i; let c = chunks.get(key); if (c) return c;
       const [z0, z1, len] = BAND[b], r = rng(hash(`${S.ride}|${b}|${i}`)), out = [], X0 = i * len, m = land(X0 + len / 2), k = kind(X0 + len / 2), K = STRETCH[k];
-      const put = (n, X, z, v = Math.floor(r() * 4), up = 0) => { if (SPR[n]) out.push({ n, X, z, v, up, y: m.year, f: !FACE[n] && !["cinema", "hoarding", "billboardLed", "motel", "gas"].includes(n) && r() < .5 }); };
+      const put = (n, X, z, v = Math.floor(r() * 4), up = 0) => { if (SPR[n]) out.push({ n, X, z, v, up, y: m.year, f: !FACE[n] && !["taj", "cinema", "hoarding", "billboardLed", "motel", "gas"].includes(n) && r() < .5 }); };
       if (K.city) {
         const set = b === 1 ? K.city : K.tall;
         if (b === 1) { let x = X0; while (x < X0 + len) { const n = pick(r, set), w = SPR[n][0]; put(n, x + w / 2, (n === "tower" ? 44 : 27) + r() * 1.2); x += w * (K.tight ? .9 : 1) + (K.tight ? 0 : r() * 3); } if (r() < .55) put(pick(r, K.mark), X0 + r() * len, 42 + r() * 12); }
@@ -414,8 +433,9 @@ const RIDE = (() => {
         if (b === 0 && K.wall) for (let x = X0; x < X0 + len; x += 6) out.push({ n: "parapet", X: x + 3, z: 7.4, v: 0, up: 0 });
         if (b === 0 && r() < .3) put(rd().window === "taxi" || rd().sway === "road" ? "kmstone" : "scrub", X0 + r() * len, 7);
         if (m.spring && b === 1 && !wet) for (let q = 0; q < 3; q++) put("blossom", X0 + r() * len, 24 + r() * 30);
+        if (K.taj && b === 2 && i % 2 === 0) put("taj", X0 + len / 2, 150);
         if (b === 3 && wet && wet[1] > 400) out.length = 0;
-        if (b === 3 && wet && wet[1] <= 400) for (let q = 0; q < 26; q++) put(pick(r, k === "lake" ? ["deodar", "pine", "poplar", "hillHouse"] : ["mango", "palm", "neem"]), X0 + r() * len, 270 + r() * 90);
+        if (b === 3 && wet && wet[1] <= 400) for (let q = 0; q < 26; q++) put(pick(r, k === "lake" ? ["deodar", "pine", "poplar", "hillHouse"] : k === "bayou" ? ["oak", "elm", "oak", "cypress"] : ["mango", "palm", "neem"]), X0 + r() * len, 270 + r() * 90);
       }
       out.sort((a, b2) => b2.z - a.z); chunks.set(key, out); return out;
     }
@@ -478,7 +498,8 @@ const RIDE = (() => {
       if (L.sun && L.sunA > .01) { const x = W * .69, y = hy - vh * L.sy * .94, m = L.moon, rr = vh * (m ? .055 : .06 + .03 * (1 - L.sy)); ctx.globalAlpha = L.sunA; const q = ctx.createRadialGradient(x, y, 0, x, y, vh * (m ? .7 : 1.25)); q.addColorStop(0, css(L.sun, m ? .5 : .85)); q.addColorStop(.12, css(L.sun, m ? .18 : .3 * L.glow)); q.addColorStop(1, css(L.sun, 0)); ctx.fillStyle = q; ctx.fillRect(-40, -40, W + 80, hy + 60); ctx.fillStyle = css(L.sun); ctx.beginPath(); ctx.arc(x, y, rr, 0, TAU); ctx.fill(); if (m) { ctx.fillStyle = "rgba(150,160,190,.22)"; for (const [a, b, c] of [[-.3, -.2, .22], [.2, .1, .3], [-.1, .45, .16], [.35, -.4, .12]]) { ctx.beginPath(); ctx.arc(x + a * rr, y + b * rr, c * rr, 0, TAU); ctx.fill(); } } ctx.globalAlpha = 1; }
       const cover = L.rain || L.over; for (const c of sky) { const w = c.c.width * c.k * W / 900 * (1 + cover * .9), h = c.c.height * c.k * W / 900 * (1 + cover * .5), x = ((c.x * (W + w * 2) - S.cam * .05 * c.v - t * 3 * c.v) % (W + w * 2) + W + w * 2) % (W + w * 2) - w; tint(c.c, L.cloud); ctx.globalAlpha = lerp(.72, .95, cover) * (1 - .45 * L.night); ctx.drawImage(tinted(c, L.cloud), x, top + c.y * vh * (1 - cover * .4) - h * .4, w, h); } ctx.globalAlpha = 1;
       if (L.night < .4 && !cover) { ctx.strokeStyle = css(mix(L.top, "#1a1a24", .55), .6 * clamp((.4 - L.night) * 6, 0, 1)); ctx.lineWidth = 1.4; for (let i = 0; i < 7; i++) { const x = ((W * 1.3 - (t * 14 + i * 26 + Math.sin(i * 9) * 20)) % (W * 1.5) + W * 1.5) % (W * 1.5) - W * .1, y = top + vh * (.36 + .05 * Math.sin(i * 2.3) + .02 * Math.sin(t + i)), f = Math.sin(t * 6 + i) * 2.4; ctx.beginPath(); ctx.moveTo(x - 6, y - 2 - f); ctx.quadraticCurveTo(x - 2, y - 3, x, y); ctx.quadraticCurveTo(x + 2, y - 3, x + 6, y - 2 - f); ctx.stroke(); } }
-      if (hills) { const hh = vh * hills.h * 2.6, ww = hh * 2400 / 420 * HW, ox = ((S.cam * .035 * foc / 900) % ww + ww) % ww; for (let x = -ox - 40; x < W + 40; x += ww) { ctx.drawImage(hills.c, x, hy - hh + 1, ww + 1, hh); if (L.night > .03) { ctx.globalAlpha = L.night; ctx.drawImage(hills.n, x, hy - hh + 1, ww + 1, hh); ctx.globalAlpha = 1; } } const f = ctx.createLinearGradient(0, hy - hh, 0, hy); f.addColorStop(0, css(L.haze, .02)); f.addColorStop(1, css(L.haze, .6)); ctx.fillStyle = f; ctx.fillRect(-40, hy - hh, W + 80, hh + 2); }
+      if (ridge !== ridgeOf()) { hillsWas = hills; makeHills(); hillsAt = S.still ? -99 : S.t; }
+      const ridges = [[hillsWas, 1 - clamp((S.t - hillsAt) / 7, 0, 1)], [hills, clamp((S.t - hillsAt) / 7, 0, 1)]]; for (const [hills, a] of ridges) if (hills && a > 0) { const hh = vh * hills.h * 2.6, ww = hh * 2400 / 420 * HW, ox = ((S.cam * .035 * foc / 900) % ww + ww) % ww; ctx.globalAlpha = a; for (let x = -ox - 40; x < W + 40; x += ww) { ctx.drawImage(hills.c, x, hy - hh + 1, ww + 1, hh); if (L.night > .03) { ctx.globalAlpha = a * L.night; ctx.drawImage(hills.n, x, hy - hh + 1, ww + 1, hh); ctx.globalAlpha = a; } } const f = ctx.createLinearGradient(0, hy - hh, 0, hy); f.addColorStop(0, css(L.haze, .02)); f.addColorStop(1, css(L.haze, .6)); ctx.fillStyle = f; ctx.fillRect(-40, hy - hh, W + 80, hh + 2); ctx.globalAlpha = 1; }
     }
     const tint = () => {}, tinted = (c, colr) => { const k = colr.map(v => v >> 4).join(); if (c.k2 !== k) { c.k2 = k; c.t ??= canvas(c.c.width, c.c.height); const x = c.t.getContext("2d"); x.globalCompositeOperation = "source-over"; x.clearRect(0, 0, c.t.width, c.t.height); x.drawImage(c.c, 0, 0); x.globalCompositeOperation = "source-atop"; x.fillStyle = css(colr); x.fillRect(0, 0, c.t.width, c.t.height); } return c.t; };
     const lit = (c, L, z) => { c = col(c); const b = [c[0] * L.land[0], c[1] * L.land[1], c[2] * L.land[2]].map(v => clamp(v, 0, 255)); return mix(b, L.haze, clamp(1 - Math.exp(-z / 340), 0, .92)); };
@@ -629,7 +650,7 @@ const RIDE = (() => {
       // same ride the light and weather over some ten seconds, and the new place comes up along the way; another
       // ride comes through mist. A jump by hand does the same quickly; `cut` (running through the years) at once.
       set(o) {
-        const n = { ride: o.ride || S.ride, place: o.place || S.place, year: o.year || S.year, seed: o.seed ?? S.seed }, first = !S.light, now = first || S.still || o.cut, ride = n.ride !== S.ride, was = here();
+        const n = { ride: o.ride || S.ride, place: o.place || S.place, year: o.year || S.year, seed: o.seed ?? S.seed, to: o.to || "" }, first = !S.light, now = first || S.still || o.cut, ride = n.ride !== S.ride, was = here();
         S.weather = o.weather || ""; if (o.pace) S.wantPace = o.pace; S.bpm = 0; S.veilIn = o.auto ? 3 : .7; S.veilOut = o.auto ? 4 : 1.3;
         if (o.tod && o.tod !== S.tod) { S.from = S.light || TOD[S.tod]; S.tod = o.tod; S.mixT = now ? 1 : 0; S.mixD = !o.auto ? 2 : ride ? 7 : 10; S.lightTod = null; if (!now && !ride && S.mirror) reframe(S.mixD); }
         if (now && (ride || first)) { S.then = null; S.veil = 0; Object.assign(S, n); sprites.clear(); S.light = null; S.wipe = S.still ? 0 : 1; build(); reframe(0); }

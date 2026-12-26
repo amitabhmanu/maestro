@@ -28,6 +28,7 @@ import gzip
 import hashlib
 import json
 import re
+import unicodedata
 import urllib.parse
 from difflib import SequenceMatcher
 from pathlib import Path
@@ -44,6 +45,7 @@ TUNE_ORIGINS = {"western": "Western pop", "latin": "Latin and Caribbean", "midea
                 "asian": "East and Southeast Asian", "pakistani": "Pakistani", "folk": "Folk and traditional",
                 "classical": "Classical and film scores"}
 ONE_HIT = Path("maestros/atlas/one-hit-wonders.csv")
+TITLE_SCENES = Path("maestros/atlas/lexicon/title_scenes.tsv")  # what words in a title say of the scene
 NETWORK = Path("maestros/atlas/network.tsv")  # register<TAB>centre: registers whose people network the atlas shows
 NETWORK_SAMPLES = 300  # betweenness sources sampled per register
 
@@ -458,12 +460,65 @@ def _gem_ragas(u: dict[str, Any]) -> list[str]:
     return [s["n"] for s in sorted(rows, key=lambda s: (s["st"] != "confirmed", -len(s.get("src") or [])))]
 
 
+HOURS = ("sunrise", "dawn", "morning", "noon", "gold", "dusk", "moon", "night")
+AIRS = ("clear", "rain", "overcast", "mist", "breeze", "spring")
+SCENES = ("sea", "river", "hills", "flowers", "village", "town", "farm", "mustard", "desert", "prairie", "forest",
+          "temple", "taj", "bombay")
+
+
+def _fold_word(w: str) -> str:
+    """One key for a romanised word's spellings: Raat = Rat, Chaandni = Chandni, Hawa = Hava, Neend = Nind."""
+    w = "".join(ch for ch in unicodedata.normalize("NFD", w.lower()) if "a" <= ch <= "z").replace("w", "v")
+    return re.sub(r"(.)\1+", r"\1", w.replace("ee", "i").replace("oo", "u"))
+
+
+def title_rules(path: Path = TITLE_SCENES) -> list[tuple[list[tuple[bool, list[str]]], dict[str, str]]]:
+    """The rows of `title_scenes.tsv` as ([(whole title?, folded words)], {t: hour, x: air, at: place})."""
+    out = []
+    for r in _rows(path):
+        got = {k: (r.get(c) or "").strip() for k, c in (("t", "hour"), ("x", "air"), ("at", "place"))}
+        for k, allowed in (("t", HOURS), ("x", AIRS), ("at", SCENES)):
+            if got[k] and got[k] != "-" and got[k] not in allowed:
+                raise ValueError(f"{path}: {got[k]!r} in {r['pattern']!r} is not one of {', '.join(allowed)}")
+        pats = [(p.startswith("="), [_fold_word(w) + ("*" if w.endswith("*") else "") for w in p.lstrip("=").split()])
+                for p in r["pattern"].split("|")]
+        out.append((pats, {k: v for k, v in got.items() if v}))
+    return out
+
+
+def title_scene(title: str, rules: list[tuple[list[tuple[bool, list[str]]], dict[str, str]]]) -> dict[str, Any]:
+    """What a title says of its scene: hour `t`, air `x`, place `at` and the title's words that say so, `q`."""
+    words = [(w, _fold_word(w)) for w in re.findall(r"[^\W\d_]+", title or "")]
+    words = [(w, f) for w, f in words if f]
+    out: dict[str, Any] = {}
+    said: list[tuple[int, str]] = []
+    for pats, gives in rules:
+        new = {k: v for k, v in gives.items() if k not in out}
+        if not new:
+            continue
+        for whole, pat in pats:
+            n = len(pat)
+            i = next((i for i in range(len(words) - n + 1) if all(
+                f.startswith(p[:-1]) if p.endswith("*") else f == p for p, (_, f) in zip(pat, words[i:i + n]))), None)
+            if i is None or (whole and n != len(words)):
+                continue
+            out.update(new)
+            if any(v != "-" for v in new.values()):
+                said.append((i, " ".join(w for w, _ in words[i:i + n])))
+            break
+    out = {k: v for k, v in out.items() if v != "-"}
+    if out:
+        out["q"] = [q for _, q in sorted(dict.fromkeys(said))]
+    return out
+
+
 def gem_lens(tags: list[dict[str, Any]], snaps: dict[str, dict[str, Any]], shards: dict[str, dict[str, Any]],
-             reg_films: dict[str, dict[int, dict[str, Any]]] | None = None) -> dict[str, Any]:
+             reg_films: dict[str, dict[int, dict[str, Any]]] | None = None, scenes: Any = ()) -> dict[str, Any]:
     """The gem tags visitors see, each with its song's tags, whether it is a rare gem (low popularity), its
     container and how to hear it. A register song's tag (`maestro` = the register slug) takes its film's tags
     from `reg_films` ({register: {film id: film shard row}}) and carries `reg`, `film` and `decade` for its film page.
-    A raga-based song names its ragas (`r`); `ragas` gives each one's traditional time, season and mood."""
+    A raga-based song names its ragas (`r`); `ragas` gives each one's traditional time, season and mood. What a
+    title says of its scene (`title_scene`, with the rules `scenes`) is `s`."""
     out = []
     ragas: dict[str, Any] = {}
     for t in tags:
@@ -501,6 +556,9 @@ def gem_lens(tags: list[dict[str, Any]], snaps: dict[str, dict[str, Any]], shard
                 info = (style.get("table") or {}).get(n) or {}
                 ragas.setdefault(n, {k: info[k] for k in ("time", "season", "mood") if info.get(k)})
         out.append(row)
+    for g in out:
+        if said := title_scene(g.get("title") or "", scenes):
+            g["s"] = said
     return {"format": "maestro-atlas-gems/2", "gems": out, "ragas": ragas}
 
 
@@ -1057,7 +1115,7 @@ def build(web: Path, atlas_dir: Path = A.DEFAULT_DIR, catalogue: Path | None = N
     gem_file = web / "canon" / "gem-tags.json"
     tags = json.loads(gem_file.read_text(encoding="utf-8")).get("tags", []) if gem_file.exists() else []
     reg_films = {slug: {f["id"]: f for films in sh.values() for f in films} for slug, sh in reg_shards.items()}
-    lenses["gems"] = gem_lens(tags, snaps, canon_shards, reg_films)
+    lenses["gems"] = gem_lens(tags, snaps, canon_shards, reg_films, title_rules(atlas_dir / "title_scenes.tsv"))
     words = {}
     for slug in snaps:
         wp = web / "canon" / "words" / f"{slug}.json"

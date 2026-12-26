@@ -222,3 +222,34 @@ def test_gem_lens_media_and_register_songs():
     assert out[0]["a"] == "https://archive.org/download/x/a%20b.mp3" and out[0]["e"].startswith("https://archive.org/embed/")
     assert out[0]["v"].endswith("abcdefghijk") and out[0]["c"] == "Film" and out[0]["rare"] and out[0]["reach"] == 12
     assert out[1]["w"] == ["bw-early-sound"] and out[1]["film"] == 920 and out[1]["decade"] == "1940s" and out[1]["by"] == ["K L Saigal"]
+
+
+def test_title_scene_reads_hour_weather_and_place():
+    from maestro.atlasbuild import title_rules, title_scene
+
+    rules = title_rules()
+
+    def of(title):
+        s = title_scene(title, rules)
+        return s.get("t"), s.get("x"), s.get("at")
+
+    assert of("Ye Rat Ye Chandani Phir Kahan, Sun Ja Dil Ki Dastan") == ("moon", None, None)
+    assert of("Yeh Raat Yeh Chaandni")[0] == "moon" and of("Suhani Raat Dhal Chuki")[0] == "night"
+    assert of("Ye Parbaton Ke Dayare Ye Sham Ka Dhuan") == ("dusk", "mist", "hills")
+    assert of("Zindagi Bhar Nahin Bhulegi Vo Barasat Ki Rat")[:2] == ("night", "rain")
+    assert title_scene("Ye Rat Ye Chandani", rules)["q"] == ["Chandani"]
+    # words that only look like clues
+    assert title_scene("Pal Pal Dil Ke Pas", rules) == {} == title_scene("Tera Ghata", rules)
+    assert of("Raindrops Keep Fallin' on My Head") == (None, "rain", None)
+    assert of("Badal Jae Agar Malee")[1] is None and of("Vrindavan Ka Krishn Kanhaiya Sabaki Ankhon Ka Tara")[0] is None
+    assert of("Khamoshee Barason Hai") == (None, None, None)
+
+
+def test_title_scenes_name_places_and_airs_the_ride_can_draw():
+    from pathlib import Path
+
+    from maestro.atlasbuild import AIRS, SCENES
+
+    js = Path("src/maestro/explorer/ride.js").read_text(encoding="utf-8")
+    at, wx = js.split("const AT = {")[1].split("};")[0], js.split("const WX = {")[1].split("};")[0]
+    assert all(f"{s}: [" in at for s in SCENES) and all(f"{a}:" in wx for a in AIRS)

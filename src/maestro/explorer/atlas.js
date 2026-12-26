@@ -1982,6 +1982,10 @@ const ATLAS = (() => {
   // a raga's traditional hour (its prahar) as the ride's time of day, and its season or mood as the weather
   const GM_PRAHAR = { d1: "sunrise", d2: "morning", d3: "noon", d4: "gold", n1: "dusk", n2: "moon", n3: "night", n4: "dawn" };
   const GM_HOUR = { d1: "6 to 9 am", d2: "9 am to noon", d3: "noon to 3 pm", d4: "3 to 6 pm", n1: "6 to 9 pm", n2: "9 pm to midnight", n3: "midnight to 3 am", n4: "3 to 6 am" };
+  // the hour, weather and place a title names, in words
+  const GM_TIME = { sunrise: "sunrise", dawn: "first light", morning: "morning", noon: "broad daylight", gold: "golden hour", dusk: "dusk", moon: "moonlight", night: "night" };
+  const GM_WEATHER = { clear: "a clear sky", rain: "rain", overcast: "low cloud", mist: "mist", breeze: "a breeze", spring: "spring blossom" };
+  const GM_AT = { sea: "by the sea", river: "by a river", hills: "in the mountains", flowers: "among flowers", village: "through a village", town: "through the town", farm: "through farmland", mustard: "through mustard fields", desert: "across dry country", prairie: "across the prairie", forest: "through forest", temple: "past temples", taj: "past the Taj Mahal", bombay: "through Bombay" };
   const GM_AIR = [[/pathos|renunciation|grave|serious/, "overcast"], [/longing|devotional|seren|meditative|tender/, "mist"], [/joy|cheerful|playful|passionate|heroic|restless/, "breeze"], [/romantic/, "clear"]];
   const gemKey = s => String(s || "").toLowerCase().normalize("NFD").replace(/[^a-z\u0900-\u097f]+/g, "").replace(/ph/g, "f").replace(/[aeiouyh]+/g, "").replace(/(.)\1+/g, "$1");
   async function gemsData() {
@@ -1999,7 +2003,7 @@ const ATLAS = (() => {
       was.tags.push(g);
       if (!was.a && g.a) Object.assign(was, { a: g.a, ap: g.ap });
       if (g.e && !/youtube/.test(was.e || "")) was.e = g.e;
-      if (!was.v && g.v) was.v = g.v;
+      if (!was.v && g.v) was.v = g.v; if (!was.s && g.s) was.s = g.s;
       if (was.reg && !g.reg) Object.assign(was, { reg: null, canon: g.canon, unit: g.unit });
       was.rare = was.rare || g.rare;
       for (const f of ["p", "g", "w", "r"]) was[f] = [...new Set([...(was[f] || []), ...(g[f] || [])])];
@@ -2032,10 +2036,11 @@ const ATLAS = (() => {
   const gemTitle = g => String(g.title || "").replace(/[\s.…]+$/, "");
   // a dark night only where there are lights to see; out in the country the moon is up
   const gemRaga = g => { const n = (g.r || []).find(r => (GM.ragas[r] || {}).time || (GM.ragas[r] || {}).season) || (g.r || [])[0]; return n ? { n, ...GM.ragas[n] } : null; };
-  const gemAir = g => { const r = gemRaga(g); if (!r) return ""; if (r.season === "monsoon") return "rain"; if (r.season === "spring") return "spring"; const first = String(r.mood || "").split(/[,;]/)[0]; return (GM_AIR.find(([re]) => re.test(first)) || [0, ""])[1]; };
+  // what the title itself says of the hour, the weather and the place comes first (title_scenes.tsv), then the raga, then its mood
+  const gemAir = g => { if ((g.s || {}).x) return g.s.x; const r = gemRaga(g); if (!r) return ""; if (r.season === "monsoon") return "rain"; if (r.season === "spring") return "spring"; const first = String(r.mood || "").split(/[,;]/)[0]; return (GM_AIR.find(([re]) => re.test(first)) || [0, ""])[1]; };
   const gemGuess = g => { const b = (g.g || []).map(t => GM_PACE[t]).filter(Boolean); return b.length ? b.reduce((x, y) => x + y) / b.length : 0; };
   const gemPace = bpm => Math.max(.5, Math.min(1.8, bpm / 96));
-  const gemSky = (g, ride) => { const raga = gemRaga(g); if (raga && raga.time) return GM_PRAHAR[raga.time]; for (const t of g.g || []) if (GM_MOOD[t] && ride !== "local") { const m = GM_MOOD[t][g.h % GM_MOOD[t].length]; return m === "night" && !["taxi", "metro", "highway"].includes(ride) ? "moon" : m; } const T = RIDE.RIDES[ride].tods; return T[g.h % T.length]; };
+  const gemSky = (g, ride) => { const t = (g.s || {}).t; if (t) return t === "night" && !["taxi", "metro", "highway", "local"].includes(ride) ? "moon" : t; const raga = gemRaga(g); if (raga && raga.time) return GM_PRAHAR[raga.time]; for (const t of g.g || []) if (GM_MOOD[t] && ride !== "local") { const m = GM_MOOD[t][g.h % GM_MOOD[t].length]; return m === "night" && !["taxi", "metro", "highway"].includes(ride) ? "moon" : m; } const T = RIDE.RIDES[ride].tods; return T[g.h % T.length]; };
   let rideLoad = null;
   const loadRide = () => rideLoad ??= Promise.all(["ride.js", "tempo.js", "folk.js"].map(src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => { rideLoad = null; no(new Error("Could not load the ride.")); }; document.head.appendChild(s); })));
   async function gemsPage() {
@@ -2126,8 +2131,9 @@ const ATLAS = (() => {
   }
   // the line that says what sets the hour, the weather and the speed
   function gemMood(g) {
-    const el = grEl(".gr-mood"); if (!el) return; const r = gemRaga(g), air = gemAir(g), guess = gemGuess(g), out = [];
-    if (r) out.push(`<a href="${esc(ragaHref(r.n))}">Raga ${esc(r.n)}</a>${r.time ? `, sung ${GM_HOUR[r.time]}` : ""}${air ? `: ${esc(RIDE.WX_NAME[air])}` : ""}`);
+    const el = grEl(".gr-mood"); if (!el) return; const r = gemRaga(g), air = gemAir(g), guess = gemGuess(g), out = [], s = g.s;
+    if (s) out.push(`The title says ${s.q.map(q => `<i>${esc(q)}</i>`).join(", ")}: ${[GM_TIME[s.t], GM_WEATHER[s.x], GM_AT[s.at]].filter(Boolean).join(", ")}`);
+    if (r) out.push(`<a href="${esc(ragaHref(r.n))}">Raga ${esc(r.n)}</a>${r.time && !(s && s.t) ? `, sung ${GM_HOUR[r.time]}` : ""}${air && !(s && s.x) ? `: ${esc(RIDE.WX_NAME[air])}` : ""}`);
     out.push(GM.bpm ? `about ${Math.round(GM.bpm)} beats a minute, heard as it plays` : guess ? `${guess < 86 ? "a slow" : guess > 108 ? "a quick" : "a middling"} pace, guessed from its mood` : "an even pace");
     el.innerHTML = out.join(" · "); el.title = el.textContent;
   }
@@ -2144,7 +2150,7 @@ const ATLAS = (() => {
   // ---- the ride: which song, which line, which year
   function gemGo(g, on = GM.on, auto = false) {
     const G = GM.data; GM.cur = g; GM.msg = ""; GM.on = on; GM.line = G.lines.find(l => l.id === g.pw) || GM.line || G.lines[0]; GM.year = g.yr ? g.at : (GM.line.all[0] || {}).at;
-    if (GM.ride) { const ride = gemRide(g); GM.ride.set({ ride, year: g.yr || 1960, place: g.place, tod: gemSky(g, ride), weather: gemAir(g), pace: gemPace(gemGuess(g) || 96), seed: g.h, auto }); GM.folk.set({ ride, year: g.yr || 1960, place: g.place, seed: g.h }); GM.dirty = true; }
+    if (GM.ride) { const ride = gemRide(g); GM.ride.set({ ride, year: g.yr || 1960, place: g.place, tod: gemSky(g, ride), weather: gemAir(g), to: (g.s || {}).at, pace: gemPace(gemGuess(g) || 96), seed: g.h, auto }); GM.folk.set({ ride, year: g.yr || 1960, place: g.place, seed: g.h }); GM.dirty = true; }
     if (on) { if (typeof soundStop === "function") soundStop(); if (D.cur) { D.cur = null; drawDock(); } gemMedia(g); gemSign(g); } else gemHush();
     gemDraw();
   }

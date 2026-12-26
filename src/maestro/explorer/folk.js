@@ -29,7 +29,22 @@ const FOLK = (() => {
     mambo: [["fan", { sleeve: "bare" }], ["wave", { sleeve: "bangles" }], ["gaze", { hair: "panama", tache: 1 }], ["point", { sleeve: "coat" }], ["sip", { cup: "bottle", hair: "panama", sleeve: "coat" }], ["tap", { sleeve: "watch" }]],
     riviera: [["scarf", { hair: "scarf", woman: 1, shades: 1 }], ["camera", { sleeve: "bare" }], ["point", { sleeve: "bare" }], ["wave", { sleeve: "bare" }], ["tap", { sleeve: "watch" }]] };
   const CAR = { hills: "coat", taxi: "kurta", pickup: "shirt", mambo: "coat", riviera: "shirt" };  // the driver's sleeve
-  const HOLD = { sip: 11, point: 6, wave: 5.5, gaze: 12, scarf: 13, child: 11, bar: 10, fan: 9, paper: 13, radio: 12, phone: 10, camera: 9, harp: 12, strum: 13, knit: 12, strap: 14, tap: 11 };
+  // What people do turns with the hour and the weather: how likely each moment is at [dawn, day, midday heat, dusk,
+  // night], and what rain does to it. A moment with no chance now is not begun, and one under way is ended.
+  const WHEN = { sip: [4, 1, .5, 3, .5], point: [1.5, 2, 1, 1.5, .4], wave: [1, 2, 1, .7, 0], gaze: [1.5, 1.5, 1, 2, 1], scarf: [1, 2, 2, 1, .4], child: [.8, 2, 1.5, .8, 0], bar: [1, 1, 1, 1, .7], fan: [0, .5, 5, .3, 0], paper: [3, 1.5, .8, .3, 0], radio: [.7, .8, .8, 3, 1.5], phone: [1, 1, 1, 1.5, 1.2], camera: [1.5, 2, 1, 2, 0], harp: [.5, 1, .8, 3, 2.5], strum: [.5, 1, .8, 3, 2], knit: [.5, 2, 1.5, 1.5, .5], strap: [1, 1, 1, 1, 1], tap: [.5, 1, 1, 1, .5],
+    doze: [1.5, .1, 1, .2, 6], yawn: [4, 0, .1, .3, 2], shade: [.6, .8, 4, .6, 0], lamp: [.3, 0, 0, 1.5, 4], pray: [5, 0, 0, 0, 0], drops: [0, 0, 0, 0, 0] };
+  const WET = { drops: 6, sip: 2, fan: 0, shade: 0, camera: .2, wave: .3, pray: .5, scarf: .5 };
+  const hourOf = R => ({ sunrise: 0, dawn: 0, morning: 1, cloudy: 1, rain: 1, noon: 2, gold: 1, dusk: 3 })[R.tod] ?? 4, wetness = R => /rain/i.test(R.tod) || R.weather === "rain";
+  // what anyone may do on a ride, whoever they are: sleep, yawn, shade the eyes, hold a hand out into the rain, light a
+  // lantern where there was no electric light, and greet the sunrise with joined hands on the older rides of India
+  function also(ride, year, list) {
+    const faces = list.filter(x => x[1].hair && x[0] !== "child").map(x => x[1]), arms = list.filter(x => x[0] === "point" || x[0] === "wave").map(x => x[1]), f = i => ({ ...(faces[i % faces.length] || { hair: "short" }), shades: 0, cans: 0 }), out = [["doze", f(0)], ["doze", f(1)], ["yawn", f(1)], ["shade", f(0)]];
+    if (ride !== "metro") for (const a of arms) out.push(["drops", a]);
+    if (year < { steam: 9999, golden: 1958, painted: 1965, byroad: 1970, boxcar: 1960 }[ride]) out.push(["lamp", arms[0] || { sleeve: "shirt" }]);
+    if (["steam", "golden", "byroad", "express"].includes(ride)) out.push(["pray", { sleeve: "bangles" }]);
+    return out;
+  }
+  const HOLD = { doze: 16, yawn: 5.5, shade: 9, lamp: 12, pray: 8, drops: 10, sip: 11, point: 6, wave: 5.5, gaze: 12, scarf: 13, child: 11, bar: 10, fan: 9, paper: 13, radio: 12, phone: 10, camera: 9, harp: 12, strum: 13, knit: 12, strap: 14, tap: 11 };
 
   // ---- drawing: every part is laid with a thread of outside light round it, so that fingers part from each other
   function tools(c, K) {
@@ -61,6 +76,8 @@ const FOLK = (() => {
     point(T) { finger(T, 3, [.5, 1.75, 1.2], { x: .8, y: .27, k: .9 }); finger(T, 2, [.42, 1.8, 1.2], { x: .9, y: .15, k: .86 }); finger(T, 1, [.34, 1.85, 1.2], { x: .97, y: -.02, k: .82 }); finger(T, 0, [-.03, .05, .04], { y: -.2, k: 1.05 }); palm(T); thumb(T, .12, .3, .38, -.16); },
     // round a cup, a stick or a bar held across the fingers
     grip(T, o) { const r = o.r ?? .42; palm(T); [3, 2, 1, 0].forEach(i => finger(T, i, [.05 + (i - 1.5) * .03, .28, .35 + (o.curl || 0)], { x: FINGERS[i][0] - .1, y: FINGERS[i][1] * 1.08, k: r / .42 * .62 })); if (o.thumb !== 0) thumb(T, o.thumb ?? -.5, .5, .42, -.22); },
+    // seen from its edge: a palm held level, over the eyes or out to the rain
+    flat(T, o) { for (const i of [3, 2, 1, 0]) finger(T, i, [-.02 + (3 - i) * .03, -.1, -.16].map(b => b * (o.up ?? 1)), { x: .92 + (3 - i) * .05, y: .06 - (3 - i) * .035, k: 1 }); T.blob([[-.14, -.2], [.3, -.12], [.75, -.06], [1.1, -.12], [1.14, .12], [.7, .3], [.2, .3], [-.14, .24]]); if (!o.tuck) thumb(T, -.75, .5, .3, -.02); },
     pinch(T, o) { finger(T, 3, [.1 + (o.pinky ? -.35 : 0), o.pinky ? .5 : 1.3, .6], { y: .26 }); finger(T, 2, [.18, 1.25, .8], { y: .12 }); finger(T, 1, [.08, 1.0, .55]); palm(T); finger(T, 0, [-.12, .78, .5]); thumb(T, -.12, .52, .36, -.1); } };
   // each pose as one shape, with the wrist joined to the arm
   for (const n of Object.keys(HAND)) { const f = HAND[n]; HAND[n] = (T, o = {}) => T.whole(() => { f(T, o); T.oval(-.06, 0, .24, .215); }); }
@@ -92,13 +109,14 @@ const FOLK = (() => {
     const w = p.woman, kid = p.kid, wind = K.wind, H = p.hair, shape = PROFILE.map(([x, y]) => { const n = x > .4 && y > .48 && y < .7 ? (x - .4) * (kid ? .5 : w ? .74 : 1) : x - .4; return [.4 + (x > .4 ? n : x - .4), y]; });
     // shoulders and neck, which go down behind the sill
     T.blob([[-.36, 1.0], [.06, 1.08], [.1, 1.36], [.32, 1.58], [.62, 1.95], [.74, 2.7], [.74, 4], [-1.4, 4], [-1.4, 1.8], [-.6, 1.48]], K.cloth);
-    c.save(); c.translate(-.05, 1.2); c.rotate(p.tilt || 0); c.translate(.05, -1.2);
+    if (p.shawl) { T.blob([[-.5, 1.12], [.02, 1.3], [.36, 1.52], [.74, 1.95], [.9, 2.8], [.9, 4], [-1.5, 4], [-1.5, 1.7]], K.shawl); T.line([[.0, 1.36], [.32, 1.62], [.64, 2.05], [.78, 2.8]], .03, K.fold); T.line([[-.2, 1.4], [.1, 1.72], [.34, 2.2], [.44, 2.9]], .03, K.fold); }
+    c.save(); c.translate(-.05, 1.2); c.rotate(p.tilt || 0); if (p.shut) K = { ...K, wind: K.wind * .3 }; c.translate(.05, -1.2);
     const stream = (x, y, n, len, wd, f = K.ink, dir = -1) => { for (let k = 0; k < n; k++) { const q = []; for (let i = 0; i <= 8; i++) { const u = i / 8; q.push([x + dir * u * len * (.25 + .75 * wind), y + k * .1 + u * len * (1 - wind) * .95 + Math.sin(u * 5.5 - t * 5.5 + k * .9) * .11 * u * (wind + .12), wd * (1 - u * .82)]); } T.chain(q, f, .6); } };
     if (H === "long") { T.blob([[.2, .02], [-.2, -.08], [-.55, .2], [-.62, 1], [-.66, 1.9], [-.2, 2.0], [-.08, 1.2], [.05, .5]]); }
     const hair = HAIR[H]; if (hair) T.blob(hair); T.blob([...shape, [-.3, 1.32], [-.5, .7], [-.5, .25], [-.15, -.01]]); if (hair) { T.blob(hair, K.ink, 0); T.line([...hair.slice(-3), hair[0]], .014, K.fold); }
     // the ear, the eye with its lashes, and what light there is on them
     if (!["pallu", "scarf", "long", "bob"].includes(H)) T.line([[-.1, .5], [-.15, .42], [-.08, .37], [-.01, .44], [-.05, .56], [-.08, .64]], .016, K.fold);
-    const blink = (t + (p.ph || 0)) % 4.3 < .14; if (!p.shades) { T.line([[.25, .455], [.31, blink ? .468 : .432], [.375, blink ? .478 : .44]], .012, K.fold); if (w || kid) T.line([[.37, blink ? .475 : .44], [.43, blink ? .5 : .415]], .013); }
+    const blink = p.shut || (t + (p.ph || 0)) % 4.3 < .14; if (!p.shades) { T.line([[.25, .455], [.31, blink ? .468 : .432], [.375, blink ? .478 : .44]], .012, K.fold); if (w || kid) T.line([[.37, blink ? .475 : .44], [.43, blink ? .5 : .415]], .013); }
     if (w && !kid) { T.line([[-.07, .66], [-.07, .72]], .012, K.gold); T.oval(-.07, .77, .042, .06, K.gold, 0, .5); if (H === "pallu") T.oval(.452, .655, .012, .014, K.gold, 0, 0); }
     if (p.tache) T.blob([[.37, .695], [.45, .71], [.478, .748], [.36, .762], [.22, .775], [.2, .74]], K.ink, 0);
     if (p.beard) T.blob([[.41, .72], [.46, .755], [.43, .86], [.44, 1.0], [.34, 1.2], [.12, 1.26], [-.05, 1.0], [-.1, .62], [.0, .66], [.14, .78], [.3, .74]], K.ink, 0);
@@ -121,9 +139,13 @@ const FOLK = (() => {
   function create(cv, ride, view) {
     const c = cv.getContext("2d"), S = { W: 0, H: 0, sill: 0, q: 1, a: 0, ride: "", year: 0, all: [], slot: [null, null], wait: [1.2, 8], last: ["", ""], n: 0, want: null, t: 0 };
     const cast = o => (CAST[o.ride === "byroad" && !SOUTH_ASIA.includes(o.place) ? "abroad" : o.ride] || CAST.abroad).filter(x => o.year >= (x[2] || 0) && o.year <= (x[3] || 9999));
+    const people = o => { const l = cast(o); return l.concat(also(o.ride, o.year, l)); }, chance = m => { const w = (WHEN[m] || [1, 1, 1, 1, 1])[hourOf(ride.S)]; return wetness(ride.S) ? m === "drops" ? WET.drops : w * (WET[m] ?? 1) : w; };
     function next(side) {
       const other = S.slot[1 - side], busy = m => other && (other.m === m || m === "sip" && other.m === "harp"), pool = S.all.filter(x => x[0] !== S.last[side] && !busy(x[0]) && !(side && S.ride === "boxcar" && x[0] === "strum")); if (!pool.length) return null;
-      const h = hash(`${S.seed}|${S.n}`), first = S.n === 0 ? pool[0] : pool[h % pool.length]; S.n++; S.last[side] = first[0]; return { m: first[0], p: { ...first[1], ph: h % 9 }, t: 0, hold: HOLD[first[0]], h: (h >>> 8) % 100 / 100 };
+      // the likelier for the hour the oftener; the first to be seen is what the hour is best known by
+      const h = hash(`${S.seed}|${S.n}`), odds = pool.map(x => chance(x[0]) / pool.filter(y => y[0] === x[0]).length), sum = odds.reduce((a, b) => a + b, 0); if (!sum) return null;
+      let k = h % 1000 / 1000 * sum, i = 0; while (i < pool.length - 1 && (k -= odds[i]) >= 0) i++; if (S.n === 0) i = odds.indexOf(Math.max(...odds)); if (!odds[i]) return null;
+      const got = pool[i]; S.n++; S.last[side] = got[0]; return { m: got[0], p: { ...got[1], ph: h % 9 }, t: 0, hold: HOLD[got[0]], h: (h >>> 8) % 100 / 100 };
     }
 
     // ---- the moments: k says how far someone has come in (0 away, 1 there), s how long they have been there
@@ -138,6 +160,26 @@ const FOLK = (() => {
         arm(T, K, [fx + .1 * u, y1 + 1.5 * P], wrist, p.sleeve, P); T.at(x, y, tilt, () => CUP[p.cup](T, K), P); T.at(wrist[0], wrist[1], g, () => HAND.grip(T, { r: .4, thumb: -.62 }), P);
       },
       point(T, K, u, P, y1, k, s, p) { const y = y1 - lerp(1.5, 2.15, p.h ?? .5) * u * .8, sway = Math.sin(s * .9) * .05, g = -.12 + sway - (1 - k) * .1, x = lerp(-3, 1.35, k) * P + Math.sin(s * 2.2) * .03 * P; arm(T, K, [x - 3.4 * P, y + 1.5 * P], [x, y], p.sleeve, P); T.at(x, y, g, () => HAND.point(T), P); },
+      // asleep against the window, the head sinking a little at a time and coming up with a start
+      doze(T, K, u, P, y1, k, s, p) { const n = s % 6.5, sink = n < 5.4 ? ease(n / 5.4) : 1 - ease((n - 5.4) / .5); T.at(lerp(-.8, .12, k) * u, y1 - 1.6 * u + sink * .03 * u, 0, () => face(c, T, K, { ...p, shut: 1, shawl: 1, tilt: .16 + sink * .17 + Math.sin(s * 1.25) * .012 }, s), u); },
+      yawn(T, K, u, P, y1, k, s, p) {
+        const up = ease((s - 1.4) / .8) * (1 - ease((s - 4.8) / .9)), fx = lerp(-.75, .06, k) * u, fy = y1 - 1.74 * u, tilt = .05 - up * .24; T.at(fx, fy, 0, () => face(c, T, K, { ...p, shut: up > .3, tilt }, s + 1), u);
+        const w = [fx + lerp(1.1, .74, up) * u, lerp(y1 + 1.4 * P, fy + 1.1 * u, up)]; arm(T, K, [fx + .9 * u, y1 + 2.2 * P], w, p.sleeve || "shirt", P); T.at(w[0], w[1], -2.25, () => HAND.grip(T, { r: .4, curl: .1, thumb: .1 }), P);
+      },
+      // a hand held flat over the brow against the glare
+      shade(T, K, u, P, y1, k, s, p) { const up = ease((s - .8) / .9), fx = lerp(-.75, .02, k) * u, fy = y1 - 1.74 * u, look = Math.sin(s * .7) * .05; T.at(fx, fy, 0, () => face(c, T, K, { ...p, tilt: look }, s), u); const w = [fx + (1.02 + look * .5) * u, lerp(y1 + 1.4 * P, fy + .3 * u, up)]; arm(T, K, [fx + 1.05 * u, y1 + 1.9 * P], w, p.sleeve || "shirt", P); T.at(w[0], w[1], -3.0 + look, () => HAND.flat(T, { up: -.6, tuck: 1 }), P * .95); },
+      // an open palm held out to the rain, and the drops that land on it
+      drops(T, K, u, P, y1, k, s, p) {
+        const x = lerp(-3, 1.7, k) * P + Math.sin(s * .9) * .06 * P, y = y1 - 1.55 * P + Math.sin(s * 1.4) * .05 * P; arm(T, K, [x - 3.4 * P, y + 1.25 * P], [x, y], p.sleeve, P); T.at(x, y, -.06, () => HAND.flat(T, {}), P);
+        for (let i = 0; i < 5; i++) { const v = (s * 1.7 + i * .37) % 1, X = x + (.45 + (i * .618 % 1) * 1.25) * P, Y = y - .16 * P; if (v < .6) { const d = Y - (.6 - v) * 3.4 * P; T.line([[X, d - .2 * P], [X, d]], .03 * P, K.drop); } else for (const a of [-1, -.35, .4, 1]) { const q = (v - .6) / .4; T.oval(X + a * q * .26 * P, Y - Math.sin(q * Math.PI) * (.3 - Math.abs(a) * .1) * P, .032 * P, .032 * P, K.drop, 0, 0); } }
+      },
+      // joined hands for the rising sun
+      pray(T, K, u, P, y1, k, s, p) { const x = 1.75 * P, y = y1 - lerp(-2.6, .62, k) * P, g = -1.42 + Math.sin(s * .8) * .03; arm(T, K, [x + 1.5 * P, y1 + 1.9 * P], [x + .16 * P, y + .06 * P], p.sleeve, P); arm(T, K, [x - 1.7 * P, y1 + 1.9 * P], [x, y], p.sleeve, P); T.at(x, y, g, () => T.whole(() => { T.chain([[.5, .2, .2], [1.0, .17, .13], [1.55, .1, .12], [2.0, .06, .09]], undefined, 2); T.chain([[.5, -.02, .24], [1.0, -.02, .14], [1.58, 0, .125], [2.08, .02, .09]], undefined, 2); T.blob([[-.14, -.2], [.35, -.26], [.95, -.17], [1.05, .1], [.9, .32], [.3, .33], [-.14, .24]]); T.chain([[.3, -.2, .15], [.75, -.3, .125], [1.1, -.24, .095]], undefined, 2); T.oval(-.06, 0, .24, .215); }), P); },
+      // a hurricane lantern held up to the dark, and the light it throws
+      lamp(T, K, u, P, y1, k, s, p) {
+        const x = lerp(-3, 1.6, k) * P, y = y1 - 2.75 * P + Math.sin(s * 1.1) * .04 * P, sw = Math.sin(s * 1.9) * .06, f = .88 + .08 * Math.sin(s * 11) + .04 * Math.sin(s * 23), X = x + .35 * P, Y = y + 1.35 * P, g = c.createRadialGradient(X, Y, 0, X, Y, 3.6 * P); g.addColorStop(0, `rgba(255,190,96,${.5 * f * k})`); g.addColorStop(.35, `rgba(255,164,70,${.16 * f * k})`); g.addColorStop(1, "rgba(255,150,60,0)"); c.fillStyle = g; c.fillRect(X - 3.6 * P, Y - 3.6 * P, 7.2 * P, 7.2 * P);
+        arm(T, K, [x - 2.4 * P, y + 2.6 * P], [x - .55 * P, y + .3 * P], p.sleeve, P); T.at(x + .3 * P, y + .05 * P, sw, () => { T.part(() => { c.moveTo(-.5, 1.0); c.quadraticCurveTo(-.55, 0, 0, 0); c.quadraticCurveTo(.55, 0, .5, 1.0); }, "rgba(0,0,0,0)"); T.line([[-.5, 1], [-.44, .3], [0, 0], [.44, .3], [.5, 1]], .06, K.dark); T.flat([[-.26, .42], [.26, .42], [.36, .72], [-.36, .72]], K.dark); T.blob([[-.32, .74], [.32, .74], [.46, 1.2], [.32, 1.72], [-.32, 1.72], [-.46, 1.2]], `rgba(255,${200 + 20 * f | 0},130,.62)`); T.oval(0, 1.36, .12 * f, .26 * f, "rgba(255,246,206,.95)", 0, 0); T.line([[-.5, .8], [-.52, 1.8]], .055, K.dark); T.line([[.5, .8], [.52, 1.8]], .055, K.dark); T.flat([[-.56, 1.74], [.56, 1.74], [.62, 2.2], [-.62, 2.2]], K.dark); }, P); T.at(x - .55 * P, y + .3 * P, -.32, () => HAND.grip(T, { r: .24, curl: 1.2, thumb: -.2 }), P);
+      },
       wave(T, K, u, P, y1, k, s, p) { const g = -Math.PI / 2 + Math.sin(s * 6.4) * .3 * k + .12, x = 1.9 * P, y = y1 - lerp(-2.4, 1.35, k) * P, el = [x - .7 * P, y + 2.6 * P], w = [x + Math.sin(s * 6.4 - .5) * .16 * P, y]; arm(T, K, el, w, p.sleeve, P); T.at(w[0], w[1], g, () => HAND.open(T, { s: Math.sin(s * 6.4 - 1) }), P); },
       gaze(T, K, u, P, y1, k, s, p) { T.at(lerp(-.75, .1 + .06 * Math.sin(s * .4), k) * u, y1 - 1.78 * u, 0, () => face(c, T, K, { ...p, tilt: .02 + Math.sin(s * .55) * .05 }, s), u); },
       scarf(T, K, u, P, y1, k, s, p) { const up = ease((s - 5) / 1.2) * (1 - ease((s - 8.5) / 1.2)), fx = lerp(-.75, .12, k) * u, fy = y1 - 1.78 * u; T.at(fx, fy, 0, () => face(c, T, K, { ...p, tilt: -.04 + Math.sin(s * .5) * .04 }, s), u); if (up > .01) { const w = [fx + .62 * u, lerp(y1 + P, fy + .98 * u, up)]; arm(T, K, [fx + .8 * u, y1 + 2 * P], w, "bangles", P); T.at(w[0], w[1], -2.0, () => HAND.pinch(T, {}), P * .9); } },
@@ -186,19 +228,19 @@ const FOLK = (() => {
       frame(dt) {
         const { W, H, sill, q } = S, R = ride.S; if (!W || !H) return; dt = Math.min(dt, .1); S.t += dt;
         // on the same ride they stay; another carriage has other people, who come once the mist has brought it
-        const w = S.want; if (w && w.ride === S.ride) { S.all = cast(w); S.year = w.year; S.want = null; } const go = !!S.want; S.a = R.still ? 1 : clamp(S.a + (go ? -dt / 1.2 : dt / 1.6), 0, 1);
-        if (go && (S.a <= 0 || !S.ride || R.still) && w.ride === R.ride) { S.ride = w.ride; S.year = w.year; S.seed = w.seed; S.all = cast(w); S.slot = [null, null]; S.last = ["", ""]; S.n = 0; S.wait = [1.4, 8.5]; S.wheel = 0; S.want = null; }
+        const w = S.want; if (w && w.ride === S.ride) { S.all = people(w); S.year = w.year; S.want = null; } const go = !!S.want; S.a = R.still ? 1 : clamp(S.a + (go ? -dt / 1.2 : dt / 1.6), 0, 1);
+        if (go && (S.a <= 0 || !S.ride || R.still) && w.ride === R.ride) { S.ride = w.ride; S.year = w.year; S.seed = w.seed; S.all = people(w); S.slot = [null, null]; S.last = ["", ""]; S.n = 0; S.wait = [1.4, 8.5]; S.wheel = 0; S.want = null; }
         c.setTransform(q, 0, 0, q, 0, 0); c.clearRect(0, 0, W, H); const L = R.light; if (!S.ride || S.a <= 0 || !L) return; cv.style.opacity = ease(S.a);
         const phone = W < 700, y1 = H - sill, vh = y1 - (phone ? 14 : 24), u = Math.min(vh * .37, W * (phone ? .5 : .2)), P = u * .43, night = L.night, car = CAR[S.ride];
         // life size: a head is about a third of a carriage window, a hand as long as a face
         const base = mix([30, 21, 18], [10, 12, 22], night), edge = mix(L.hor, L.haze, .3), tone = (f, k = .5) => rgb(mix(base, f, k * (1 - .5 * night)));
-        const K = { t: S.t, px: 1, base, ink: rgb(base), rim: rgb(edge, .5 - .2 * night), thread: rgb(edge, .3 - .1 * night), eye: rgb(edge, .5), fold: rgb(edge, .16), dark: rgb(mix(base, [0, 0, 0], .45)), cloth: tone([92, 74, 70], .34), cloth2: tone([78, 66, 84], .42), pale: tone([240, 228, 200], .72), sheet: tone([240, 228, 200], .5), print: rgb(base, .62), print2: rgb(base, .3), tin: tone([184, 192, 198], .56), clay: tone([190, 92, 50], .8), clay2: tone([222, 130, 80], .85), tea: tone([206, 128, 56], .85), glass: tone([214, 226, 224], .55), green: tone([70, 140, 96], .6), greenb: tone([60, 170, 110], .75), straw: tone([214, 172, 96], .72), wood: tone([150, 84, 42], .62), red: tone([192, 48, 58], .72), gold: tone([236, 184, 84], .85), wind: (["hills", "mambo", "riviera", "express", "boxcar"].includes(S.ride) ? .92 : ["golden", "byroad", "painted", "pickup", "taxi"].includes(S.ride) ? .5 : .06) * clamp(Math.abs(R.speed), 0, 1), bpm: R.bpm, beat: R.beat };
+        const K = { t: S.t, px: 1, base, ink: rgb(base), rim: rgb(edge, .5 - .2 * night), thread: rgb(edge, .3 - .1 * night), eye: rgb(edge, .5), fold: rgb(edge, .16), dark: rgb(mix(base, [0, 0, 0], .45)), cloth: tone([92, 74, 70], .34), cloth2: tone([78, 66, 84], .42), pale: tone([240, 228, 200], .72), sheet: tone([240, 228, 200], .5), print: rgb(base, .62), print2: rgb(base, .3), tin: tone([184, 192, 198], .56), clay: tone([190, 92, 50], .8), clay2: tone([222, 130, 80], .85), tea: tone([206, 128, 56], .85), glass: tone([214, 226, 224], .55), green: tone([70, 140, 96], .6), greenb: tone([60, 170, 110], .75), straw: tone([214, 172, 96], .72), wood: tone([150, 84, 42], .62), red: tone([192, 48, 58], .72), gold: tone([236, 184, 84], .85), shawl: tone([120, 74, 60], .5), drop: "rgba(222,234,244,.8)", wind: (["hills", "mambo", "riviera", "express", "boxcar"].includes(S.ride) ? .92 : ["golden", "byroad", "painted", "pickup", "taxi"].includes(S.ride) ? .5 : .06) * clamp(Math.abs(R.speed), 0, 1), bpm: R.bpm, beat: R.beat };
         const [bx, by] = R.shake || [0, 0], draw = (m, side, k, s, p, h) => { S.flip = !!side; c.save(); c.beginPath(); c.rect(0, 0, W, y1 + 1); c.clip(); c.translate(-bx * .5, -by * .7); if (side) { c.translate(W, 0); c.scale(-1, 1); } const T = tools(c, K); T.ellipse = (x, y, a, b) => c.ellipse(x, y, a, b, 0, 0, TAU); const at = T.at; T.at = (x, y, a, f, z = 1) => { const px = K.px; K.px = px / z; at(x, y, a, f, z); K.px = px; }; M[m](T, K, u, P, y1, k, s, { ...p, h }); c.restore(); };
         if (car && !phone) draw("wheel", 0, 1, S.t, { sleeve: car });
         for (const side of phone ? [0] : car ? [1] : [0, 1]) {
           let g = S.slot[side]; if (!g) { if (R.still || (S.wait[side] -= dt) <= 0) g = S.slot[side] = next(side); if (!g) continue; }
-          g.t = R.still ? 4 : g.t + dt; const k = R.still ? 1 : ease(g.t / 1.5) * (1 - ease((g.t - 1.5 - g.hold) / 1.5)); if (g.t > 3 + g.hold) { S.slot[side] = null; S.wait[side] = 3 + hash(`${S.seed}|w${S.n}`) % 60 / 10; continue; }
-          draw(g.m, side, k, g.t, g.p, g.h);
+          if (!R.still && !chance(g.m) && g.t < 1.5 + g.hold) g.t = Math.max(1.5 + g.hold, g.t); g.t = R.still ? 4 : g.t + dt; const k = R.still ? 1 : ease(g.t / 1.5) * (1 - ease((g.t - 1.5 - g.hold) / 1.5)); if (g.t > 3 + g.hold) { S.slot[side] = null; S.wait[side] = 3 + hash(`${S.seed}|w${S.n}`) % 60 / 10; continue; }
+          draw(g.m, side, k, g.t, night > .6 && g.p.shades ? { ...g.p, shades: 0 } : g.p, g.h);
         }
       } };
   }
