@@ -44,6 +44,7 @@ MIN_AGE = 12  # a contact needs both alive, the younger at least this old
 MAX_MEMBERS = 60
 MAX_PERFORMERS = 3  # a work with more performers is a standard or a compilation: singing it is no meeting
 MAX_ON_SONG = 8  # a canon's song crediting more people (a mashup, a charity record) links them to the maestro only
+RECORDING = 1900  # someone who died before this never recorded: an undated name on their work is a performer or a poet
 LATE = 10  # a song this many years after someone's death is no meeting with them
 WELL_KNOWN = 8  # among namesakes, one with this many times the articles of the next is meant
 WEST = {"europe", "north-america", "latin-america", "oceania"}  # regions whose musicians often share a record
@@ -388,6 +389,7 @@ class Matcher:
         self.fixed: dict[str, str] = {}  # a canon maestro's own names
         self.meant: dict[tuple[str, str], str] = {}  # (region, name) -> the one meant there (picker names, spellings)
         self.own: dict[tuple[str, str], str] = {}  # (region, squeezed name) -> the node made for it
+        self.namesakes: dict[str, list[tuple[set[str], int, int, str]]] = defaultdict(list)  # network_namesakes.tsv
         self.count: Counter = Counter()
         self.clash: Counter = Counter()
 
@@ -397,6 +399,13 @@ class Matcher:
 
     def mean(self, name: str, q: str) -> None:
         self.meant.setdefault((self.nodes[q].region, self.key(name).replace(" ", "")), q)
+
+    def who(self, name: str, roles: Iterable[str], year: int | None) -> str:
+        """The credited name, or the name a namesake is shown by when the role and year are theirs."""
+        for theirs, a, b, shown in self.namesakes.get(self.key(name), ()):
+            if set(roles) <= theirs and year and a <= year <= b:
+                return shown
+        return name
 
     def pick(self, name: str, years: list[int], region: str | None, home: str = "") -> str | None:
         k = self.key(name)
@@ -452,6 +461,9 @@ def register_links(snapshot: Path, lexicon: Path, m: Matcher, links: Links, regi
     films, songs = N.load_register(snapshot)
     names = N.Names(*N.load_lexicons(lexicon))
     recs, _ = N.song_records(films, songs, names, N.load_lifespans(lexicon, names.alias))
+    for rec in recs:
+        named = {k: m.who(names.name(k), roles, rec["year"]) for k, roles in rec["people"].items()}
+        rec["people"] = {k if named[k] == names.name(k) else named[k]: v for k, v in rec["people"].items()}
     g = N.Graph(recs, films, names)
     ids: dict[str, str | None] = {}
     taken: dict[str, str] = {}
@@ -459,7 +471,7 @@ def register_links(snapshot: Path, lexicon: Path, m: Matcher, links: Links, regi
         p = g.people[k]
         # a name the network split into two people is two people here too: only the busier may be the known one
         x = m.node(names.name(k), sorted(p["years"]), region, only_region=True)
-        if x and x in taken:
+        if x and x in taken and " #" in k:  # split by a gap in the years; without it, a second spelling
             x = f"n:{region}:{k}"
             m.nodes.setdefault(x, Node(x, names.name(k), region=region, human=True, musical=True))
         if x:
@@ -502,6 +514,7 @@ def canon_links(web: Path, catalogue: dict[str, Any], nodes: dict[str, Node], m:
         snaps.append((q, s))
     for q, s in snaps:
         me, people = nodes[q], s["people"]
+        early = bool(me.died and me.died < RECORDING)
         own = {m.key(v) for v in [me.name, *(s["maestro"].get("variants") or [])]}
         squeezed = {k.replace(" ", "") for k in own if " " in k}
         songs: list[tuple[list[set[str]], tuple[str, str, int]]] = []
@@ -526,7 +539,8 @@ def canon_links(web: Path, catalogue: dict[str, Any], nodes: dict[str, Node], m:
             if not u.get("tier"):
                 continue
             y = u.get("year")
-            makers = [people.get(str(p), {}).get("name") or "" for ids in (u.get("credits") or {}).values() for p in ids]
+            makers = [m.who(people.get(str(p), {}).get("name") or "", [role], y)
+                      for role, ids in (u.get("credits") or {}).items() for p in ids]
             makers += [x for c in u.get("credits_unlinked") or []
                        for x in re.split(r"[–—/,&]|\band\b", c.get("name") or "")]
             # each artist credit is one recording: guests of two recordings of a song did not meet on it
@@ -544,7 +558,11 @@ def canon_links(web: Path, catalogue: dict[str, Any], nodes: dict[str, Node], m:
                 if len(on) <= MAX_ON_SONG:
                     pairs |= {(a, b) for i, a in enumerate(on) for b in on[i + 1:]}
             for a, b in sorted(pairs):
-                _shared(nodes, links, a, b, ex)
+                if early and None in (nodes[a].born, nodes[b].born):
+                    if q in (a, b):
+                        links.add(a, b, "p", ex, to=q)
+                else:
+                    _shared(nodes, links, a, b, ex)
             out["songs"] += 1
     out["canons"] = len(snaps)
     return out
@@ -560,7 +578,13 @@ def meant_names(m: Matcher, catalogue: dict[str, Any], lexicon: Path, regions: d
         if q:
             m.nodes[q].region = m.nodes[q].region or regions.get(q, "")
             m.nodes[q].musical = True
+            if not m.nodes[q].group:  # the picker's dates were checked: Wikidata has Chitra Singh born in 2000
+                m.nodes[q].born, m.nodes[q].died = x.get("born") or m.nodes[q].born, x.get("died") or m.nodes[q].died
             m.mean(x["name"], q)
+    p = lexicon / "network_namesakes.tsv"
+    for r in _rows(p) if p.exists() else []:
+        if len(r) > 4 and r[2].isdigit():
+            m.namesakes[m.key(r[0])].append((set(r[1].split(",")), int(r[2]), int(r[3]), r[4]))
     p = lexicon / "network_names.tsv"
     for r in _rows(p) if p.exists() else []:
         if len(r) > 1 and r[1] in m.nodes:

@@ -91,3 +91,56 @@ def test_build_writes_the_map(raw, tmp_path, monkeypatch):
     x = json.loads((tmp_path / "out" / "examples.json").read_text())
     assert d["people"]["name"][0] == "Pupil" and len(d["links"]["b"]) == 2 == len(x["of"])
     assert "A Song\t\t1977" in x["text"]
+
+
+def test_south_asian_credits_join_one_name(raw):
+    m = W.Matcher(W.load_nodes(raw))
+    assert m.node("Ustad Asha Example", [1970], "south-asia") == "Q4"
+    assert m.node("Shivkumar Sharma", [1970], "south-asia") == m.node("Pandit Shiv Kumar Sharma", [1980], "south-asia")
+    assert m.node("Female voice", [1990], "south-asia") is None and m.count["not a name"] == 1
+    m.mean("Aasha Exampel", "Q4")
+    assert m.node("Aasha Exampel", [1970], "south-asia") == "Q4"
+
+
+def test_cited_links_and_who_stands_between(raw, tmp_path):
+    src = "https://example.org/page"
+    lineages = tmp_path / "lineages.tsv"
+    lineages.write_text("# note\nteacher\tpupil\trelation\tschool\tsource\tevidence\n"
+                        f"Allauddin Example\tAsha Example\tteacher\tmaihar\t{src}\tsays so\n"
+                        f"Allauddin Example\tAnnapurna Example\tparent\tmaihar\t{src}\tsays so\n"
+                        "Allauddin Example\tNikhil Example\tteacher\tmaihar\tno source\t\n")
+    cited = tmp_path / "maestro_links.tsv"
+    cited.write_text("person\tperson_id\trelation\tother\tother_id\tsource\tevidence\n"
+                     f"Pupil\tQ2\tpupil of\tNew Teacher\tQ900\t{src}\tsays so\n"
+                     f"New Teacher\tQ900\ttaught\tLate Star\tQ9\t{src}\tsays so\n"
+                     f"Drummer\tQ10\tinfluenced by\tLate Star\tQ9\t{src}\tsays so\n")
+    nodes, links = W.load_nodes(raw), W.Links()
+    assert dict(W.lineage_links(lineages, nodes, W.Matcher(nodes), links)) == {"teaching": 1, "family": 1}
+    guru = "n:south-asia:allauddin example"
+    assert links.to[("Q4", guru, "t")] == {guru} and not any("nikhil" in q for q in nodes)
+    assert dict(W.cited_links(cited, nodes, links)) == {"pupil of": 1, "taught": 1, "influenced by": 1}
+    p = W.maestro_pairs(links, nodes, ["Q2", "Q9", "Q10", "Q4"])
+    assert p["pairs"] == 6 and p["steps"] == {"2": 1}  # through the teacher both had, though we have no canon for them
+    assert p["shared_teachers"] == [{"id": "Q900", "name": "New Teacher", "pupils": ["Late Star", "Pupil"]}]
+    assert p["alone"] == ["Drummer"] and [x["id"] for x in p["between"]] == ["Q900"]
+
+
+def test_namesakes_and_an_undated_poet_make_no_meeting(raw, tmp_path):
+    (tmp_path / "network_namesakes.tsv").write_text(
+        "# note\nname\troles\tfrom\tto\tshown\tnote\nAsha Example\tcomposer,lyricist\t2010\t2030\tAsha Example, of film music\tx\n")
+    nodes = W.load_nodes(raw)
+    m = W.Matcher(nodes)
+    W.meant_names(m, {"maestros": []}, tmp_path, {})
+    assert m.who("Ustad Asha Example", ["composer"], 2014) == "Asha Example, of film music"
+    assert m.who("Asha Example", ["singer"], 2014) == m.who("Asha Example", ["composer"], 1970) == "Asha Example"
+    # a composer who died before recording: an undated name on their work is not someone they met, nor are two such names
+    web = tmp_path / "web"
+    (web / "canon").mkdir(parents=True)
+    (web / "canon" / "index.json").write_text(json.dumps({"maestros": [
+        {"slug": "old", "name": "Old Composer", "wikidata": "Q800", "file": "canon/old.json"}]}))
+    (web / "canon" / "old.json").write_text(json.dumps({"maestro": {"name": "Old Composer"}, "people": {}, "units": [
+        {"tier": "A", "title": "Kriti", "credits_unlinked": [{"name": "Ancient Poet"}, {"name": "Village Bard"}]}]}))
+    nodes["Q800"] = W.Node("Q800", "Old Composer", born=1767, died=1847, region="south-asia", human=True, musical=True)
+    links = W.Links()
+    W.canon_links(web, {}, nodes, m, links, {})
+    assert len(links.e) == 2 and all(set(v) == {"p"} for v in links.e.values())

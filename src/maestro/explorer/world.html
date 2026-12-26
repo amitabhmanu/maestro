@@ -46,6 +46,7 @@ input[type=search] { width: 100%; min-height: 44px; font-size: 16px; padding: 0 
 .nb { list-style: none; margin: 4px 0 12px; padding: 0; } .nb li { padding: 6px 0; border-top: 1px solid var(--line); font-size: 15px; } .nb small { display: block; color: var(--ink-2); overflow-wrap: anywhere; }
 .lk { border: 0; background: none; padding: 0; color: var(--ink); font-weight: 600; text-align: left; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; } .lk:hover { text-decoration-color: var(--brass); }
 section { padding: 44px 0 0; } section > .wrap { display: grid; gap: 14px; } section:last-of-type { padding-bottom: 56px; }
+.via2 { list-style: none; margin: 6px 0 18px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 0 32px; } .via2 li { padding: 8px 0; border-top: 1px solid var(--line); } .via2 small { display: block; color: var(--ink-2); font-size: 14px; } .via2 small .lk { font-weight: 500; color: var(--ink-2); }
 .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 24px 40px; }
 .pick { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end; }
 .chain { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 0; } .chain li { display: flex; align-items: center; } .chain b { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; }
@@ -97,7 +98,14 @@ section { padding: 44px 0 0; } section > .wrap { display: grid; gap: 14px; } sec
 
 <section><div class="wrap"><h2>How far apart the regions are</h2><p class="soft">Average steps from a musician in the row to one in the column. The more gold, the closer.</p><div class="scroll"><table id="steps"></table></div></div></section>
 
-<section><div class="wrap"><h2>Our maestros in the network</h2><p class="soft" id="canont"></p><div class="scroll"><table id="canons"></table></div></div></section>
+<section id="between"><div class="wrap"><h2>Who links our maestros to each other</h2>
+  <p class="soft" id="pairt"></p>
+  <div class="two"><div class="field" style="align-self:end"><label for="mine">Pick one of our maestros</label><input type="search" id="mine" autocomplete="off"><div class="sug" hidden></div></div><div class="row" id="minet"></div></div>
+  <div id="mout" aria-live="polite"></div>
+  <div class="two" style="margin-top:20px"><div><h3>Those most often in between</h3><p class="small soft">Musicians we have no canon or shelf for, by how many of our maestros they are linked to.</p><div class="bars" id="btw"></div></div>
+    <div><h3>Teachers our maestros share</h3><p class="small soft">One teacher, two or more of our maestros as pupils.</p><ul class="nb" id="shared"></ul></div></div></div></section>
+
+<section><div class="wrap"><h2>Our canons in the network</h2><p class="soft" id="canont"></p><div class="scroll"><table id="canons"></table></div></div></section>
 
 <section><div class="wrap"><h2>How to read this</h2><div class="two small" id="notes"></div></div></section>
 
@@ -109,6 +117,7 @@ const REG = [["europe", "Europe", "#338ced"], ["north-america", "US and Canada",
 const RNAME = { ...Object.fromEntries(REG.map(r => [r[0], r[1]])), "southeast-asia": "Southeast Asia", oceania: "Oceania" };
 const GREY = "#77718f", STEP = ["#ffffff", "#ffe9b0", "#f5c95c", "#e08d3c", "#c2573f", "#933a5c", "#66346c", "#483066", "#352a55"];
 const K = { w: 1, b: 2, t: 4, f: 8, p: 16, i: 32 }, FWD = 64, CONTACT = 15;
+const OURS = 99; let ours;  // our maestros: the picker's, with a canon or not
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let D, F, P, N, X, Y, off, nb, eid, kind, cnt, E = null, col, keyOf, lower, loose = false;
 let sel = -1, dist = null, par = null, stepMode = false, only = -1, hover = -1, chain = [], ends = [-1, -1], region = "";
@@ -148,6 +157,7 @@ function draw() { if (!queued) { queued = true; requestAnimationFrame(() => { qu
 function colours() {
   buckets = new Map(); const put = (c, i) => { let b = buckets.get(c); if (!b) buckets.set(c, b = []); b.push(i); };
   if (stepMode && dist) for (let i = N - 1; i >= 0; i--) put(dist[i] < 0 ? "#2b2547" : STEP[Math.min(8, dist[i])], i);
+  else if (only === OURS) for (let i = N - 1; i >= 0; i--) put(ours[i] ? (P.region[i] < 0 ? GREY : REG[P.region[i]][2]) : "#342d55", i);
   else for (let i = N - 1; i >= 0; i--) { const r = P.region[i], c = r < 0 ? GREY : REG[r][2]; put(only >= 0 && c !== REG[only][2] ? "#342d55" : c, i); }
   const o = stepMode ? ["#2b2547", ...STEP.slice().reverse()] : ["#342d55", GREY]; buckets = [...buckets].sort((a, b) => o.indexOf(b[0]) < 0 || o.indexOf(a[0]) < 0 ? (o.indexOf(a[0]) < 0 ? 1 : 0) - (o.indexOf(b[0]) < 0 ? 1 : 0) : o.indexOf(a[0]) - o.indexOf(b[0]));
 }
@@ -164,14 +174,15 @@ function paint() {
     for (const i of vis) for (let e = off[i]; e < off[i + 1]; e++) { const j = nb[e]; if (kind[eid[e]] & CONTACT && (j > i || !on[j])) { cx.moveTo(sx(i), sy(i)); cx.lineTo(sx(j), sy(j)); } } cx.stroke(); cx.globalAlpha = 1; }
   if (sel >= 0) { cx.strokeStyle = "#e2b75a"; cx.globalAlpha = deg(sel) > 300 ? .28 : .5; cx.lineWidth = .9; cx.beginPath(); for (let e = off[sel]; e < off[sel + 1]; e++) if (kind[eid[e]] & CONTACT) curve(sx(sel), sy(sel), sx(nb[e]), sy(nb[e])); cx.stroke(); cx.globalAlpha = 1; }
   for (const [c, list] of buckets) { cx.fillStyle = c;
-    for (const i of list) { const x = sx(i), y = sy(i); if (x < -pad || y < -pad || x > W + pad || y > H + pad) continue; const s = base * size1[i]; if (s < 2.6) cx.fillRect(x - s / 2, y - s / 2, s, s); else { cx.beginPath(); cx.arc(x, y, s / 2, 0, 6.3); cx.fill(); } } }
+    for (const i of list) { const x = sx(i), y = sy(i); if (x < -pad || y < -pad || x > W + pad || y > H + pad) continue; const s = base * (only === OURS && ours[i] ? Math.max(2.6, size1[i] * 1.4) : size1[i]); if (s < 2.6) cx.fillRect(x - s / 2, y - s / 2, s, s); else { cx.beginPath(); cx.arc(x, y, s / 2, 0, 6.3); cx.fill(); } } }
   if (chain.length > 1) { cx.strokeStyle = "#fff"; cx.lineWidth = 2; cx.beginPath(); for (let k = 1; k < chain.length; k++) curve(sx(chain[k - 1]), sy(chain[k - 1]), sx(chain[k]), sy(chain[k])); cx.stroke(); }
   // names: communities from afar, people from near; none over another
   const boxes = [], fit = (s, x, y, px) => { cx.font = `600 ${px}px Figtree, system-ui, sans-serif`; const w = cx.measureText(s).width, b = [x - w / 2 - 3, y - px * .85, x + w / 2 + 3, y + px * .28]; if (b[0] < 4 || b[2] > W - 4 || b[1] < 2 || b[3] > H || boxes.some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1])) return false; boxes.push(b); return true; };
   cx.textAlign = "center";
   const must = [...new Set([sel, hover, ...chain].filter(i => i >= 0))];
   for (const i of must) { cx.beginPath(); cx.arc(sx(i), sy(i), i === sel ? 6 : 4.5, 0, 6.3); cx.fillStyle = "#fff"; cx.fill(); if (fit(P.name[i], sx(i), sy(i) - 9, 15)) text(P.name[i], sx(i), sy(i) - 9, 15, "#fff", 700); }
-  if (rel < 3.2) D.groups.forEach(g => { if (g.r * z < 24) return; const px = Math.max(12, Math.min(17, g.r * z / 5.5)), x = g.c[0] * z + tx, y = g.c[1] * z + ty; g.label.forEach((s, k) => { const yy = y + (k - (g.label.length - 1) / 2) * px * 1.2; if (fit(s, x, yy, px)) text(s, x, yy, px, k ? "#d6cff0" : "#fff", k ? 500 : 700); }); });
+  if (only === OURS && !stepMode) { let k = 0; for (const i of P.maestros) { const x = sx(i), y = sy(i); if (x < 0 || y < 0 || x > W || y > H) continue; if (k++ < 90 && fit(P.name[i], x, y - 6, 13)) text(P.name[i], x, y - 6, 13, "#fff", 600); } }
+  else if (rel < 3.2) D.groups.forEach(g => { if (g.r * z < 24) return; const px = Math.max(12, Math.min(17, g.r * z / 5.5)), x = g.c[0] * z + tx, y = g.c[1] * z + ty; g.label.forEach((s, k) => { const yy = y + (k - (g.label.length - 1) / 2) * px * 1.2; if (fit(s, x, yy, px)) text(s, x, yy, px, k ? "#d6cff0" : "#fff", k ? 500 : 700); }); });
   if (rel > 1.9) { let k = 0; for (const i of vis) { if (k > (W < 600 ? 22 : 60)) break; if (P.flags[i] & 2) continue; if (fit(P.name[i], sx(i), sy(i) - 6, 13)) { text(P.name[i], sx(i), sy(i) - 6, 13, "#e9e4fb", 500); k++; } } }
 }
 function zoomAt(x, y, f) { const nz = Math.max(zmin * .8, Math.min(zmin * 90, z * f)); tx = x - (x - tx) * nz / z; ty = y - (y - ty) * nz / z; z = nz; draw(); }
@@ -197,7 +208,7 @@ $("zin").onclick = () => zoomAt(W / 2, H / 2, 1.7); $("zout").onclick = () => zo
 
 function keys() {
   $("keys").innerHTML = stepMode && dist ? [0, 1, 2, 3, 4, 5, 6, 7, 8].map(d => `<span><i style="background:${STEP[d]}"></i>${d === 0 ? esc(P.name[sel]) : d === 8 ? "8 or more steps" : d === 1 ? "1 step" : d}</span>`).join("")
-    : REG.slice(0, 8).map((r, i) => `<button data-r="${i}" aria-pressed="${only === i}"><i style="background:${r[2]}"></i>${r[1]}</button>`).join("") + `<span><i style="background:${GREY}"></i>Country not known</span>`;
+    : REG.slice(0, 8).map((r, i) => `<button data-r="${i}" aria-pressed="${only === i}"><i style="background:${r[2]}"></i>${r[1]}</button>`).join("") + `<span><i style="background:${GREY}"></i>Country not known</span><button data-r="${OURS}" aria-pressed="${only === OURS}"><i style="background:#fff"></i>Only our maestros</button>`;
 }
 $("keys").onclick = e => { const b = e.target.closest("[data-r]"); if (!b) return; only = only === +b.dataset.r ? -1 : +b.dataset.r; keys(); colours(); draw(); };
 
@@ -230,18 +241,60 @@ function route(show = true) {
   $("chain").innerHTML = s.map((i, k) => `<li>${k ? `<span class="via">${why(s[k - 1], i)}</span>` : ""}<b>${lk(i)}</b></li>`).join("");
   if (show) { chain = s; sel = -1; who(); stepMode = false; keys(); colours(); goTo(s, 7); }
 }
-function suggest(inp, pick) {
+function suggest(inp, pick, only) {
   const box = inp.parentElement.querySelector(".sug"); let hits = [], on = 0;
-  const show = () => { box.innerHTML = hits.map((i, k) => `<button type="button" data-k="${k}" class="${k === on ? "at" : ""}">${esc(P.name[i])} <small>${esc(line(i))}</small></button>`).join("") || `<p class="small soft" style="padding:10px 12px">Not in the connected web.</p>`; box.hidden = false; };
+  const show = () => { box.innerHTML = hits.map((i, k) => `<button type="button" data-k="${k}" class="${k === on ? "at" : ""}">${esc(P.name[i])} <small>${esc(line(i))}</small></button>`).join("") || `<p class="small soft" style="padding:10px 12px">${only ? "Not one of our maestros, or not linked to anyone yet." : "Not in the connected web."}</p>`; box.hidden = false; };
   const take = k => { const i = hits[k]; if (i === undefined) return; inp.value = P.name[i]; box.hidden = true; pick(i); };
   inp.addEventListener("input", () => { if (!D) return; const q = fold(inp.value); if (q.length < 2) { box.hidden = true; return; }
-    const a = []; for (let i = 0; i < N; i++) { const k = lower[i].indexOf(q); if (k < 0) continue; const s = lower[i], w = k === 0 || s[k - 1] === " ", end = k + q.length === s.length; a.push([(s === q ? 4 : 0) + (w ? 2 : 0) + (end && w ? 1 : 0), P.known[i] + Math.min(60, (off[i + 1] - off[i]) / 5), i]); }
+    const a = []; for (let i = 0; i < N; i++) { const k = only && !only[i] ? -1 : lower[i].indexOf(q); if (k < 0) continue; const s = lower[i], w = k === 0 || s[k - 1] === " ", end = k + q.length === s.length; a.push([(s === q ? 4 : 0) + (w ? 2 : 0) + (end && w ? 1 : 0), P.known[i] + Math.min(60, (off[i + 1] - off[i]) / 5), i]); }
     a.sort((x, y) => y[0] >= 4 !== x[0] >= 4 ? y[0] - x[0] : (y[0] >= 2 ? 1 : 0) - (x[0] >= 2 ? 1 : 0) || y[1] - x[1]); hits = a.slice(0, 9).map(x => x[2]); on = 0; show(); });
   inp.addEventListener("keydown", e => { if (box.hidden) return; if (e.key === "ArrowDown" || e.key === "ArrowUp") { on = (on + (e.key === "ArrowDown" ? 1 : hits.length - 1)) % (hits.length || 1); show(); e.preventDefault(); } else if (e.key === "Enter") { take(on); e.preventDefault(); } else if (e.key === "Escape") box.hidden = true; });
   box.addEventListener("pointerdown", e => e.preventDefault()); box.addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) take(+b.dataset.k); }); inp.addEventListener("blur", () => box.hidden = true); inp.addEventListener("focus", () => inp.select());
 }
 const fold = s => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[øłđðıß]/g, c => ({ ø: "o", ł: "l", đ: "d", ð: "d", ı: "i", ß: "ss" }[c])).replace(/[’'.\-]/g, "").trim();
 document.addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b && D) { choose(+b.dataset.i); if (!b.closest("aside")) document.querySelector(".stage").scrollIntoView({ behavior: still ? "auto" : "smooth" }); } });
+
+// ---------------------------------------------------------------- our maestros, and who stands between them
+function role(x, a) {  // what x is to a
+  const e = edge(x, a), k = kind[e], toA = !!(k & FWD) === x < a, n = cnt[e];
+  if (k & K.t) return toA ? "a pupil of" : "taught";
+  if (k & K.f) return "family of";
+  if (k & K.b) return toA ? "a member of" : P.flags[x] & 1 ? "had as a member" : "in a group with";
+  return n > 2 ? `${fmt(n)} songs with` : "worked with";
+}
+const near1 = i => { const m = new Map(); for (let e = off[i]; e < off[i + 1]; e++) if (kind[eid[e]] & CONTACT) m.set(nb[e], eid[e]); return m; };
+function reach(a) {
+  const n1 = near1(a), via = new Map(), direct = [], loose1 = [];
+  for (let e = off[a]; e < off[a + 1]; e++) if (ours[nb[e]]) (kind[eid[e]] & CONTACT ? direct : loose1).push(nb[e]);
+  for (const x of n1.keys()) for (const [b] of near1(x)) if (ours[b] && b !== a && !n1.has(b)) { if (!via.has(b)) via.set(b, []); via.get(b).push(x); }
+  const w = e => { const k = kind[e]; return (k & K.t ? 900 : k & K.f ? 700 : k & K.b ? 600 : 0) + Math.min(500, cnt[e] || 1); };
+  for (const [b, xs] of via) { const s = new Map(xs.map(x => [x, Math.min(w(edge(a, x)), w(edge(x, b)))])); xs.sort((p, q) => s.get(q) - s.get(p) || P.known[q] - P.known[p]); }
+  return { direct, loose1, via };
+}
+const between = (a, b, x) => { const r = role(x, a), t = role(x, b); return `${lk(x)}: ${r === t || (/songs? with|worked with/.test(r) && /songs? with|worked with/.test(t)) ? `${r.replace(/^[\d,]+ songs with/, "worked with")} both` : `${r} ${esc(P.name[a])}, ${t} ${esc(P.name[b])}`}`; };
+let mineI = -1, openAll = false;
+function maestro(i) {
+  if (i !== mineI) openAll = false; mineI = i; $("mine").value = P.name[i];
+  const { direct, loose1, via } = reach(i), [d, p] = bfs(i, CONTACT), kn = (a, b) => P.known[b] - P.known[a], cap = openAll ? 999 : 12;
+  const strong = b => { const x = via.get(b)[0]; return (kind[edge(i, x)] | kind[edge(x, b)]) & (K.t | K.f | K.b) ? 1 : 0; };
+  const two = [...via.keys()].sort((a, b) => strong(b) - strong(a) || kn(a, b)), far = P.maestros.filter(b => b !== i && d[b] > 2).sort((a, b) => d[a] - d[b] || kn(a, b));
+  const path = b => { const s = [b]; while (s[0] !== i) s.unshift(p[s[0]]); return s; };
+  const sec = (t, list, f) => list.length ? `<h3>${t} <span class="soft">${fmt(list.length)}</span></h3><ul class="via2">${list.slice(0, cap).map(b => `<li>${lk(b)}<small>${f(b)}</small></li>`).join("")}</ul>` : "";
+  const total = P.maestros.length - 1;
+  $("mout").innerHTML = `<p style="margin-bottom:14px"><b>${esc(P.name[i])}</b> is linked straight to ${fmt(direct.length)} of our other ${fmt(total)} maestros here, and to ${fmt(two.length)} more through one person.</p>` +
+    sec("Linked directly", direct.sort(kn), b => why(i, b)) +
+    sec("Through one person", two, b => { const xs = via.get(b); return xs.slice(0, 2).map(x => between(i, b, x)).join("<br>") + (xs.length > 2 ? `<br>and ${fmt(xs.length - 2)} more` : ""); }) +
+    sec("Never met, but one performed the other's work or was influenced by them", loose1.sort(kn), b => { const was = loose; loose = true; const t = why(i, b); loose = was; return t; }) +
+    sec("Two or more people between", far, b => path(b).slice(1, -1).map(lk).join(", ")) +
+    (openAll || Math.max(direct.length, two.length, far.length, loose1.length) <= 12 ? "" : `<button class="btn" id="mall">Show everyone</button>`);
+  const more = $("mall"); if (more) more.onclick = () => { openAll = true; maestro(i); };
+}
+function pairs() {
+  const M = F.maestros; if (!M) return; const s = M.steps, at = k => s[k] || 0, some = Object.values(s).reduce((a, b) => a + b, 0), pc = n => Math.round(100 * n / M.pairs);
+  $("pairt").textContent = `Our ${fmt(M.maestros)} maestros, with a canon or without, make ${fmt(M.pairs)} pairs. ${fmt(at(1))} pairs are linked directly and ${fmt(at(2))} more through one other person, who may be a shared teacher, a fellow band member, a relative or someone both worked with. ${pc(some)}% of pairs have some chain. ${M.alone.length ? `We found no link to anyone for ${M.alone.join(", ")}.` : ""}`;
+  $("btw").innerHTML = bars(M.between.filter(r => r.i != null).slice(0, 12), r => r.n, r => r.n, () => "");
+  $("shared").innerHTML = M.shared_teachers.map(r => `<li>${r.i == null ? esc(r.name) : lk(r.i)}<small>${r.pupils.map(esc).join(", ")}</small></li>`).join("");
+}
 
 // ---------------------------------------------------------------- the findings
 const bars = (rows, v, show, sub) => { const m = Math.max(...rows.map(v)); return rows.map(r => `<div><span>${r.i == null ? esc(r.name) : lk(r.i)} <small>${esc(sub(r))}</small></span><span class="b"><i style="width:${100 * v(r) / m}%"></i></span><span class="v">${show(r)}</span></div>`).join(""); };
@@ -270,11 +323,11 @@ function page() {
   $("teach").innerHTML = bars(F.teachers.slice(0, 8), r => r.n, r => r.n, () => "");
   const R = REG.map(r => r[0]), all = R.flatMap(a => R.map(b => F.steps[a][b])), lo = Math.min(...all), hi = Math.max(...all);
   $("steps").innerHTML = `<tr><th class="name"></th>${R.map(r => `<th>${RNAME[r]}</th>`).join("")}</tr>` + R.map(a => `<tr><th class="name">${RNAME[a]}</th>${R.map(b => { const v = (F.steps[a][b] + F.steps[b][a]) / 2, t = (hi - v) / (hi - lo); return `<td style="background:color-mix(in oklab,#e2b75a ${Math.round(8 + 87 * t)}%,#241f3f);color:${t > .5 ? "#1b1730" : "#f3f0ff"}">${v.toFixed(1)}</td>`; }).join("")}</tr>`).join("");
-  $("canont").textContent = `${F.canons.length} of our ${F.canons.length + F.canons_outside.length} maestros are in the connected web.${F.canons_outside.length ? ` Not yet joined to it, for want of any recorded link: ${F.canons_outside.join(", ")}.` : ""}`;
-  canons();
+  $("canont").textContent = `${F.canons.length} of the ${F.canons.length + F.canons_outside.length} maestros we have a canon for are in the connected web.${F.canons_outside.length ? ` Not yet joined to it, for want of any recorded link: ${F.canons_outside.join(", ")}.` : ""}`;
+  canons(); pairs();
   const rp = F.report;
   $("notes").innerHTML = [`<b>It shows what is written down.</b> A country whose musicians are well documented has more links and looks more central. Africa has ${fmt(F.by_region.africa)} people here against Europe's ${fmt(F.by_region.europe)}. A rank compares records, not worth.`,
-    `<b>Sources.</b> Wikidata's musicians (as of ${F.built}), plus the credits of ${fmt(rp.canons.songs)} songs in our ${rp.canons.canons} canons and ${fmt(rp.register.songs)} songs in our Hindi film register. ${fmt(F.outside)} more musicians have links but sit in ${fmt(F.islands)} small islands with no recorded way to this web.`,
+    `<b>Sources.</b> Wikidata's musicians (as of ${F.built}), plus the credits of ${fmt(rp.canons.songs)} songs in our ${rp.canons.canons} canons and ${fmt(rp.register.songs)} songs in our Hindi film register, ${fmt((rp.lineages?.teaching || 0) + (rp.lineages?.family || 0))} cited teacher and family links in Indian classical music, and ${fmt(Object.values(rp.cited || {}).reduce((a, b) => a + b, 0))} links read one by one in the maestros' Wikipedia articles. ${fmt(F.outside)} more musicians have links but sit in ${fmt(F.islands)} small islands with no recorded way to this web.`,
     `<b>What counts as a link.</b> Sharing a song does not prove that two people met: a singer and a living songwriter whose song they covered are linked. A song with more than three performers is treated as a standard, so its singers are not linked to each other. Someone who died before the other could work is never a step.`,
     `<b>What is left out.</b> Orchestras, choirs and groups with more than 60 members, because two players a century apart never met. Influence is shown for each person but never counted as a step unless you ask for it in the chain.`,
     `<b>Names.</b> A credit joins a Wikidata musician only when one person of that name fits the song's year. ${fmt(rp.ambiguous_names.length)} names were too ambiguous to join. Some people may still appear twice, or share a dot with a namesake.`,
@@ -290,7 +343,7 @@ async function get(name, from, to) {
   return JSON.parse(await new Blob(parts).text());
 }
 function build(d) {
-  D = d; P = d.people; N = P.name.length; X = Float32Array.from(P.x); Y = Float32Array.from(P.y); lower = P.name.map(fold);
+  D = d; P = d.people; N = P.name.length; X = Float32Array.from(P.x); Y = Float32Array.from(P.y); lower = P.name.map(fold); ours = new Uint8Array(N); (P.maestros || []).forEach(i => ours[i] = 1);
   const L = d.links, m = L.b.length, A = new Int32Array(m); let a = 0; for (let e = 0; e < m; e++) A[e] = a += L.a[e];
   kind = Uint8Array.from(L.kind); cnt = L.n; off = new Int32Array(N + 1); for (let e = 0; e < m; e++) { off[A[e] + 1]++; off[L.b[e] + 1]++; } for (let i = 0; i < N; i++) off[i + 1] += off[i];
   const at = off.slice(); nb = new Int32Array(2 * m); eid = new Int32Array(2 * m); for (let e = 0; e < m; e++) { const u = A[e], v = L.b[e]; nb[at[u]] = v; eid[at[u]++] = e; nb[at[v]] = u; eid[at[v]++] = e; }
@@ -315,14 +368,17 @@ async function start() {
   try { build(await get("map.json", 2, 96)); } catch (e) { $("waitt").textContent = "The network did not load. Reload the page to try again."; $("bar").hidden = true; return; }
   $("bar").value = 100; colours(); keys(); who(); $("wait").hidden = true; $("wait").style.display = "none"; new ResizeObserver(size).observe(cv); if (F) page();
   document.fonts?.ready.then(draw);
-  suggest($("find"), i => choose(i)); suggest($("from"), i => { ends[0] = i; route(); }); suggest($("to"), i => { ends[1] = i; route(); });
+  suggest($("find"), i => choose(i)); suggest($("from"), i => { ends[0] = i; route(); }); suggest($("to"), i => { ends[1] = i; route(); }); suggest($("mine"), maestro, ours);
   const best = q => { let b = -1; lower.forEach((s, i) => { if (s === q && (b < 0 || P.known[i] > P.known[b])) b = i; }); return b; };
   const TRY = [["fela kuti", "ludwig van beethoven"], ["umm kulthum", "mohammed rafi"], ["asha bhosle", "bjork"], ["bob marley", "ravi shankar"], ["edith piaf", "jay chou"], ["lata mangeshkar", "ella fitzgerald"]].map(t => t.map(q => best(q))).filter(t => t[0] >= 0 && t[1] >= 0);
   const set = (t, show) => { ends = t.slice(); $("from").value = P.name[t[0]]; $("to").value = P.name[t[1]]; route(show); };
   $("tries").innerHTML = TRY.map((t, k) => `<button class="btn small" data-t="${k}">${esc(P.name[t[0]])} to ${esc(P.name[t[1]])}</button>`).join(""); $("tries").onclick = e => { const b = e.target.closest("[data-t]"); if (b) set(TRY[+b.dataset.t], true); };
   $("swap").onclick = () => { if (ends[0] >= 0 && ends[1] >= 0) set([ends[1], ends[0]], true); }; $("loose").onchange = e => { loose = e.target.checked; route(); };
   if (TRY[0]) set(TRY[0], false);
-  get("examples.json").then(x => { E = x; if (sel >= 0) who(); route(false); }).catch(() => {});
+  const START = ["ravi shankar", "semmangudi srinivasa iyer", "mohammed rafi", "umm kulthum", "bob marley", "astor piazzolla"].map(best).filter(i => i >= 0 && ours[i]);
+  $("minet").innerHTML = START.map(i => `<button class="btn small" data-m="${i}">${esc(P.name[i])}</button>`).join(""); $("minet").onclick = e => { const b = e.target.closest("[data-m]"); if (b) maestro(+b.dataset.m); };
+  if (START.length) maestro(START[0]);
+  get("examples.json").then(x => { E = x; if (sel >= 0) who(); route(false); if (mineI >= 0) maestro(mineI); }).catch(() => {});
 }
 start();
 }
