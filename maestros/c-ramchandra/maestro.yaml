@@ -6,7 +6,7 @@ status: approved
 identity:
   name: C. Ramchandra
   slug: c-ramchandra
-  ids: {wikidata: "Q1022556", musicbrainz: "3e9aa74f-e133-4bf5-8c3a-4cd6a989f56e", viaf: "24195954", isni: "0000000109601142", discogs: "1236150", hfgk: "1600", hindigeetmala: "c_ramchandra"}
+  ids: {wikidata: "Q1022556", musicbrainz: "3e9aa74f-e133-4bf5-8c3a-4cd6a989f56e", viaf: "24195954", isni: "0000000109601142", discogs: "1236150", hfgk: "1600", hindigeetmala: [chitalkar_ramchandra, c_ramchandra]}
   variants: ["C Ramchandra", "Chitalkar", "Ramchandra Chitalkar", "सी. रामचंद्र"]
   not_names: ["Ramchandra Pal"]
   namesakes: []
