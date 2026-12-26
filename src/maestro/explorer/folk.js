@@ -1,149 +1,205 @@
-// Fellow passengers of the gem ride (#atlas/gems): people in silhouette at the sides of the window, doing what
-// people did on such a journey in the song's years: tea from a kulhad on the mail train, knitting in a British
-// compartment, a mouth organ in a boxcar, a phone on the metro. Drawn by code, live, on their own canvas, dark
-// against the light outside. Loaded with ride.js, whose light and motion they share.
+// Fellow passengers of the gem ride (#atlas/gems), life size against the window and never shown whole: a hand that
+// lifts a kulhad to a half-seen face, an arm stretched out to point, someone waving, a face looking out, fingers
+// keeping time on the sill. They lean in from the edges, do what people did on such a journey in the song's years,
+// and lean back, so that the view is mostly free. Silhouettes drawn by code on their own canvas. Loaded with
+// ride.js, whose light, motion and beat they share.
 const FOLK = (() => {
-  const TAU = Math.PI * 2, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), ease = t => t * t * (3 - 2 * t), lerp = (a, b, t) => a + (b - a) * t;
+  const TAU = Math.PI * 2, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), ease = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }, lerp = (a, b, t) => a + (b - a) * t;
   const rgb = (c, a = 1) => `rgba(${c.map(v => Math.round(v)).join()},${a})`, mix = (a, b, t) => a.map((v, i) => lerp(v, b[i], t));
   const hash = s => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
 
-  // who rides: [what they do, hair or hat, more, from year, to year]
+  // Who does what on each ride: [moment, dress (hair or hat, sleeve, cup and so on), from year, to year].
+  // Sleeves: bare, bangles, kurta, shirt, coat, watch.
   const SOUTH_ASIA = ["bombay", "calcutta", "madras", "lahore", "karachi", "ind"];
   const CAST = {
-    steam: [["kulhad", "turban", { tache: 1 }], ["fan", "pallu"], ["paper", "topi", { specs: 1 }], ["sleep", "turban", { beard: 1 }], ["tiffin", "short", { tache: 1 }], ["gaze", "pallu"]],
-    golden: [["kulhad", "topi", { tache: 1 }], ["fan", "pallu"], ["paper", "short", { specs: 1 }], ["kulhad", "bun"], ["tiffin", "short", { tache: 1 }], ["point", "plaits", { child: 1 }], ["sleep", "turban", { beard: 1 }], ["radio", "quiff", {}, 1958], ["knit", "bun", { specs: 1 }]],
-    express: [["kulhad", "short", { tache: 1 }], ["gaze", "long"], ["paper", "short", { specs: 1 }], ["walkman", "long", {}, 1984, 2004], ["phone", "short", {}, 2005], ["tiffin", "bun"], ["point", "plaits", { child: 1 }]],
-    byroad: [["kulhad", "short", { tache: 1 }], ["fan", "pallu", {}, 0, 1975], ["paper", "short", { specs: 1 }], ["radio", "quiff", {}, 1958, 1992], ["sleep", "turban", { beard: 1 }], ["gaze", "plait"], ["phone", "short", {}, 2008]],
-    abroad: [["paper", "fedora", {}, 0, 1968], ["sleep", "flat", {}, 0, 1990], ["book", "bun", { specs: 1 }], ["mug", "short"], ["walkman", "long", {}, 1980, 2004], ["phone", "short", {}, 2008], ["gaze", "long"]],
-    painted: [["glass", "karakul", { tache: 1 }], ["gaze", "pallu"], ["radio", "short", { tache: 1 }, 1958], ["glass", "turban", { beard: 1 }], ["sleep", "karakul", { beard: 1 }], ["fan", "pallu"]],
-    local: [["strap", "short", { bag: 1 }], ["phone", "short", {}, 2005], ["strap", "plait", { bag: 1 }], ["paper", "short", { specs: 1 }], ["sleep", "short"], ["walkman", "long", {}, 1984]],
-    metro: [["phone", "long", {}, 2005], ["phone", "short", { cans: 1 }, 2008], ["paperCup", "bun"], ["strap", "short", { bag: 1 }], ["book", "bun", { specs: 1 }]],
-    boxcar: [["harp", "flat"], ["guitar", "short"], ["sleep", "fedora", { beard: 1 }], ["mug", "flat", { beard: 1 }], ["guitar", "flat"]],
-    british: [["paper", "bowler", { tache: 1 }, 0, 1975], ["knit", "hat", { specs: 1 }], ["teacup", "hat"], ["radio", "mop", {}, 1960, 1975], ["book", "bob"], ["paper", "mop", {}, 1964], ["walkman", "long", {}, 1980, 2004]],
-    highway: [["mug", "fedora", {}, 0, 1968], ["book", "bob"], ["sleep", "cowboy"], ["guitar", "long", {}, 1964, 1985], ["paper", "short", { specs: 1 }], ["bottle", "tail"]],
-    hills: [["wheel", "quiff"], ["scarf", "scarf", { shades: 1 }], ["camera", "bun", { shades: 1 }], ["harp", "quiff"]],
-    taxi: [["wheel", "peaked", { tache: 1 }], ["scarf", "scarf", { shades: 1 }], ["paper", "short", { specs: 1 }], ["walkman", "long", {}, 1982], ["glass", "short", { tache: 1 }]],
-    pickup: [["wheel", "cowboy"], ["bottle", "tail"], ["mug", "cowboy"], ["harp", "flat"]],
-    mambo: [["wheel", "panama", { tache: 1 }], ["fan", "bun"], ["bottle", "panama"]],
-    riviera: [["wheel", "beret"], ["scarf", "scarf", { shades: 1 }], ["camera", "bob", { shades: 1 }]] };
-  const CAR = ["hills", "taxi", "pickup", "mambo", "riviera"];
+    steam: [["sip", { cup: "kulhad", hair: "turban", tache: 1, sleeve: "kurta" }], ["point", { sleeve: "bangles" }], ["gaze", { hair: "pallu", woman: 1 }], ["fan", { sleeve: "bangles" }], ["paper", { sleeve: "coat" }], ["wave", { sleeve: "kurta" }]],
+    golden: [["sip", { cup: "kulhad", hair: "short", tache: 1, sleeve: "kurta" }], ["point", { sleeve: "bangles" }], ["bar", { sleeve: "watch" }], ["gaze", { hair: "pallu", woman: 1 }], ["wave", { sleeve: "bangles" }], ["child", { hair: "plaits" }], ["sip", { cup: "kulhad", hair: "bun", woman: 1, sleeve: "bangles" }], ["fan", { sleeve: "bangles" }], ["paper", { sleeve: "shirt" }], ["radio", { sleeve: "shirt" }, 1958], ["tap", { sleeve: "watch" }]],
+    express: [["sip", { cup: "kulhad", hair: "short", sleeve: "watch" }], ["gaze", { hair: "long", woman: 1 }], ["wave", { sleeve: "bangles" }], ["point", { sleeve: "shirt" }], ["child", { hair: "short" }], ["phone", { sleeve: "bangles" }, 2006], ["tap", { sleeve: "bare" }]],
+    byroad: [["sip", { cup: "kulhad", hair: "short", tache: 1, sleeve: "shirt" }], ["point", { sleeve: "bangles" }], ["gaze", { hair: "pallu", woman: 1 }, 0, 1995], ["child", { hair: "plaits" }], ["wave", { sleeve: "bangles" }], ["radio", { sleeve: "shirt" }, 1958, 1992], ["phone", { sleeve: "shirt" }, 2008], ["tap", { sleeve: "watch" }]],
+    abroad: [["sip", { cup: "mug", hair: "short", sleeve: "shirt" }], ["point", { sleeve: "shirt" }], ["gaze", { hair: "bob", woman: 1 }], ["child", { hair: "short" }], ["paper", { sleeve: "coat" }, 0, 1990], ["wave", { sleeve: "bare" }], ["phone", { sleeve: "bare" }, 2008], ["tap", { sleeve: "watch" }]],
+    painted: [["sip", { cup: "glass", hair: "karakul", tache: 1, sleeve: "kurta" }], ["point", { sleeve: "kurta" }], ["gaze", { hair: "pallu", woman: 1 }], ["radio", { sleeve: "kurta" }, 1958], ["wave", { sleeve: "bangles" }], ["sip", { cup: "glass", hair: "turban", beard: 1, sleeve: "kurta" }], ["tap", { sleeve: "watch" }]],
+    local: [["strap", { sleeve: "watch" }], ["phone", { sleeve: "bare" }, 2006], ["gaze", { hair: "short" }], ["strap", { sleeve: "bangles" }], ["paper", { sleeve: "shirt" }, 0, 2012], ["tap", { sleeve: "shirt" }]],
+    metro: [["phone", { sleeve: "bare" }], ["gaze", { hair: "long", woman: 1, cans: 1 }], ["sip", { cup: "paper", hair: "bun", woman: 1, sleeve: "shirt" }], ["strap", { sleeve: "shirt" }], ["point", { sleeve: "bangles" }], ["tap", { sleeve: "watch" }]],
+    boxcar: [["harp", { hair: "flat", sleeve: "coat" }], ["strum", { sleeve: "shirt" }], ["gaze", { hair: "fedora", beard: 1 }], ["sip", { cup: "mug", hair: "flat", beard: 1, sleeve: "coat" }], ["wave", { sleeve: "coat" }], ["point", { sleeve: "shirt" }]],
+    british: [["sip", { cup: "tea", hair: "hat", woman: 1, sleeve: "coat" }], ["paper", { sleeve: "coat" }], ["knit", { sleeve: "shirt" }], ["point", { sleeve: "coat" }], ["gaze", { hair: "mop" }, 1962], ["gaze", { hair: "bowler", tache: 1 }, 0, 1961], ["child", { hair: "short" }], ["wave", { sleeve: "coat" }], ["tap", { sleeve: "shirt" }]],
+    highway: [["sip", { cup: "mug", hair: "fedora", sleeve: "coat" }, 0, 1968], ["sip", { cup: "bottle", hair: "tail", woman: 1, sleeve: "bare" }], ["point", { sleeve: "shirt" }], ["strum", { sleeve: "shirt" }, 1960], ["gaze", { hair: "bob", woman: 1 }], ["child", { hair: "short" }], ["wave", { sleeve: "bare" }], ["tap", { sleeve: "watch" }]],
+    hills: [["scarf", { hair: "scarf", woman: 1, shades: 1 }], ["point", { sleeve: "bangles" }], ["wave", { sleeve: "bare" }], ["camera", { sleeve: "shirt" }], ["tap", { sleeve: "watch" }]],
+    taxi: [["gaze", { hair: "long", woman: 1, shades: 1 }], ["sip", { cup: "glass", hair: "short", tache: 1, sleeve: "watch" }], ["point", { sleeve: "bangles" }], ["paper", { sleeve: "shirt" }], ["wave", { sleeve: "bangles" }], ["tap", { sleeve: "watch" }]],
+    pickup: [["tap", { sleeve: "shirt" }], ["sip", { cup: "bottle", hair: "tail", woman: 1, sleeve: "bare" }], ["point", { sleeve: "shirt" }], ["gaze", { hair: "cowboy" }], ["wave", { sleeve: "bare" }]],
+    mambo: [["fan", { sleeve: "bare" }], ["wave", { sleeve: "bangles" }], ["gaze", { hair: "panama", tache: 1 }], ["point", { sleeve: "coat" }], ["sip", { cup: "bottle", hair: "panama", sleeve: "coat" }], ["tap", { sleeve: "watch" }]],
+    riviera: [["scarf", { hair: "scarf", woman: 1, shades: 1 }], ["camera", { sleeve: "bare" }], ["point", { sleeve: "bare" }], ["wave", { sleeve: "bare" }], ["tap", { sleeve: "watch" }]] };
+  const CAR = { hills: "coat", taxi: "kurta", pickup: "shirt", mambo: "coat", riviera: "shirt" };  // the driver's sleeve
+  const HOLD = { sip: 11, point: 6, wave: 5.5, gaze: 12, scarf: 13, child: 11, bar: 10, fan: 9, paper: 13, radio: 12, phone: 10, camera: 9, harp: 12, strum: 13, knit: 12, strap: 14, tap: 11 };
 
-  // ---- one figure: facing right, in heads (the crown is y 0, the chin y 1), y down
-  function figure(c, p, t, K) {
-    const ink = K.ink, hue = f => K.rim ? ink : f, cyc = (d, ph = 0) => ((t + p.ph + ph) % d) / d;
-    const poly = (pts, f = ink) => { c.fillStyle = f; c.beginPath(); const n = pts.length, P = i => pts[(i + n) % n]; c.moveTo(...pts[0]); for (let i = 0; i < n; i++) { const a = P(i - 1), b = P(i), d = P(i + 1), e = P(i + 2); c.bezierCurveTo(b[0] + (d[0] - a[0]) / 6, b[1] + (d[1] - a[1]) / 6, d[0] - (e[0] - b[0]) / 6, d[1] - (e[1] - b[1]) / 6, d[0], d[1]); } c.fill(); };
-    const flat = (pts, f = ink) => { c.fillStyle = f; c.beginPath(); pts.forEach((q, i) => i ? c.lineTo(...q) : c.moveTo(...q)); c.fill(); };
-    const oval = (x, y, rx, ry, f = ink, a = 0) => { c.fillStyle = f; c.beginPath(); c.ellipse(x, y, rx, ry, a, 0, TAU); c.fill(); };
-    const line = (pts, w, f = ink) => { c.strokeStyle = f; c.lineWidth = w; c.lineCap = c.lineJoin = "round"; c.beginPath(); pts.forEach((q, i) => i ? c.lineTo(...q) : c.moveTo(...q)); c.stroke(); };
-    // raised now and then: up, held, down, and a rest
-    const lift = (d, held = .2, ph = 0) => { const u = cyc(d, ph), r = .12; return u < r ? ease(u / r) : u < r + held ? 1 : u < 2 * r + held ? 1 - ease((u - r - held) / r) : 0; };
-    // a thinning limb from the shoulder through a bending elbow to the hand
-    const arm = (h, s = [-.1, 1.72], down = 1) => {
-      const A = 1.12, B = 1.08; let dx = h[0] - s[0], dy = h[1] - s[1], d = Math.hypot(dx, dy); const D = Math.min(d, A + B - .02), k = Math.acos(clamp((A * A + D * D - B * B) / (2 * A * D), -1, 1)), a = Math.atan2(dy, dx) + k * down, e = [s[0] + Math.cos(a) * A, s[1] + Math.sin(a) * A];
-      const limb = (a, b, w0, w1) => { const n = Math.atan2(b[1] - a[1], b[0] - a[0]) + Math.PI / 2, x = Math.cos(n), y = Math.sin(n); flat([[a[0] + x * w0, a[1] + y * w0], [b[0] + x * w1, b[1] + y * w1], [b[0] - x * w1, b[1] - y * w1], [a[0] - x * w0, a[1] - y * w0]]); oval(a[0], a[1], w0, w0); oval(b[0], b[1], w1, w1); };
-      limb(s, e, p.woman ? .2 : .25, .16); limb(e, h, .16, .09); oval(h[0] + .03, h[1], .14, .11, ink, Math.atan2(h[1] - e[1], h[0] - e[0]));
+  // ---- drawing: every part is laid with a thread of outside light round it, so that fingers part from each other
+  function tools(c, K) {
+    let pass = "";  // "rim": lay the outline of all parts; "ink": fill them, a faint thread between fingers only
+    const part = (path, f = K.ink, rim = 1) => { if (pass && f === K.ink) { c.beginPath(); path(); c.lineJoin = c.lineCap = "round"; if (pass === "rim") { c.strokeStyle = K.rim; c.lineWidth = K.px * 2.6; c.stroke(); return; } if (rim > 1) { c.strokeStyle = K.thread; c.lineWidth = K.px * 2.2; c.stroke(); } c.fillStyle = f; c.fill(); return; } c.beginPath(); path(); if (rim) { c.strokeStyle = K.rim; c.lineWidth = K.px * 2.6 * rim; c.lineJoin = c.lineCap = "round"; c.stroke(); } c.fillStyle = f; c.fill(); };
+    const flat = (pts, f, rim) => part(() => { pts.forEach((q, i) => i ? c.lineTo(...q) : c.moveTo(...q)); c.closePath(); }, f, rim);
+    const soft = pts => { const n = pts.length, P = i => pts[(i + n) % n]; c.moveTo(...pts[0]); for (let i = 0; i < n; i++) { const a = P(i - 1), b = P(i), d = P(i + 1), e = P(i + 2); c.bezierCurveTo(b[0] + (d[0] - a[0]) / 6, b[1] + (d[1] - a[1]) / 6, d[0] - (e[0] - b[0]) / 6, d[1] - (e[1] - b[1]) / 6, d[0], d[1]); } c.closePath(); };
+    const blob = (pts, f, rim) => part(() => soft(pts), f, rim);
+    const oval = (x, y, rx, ry, f, a = 0, rim = 1) => part(() => c.ellipse(x, y, rx, ry, a, 0, TAU), f, rim);
+    const line = (pts, w, f = K.ink) => { c.strokeStyle = f; c.lineWidth = w; c.lineCap = c.lineJoin = "round"; c.beginPath(); pts.forEach((q, i) => i ? c.lineTo(...q) : c.moveTo(...q)); c.stroke(); };
+    // a tapering chain through points, each with its half width: a finger, an arm
+    const chain = (pts, f = K.ink, rim = 1) => {
+      const L = [], R = []; for (let i = 0; i < pts.length; i++) { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], n = Math.atan2(b[1] - a[1], b[0] - a[0]) + Math.PI / 2, [x, y, w] = pts[i]; L.push([x + Math.cos(n) * w, y + Math.sin(n) * w]); R.unshift([x - Math.cos(n) * w, y - Math.sin(n) * w]); }
+      const e = pts[pts.length - 1], q = pts[pts.length - 2], g = Math.atan2(e[1] - q[1], e[0] - q[0]);
+      part(() => { c.moveTo(...L[0]); for (let i = 1; i < L.length; i++) { const p = L[i - 1], n = L[i]; if (i < L.length - 1) c.quadraticCurveTo(...n, (n[0] + L[i + 1][0]) / 2, (n[1] + L[i + 1][1]) / 2); else c.lineTo(...n); } c.arc(e[0], e[1], e[2], g + Math.PI / 2, g - Math.PI / 2, true); for (let i = 1; i < R.length; i++) { const n = R[i]; if (i < R.length - 1) c.quadraticCurveTo(...n, (n[0] + R[i + 1][0]) / 2, (n[1] + R[i + 1][1]) / 2); else c.lineTo(...n); } c.closePath(); }, f, rim);
     };
-    const at = (x, y, a, f) => { c.save(); c.translate(x, y); c.rotate(a); f(); c.restore(); };
-    const steam = (x, y) => { if (K.rim || !K.day) return; for (let i = 0; i < 3; i++) { const u = cyc(3.2, i * 1.07), w = Math.sin((t + i) * 1.8) * .1; c.strokeStyle = `rgba(245,240,232,${.34 * Math.sin(u * Math.PI)})`; c.lineWidth = .06; c.beginPath(); c.moveTo(x + (i - 1) * .1, y - u * .7); c.quadraticCurveTo(x + (i - 1) * .1 + w, y - u * .7 - .2, x + (i - 1) * .1 - w, y - u * .7 - .42); c.stroke(); } };
-    const breath = Math.sin((t + p.ph) * 1.3) * .012, act = p.act; let tilt = Math.sin((t + p.ph) * .37) * .035, up = 0, over = () => {};
-    let far = null, near = [.95, 2.62];
-    const drink = (shape, hot) => { up = lift(10.5, .16); near = [lerp(1.02, .68, up), lerp(2.12, .93, up)]; tilt -= up * .13; over = () => { at(near[0] + .07, near[1] - .02, -up * .85, shape); if (hot) steam(near[0] + .08, near[1] - .34); }; };
-    if (act === "kulhad") drink(() => { flat([[-.17, -.3], [.17, -.3], [.12, .16], [-.12, .16]], hue(K.clay)); oval(0, -.3, .17, .045, hue(K.clay2)); line([[-.15, -.13], [.15, -.13]], .025, hue(K.clay2)); }, 1);
-    else if (act === "glass") drink(() => { flat([[-.12, -.28], [.12, -.28], [.095, .14], [-.095, .14]], hue(K.tea)); line([[-.12, -.28], [.12, -.28]], .03, hue(K.pale)); }, 1);
-    else if (act === "teacup") { drink(() => { poly([[-.2, -.2], [.2, -.2], [.13, .04], [-.13, .04]], hue(K.pale)); line([[.2, -.14], [.28, -.1], [.2, -.03]], .035, hue(K.pale)); }, 1); far = [1.05, 2.42]; const o = over; over = () => { oval(1.15, 2.3, .3, .05, hue(K.pale)); o(); }; }
-    else if (act === "mug") drink(() => { flat([[-.16, -.24], [.16, -.24], [.16, .14], [-.16, .14]], hue(K.tin)); line([[.16, -.16], [.27, -.12], [.27, .02], [.16, .06]], .04, hue(K.tin)); }, 1);
-    else if (act === "paperCup") drink(() => { flat([[-.15, -.32], [.15, -.32], [.1, .16], [-.1, .16]], hue(K.pale)); flat([[-.17, -.38], [.17, -.38], [.17, -.3], [-.17, -.3]], ink); }, 0);
-    else if (act === "bottle") drink(() => { flat([[-.1, -.12], [-.045, -.34], [-.045, -.55], [.045, -.55], [.045, -.34], [.1, -.12], [.1, .26], [-.1, .26]], hue(K.green)); }, 0);
-    else if (act === "tiffin") { up = lift(5.2, .06); near = [lerp(1.0, .56, up), lerp(2.42, .86, up)]; far = [1.25, 2.72]; tilt += .1 - up * .06; over = () => { for (let i = 0; i < 3; i++) flat([[.82, 2.62 + i * .2], [1.44, 2.62 + i * .2], [1.44, 2.79 + i * .2], [.82, 2.79 + i * .2]], hue(K.tin)); }; }
-    else if (act === "paper" || act === "book") {
-      const f = Math.sin(t * 1.1 + p.ph) * .03, b = act === "book"; near = b ? [.98, 1.98] : [1.02, 1.95]; far = b ? [1.2, 1.9] : [1.45, 1.75]; tilt += (b ? .16 : .05) + Math.sin(cyc(12) * TAU) * .03;
-      over = () => { if (b) { flat([[.72, 1.42], [1.18, 1.78], [1.06, 1.98], [.62, 1.62]], hue(K.pale)); flat([[1.18, 1.78], [1.62, 1.36 + f], [1.68, 1.58 + f], [1.1, 1.98]], hue(K.sheet)); return; }
-        const q = [[.72, .82 + f], [1.12, .72], [1.36, 2.22], [.94, 2.36]], r = [[1.12, .72], [1.72, .5 - f], [1.96, 2.02 - f], [1.36, 2.22]]; flat(r, hue(K.sheet)); flat(q, hue(K.pale)); if (!K.rim) for (const [s, w] of [[r, .5], [q, .8]]) for (let i = 1; i < 9; i++) { const u = i / 9.5, a = [lerp(s[0][0], s[3][0], u), lerp(s[0][1], s[3][1], u)], d = [lerp(s[1][0], s[2][0], u), lerp(s[1][1], s[2][1], u)]; for (const [m, n] of [[.1, .44], [.54, .9]]) line([[lerp(a[0], d[0], m), lerp(a[1], d[1], m)], [lerp(a[0], d[0], n), lerp(a[1], d[1], n)]], i === 1 ? .07 : .022, rgb(K.base, .55 * w)); } };
-    } else if (act === "phone") { near = [.98, 1.92]; tilt += .2; const tap = Math.sin(t * 5 + p.ph) > .7 ? .03 : 0; over = () => { at(1.08, 1.72 + tap, .35, () => { flat([[-.05, -.3], [.03, -.3], [.03, .22], [-.05, .22]]); if (!K.rim) { c.fillStyle = "rgba(190,220,255,.9)"; c.fillRect(-.075, -.27, .03, .45); } }); if (!K.rim) { const g = c.createRadialGradient(.95, 1.6, 0, .95, 1.6, 1.15); g.addColorStop(0, `rgba(170,205,255,${.16 + .2 * K.night})`); g.addColorStop(1, "rgba(170,205,255,0)"); c.fillStyle = g; c.fillRect(-.2, .3, 2.3, 2.4); } }; }
-    else if (act === "fan") { const w = Math.sin(t * 3.4 + p.ph) * .42 * (.45 + .55 * lift(14, .5)); near = [.92, 1.92]; over = () => at(.98, 1.86, .15 + w, () => { line([[0, .25], [0, -.4]], .05, hue(K.wood)); oval(0, -.68, .4, .36, hue(K.straw)); if (!K.rim) for (let i = -3; i < 4; i++) line([[0, -.36], [i * .11, -.95 + Math.abs(i) * .05]], .014, rgb(K.base, .5)); }); }
-    else if (act === "harp") { const s = Math.sin(t * 2.2 + p.ph) * .07; near = [.62 + s, .86]; far = [.72 + s, .9]; tilt += .06 + Math.sin(t * 2.2 + p.ph) * .05; over = () => flat([[.4 + s, .72], [.8 + s, .72], [.8 + s, .82], [.4 + s, .82]], hue(K.tin)); }
-    else if (act === "guitar") { const s = Math.sin(t * 6 + p.ph) * .13; far = [1.62, 2.02]; near = [.62, 2.5 + s]; tilt += .14 + Math.sin(t * 1.5) * .04; over = () => { line([[.9, 2.5], [2.1, 1.72]], .13, hue(K.wood)); flat([[2.06, 1.84], [2.34, 1.64], [2.26, 1.5], [1.98, 1.7]], hue(K.wood)); oval(.42, 2.82, .56, .48, hue(K.wood), -.5); oval(.86, 2.54, .38, .34, hue(K.wood), -.5); oval(.78, 2.6, .13, .12, ink); line([[.35, 2.86], [2.1, 1.72]], .02, hue(K.pale)); }; }
-    else if (act === "knit") { const s = Math.sin(t * 7 + p.ph) * .06; near = [.92 + s, 2.24]; far = [1.2 - s, 2.2]; tilt += .2; over = () => { line([[.62 + s, 1.92], [1.36 + s, 2.3]], .035, hue(K.pale)); line([[1.5 - s, 1.9], [.84 - s, 2.32]], .035, hue(K.pale)); poly([[.8, 2.22], [1.3, 2.22], [1.4, 2.95], [.72, 3]], hue(K.wool)); }; }
-    else if (act === "radio") { near = [1.0, 2.5]; tilt += .05 + Math.sin(t * 2.6 + p.ph) * .035; over = () => { line([[1.42, 2.1], [1.86, 1.02]], .025, hue(K.tin)); flat([[.78, 2.1], [1.52, 2.1], [1.52, 2.62], [.78, 2.62]], hue(K.wood)); oval(1.02, 2.36, .17, .17, hue(K.tin)); line([[1.28, 2.24], [1.44, 2.24]], .04, hue(K.pale)); }; }
-    else if (act === "walkman") { near = [.98, 2.58]; tilt += Math.sin(t * 3.1 + p.ph) * .06; p.cans = 1; over = () => { flat([[.86, 2.3], [1.2, 2.3], [1.2, 2.62], [.86, 2.62]], hue(K.tin)); line([[.86, 2.36], [.5, 1.9], [.02, 1.1]], .025); }; }
-    else if (act === "sleep") { const u = cyc(11); tilt += .34 + (u < .82 ? ease(u / .82) * .16 : (1 - ease((u - .82) / .18)) * .16); near = [.72, 2.42]; far = [.8, 2.55]; }
-    else if (act === "wheel") { const s = Math.sin(t * .9) * .07; near = [1.3, 2.1 + s]; far = [1.52, 1.9 - s]; over = () => { c.strokeStyle = ink; c.lineWidth = .1; c.beginPath(); c.ellipse(1.5, 2.42, .22, .74, .3, 0, TAU); c.stroke(); line([[1.5, 2.42], [2, 2.85]], .12); }; }
-    else if (act === "camera") { up = lift(13, .4); near = [lerp(.95, .66, up), lerp(2.3, .62, up)]; far = [lerp(1.2, .86, up), lerp(2.35, .72, up)]; over = () => at(near[0] + .1, near[1] - .14, 0, () => { flat([[-.18, -.17], [.2, -.17], [.2, .15], [-.18, .15]], hue(K.tin)); flat([[.2, -.09], [.38, -.09], [.38, .09], [.2, .09]]); }); }
-    else if (act === "strap") { near = [.62, -.62 + Math.sin(t * 1.1) * .03]; over = () => { line([[.66, -3.4], [.64, -.9]], .07); c.strokeStyle = ink; c.lineWidth = .07; c.beginPath(); c.ellipse(.64, -.7, .17, .2, 0, 0, TAU); c.stroke(); }; }
-    else if (act === "point") { up = lift(8, .3); near = [lerp(.95, 1.72, up), lerp(2.3, 1.12, up)]; tilt -= .04 + up * .05; }
-    else if (act === "gaze") { near = [.5, 1.16]; tilt += .05; }
-    else if (act === "scarf") { up = lift(12, .25); near = [lerp(.95, .3, up), lerp(2.55, .22, up)]; tilt -= .04; }
-
-    if (far) arm(far, [.12, 1.78]);
-    // the body, from the neck down to the seat
-    const w = p.woman, b = 1 + breath; poly(w ? [[-.2, 1.02], [.12, 1.12], [.2, 1.42], [.46, 1.92], [.42, 2.5], [.62, 3.2], [1.5, 3.62], [1.5, 4.6], [-.86, 4.6], [-.72, 3], [-.72, 2.2 * b], [-.62, 1.62], [-.3, 1.36]] : [[-.24, 1.02], [.14, 1.1], [.24, 1.4], [.52, 1.86], [.54, 2.6], [.66, 3.2], [1.6, 3.6], [1.6, 4.6], [-1, 4.6], [-.9, 3], [-.92, 2.1 * b], [-.78, 1.56], [-.36, 1.34]]);
-    if (p.bag) { poly([[-.75, 1.62], [-1.2, 1.75], [-1.32, 2.7], [-.8, 2.9]]); }
-    // the head turns on the neck
-    c.save(); c.translate(-.04, 1.12); c.rotate(tilt); c.translate(.04, -1.12);
-    const wind = K.wind, tail = (x, y, n, len, wd) => { for (let k = 0; k < n; k++) { const pts = []; for (let i = 0; i <= 7; i++) { const u = i / 7; pts.push([x - u * len * (.35 + .65 * wind) - k * .05, y + k * .12 + u * len * (1 - wind) * .9 + Math.sin(u * 5 - t * 5 + k) * .13 * u * (wind + .15)]); } for (let i = 0; i < 7; i++) line([pts[i], pts[i + 1]], wd * (1 - i / 9)); } };
-    c.fillStyle = ink; c.beginPath(); c.moveTo(-.27, 1.3); c.lineTo(-.29, .82); c.bezierCurveTo(-.5, .62, -.5, .1, -.05, .02); c.bezierCurveTo(.2, -.02, .34, .12, .35, .3); c.quadraticCurveTo(.34, .38, .37, .44); c.lineTo(.485, .6); c.quadraticCurveTo(.49, .645, .385, .655); c.quadraticCurveTo(.375, .69, .415, .72); c.quadraticCurveTo(.42, .75, .372, .765); c.quadraticCurveTo(.415, .79, .39, .82); c.quadraticCurveTo(.35, .84, .372, .89); c.quadraticCurveTo(.36, 1.0, .24, .99); c.quadraticCurveTo(.12, .97, .1, 1.06); c.lineTo(.16, 1.3); c.fill();
-    const H = p.hair, brim = (y, x0, x1, th = .07, sag = 0) => { c.fillStyle = ink; c.beginPath(); c.moveTo(x0, y - sag); c.quadraticCurveTo(0, y + sag, x1, y - sag * .6); c.lineTo(x1, y + th - sag * .6); c.quadraticCurveTo(0, y + th + sag, x0, y + th - sag); c.fill(); };
-    if (H === "short") poly([[.3, .2], [.12, -.06], [-.25, -.05], [-.49, .22], [-.47, .6], [-.34, .78], [-.22, .5], [.05, .24]]);
-    else if (H === "quiff") poly([[.42, .12], [.36, -.14], [.05, -.2], [-.3, -.08], [-.52, .24], [-.48, .66], [-.32, .8], [-.18, .45], [.1, .2]]);
-    else if (H === "mop") poly([[.38, .34], [.3, .02], [0, -.12], [-.4, .02], [-.58, .4], [-.5, .84], [-.3, .92], [-.12, .7], [-.05, .4]]);
-    else if (H === "bob") poly([[.36, .3], [.22, -.04], [-.12, -.1], [-.48, .08], [-.6, .5], [-.56, .98], [-.3, 1.08], [-.02, .92], [-.05, .45]]);
-    else if (H === "long") { poly([[.34, .22], [.16, -.06], [-.2, -.08], [-.5, .16], [-.6, .7], [-.7, 1.4], [-.62, 1.95], [-.3, 1.8], [-.12, .9], [-.05, .4]]); if (wind > .3) tail(-.42, .5, 4, .9, .14); }
-    else if (H === "bun" || H === "hat") { poly([[.32, .2], [.14, -.06], [-.22, -.05], [-.5, .2], [-.46, .7], [-.3, .82], [-.1, .4]]); oval(-.56, .6, .24, .22); if (H === "hat") { oval(-.02, -.02, .44, .2); brim(.06, -.56, .52, .06, -.03); line([[-.2, -.12], [-.42, -.5]], .05); } }
-    else if (H === "plait" || H === "plaits") { poly([[.32, .2], [.14, -.06], [-.22, -.05], [-.5, .2], [-.46, .7], [-.3, .82], [-.1, .4]]); for (let i = 0; i < 7; i++) oval(-.46 - i * .035 + Math.sin(t * 1.4 + i * .3) * .012 * i, .78 + i * .2, .12 - i * .006, .13); if (H === "plaits") poly([[-.3, 2.02], [-.62, 1.86], [-.58, 2.12], [-.9, 2.2], [-.62, 2.02]]); }
-    else if (H === "tail") { poly([[.34, .2], [.16, -.07], [-.2, -.07], [-.5, .16], [-.44, .6], [-.28, .72], [-.1, .4]]); tail(-.44, .3, 3, .85, .17); }
-    else if (H === "pallu") { poly([[.3, .1], [.2, -.1], [-.15, -.17], [-.56, .06], [-.7, .6], [-.72, 1.2], [-1.02, 1.8], [-.6, 2.1], [.1, 1.62], [-.02, 1.1], [.0, .55]]); }
-    else if (H === "scarf") { poly([[.32, .16], [.18, -.1], [-.18, -.13], [-.54, .1], [-.56, .6], [-.36, .92], [.1, 1.06], [.22, 1.02], [.08, .7], [.1, .3]]); tail(.0, 1.06, 2, 1.25, .13); tail(-.45, .7, 1, 1, .2); }
-    else if (H === "turban") { poly([[.44, .22], [.42, -.08], [.12, -.3], [-.3, -.26], [-.6, 0], [-.58, .34], [-.3, .42], [.1, .3]]); if (!K.rim) for (let i = 0; i < 3; i++) line([[-.5 + i * .1, .26 - i * .14], [.05, .02 - i * .1], [.4 - i * .05, .12 - i * .12]], .016, rgb(K.edge, .22)); poly([[-.5, .3], [-.36, .42], [-.5, 1.3], [-.68, 1.25]]); }
-    else if (H === "topi") poly([[.42, .16], [.32, -.12], [-.1, -.2], [-.5, .06], [-.54, .3], [-.1, .24]], hue(K.sheet));
-    else if (H === "karakul") flat([[.4, .2], [.3, -.22], [-.44, -.16], [-.52, .28]]);
-    else if (H === "flat") { poly([[.62, .2], [.36, -.02], [0, -.12], [-.44, -.02], [-.56, .24], [-.2, .24], [.3, .16]]); }
-    else if (H === "peaked") { poly([[.34, .14], [.36, -.1], [0, -.2], [-.48, -.06], [-.5, .24], [0, .2]]); poly([[.3, .1], [.64, .24], [.6, .3], [.28, .2]]); }
-    else if (H === "beret") { poly([[.46, .06], [.24, -.12], [-.2, -.16], [-.62, .04], [-.56, .24], [0, .16]]); line([[-.05, -.14], [-.02, -.24]], .05); }
-    else if (H === "bowler") { poly([[.34, .12], [.28, -.24], [-.05, -.36], [-.38, -.22], [-.44, .12]]); brim(.1, -.62, .56, .07, .05); }
-    else if (H === "fedora" || H === "panama" || H === "cowboy") { const cb = H === "cowboy"; flat([[.34, .14], [.3, -.3], [.12, -.38], [-.05, cb ? -.26 : -.32], [-.24, -.4], [-.4, -.26], [-.46, .14]]); brim(.12, cb ? -.86 : -.68, cb ? .84 : .68, .06, cb ? .11 : .04); if (H === "panama" && !K.rim) line([[-.43, .08], [.34, .08]], .06, rgb(K.edge, .25)); }
-    if (["topi", "karakul", "flat", "peaked", "beret", "bowler", "fedora", "panama", "cowboy"].includes(H)) poly([[-.05, .2], [-.48, .16], [-.46, .66], [-.32, .76], [-.2, .5]]);
-    if (p.beard) poly([[.4, .74], [.4, .98], [.28, 1.26], [.06, 1.16], [-.12, .8], [.1, .74]]);
-    if (p.tache) poly([[.35, .685], [.45, .725], [.41, .76], [.22, .745]]);
-    if (p.specs) { line([[.36, .43], [-.2, .4]], .025); if (!K.rim) { c.strokeStyle = rgb(K.edge, .5); c.lineWidth = .022; c.beginPath(); c.ellipse(.36, .46, .05, .09, 0, 0, TAU); c.stroke(); } else oval(.38, .46, .06, .1); }
-    if (p.shades) { poly([[.44, .38], [.42, .54], [.24, .54], [.22, .4]]); line([[.3, .42], [-.2, .42]], .04); }
-    if (p.cans) { oval(-.08, .5, .13, .18, hue(K.tin)); c.strokeStyle = ink; c.lineWidth = .06; c.beginPath(); c.arc(-.08, .38, .48, Math.PI * .98, TAU * .995); c.stroke(); }
-    c.restore();
-    if (H === "pallu") poly([[-.6, 1.5], [.1, 1.5], [.5, 1.95], [.3, 3], [-.9, 3.4], [-1.05, 2.2]]);
-    if (["guitar"].includes(act)) { over(); arm(near); } else { arm(near); over(); if (act === "paper") oval(1.0, 2.0, .12, .09); if (["radio", "tiffin"].includes(act)) oval(.98, 2.6, .13, .1); }
+    const at = (x, y, a, f, s = 1) => { c.save(); c.translate(x, y); c.rotate(a); c.scale(s, s); f(); c.restore(); };
+    const whole = f => { for (const p of ["rim", "ink"]) { pass = p; f(); } pass = ""; };
+    return { part, flat, blob, soft, oval, line, chain, at, whole };
   }
 
-  function create(cv, ride) {
-    const c = cv.getContext("2d"), S = { W: 0, H: 0, top: 0, sill: 0, q: 1, a: 0, who: [], ride: "", want: null, t: 0, since: 1e9 };
-    // two people of the ride's company who suit the year, one of them drinking, eating or making music where it can be
-    const pickTwo = (rest, id, h) => { const l = id === "boxcar" ? rest.filter(x => x[0] !== "guitar") : rest; return l[h % l.length]; };  // a guitar already leans on the boxcar's right wall
-    function company(o) {
-      const id = o.ride === "byroad" && !SOUTH_ASIA.includes(o.place) ? "abroad" : o.ride, all = (CAST[id] || CAST.abroad).filter(x => o.year >= (x[3] || 0) && o.year <= (x[4] || 9999)), h = hash(`${o.seed}|${id}`);
-      const first = CAR.includes(id) ? all[0] : all[h % all.length], rest = all.filter(x => x[0] !== first[0]), two = pickTwo(rest, id, h >>> 8);
-      return [first, two].filter(Boolean).map(([act, hair, more], i) => ({ act, hair, ...more, woman: ["pallu", "bun", "bob", "long", "plait", "plaits", "tail", "scarf", "hat"].includes(hair), ph: (h >>> (i * 5)) % 40 }));
+  // ---- a hand: the wrist at 0, the fingers along x, the thumb's side up; one unit from wrist to knuckles
+  const FINGERS = [[.97, -.28, .5, .3, .24, .124], [1.03, -.09, .55, .34, .25, .127], [.99, .11, .5, .32, .24, .121], [.89, .29, .38, .23, .21, .106]];
+  function finger(T, i, bend, o = {}) { const [x, y, a, b, d, w] = FINGERS[i], X = o.x ?? x, Y = o.y ?? y, k = o.k || 1; let g = bend[0]; const p = [[X - Math.cos(g) * .12, Y - Math.sin(g) * .12, w * 1.05], [X, Y, w * 1.06]]; let u = X, v = Y; [a, b, d].forEach((l, j) => { g = j ? g + bend[j] : g; u += Math.cos(g) * l * k; v += Math.sin(g) * l * k; p.push([u, v, w * [.98, .9, .76][j]]); }); T.chain(p, undefined, 2); return [u, v]; }
+  const thumb = (T, a, b, x = .3, y = -.2) => { const p = [[x, y, .17], [x + Math.cos(a) * .42, y + Math.sin(a) * .42, .15]]; p.push([p[1][0] + Math.cos(a + b) * .34, p[1][1] + Math.sin(a + b) * .34, .13]); p.push([p[2][0] + Math.cos(a + b * 1.5) * .22, p[2][1] + Math.sin(a + b * 1.5) * .22, .1]); T.chain(p, undefined, 2); T.oval(x + .06, y + .05, .2, .19); };
+  const palm = T => T.blob([[-.12, -.22], [.25, -.31], [.7, -.39], [.98, -.39], [1.08, -.12], [1.04, .2], [.88, .4], [.45, .36], [-.12, .23]]);
+  const HAND = {
+    open(T, o) { const s = o.s || 0; [[-.24, .04, .03], [-.05, .02, .02], [.12, .02, .03], [.34, .02, .05]].forEach((b, i) => finger(T, i, [b[0], b[1] + s * .12, b[2] + s * .1])); thumb(T, -.92, .3); palm(T); },
+    point(T) { finger(T, 3, [.5, 1.75, 1.2], { x: .8, y: .27, k: .9 }); finger(T, 2, [.42, 1.8, 1.2], { x: .9, y: .15, k: .86 }); finger(T, 1, [.34, 1.85, 1.2], { x: .97, y: -.02, k: .82 }); finger(T, 0, [-.03, .05, .04], { y: -.2, k: 1.05 }); palm(T); thumb(T, .12, .3, .38, -.16); },
+    // round a cup, a stick or a bar held across the fingers
+    grip(T, o) { const r = o.r ?? .42; palm(T); [3, 2, 1, 0].forEach(i => finger(T, i, [.05 + (i - 1.5) * .03, .28, .35 + (o.curl || 0)], { x: FINGERS[i][0] - .1, y: FINGERS[i][1] * 1.08, k: r / .42 * .62 })); if (o.thumb !== 0) thumb(T, o.thumb ?? -.5, .5, .42, -.22); },
+    pinch(T, o) { finger(T, 3, [.1 + (o.pinky ? -.35 : 0), o.pinky ? .5 : 1.3, .6], { y: .26 }); finger(T, 2, [.18, 1.25, .8], { y: .12 }); finger(T, 1, [.08, 1.0, .55]); palm(T); finger(T, 0, [-.12, .78, .5]); thumb(T, -.12, .52, .36, -.1); } };
+  // each pose as one shape, with the wrist joined to the arm
+  for (const n of Object.keys(HAND)) { const f = HAND[n]; HAND[n] = (T, o = {}) => T.whole(() => { f(T, o); T.oval(-.06, 0, .24, .215); }); }
+  // the arm behind a hand, from the elbow to the wrist, with its sleeve
+  function arm(T, K, from, to, sleeve, P) {
+    const g = Math.atan2(to[1] - from[1], to[0] - from[0]), d = Math.hypot(to[0] - from[0], to[1] - from[1]), pt = (s, w) => [to[0] - Math.cos(g) * s, to[1] - Math.sin(g) * s, w * P];
+    T.chain([pt(d, .56), pt(Math.min(d, 1.5 * P), .43), pt(.5 * P, .28), pt(-.02 * P, .235)]);
+    T.at(to[0], to[1], g, () => {
+      if (sleeve === "bangles") { for (let i = 0; i < 5; i++) { const x = -.34 - i * .105 + Math.sin(K.t * 3 + i) * .012; T.part(() => T.ellipse(x, 0, .05, .3 + i * .008), "rgba(0,0,0,0)", 0); T.line([[x + .02, -.29 - i * .008], [x + .05, 0], [x + .02, .29 + i * .008]], .055, [K.gold, K.red, K.gold, K.greenb, K.gold][i]); } }
+      else if (sleeve === "watch") { T.flat([[-.42, -.27], [-.24, -.26], [-.24, .26], [-.42, .27]], K.dark); T.oval(-.33, -.02, .17, .19, K.tin); T.oval(-.33, -.02, .12, .14, K.pale, 0, 0); T.line([[-.33, -.02], [-.33, -.11]], .025, K.ink); T.line([[-.33, -.02], [-.27, .02]], .025, K.ink); }
+      else if (sleeve !== "bare") { const e = sleeve === "coat" ? [.28, .38, .62] : sleeve === "kurta" ? [.75, .5, .74] : [.42, .36, .6], far = -d / P - .2, cl = sleeve === "coat" ? K.cloth2 : K.cloth; if (sleeve === "coat") T.flat([[-e[0] + .16, -.31], [-e[0] - .1, -.32], [-e[0] - .1, .32], [-e[0] + .16, .31]], K.sheet); T.blob([[-e[0], -e[1]], [-e[0] - .03, 0], [-e[0], e[1]], [-1.4, e[2]], [far, e[2] + .06], [far, -e[2] - .06], [-1.4, -e[2] * .92]], cl); if (sleeve !== "kurta") T.line([[-e[0] - .2, -e[1] - .01], [-e[0] - .23, 0], [-e[0] - .2, e[1] + .01]], .02, K.fold); T.line([[-1.0, -.1], [-1.5, .16]], .025, K.fold); T.line([[-1.2, -.3], [-1.7, -.12]], .025, K.fold); }
+    }, P);
+  }
+  // cups, held upright at the origin
+  const CUP = {
+    kulhad(T, K) { T.flat([[-.42, -.62], [.42, -.62], [.29, .52], [-.29, .52]], K.clay); T.oval(0, -.62, .42, .1, K.clay2); T.oval(0, -.61, .34, .07, K.dark, 0, 0); T.line([[-.375, -.28], [.375, -.28]], .03, K.clay2); T.line([[-.36, -.18], [.36, -.18]], .02, K.clay2); },
+    glass(T, K) { T.flat([[-.32, -.62], [.32, -.62], [.25, .5], [-.25, .5]], K.glass); T.flat([[-.3, -.42], [.3, -.42], [.245, .44], [-.245, .44]], K.tea, 0); for (const x of [-.14, 0, .14]) T.line([[x * 1.1, -.36], [x, .4]], .02, K.glass); T.oval(0, -.62, .32, .07, K.glass); },
+    mug(T, K) { T.part(() => T.ellipse(.5, -.02, .24, .28), "rgba(0,0,0,0)"); T.line([[.4, -.26], [.66, -.2], [.68, .12], [.4, .22]], .08, K.tin); T.flat([[-.42, -.52], [.42, -.52], [.42, .46], [-.42, .46]], K.tin); T.oval(0, -.52, .42, .09, K.pale); T.oval(0, -.51, .36, .06, K.dark, 0, 0); },
+    tea(T, K) { T.line([[.38, -.32], [.62, -.24], [.5, .04], [.3, .1]], .07, K.pale); T.blob([[-.46, -.44], [0, -.47], [.46, -.44], [.36, .04], [.16, .28], [-.16, .28], [-.36, .04]], K.pale); T.oval(0, -.44, .46, .08, K.sheet); T.line([[-.4, -.2], [.4, -.2]], .03, K.red); },
+    paper(T, K) { T.flat([[-.36, -.6], [.36, -.6], [.26, .66], [-.26, .66]], K.pale); T.flat([[-.335, -.3], [.335, -.3], [.29, .28], [-.29, .28]], K.wood, 0); T.flat([[-.4, -.74], [.4, -.74], [.4, -.58], [-.4, -.58]], K.dark); },
+    bottle(T, K) { T.part(() => { c0(T, [[-.25, -.35], [-.11, -.75], [-.11, -1.2], [.11, -1.2], [.11, -.75], [.25, -.35], [.27, .8], [-.27, .8]]); }, K.green); T.flat([[-.13, -1.26], [.13, -1.26], [.13, -1.14], [-.13, -1.14]], K.tin); } };
+  const c0 = (T, pts) => T.soft(pts);
+
+  // ---- a face in profile, looking right, in heads (crown 0, chin 1); only its front half comes into the window
+  const PROFILE = [[.2, .04], [.34, .15], [.4, .27], [.412, .355], [.382, .425], [.405, .5], [.462, .58], [.51, .635], [.503, .678], [.445, .692], [.412, .705], [.425, .74], [.455, .765], [.447, .788], [.408, .797], [.438, .817], [.432, .848], [.392, .868], [.402, .915], [.402, .96], [.36, 1.012], [.27, 1.035], [.15, 1.055], [.06, 1.13], [.05, 1.32]];
+  const TIED = [[.36, .16], [.2, -.05], [-.18, -.08], [-.52, .18], [-.5, .66], [-.3, .8], [-.16, .5], [.02, .28]];
+  const HAIR = { short: [[.37, .19], [.3, -.01], [.05, -.1], [-.35, -.04], [-.54, .25], [-.5, .7], [-.32, .84], [-.2, .5], [.05, .28]], mop: [[.43, .35], [.42, .08], [.12, -.12], [-.35, -.05], [-.62, .35], [-.55, .9], [-.3, .95], [-.1, .7], [.1, .4], [.28, .38]], bob: [[.39, .22], [.27, -.04], [-.12, -.11], [-.52, .1], [-.62, .6], [-.5, 1.04], [-.1, 1.04], [.12, .94], [.06, .6], [.14, .3]], bun: TIED, tail: TIED, hat: TIED, plaits: TIED, long: [[.37, .18], [.22, -.05], [-.18, -.09], [-.54, .18], [-.5, .9], [-.16, 1.1], [-.02, .6], [.1, .26]] };
+  function face(c, T, K, p, t) {
+    const w = p.woman, kid = p.kid, wind = K.wind, H = p.hair, shape = PROFILE.map(([x, y]) => { const n = x > .4 && y > .48 && y < .7 ? (x - .4) * (kid ? .5 : w ? .74 : 1) : x - .4; return [.4 + (x > .4 ? n : x - .4), y]; });
+    // shoulders and neck, which go down behind the sill
+    T.blob([[-.36, 1.0], [.06, 1.08], [.1, 1.36], [.32, 1.58], [.62, 1.95], [.74, 2.7], [.74, 4], [-1.4, 4], [-1.4, 1.8], [-.6, 1.48]], K.cloth);
+    c.save(); c.translate(-.05, 1.2); c.rotate(p.tilt || 0); c.translate(.05, -1.2);
+    const stream = (x, y, n, len, wd, f = K.ink, dir = -1) => { for (let k = 0; k < n; k++) { const q = []; for (let i = 0; i <= 8; i++) { const u = i / 8; q.push([x + dir * u * len * (.25 + .75 * wind), y + k * .1 + u * len * (1 - wind) * .95 + Math.sin(u * 5.5 - t * 5.5 + k * .9) * .11 * u * (wind + .12), wd * (1 - u * .82)]); } T.chain(q, f, .6); } };
+    if (H === "long") { T.blob([[.2, .02], [-.2, -.08], [-.55, .2], [-.62, 1], [-.66, 1.9], [-.2, 2.0], [-.08, 1.2], [.05, .5]]); }
+    const hair = HAIR[H]; if (hair) T.blob(hair); T.blob([...shape, [-.3, 1.32], [-.5, .7], [-.5, .25], [-.15, -.01]]); if (hair) { T.blob(hair, K.ink, 0); T.line([...hair.slice(-3), hair[0]], .014, K.fold); }
+    // the ear, the eye with its lashes, and what light there is on them
+    if (!["pallu", "scarf", "long", "bob"].includes(H)) T.line([[-.1, .5], [-.15, .42], [-.08, .37], [-.01, .44], [-.05, .56], [-.08, .64]], .016, K.fold);
+    const blink = (t + (p.ph || 0)) % 4.3 < .14; if (!p.shades) { T.line([[.25, .455], [.31, blink ? .468 : .432], [.375, blink ? .478 : .44]], .012, K.fold); if (w || kid) T.line([[.37, blink ? .475 : .44], [.43, blink ? .5 : .415]], .013); }
+    if (w && !kid) { T.line([[-.07, .66], [-.07, .72]], .012, K.gold); T.oval(-.07, .77, .042, .06, K.gold, 0, .5); if (H === "pallu") T.oval(.452, .655, .012, .014, K.gold, 0, 0); }
+    if (p.tache) T.blob([[.37, .695], [.45, .71], [.478, .748], [.36, .762], [.22, .775], [.2, .74]], K.ink, 0);
+    if (p.beard) T.blob([[.41, .72], [.46, .755], [.43, .86], [.44, 1.0], [.34, 1.2], [.12, 1.26], [-.05, 1.0], [-.1, .62], [.0, .66], [.14, .78], [.3, .74]], K.ink, 0);
+    if (H === "short" || H === "mop" || H === "bob") ;
+    else if (H === "bun" || H === "tail" || H === "hat" || H === "plaits") { T.oval(-.62, .55, .24, .22); if (H === "tail") stream(-.55, .35, 3, 1, .12); if (H === "plaits") for (let i = 0; i < 8; i++) T.oval(-.36 + i * .02, .82 + i * .16, .11 - i * .004, .1, K.ink, 0, .6); if (H === "hat") { T.blob([[.36, .1], [.28, -.16], [-.1, -.24], [-.46, -.1], [-.5, .12], [-.05, .08]], K.cloth2); T.flat([[-.62, .1], [.56, .05], [.58, .11], [-.62, .17]], K.cloth2); T.oval(.14, -.08, .09, .08, K.red, 0, .6); } }
+    else if (H === "long") { if (wind > .2) stream(-.1, .5, 5, 1.1, .07, K.ink, 1); }
+    else if (H === "pallu") { T.blob([[.27, .12], [.24, -.08], [-.1, -.17], [-.6, .05], [-.72, .8], [-.9, 1.8], [-.5, 2.6], [.42, 2.3], [.3, 1.6], [-.02, 1.2], [-.06, .7], [.08, .34]], K.cloth2); T.line([[.24, -.05], [.08, .32], [-.05, .7], [-.0, 1.2], [.3, 1.6], [.42, 2.3]], .05, K.gold); }
+    else if (H === "scarf") { T.blob([[.36, .15], [.24, -.07], [-.12, -.14], [-.56, .06], [-.6, .7], [-.4, 1.08], [.1, 1.16], [.24, 1.08], [.1, .84], [.06, .44], [.16, .26]], K.red); stream(.1, 1.12, 2, 1.7, .11, K.red, 1); for (const [x, y] of [[-.1, .1], [-.25, .35], [-.12, .62], [-.35, .7], [.06, .04]]) T.oval(x, y, .03, .03, K.pale, 0, 0); }
+    else if (H === "turban") { T.blob([[.44, .2], [.47, -.02], [.24, -.27], [-.2, -.34], [-.62, -.08], [-.62, .3], [-.3, .4], [.1, .28]], K.cloth); for (let i = 0; i < 4; i++) T.line([[-.55 + i * .08, .28 - i * .13], [-.05, .08 - i * .1], [.43 - i * .05, .13 - i * .1]], .018, K.fold); }
+    else { const back = [[.02, .2], [-.5, .14], [-.5, .66], [-.32, .8], [-.18, .5], [-.1, .3], [.0, .48]]; T.blob(back);
+      if (H === "karakul") T.flat([[.42, .2], [.34, -.26], [-.46, -.2], [-.54, .26]], K.cloth2);
+      else if (H === "flat") T.blob([[.66, .2], [.44, .0], [.05, -.13], [-.45, -.04], [-.58, .22], [-.1, .22], [.36, .17]], K.cloth2);
+      else if (H === "bowler") { T.blob([[.38, .12], [.32, -.24], [-.05, -.37], [-.4, -.22], [-.46, .12], [0, .16]], K.dark); T.chain([[-.62, .06, .035], [-.1, .16, .035], [.3, .15, .035], [.6, .05, .03]], K.dark); }
+      else { const cb = H === "cowboy", f = H === "panama" ? K.straw : K.cloth2; T.blob([[.38, .14], [.35, -.28], [.16, -.38], [-.05, -.28], [-.26, -.4], [-.42, -.24], [-.48, .14], [0, .2]], f); T.line([[-.46, .07], [0, .13], [.38, .08]], .08, K.dark); T.chain(cb ? [[-.9, -.08, .03], [-.3, .18, .045], [.4, .18, .045], [.86, -.02, .03]] : [[-.68, .08, .03], [-.1, .19, .035], [.36, .18, .035], [.68, .12, .028]], f); } }
+    if (p.shades) { T.blob([[.24, .39], [.43, .38], [.425, .5], [.36, .56], [.26, .53]], K.dark); T.line([[.25, .43], [-.1, .42]], .025, K.dark); T.line([[.3, .42], [.36, .41]], .014, K.eye); }
+    if (p.cans) { T.oval(-.08, .5, .14, .19, K.tin); T.line([[-.08, .32], [-.1, .02], [-.16, -.12]], .06, K.dark); }
+    c.restore();
+  }
+
+  function create(cv, ride, view) {
+    const c = cv.getContext("2d"), S = { W: 0, H: 0, sill: 0, q: 1, a: 0, ride: "", year: 0, all: [], slot: [null, null], wait: [1.2, 8], last: ["", ""], n: 0, want: null, t: 0 };
+    const cast = o => (CAST[o.ride === "byroad" && !SOUTH_ASIA.includes(o.place) ? "abroad" : o.ride] || CAST.abroad).filter(x => o.year >= (x[2] || 0) && o.year <= (x[3] || 9999));
+    function next(side) {
+      const other = S.slot[1 - side], busy = m => other && (other.m === m || m === "sip" && other.m === "harp"), pool = S.all.filter(x => x[0] !== S.last[side] && !busy(x[0]) && !(side && S.ride === "boxcar" && x[0] === "strum")); if (!pool.length) return null;
+      const h = hash(`${S.seed}|${S.n}`), first = S.n === 0 ? pool[0] : pool[h % pool.length]; S.n++; S.last[side] = first[0]; return { m: first[0], p: { ...first[1], ph: h % 9 }, t: 0, hold: HOLD[first[0]], h: (h >>> 8) % 100 / 100 };
     }
-    const fits = o => S.who.length && S.ride === o.ride && S.year && Math.abs(S.year - o.year) < 8 && S.since < 45;
-    return { S,
+
+    // ---- the moments: k says how far someone has come in (0 away, 1 there), s how long they have been there
+    const M = {
+      sip(T, K, u, P, y1, k, s, p) {
+        const up = s < 2 ? 0 : s < 3.3 ? ease((s - 2) / 1.3) : s < 5.2 ? 1 : s < 6.6 ? 1 - ease((s - 5.2) / 1.4) : 0, fx = lerp(-.75, .06, k) * u, fy = y1 - 1.72 * u;
+        T.at(fx, fy, 0, () => face(c, T, K, { ...p, tilt: .05 - up * .15 + Math.sin(s * .5) * .015 }, s + 1), u);
+        const rest = [fx + .98 * u, y1 - .62 * P], lip = [fx + .73 * u, fy + .97 * u], x = lerp(rest[0], lip[0], up), y = lerp(rest[1], lip[1], up), tilt = -up * .62, tea = p.cup === "tea", g = tilt + (tea ? -.1 : -.12);
+        const wrist = tea ? [x + .1 * P, y + .72 * P] : [x - .74 * P * Math.cos(g) - .2 * P * Math.sin(g), y + .2 * P * Math.cos(g) - .74 * P * Math.sin(g)];
+        if (!up && ["kulhad", "glass", "mug", "tea"].includes(p.cup)) steam(T, K, x, y - .8 * P, P, s);
+        if (tea) { T.at(x, y, tilt, () => CUP.tea(T, K), P); arm(T, K, [fx + .5 * u, y1 + 1.6 * P], [x - .12 * P, y + 1.0 * P], p.sleeve, P); T.at(x - .12 * P, y + 1.0 * P, -1.25 + tilt * .5, () => HAND.pinch(T, { pinky: 1 }), P * .92); return; }
+        arm(T, K, [fx + .1 * u, y1 + 1.5 * P], wrist, p.sleeve, P); T.at(x, y, tilt, () => CUP[p.cup](T, K), P); T.at(wrist[0], wrist[1], g, () => HAND.grip(T, { r: .4, thumb: -.62 }), P);
+      },
+      point(T, K, u, P, y1, k, s, p) { const y = y1 - lerp(1.5, 2.15, p.h ?? .5) * u * .8, sway = Math.sin(s * .9) * .05, g = -.12 + sway - (1 - k) * .1, x = lerp(-3, 1.35, k) * P + Math.sin(s * 2.2) * .03 * P; arm(T, K, [x - 3.4 * P, y + 1.5 * P], [x, y], p.sleeve, P); T.at(x, y, g, () => HAND.point(T), P); },
+      wave(T, K, u, P, y1, k, s, p) { const g = -Math.PI / 2 + Math.sin(s * 6.4) * .3 * k + .12, x = 1.9 * P, y = y1 - lerp(-2.4, 1.35, k) * P, el = [x - .7 * P, y + 2.6 * P], w = [x + Math.sin(s * 6.4 - .5) * .16 * P, y]; arm(T, K, el, w, p.sleeve, P); T.at(w[0], w[1], g, () => HAND.open(T, { s: Math.sin(s * 6.4 - 1) }), P); },
+      gaze(T, K, u, P, y1, k, s, p) { T.at(lerp(-.75, .1 + .06 * Math.sin(s * .4), k) * u, y1 - 1.78 * u, 0, () => face(c, T, K, { ...p, tilt: .02 + Math.sin(s * .55) * .05 }, s), u); },
+      scarf(T, K, u, P, y1, k, s, p) { const up = ease((s - 5) / 1.2) * (1 - ease((s - 8.5) / 1.2)), fx = lerp(-.75, .12, k) * u, fy = y1 - 1.78 * u; T.at(fx, fy, 0, () => face(c, T, K, { ...p, tilt: -.04 + Math.sin(s * .5) * .04 }, s), u); if (up > .01) { const w = [fx + .62 * u, lerp(y1 + P, fy + .98 * u, up)]; arm(T, K, [fx + .8 * u, y1 + 2 * P], w, "bangles", P); T.at(w[0], w[1], -2.0, () => HAND.pinch(T, {}), P * .9); } },
+      child(T, K, u, P, y1, k, s, p) {
+        const v = u * .8, Q = P * .66, fx = lerp(-.75, .16, k) * u, fy = y1 - 1.28 * v, up = ease((s - 2.6) / .7) * (1 - ease((s - 7.4) / .8)); T.at(fx, fy, 0, () => face(c, T, K, { ...p, kid: 1, tilt: -.07 + Math.sin(s * 1.1) * .05 }, s), v);
+        const w = [fx + lerp(.55, .98, up) * v, lerp(y1 - .28 * Q, fy + .78 * v, up)]; arm(T, K, [fx - .1 * v, y1 + .9 * Q], w, "shirt", Q); if (up > .35) T.at(w[0], w[1], -.3 + Math.sin(s * 5) * .05, () => HAND.point(T), Q); else T.at(w[0], w[1], .02, () => HAND.grip(T, { r: .36, curl: .5, thumb: -.1 }), Q);
+      },
+      bar(T, K, u, P, y1, k, s, p) { const top = S.W < 700 ? 14 : 30, n = S.W < 700 ? 4 : 5, h = y1 - top - (S.W < 700 ? 6 : 12), yb = top + h * 4 / (n + 1), x = S.W * (S.W < 700 ? .2 : .13), w = [x, lerp(y1 + 1.6 * P, yb + .82 * P, k)], idle = Math.sin(s * 1.1) * .02; arm(T, K, [x - .9 * P, y1 + 2.4 * P], w, p.sleeve, P); T.at(w[0], w[1], -Math.PI / 2 + idle, () => HAND.grip(T, { r: .22, curl: 1.5 + (Math.sin(s * 2.4) > .8 ? -.3 : 0), thumb: -.12 }), P); },
+      fan(T, K, u, P, y1, k, s, p) { const g = Math.sin(s * 4.2) * .26, x = 1.7 * P, y = y1 - lerp(-3.6, .75, k) * P; arm(T, K, [x - 1.7 * P, y + 2 * P], [x, y], p.sleeve, P); T.at(x + .75 * P, y - .3 * P, g + .12, () => { T.line([[0, .75], [0, -.7]], .13, K.wood); T.blob([[0, -.55], [.62, -.8], [.86, -1.5], [.5, -2.1], [0, -2.25], [-.5, -2.1], [-.86, -1.5], [-.62, -.8]], K.straw); for (let i = -4; i <= 4; i++) T.line([[0, -.6], [i * .19, -2.12 + Math.abs(i) * .1]], .02, K.fold); T.line([[-.8, -1.45], [-.3, -1.62], [.3, -1.62], [.8, -1.45]], .035, K.red); }, P); T.at(x, y, -.35 + g * .35, () => HAND.grip(T, { r: .27, curl: 1, thumb: -.75 }), P); },
+      paper(T, K, u, P, y1, k, s, p) {
+        const x = lerp(-3.6, 0, k) * P, f = Math.sin(s * 1.3) * .03, y = y1 - 2.95 * P, w = [x + 3.05 * P, y + 2.75 * P], q = [[-1.2, .2], [2.5 + f, -.05], [2.75 + f, 3.6], [-1.2, 3.7]].map(([a, b]) => [x + a * P, y + b * P]);
+        arm(T, K, [w[0] - 1.2 * P, y1 + 2.4 * P], w, p.sleeve, P); T.at(w[0], w[1], -1.95, () => HAND.open(T, { s: 3 }), P); T.flat(q, K.pale); const ln = (a, b, d, e, wd, f2) => T.line([[x + a * P, y + b * P], [x + d * P, y + e * P]], wd * P, f2);
+        ln(-.6, .5, 2.3 + f, .37, .16, K.print); ln(-.6, .72, 1.5, .64, .05, K.print); for (const [a, b] of [[-.7, .25], [.42, 1.32], [1.5, 2.34]]) for (let i = 0; i < 15; i++) ln(a + i * .012, .98 + i * .155 - a * .03, b - (i % 5 === 4 ? .3 : 0) + i * .012, .98 + i * .155 - b * .03, .035, K.print2); T.flat([[.42, 1.02], [1.3, 1, 0], [1.34, 1.75], [.45, 1.78]].map(([a, b]) => [x + a * P, y + b * P]), K.print2, 0);
+        T.at(w[0], w[1], -1.95, () => T.whole(() => thumb(T, -.62, .35, .34, -.2)), P);
+      },
+      radio(T, K, u, P, y1, k, s, p) {
+        const x = lerp(-3, .35, k) * P, y = y1 - 1.62 * P, dial = Math.sin(s * .8) * .5; T.line([[x + 2.25 * P, y + .1 * P], [x + 3 * P, y - 1.75 * P]], .045 * P, K.tin); T.flat([[0, 0], [2.4, 0], [2.4, 1.62], [0, 1.62]].map(([a, b]) => [x + a * P, y + b * P]), K.wood); T.flat([[.12, .14], [1.42, .14], [1.42, 1.48], [.12, 1.48]].map(([a, b]) => [x + a * P, y + b * P]), K.dark, 0); for (let i = 0; i < 9; i++) T.line([[x + (.2 + i * .142) * P, y + .22 * P], [x + (.2 + i * .142) * P, y + 1.4 * P]], .035 * P, K.tin); T.flat([[1.55, .18], [2.28, .18], [2.28, .5], [1.55, .5]].map(([a, b]) => [x + a * P, y + b * P]), K.pale, 0); T.line([[x + (1.92 + dial * .5) * P, y + .2 * P], [x + (1.92 + dial * .5) * P, y + .48 * P]], .04 * P, K.red); T.oval(x + 1.92 * P, y + 1.02 * P, .27 * P, .27 * P, K.tin);
+        const w = [x + 2.95 * P, y + 1.95 * P]; arm(T, K, [x + 2.2 * P, y1 + 3 * P], w, p.sleeve, P); T.at(w[0], w[1], -2.15 + dial * .16, () => { T.at(0, 0, 0, () => HAND.pinch(T, {}), 1); }, P * .92);
+      },
+      phone(T, K, u, P, y1, k, s, p) {
+        const x = lerp(-1.6, 1.75, k) * P, y = y1 - 1.72 * P + Math.sin(s * 1.2) * .03 * P, snap = s % 4.6 > 4.4, w = [x - .35 * P, y + 1.5 * P], bw = 1.5, bh = 2.9; arm(T, K, [x - 1.6 * P, y1 + 2.4 * P], w, p.sleeve, P); T.at(w[0], w[1], -1.35, () => T.whole(() => { palm(T); T.oval(-.06, 0, .24, .215); }), P);
+        T.at(x, y, .04 + Math.sin(s * .7) * .02, () => { for (let i = 0; i < 3; i++) T.chain([[.5, .22 + i * .27, .12], [bw / 2 + .06, .2 + i * .27, .115], [bw / 2 + .1, .2 + i * .27, .1]]); T.part(() => c.roundRect(-bw / 2, -bh / 2, bw, bh, .2), K.dark); const a = -bw / 2 + .09, b = -bh / 2 + .14, e = bw - .18, f = bh - .28;
+          if (view && view.width) { const r = view.width / S.W, sw = S.W * .2, sh = sw * f / e, sx = clamp(S.flip ? S.W - x - sw * .5 : x - sw * .5, 0, S.W - sw) , sy = clamp((y1 - sh) * .62, 0, y1); c.save(); c.beginPath(); c.roundRect(a, b, e, f, .1); c.clip(); if (S.flip) { c.translate(a + e, b); c.scale(-1, 1); c.translate(-a, -b); } c.filter = "none"; c.drawImage(view, sx * r, sy * r, sw * r, Math.min(sh, y1 - sy) * r, a, b, e, f); c.restore(); }
+          c.fillStyle = "rgba(0,0,0,.35)"; c.fillRect(a, b + f - .42, e, .42); T.oval(0, b + f - .21, .13, .13, "rgba(255,255,255,.92)", 0, 0); if (snap) { c.fillStyle = "rgba(255,255,255,.75)"; c.fillRect(a, b, e, f); } const tap = snap ? 0 : .1; T.chain([[-bw / 2 - .18, 1.25, .2], [-bw / 2 + .08, .98 + tap, .165], [-.16, 1.02 + tap, .13], [-.02, 1.08 + tap, .1]]); }, P);
+      },
+      camera(T, K, u, P, y1, k, s, p) { const x = lerp(-2, 1.55, k) * P, y = y1 - lerp(.2, 1.75, k) * P, snap = s % 4 > 3.85 ? .05 : 0; arm(T, K, [x - 1.8 * P, y1 + 2 * P], [x - .95 * P, y + .85 * P], p.sleeve, P); arm(T, K, [x + .3 * P, y1 + 2.6 * P], [x + 1.05 * P, y + .95 * P], p.sleeve, P); T.at(x, y, Math.sin(s * .8) * .02, () => { T.part(() => c.roundRect(-1.05, -.62, 2.1, 1.3, .14), K.dark); T.flat([[-.42, -.62], [-.3, -.92], [.3, -.92], [.42, -.62]], K.tin); T.flat([[-.14, -.84], [.14, -.84], [.14, -.68], [-.14, -.68]], K.eye, 0); T.flat([[-1.05, -.3], [1.05, -.3], [1.05, -.22], [-1.05, -.22]], K.tin, 0); T.flat([[.62, -.76 + snap], [.86, -.76 + snap], [.86, -.6], [.62, -.6]], K.tin); T.oval(-.72, -.46, .1, .1, K.tin); }, P); T.at(x - .95 * P, y + .85 * P, -1.25, () => HAND.grip(T, { r: .3, curl: .7, thumb: -.05 }), P * .92); c.save(); c.translate(x + 1.05 * P, y + .95 * P); c.scale(-1, 1); T.at(0, 0, -1.25, () => HAND.grip(T, { r: .3, curl: .6 + snap * 4, thumb: -.05 }), P * .92); c.restore(); },
+      harp(T, K, u, P, y1, k, s, p) {
+        const sl = Math.sin(s * 2.1) * .035, fx = lerp(-.75, .0, k) * u, fy = y1 - 1.74 * u, tilt = .05 + Math.sin(s * 2.1) * .03, flap = (.5 + .5 * Math.sin(s * 7)) * .28;
+        const x = fx + (.5 + sl) * u, y = fy + .765 * u, w = [x + .95 * P, y + 1.32 * P];
+        T.at(x, y, tilt, () => { T.flat([[-.16, -.15], [.62, -.15], [.62, .15], [-.16, .15]], K.tin); T.line([[-.1, 0], [.58, 0]], .05, K.ink); }, P); T.at(fx, fy, 0, () => face(c, T, K, { ...p, tilt }, s), u);
+        arm(T, K, [fx + .5 * u, y1 + 1.6 * P], w, p.sleeve, P); T.at(w[0], w[1], -1.86 + flap * .5, () => HAND.grip(T, { r: .4, curl: .05 - flap, thumb: -.75 }), P);
+      },
+      strum(T, K, u, P, y1, k, s, p) { const x = lerp(-3.4, 0, k) * P, y = y1 + .35 * P, g = -.5 + Math.sin(s * 1.6) * .015, ch = Math.floor(s / 2.1) % 3, w = 2.55 + ch * .34; T.at(x, y, g, () => { T.flat([[-1, -.27], [4.5, -.19], [4.5, .19], [-1, .27]], K.wood); for (let i = 0; i < 13; i++) T.line([[4.4 - i * .42, -.2 - i * .004], [4.4 - i * .42, .2 + i * .004]], .03, K.tin); T.blob([[4.45, -.2], [5.0, -.36], [5.75, -.3], [5.8, .3], [5.0, .36], [4.45, .2]], K.wood); for (let i = 0; i < 3; i++) { T.oval(4.85 + i * .32, -.46, .09, .1, K.pale, 0, .5); T.oval(4.85 + i * .32, .46, .09, .1, K.pale, 0, .5); } for (let i = 0; i < 6; i++) T.line([[-1, -.18 + i * .072], [4.9, -.13 + i * .052 + Math.sin(s * 40 + i) * .004]], .013, K.pale); }, P);
+        const X = x + Math.cos(g) * w * P, Y = y + Math.sin(g) * w * P, wr = [X + .35 * P, Y + 1.05 * P]; arm(T, K, [X - .5 * P, y1 + 3 * P], wr, p.sleeve, P); T.at(wr[0], wr[1], -Math.PI / 2 - .32, () => HAND.grip(T, { r: .34, curl: .8 - ch * .15, thumb: -.15 }), P * .95); },
+      knit(T, K, u, P, y1, k, s, p) { const y = y1 - lerp(-2, .75, k) * P, a = Math.sin(s * 6) * .1, x = 1.55 * P; T.blob([[-.7, .1], [.1, -.1], [1.0, .1], [1.15, 1.2], [1, 2.4], [-.7, 2.4], [-.85, 1.1]].map(([q, r]) => [x + (q + .45) * P, y + r * P]), K.red); for (let i = 0; i < 8; i++) T.line([[x - .25 * P, y + (.3 + i * .2) * P], [x + 1.45 * P, y + (.26 + i * .2) * P]], .025 * P, K.fold); T.line([[x + (-.5 + a) * P, y - .95 * P], [x + (1.35 + a) * P, y + .3 * P]], .075 * P, K.pale); T.line([[x + (1.75 - a) * P, y - .95 * P], [x + (-.2 - a) * P, y + .3 * P]], .075 * P, K.pale); T.line([[x + (1.3 - a) * P, y - .1 * P], [x + 2.2 * P, y + .3 * P], [x + 2.4 * P, y1 + P]], .035 * P, K.red); arm(T, K, [x - 2.2 * P, y1 + 1.1 * P], [x - (.85 - a) * P, y + .35 * P], p.sleeve, P); T.at(x - (.85 - a) * P, y + .35 * P, -.42 + a, () => HAND.pinch(T, {}), P * .9); arm(T, K, [x + 3 * P, y1 + 1.6 * P], [x + (2.1 - a) * P, y + .5 * P], p.sleeve, P); c.save(); c.translate(x + (2.1 - a) * P, y + .5 * P); c.scale(-1, 1); T.at(0, 0, -.5 - a, () => HAND.pinch(T, {}), P * .9); c.restore(); },
+      strap(T, K, u, P, y1, k, s, p) { const x = 1.7 * P + Math.sin(s * 1.3) * .08 * P, y = y1 * .3 + lerp(4 * P, 0, k), sw = Math.sin(s * 1.3) * .04; T.line([[x - .1 * P, -20], [x, y1 * .3 - .62 * P]], .16 * P, K.dark); T.part(() => { c.moveTo(x, y1 * .3 - .72 * P); c.lineTo(x + .82 * P, y1 * .3 + .16 * P); c.lineTo(x - .82 * P, y1 * .3 + .16 * P); c.closePath(); c.moveTo(x, y1 * .3 - .42 * P); c.lineTo(x - .5 * P, y1 * .3 + .02 * P); c.lineTo(x + .5 * P, y1 * .3 + .02 * P); c.closePath(); }, K.tin); const w = [x, y + 1.12 * P]; arm(T, K, [x - .9 * P, y1 + 2.5 * P], w, p.sleeve, P); T.at(w[0], w[1], -Math.PI / 2 + sw, () => HAND.grip(T, { r: .27, curl: 1.1, thumb: -.2 }), P); },
+      // fingers that keep the song's time on the sill
+      tap(T, K, u, P, y1, k, s, p) { const x = lerp(-2.6, 1.5, k) * P, y = y1 - .78 * P, b = K.bpm ? K.beat * 2 % 1 : s * 1.6 % 1, hit = i => Math.max(0, Math.sin(clamp((b - i * .07) * 1.5, 0, 1) * Math.PI)); arm(T, K, [x - 3.4 * P, y + .5 * P], [x, y], p.sleeve, P); T.at(x, y, .06, () => { for (const i of [3, 2, 1, 0]) finger(T, i, [-.02 - hit(3 - i) * .3, .62, .62], { x: .86 + (3 - i) * .1, y: .02 + (3 - i) * .03, k: 1 }); T.blob([[-.12, -.23], [.3, -.3], [.8, -.24], [1.18, -.06], [1.14, .16], [.7, .26], [-.12, .23]]); thumb(T, .42, .25, .42, .1); }, P); },
+      // the driver, all the while: hands on the wheel
+      wheel(T, K, u, P, y1, k, s, p) { const R = 2.15 * P, x = -.35 * P, y = y1 + .55 * P, turn = Math.sin(s * .8) * .09 + Math.sin(s * .33) * .06; c.strokeStyle = K.rim; c.lineWidth = .3 * P + 3 * K.px; c.beginPath(); c.ellipse(x, y, R * .8, R, .1, 0, TAU); c.stroke(); c.strokeStyle = K.dark; c.lineWidth = .3 * P; c.stroke(); T.at(x, y, turn, () => { T.line([[0, 0], [1.6, -.5]], .22, K.dark); T.line([[0, 0], [-.4, -2]], .22, K.dark); }, P); for (const a of [-.62, -1.28]) { const X = x + Math.cos(a + turn) * R * .8, Y = y + Math.sin(a + turn) * R, w = [X - .62 * P, Y + (a < -1 ? .62 : .78) * P]; arm(T, K, [w[0] - 2.6 * P, w[1] + 1.4 * P], w, p.sleeve, P); T.at(w[0], w[1], -.75, () => HAND.grip(T, { r: .27, curl: 1.1, thumb: -.35 }), P * .95); } } };
+    function steam(T, K, x, y, P, s) { for (let i = 0; i < 4; i++) { const v = (s * .3 + i / 4) % 1, d = Math.sin((s + i) * 1.7) * .16; c.strokeStyle = `rgba(250,246,238,${.42 * Math.sin(v * Math.PI)})`; c.lineWidth = .085 * P; c.lineCap = "round"; const X = x + (i - 1.5) * .17 * P, Y = y - v * 1.3 * P; c.beginPath(); c.moveTo(X, Y); c.bezierCurveTo(X + d * P, Y - .22 * P, X - d * P, Y - .42 * P, X + d * .5 * P, Y - .66 * P); c.stroke(); } }
+
+    return { S, moments: Object.keys(M),
       resize(W, H, sill) { Object.assign(S, { W, H, sill, q: Math.min(1.5, devicePixelRatio || 1) }); cv.width = W * S.q; cv.height = H * S.q; },
-      // the next song's company; when songs follow one another quickly the same people stay on
-      set(o) { S.want = fits(o) ? null : { ...o }; },
+      set(o) { S.want = { ...o }; },
       frame(dt) {
-        const { W, H, sill, q } = S, R = ride.S; if (!W || !H) return; dt = Math.min(dt, .1); S.t += dt; S.since += dt;
-        // they leave as the light turns, or in the mist with their carriage, and others are sitting there
-        const go = S.want && (S.want.ride !== S.ride || S.want.ride === R.ride); if (go) { S.a = R.still ? 0 : Math.max(0, S.a - dt / 1.4); if (S.a <= 0 && S.want.ride === R.ride) { S.who = company(S.want); S.ride = S.want.ride; S.year = S.want.year; S.since = 0; S.want = null; } } else S.a = R.still ? 1 : Math.min(1, S.a + dt / 2.2);
-        c.setTransform(q, 0, 0, q, 0, 0); c.clearRect(0, 0, W, H); const L = R.light; if (!S.who.length || S.a <= 0 || !L) return;
-        const phone = W < 700, car = CAR.includes(S.ride), y1 = H - sill, vh = y1 - (phone ? 14 : 24), u0 = phone ? clamp(vh * .1, 34, 56) : clamp(Math.min(vh * .125, W * .062), 44, 96), night = L.night, base = mix([24, 17, 15], [7, 9, 17], night), edge = mix(L.hor, L.haze, .3);
-        const tone = (f, k = .5) => rgb(mix(base, f, k * (1 - .45 * night)));
-        const K = { base, edge, night, day: 1, wind: (["hills", "mambo", "riviera", "express", "boxcar"].includes(S.ride) ? .9 : .12) * clamp(Math.abs(R.speed), 0, 1), clay: tone([196, 98, 52], .72), clay2: tone([226, 134, 80], .75), pale: tone([240, 226, 196], .66), sheet: tone([240, 226, 196], .5), tin: tone([178, 188, 194], .5), tea: tone([206, 128, 56], .75), green: tone([88, 150, 112], .6), straw: tone([214, 172, 96], .6), wood: tone([150, 84, 42], .6), wool: tone([176, 60, 70], .6) };
-        const [bx, by] = R.shake || [0, 0]; cv.style.opacity = ease(S.a);  // the whole picture fades, so that no limb shows through another
-        S.who.slice(0, phone ? 1 : 2).map((p, i) => [p, i]).reverse().forEach(([p, i]) => {
-          const stand = p.act === "strap", kid = p.child ? .74 : 1, u = u0 * kid * (car && i ? .86 : 1), left = car || !i, x = car ? W * (phone ? .13 : i ? .27 : .1) : (left ? 1 : -1) * W * (phone ? .13 : .085) + (left ? 0 : W), y = y1 - u * (stand ? 4.1 : car ? 3.05 : 3.35);
-          const lean = Math.sin(S.t * .8 + p.ph) * .008 + bx * .0016;
-          const place = (dx, dy) => { c.setTransform(q, 0, 0, q, 0, 0); c.beginPath(); c.rect(0, 0, W, y1 + 1); c.clip(); c.translate(x + bx * .5 + dx, y1 - by * .35 + dy); c.rotate(lean); c.translate(0, y - y1); c.scale(left ? u : -u, u); };
-          c.save(); if (!car && !stand && S.ride !== "boxcar") { place(0, 0); c.fillStyle = rgb(mix(base, [0, 0, 0], .2)); c.beginPath(); c.roundRect(-1.75, 1.35, .82, 4, .3); c.fill(); } c.restore();
-          // light from the window along every edge that faces it, then the dark figure
-          c.save(); place(left ? 1.6 : -1.6, -1.4); figure(c, p, S.t, { ...K, rim: 1, ink: rgb(edge, .62 - .25 * night) }); c.restore();
-          c.save(); place(0, 0); figure(c, p, S.t, { ...K, ink: rgb(base) }); c.restore();
-        });
+        const { W, H, sill, q } = S, R = ride.S; if (!W || !H) return; dt = Math.min(dt, .1); S.t += dt;
+        // on the same ride they stay; another carriage has other people, who come once the mist has brought it
+        const w = S.want; if (w && w.ride === S.ride) { S.all = cast(w); S.year = w.year; S.want = null; } const go = !!S.want; S.a = R.still ? 1 : clamp(S.a + (go ? -dt / 1.2 : dt / 1.6), 0, 1);
+        if (go && (S.a <= 0 || !S.ride || R.still) && w.ride === R.ride) { S.ride = w.ride; S.year = w.year; S.seed = w.seed; S.all = cast(w); S.slot = [null, null]; S.last = ["", ""]; S.n = 0; S.wait = [1.4, 8.5]; S.wheel = 0; S.want = null; }
+        c.setTransform(q, 0, 0, q, 0, 0); c.clearRect(0, 0, W, H); const L = R.light; if (!S.ride || S.a <= 0 || !L) return; cv.style.opacity = ease(S.a);
+        const phone = W < 700, y1 = H - sill, vh = y1 - (phone ? 14 : 24), u = Math.min(vh * .37, W * (phone ? .5 : .2)), P = u * .43, night = L.night, car = CAR[S.ride];
+        // life size: a head is about a third of a carriage window, a hand as long as a face
+        const base = mix([30, 21, 18], [10, 12, 22], night), edge = mix(L.hor, L.haze, .3), tone = (f, k = .5) => rgb(mix(base, f, k * (1 - .5 * night)));
+        const K = { t: S.t, px: 1, base, ink: rgb(base), rim: rgb(edge, .5 - .2 * night), thread: rgb(edge, .3 - .1 * night), eye: rgb(edge, .5), fold: rgb(edge, .16), dark: rgb(mix(base, [0, 0, 0], .45)), cloth: tone([92, 74, 70], .34), cloth2: tone([78, 66, 84], .42), pale: tone([240, 228, 200], .72), sheet: tone([240, 228, 200], .5), print: rgb(base, .62), print2: rgb(base, .3), tin: tone([184, 192, 198], .56), clay: tone([190, 92, 50], .8), clay2: tone([222, 130, 80], .85), tea: tone([206, 128, 56], .85), glass: tone([214, 226, 224], .55), green: tone([70, 140, 96], .6), greenb: tone([60, 170, 110], .75), straw: tone([214, 172, 96], .72), wood: tone([150, 84, 42], .62), red: tone([192, 48, 58], .72), gold: tone([236, 184, 84], .85), wind: (["hills", "mambo", "riviera", "express", "boxcar"].includes(S.ride) ? .92 : ["golden", "byroad", "painted", "pickup", "taxi"].includes(S.ride) ? .5 : .06) * clamp(Math.abs(R.speed), 0, 1), bpm: R.bpm, beat: R.beat };
+        const [bx, by] = R.shake || [0, 0], draw = (m, side, k, s, p, h) => { S.flip = !!side; c.save(); c.beginPath(); c.rect(0, 0, W, y1 + 1); c.clip(); c.translate(-bx * .5, -by * .7); if (side) { c.translate(W, 0); c.scale(-1, 1); } const T = tools(c, K); T.ellipse = (x, y, a, b) => c.ellipse(x, y, a, b, 0, 0, TAU); const at = T.at; T.at = (x, y, a, f, z = 1) => { const px = K.px; K.px = px / z; at(x, y, a, f, z); K.px = px; }; M[m](T, K, u, P, y1, k, s, { ...p, h }); c.restore(); };
+        if (car && !phone) draw("wheel", 0, 1, S.t, { sleeve: car });
+        for (const side of phone ? [0] : car ? [1] : [0, 1]) {
+          let g = S.slot[side]; if (!g) { if (R.still || (S.wait[side] -= dt) <= 0) g = S.slot[side] = next(side); if (!g) continue; }
+          g.t = R.still ? 4 : g.t + dt; const k = R.still ? 1 : ease(g.t / 1.5) * (1 - ease((g.t - 1.5 - g.hold) / 1.5)); if (g.t > 3 + g.hold) { S.slot[side] = null; S.wait[side] = 3 + hash(`${S.seed}|w${S.n}`) % 60 / 10; continue; }
+          draw(g.m, side, k, g.t, g.p, g.h);
+        }
       } };
   }
   return { create, CAST };

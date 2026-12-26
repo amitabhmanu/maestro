@@ -2173,7 +2173,7 @@ const ATLAS = (() => {
   function wireGems(main) {
     const G = GM.data, root = main.querySelector(".gr"); if (!G || !root) return;
     const sc = root.querySelector(".gr-scene"), fr = root.querySelector(".gr-frame"), sill = root.querySelector(".gr-sill"), yc = root.querySelector(".gr-years canvas"), yx = yc.getContext("2d"), yr = root.querySelector(".gr-yr"), seek = root.querySelector("[data-gr-seek]"), tEl = root.querySelector("[data-gr-t]"), dEl = root.querySelector("[data-gr-d]");
-    gemHush(); GM.on = false; GM.run = 0; GM.held = false; GM.ride = RIDE.create(sc, fr); GM.folk = FOLK.create(root.querySelector(".gr-folk"), GM.ride); GM.last = 0; const still = GM.ride.S.still = !motionOK();
+    gemHush(); GM.on = false; GM.run = 0; GM.held = false; GM.ride = RIDE.create(sc, fr); GM.folk = FOLK.create(root.querySelector(".gr-folk"), GM.ride, sc); GM.last = 0; const still = GM.ride.S.still = !motionOK();
     if (!GM.cur || !gemOn(GM.cur)) { const l = G.lines.reduce((a, b) => gemStops(b).filter(gemPlays).length > gemStops(a).filter(gemPlays).length ? b : a); GM.cur = gemStops(l)[0] || G.gems[0]; }
     const size = () => { const w = root.clientWidth, h = root.clientHeight; if (!w || !h) return; GM.ride.resize(w, h, sill.offsetHeight); GM.folk.resize(w, h, sill.offsetHeight); root.style.setProperty("--sill", sill.offsetHeight + "px"); const d = Math.min(2, devicePixelRatio || 1); yc.width = yc.clientWidth * d; yc.height = yc.clientHeight * d; GM.dirty = true; };
     gemGo(GM.cur, false); size(); new ResizeObserver(size).observe(root); new ResizeObserver(size).observe(sill);
