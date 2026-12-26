@@ -199,3 +199,77 @@ def test_build_years_counts_films_and_waves_per_year():
     assert [f["id"] for f in ys["1951"]["top"]] == [1]
     assert [f["id"] for f in ys["1951"]["pics"]] == [2, 1]
     assert ys["1952"]["pics"] == []
+
+
+def test_gem_lens_media_and_register_songs():
+    from maestro.atlasbuild import gem_lens
+    snaps = {"rafi": {"style": {"taxonomy": "raga", "table": {"Yaman": {"thaat": "Kalyan", "time": "n1", "mood": "romantic"}}},
+                      "units": [{"id": 7, "title": "Song", "year": 1955, "container": 3, "pop": {"low": True, "reach": 12},
+                                 "styles": [{"n": "Desh", "src": ["audio"], "st": "inferred"},
+                                            {"n": "Yaman", "src": ["hindigeetmala"], "st": "sourced"}],
+                                 "media": [{"kind": "listen", "site": "Internet Archive", "url": "https://archive.org/details/x",
+                                            "embed": "https://archive.org/embed/x/a%20b.mp3"},
+                                           {"kind": "watch", "site": "YouTube", "url": "https://www.youtube.com/watch?v=abcdefghijk",
+                                            "embed": "https://www.youtube-nocookie.com/embed/abcdefghijk"}]}],
+                      "containers": {"3": {"title": "Film"}}}}
+    shards = {"rafi": {"units": {"7": [["bombay"], ["hindi-film-song"], ["bw-golden-age"]]}}}
+    reg = {"hindi-films": {920: {"id": 920, "t": "Shahjehan", "y": 1946, "p": ["bombay"], "g": [], "w": ["bw-early-sound"]}}}
+    tags = [{"maestro": "rafi", "unit": 7}, {"maestro": "hindi-films", "unit": 5, "title": "Gham Diye", "year": 1946,
+                                           "container": "Shahjehan", "film": 920, "singers": ["K L Saigal"]}]
+    lens = gem_lens(tags, snaps, shards, reg)
+    out = lens["gems"]
+    assert out[0]["r"] == ["Yaman"] and lens["ragas"] == {"Yaman": {"time": "n1", "mood": "romantic"}}
+    assert out[0]["a"] == "https://archive.org/download/x/a%20b.mp3" and out[0]["e"].startswith("https://archive.org/embed/")
+    assert out[0]["v"].endswith("abcdefghijk") and out[0]["c"] == "Film" and out[0]["rare"] and out[0]["reach"] == 12
+    assert out[1]["w"] == ["bw-early-sound"] and out[1]["film"] == 920 and out[1]["decade"] == "1940s" and out[1]["by"] == ["K L Saigal"]
+
+
+def test_gem_credits_name_everyone():
+    from maestro.atlasbuild import gem_credits, known_names
+    known = known_names({"r": {"maestro": {"name": "Mohammed Rafi", "variants": ["Md. Rafi"]}},
+                         "g": {"maestro": {"name": "Geeta Dutt", "variants": []}}})
+    people = {"1": {"name": "Lata Mangeshkar"}, "2": {"name": "Manna Dey"}, "3": {"name": "Md Rafi"}, "4": {"name": "Shailendra"},
+              "5": {"name": "Geeta Dutt"}}
+    duet = {"credits": {"singer": [1, 2, 3], "lyricist": [4]}, "credits_unlinked": [{"role": "singer", "name": "Others"}], "lineages": ["hfgk"]}
+    assert gem_credits(duet, people, known) == {"by": ["Lata Mangeshkar", "Manna Dey", "Mohammed Rafi"], "ly": ["Shailendra"], "more": True}
+    # a release database's joint credit counts only where every release names the partner
+    mb = {"credits": {"singer": [5]}, "lineages": ["musicbrainz"],
+          "artist_credit": ["Geeta Dutt & Mohammed Rafi", "Geeta Dutt, Md. Rafi & Majrooh Sultanpuri"]}
+    assert gem_credits(mb, people, known) == {"by": ["Geeta Dutt", "Mohammed Rafi"]}
+    assert gem_credits({**mb, "artist_credit": [*mb["artist_credit"], "Geeta Dutt"]}, people, known) == {"by": ["Geeta Dutt"]}
+    assert gem_credits({**mb, "lineages": ["hfgk", "musicbrainz"]}, people, known) == {"by": ["Geeta Dutt"]}
+
+
+def test_title_scene_reads_hour_weather_and_place():
+    from maestro.atlasbuild import title_rules, title_scene
+
+    rules = title_rules()
+
+    def of(title):
+        s = title_scene(title, rules)
+        return s.get("t"), s.get("x"), s.get("at")
+
+    assert of("Ye Rat Ye Chandani Phir Kahan, Sun Ja Dil Ki Dastan") == ("moon", None, None)
+    assert of("Yeh Raat Yeh Chaandni")[0] == "moon" and of("Suhani Raat Dhal Chuki")[0] == "night"
+    assert of("Ye Parbaton Ke Dayare Ye Sham Ka Dhuan") == ("dusk", "mist", "hills")
+    assert of("Zindagi Bhar Nahin Bhulegi Vo Barasat Ki Rat")[:2] == ("night", "rain")
+    assert title_scene("Ye Rat Ye Chandani", rules)["q"] == ["Chandani"]
+    # looking back is dusk, unless the title names its own hour
+    assert of("Vo Jab Yaad Aae Bahut Yad Aae")[0] == of("Bachapan Ke Din Bhi Kya Din The")[0] == of("Yesterday")[0] == "dusk"
+    assert of("Apakee Yad Atee Rahee Rat Bhar")[0] == "night" and of("Rimajhim Ke Tarane Yad Ae")[:2] == ("dusk", "rain")
+    # words that only look like clues
+    assert of("Qismat Ki Hawa Kabhi Naram") == (None, None, None) and of("House of the Rising Sun") == (None, None, "town")
+    assert title_scene("Pal Pal Dil Ke Pas", rules) == {} == title_scene("Tera Ghata", rules)
+    assert of("Raindrops Keep Fallin' on My Head") == (None, "rain", None)
+    assert of("Badal Jae Agar Malee")[1] is None and of("Vrindavan Ka Krishn Kanhaiya Sabaki Ankhon Ka Tara")[0] is None
+    assert of("Khamoshee Barason Hai") == (None, None, None)
+
+
+def test_title_scenes_name_places_and_airs_the_ride_can_draw():
+    from pathlib import Path
+
+    from maestro.atlasbuild import AIRS, SCENES
+
+    js = Path("src/maestro/explorer/ride.js").read_text(encoding="utf-8")
+    at, wx = js.split("const AT = {")[1].split("};")[0], js.split("const WX = {")[1].split("};")[0]
+    assert all(f"{s}: [" in at for s in SCENES) and all(f"{a}:" in wx for a in AIRS)
