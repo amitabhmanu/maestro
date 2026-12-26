@@ -40,8 +40,8 @@ from maestro import lyricwords as lw
 
 MIN_SONGS = 8
 SEED = 7
-PERIODS = [(1931, 1947), (1948, 1954), (1955, 1961), (1962, 1968), (1969, 1975), (1976, 1985), (1986, 2030)]
-ERAS = [(1940, 1955), (1956, 1965), (1966, 1975), (1976, 1985), (1986, 2030)]
+PERIODS = [(1931, 1947), (1948, 1954), (1955, 1961), (1962, 1968), (1969, 1975), (1976, 1985), (1986, 1999), (2000, 2030)]
+ERAS = [(1940, 1955), (1956, 1965), (1966, 1975), (1976, 1985), (1986, 1999), (2000, 2030)]
 CITIES = ("madras", "calcutta", "poona", "lahore")
 WOMEN = {"lata mangeshkar", "asha bhosle", "geeta dutt", "geeta roy", "shamshad begum", "suman kalyanpur", "suraiya",
          "noor jehan", "noorjehan", "amirbai karnataki", "zohrabai", "zohrabai ambalewali", "rajkumari", "usha mangeshkar",
@@ -49,7 +49,30 @@ WOMEN = {"lata mangeshkar", "asha bhosle", "geeta dutt", "geeta roy", "shamshad 
          "arati mukherji", "anuradha paudwal", "alka yagnik", "kavita krishnamurthy", "sadhana sargam", "shreya ghoshal",
          "sunidhi chauhan", "k s chitra", "s janaki", "lalita deulkar", "meena kapoor", "sandhya mukherji", "nirmala devi",
          "chitalkar and lata", "kamal barot", "krishna kalle", "minu purushottam", "parveen sultana", "runa laila", "salma agha",
-         "poornima", "kanan devi", "khursheed", "nazia hassan", "preeti sagar", "sulakshana pandit", "chandrani mukherji"}
+         "poornima", "kanan devi", "khursheed", "nazia hassan", "preeti sagar", "sulakshana pandit", "chandrani mukherji",
+         "usha timothy", "anuradha", "usha", "lata", "asha", "asha bhonsle", "amirbai karnatki", "zohra bai ambalawali",
+         "zohrabai ambalawali", "sulaksana pandit", "dilraj kaur sushma shresth", "sushma shreshtha", "alisha chinai",
+         "richa sharma", "anushka manchanda", "antara mitra", "jaspinder narula", "suzanne d mello",
+         "hema sardesai beena pani mukherjee", "beenapani mukherjee", "meenu purushottam", "neha kakkar",
+         "preeti uttam", "asees kaur", "harshdeep kaur", "anuradha sriram", "hameeda bano hamida bano",
+         "chandrani mukherjee", "arti mukherjee", "aarti mukherjee", "madhushree", "shashaa tirupati", "sasha tirupati",
+         "nikhita gandhi", "nikita gandhi sapna mukherjee", "aditi singh sharma", "hard kaur", "palak muchhal",
+         "yashita sharma", "dominique cerejo", "ila arun", "rekha bhardwaj", "shalmali kholgade pamela jain",
+         "kavita seth", "neha bhasin", "mohantara", "tuntun", "uma devi", "shivangi kolhapure", "sulochana qadam",
+         "sulochana kadam", "usha uthup", "sadhna sargam anupama deshpande", "kaushalya", "paro", "meena mangeshkar",
+         "s janki", "jyotica tangri", "shweta pandit", "surinder kaur", "kavita krishnaamurty kavita krishnamurti",
+         "ritu pathak", "vasundhara das", "sowmya raoh", "saraswati rane", "vani jayram", "annette pinto",
+         "anusha mani", "shefali alvares", "bela shende sujatha mohan", "kanika kapoor", "caralisa monteiro",
+         "ranu mukherjee", "pamela chopra", "chandbala", "parul ghosh", "naseem akhtar",
+         "mahua kamat pratichee mohapatra", "madhubala jhaveri", "kavita paudwal", "chinmayi sripada", "chinmayi",
+         "jyoti nooran", "sanah moidutty", "meghna mishra", "swarnalatha shruti pathak", "akriti kakkar", "tulsi kumar",
+         "monali thakur", "monali", "seema ramchandani", "sangeeta datta", "sabita banerjee",
+         "priya saraiya madhubanti bagchi", "sujata trivedi", "tanvi shah", "reena bhardwaj", "sneha pant",
+         "mitali singh", "neeti mohan", "shilpa rao", "mahalakshmi iyer", "chithra k s chitra", "jonita gandhi",
+         "dhvani bhanushali", "suman", "geeta", "shamshad", "rekha", "penaz masani", "chitra singh", "peenaz masani",
+         "minoo purushottam"}
+FIRST_STUDY = {"mohammed rafi", "md rafi", "mohd rafi", "rafi", "lata mangeshkar", "lata", "asha bhosle", "asha", "asha bhonsle",
+               "kishore kumar", "kishore", "yesudas", "k j yesudas", "jagjit kaur"}      # songs of the first run (25 Dec 2026)
 FUNCTION = """hai hain ho hun hoon tha thi the thin ke ki ka ko se me men mein main mai mujhe mujhko mera meri mere tu tum tumhe
 tumhen tumko tumhara tumhari tumhare tera teri tere tujhe tujhko hum ham hamen hamko hamara hamari hamare aap apna apni apne ye yeh
 yah wo woh vo vah is us in un jo jis jise to bhi na nahin nahi kya koi kuchh kuch aur kar karo kare karen de do le lo ab jab tab re o
@@ -157,6 +180,7 @@ class Corpus:
         self.comp = np.array([" & ".join(sorted(s["m"])) for s in self.songs])
         self.voice = np.array([self._voice(s["s"]) for s in self.songs])
         self.genre = np.array([s["g"] or "" for s in self.songs])
+        self.fresh = np.array([bool(s["s"]) and not FIRST_STUDY & set(s["s"]) for s in self.songs])
 
     @staticmethod
     def _voice(names: list[str]) -> str:
@@ -225,11 +249,13 @@ def turning(c: Corpus, rng, half: int = 4, draws: int = 200) -> list[dict[str, A
     out = []
     for y in range(c.years.min() + half, 2020):
         row: dict[str, Any] = {"year": y}
-        for name in ("all", "same_lyricists", "women_solos", "men_solos"):
+        for name in ("all", "same_lyricists", "women_solos", "men_solos", "other_singers"):
             m = (c.years >= y - half) & (c.years < y + half)
             if name == "same_lyricists":
                 both = set(c.lyr[m & (c.years < y)]) & set(c.lyr[m & (c.years >= y)]) - {""}
                 m &= np.isin(c.lyr, list(both))
+            elif name == "other_singers":     # songs none of the first run's singers sings: an independent repeat
+                m &= c.fresh
             elif name != "all":
                 m &= c.voice == name.split("_")[0].replace("women", "woman").replace("men", "man")
             ix = np.flatnonzero(m)
@@ -374,7 +400,8 @@ def drivers(c: Corpus, rng, top: int = 160) -> dict[str, Any]:
 def turnover(c: Corpus, rng) -> list[dict[str, Any]]:
     """Change of a word's share between two periods = lyricists of both periods changing (within) + their share of the
     songs shifting (mix) + newcomers replacing leavers (exchange)."""
-    pairs = [((1945, 1952), (1955, 1962)), ((1955, 1962), (1966, 1973)), ((1964, 1971), (1974, 1983))]
+    pairs = [((1945, 1952), (1955, 1962)), ((1955, 1962), (1966, 1973)), ((1964, 1971), (1974, 1983)),
+             ((1976, 1985), (1990, 1999)), ((1990, 1999), (2005, 2016))]
     words = [k for k in c.content if c.df[k] >= 80]
     X = c.matrix(words).tocsr()
     out = []
@@ -538,7 +565,7 @@ def voice(c: Corpus, rng) -> dict[str, Any]:
     out: dict[str, Any] = {"words": {}, "grammar": {}}
     words = [k for k in c.vocab if c.df[k] >= 60]
     X = c.matrix(words)
-    for p in [(1945, 1960), (1961, 1972), (1973, 1985), (1986, 2030)]:
+    for p in [(1945, 1960), (1961, 1972), (1973, 1985), (1986, 1999), (2000, 2030)]:
         era = (c.years >= p[0]) & (c.years <= p[1])
         a, b = era & (c.voice == "woman"), era & (c.voice == "man")
         if min(a.sum(), b.sum()) < 200:
@@ -672,7 +699,8 @@ def cities(c: Corpus, rng, draws: int = 300) -> dict[str, Any]:
 
 TRACK = """dil duniya jawani barbad yaad kismat mohabbat ulfat ishq husn khuda bhagwan prabhu julf mehfil wafa jaam sanam piya sajan saiya jiya
 balam gori jadu diwana badan baho ang jism sanso hotho pyas chand chandani taro chanda raat yaar yari dost dosti bhai ladki gadi paisa kam
-sathi jivan zindagi maa watan desh insan dharti pyar prem preet maut gam dard khushi aansu naina najar ghar love shahar waqt pal rab"""
+sathi jivan zindagi maa watan desh insan dharti pyar prem preet maut gam dard khushi aansu naina najar ghar love shahar waqt pal rab
+maula allah baby jaan tanha sapna sapne ishqa"""
 
 
 def tracks(c: Corpus, rng) -> dict[str, Any]:
@@ -696,6 +724,11 @@ def tracks(c: Corpus, rng) -> dict[str, Any]:
         for j, k in enumerate(words):
             out["words"][c.lab(k)][lab] = {"all": r3(al[j]), "same_mix": r3(sum(w * b[j] for w, b in zip(mix, by))),
                                            "woman": r3(by[0][j]), "man": r3(by[1][j])}
+        f = m & c.fresh
+        if f.sum() >= 80:
+            out["songs"][lab]["other_singers"] = int(f.sum())
+            for j, k in enumerate(words):
+                out["words"][c.lab(k)][lab]["other_singers"] = r3(X[f][:, j].mean())
     return out
 
 
