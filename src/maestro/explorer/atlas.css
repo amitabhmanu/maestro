@@ -901,8 +901,17 @@ svg.medium a:hover .vn, svg.medium a:focus .vn { text-decoration: underline; }
 .gr-start .k { color: #ffd98c; }
 .gr-start p { margin: 0 0 16px; color: #e0d9ea; }
 .gr-go { background: #ffd98c; color: #1b1730 !important; cursor: pointer; font-size: 17px; min-height: 50px; padding: 0 24px; }
-.gr-yt { position: absolute; z-index: 2; right: max(28px, 7%); top: 44px; width: min(320px, 30%); min-width: 240px; aspect-ratio: 16 / 9; min-height: 200px; border-radius: 8px; overflow: hidden; background: #000; box-shadow: 0 8px 30px rgba(0, 0, 0, .5); border: 3px solid rgba(20, 16, 22, .9); }
+.gr-yt { position: absolute; z-index: 2; right: max(28px, 7%); top: 44px; width: min(320px, 30%); min-width: 240px; border-radius: 8px; overflow: hidden; background: #000; box-shadow: 0 8px 30px rgba(0, 0, 0, .5); border: 3px solid rgba(20, 16, 22, .9); }
+.gr-yt .v { aspect-ratio: 16 / 9; min-height: 200px; width: 100%; }
 .gr-yt iframe { width: 100%; height: 100%; border: 0; display: block; }
+.gr-ytm { width: 100%; min-height: 36px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; border: 0; background: #1b1722; color: #f3eef8; font: 600 13px/1 var(--f-body); cursor: pointer; }
+.gr-ytm:hover { background: #2c2638; }
+.gr-ytm:focus-visible { outline: 3px solid #ffd98c; outline-offset: -3px; }
+/* minimized: a round icon with the picture still running small behind it */
+.gr-yt.min { width: 60px; min-width: 0; height: 60px; border-radius: 50%; }
+.gr-yt.min .v { position: absolute; left: 50%; top: 50%; width: 320px; height: 200px; aspect-ratio: auto; transform: translate(-50%, -50%) scale(.32); pointer-events: none; }
+.gr-yt.min .gr-ytm { position: absolute; inset: 0; z-index: 1; height: 100%; padding: 0; justify-content: center; border-radius: 50%; background: rgba(20, 16, 22, .3); }
+.gr-yt.min .gr-ytm:hover { background: rgba(20, 16, 22, .1); }
 /* the station board that comes past as a song begins, painted as the ride's own country paints them */
 .gr-sign { position: absolute; z-index: 1; left: 0; top: calc((100% - var(--sill, 190px)) * .3); width: max-content; max-width: min(480px, 60%); display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 28px; text-align: center; background: #f4c327; color: #17130a; border: 3px solid #17130a; border-radius: 4px; box-shadow: 0 6px 20px rgba(0, 0, 0, .35); animation: gr-pass 6.5s linear both; pointer-events: none; }
 .gr-sign b { font: 700 24px/1.15 var(--f-body); }
@@ -946,7 +955,9 @@ svg.medium a:hover .vn, svg.medium a:focus .vn { text-decoration: underline; }
   .gr-years, .gr-years canvas { height: 44px; }
   .gr-start { padding: 16px 18px 18px; }
   .gr-start p { font-size: 14px; margin-bottom: 12px; }
-  .gr-yt { right: 50%; transform: translateX(50%); top: 26px; width: 300px; min-height: 200px; }
+  .gr-yt { right: 50%; transform: translateX(50%); top: 26px; width: 300px; }
+  .gr-yt.min { right: 16px; transform: none; }
+  .gr-ytm { min-height: 44px; }
   .gr-sign { max-width: 84%; padding: 8px 16px; top: calc((100% - var(--sill, 290px)) * .66); }
   .gr-sign b { font-size: 17px; }
 }

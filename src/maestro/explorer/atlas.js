@@ -2048,7 +2048,7 @@ const ATLAS = (() => {
     return `<div class="gm-page"><section class="gr" aria-labelledby="gr-h">
         <canvas class="gr-scene" aria-hidden="true"></canvas><canvas class="gr-frame" aria-hidden="true"></canvas>
         <div class="gr-sign" aria-hidden="true" hidden></div>
-        <div class="gr-yt" hidden></div>
+        <div class="gr-yt${lsGet("gemYtMin") === "1" ? " min" : ""}" hidden><button type="button" class="gr-ytm" data-gr="yt"></button><div class="v"></div></div>
         <div class="gr-start"><span class="k mono">GEMS</span><h1 id="gr-h">The gem ride</h1>
           <p>${fmt(n)} songs tagged as gems, one at a time, each seen from the window of its own wave.</p>
           <button type="button" class="at-btn gr-go" data-gr="start">▶ Start the ride</button></div>
@@ -2081,8 +2081,14 @@ const ATLAS = (() => {
   function gemHush() {
     clearTimeout(GM.timer); GM.timer = 0; GM.token = {}; GM.bpm = 0; if (GM.ear) { GM.ear.stop(); GM.ear = null; }
     if (GM.audio) { GM.audio.pause(); GM.audio.removeAttribute("src"); GM.audio.load(); GM.audio = null; }
-    GM.yt = null; const y = grEl(".gr-yt"); if (y) { y.hidden = true; y.innerHTML = ""; }
+    GM.yt = null; const y = grEl(".gr-yt"); if (y) { y.hidden = true; y.querySelector(".v").innerHTML = ""; }
     document.documentElement.classList.remove("at-playing");
+  }
+  // YouTube's player, or its icon: the same frame drawn small, so the song never breaks off; the choice is kept
+  function gemYtSize(min) {
+    const box = grEl(".gr-yt"); if (!box) return; if (min == null) min = box.classList.contains("min"); else lsSet("gemYtMin", min ? "1" : "0");
+    const b = box.querySelector(".gr-ytm"), say = min ? "Show the YouTube video" : "Minimize the YouTube video to an icon"; box.classList.toggle("min", min); box.querySelector(".v").inert = min; b.title = say; b.setAttribute("aria-label", say);
+    b.innerHTML = min ? `<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#e02020"/><path fill="#fff" d="M10 8.5v7l6-3.5z"/></svg>` : `<span>YouTube</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M5 16h14v2.4H5z"/></svg>`;
   }
   function gemMedia(g) {
     gemHush(); const token = GM.token, live = () => GM.token === token && GM.cur === g; GM.src = "";
@@ -2090,8 +2096,8 @@ const ATLAS = (() => {
     const silent = () => { GM.src = ""; GM.left = GM_SILENT; const t0 = performance.now(); GM.timer = setTimeout(() => { if (live() && GM.on) gemNext(1); }, GM_SILENT * 1000); GM.t0 = t0; };
     const tube = () => {
       GM.src = "y"; const box = grEl(".gr-yt"); if (!box) return;
-      box.hidden = false; box.innerHTML = `<iframe src="${esc(g.yt)}?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" title="${esc(g.title)} on YouTube" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
-      const f = box.firstChild, y = GM.yt = { f, t: 0, d: 0, state: -1, say: (func, ...args) => f.contentWindow && f.contentWindow.postMessage(JSON.stringify({ event: "command", func, args }), "https://www.youtube-nocookie.com") };
+      box.hidden = false; gemYtSize(); const v = box.querySelector(".v"); v.innerHTML = `<iframe src="${esc(g.yt)}?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" title="${esc(g.title)} on YouTube" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
+      const f = v.firstChild, y = GM.yt = { f, t: 0, d: 0, state: -1, say: (func, ...args) => f.contentWindow && f.contentWindow.postMessage(JSON.stringify({ event: "command", func, args }), "https://www.youtube-nocookie.com") };
       f.onload = () => { let n = 0; const hello = () => { if (!live() || y.heard || n++ > 20) return; f.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "https://www.youtube-nocookie.com"); setTimeout(hello, 400); }; hello(); };
       y.failed = failed;
     };
@@ -2213,7 +2219,7 @@ const ATLAS = (() => {
     const yearStep = d => { const y = Math.floor(GM.year), s = gemStops(GM.line), n = d > 0 ? s.find(g => g.yr > y) : s.filter(g => g.yr < y).pop(); if (n) gemGo(d > 0 ? n : s.find(g => g.yr === n.yr)); else gemNext(d); };
     root.addEventListener("click", ev => { const b = ev.target.closest("[data-gr],[data-line]"); if (!b) return; const k = b.dataset.gr;
       if (b.dataset.line) { const l = G.lines.find(x => x.id === b.dataset.line), s = gemStops(l); if (l !== GM.line && s.length) gemGo(s.find(g => g.at >= GM.year) && l.start <= GM.year ? s.find(g => g.at >= GM.year) : s[0]); return; }
-      if (k === "start" || k === "play") { toggle(); if (k === "start") root.querySelector(".gr-pp").focus({ preventScroll: true }); } else if (k === "prev") skip(-1); else if (k === "next") skip(1); else if ((k === "ff" || k === "rew") && ev.detail === 0) yearStep(k === "ff" ? 1 : -1); });
+      if (k === "start" || k === "play") { toggle(); if (k === "start") root.querySelector(".gr-pp").focus({ preventScroll: true }); } else if (k === "yt") gemYtSize(!grEl(".gr-yt").classList.contains("min")); else if (k === "prev") skip(-1); else if (k === "next") skip(1); else if ((k === "ff" || k === "rew") && ev.detail === 0) yearStep(k === "ff" ? 1 : -1); });
     for (const [k, d] of [["ff", 1], ["rew", -1]]) { const b = root.querySelector(`[data-gr="${k}"]`); let t0 = 0; b.addEventListener("pointerdown", ev => { if (ev.button) return; b.setPointerCapture(ev.pointerId); t0 = performance.now(); hold(d); }); const up = () => { if (!t0) return; const tap = performance.now() - t0 < 260; t0 = 0; if (tap) { GM.held = false; GM.run = 0; root.classList.remove("run"); GM.ride.S.warp = 1; if (GM.wasOn) GM.on = true; yearStep(d); } else release(); }; b.addEventListener("pointerup", up); b.addEventListener("pointercancel", up); b.addEventListener("contextmenu", ev => ev.preventDefault()); }
     // dragging along the years
     const yearAt = ev => { const b = yc.getBoundingClientRect(), r = range(); return Math.max(r[0], Math.min(r[1], r[0] + (ev.clientX - b.left - 10) / (b.width - 20) * (r[1] - r[0]))); };
