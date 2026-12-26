@@ -457,6 +457,19 @@ def _gem_media(u: dict[str, Any]) -> dict[str, str]:
     return {k: v for k, v in out.items() if v}
 
 
+def gem_videos() -> dict[str, dict[str, str]]:
+    """Every video of the YouTube ledger that YouTube still has: its watch link, and its privacy-enhanced embed when
+    it may be embedded (`maestro-media youtube`). A gem fix may name one of them."""
+    from maestro import media as M
+
+    out = {}
+    for vid, r in M.read_youtube().items():
+        if r.get("found") == "yes":
+            ok, _ = M.yt_verdict(r)
+            out[vid] = {"v": f"https://www.youtube.com/watch?v={vid}", **({"e": M.nocookie(vid)} if ok else {})}
+    return out
+
+
 def _gem_ragas(u: dict[str, Any]) -> list[str]:
     """The ragas a source or the user names for a song, the surest first (confirmed, then by how many sources
     agree); a raga only inferred, or one whose sources share nothing, is left out."""
@@ -569,7 +582,8 @@ def gem_credits(u: dict[str, Any], people: dict[str, Any], known: dict[str, str]
 
 def gem_lens(tags: list[dict[str, Any]], snaps: dict[str, dict[str, Any]], shards: dict[str, dict[str, Any]],
              reg_films: dict[str, dict[int, dict[str, Any]]] | None = None, scenes: Any = (), known: dict[str, str] | None = None,
-             reg_songs: dict[str, dict[int, list[dict[str, Any]]]] | None = None, fixes: Any = None, spelt: Any = None, windows: Any = ()) -> dict[str, Any]:
+             reg_songs: dict[str, dict[int, list[dict[str, Any]]]] | None = None, fixes: Any = None, spelt: Any = None, windows: Any = (),
+             videos: dict[str, dict[str, str]] | None = None) -> dict[str, Any]:
     """The gem tags visitors see, each with its song's tags, whether it is a rare gem (low popularity), its
     container and how to hear it. A register song's tag (`maestro` = the register slug) takes its film's tags
     from `reg_films` ({register: {film id: film shard row}}) and carries `reg`, `film` and `decade` for its film page.
@@ -578,7 +592,8 @@ def gem_lens(tags: list[dict[str, Any]], snaps: dict[str, dict[str, Any]], shard
     title says of its scene (`title_scene`, with the rules `scenes`) is `s`; the window its title, else its
     film's (`c`), asks for (rules `windows`) is `o`. A register song takes its composers and
     lyricists from its own row in `reg_songs` ({register: {film id: song rows}}). `gemfacts.settle` joins the tags of
-    one song (`j`) and gives them the same facts, the audit's corrections (`fixes`, `spelt`) last."""
+    one song (`j`) and gives them the same facts, the audit's corrections (`fixes`, `spelt`) last; a fix may name a
+    video of `videos` (`gem_videos`), the YouTube ledger's videos, that no tag holds."""
     out = []
     ragas: dict[str, Any] = {}
     known = known_names(snaps) if known is None else known
@@ -624,7 +639,7 @@ def gem_lens(tags: list[dict[str, Any]], snaps: dict[str, dict[str, Any]], shard
                 info = (style.get("table") or {}).get(n) or {}
                 ragas.setdefault(n, {k: info[k] for k in ("time", "season", "mood") if info.get(k)})
         out.append(row)
-    settle(out, fixes, spelt, set(known.values()))
+    settle(out, fixes, spelt, set(known.values()), videos)
     for g in out:
         full = g.pop("full", "")
         if said := title_scene(g.get("title") or "", scenes) or title_scene(full, scenes):
@@ -1203,7 +1218,7 @@ def build(web: Path, atlas_dir: Path = A.DEFAULT_DIR, catalogue: Path | None = N
     reg_films = {slug: {f["id"]: f for films in sh.values() for f in films} for slug, sh in reg_shards.items()}
     lenses["gems"] = gem_lens(tags, snaps, canon_shards, reg_films, title_rules(atlas_dir / "title_scenes.tsv"),
                               reg_songs=reg_songs, fixes=read_fixes(GEM_FIXES), spelt=read_names(GEM_NAMES),
-                              windows=title_rules(atlas_dir / "title_windows.tsv"))
+                              windows=title_rules(atlas_dir / "title_windows.tsv"), videos=gem_videos())
     words = {}
     for slug in snaps:
         wp = web / "canon" / "words" / f"{slug}.json"

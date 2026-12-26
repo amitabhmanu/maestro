@@ -70,3 +70,18 @@ def test_a_video_moves_to_the_version_it_plays():
             {"canon": "a", "unit": 2, "title": "Zindagi Bhar", "by": ["Rafi"]}]
     duet, solo = settle(rows, {("a", "1"): {"youtube": "-"}, ("a", "2"): {"youtube": "AAAAAAAAAAA"}})
     assert "v" not in duet and solo["e"].endswith("AAAAAAAAAAA")
+
+
+def test_a_found_video_or_archive_recording_is_put_in_place():
+    found = {"BBBBBBBBBBB": {"v": "https://www.youtube.com/watch?v=BBBBBBBBBBB", "e": "https://www.youtube-nocookie.com/embed/BBBBBBBBBBB"},
+             "CCCCCCCCCCC": {"v": "https://www.youtube.com/watch?v=CCCCCCCCCCC"}}
+    rows = [{"canon": "a", "unit": 1, "title": "Chura Liya", "v": "https://www.youtube.com/watch?v=CCCCCCCCCCC"},
+            {"canon": "b", "unit": 2, "title": "Pal Pal"},
+            {"canon": "c", "unit": 3, "title": "Ae Dil"}]
+    linked, kept, heard = settle(rows, {("a", "1"): {"youtube": "BBBBBBBBBBB"}, ("b", "2"): {"youtube": "CCCCCCCCCCC"},
+                                        ("c", "3"): {"archive": "item-1/Ae Dil.mp3"}}, found=found)
+    assert linked["e"].endswith("BBBBBBBBBBB") and linked["v"].endswith("BBBBBBBBBBB")
+    assert kept["v"].endswith("CCCCCCCCCCC") and "e" not in kept  # YouTube does not let it be embedded
+    assert heard["a"] == "https://archive.org/download/item-1/Ae%20Dil.mp3" and heard["e"].startswith("https://archive.org/embed/item-1/")
+    with pytest.raises(ValueError):
+        settle([{"canon": "a", "unit": 1, "title": "X"}], {("a", "1"): {"youtube": "DDDDDDDDDDD"}}, found=found)
