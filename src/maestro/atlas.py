@@ -1348,7 +1348,11 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     atlas = load(a.dir)
     if a.command == "check":
+        from maestro import halls
+
         problems = check(atlas, a.dir)
+        if (a.dir / halls.FILE).exists():
+            problems += halls.problems(halls.load(a.dir / halls.FILE), atlas)
         for p in problems:
             print(p)
         print(f"{len(atlas.places.rows)} places, {len(atlas.genres.rows)} genres, {len(atlas.waves)} waves: "

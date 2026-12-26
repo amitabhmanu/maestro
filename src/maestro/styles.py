@@ -48,9 +48,21 @@ def _key(s: str) -> str:
     return fold(s).replace(" ", "")
 
 
-def load_table(path: Path | None) -> dict[str, dict[str, Any]]:
-    """Name -> {thaat, time, season, light, mood, aliases}; '#' lines are comments."""
-    table: dict[str, dict[str, Any]] = {}
+def load_table(path: Path | list[Path] | None) -> dict[str, dict[str, Any]]:
+    """Name -> {thaat, time, season, light, mood, aliases}; '#' lines are comments. Given several
+    tables, a name or alias the earlier ones hold is not taken again from a later one."""
+    if isinstance(path, list):
+        table: dict[str, dict[str, Any]] = {}
+        taken: set[str] = set()
+        for p in path:
+            for name, e in load_table(p).items():
+                if _key(name) in taken:
+                    continue
+                e["aliases"] = [a for a in e["aliases"] if _key(a) not in taken]
+                table[name] = e
+            taken |= {_key(n) for name, e in table.items() for n in (name, *e["aliases"])}
+        return table
+    table = {}
     if not path or not path.exists():
         return table
     with path.open(encoding="utf-8") as f:
@@ -135,11 +147,16 @@ class Names:
         return out
 
 
-def table_path(pack_data: dict[str, Any], pack_dir: Path | None) -> Path | None:
+def table_path(pack_data: dict[str, Any], pack_dir: Path | None) -> Path | list[Path] | None:
+    """The pack's style table, or its tables when `lexicon.styles` lists several (a Carnatic table
+    before the Hindustani one: earlier files win a name both hold)."""
     rel = (pack_data.get("lexicon") or {}).get("styles")
+    if not rel or not pack_dir:
+        return None
     if isinstance(rel, list):
-        rel = rel[0] if rel else None
-    return (pack_dir / rel) if rel and pack_dir else None
+        paths = [pack_dir / r for r in rel]
+        return paths[0] if len(paths) == 1 else (paths or None)
+    return pack_dir / rel
 
 
 def unit_styles(labels: dict[str, list[str]], names: Names) -> tuple[list[dict[str, Any]], bool]:

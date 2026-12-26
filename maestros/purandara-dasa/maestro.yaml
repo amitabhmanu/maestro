@@ -1,0 +1,66 @@
+# Drafted 26 Dec 2026 for the Carnatic batch (Amitabh: "we should have carnatic classical maestros", 26 Dec 2026). Status draft until Amitabh approves.
+# Dossier: maestros/purandara-dasa/dossier.md. Home city for the atlas: places.tsv `none`.
+version: 1
+status: draft
+identity:
+  name: "Purandara Dasa"
+  slug: purandara-dasa
+  ids: {wikidata: "Q2350157", musicbrainz: "0c56206c-633e-4784-a74f-4f4bca5da95a", viaf: "8219623", isni: "0000000080878868", bnf: "13937607h"}
+  variants: ["Purandara Dasa", "Purandaradasa", "Purandara Dāsa", "Sri Purandara Dasa", "Purandaradasar", "ಪುರಂದರ ದಾಸ"]
+  namesakes: ["Kanaka Dasa (Q6360377) and other Haridasa composers: ruled out by MusicBrainz id"]
+  active: [1500, 1564]
+  died: 1564
+  _why:
+    reason: "Ids read from Wikidata Q2350157 on 26 Dec 2026 (MusicBrainz, Discogs, VIAF, ISNI, BnF where it holds them). The start year is the first public performance or recording as Wikipedia gives it, approximate."
+    confidence: 0.8
+    evidence: ["https://www.wikidata.org/wiki/Q2350157", "https://musicbrainz.org/artist/0c56206c-633e-4784-a74f-4f4bca5da95a"]
+roles:
+  primary: composer
+  in_scope: ["composer", "lyricist"]
+  out_of_scope: [actor]
+  _why: {reason: "Haridasa composer and singer from present-day Karnataka, called the Pitamaha (grandsire) of Carnatic music. Kannada devaranamas; performances are versions of the compositions this canon lists.", confidence: 0.75}
+canon_model:
+  unit: work
+  version_levels: [work, recording, release]
+  container: none
+  container_has_full_listing: false
+  match_titles_across_containers: true
+  match_title_openings: true
+  _why: {reason: "A composer's canon: each composition is a unit, with its raga and tala; every singer's recording of it is a version.", confidence: 0.75}
+tiers:
+  A: {label: "Devaranamas and other compositions", target_missing: 0.1}
+  B: {label: "Compositions credited to him whose attribution is doubted", target_missing: 0.2}
+  C: {label: "Compositions known only by name", target_missing: report_only}
+sources:
+  - {id: musicbrainz, kind: structured, lineage: musicbrainz, reliability: 0.75, access: api, api_rps: 1, distinct_ids: false, default_tier: A, url: "https://musicbrainz.org/ws/2/", extractor: musicbrainz_works, sweep: {url: "https://musicbrainz.org/ws/2/work?artist=0c56206c-633e-4784-a74f-4f4bca5da95a&limit=100&offset=0&fmt=json&inc=artist-rels+work-rels", extractor: musicbrainz_works, purpose: spine}, _why: {reason: "Works credited to him as composer or lyricist."}}
+  - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+lexicon:
+  styles: ["../indian-classical/lexicon/carnatic-ragas.tsv", "../hindi-films/lexicon/ragas.tsv", "../indian-classical/lexicon/hindustani-ragas.tsv"]  # raga names, thaat or melakarta, time of day, for the explorer's Ragas view
+verification:
+  method: credit
+taxonomies:
+  style: raga
+media_links:
+  lyrics_sites: []
+  sources: {}
+popularity_signals:
+  contemporary: []
+  enduring: [reissues, wikipedia_articles, lastfm, youtube]
+  penetration: [covers, samples, film_tv_use]
+  esteem: [critics_lists, hall_of_fame]
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  lyric_fields: []
+  audio: derived_features_only
+budget:
+  crawl_requests_per_round: 2000
+  per_domain_rps: 0.5
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "MusicBrainz alone: a small part of his surviving songs. A full list needs a printed source."
+  - "No home city on the map yet: his songs are placed in India."
+  - "Expert gem lists: none found in this pass; name trusted critics or give 10-15 calibration picks later."

@@ -1,0 +1,57 @@
+# The maestros page's halls: how every maestro on the picker is shelved (Amitabh, 26 Dec 2026: "Indian classical should be a
+# category on its own", "the maestros page needs to be better organized as we will keep adding more from across the world").
+# A row with no parent is a hall (a tradition or a part of the world); a row under it is one of its groups. Halls and groups
+# show in file order. A maestro joins the FIRST group whose filled columns all hold; to add a tradition, add rows.
+# genres: atlas genres (their children count) of the maestro (catalogue atlas_genre or genre label). places: the home place or
+# any place above it. labels: words in the catalogue's genre label that do as well as a genre. roles: the
+# maestro's first role. The catalogue's own `hall` (a group id) wins over every rule.
+id	name	parent	genres	places	labels	roles	about
+indian-classical	Indian classical						Hindustani and Carnatic masters, their gurus and pupils
+hindustani-vocal	Hindustani vocal	indian-classical	hindustani			singer	Khayal, dhrupad and thumri singers
+hindustani-instrumental	Hindustani instrumental	indian-classical	hindustani				Sitar, sarod, shehnai, flute, sarangi and tabla
+carnatic-composers	Carnatic composers	indian-classical	carnatic			composer,lyricist	The Trinity and the poet-saints whose songs every concert is built on
+carnatic-vocal	Carnatic vocal	indian-classical	carnatic			singer	Singers of the southern concert stage
+carnatic-instrumental	Carnatic instrumental	indian-classical	carnatic				Violin, veena, flute, mandolin, nagaswaram and mridangam
+indian-film	Indian film music						The playback singers, composers and lyricists of Indian cinema
+hindi-film-singers	Hindi film singers	indian-film	hindi-film-song		Hindi film,Hindi and,Film songs and ghazals	singer	Playback voices from the 1930s to now
+hindi-film-lyricists	Hindi film lyricists	indian-film	hindi-film-song		Hindi film,Hindi and,Film songs and ghazals	lyricist	The poets of the film song
+hindi-film-composers	Hindi film composers	indian-film	hindi-film-song		Hindi film,Hindi and,Film songs and ghazals		Music directors
+regional-film	South Indian and regional film	indian-film	tamil-film-song,malayalam-film-song,regional-indian-film-song		Tamil film,Malayalam film		Tamil, Malayalam, Bengali and other film song
+south-asian-song	South Asian song and poetry						Ghazal, qawwali, poets' songs, folk and pop of the subcontinent
+ghazal-qawwali	Ghazal, qawwali and Sufi song	south-asian-song	ghazal,qawwali,sufi,sa-devotional		Ghazal,Qawwali,Bhajan		Urdu and Punjabi poetry sung, and devotional song
+pakistani-film	Pakistani film	south-asian-song	pakistani-film-song		Pakistani film,Urdu film		Lahore and Karachi's film song
+south-asian-light	Poets' songs and folk	south-asian-song	sa-light-song,baul		Hindi non-film,Hindi song		Tagore, Nazrul, geet and the Bauls
+south-asian-pop	Pop, bhangra and indie	south-asian-song		south-asia			Punjabi song, Indian and Pakistani pop, the diaspora
+middle-east	Middle East and North Africa						Cairo, Beirut, Istanbul, Tehran and Oran
+north-african	Algeria and Morocco	middle-east		dza,mar			Rai, gnawa and Andalusian song
+turkish-persian	Turkey, Iran and Israel	middle-east		tur,irn,isr			Makam and dastgah art song, arabesk and Mizrahi song
+arabic	Arabic song	middle-east		mena			The voices and composers of Cairo, Beirut and Baghdad
+africa	Africa						Rumba, highlife, Afrobeat, Mande song and the south
+west-africa	West Africa	africa		nga,gha,mli,sen			Highlife, juju, Afrobeat, Mande and Wolof song, Cape Verdean morna
+central-east-africa	Central and East Africa	africa		cod,cog,eth,tza			Congolese rumba, Ethiopian jazz and taarab
+southern-africa	Southern Africa	africa		africa			South African jazz, isicathamiya and house
+latin-america	Latin America and the Caribbean						Tango, son, samba, ranchera, reggae and their makers
+brazil	Brazil	latin-america		bra			Samba, choro, bossa nova and MPB
+cuba-salsa	Cuban music and salsa	latin-america	son-cubano,danzon,mambo,cha-cha-cha,salsa,nueva-trova				Son, mambo and the salsa of New York
+caribbean	Jamaica, Trinidad and Haiti	latin-america	reggae,ska,calypso,kompa				Reggae, dub, calypso and kompa
+southern-cone	Tango and nueva canción	latin-america	tango,nueva-cancion				Buenos Aires, Santiago and the Andes
+mexico-spanish	Mexico, Colombia and the wider Spanish song	latin-america		latin-america			Ranchera, bolero, cumbia and reggaeton
+europe	Europe						From Monteverdi to ABBA
+european-classical	Classical and opera	europe	western-classical				Composers and singers of the concert hall and the opera house
+european-screen	Film composers	europe	film-score	europe			Scores for European cinema
+european-song	Chanson, fado, flamenco and song	europe	chanson,fado,flamenco,rebetiko,entekhno,canzone-napoletana				The song traditions of the continent
+british-european-pop	Pop, rock and electronic	europe		europe			British beat, rock and the pop of the continent
+north-america	North America						Blues, jazz, country, soul, hip hop and the songbook
+blues-jazz	Blues, jazz and gospel	north-america	blues,jazz,gospel,ragtime				From ragtime and Delta blues to bebop
+country-folk	Country and folk	north-america	country,folk-traditional,folk-rock				Nashville, bluegrass and the folk revival
+stage-screen	Songbook, stage and screen	north-america	traditional-pop,musical-theatre,hollywood-film-song,film-score				Broadway, Hollywood and Tin Pan Alley
+soul-funk	Soul, funk and R&B	north-america	soul,funk,rhythm-and-blues,disco	north-america			Detroit, Memphis and the church behind them
+hip-hop-electronic	Hip hop, house and techno	north-america	hip-hop,house,techno	north-america			The Bronx, Chicago and Detroit
+rock-pop	Rock and pop	north-america		north-america			From rock and roll to the charts of today
+east-asia	East and Southeast Asia						Shidaiqu, enka, Cantopop, K-pop, dangdut and more
+chinese-language	Chinese-language song	east-asia		chn,twn			Peking opera, shidaiqu, Mandopop and Cantopop
+japan	Japan	east-asia		jpn			Kayokyoku, enka, city pop and film music
+korea	Korea	east-asia		kor			Trot to K-pop
+southeast-asia-song	Southeast Asia	east-asia		southeast-asia			Dangdut, kroncong, luk thung and Saigon song
+oceania-hall	Australia and the Pacific						Hawaiian and Aboriginal Australian song
+oceania-all	Australia and the Pacific	oceania-hall		oceania			
