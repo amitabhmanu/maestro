@@ -868,6 +868,7 @@ svg.medium a:hover .vn, svg.medium a:focus .vn { text-decoration: underline; }
 .gr-who { color: #d9d2e4; }
 .gr-way { color: #b7afc6; font-size: 13px; }
 .gr-song > .gr-mood { white-space: normal; }
+.gr-song > .gr-who { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .gr-way strong { color: #ffd98c; font-weight: 500; }
 .gr-rare { color: #ffd06a; }
 .gr-ctl { grid-area: ctl; display: flex; gap: 6px; align-items: center; touch-action: none; }
@@ -963,6 +964,7 @@ html.gr-full { overflow: hidden; }
   .gr-yr { font-size: 36px; }
   .gr-now { gap: 10px; }
   .gr-title { font-size: 16px; }
+  .gr-song > .gr-who { -webkit-line-clamp: 3; }
   .gr-years, .gr-years canvas { height: 44px; }
   .gr-start { padding: 16px 18px 18px; }
   .gr-start p { font-size: 14px; margin-bottom: 12px; }

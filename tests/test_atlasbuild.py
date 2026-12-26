@@ -224,6 +224,22 @@ def test_gem_lens_media_and_register_songs():
     assert out[1]["w"] == ["bw-early-sound"] and out[1]["film"] == 920 and out[1]["decade"] == "1940s" and out[1]["by"] == ["K L Saigal"]
 
 
+def test_gem_credits_name_everyone():
+    from maestro.atlasbuild import gem_credits, known_names
+    known = known_names({"r": {"maestro": {"name": "Mohammed Rafi", "variants": ["Md. Rafi"]}},
+                         "g": {"maestro": {"name": "Geeta Dutt", "variants": []}}})
+    people = {"1": {"name": "Lata Mangeshkar"}, "2": {"name": "Manna Dey"}, "3": {"name": "Md Rafi"}, "4": {"name": "Shailendra"},
+              "5": {"name": "Geeta Dutt"}}
+    duet = {"credits": {"singer": [1, 2, 3], "lyricist": [4]}, "credits_unlinked": [{"role": "singer", "name": "Others"}], "lineages": ["hfgk"]}
+    assert gem_credits(duet, people, known) == {"by": ["Lata Mangeshkar", "Manna Dey", "Mohammed Rafi"], "ly": ["Shailendra"], "more": True}
+    # a release database's joint credit counts only where every release names the partner
+    mb = {"credits": {"singer": [5]}, "lineages": ["musicbrainz"],
+          "artist_credit": ["Geeta Dutt & Mohammed Rafi", "Geeta Dutt, Md. Rafi & Majrooh Sultanpuri"]}
+    assert gem_credits(mb, people, known) == {"by": ["Geeta Dutt", "Mohammed Rafi"]}
+    assert gem_credits({**mb, "artist_credit": [*mb["artist_credit"], "Geeta Dutt"]}, people, known) == {"by": ["Geeta Dutt"]}
+    assert gem_credits({**mb, "lineages": ["hfgk", "musicbrainz"]}, people, known) == {"by": ["Geeta Dutt"]}
+
+
 def test_title_scene_reads_hour_weather_and_place():
     from maestro.atlasbuild import title_rules, title_scene
 

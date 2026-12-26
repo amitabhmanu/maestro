@@ -512,15 +512,62 @@ def title_scene(title: str, rules: list[tuple[list[tuple[bool, list[str]]], dict
     return out
 
 
+_CREW = re.compile(r"^(?:others?|and others|chorus|group|(?:fe)?male voice|unknown|not known)$", re.I)
+_JOINT = re.compile(r"\s*(?:,|;|&|=|:|\bfeat(?:uring)?\b\.?|\bft\b\.?|\bwith\b|\band\b|\bet\b|\by\b|\bcon\b)\s*", re.I)
+
+
+def known_names(snaps: dict[str, dict[str, Any]]) -> dict[str, str]:
+    """Every canon maestro's name by each folded spelling of it, leaving out a spelling two of them share."""
+    out: dict[str, set[str]] = {}
+    for snap in snaps.values():
+        m = snap.get("maestro") or {}
+        for n in [m.get("name"), *(m.get("variants") or [])]:
+            if n and fold(n):
+                out.setdefault(fold(n), set()).add(m["name"])
+    return {k: next(iter(v)) for k, v in out.items() if len(v) == 1}
+
+
+def gem_credits(u: dict[str, Any], people: dict[str, Any], known: dict[str, str]) -> dict[str, Any]:
+    """Everyone a song credits: `by` its singers, `more` when unnamed others or a chorus sing too, `cm` who composed
+    it and `ly` who wrote the words. Where only a release database holds the song, it files each canon's songs under
+    that maestro alone, so the partners every one of its releases names ("Geeta Dutt & Mohammed Rafi") join them."""
+    def name(n: str) -> str:
+        return known.get(fold(n), n)
+
+    roles: dict[str, list[str]] = {}
+    more = False
+    for role, ids in (u.get("credits") or {}).items():
+        roles[role] = [(people.get(str(i)) or {}).get("name") for i in ids]
+    for x in u.get("credits_unlinked") or []:
+        roles.setdefault(x.get("role") or "", []).append(x.get("name"))
+    for role, ns in roles.items():
+        more = more or (role == "singer" and any(n and _CREW.match(n) for n in ns))
+        roles[role] = list(dict.fromkeys(name(n) for n in ns if n and not _CREW.match(n)))
+    by = roles.get("singer") or roles.get("instrumentalist") or []
+    cm = roles.get("composer") or roles.get("songwriter") or []
+    ly = roles.get("lyricist") or []
+    if len(by) == 1 and set(u.get("lineages") or []) <= {"musicbrainz", "discogs"}:
+        lists = [[name(n) for n in _JOINT.split(a) if n.strip()] for a in u.get("artist_credit") or []]
+        if lists and all(by[0] in x for x in lists):
+            by = by + [n for n in dict.fromkeys(lists[0]) if n not in by + cm + ly and not _CREW.match(n)
+                       and all(n in x for x in lists)]
+    out: dict[str, Any] = {k: v for k, v in (("by", by), ("cm", cm), ("ly", ly)) if v}
+    if more:
+        out["more"] = True
+    return out
+
+
 def gem_lens(tags: list[dict[str, Any]], snaps: dict[str, dict[str, Any]], shards: dict[str, dict[str, Any]],
-             reg_films: dict[str, dict[int, dict[str, Any]]] | None = None, scenes: Any = ()) -> dict[str, Any]:
+             reg_films: dict[str, dict[int, dict[str, Any]]] | None = None, scenes: Any = (), known: dict[str, str] | None = None) -> dict[str, Any]:
     """The gem tags visitors see, each with its song's tags, whether it is a rare gem (low popularity), its
     container and how to hear it. A register song's tag (`maestro` = the register slug) takes its film's tags
     from `reg_films` ({register: {film id: film shard row}}) and carries `reg`, `film` and `decade` for its film page.
+    Every song names all its singers (`by`), composers and lyricists (`gem_credits`), in the canons' own spelling.
     A raga-based song names its ragas (`r`); `ragas` gives each one's traditional time, season and mood. What a
     title says of its scene (`title_scene`, with the rules `scenes`) is `s`."""
     out = []
     ragas: dict[str, Any] = {}
+    known = known_names(snaps) if known is None else known
     for t in tags:
         slug, uid = t.get("maestro"), str(t.get("unit"))
         if reg_films and slug in reg_films:
@@ -528,7 +575,9 @@ def gem_lens(tags: list[dict[str, Any]], snaps: dict[str, dict[str, Any]], shard
             y = t.get("year") if isinstance(t.get("year"), int) else (f or {}).get("y")
             g = {"canon": slug, "unit": t.get("unit"), "title": t.get("title"), "year": y, "rare": False,
                  "p": (f or {}).get("p") or [], "g": (f or {}).get("g") or [], "w": (f or {}).get("w") or [],
-                 "reg": slug, "c": t.get("container") or (f or {}).get("t") or "", "by": t.get("singers") or []}
+                 "reg": slug, "c": t.get("container") or (f or {}).get("t") or "", "by": [known.get(fold(n), n) for n in t.get("singers") or [] if not _CREW.match(n)]}
+            if any(_CREW.match(n) for n in t.get("singers") or []):
+                g["more"] = True
             if f:
                 g.update({"film": f["id"], "decade": _dec(f.get("y") if isinstance(f.get("y"), int) else None)})
             out.append(g)
@@ -548,6 +597,7 @@ def gem_lens(tags: list[dict[str, Any]], snaps: dict[str, dict[str, Any]], shard
             row["c"] = c["title"]
         if isinstance(pop.get("reach"), (int, float)):
             row["reach"] = round(pop["reach"])
+        row.update(gem_credits(u, snap.get("people") or {}, known))
         row.update(_gem_media(u))
         style = snap.get("style") or {}
         if style.get("taxonomy") == "raga" and (names := _gem_ragas(u)):
