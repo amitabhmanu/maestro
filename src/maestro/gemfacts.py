@@ -12,7 +12,8 @@ the same facts, and applies the audit's ledger last, so a rebuild keeps every co
   singers, composer, lyricist      names, `;` between them ("-" for none)
   raga      as names; "-" when none is sure
   place     places of the atlas (`places.tsv` ids), where a tag has the wrong one
-  archive, youtube                 "-" takes a recording or video of another song away
+  archive, youtube                 "-" takes a recording or video of another song away; a YouTube id puts there a video
+            that another tag holds
   take      what the video plays, when it is the song but not the recording of the year shown ("live, 1996")
 `gem_names.tsv` (spelling, name): one name for each person, and credit lines that are not names."""
 
@@ -121,6 +122,7 @@ def settle(rows: list[dict[str, Any]], fixes: dict[tuple[str, str], dict[str, st
     they had. `famous` holds the names with a canon here, whose spelling wins."""
     fixes, names = fixes or {}, names or {}
     fixed: list[dict[str, Any]] = []
+    videos = {g["v"][-11:]: {k: g[k] for k in ("v", "e") if g.get(k)} for g in rows if "youtube" in (g.get("v") or "")}
     for g in rows:
         fix = fixes.get((str(g["canon"]), str(g["unit"])), {})
         g["title"] = tidy_title(g.get("title") or "")
@@ -145,6 +147,10 @@ def settle(rows: list[dict[str, Any]], fixes: dict[tuple[str, str], dict[str, st
                     g.pop(k, None)
                 if g.get("e") and not keep(g["e"]):
                     del g["e"]
+                if field == "youtube" and value != "-":
+                    if value not in videos:
+                        raise ValueError(f"{g['canon']} {g['unit']}: no tag holds the video {value}")
+                    g.update(videos[value])
         g.update(now)
         fixed.append({**now, "song": fix.get("song")})
     # tags of one song

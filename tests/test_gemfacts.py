@@ -63,3 +63,10 @@ def test_a_video_that_is_another_take_is_named_and_a_wrong_one_goes():
     live, gone = settle(rows, {("a", "1"): {"take": "live"}, ("a", "2"): {"youtube": "-"}})
     assert live["tk"] == "live" and live["e"]
     assert "v" not in gone and "e" not in gone
+
+
+def test_a_video_moves_to_the_version_it_plays():
+    rows = [{"canon": "a", "unit": 1, "title": "Zindagi Bhar", "by": ["Lata", "Rafi"], "v": "https://www.youtube.com/watch?v=AAAAAAAAAAA", "e": "https://www.youtube-nocookie.com/embed/AAAAAAAAAAA"},
+            {"canon": "a", "unit": 2, "title": "Zindagi Bhar", "by": ["Rafi"]}]
+    duet, solo = settle(rows, {("a", "1"): {"youtube": "-"}, ("a", "2"): {"youtube": "AAAAAAAAAAA"}})
+    assert "v" not in duet and solo["e"].endswith("AAAAAAAAAAA")
