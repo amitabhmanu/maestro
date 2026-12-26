@@ -2050,7 +2050,7 @@ const ATLAS = (() => {
     const undated = G.gems.filter(g => !g.yr);
     const row = g => `<li><button type="button" class="gm-row${g.rare ? " rare" : ""}" data-gm="${g.i}"><span class="gm-j" aria-hidden="true">${gemPlays(g) ? "♪" : "·"}</span><span class="t">${esc(gemTitle(g))}</span><span class="m">${esc(g.who)}${g.c ? " · " + esc(g.c) : ""}</span><span class="y mono">${g.rare ? `<span title="Rare gem">◆</span> ` : ""}${g.yr || "—"}</span></button></li>`;
     const ico = d => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="${d}"/></svg>`;
-    return `<div class="gm-page"><section class="gr" aria-labelledby="gr-h">
+    return `<div class="gm-page"><section class="gr" aria-labelledby="gr-h" tabindex="-1">
         <canvas class="gr-scene" aria-hidden="true"></canvas><canvas class="gr-frame" aria-hidden="true"></canvas><canvas class="gr-folk" aria-hidden="true"></canvas>
         <div class="gr-sign" aria-hidden="true" hidden></div>
         <div class="gr-yt${lsGet("gemYtMin") === "1" ? " min" : ""}" hidden><button type="button" class="gr-ytm" data-gr="yt"></button><div class="v"></div></div>
@@ -2065,7 +2065,7 @@ const ATLAS = (() => {
             <button type="button" class="gr-pp" data-gr="play" aria-label="Play">${ico("M8 5v14l11-7z")}</button>
             <button type="button" data-gr="next" aria-label="Next song" title="Next song">${ico("M15.6 6H18v12h-2.4zM5 6l9.4 6L5 18z")}</button>
             <button type="button" data-gr="ff" aria-label="Fast forward through the years (hold)" title="Hold to go on through the years">${ico("M4 6l8.5 6L4 18zm8.5 0L21 12l-8.5 6z")}</button></div>
-          <div class="gr-clock"><span class="mono" data-gr-t></span><input type="range" min="0" max="1000" value="0" aria-label="Position in the song" data-gr-seek><span class="mono" data-gr-d></span></div>
+          <div class="gr-clock"><span class="mono" data-gr-t></span><input type="range" min="0" max="1000" value="0" aria-label="Position in the song" data-gr-seek><span class="mono" data-gr-d></span><button type="button" class="gr-fs" data-gr="full"></button></div>
           <div class="gr-years"><canvas tabindex="0" role="slider" aria-label="Year on this line"></canvas></div>
           <div class="gr-lines" role="group" aria-label="Change waves">${G.lines.map(l => `<button type="button" data-line="${esc(l.id)}" aria-pressed="false" style="--h:${l.hue}"><i aria-hidden="true"></i><b>${esc(l.name)}</b><span class="mono"></span></button>`).join("")}</div>
         </div></section>
@@ -2181,7 +2181,8 @@ const ATLAS = (() => {
     const sc = root.querySelector(".gr-scene"), fr = root.querySelector(".gr-frame"), sill = root.querySelector(".gr-sill"), yc = root.querySelector(".gr-years canvas"), yx = yc.getContext("2d"), yr = root.querySelector(".gr-yr"), seek = root.querySelector("[data-gr-seek]"), tEl = root.querySelector("[data-gr-t]"), dEl = root.querySelector("[data-gr-d]");
     gemHush(); GM.on = false; GM.run = 0; GM.held = false; GM.ride = RIDE.create(sc, fr); GM.folk = FOLK.create(root.querySelector(".gr-folk"), GM.ride, sc); GM.last = 0; const still = GM.ride.S.still = !motionOK();
     if (!GM.cur || !gemOn(GM.cur)) { const l = G.lines.reduce((a, b) => gemStops(b).filter(gemPlays).length > gemStops(a).filter(gemPlays).length ? b : a); GM.cur = gemStops(l)[0] || G.gems[0]; }
-    const size = () => { const w = root.clientWidth, h = root.clientHeight; if (!w || !h) return; GM.ride.resize(w, h, sill.offsetHeight); GM.folk.resize(w, h, sill.offsetHeight); root.style.setProperty("--sill", sill.offsetHeight + "px"); const d = Math.min(2, devicePixelRatio || 1); yc.width = yc.clientWidth * d; yc.height = yc.clientHeight * d; GM.dirty = true; };
+    const full = () => root.classList.contains("full");
+    const size = () => { const w = root.clientWidth, h = root.clientHeight; if (!w || !h) return; const sh = full() ? Math.round(Math.min(48, h * .06)) : sill.offsetHeight; GM.ride.resize(w, h, sh); GM.folk.resize(w, h, sh); root.style.setProperty("--sill", sh + "px"); const d = Math.min(2, devicePixelRatio || 1); yc.width = yc.clientWidth * d; yc.height = yc.clientHeight * d; GM.dirty = true; };
     gemGo(GM.cur, false); size(); new ResizeObserver(size).observe(root); new ResizeObserver(size).observe(sill);
     // the years on this line: a mark for every song, taller where it plays, gold where it is rare
     const range = () => { const a = GM.line.all; return [a[0].yr - .4, a[a.length - 1].yr + 1.4]; };
@@ -2207,7 +2208,7 @@ const ATLAS = (() => {
       GM.ride.S.warp = GM.run * Math.min(9, 2 + GM.runT * 4);
     }
     function frame(now) {
-      if (!root.isConnected) { cancelAnimationFrame(GM.raf); GM.raf = 0; gemHush(); GM.on = false; GM.held = false; GM.run = 0; GM.ride.destroy(); GM.ride = null; return; }
+      if (!root.isConnected) { cancelAnimationFrame(GM.raf); GM.raf = 0; gemHush(); GM.on = false; GM.held = false; GM.run = 0; GM.unfull(); GM.ride.destroy(); GM.ride = null; return; }
       GM.raf = requestAnimationFrame(frame);
       const dt = GM.last ? Math.min(.25, (now - GM.last) / 1000) : 0; GM.last = now;
       if (GM.on && D.cur) { GM.on = false; gemPause(true); gemDraw(); }  // a film or video in the dock wins
@@ -2228,7 +2229,7 @@ const ATLAS = (() => {
     const yearStep = d => { const y = Math.floor(GM.year), s = gemStops(GM.line), n = d > 0 ? s.find(g => g.yr > y) : s.filter(g => g.yr < y).pop(); if (n) gemGo(d > 0 ? n : s.find(g => g.yr === n.yr)); else gemNext(d, true); };
     root.addEventListener("click", ev => { const b = ev.target.closest("[data-gr],[data-line]"); if (!b) return; const k = b.dataset.gr;
       if (b.dataset.line) { const l = G.lines.find(x => x.id === b.dataset.line), s = gemStops(l); if (l !== GM.line && s.length) gemGo(s.find(g => g.at >= GM.year) && l.start <= GM.year ? s.find(g => g.at >= GM.year) : s[0]); return; }
-      if (k === "start" || k === "play") { toggle(); if (k === "start") root.querySelector(".gr-pp").focus({ preventScroll: true }); } else if (k === "yt") gemYtSize(!grEl(".gr-yt").classList.contains("min")); else if (k === "prev") skip(-1); else if (k === "next") skip(1); else if ((k === "ff" || k === "rew") && ev.detail === 0) yearStep(k === "ff" ? 1 : -1); });
+      if (k === "full") goFull(); else if (k === "start" || k === "play") { toggle(); if (k === "start") root.querySelector(".gr-pp").focus({ preventScroll: true }); } else if (k === "yt") gemYtSize(!grEl(".gr-yt").classList.contains("min")); else if (k === "prev") skip(-1); else if (k === "next") skip(1); else if ((k === "ff" || k === "rew") && ev.detail === 0) yearStep(k === "ff" ? 1 : -1); });
     for (const [k, d] of [["ff", 1], ["rew", -1]]) { const b = root.querySelector(`[data-gr="${k}"]`); let t0 = 0; b.addEventListener("pointerdown", ev => { if (ev.button) return; b.setPointerCapture(ev.pointerId); t0 = performance.now(); hold(d); }); const up = () => { if (!t0) return; const tap = performance.now() - t0 < 260; t0 = 0; if (tap) { GM.held = false; GM.run = 0; root.classList.remove("run"); GM.ride.S.warp = 1; if (GM.wasOn) GM.on = true; yearStep(d); } else release(); }; b.addEventListener("pointerup", up); b.addEventListener("pointercancel", up); b.addEventListener("contextmenu", ev => ev.preventDefault()); }
     // dragging along the years
     const yearAt = ev => { const b = yc.getBoundingClientRect(), r = range(); return Math.max(r[0], Math.min(r[1], r[0] + (ev.clientX - b.left - 10) / (b.width - 20) * (r[1] - r[0]))); };
@@ -2239,6 +2240,40 @@ const ATLAS = (() => {
     // keys anywhere on the ride: space plays, arrows step songs, held with Shift they run the years
     root.addEventListener("keydown", ev => { if (/^(INPUT|SELECT)$/.test(ev.target.tagName)) return; const d = { ArrowRight: 1, ArrowLeft: -1 }[ev.key]; if (d && ev.shiftKey) { ev.preventDefault(); if (!GM.held) hold(d); } else if (d) { ev.preventDefault(); if (!ev.repeat) skip(d); } });
     root.addEventListener("keyup", ev => { if (GM.run && (ev.key === "Shift" || /^Arrow/.test(ev.key))) release(); });
+    // full screen: the window fills the screen and the controls lie over it, leaving after a few still seconds of a ride.
+    // Where a browser has no full screen of its own for a page's part (iPhones, some frames), the ride fills the tab.
+    const doc = document, fsNow = () => (doc.fullscreenElement || doc.webkitFullscreenElement) === root, fsB = root.querySelector(".gr-fs"), HOVER = matchMedia("(hover: hover)");
+    let restT = 0, lock = null;
+    const rouse = () => { clearTimeout(restT); root.classList.remove("rest"); if (full()) restT = setTimeout(() => { if (!full()) return; if (!GM.on || GM.held || GM.seeking || (HOVER.matches && sill.matches(":hover"))) rouse(); else root.classList.add("rest"); }, 3500); };
+    const awake = async () => { if (!full() || lock || doc.hidden || !navigator.wakeLock) return; try { const l = await navigator.wakeLock.request("screen"); if (!full() || lock) return l.release(); lock = l; l.addEventListener("release", () => { if (lock === l) lock = null; }); } catch { /* the screen may sleep */ } };
+    const setFull = on => {
+      const left = full() && !on && root.isConnected;
+      root.classList.toggle("full", on); doc.documentElement.classList.toggle("gr-full", on); const say = on ? "Leave full screen" : "Full screen"; fsB.setAttribute("aria-label", say); fsB.title = say + " (F)";
+      fsB.innerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" d="${on ? "M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" : "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"}"/></svg>`;
+      if (left && root.getBoundingClientRect().top < 0) root.scrollIntoView({ block: "start" });
+      rouse(); if (on) awake(); else if (lock) { lock.release().catch(() => {}); lock = null; }
+    };
+    const goFull = async () => {
+      if (full()) { if (fsNow()) (doc.exitFullscreen || doc.webkitExitFullscreen).call(doc); else setFull(false); return; }
+      const ask = root.requestFullscreen || root.webkitRequestFullscreen; setFull(true); if (!root.contains(doc.activeElement)) root.focus({ preventScroll: true });
+      if (ask) try { await ask.call(root, { navigationUI: "hide" }); } catch { /* the tab is filled instead */ }
+    };
+    setFull(false);
+    const life = new AbortController(), on = (el, ev, f) => el.addEventListener(ev, f, { signal: life.signal }); GM.unfull = () => { life.abort(); clearTimeout(restT); if (full()) setFull(false); clearTimeout(restT); };
+    for (const ev of ["fullscreenchange", "webkitfullscreenchange"]) on(doc, ev, () => { if (fsNow() !== full()) setFull(fsNow()); });
+    on(doc, "visibilitychange", awake);
+    on(doc, "keydown", ev => {
+      if (/^(INPUT|SELECT|TEXTAREA)$/.test(ev.target.tagName) && ev.target.type !== "range") return; if (full()) rouse();
+      if (ev.key.toLowerCase() === "f" && !ev.ctrlKey && !ev.metaKey && !ev.altKey && !ev.repeat) { ev.preventDefault(); goFull(); }
+      else if (ev.key === "Escape" && full() && !fsNow()) setFull(false);
+      else if (ev.key === " " && full() && !ev.target.closest("button, a")) { ev.preventDefault(); toggle(); }
+    });
+    root.addEventListener("pointermove", ev => { if (full() && ev.pointerType !== "touch") rouse(); });
+    root.addEventListener("focusin", () => { if (full()) rouse(); });
+    // a touch on the window brings the controls, another sends them off; a double click on it goes in and out
+    root.addEventListener("pointerup", ev => { if (!full()) return; const pane = !ev.target.closest(".gr-sill, .gr-yt, .gr-start"); if (pane && ev.pointerType === "touch" && GM.on && !root.classList.contains("rest")) { clearTimeout(restT); root.classList.add("rest"); } else rouse(); });
+    let touch = false; root.addEventListener("pointerdown", ev => { touch = ev.pointerType === "touch"; });
+    root.addEventListener("dblclick", ev => { if (!touch && !ev.target.closest(".gr-sill, .gr-yt, .gr-start")) goFull(); });
     // the list below, its filters, and boarding any song from it
     const show = () => { main.querySelectorAll("[data-gm]").forEach(b => { const g = G.gems[+b.dataset.gm]; b.parentNode.hidden = !gemOn(g) || (GM.q && !(g.title + " " + g.who + " " + (g.c || "")).toLowerCase().includes(GM.q)); }); main.querySelectorAll(".gm-page .gm-sec, .gm-page .at-sec").forEach(s => { if (s.querySelector("[data-gm]")) s.hidden = !s.querySelector("li:not([hidden])"); }); GM.dirty = true; gemDraw(); };
     const rb = main.querySelector("[data-gm-rare]"), sel = main.querySelector("#gm-canon"), q = main.querySelector("#gm-q"); sel.value = GM.canon; q.value = GM.q;

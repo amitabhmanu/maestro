@@ -883,6 +883,17 @@ svg.medium a:hover .vn, svg.medium a:focus .vn { text-decoration: underline; }
 .gr-clock input::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 99px; background: #fff; }
 .gr-clock input::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 99px; background: #fff; }
 .gr-clock input:disabled { opacity: .35; cursor: default; }
+.gr-fs { flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 8px; background: none; color: #f6f1e6; cursor: pointer; }
+.gr-fs:hover { background: rgba(255, 255, 255, .16); }
+/* full screen: the window takes it all, the controls lie over its foot and leave when nothing stirs */
+html.gr-full { overflow: hidden; }
+.gr:focus { outline: none; }
+.gr.full { position: fixed; inset: 0; z-index: 10000; width: 100%; height: 100%; min-height: 0; max-height: none; }
+.gr.full .gr-sill { background: linear-gradient(transparent, rgba(9, 7, 15, .8) 34%, rgba(9, 7, 15, .94)); padding-top: 56px; padding-bottom: max(12px, env(safe-area-inset-bottom)); pointer-events: none; transition: opacity .5s, transform .5s; }
+.gr.full .gr-sill > * { pointer-events: auto; }
+.gr.full.rest, .gr.full.rest * { cursor: none; }
+.gr.full.rest .gr-sill { opacity: 0; transform: translateY(24px); }
+.gr.full.rest .gr-sill > * { pointer-events: none; }
 .gr-years { grid-area: years; height: 52px; }
 .gr-years canvas { width: 100%; height: 52px; cursor: ew-resize; touch-action: none; border-radius: 6px; }
 .gr-lines { grid-area: lines; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; position: relative; padding: 3px; margin: 0 -3px; }
@@ -961,4 +972,12 @@ svg.medium a:hover .vn, svg.medium a:focus .vn { text-decoration: underline; }
   .gr-sign { max-width: 84%; padding: 8px 16px; top: calc((100% - var(--sill, 290px)) * .66); }
   .gr-sign b { font-size: 17px; }
 }
+@media (max-width: 900px) { .gr.full .gr-sign { top: 24%; } }
+/* a phone on its side: what is playing and its buttons, without the years and the lines */
+@media (max-height: 480px) and (orientation: landscape) {
+  .gr.full .gr-sill { grid-template-columns: minmax(0, 1fr) auto minmax(0, .8fr); grid-template-areas: "now ctl clock"; padding-top: 40px; }
+  .gr.full .gr-years, .gr.full .gr-lines, .gr.full .gr-mood { display: none; }
+  .gr.full .gr-ctl { gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .gr.full .gr-sill { transition: none; } .gr.full.rest .gr-sill { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .gr-sign { animation: none; left: 50%; transform: translateX(-50%); } }
