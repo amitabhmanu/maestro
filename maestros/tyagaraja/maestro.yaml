@@ -1,0 +1,69 @@
+# Drafted 26 Dec 2026 for the Indian classical batch (Amitabh: "Yes, build the 12 as proposed", 26 Dec 2026). Status draft until Amitabh approves.
+# Dossier: maestros/tyagaraja/dossier.md. Home city for the atlas: places.tsv `thanjavur`.
+version: 1
+status: draft
+identity:
+  name: "Tyagaraja"
+  slug: tyagaraja
+  ids: {wikidata: "Q2044389", musicbrainz: "6ee9be28-cda0-4fae-b3f1-9860b0c8894b", discogs: "1374402", viaf: "45107277", isni: "0000000081307012", bnf: "139006196"}
+  variants: ["Tyagaraja", "Thyagaraja", "Saint Tyagaraja", "Tyāgarāja", "Kakarla Tyagabrahmam", "Thiagaraja", "త్యాగరాజు", "தியாகராஜர்"]
+  namesakes: ["Tyagaraja (Shiva at Tiruvarur) and the Tyagaraja temple: never a composer credit", "M. K. Thyagaraja Bhagavathar (Q3349530), Tamil singer-actor: ruled out by MusicBrainz id"]
+  active: [1785, 1847]
+  died: 1847
+  _why:
+    reason: "Ids read from Wikidata Q2044389 on 26 Dec 2026 (MusicBrainz, Discogs, VIAF, ISNI, BnF where it holds them). The start year is the first public performance or recording as Wikipedia gives it, approximate."
+    confidence: 0.8
+    evidence: ["https://www.wikidata.org/wiki/Q2044389", "https://musicbrainz.org/artist/6ee9be28-cda0-4fae-b3f1-9860b0c8894b"]
+roles:
+  primary: composer
+  in_scope: ["composer", "lyricist"]
+  out_of_scope: [actor]
+  _why: {reason: "Composer of Thiruvaiyaru, one of the Carnatic trinity with Muthuswami Dikshitar and Syama Sastri; Telugu (and some Sanskrit) kritis, the Pancharatna kritis sung at his aradhana each January, and the operas Prahlada Bhakti Vijayam and Nauka Charitram. About 700 kritis survive. The canon is his compositions, each with its raga and tala; performances are versions.", confidence: 0.75}
+canon_model:
+  unit: work
+  version_levels: [work, recording, release]
+  container: none
+  container_has_full_listing: false
+  match_titles_across_containers: true
+  match_title_openings: true
+  _why: {reason: "A composer's canon: each composition is a unit, with its raga and tala; every singer's recording of it is a version.", confidence: 0.75}
+tiers:
+  A: {label: "Kritis and other compositions with a known raga and tala", target_missing: 0.1}
+  B: {label: "Compositions credited to him whose attribution is doubted (the mudra only)", target_missing: 0.2}
+  C: {label: "Compositions known only by name", target_missing: report_only}
+sources:
+  - {id: wikipedia, kind: semi, lineage: wiki, reliability: 0.8, access: crawlable, default_tier: A, url: "https://en.wikipedia.org/wiki/List_of_compositions_by_Tyagaraja", extractor: wikipedia_song_table, sweep: {url: "https://en.wikipedia.org/wiki/List_of_compositions_by_Tyagaraja", extractor: wikipedia_song_table, purpose: spine}, _why: {reason: "Wikipedia's list of Tyagaraja's compositions in tables by group (Pancharatnas, kshetra kritis, operas, other kritis), each row with raga, tala and language: about 205 kritis."}}
+  - {id: musicbrainz, kind: structured, lineage: musicbrainz, reliability: 0.75, access: api, api_rps: 1, distinct_ids: false, default_tier: A, url: "https://musicbrainz.org/ws/2/", extractor: musicbrainz_works, sweep: {url: "https://musicbrainz.org/ws/2/work?artist=6ee9be28-cda0-4fae-b3f1-9860b0c8894b&limit=100&offset=0&fmt=json&inc=artist-rels+work-rels", extractor: musicbrainz_works, purpose: spine}, _why: {reason: "About 300 works credited to him as composer or lyricist."}}
+  - {id: discogs, kind: structured, lineage: discogs, reliability: 0.75, access: api, api_rps: 0.4, api_auth: {env: DISCOGS_TOKEN, format: "Discogs token={token}", rps: 0.9}, distinct_ids: false, unit_mode: enrich, url: "https://api.discogs.com/", extractor: discogs, sweep: {url: "https://api.discogs.com/artists/1374402/releases?sort=year&per_page=100&page=1", extractor: discogs, purpose: spine}, _why: {reason: "Details only (catalogue numbers, first-issue years); needs DISCOGS_TOKEN (401 without one since Dec 2026)."}}
+  - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+lexicon:
+  styles: ["../indian-classical/lexicon/carnatic-ragas.tsv", "../hindi-films/lexicon/ragas.tsv", "../indian-classical/lexicon/hindustani-ragas.tsv"]  # raga names, thaat or melakarta, time of day, for the explorer's Ragas view
+verification:
+  method: credit
+taxonomies:
+  style: raga
+media_links:
+  lyrics_sites: []
+  sources: {}
+popularity_signals:
+  contemporary: []
+  enduring: [reissues, wikipedia_articles, lastfm, youtube]
+  penetration: [covers, samples, film_tv_use]
+  esteem: [critics_lists, hall_of_fame]
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  lyric_fields: []
+  audio: derived_features_only
+budget:
+  crawl_requests_per_round: 2000
+  per_domain_rps: 0.5
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "Wikipedia's list holds about 205 kritis with raga and tala, MusicBrainz about 300 works; together they reach under half of the ~700. A full list needs a printed source (T. K. Govinda Rao's editions); recommended: publish the draft and say so."
+  - "Home city for the atlas: `thanjavur` (recommended); a record's session place wins where a source gives one."
+  - "Discogs needs DISCOGS_TOKEN (PC only); until then MusicBrainz alone, and the canon stays a draft."
+  - "Expert gem lists: none found in this pass; name trusted critics or give 10-15 calibration picks later."

@@ -45,7 +45,7 @@ UNIT_TEXT_FIELDS = {
     "matrix": "matrix", "label": "label", "description": "description", "artist_credit": "artist_credit",
     "work_type": "work_type", "work_kind": "kind", "date": "date", "issues": "issues", "full_title": "full_title",
     "recorded_year": "recorded_year", "release_year": "release_year", "primary_performer": "performer",
-    "raga": "raga", "recorded_at": "recorded_at",
+    "raga": "raga", "recorded_at": "recorded_at", "tala": "tala", "form": "form",
 }
 CONTAINER_TEXT_FIELDS = {
     "title_hi": "title_alt_script", "language": "language", "container_kind": "kind", "date": "date",
@@ -456,7 +456,7 @@ def write_page(out: Path) -> list[Path]:
     """The page itself and the catalogue of maestros its picker offers (explorer/catalogue.json)."""
     out.mkdir(parents=True, exist_ok=True)
     written = []
-    for name in ("index.html", "catalogue.json", "atlas.js", "atlas.css", "ride.js", "tempo.js", "folk.js", "geo/world-india-view.topo.json"):
+    for name in ("index.html", "catalogue.json", "atlas.js", "atlas.css", "ride.js", "tempo.js", "folk.js", "world.html", "geo/world-india-view.topo.json"):
         (out / name).parent.mkdir(parents=True, exist_ok=True)
         (out / name).write_text(resources.files("maestro").joinpath(f"explorer/{name}").read_text("utf-8"), "utf-8")
         written.append(out / name)

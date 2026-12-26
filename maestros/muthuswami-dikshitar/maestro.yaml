@@ -1,0 +1,67 @@
+# Drafted 26 Dec 2026 for the Carnatic batch (Amitabh: "we should have carnatic classical maestros", 26 Dec 2026). Status draft until Amitabh approves.
+# Dossier: maestros/muthuswami-dikshitar/dossier.md. Home city for the atlas: places.tsv `thanjavur`.
+version: 1
+status: draft
+identity:
+  name: "Muthuswami Dikshitar"
+  slug: muthuswami-dikshitar
+  ids: {wikidata: "Q1771067", musicbrainz: "6c78c783-4b14-43ba-a090-fa0b12bc514f", viaf: "69116403", isni: "0000000081490697", bnf: "138978310"}
+  variants: ["Muthuswami Dikshitar", "Muttuswami Dikshitar", "Mudduswamy Dikshitar", "Muthuswamy Dikshitar", "Dikshitar", "Guruguha", "முத்துசுவாமி தீட்சிதர்"]
+  namesakes: ["Ramaswami Dikshitar (his father) and Baluswami Dikshitar (his brother), composers in their own right: ruled out by MusicBrainz id"]
+  active: [1800, 1835]
+  died: 1835
+  _why:
+    reason: "Ids read from Wikidata Q1771067 on 26 Dec 2026 (MusicBrainz, Discogs, VIAF, ISNI, BnF where it holds them). The start year is the first public performance or recording as Wikipedia gives it, approximate."
+    confidence: 0.8
+    evidence: ["https://www.wikidata.org/wiki/Q1771067", "https://musicbrainz.org/artist/6c78c783-4b14-43ba-a090-fa0b12bc514f"]
+roles:
+  primary: composer
+  in_scope: ["composer", "lyricist"]
+  out_of_scope: [actor]
+  _why: {reason: "Composer, singer and veena player of Tiruvarur, the youngest of the Carnatic trinity with Tyagaraja and Syama Sastri. Sanskrit kritis signed Guruguha, many in groups: the Kamalamba Navavarana, Navagraha and Panchabhuta sthala kritis. The canon is his compositions, each with its raga and tala; performances are versions.", confidence: 0.75}
+canon_model:
+  unit: work
+  version_levels: [work, recording, release]
+  container: none
+  container_has_full_listing: false
+  match_titles_across_containers: true
+  match_title_openings: true
+  _why: {reason: "A composer's canon: each composition is a unit, with its raga and tala; every singer's recording of it is a version.", confidence: 0.75}
+tiers:
+  A: {label: "Kritis and other compositions", target_missing: 0.1}
+  B: {label: "Compositions credited to him whose attribution is doubted", target_missing: 0.2}
+  C: {label: "Compositions known only by name", target_missing: report_only}
+sources:
+  - {id: wikipedia, kind: semi, lineage: wiki, reliability: 0.8, access: crawlable, default_tier: A, url: "https://en.wikipedia.org/wiki/List_of_compositions_by_Muthuswami_Dikshitar", extractor: wikipedia_song_table, sweep: {url: "https://en.wikipedia.org/wiki/List_of_compositions_by_Muthuswami_Dikshitar", extractor: wikipedia_song_table, purpose: spine}, _why: {reason: "Wikipedia's list of his compositions: about 335 kritis in tables by group (Ganapati kritis, Navagraha, Kamalamba Navavarana, Panchabhuta sthala, Guruguha vibhakti kritis and more), most rows with raga and tala."}}
+  - {id: musicbrainz, kind: structured, lineage: musicbrainz, reliability: 0.75, access: api, api_rps: 1, distinct_ids: false, default_tier: A, url: "https://musicbrainz.org/ws/2/", extractor: musicbrainz_works, sweep: {url: "https://musicbrainz.org/ws/2/work?artist=6c78c783-4b14-43ba-a090-fa0b12bc514f&limit=100&offset=0&fmt=json&inc=artist-rels+work-rels", extractor: musicbrainz_works, purpose: spine}, _why: {reason: "Works credited to him as composer or lyricist."}}
+  - {id: wikidata, kind: structured, lineage: wiki, reliability: 0.7, access: api, api_rps: 1, url: "https://query.wikidata.org/sparql"}
+  - {id: lastfm, kind: structured, lineage: lastfm, reliability: 0.6, access: api, api_rps: 2, url: "https://ws.audioscrobbler.com/2.0/", api_auth: {env: LASTFM_API_KEY, param: api_key}}
+  - {id: youtube, kind: structured, lineage: youtube, reliability: 0.6, access: api, api_rps: 2, url: "https://www.googleapis.com/youtube/v3/", api_auth: {env: YOUTUBE_API_KEY, param: key}}
+lexicon:
+  styles: ["../indian-classical/lexicon/carnatic-ragas.tsv", "../hindi-films/lexicon/ragas.tsv", "../indian-classical/lexicon/hindustani-ragas.tsv"]  # raga names, thaat or melakarta, time of day, for the explorer's Ragas view
+verification:
+  method: credit
+taxonomies:
+  style: raga
+media_links:
+  lyrics_sites: []
+  sources: {}
+popularity_signals:
+  contemporary: []
+  enduring: [reissues, wikipedia_articles, lastfm, youtube]
+  penetration: [covers, samples, film_tv_use]
+  esteem: [critics_lists, hall_of_fame]
+legal:
+  purpose: personal_then_foss
+  lyrics: first_line_only
+  lyric_fields: []
+  audio: derived_features_only
+budget:
+  crawl_requests_per_round: 2000
+  per_domain_rps: 0.5
+  model_spend_usd: null
+  review_hours_per_week: null
+open_questions:
+  - "The home city is Thanjavur, the nearest music centre on the map; he was born and worked at Tiruvarur."
+  - "Home city for the atlas: `thanjavur` (recommended); a record's session place wins where a source gives one."
+  - "Expert gem lists: none found in this pass; name trusted critics or give 10-15 calibration picks later."

@@ -269,7 +269,7 @@ const ATLAS = (() => {
     else if (p[0] === "wave" && L().waves[p[1]]) { body = wavePage(p[1]); active = "waves"; }
     else if (p[0] === "more") { body = morePage(); active = "more"; }
     else if (p[0] === "decade" && knownDecades().includes(p[1])) { body = decadePage(p[1]); active = "more"; }
-    else if (p[0] === "maestros") { body = maestrosPage(); active = "maestros"; }
+    else if (p[0] === "maestros") { body = maestrosPage(p.slice(1).join("/")); active = "maestros"; }
     else if (p[0] === "maestro" && Object.hasOwn(A.d.canons, p[1] || "")) { body = maestroPage(p[1]); active = "maestros"; }
     else if (p[0] === "gems") {
       active = "gems";
@@ -823,6 +823,7 @@ const ATLAS = (() => {
         <a class="at-card at-way" href="#atlas/lens/borrowed-tunes"><span class="k mono">LENS · HINDI FILM</span><b>Borrowed tunes</b><span>Songs reported as taken from an earlier tune, from where and when.</span></a>
         <a class="at-card at-way" href="#atlas/lens/ragas"><span class="k mono">LENS · HINDI FILM</span><b>Ragas by decade</b><span>Which ragas each decade's film songs were set in.</span></a>
         <a class="at-card at-way" href="#atlas/lens/people"><span class="k mono">LENS · PEOPLE</span><b>Degrees of Lata</b><span>Who worked with whom: chains between any two people, most partners, bridges.</span></a>
+        <a class="at-card at-way" href="world.html"><span class="k mono">LENS · PEOPLE</span><b>The world as a network</b><span>Over 100,000 musicians in one connected web: find anyone, and the chain between any two.</span></a>
         <a class="at-card at-way" href="#atlas/lens/teams"><span class="k mono">LENS · FILMS</span><b>Teams</b><span>Composers and lyricists who worked together most, film by film.</span></a>
         <a class="at-card at-way" href="#atlas/lens/studios"><span class="k mono">LENS · FILMS</span><b>Studios and banners</b><span>The banners that made the most films, by decade.</span></a>
         <a class="at-card at-way" href="#atlas/lens/languages"><span class="k mono">LENS · SONGS</span><b>Languages</b><span>The languages each canon sang in.</span></a></div>`, "l-h")}</div>`;
@@ -1506,29 +1507,84 @@ const ATLAS = (() => {
     return plain ? text : `Sourced from ${src ? `<a href="${esc(src)}" rel="noopener">${esc(site)}</a>` : esc(site)}${esc(by)}. ${esc(rights)} It plays from ${esc(site)}${w.kind === "youtube" ? " in its privacy-enhanced mode" : ""}; nothing is copied.`;
   }
   const creditNote = anchor => `<p class="small muted">Pictures from Wikimedia Commons, each under a free licence; authors and licences are on the <a href="credits.html${anchor ? "#" + anchor : ""}">image credits</a> page.</p>`;
-  function maestrosPage() {
-    const all = Object.entries(A.d.canons).filter(([s]) => S.index.some(m => m.slug === s));
-    const regionOf = c => { const h = c.home || {}; const ch = chain(L().places, h.city || h.place || ""); return ch.find(k => L().places[k].kind === "region") || "other"; };
-    const groups = {}; for (const [s, c] of all) (groups[c.industry || "r:" + regionOf(c)] ??= []).push([s, c]);
-    const order = Object.entries(groups).sort((a, b) => b[1].length - a[1].length);
-    const portraits = all.filter(([, c]) => okImg(c.portrait)).length;
-    return `<section class="at-hero"><div class="at-wrap"><div class="at-titlerow"><div><h1>Maestros</h1>
-      <p class="lede">Every maestro whose canon is built, by the cinema they sang, composed or wrote for. Pick a face to see where their songs came from.</p></div>
-      <dl class="at-stats"><div><dt>CANONS</dt><dd>${fmt(all.length)}</dd></div><div><dt>WITH A PORTRAIT</dt><dd>${fmt(portraits)}</dd></div></dl></div></div></section>
-    <div class="at-wrap at-body">
-      ${order.map(([ind, list]) => section(`${ind.startsWith("r:") ? ((L().places[ind.slice(2)] || {}).name || "Other") + ", outside film" : (L().industries[ind] || {}).name || "Other"} · ${list.length}`,
-        `<div class="at-wall at-faces">${list.sort((a, b) => sum(b[1].songs) - sum(a[1].songs)).map(([s, c]) => tile("#atlas/maestro/" + s, c.name, fmt(sum(c.songs)) + " songs", c.portrait, "")).join("")}</div>`, "mi-" + ind)).join("")}
-      <section class="at-sec" aria-labelledby="wm-h"><h2 id="wm-h">The world on the picker</h2><p class="muted small">Maestros of every region whose canons are not built yet, by region. A face opens their home city.</p><div data-world-shelves><p class="muted">Loading…</p></div></section>
-      <p class="small muted">Portraits from Wikimedia Commons; authors and licences are on the <a href="credits.html#maestros">image credits</a> page. <a href="#home">The full catalogue</a> also lists maestros whose canons are not built yet.</p>
-    </div>`;
+  // The maestros page: halls (a tradition or a part of the world, from maestro_halls.tsv), each with its own page and
+  // groups. Search, role and "canon built" narrow every hall at once (Amitabh, 26 Dec 2026: room to keep adding).
+  const HALL_ROLES = [["", "Everyone"], ["singer", "Singers"], ["composer", "Composers"], ["lyricist", "Lyricists"], ["instrumentalist", "Instrumentalists"]];
+  const HF = { q: "", role: "", built: false, az: false, open: new Set() };
+  const GROUP_FIRST = 16;
+  const hallsLens = () => shard("canon/atlas/lenses/maestros.json");
+  const mFold = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[.\s'’-]+/g, "");
+  function maestrosPage(hall) {
+    return `<div data-halls="${esc(hall || "")}"><section class="at-hero"><div class="at-wrap"><h1>Maestros</h1><p class="lede">Loading…</p></div></section></div>`;
   }
-  async function fillWorldShelves(main) {
-    const box = main.querySelector("[data-world-shelves]"); if (!box) return;
-    const [S2, P] = await Promise.all([shelfLens(), portraits()]);
-    const shelves = (S2.shelves || []).filter(s => s.id.startsWith("world-"));
-    box.innerHTML = shelves.map(s => { const ms = s.members.filter(m => !m.canon);
-      return ms.length ? `<h3 class="at-h3">${esc(s.name.replace(/^World: /, ""))} · ${ms.length}</h3><div class="at-wall at-faces">${ms.map(m => tile((m.place || [])[0] ? "#atlas/place/" + m.place[0] : "#home", m.name, placeName((m.place || [])[0] || ""), (P[m.wikidata] || {}).thumb, (P[m.wikidata] || {}).credit || "")).join("")}</div>` : ""; }).join("") || `<p class="muted">No world shelves yet.</p>`;
-    stagger(box);
+  const mPlanned = m => !m.slug;
+  function mTile(m) {
+    const yrs = m.born ? `${m.born}–${m.died || ""}` : "";
+    const sub = m.slug ? `${fmt(m.n)} in canon` : yrs;
+    const href = m.slug ? "#atlas/maestro/" + m.slug : m.place ? "#atlas/place/" + m.place : "#atlas/maestros";
+    return tile(href, m.name, sub, m.thumb, [m.note, m.credit].filter(Boolean).join(" · "), mPlanned(m) ? " planned" : "");
+  }
+  // built canons first, largest first; then the planned ones by birth year
+  const mOrder = (a, b) => (mPlanned(a) - mPlanned(b)) || (a.slug ? b.n - a.n : (a.born || 9999) - (b.born || 9999)) || a.name.localeCompare(b.name);
+  const mFilter = ms => { const q = mFold(HF.q); return ms.filter(m => (!q || mFold(m.name).includes(q)) && (!HF.role || (m.roles || []).includes(HF.role)) && (!HF.built || m.slug)); };
+  const mCount = ms => { const n = ms.filter(m => m.slug).length; return `${fmt(ms.length)} · ${fmt(n)} with a canon`; };
+  function mWall(ms, key) {
+    const open = !key || HF.open.has(key) || ms.length <= GROUP_FIRST + 4, show = open ? ms : ms.slice(0, GROUP_FIRST);
+    return `<div class="at-wall at-faces">${show.map(mTile).join("")}</div>${open ? "" : `<button type="button" class="at-btn ghost" data-hall-more="${esc(key)}">Show all ${fmt(ms.length)}</button>`}`;
+  }
+  function hallCard(h, ms) {
+    const faces = [...ms].filter(m => okImg(m.thumb)).sort(mOrder).slice(0, 6);
+    return `<article class="at-card at-hall"><span class="faces" aria-hidden="true">${faces.map(m => `<span class="at-face">${esc(initials(m.name))}<img src="${esc(m.thumb)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"></span>`).join("")}</span>
+      <h2><a href="#atlas/maestros/${esc(h.id)}">${esc(h.name)}</a></h2><p class="mono small">${mCount(ms)}</p><p class="muted">${esc(h.about)}</p>
+      ${h.groups.length > 1 ? `<ul>${h.groups.map(g => [g, ms.filter(m => m.group === g.id).length]).filter(r => r[1]).map(([g, n]) => `<li><a href="#atlas/maestros/${esc(h.id)}/${esc(g.id)}">${esc(g.name)}</a> <span class="mono">${fmt(n)}</span></li>`).join("")}</ul>` : ""}</article>`;
+  }
+  function hallResults(d, hall) {
+    const inHall = h => { const ids = new Set(h.groups.map(g => g.id)); return m => ids.has(m.group); };
+    const halls = hall ? [hall] : d.halls, pool = mFilter(hall ? d.maestros.filter(inHall(hall)) : d.maestros);
+    const narrowed = !!(HF.q || HF.role || HF.built);
+    const say = narrowed ? `<p class="small muted" role="status">${pool.length ? plural(pool.length, "maestro") + " found" : `Nobody ${hall ? "in this hall " : ""}matches. ${hall ? "Try all maestros, or clear the filters." : "Clear the filters to see everyone."}`}</p>` : "";
+    if (HF.az) {
+      const by = {}; for (const m of [...pool].sort((a, b) => a.name.localeCompare(b.name))) { const l = m.name.normalize("NFD")[0].toUpperCase(); (by[/[A-Z]/.test(l) ? l : "#"] ??= []).push(m); }
+      return say + Object.keys(by).sort().map(l => `<section class="at-azrow" aria-label="${l}"><h3>${l}</h3><ul>${by[l].map(m => `<li><a href="${m.slug ? "#atlas/maestro/" + m.slug : m.place ? "#atlas/place/" + m.place : "#atlas/maestros"}"${m.slug ? "" : ' class="planned"'}>${esc(m.name)}</a></li>`).join("")}</ul></section>`).join("");
+    }
+    if (!hall && !narrowed) {
+      const loose = d.maestros.filter(m => !m.group);
+      return `<div class="at-halls">${halls.map(h => hallCard(h, d.maestros.filter(inHall(h)))).join("")}</div>${loose.length ? `<section class="at-sec"><h2>Not shelved yet</h2>${mWall(loose.sort(mOrder), "loose")}</section>` : ""}`;
+    }
+    if (!hall) return say + halls.map(h => [h, pool.filter(inHall(h)).sort(mOrder)]).filter(r => r[1].length).map(([h, ms]) => `<section class="at-sec"><h2><a href="#atlas/maestros/${esc(h.id)}">${esc(h.name)}</a> <span class="mono small muted">${fmt(ms.length)}</span></h2>${mWall(ms, "all:" + h.id)}</section>`).join("");
+    return say + hall.groups.map(g => [g, pool.filter(m => m.group === g.id).sort(mOrder)]).filter(r => r[1].length).map(([g, ms]) => `<section class="at-sec" id="g-${esc(g.id)}" tabindex="-1">${hall.groups.length > 1 ? `<h2>${esc(g.name)}</h2>` : ""}<p class="muted small">${esc(g.about ? g.about + ". " : "")}${mCount(ms)}</p>${mWall(ms, g.id)}</section>`).join("");
+  }
+  async function fillHalls(main) {
+    const box = main.querySelector("[data-halls]"); if (!box) return;
+    const [hid, gid] = box.dataset.halls.split("/"), h0 = route();
+    let d; try { d = await hallsLens(); } catch { box.querySelector(".lede").textContent = "The maestros could not be loaded."; return; }
+    if (route() !== h0 || !document.body.contains(box)) return;
+    const hall = d.halls.find(h => h.id === hid);
+    if (hid && !hall) { location.replace("#atlas/maestros"); return; }
+    if (gid) HF.open.add(gid);
+    const ids = hall && new Set(hall.groups.map(g => g.id)), mine = hall ? d.maestros.filter(m => ids.has(m.group)) : d.maestros;
+    const pressed = v => `aria-pressed="${!!v}"`;
+    box.innerHTML = `<section class="at-hero"><div class="at-wrap">${hall ? `<nav class="at-crumbs mono" aria-label="Breadcrumb"><a href="#atlas/maestros">Maestros</a><span aria-hidden="true">/</span><span aria-current="page">${esc(hall.name)}</span></nav>` : ""}
+      <div class="at-titlerow"><div><h1>${esc(hall ? hall.name : "Maestros")}</h1><p class="lede">${esc(hall ? hall.about : "Pick a tradition or a part of the world, or search for a name.")}</p></div>
+      <dl class="at-stats"><div><dt>MAESTROS</dt><dd>${fmt(mine.length)}</dd></div><div><dt>WITH A CANON</dt><dd>${fmt(mine.filter(m => m.slug).length)}</dd></div></dl></div></div></section>
+      <div class="at-wrap at-body"><div class="at-hallbar">
+        <label class="sr" for="at-mq">Find a maestro</label><input id="at-mq" type="search" autocomplete="off" placeholder="${esc(hall ? "Find in " + hall.name : "Find a maestro")}" value="${esc(HF.q)}">
+        <div class="at-toggle light" role="group" aria-label="Role">${HALL_ROLES.map(([k, l]) => `<button type="button" data-mrole="${k}" ${pressed(HF.role === k)}>${l}</button>`).join("")}</div>
+        <div class="at-toggle light" role="group" aria-label="Show"><button type="button" data-mbuilt ${pressed(HF.built)}>With a canon</button><button type="button" data-maz ${pressed(HF.az)}>A to Z</button></div></div>
+      ${hall ? `<nav class="at-hallnav" aria-label="Other halls">${d.halls.map(x => x === hall ? `<span aria-current="page">${esc(x.name)}</span>` : `<a href="#atlas/maestros/${esc(x.id)}">${esc(x.name)}</a>`).join("")}</nav>` : ""}
+      ${hall && hall.groups.length > 1 ? `<nav class="at-chips" aria-label="Groups in ${esc(hall.name)}">${hall.groups.map(g => [g, mine.filter(m => m.group === g.id).length]).filter(r => r[1]).map(([g, n]) => `<a href="#atlas/maestros/${esc(hall.id)}/${esc(g.id)}">${esc(g.name)} · ${fmt(n)}</a>`).join("")}</nav>` : ""}
+      <div data-hall-out></div>
+      <p class="small muted">A dashed ring marks a maestro whose canon is not built yet; the link opens their home city. Portraits from Wikimedia Commons; authors and licences are on the <a href="credits.html#maestros">image credits</a> page.</p></div>`;
+    const out = box.querySelector("[data-hall-out]");
+    const draw = () => {
+      out.innerHTML = hallResults(d, hall);
+      out.querySelectorAll("[data-hall-more]").forEach(b => b.onclick = () => { const key = b.dataset.hallMore; HF.open.add(key); const n = b.previousElementSibling.children.length, at = [...out.querySelectorAll(".at-wall")].indexOf(b.previousElementSibling); draw(); out.querySelectorAll(".at-wall")[at]?.children[n]?.focus(); });
+    };
+    box.querySelector("#at-mq").oninput = ev => { HF.q = ev.target.value; draw(); };
+    box.querySelectorAll("[data-mrole]").forEach(b => b.onclick = () => { HF.role = b.dataset.mrole; box.querySelectorAll("[data-mrole]").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); });
+    for (const [sel, k] of [["[data-mbuilt]", "built"], ["[data-maz]", "az"]]) { const b = box.querySelector(sel); b.onclick = () => { HF[k] = !HF[k]; b.setAttribute("aria-pressed", HF[k]); draw(); }; }
+    draw(); stagger(box);
+    if (gid) { const g = out.querySelector("#g-" + CSS.escape(gid)); if (g) { g.scrollIntoView({ block: "start" }); g.focus({ preventScroll: true }); } }
   }
   async function loadWall(box) {
     const d = box.dataset.dec, regs = Object.entries(A.d.registers).filter(([, r]) => r.films[d]).map(([s]) => s);
@@ -1660,6 +1716,20 @@ const ATLAS = (() => {
   }
 
   // ---------------------------------------------------------------- maestro page (#atlas/maestro/<slug>)
+  // Teachers and pupils (atlas.json `lineages`, from maestros/atlas/lexicon/lineages.tsv): each link with the page
+  // that states it; a name with a canon of its own links to its page.
+  function lineageHtml(name) {
+    const rows = A.d.lineages || [];
+    const bySlug = {}; for (const [k, c] of Object.entries(A.d.canons || {})) bySlug[c.name] = k;
+    const who = n => bySlug[n] ? `<a href="#atlas/maestro/${esc(bySlug[n])}">${esc(n)}</a>` : esc(n);
+    const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
+    const item = (other, r) => `<li><b>${who(other)}</b>${r.relation === "parent" ? ` <span class="muted small">(${r.teacher === name ? "child" : "parent"})</span>` : ""}${r.school ? ` <span class="muted small">${esc(r.school.replace(/-/g, " ").replace(/\b\w/g, ch => ch.toUpperCase()))}</span>` : ""} <a class="small" href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">${esc(host(r.source))}</a></li>`;
+    const up = rows.filter(r => r.pupil === name), down = rows.filter(r => r.teacher === name);
+    if (!up.length && !down.length) return "";
+    const list = (title, rs, side) => rs.length ? `<div><h3 class="small mono">${title}</h3><ul class="pp-list">${rs.map(r => item(r[side], r)).join("")}</ul></div>` : "";
+    return `<div class="at-split">${list("LEARNED FROM", up, "teacher")}${list("TAUGHT", down, "pupil")}</div><p class="muted small">Each link names the page that states it. A parent link means the source names the family tie but not yet the teaching.</p>`;
+  }
+
   function maestroPage(slug) {
     const c = A.d.canons[slug];
     const pick = kind => Object.entries(A.d.entries[kind]).map(([k, e]) => [k, sum((e.songs || {})[slug])]).filter(r => r[1]);
@@ -1674,7 +1744,7 @@ const ATLAS = (() => {
       ["words", "Words", "Lyric words that rose and faded (counts only)"], ["coverage", "Coverage", "How complete the canon is"]];
     const obs = (A.d.observations || []).filter(o => String(o.view || "").startsWith("#" + slug + "/") || (o.evidence && (o.evidence.canon === slug || (o.evidence.canons || []).includes?.(slug))));
     const total = sum(byDec);
-    return `${sceneHead("maestro", slug)}<div class="at-wrap"><nav class="at-crumbs mono" aria-label="Breadcrumb"><a href="#atlas/maestros">Maestros</a><span aria-hidden="true">/</span><span aria-current="page">${esc(c.name)}</span></nav>
+    return `${sceneHead("maestro", slug)}<div class="at-wrap"><nav class="at-crumbs mono" aria-label="Breadcrumb"><a href="#atlas/maestros">Maestros</a><span aria-hidden="true">/</span>${c.hall ? `<a href="#atlas/maestros/${esc(c.hall.id)}">${esc(c.hall.name)}</a><span aria-hidden="true">/</span>` : ""}<span aria-current="page">${esc(c.name)}</span></nav>
       <div class="at-titlerow"><div class="at-mhead">${disc(c.name, slug, c.portrait)}<div><h1>${esc(c.name)}</h1><p class="lede">${esc([c.industry ? ((L().industries[c.industry] || {}).name || "") : "", c.home && c.home.place ? placeName(c.home.place) : "", ...((c.home && c.home.genres) || []).map(genreName)].filter(Boolean).join(" · "))}</p></div></div>
       <dl class="at-stats"><div><dt>SONGS PLACED</dt><dd>${fmt(total)}</dd></div>${c.film ? `<div><dt>FILM SONGS</dt><dd>${fmt(c.film)}</dd></div>${c.coverage ? `<div><dt>IN A FILM TO WATCH</dt><dd>${fmt(c.coverage.in_watchable_film || 0)}</dd></div>` : ""}` : `<div><dt>DATED</dt><dd>${fmt(total - (byDec.undated || 0))}</dd></div><div><dt>IN MUSIC WAVES</dt><dd>${fmt(waves.filter(([k]) => isMusic(k)).reduce((t, r) => t + r[1], 0))}</dd></div>`}</dl></div></div>${sceneTail()}
     <div class="at-wrap at-body">
@@ -1687,6 +1757,7 @@ const ATLAS = (() => {
         ${section("Genres", bars(genres.slice(0, 12).map(([k, n]) => [genreName(k), n, k]), { href: k => "#atlas/genre/" + k }), "g-h")}
         ${section("Waves", waves.length ? chips(waves.map(([k, n]) => ["#atlas/wave/" + k, `${L().waves[k].name} · ${fmt(n)}`])) : `<p class="muted">Album and other non-film songs have no wave.</p>`, "w-h")}
       </div>
+      ${section("Teachers and pupils", lineageHtml(c.name), "tp-h")}
       ${section("In the people network", `<div data-people-slug="${esc(slug)}"><p class="muted small">Loading…</p></div>`, "pp-h")}
       ${section("Noticed", obsCards(obs), "o-h")}
     </div>`;
@@ -2369,7 +2440,7 @@ const ATLAS = (() => {
     if (main.querySelector("[data-play-century]")) wireCentury(main);
     fillPeople(main);
     fillWaveShelf(main);
-    fillWorldShelves(main);
+    fillHalls(main);
     main.querySelectorAll("[data-ind-go]").forEach(a => a.addEventListener("click", () => { A.ind = a.dataset.indGo; }));
   }
 
