@@ -2046,7 +2046,7 @@ const ATLAS = (() => {
   // line with its own vehicle, country and light; the song's place, year and mood choose what stands along the way.
   // Recordings stream from archive.org, or play in YouTube's own player in the corner of the window; nothing is
   // copied. A wave with no recording to play rides in silence, a stop at a time, with links out.
-  const GM = { data: null, rare: false, canon: "", q: "", line: null, cur: null, year: 0, on: false, begun: false, run: 0, held: false, ride: null, raf: 0, audio: null, yt: null, timer: 0, fails: 0, last: 0 };
+  const GM = { data: null, rare: false, canon: "", q: "", line: null, cur: null, year: 0, on: false, begun: false, run: 0, held: false, win: "", ride: null, raf: 0, audio: null, yt: null, timer: 0, fails: 0, last: 0 };
   const GM_SILENT = 5;  // seconds a song without a recording stays at its stop
   const GM_MOOD = { "theme-moon": ["moon"], "theme-rain": ["rain"], "theme-sad": ["dusk", "cloudy", "moon", "night"], "theme-haunting": ["night", "moon"], "theme-waiting": ["dusk", "moon"], "theme-dream": ["moon", "dawn"], "filmi-lori": ["moon"],
     "theme-festivals": ["dusk"], "theme-party": ["night"], "theme-wedding": ["dusk"], "filmi-mujra": ["night"], "filmi-qawwali": ["night"], "ghazal": ["dusk", "night"], "filmi-ghazal": ["dusk", "moon"], "filmi-bhajan": ["dawn"], "theme-praise": ["gold", "moon"], "theme-happy": ["morning", "noon"], "theme-playful": ["morning", "noon"], "theme-romantic": ["gold", "dawn", "moon", "morning"] };
@@ -2113,7 +2113,11 @@ const ATLAS = (() => {
   const gemHref = g => g.reg ? (g.film && g.decade ? `#atlas/film/${g.reg}/${g.decade}/${g.film}` : "") : `#atlas/song/${g.canon}/${g.unit}`;
   const gemYears = l => l.id === "~" ? "" : `${l.start}–${l.end || "now"}`;
   const gemStops = l => { const on = l.all.filter(gemOn), p = on.filter(gemPlays); return p.length ? p : on; };
-  const gemRide = g => RIDE.of(g.pw, g.country, g.place);
+  const gemRide = g => RIDE.of(g.pw, g.country, { year: g.yr, at: (g.s || {}).at, seed: g.h, window: GM.win });
+  // At the apartment's window the day goes by while a song plays, from the milkman's round to the moonlit street,
+  // unless the song's title or its raga names an hour, which then holds.
+  const GM_DAY = [[0, "dawn"], [.1, "sunrise"], [.22, "morning"], [.4, "noon"], [.55, "gold"], [.7, "dusk"], [.86, "moon"]];
+  const gemDays = g => gemPlays(g) && gemRide(g) === "home" && !(g.s || {}).t && !(gemRaga(g) || {}).time;
   const gemTitle = g => String(g.title || "").replace(/[\s.…]+$/, "");
   // a dark night only where there are lights to see; out in the country the moon is up
   const gemRaga = g => { const n = (g.r || []).find(r => (GM.ragas[r] || {}).time || (GM.ragas[r] || {}).season) || (g.r || [])[0]; return n ? { n, ...GM.ragas[n] } : null; };
@@ -2121,9 +2125,9 @@ const ATLAS = (() => {
   const gemAir = g => { if ((g.s || {}).x) return g.s.x; const r = gemRaga(g); if (!r) return ""; if (r.season === "monsoon") return "rain"; if (r.season === "spring") return "spring"; const first = String(r.mood || "").split(/[,;]/)[0]; return (GM_AIR.find(([re]) => re.test(first)) || [0, ""])[1]; };
   const gemGuess = g => { const b = (g.g || []).map(t => GM_PACE[t]).filter(Boolean); return b.length ? b.reduce((x, y) => x + y) / b.length : 0; };
   const gemPace = bpm => Math.max(.5, Math.min(1.8, bpm / 96));
-  const gemSky = (g, ride) => { const t = (g.s || {}).t; if (t) return t === "night" && !["taxi", "metro", "highway", "local"].includes(ride) ? "moon" : t; const raga = gemRaga(g); if (raga && raga.time) return GM_PRAHAR[raga.time]; for (const t of g.g || []) if (GM_MOOD[t] && ride !== "local") { const m = GM_MOOD[t][g.h % GM_MOOD[t].length]; return m === "night" && !["taxi", "metro", "highway"].includes(ride) ? "moon" : m; } const T = RIDE.RIDES[ride].tods; return T[g.h % T.length]; };
+  const gemSky = (g, ride) => { if (ride === "home" && gemDays(g)) return "dawn"; const t = (g.s || {}).t; if (t) return t === "night" && !["taxi", "metro", "highway", "local", "home"].includes(ride) ? "moon" : t; const raga = gemRaga(g); if (raga && raga.time) return GM_PRAHAR[raga.time]; for (const t of g.g || []) if (GM_MOOD[t] && ride !== "local") { const m = GM_MOOD[t][g.h % GM_MOOD[t].length]; return m === "night" && !["taxi", "metro", "highway"].includes(ride) ? "moon" : m; } const T = RIDE.RIDES[ride].tods; return T[g.h % T.length]; };
   let rideLoad = null;
-  const loadRide = () => rideLoad ??= Promise.all(["ride.js", "tempo.js", "folk.js"].map(src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => { rideLoad = null; no(new Error("Could not load the ride.")); }; document.head.appendChild(s); })));
+  const loadRide = () => rideLoad ??= Promise.all(["views.js", "ride.js", "tempo.js", "folk.js"].map(src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => { rideLoad = null; no(new Error("Could not load the ride.")); }; document.head.appendChild(s); })));
   async function gemsPage() {
     const [G] = await Promise.all([gemsData(), loadRide()]);
     const n = G.gems.length, rare = G.gems.filter(g => g.rare).length, play = G.gems.filter(gemPlays).length, canons = [...new Set(G.gems.flatMap(g => g.tags.map(t => t.canon)))];
@@ -2146,17 +2150,17 @@ const ATLAS = (() => {
             <button type="button" class="gr-pp" data-gr="play" aria-label="Play">${ico("M8 5v14l11-7z")}</button>
             <button type="button" data-gr="next" aria-label="Next song" title="Next song">${ico("M15.6 6H18v12h-2.4zM5 6l9.4 6L5 18z")}</button>
             <button type="button" data-gr="ff" aria-label="Fast forward through the years (hold)" title="Hold to go on through the years">${ico("M4 6l8.5 6L4 18zm8.5 0L21 12l-8.5 6z")}</button></div>
-          <div class="gr-clock"><span class="mono" data-gr-t></span><input type="range" min="0" max="1000" value="0" aria-label="Position in the song" data-gr-seek><span class="mono" data-gr-d></span><button type="button" class="gr-fs" data-gr="full"></button></div>
+          <div class="gr-clock"><span class="mono" data-gr-t></span><input type="range" min="0" max="1000" value="0" aria-label="Position in the song" data-gr-seek><span class="mono" data-gr-d></span><button type="button" class="gr-fs gr-folkb" data-gr="folk"></button><button type="button" class="gr-fs" data-gr="full"></button></div>
           <div class="gr-years"><canvas tabindex="0" role="slider" aria-label="Year on this line"></canvas></div>
           <div class="gr-lines" role="group" aria-label="Change waves">${G.lines.map(l => `<button type="button" data-line="${esc(l.id)}" aria-pressed="false" style="--h:${l.hue}"><i aria-hidden="true"></i><b>${esc(l.name)}</b><span class="mono"></span></button>`).join("")}</div>
         </div></section>
       <div class="at-wrap at-body">
-        <div class="gr-tt"><h2>Every stop</h2><div class="gr-filters"><button type="button" class="at-chip" data-gm-rare aria-pressed="${GM.rare}">◆ Rare gems only</button>
+        <div class="gr-tt"><h2>Every stop</h2><div class="gr-filters"><label class="sr" for="gm-win">Window to look out of</label><select id="gm-win"><option value="">Each song's own window</option><option value="jet">Airplane window</option><option value="home">Apartment window</option></select><button type="button" class="at-chip" data-gm-rare aria-pressed="${GM.rare}">◆ Rare gems only</button>
           <label class="sr" for="gm-canon">Whose gems</label><select id="gm-canon"><option value="">Every maestro</option>${opts.map(([c, nm]) => `<option value="${esc(c)}">${esc(nm)}</option>`).join("")}</select>
           <label class="sr" for="gm-q">Find a gem</label><input id="gm-q" type="search" placeholder="Find a gem" autocomplete="off"></div></div>
         <p class="lede">Pick any song to ride with it. ♪ marks the ${fmt(play)} that play here, from the Internet Archive or YouTube; the ride stops at those. ◆ marks the ${fmt(rare)} rare gems: good songs that never became popular.</p>
-        <p class="muted small">The scenery is drawn, not filmed. It follows the wave, the place tagged on the song (for a film song, mostly the city its film was made in), its year and its mood; a raga-based song takes the raga's traditional hour, and its season or mood sets the weather. The speed follows the tempo heard in an Internet Archive recording; a YouTube video's sound cannot be read, so its speed is guessed from the song's genre and mood. The view does not show where a song was recorded or picturised.</p>
-        ${G.lines.map(l => `<section class="at-sec gm-sec"><h2>${l.id === "~" ? esc(l.name) : `<a href="#atlas/wave/${esc(l.id)}">${esc(l.name)}</a>`} <span class="mono muted small">${l.id === "~" ? "" : gemYears(l) + " · "}${plural(l.all.length, "gem")}</span></h2><p class="muted small gr-seat">Seen ${esc(RIDE.RIDES[gemRide(l.all[l.all.length >> 1])].seat)}${l.id === "~" ? ", or whatever suits the song's part of the world" : ""}.</p>
+        <p class="muted small">The scenery is drawn, not filmed. Some songs of the 1960s and 1970s fly, and some city songs stay at an apartment window, where a day goes by as the song plays. It follows the wave, the place tagged on the song (for a film song, mostly the city its film was made in), its year and its mood; a raga-based song takes the raga's traditional hour, and its season or mood sets the weather. The speed follows the tempo heard in an Internet Archive recording; a YouTube video's sound cannot be read, so its speed is guessed from the song's genre and mood. The view does not show where a song was recorded or picturised.</p>
+        ${G.lines.map(l => `<section class="at-sec gm-sec"><h2>${l.id === "~" ? esc(l.name) : `<a href="#atlas/wave/${esc(l.id)}">${esc(l.name)}</a>`} <span class="mono muted small">${l.id === "~" ? "" : gemYears(l) + " · "}${plural(l.all.length, "gem")}</span></h2><p class="muted small gr-seat">Seen ${esc(RIDE.RIDES[RIDE.of(l.id, l.all[l.all.length >> 1].country)].seat)}${l.id === "~" ? ", or whatever suits the song's part of the world" : ""}${l.all.some(g => ["jet", "home"].includes(gemRide(g))) ? `, and now and then ${[["jet", "from an airliner"], ["home", "from an apartment window"]].filter(([r]) => l.all.some(g => gemRide(g) === r)).map(x => x[1]).join(" or ")}` : ""}.</p>
           <ul class="gm-list">${l.all.map(row).join("")}</ul></section>`).join("")}
         ${undated.length ? section("Gems with no year", `<ul class="gm-list">${undated.map(row).join("")}</ul>`, "gm-nd") : ""}
       </div></div>`;
@@ -2175,6 +2179,16 @@ const ATLAS = (() => {
     const box = grEl(".gr-yt"); if (!box) return; if (min == null) min = box.classList.contains("min"); else lsSet("gemYtMin", min ? "1" : "0");
     const b = box.querySelector(".gr-ytm"), say = min ? "Show the YouTube video" : "Minimize the YouTube video to an icon"; box.classList.toggle("min", min); box.querySelector(".v").inert = min; b.title = say; b.setAttribute("aria-label", say);
     b.innerHTML = min ? `<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#e02020"/><path fill="#fff" d="M10 8.5v7l6-3.5z"/></svg>` : `<span>YouTube</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M5 16h14v2.4H5z"/></svg>`;
+  }
+  // the passengers, on or off: the choice is kept in this browser
+  function gemFolk(on, keep) {
+    if (GM.folk) GM.folk.S.off = !on; GM.dirty = true; if (keep) lsSet("gemFolkOff", on ? "0" : "1"); const b = grEl(".gr-folkb"); if (!b) return; const say = (on ? "Hide" : "Show") + " the passengers"; b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", "Passengers"); b.title = say + " (P)";
+    b.innerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g fill="currentColor"><circle cx="9" cy="8" r="3.6"/><path d="M2.5 19.5c0-4 2.8-6.4 6.5-6.4s6.5 2.4 6.5 6.4z"/><path d="M15 4.8a3.3 3.3 0 0 1 0 6.4zM16.2 13.4c3 .4 5.2 2.6 5.2 6.1h-4z"/></g>${on ? "" : '<path d="M3 3l18 18" stroke="#14101c" stroke-width="5"/><path d="M3 3l18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'}</svg>`;
+  }
+  // the hour outside the apartment, by how far the song has come; where its length is not known, by three minutes
+  function gemDay() {
+    const g = GM.cur; if (!g || !GM.ride || !gemDays(g)) return; const a = GM.audio, t = a ? a.currentTime : GM.yt ? GM.yt.t : 0, d = a ? a.duration : GM.yt ? GM.yt.d : 0; if (!t) return;
+    const k = t / (d > 30 && isFinite(d) ? d : 180), tod = GM_DAY.filter(x => x[0] <= k).pop()[1]; if (GM.ride.turn(tod, 9)) { GM.dirty = true; gemDraw(); }
   }
   function gemMedia(g) {
     gemHush(); const token = GM.token, live = () => GM.token === token && GM.cur === g; GM.src = "";
@@ -2213,9 +2227,9 @@ const ATLAS = (() => {
   // the line that says what sets the hour, the weather and the speed
   function gemMood(g) {
     const el = grEl(".gr-mood"); if (!el) return; const r = gemRaga(g), air = gemAir(g), guess = gemGuess(g), out = [], s = g.s;
-    if (s) out.push(`The title says ${s.q.map(q => `<i>${esc(q)}</i>`).join(", ")}: ${[GM_TIME[s.t], GM_WEATHER[s.x], GM_AT[s.at]].filter(Boolean).join(", ")}`);
+    if (s && (s.t || s.x || s.at !== "sky" || gemRide(g) === "jet")) out.push(`The title says ${s.q.map(q => `<i>${esc(q)}</i>`).join(", ")}: ${[GM_TIME[s.t], GM_WEATHER[s.x], s.at === "sky" ? gemRide(g) === "jet" && "up in the sky" : gemRide(g) === "home" && s.at === "town" ? "a street in town" : GM_AT[s.at]].filter(Boolean).join(", ")}`);
     if (r) out.push(`<a href="${esc(ragaHref(r.n))}">Raga ${esc(r.n)}</a>${r.time && !(s && s.t) ? `, sung ${GM_HOUR[r.time]}` : ""}${air && !(s && s.x) ? `: ${esc(RIDE.WX_NAME[air])}` : ""}`);
-    out.push(GM.bpm ? `about ${Math.round(GM.bpm)} beats a minute, heard as it plays` : guess ? `${guess < 86 ? "a slow" : guess > 108 ? "a quick" : "a middling"} pace, guessed from its mood` : "an even pace");
+    if (gemRide(g) === "home") { if (gemDays(g)) out.push("the day goes by outside as the song plays"); } else if (gemRide(g) === "jet") {} else out.push(GM.bpm ? `about ${Math.round(GM.bpm)} beats a minute, heard as it plays` : guess ? `${guess < 86 ? "a slow" : guess > 108 ? "a quick" : "a middling"} pace, guessed from its mood` : "an even pace");
     el.innerHTML = out.join(" · "); el.title = el.textContent;
   }
   addEventListener("message", ev => {
@@ -2231,7 +2245,7 @@ const ATLAS = (() => {
   // ---- the ride: which song, which line, which year
   function gemGo(g, on = GM.on, auto = false) {
     const G = GM.data; GM.cur = g; GM.msg = ""; GM.on = on; GM.line = G.lines.find(l => l.id === g.pw) || GM.line || G.lines[0]; GM.year = g.yr ? g.at : (GM.line.all[0] || {}).at;
-    if (GM.ride) { const ride = gemRide(g); GM.ride.set({ ride, year: g.yr || 1960, place: g.place, tod: gemSky(g, ride), weather: gemAir(g), to: (g.s || {}).at, pace: gemPace(gemGuess(g) || 96), seed: g.h, auto }); GM.folk.set({ ride, year: g.yr || 1960, place: g.place, seed: g.h }); GM.dirty = true; }
+    if (GM.ride) { const ride = gemRide(g); GM.ride.set({ ride, year: g.yr || 1960, place: g.place, land: g.country, tod: gemSky(g, ride), weather: gemAir(g), to: (g.s || {}).at, pace: gemPace(gemGuess(g) || 96), seed: g.h, auto }); GM.folk.set({ ride, year: g.yr || 1960, place: g.place, seed: g.h }); GM.dirty = true; }
     if (on) { if (typeof soundStop === "function") soundStop(); if (D.cur) { D.cur = null; drawDock(); } gemMedia(g); gemSign(g); } else gemHush();
     gemDraw();
   }
@@ -2260,7 +2274,7 @@ const ATLAS = (() => {
   function wireGems(main) {
     const G = GM.data, root = main.querySelector(".gr"); if (!G || !root) return;
     const sc = root.querySelector(".gr-scene"), fr = root.querySelector(".gr-frame"), sill = root.querySelector(".gr-sill"), yc = root.querySelector(".gr-years canvas"), yx = yc.getContext("2d"), yr = root.querySelector(".gr-yr"), seek = root.querySelector("[data-gr-seek]"), tEl = root.querySelector("[data-gr-t]"), dEl = root.querySelector("[data-gr-d]");
-    gemHush(); GM.on = false; GM.run = 0; GM.held = false; GM.ride = RIDE.create(sc, fr); GM.folk = FOLK.create(root.querySelector(".gr-folk"), GM.ride, sc); GM.last = 0; const still = GM.ride.S.still = !motionOK();
+    gemHush(); GM.on = false; GM.run = 0; GM.held = false; GM.ride = RIDE.create(sc, fr); GM.folk = FOLK.create(root.querySelector(".gr-folk"), GM.ride, sc); GM.last = 0; const still = GM.ride.S.still = !motionOK(); gemFolk(lsGet("gemFolkOff") !== "1");
     if (!GM.cur || !gemOn(GM.cur)) { const l = G.lines.reduce((a, b) => gemStops(b).filter(gemPlays).length > gemStops(a).filter(gemPlays).length ? b : a); GM.cur = gemStops(l)[0] || G.gems[0]; }
     const full = () => root.classList.contains("full");
     const size = () => { const w = root.clientWidth, h = root.clientHeight; if (!w || !h) return; const sh = full() ? Math.round(Math.min(48, h * .06)) : sill.offsetHeight; GM.ride.resize(w, h, sh); GM.folk.resize(w, h, sh); root.style.setProperty("--sill", sh + "px"); const d = Math.min(2, devicePixelRatio || 1); yc.width = yc.clientWidth * d; yc.height = yc.clientHeight * d; GM.dirty = true; };
@@ -2284,7 +2298,7 @@ const ATLAS = (() => {
     GM.release = release;
     function advance(dt) {
       GM.runT += dt; const v = GM.run * Math.min(7, 1.4 + GM.runT * 1.5); GM.year += v * dt; let r = range();
-      if (GM.year > r[1] || GM.year < r[0]) { const i = G.lines.indexOf(GM.line); for (let k = 1; k <= G.lines.length; k++) { const l = G.lines[(i + GM.run * k + G.lines.length * 2) % G.lines.length]; if (gemStops(l).length) { GM.line = l; break; } } r = range(); GM.year = GM.run > 0 ? r[0] + .5 : r[1] - .5; const g = gemStops(GM.line)[0], ride = gemRide(g); GM.cur = GM.run > 0 ? g : gemStops(GM.line).pop(); GM.ride.set({ ride, year: GM.year, place: g.place, tod: TODS[2], cut: true }); GM.folk.set({ ride, year: GM.year, place: g.place, seed: g.h }); gemDraw(); GM.y0 = Math.floor(GM.year); GM.runT = Math.min(GM.runT, 1); }
+      if (GM.year > r[1] || GM.year < r[0]) { const i = G.lines.indexOf(GM.line); for (let k = 1; k <= G.lines.length; k++) { const l = G.lines[(i + GM.run * k + G.lines.length * 2) % G.lines.length]; if (gemStops(l).length) { GM.line = l; break; } } r = range(); GM.year = GM.run > 0 ? r[0] + .5 : r[1] - .5; const g = gemStops(GM.line)[0], ride = gemRide(g); GM.cur = GM.run > 0 ? g : gemStops(GM.line).pop(); GM.ride.set({ ride, year: GM.year, place: g.place, land: g.country, tod: TODS[2], cut: true }); GM.folk.set({ ride, year: GM.year, place: g.place, seed: g.h }); gemDraw(); GM.y0 = Math.floor(GM.year); GM.runT = Math.min(GM.runT, 1); }
       const y = Math.floor(GM.year); if (y !== GM.y0) { GM.y0 = y; GM.ride.setYear(y); }
       GM.ride.S.warp = GM.run * Math.min(9, 2 + GM.runT * 4);
     }
@@ -2294,6 +2308,7 @@ const ATLAS = (() => {
       const dt = GM.last ? Math.min(.25, (now - GM.last) / 1000) : 0; GM.last = now;
       if (GM.on && D.cur) { GM.on = false; gemPause(true); gemDraw(); }  // a film or video in the dock wins
       if (GM.run) { advance(dt); GM.dirty = true; }
+      else if (GM.on && now - (GM.dayT || 0) > 500) { GM.dayT = now; gemDay(); }
       GM.ride.S.want = GM.on ? 1 : GM.begun ? 0 : .7;
       const seen = root.getBoundingClientRect().bottom > 0;
       if (seen && (!still || GM.dirty)) { GM.ride.frame(dt); GM.folk.frame(dt); }
@@ -2310,7 +2325,7 @@ const ATLAS = (() => {
     const yearStep = d => { const y = Math.floor(GM.year), s = gemStops(GM.line), n = d > 0 ? s.find(g => g.yr > y) : s.filter(g => g.yr < y).pop(); if (n) gemGo(d > 0 ? n : s.find(g => g.yr === n.yr)); else gemNext(d, true); };
     root.addEventListener("click", ev => { const b = ev.target.closest("[data-gr],[data-line]"); if (!b) return; const k = b.dataset.gr;
       if (b.dataset.line) { const l = G.lines.find(x => x.id === b.dataset.line), s = gemStops(l); if (l !== GM.line && s.length) gemGo(s.find(g => g.at >= GM.year) && l.start <= GM.year ? s.find(g => g.at >= GM.year) : s[0]); return; }
-      if (k === "full") goFull(); else if (k === "start" || k === "play") { toggle(); if (k === "start") root.querySelector(".gr-pp").focus({ preventScroll: true }); } else if (k === "yt") gemYtSize(!grEl(".gr-yt").classList.contains("min")); else if (k === "prev") skip(-1); else if (k === "next") skip(1); else if ((k === "ff" || k === "rew") && ev.detail === 0) yearStep(k === "ff" ? 1 : -1); });
+      if (k === "full") goFull(); else if (k === "folk") gemFolk(GM.folk.S.off, true); else if (k === "start" || k === "play") { toggle(); if (k === "start") root.querySelector(".gr-pp").focus({ preventScroll: true }); } else if (k === "yt") gemYtSize(!grEl(".gr-yt").classList.contains("min")); else if (k === "prev") skip(-1); else if (k === "next") skip(1); else if ((k === "ff" || k === "rew") && ev.detail === 0) yearStep(k === "ff" ? 1 : -1); });
     for (const [k, d] of [["ff", 1], ["rew", -1]]) { const b = root.querySelector(`[data-gr="${k}"]`); let t0 = 0; b.addEventListener("pointerdown", ev => { if (ev.button) return; b.setPointerCapture(ev.pointerId); t0 = performance.now(); hold(d); }); const up = () => { if (!t0) return; const tap = performance.now() - t0 < 260; t0 = 0; if (tap) { GM.held = false; GM.run = 0; root.classList.remove("run"); GM.ride.S.warp = 1; if (GM.wasOn) GM.on = true; yearStep(d); } else release(); }; b.addEventListener("pointerup", up); b.addEventListener("pointercancel", up); b.addEventListener("contextmenu", ev => ev.preventDefault()); }
     // dragging along the years
     const yearAt = ev => { const b = yc.getBoundingClientRect(), r = range(); return Math.max(r[0], Math.min(r[1], r[0] + (ev.clientX - b.left - 10) / (b.width - 20) * (r[1] - r[0]))); };
@@ -2323,7 +2338,7 @@ const ATLAS = (() => {
     root.addEventListener("keyup", ev => { if (GM.run && (ev.key === "Shift" || /^Arrow/.test(ev.key))) release(); });
     // full screen: the window fills the screen and the controls lie over it, leaving after a few still seconds of a ride.
     // Where a browser has no full screen of its own for a page's part (iPhones, some frames), the ride fills the tab.
-    const doc = document, fsNow = () => (doc.fullscreenElement || doc.webkitFullscreenElement) === root, fsB = root.querySelector(".gr-fs"), HOVER = matchMedia("(hover: hover)");
+    const doc = document, fsNow = () => (doc.fullscreenElement || doc.webkitFullscreenElement) === root, fsB = root.querySelector('[data-gr="full"]'), HOVER = matchMedia("(hover: hover)");
     let restT = 0, lock = null;
     const rouse = () => { clearTimeout(restT); root.classList.remove("rest"); if (full()) restT = setTimeout(() => { if (!full()) return; if (!GM.on || GM.held || GM.seeking || (HOVER.matches && sill.matches(":hover"))) rouse(); else root.classList.add("rest"); }, 3500); };
     const awake = async () => { if (!full() || lock || doc.hidden || !navigator.wakeLock) return; try { const l = await navigator.wakeLock.request("screen"); if (!full() || lock) return l.release(); lock = l; l.addEventListener("release", () => { if (lock === l) lock = null; }); } catch { /* the screen may sleep */ } };
@@ -2346,6 +2361,7 @@ const ATLAS = (() => {
     on(doc, "keydown", ev => {
       if (/^(INPUT|SELECT|TEXTAREA)$/.test(ev.target.tagName) && ev.target.type !== "range") return; if (full()) rouse();
       if (ev.key.toLowerCase() === "f" && !ev.ctrlKey && !ev.metaKey && !ev.altKey && !ev.repeat) { ev.preventDefault(); goFull(); }
+      else if (ev.key.toLowerCase() === "p" && !ev.ctrlKey && !ev.metaKey && !ev.altKey && !ev.repeat) { ev.preventDefault(); gemFolk(GM.folk.S.off, true); }
       else if (ev.key === "Escape" && full() && !fsNow()) setFull(false);
       else if (ev.key === " " && full() && !ev.target.closest("button, a")) { ev.preventDefault(); toggle(); }
     });
@@ -2357,8 +2373,8 @@ const ATLAS = (() => {
     root.addEventListener("dblclick", ev => { if (!touch && !ev.target.closest(".gr-sill, .gr-yt, .gr-start")) goFull(); });
     // the list below, its filters, and boarding any song from it
     const show = () => { main.querySelectorAll("[data-gm]").forEach(b => { const g = G.gems[+b.dataset.gm]; b.parentNode.hidden = !gemOn(g) || (GM.q && !([g.title, g.who, ...g.cm, ...g.ly, g.c || ""].join(" ")).toLowerCase().includes(GM.q)); }); main.querySelectorAll(".gm-page .gm-sec, .gm-page .at-sec").forEach(s => { if (s.querySelector("[data-gm]")) s.hidden = !s.querySelector("li:not([hidden])"); }); GM.dirty = true; gemDraw(); };
-    const rb = main.querySelector("[data-gm-rare]"), sel = main.querySelector("#gm-canon"), q = main.querySelector("#gm-q"); sel.value = GM.canon; q.value = GM.q;
-    rb.onclick = () => { GM.rare = !GM.rare; rb.setAttribute("aria-pressed", GM.rare); show(); }; sel.onchange = () => { GM.canon = sel.value; show(); }; q.oninput = () => { GM.q = q.value.trim().toLowerCase(); show(); };
+    const rb = main.querySelector("[data-gm-rare]"), sel = main.querySelector("#gm-canon"), win = main.querySelector("#gm-win"), q = main.querySelector("#gm-q"); sel.value = GM.canon; q.value = GM.q;
+    rb.onclick = () => { GM.rare = !GM.rare; rb.setAttribute("aria-pressed", GM.rare); show(); }; win.value = GM.win; win.onchange = () => { GM.win = win.value; gemGo(GM.cur); show(); }; sel.onchange = () => { GM.canon = sel.value; show(); }; q.oninput = () => { GM.q = q.value.trim().toLowerCase(); show(); };
     main.querySelector(".gm-page").addEventListener("click", ev => { const b = ev.target.closest("[data-gm]"); if (!b) return; GM.begun = true; GM.fails = 0; gemGo(G.gems[+b.dataset.gm], true); root.scrollIntoView({ behavior: motionOK() ? "smooth" : "auto", block: "start" }); });
     show();
   }

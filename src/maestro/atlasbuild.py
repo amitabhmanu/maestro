@@ -468,7 +468,7 @@ def _gem_ragas(u: dict[str, Any]) -> list[str]:
 HOURS = ("sunrise", "dawn", "morning", "noon", "gold", "dusk", "moon", "night")
 AIRS = ("clear", "rain", "overcast", "mist", "breeze", "spring")
 SCENES = ("sea", "river", "hills", "flowers", "village", "town", "farm", "mustard", "desert", "prairie", "forest",
-          "temple", "taj", "bombay")
+          "temple", "taj", "bombay", "sky")
 
 
 def _fold_word(w: str) -> str:

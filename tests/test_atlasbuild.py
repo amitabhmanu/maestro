@@ -257,12 +257,29 @@ def test_title_scene_reads_hour_weather_and_place():
     # looking back is dusk, unless the title names its own hour
     assert of("Vo Jab Yaad Aae Bahut Yad Aae")[0] == of("Bachapan Ke Din Bhi Kya Din The")[0] == of("Yesterday")[0] == "dusk"
     assert of("Apakee Yad Atee Rahee Rat Bhar")[0] == "night" and of("Rimajhim Ke Tarane Yad Ae")[:2] == ("dusk", "rain")
+    # the sky (the ride takes a plane in the jet age), but not a bird's wings in a lullaby of flowers
+    assert of("Neelagagan Kee Chhanv Men")[2] == "sky" and of("Chalo Diladar Chalo, Chand Ke Par Chalo") == ("moon", "clear", "sky")
+    assert of("Ambarsariya")[2] == "mustard" and of("Nanhin Kali Sone Chali, Nind Bhare Pankh Lie")[2] == "flowers"
     # words that only look like clues
     assert of("Qismat Ki Hawa Kabhi Naram") == (None, None, None) and of("House of the Rising Sun") == (None, None, "town")
     assert title_scene("Pal Pal Dil Ke Pas", rules) == {} == title_scene("Tera Ghata", rules)
     assert of("Raindrops Keep Fallin' on My Head") == (None, "rain", None)
     assert of("Badal Jae Agar Malee")[1] is None and of("Vrindavan Ka Krishn Kanhaiya Sabaki Ankhon Ka Tara")[0] is None
     assert of("Khamoshee Barason Hai") == (None, None, None)
+
+
+def test_every_ride_has_passengers_and_every_file_of_the_ride_is_published():
+    import re
+    from pathlib import Path
+
+    here = Path("src/maestro/explorer")
+    ride, folk = ((here / f).read_text(encoding="utf-8") for f in ("ride.js", "folk.js"))
+    rides = set(re.findall(r"^    (\w+): \{ (?:sign: \"\w+\", )?name:", ride, re.M)) | set(re.findall(r"RIDES\.(\w+) = ", ride))
+    cast = set(re.findall(r"^    (\w+): \[\[", folk.split("const CAST = {")[1].split("};")[0], re.M))
+    assert {"jet", "home", "golden"} <= rides and rides <= cast
+    loaded = re.search(r"Promise\.all\(\[([^\]]+)\]\.map\(src", (here / "atlas.js").read_text(encoding="utf-8")).group(1)
+    for f in re.findall(r'"(\w+\.js)"', loaded):
+        assert f"explorer/{f}" in Path("scripts/netlify-build.sh").read_text() and f'"{f}"' in Path("src/maestro/explore.py").read_text()
 
 
 def test_title_scenes_name_places_and_airs_the_ride_can_draw():
