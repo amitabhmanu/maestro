@@ -852,7 +852,7 @@ svg.medium a:hover .vn, svg.medium a:focus .vn { text-decoration: underline; }
 /* gems page (#atlas/gems): the gem ride, a window on painted country (ride.js) with the controls on the wall below it */
 .gr { position: relative; scroll-margin-top: 62px; height: calc(100vh - 80px); height: calc(100dvh - 80px); min-height: 560px; max-height: 1100px; overflow: hidden; background: #0b0a10; color: #f6f1e6; user-select: none; -webkit-user-select: none; }
 .gr canvas { display: block; }
-.gr-scene, .gr-frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.gr-scene, .gr-frame, .gr-folk { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .gr-frame { will-change: transform; }
 .gr [hidden] { display: none !important; }
 .gr a { color: inherit; text-decoration-color: rgba(255, 255, 255, .4); text-underline-offset: 3px; }

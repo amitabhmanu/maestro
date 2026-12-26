@@ -2037,7 +2037,7 @@ const ATLAS = (() => {
   const gemPace = bpm => Math.max(.5, Math.min(1.8, bpm / 96));
   const gemSky = (g, ride) => { const raga = gemRaga(g); if (raga && raga.time) return GM_PRAHAR[raga.time]; for (const t of g.g || []) if (GM_MOOD[t] && ride !== "local") { const m = GM_MOOD[t][g.h % GM_MOOD[t].length]; return m === "night" && !["taxi", "metro", "highway"].includes(ride) ? "moon" : m; } const T = RIDE.RIDES[ride].tods; return T[g.h % T.length]; };
   let rideLoad = null;
-  const loadRide = () => rideLoad ??= Promise.all(["ride.js", "tempo.js"].map(src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => { rideLoad = null; no(new Error("Could not load the ride.")); }; document.head.appendChild(s); })));
+  const loadRide = () => rideLoad ??= Promise.all(["ride.js", "tempo.js", "folk.js"].map(src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => { rideLoad = null; no(new Error("Could not load the ride.")); }; document.head.appendChild(s); })));
   async function gemsPage() {
     const [G] = await Promise.all([gemsData(), loadRide()]);
     const n = G.gems.length, rare = G.gems.filter(g => g.rare).length, play = G.gems.filter(gemPlays).length, canons = [...new Set(G.gems.flatMap(g => g.tags.map(t => t.canon)))];
@@ -2046,7 +2046,7 @@ const ATLAS = (() => {
     const row = g => `<li><button type="button" class="gm-row${g.rare ? " rare" : ""}" data-gm="${g.i}"><span class="gm-j" aria-hidden="true">${gemPlays(g) ? "♪" : "·"}</span><span class="t">${esc(gemTitle(g))}</span><span class="m">${esc(g.who)}${g.c ? " · " + esc(g.c) : ""}</span><span class="y mono">${g.rare ? `<span title="Rare gem">◆</span> ` : ""}${g.yr || "—"}</span></button></li>`;
     const ico = d => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="${d}"/></svg>`;
     return `<div class="gm-page"><section class="gr" aria-labelledby="gr-h">
-        <canvas class="gr-scene" aria-hidden="true"></canvas><canvas class="gr-frame" aria-hidden="true"></canvas>
+        <canvas class="gr-scene" aria-hidden="true"></canvas><canvas class="gr-frame" aria-hidden="true"></canvas><canvas class="gr-folk" aria-hidden="true"></canvas>
         <div class="gr-sign" aria-hidden="true" hidden></div>
         <div class="gr-yt${lsGet("gemYtMin") === "1" ? " min" : ""}" hidden><button type="button" class="gr-ytm" data-gr="yt"></button><div class="v"></div></div>
         <div class="gr-start"><span class="k mono">GEMS</span><h1 id="gr-h">The gem ride</h1>
@@ -2142,18 +2142,19 @@ const ATLAS = (() => {
   });
   function gemPause(p) { const a = GM.audio; if (a) p ? a.pause() : a.play().catch(() => {}); if (GM.yt) GM.yt.say(p ? "pauseVideo" : "playVideo"); if (!a && !GM.yt) { clearTimeout(GM.timer); if (!p && GM.cur) gemMedia(GM.cur); } }
   // ---- the ride: which song, which line, which year
-  function gemGo(g, on = GM.on) {
+  function gemGo(g, on = GM.on, auto = false) {
     const G = GM.data; GM.cur = g; GM.msg = ""; GM.on = on; GM.line = G.lines.find(l => l.id === g.pw) || GM.line || G.lines[0]; GM.year = g.yr ? g.at : (GM.line.all[0] || {}).at;
-    if (GM.ride) { const ride = gemRide(g); GM.ride.set({ ride, year: g.yr || 1960, place: g.place, tod: gemSky(g, ride), weather: gemAir(g), pace: gemPace(gemGuess(g) || 96), seed: g.h }); GM.dirty = true; }
+    if (GM.ride) { const ride = gemRide(g); GM.ride.set({ ride, year: g.yr || 1960, place: g.place, tod: gemSky(g, ride), weather: gemAir(g), pace: gemPace(gemGuess(g) || 96), seed: g.h, auto }); GM.folk.set({ ride, year: g.yr || 1960, place: g.place, seed: g.h }); GM.dirty = true; }
     if (on) { if (typeof soundStop === "function") soundStop(); if (D.cur) { D.cur = null; drawDock(); } gemMedia(g); gemSign(g); } else gemHush();
     gemDraw();
   }
-  function gemNext(d) {
+  // the ride goes on by itself, unless `hand` says that someone pressed a button
+  function gemNext(d, hand) {
     const G = GM.data, stops = gemStops(GM.line), at = GM.cur ? GM.cur.at : GM.year, n = d > 0 ? stops.find(g => g.at > at) : stops.filter(g => g.at < at).pop();
-    if (n) return gemGo(n);
+    if (n) return gemGo(n, GM.on, !hand);
     // the end of this line: change for the next one that has a stop
     const i = G.lines.indexOf(GM.line);
-    for (let k = 1; k <= G.lines.length; k++) { const s = gemStops(G.lines[(i + d * k + G.lines.length * 2) % G.lines.length]); if (s.length && (s.some(gemPlays) || d < 0)) return gemGo(d > 0 ? s[0] : s[s.length - 1]); }
+    for (let k = 1; k <= G.lines.length; k++) { const s = gemStops(G.lines[(i + d * k + G.lines.length * 2) % G.lines.length]); if (s.length && (s.some(gemPlays) || d < 0)) return gemGo(d > 0 ? s[0] : s[s.length - 1], GM.on, !hand); }
   }
   function gemLand() { const s = gemStops(GM.line); if (s.length) gemGo(s.reduce((a, g) => Math.abs(g.at - GM.year) < Math.abs(a.at - GM.year) ? g : a)); }
   // the station sign that comes past as a song begins
@@ -2172,9 +2173,9 @@ const ATLAS = (() => {
   function wireGems(main) {
     const G = GM.data, root = main.querySelector(".gr"); if (!G || !root) return;
     const sc = root.querySelector(".gr-scene"), fr = root.querySelector(".gr-frame"), sill = root.querySelector(".gr-sill"), yc = root.querySelector(".gr-years canvas"), yx = yc.getContext("2d"), yr = root.querySelector(".gr-yr"), seek = root.querySelector("[data-gr-seek]"), tEl = root.querySelector("[data-gr-t]"), dEl = root.querySelector("[data-gr-d]");
-    gemHush(); GM.on = false; GM.run = 0; GM.held = false; GM.ride = RIDE.create(sc, fr); GM.last = 0; const still = GM.ride.S.still = !motionOK();
+    gemHush(); GM.on = false; GM.run = 0; GM.held = false; GM.ride = RIDE.create(sc, fr); GM.folk = FOLK.create(root.querySelector(".gr-folk"), GM.ride); GM.last = 0; const still = GM.ride.S.still = !motionOK();
     if (!GM.cur || !gemOn(GM.cur)) { const l = G.lines.reduce((a, b) => gemStops(b).filter(gemPlays).length > gemStops(a).filter(gemPlays).length ? b : a); GM.cur = gemStops(l)[0] || G.gems[0]; }
-    const size = () => { const w = root.clientWidth, h = root.clientHeight; if (!w || !h) return; GM.ride.resize(w, h, sill.offsetHeight); root.style.setProperty("--sill", sill.offsetHeight + "px"); const d = Math.min(2, devicePixelRatio || 1); yc.width = yc.clientWidth * d; yc.height = yc.clientHeight * d; GM.dirty = true; };
+    const size = () => { const w = root.clientWidth, h = root.clientHeight; if (!w || !h) return; GM.ride.resize(w, h, sill.offsetHeight); GM.folk.resize(w, h, sill.offsetHeight); root.style.setProperty("--sill", sill.offsetHeight + "px"); const d = Math.min(2, devicePixelRatio || 1); yc.width = yc.clientWidth * d; yc.height = yc.clientHeight * d; GM.dirty = true; };
     gemGo(GM.cur, false); size(); new ResizeObserver(size).observe(root); new ResizeObserver(size).observe(sill);
     // the years on this line: a mark for every song, taller where it plays, gold where it is rare
     const range = () => { const a = GM.line.all; return [a[0].yr - .4, a[a.length - 1].yr + 1.4]; };
@@ -2195,7 +2196,7 @@ const ATLAS = (() => {
     GM.release = release;
     function advance(dt) {
       GM.runT += dt; const v = GM.run * Math.min(7, 1.4 + GM.runT * 1.5); GM.year += v * dt; let r = range();
-      if (GM.year > r[1] || GM.year < r[0]) { const i = G.lines.indexOf(GM.line); for (let k = 1; k <= G.lines.length; k++) { const l = G.lines[(i + GM.run * k + G.lines.length * 2) % G.lines.length]; if (gemStops(l).length) { GM.line = l; break; } } r = range(); GM.year = GM.run > 0 ? r[0] + .5 : r[1] - .5; const g = gemStops(GM.line)[0], ride = gemRide(g); GM.cur = GM.run > 0 ? g : gemStops(GM.line).pop(); GM.ride.set({ ride, year: GM.year, place: g.place, tod: TODS[2] }); gemDraw(); GM.y0 = Math.floor(GM.year); GM.runT = Math.min(GM.runT, 1); }
+      if (GM.year > r[1] || GM.year < r[0]) { const i = G.lines.indexOf(GM.line); for (let k = 1; k <= G.lines.length; k++) { const l = G.lines[(i + GM.run * k + G.lines.length * 2) % G.lines.length]; if (gemStops(l).length) { GM.line = l; break; } } r = range(); GM.year = GM.run > 0 ? r[0] + .5 : r[1] - .5; const g = gemStops(GM.line)[0], ride = gemRide(g); GM.cur = GM.run > 0 ? g : gemStops(GM.line).pop(); GM.ride.set({ ride, year: GM.year, place: g.place, tod: TODS[2], cut: true }); GM.folk.set({ ride, year: GM.year, place: g.place, seed: g.h }); gemDraw(); GM.y0 = Math.floor(GM.year); GM.runT = Math.min(GM.runT, 1); }
       const y = Math.floor(GM.year); if (y !== GM.y0) { GM.y0 = y; GM.ride.setYear(y); }
       GM.ride.S.warp = GM.run * Math.min(9, 2 + GM.runT * 4);
     }
@@ -2207,7 +2208,7 @@ const ATLAS = (() => {
       if (GM.run) { advance(dt); GM.dirty = true; }
       GM.ride.S.want = GM.on ? 1 : GM.begun ? 0 : .7;
       const seen = root.getBoundingClientRect().bottom > 0;
-      if (seen && (!still || GM.dirty)) GM.ride.frame(dt);
+      if (seen && (!still || GM.dirty)) { GM.ride.frame(dt); GM.folk.frame(dt); }
       const y = String(GM.cur && !GM.cur.yr && !GM.held ? "—" : Math.floor(GM.year)); if (yr.textContent !== y) yr.textContent = y;
       if (GM.dirty || GM.line !== GM.drawn) { years(); GM.drawn = GM.line; } GM.dirty = false;
       if (now - (GM.tick || 0) > 250) { GM.tick = now; const a = GM.audio, t = a ? a.currentTime : GM.yt ? GM.yt.t : 0, d = a ? a.duration : GM.yt ? GM.yt.d : 0, ok = d > 0 && isFinite(d); seek.disabled = !ok; if (ok && !GM.seeking) { seek.value = Math.round(t / d * 1000); seek.style.setProperty("--p", (t / d * 100).toFixed(1) + "%"); seek.setAttribute("aria-valuetext", `${clock(t)} of ${clock(d)}`); } else if (!ok) { seek.value = 0; seek.style.setProperty("--p", "0%"); } tEl.textContent = ok ? clock(t) : GM.on && GM.src ? "…" : ""; dEl.textContent = ok ? clock(d) : ""; }
@@ -2217,8 +2218,8 @@ const ATLAS = (() => {
     const wake = () => { try { GM.ctx ??= new (window.AudioContext || window.webkitAudioContext)(); if (GM.ctx.state === "suspended") GM.ctx.resume().catch(() => {}); } catch { GM.ctx = null; } };
     root.addEventListener("pointerdown", wake); root.addEventListener("keydown", wake); main.querySelector(".at-body").addEventListener("pointerdown", wake);
     const toggle = () => { wake(); if (!GM.begun || !GM.on) { const first = !GM.begun; GM.begun = true; GM.fails = 0; if (first || (!GM.audio && !GM.yt)) gemGo(GM.cur, true); else { GM.on = true; GM.msg = ""; if (typeof soundStop === "function") soundStop(); if (D.cur) { D.cur = null; drawDock(); } gemPause(false); gemDraw(); } if (first && innerWidth <= 900) root.scrollIntoView({ behavior: motionOK() ? "smooth" : "auto", block: "start" }); } else { GM.on = false; gemPause(true); gemDraw(); } };
-    const skip = d => { const on = GM.on; GM.begun = GM.begun || on; GM.fails = 0; gemNext(d); };
-    const yearStep = d => { const y = Math.floor(GM.year), s = gemStops(GM.line), n = d > 0 ? s.find(g => g.yr > y) : s.filter(g => g.yr < y).pop(); if (n) gemGo(d > 0 ? n : s.find(g => g.yr === n.yr)); else gemNext(d); };
+    const skip = d => { const on = GM.on; GM.begun = GM.begun || on; GM.fails = 0; gemNext(d, true); };
+    const yearStep = d => { const y = Math.floor(GM.year), s = gemStops(GM.line), n = d > 0 ? s.find(g => g.yr > y) : s.filter(g => g.yr < y).pop(); if (n) gemGo(d > 0 ? n : s.find(g => g.yr === n.yr)); else gemNext(d, true); };
     root.addEventListener("click", ev => { const b = ev.target.closest("[data-gr],[data-line]"); if (!b) return; const k = b.dataset.gr;
       if (b.dataset.line) { const l = G.lines.find(x => x.id === b.dataset.line), s = gemStops(l); if (l !== GM.line && s.length) gemGo(s.find(g => g.at >= GM.year) && l.start <= GM.year ? s.find(g => g.at >= GM.year) : s[0]); return; }
       if (k === "start" || k === "play") { toggle(); if (k === "start") root.querySelector(".gr-pp").focus({ preventScroll: true }); } else if (k === "yt") gemYtSize(!grEl(".gr-yt").classList.contains("min")); else if (k === "prev") skip(-1); else if (k === "next") skip(1); else if ((k === "ff" || k === "rew") && ev.detail === 0) yearStep(k === "ff" ? 1 : -1); });

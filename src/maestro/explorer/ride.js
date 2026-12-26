@@ -318,16 +318,16 @@ const RIDE = (() => {
 
   function create(cv, fv) {
     const ctx = cv.getContext("2d"), fx = fv && fv.getContext("2d");
-    const S = { W: 0, H: 0, sill: 0, q: 1, cam: 0, speed: 0, want: 1, warp: 1, year: 1955, ride: "golden", place: "bombay", tod: "gold", t: 0, seed: 1, light: null, from: null, mixT: 1, still: false, wipe: 0, cost: 0, n: 0, pace: 1, wantPace: 1, bpm: 0, beat: 0, weather: "", wx: { rain: 0, over: 0, mist: 0, leaf: 0, petal: 0 } };
-    let sprites = new Map(), chunks = new Map(), movers = [], hills = null, sky = [], drops = [], noise = null, verge = null, routeLen = 1, foc = 1, hy = 0, hc = 2.5, top = 0;
+    const S = { W: 0, H: 0, sill: 0, q: 1, cam: 0, speed: 0, want: 1, warp: 1, year: 1955, ride: "golden", place: "bombay", tod: "gold", t: 0, seed: 1, light: null, from: null, mixT: 1, still: false, wipe: 0, cost: 0, n: 0, pace: 1, wantPace: 1, bpm: 0, beat: 0, weather: "", then: null, veil: 0, veilIn: 1, veilOut: 1, mixD: 5, fresh: false, wx: { rain: 0, over: 0, mist: 0, leaf: 0, petal: 0 } };
+    let sprites = new Map(), chunks = new Map(), movers = [], hills = null, marks = [], sky = [], drops = [], noise = null, verge = null, routeLen = 1, foc = 1, hy = 0, hc = 2.5, top = 0;
     const rd = () => RIDES[S.ride];
 
     // a sprite's day picture, and its night picture: the same shape in moon-blue shade with its own lights on
-    function sprite(name, v) {
-      const era = Math.floor(S.year / 10), key = name + v + (FACE[name] ? era : ""); let s = sprites.get(key); if (s) return s;
+    function sprite(name, v, year = S.year) {
+      const era = Math.floor(year / 10), key = name + v + (FACE[name] ? era : ""); let s = sprites.get(key); if (s) return s;
       const d = SPR[name]; if (!d) return null; const [w, h, draw] = d, res = clamp(760 / Math.max(w, h), 9, 44);
       const day = canvas(w * res, h * res), c = day.getContext("2d"); c.scale(res, res); c.translate(w / 2, h);
-      const g = pen(c, rng(hash(name) + v * 7919)); draw(g, { year: S.year });
+      const g = pen(c, rng(hash(name) + v * 7919)); draw(g, { year });
       const night = canvas(day.width, day.height), n = night.getContext("2d"); n.drawImage(day, 0, 0); n.globalCompositeOperation = "source-atop"; n.fillStyle = "rgba(16,24,60,.6)"; n.fillRect(0, 0, night.width, night.height);
       n.globalCompositeOperation = "lighter"; n.scale(res, res); n.translate(w / 2, h);
       for (const [x, y, a, b, f] of g.L) {
@@ -366,21 +366,38 @@ const RIDE = (() => {
     }
 
     // ---- the way: where each stretch begins and ends, and the things set out along it
-    function build() { const R = rd(); routeLen = R.route.reduce((a, x) => a + x[1], 0); chunks.clear(); movers = []; makeHills(); makeSky(); S.cam = (hash(S.seed) % 1000) / 1000 * R.route[0][1] * .5; }
+    function build() { const R = rd(); routeLen = R.route.reduce((a, x) => a + x[1], 0); chunks.clear(); movers = []; makeHills(); makeSky(); marks = [{ ...here() }]; S.cam = (hash(S.seed) % 1000) / 1000 * R.route[0][1] * .5; }
     function at(X) { const R = rd(); let m = ((X % routeLen) + routeLen) % routeLen; for (const [n, l] of R.route) { if (m < l) return n; m -= l; } return R.route[0][0]; }
-    const kind = X => stretchOf(at(X), S.place, S.year);
-    function spans(a, b) { const R = rd(), out = []; let x = Math.floor(a / routeLen) * routeLen; while (x < b) for (const [n, l] of R.route) { if (x + l > a && x < b) out.push([x, x + l, stretchOf(n, S.place, S.year)]); x += l; } return out; }
+    // Where the songs' places meet: a new song's country begins at a mark beyond what can be seen, and the ride
+    // rolls into it, so that nothing in view ever changes under one's eyes. The latest mark that covers X rules it.
+    const here = () => ({ place: S.place, year: S.year, spring: S.weather === "spring" });
+    const land = X => { for (let i = marks.length - 1; i > 0; i--) if (marks[i].d > 0 ? X >= marks[i].X : X < marks[i].X) return marks[i]; return marks[0]; };
+    const alike = (a, b) => a.place === b.place && a.spring === b.spring && Math.floor(a.year / 10) === Math.floor(b.year / 10) && a.year >= 1994 === b.year >= 1994;
+    function roll() {
+      const d = S.speed < -.5 ? -1 : 1, m = here(); if (!marks.length || alike(m, marks[marks.length - 1])) return;
+      m.d = d; m.X = S.cam + d * (S.W * .56 * 460 / foc + 30); if (marks.push(m) > 14) marks.shift();
+      for (const key of [...chunks.keys()]) { const b = Math.floor(key / 1e7 + .5), len = BAND[b][2], x = (key - b * 1e7) * len; if (d > 0 ? x + len > m.X : x < m.X) chunks.delete(key); }
+    }
+    const kind = X => { const m = land(X); return stretchOf(at(X), m.place, m.year); };
+    function spans(a, b) {
+      const R = rd(), out = []; let x = Math.floor(a / routeLen) * routeLen;
+      while (x < b) for (const [n, l] of R.route) {
+        if (x + l > a && x < b) { let p = x; for (const c of marks.map(m => m.X).filter(c => c > x && c < x + l).sort((i, j) => i - j).concat(x + l)) { if (c <= p) continue; const m = land((p + c) / 2), k = stretchOf(n, m.place, m.year), o = out[out.length - 1]; if (o && o[1] === p && o[2] === k && p > x) o[1] = c; else out.push([p, c, k]); p = c; } }
+        x += l;
+      }
+      return out;
+    }
     const BAND = [[7.5, 20, 40], [22, 62, 60], [66, 200, 120], [210, 460, 260]];
     const choose = (r, list) => { let s = 0; for (const x of list) s += x[1]; let k = r() * s; for (const x of list) if ((k -= x[1]) <= 0) return x[0]; return list[0][0]; };
     function chunk(b, i) {
       const key = b * 1e7 + i; let c = chunks.get(key); if (c) return c;
-      const [z0, z1, len] = BAND[b], r = rng(hash(`${S.ride}|${b}|${i}`)), out = [], X0 = i * len, k = kind(X0 + len / 2), K = STRETCH[k];
-      const put = (n, X, z, v = Math.floor(r() * 4), up = 0) => { if (SPR[n]) out.push({ n, X, z, v, up, f: !FACE[n] && !["cinema", "hoarding", "billboardLed", "motel", "gas"].includes(n) && r() < .5 }); };
+      const [z0, z1, len] = BAND[b], r = rng(hash(`${S.ride}|${b}|${i}`)), out = [], X0 = i * len, m = land(X0 + len / 2), k = kind(X0 + len / 2), K = STRETCH[k];
+      const put = (n, X, z, v = Math.floor(r() * 4), up = 0) => { if (SPR[n]) out.push({ n, X, z, v, up, y: m.year, f: !FACE[n] && !["cinema", "hoarding", "billboardLed", "motel", "gas"].includes(n) && r() < .5 }); };
       if (K.city) {
         const set = b === 1 ? K.city : K.tall;
         if (b === 1) { let x = X0; while (x < X0 + len) { const n = pick(r, set), w = SPR[n][0]; put(n, x + w / 2, (n === "tower" ? 44 : 27) + r() * 1.2); x += w * (K.tight ? .9 : 1) + (K.tight ? 0 : r() * 3); } if (r() < .55) put(pick(r, K.mark), X0 + r() * len, 42 + r() * 12); }
         else if (b === 2) { let x = X0; while (x < X0 + len) { const n = pick(r, set), w = SPR[n][0]; put(n, x + w / 2, 70 + r() * 60); x += w * (.8 + r() * .5); } }
-        else if (b === 3) { let x = X0; while (x < X0 + len) { const n = pick(r, set.concat(K.city)), w = SPR[n][0]; put(n, x + w / 2, 230 + r() * 160); x += w * (.7 + r() * .8); } if (S.place === "calcutta" && k !== "metro" && r() < .3) put("bridge", X0 + len / 2, 430); }
+        else if (b === 3) { let x = X0; while (x < X0 + len) { const n = pick(r, set.concat(K.city)), w = SPR[n][0]; put(n, x + w / 2, 230 + r() * 160); x += w * (.7 + r() * .8); } if (m.place === "calcutta" && k !== "metro" && r() < .3) put("bridge", X0 + len / 2, 430); }
         else { for (let q = 0; q < 6; q++) if (r() < .8) put(choose(r, K.near), X0 + r() * len, 19.5 + r() * 4); }
       } else {
         const wet = K.water, n = (K.rate[Math.min(b, 2)] || 0) * (b === 3 ? .55 : 1) * len / 100, list = b === 0 ? K.near : b === 1 ? K.mid : K.far;
@@ -388,7 +405,7 @@ const RIDE = (() => {
         if (b === 0 && K.row && !(wet && wet[0] < 8)) { const nm = pick(r, K.row), deep = hash(`${k}|${Math.floor(i / 3)}`) % 5; if (deep < 3) for (const z of (wet ? [Math.min(8.6, wet[0] - .4)] : [[10.5, 13, 16], [14, 17.5], [19, 21]][deep])) for (let x = X0; x < X0 + len; x += SPR[nm][0] * .92) put(nm, x, z + r() * .5); }
         if (b === 0 && K.wall) for (let x = X0; x < X0 + len; x += 6) out.push({ n: "parapet", X: x + 3, z: 7.4, v: 0, up: 0 });
         if (b === 0 && r() < .3) put(rd().window === "taxi" || rd().sway === "road" ? "kmstone" : "scrub", X0 + r() * len, 7);
-        if (S.weather === "spring" && b === 1 && !wet) for (let q = 0; q < 3; q++) put("blossom", X0 + r() * len, 24 + r() * 30);
+        if (m.spring && b === 1 && !wet) for (let q = 0; q < 3; q++) put("blossom", X0 + r() * len, 24 + r() * 30);
         if (b === 3 && wet && wet[1] > 400) out.length = 0;
         if (b === 3 && wet && wet[1] <= 400) for (let q = 0; q < 26; q++) put(pick(r, k === "lake" ? ["deodar", "pine", "poplar", "hillHouse"] : ["mango", "palm", "neem"]), X0 + r() * len, 270 + r() * 90);
       }
@@ -398,7 +415,7 @@ const RIDE = (() => {
 
     function lightNow(dt) {
       const to = TOD[S.tod], a = S.light || (S.light = blend(to, to, 1));
-      if (S.mixT < 1) { S.mixT = Math.min(1, S.mixT + dt / 5); S.light = blend(S.from, to, S.mixT); } else if (S.lightTod !== S.tod) { S.light = blend(to, to, 1); S.lightTod = S.tod; }
+      if (S.mixT < 1) { S.mixT = Math.min(1, S.mixT + dt / S.mixD); S.light = blend(S.from, to, ease(S.mixT)); } else if (S.lightTod !== S.tod) { S.light = blend(to, to, 1); S.lightTod = S.tod; }
       return weather(S.light || a, dt);
     }
     // the weather comes and goes over a few seconds; rain and cloud take the colour out of the sky
@@ -407,13 +424,14 @@ const RIDE = (() => {
       const k = Math.min(.8, Math.max(w.rain * .75, w.over * .7 * (1 - L.night * .6))), g = { ...L }, d = TOD[S.tod].night > .6 ? TOD.rainNight : TOD.rain;
       for (const c of ["top", "mid", "hor", "haze", "cloud"]) g[c] = mix(L[c], mix(d[c], L[c], .25), k); g.haze = mix(g.haze, "#e6e4dc", w.mist * .3 * (1 - L.night)); g.sunA = L.sunA * (1 - k); g.glow = L.glow * (1 - k); g.rain = Math.max(L.rain, w.rain); g.over = Math.max(L.over, w.over); g.land = L.land.map(v => v * (1 - .16 * k)); return g;
     }
-    function blend(a, b, t) { const o = {}; for (const k of ["top", "mid", "hor", "haze", "cloud"]) o[k] = mix(a[k], b[k], t); o.sun = b.sun && a.sun ? mix(a.sun, b.sun, t) : b.sun ? col(b.sun) : a.sun ? col(a.sun) : null; o.sunA = b.sun && a.sun ? 1 : b.sun ? t : a.sun ? 1 - t : 0; o.moon = t < .5 ? a.moon : b.moon; for (const k of ["sy", "night", "glow", "rain", "over"]) o[k] = lerp(a[k] || 0, b[k] || 0, t); o.land = a.land.map((v, i) => lerp(v, b.land[i], t)); return o; }
+    function blend(a, b, t) { const o = {}; for (const k of ["top", "mid", "hor", "haze", "cloud"]) o[k] = mix(a[k], b[k], t); o.sun = b.sun && a.sun ? mix(a.sun, b.sun, t) : b.sun ? col(b.sun) : a.sun ? col(a.sun) : null; const swap = a.sun && b.sun && !a.moon !== !b.moon; o.sunA = swap ? Math.abs(1 - 2 * t) : b.sun && a.sun ? 1 : b.sun ? t : a.sun ? 1 - t : 0; o.moon = !b.sun ? a.moon : !a.sun ? b.moon : t < .5 ? a.moon : b.moon; if (swap) o.sun = col(t < .5 ? a.sun : b.sun); for (const k of ["sy", "night", "glow", "rain", "over"]) o[k] = lerp(a[k] || 0, b[k] || 0, t); if (swap) o.sy = t < .5 ? a.sy : b.sy; o.land = a.land.map((v, i) => lerp(v, b.land[i], t)); return o; }
+    const ease = t => t * t * (3 - 2 * t);
 
     function frame(dt) {
-      const R = rd(), W = S.W, H = S.H; if (!W || !H) return;
+      if (S.then && S.veil >= 1) change(); const R = rd(), W = S.W, H = S.H; if (!W || !H) return;
       const real = dt; dt = Math.min(dt, .1); S.t += dt; S.built = performance.now(); S.short = false;
       S.speed += ((S.still ? 0 : S.want * S.warp) - S.speed) * Math.min(1, dt * (S.warp > 1 ? 4 : 1.3)); if (Math.abs(S.speed) < .002) S.speed = 0;
-      S.pace += (S.wantPace - S.pace) * Math.min(1, dt * .8); const v = R.kmh / 3.6 * S.speed * (S.warp === 1 ? S.pace : 1); S.cam += v * dt; const L = lightNow(dt), t = S.t;
+      S.pace += (S.wantPace - S.pace) * Math.min(1, dt * .8); S.kmh = lerp(S.kmh ?? R.kmh, R.kmh, Math.min(1, dt * .5)); const v = S.kmh / 3.6 * S.speed * (S.warp === 1 ? S.pace : 1); S.cam += v * dt; const L = lightNow(dt), t = S.t;
       hc = R.high || (R.sway === "road" ? 1.75 : 2.5);
       // the vehicle's own motion
       // where the beat is known, the wheels click in its time, one click to two beats
@@ -426,10 +444,23 @@ const RIDE = (() => {
       ctx.translate(W / 2 + bx, hy + by); ctx.rotate(rot); ctx.scale(1.02, 1.02); ctx.translate(-W / 2, -hy);
       drawSky(L, W, t); drawGround(L, W, H); drawThings(L, W, H, dt, v);
       ctx.setTransform(q, 0, 0, q, 0, 0); drawAir(L, W, H, dt, v, real); ahead(v);
-      cv.style.filter = R.film(S.year); if (fv) { fv.style.transform = `translate(${(-bx * .35).toFixed(2)}px,${(-by * .5).toFixed(2)}px)`; fv.style.filter = `brightness(${(1 - .5 * L.night).toFixed(2)})`; }
+      cv.style.filter = film(R.film(S.year), dt); if (fv) for (const f of old ? [old, fv] : [fv]) { f.style.transform = `translate(${(-bx * .35).toFixed(2)}px,${(-by * .5).toFixed(2)}px)`; f.style.filter = `brightness(${(1 - .5 * L.night).toFixed(2)})`; }
+      // the next vehicle's window comes over the last one, which then goes from under it
+      if (old) { S.fade += dt / S.fadeD; fv.style.opacity = ease(clamp(S.fade * 2, 0, 1)); old.style.opacity = 1 - ease(clamp(S.fade * 2 - 1, 0, 1)); if (S.fade >= 1) dropOld(); }
       // keep the ride smooth: draw fewer pixels where the machine is slow
       S.cost += dt * 1000; if (++S.n === 45) { const ms = S.cost / 45; S.cost = S.n = 0; if (S.auto && ms > 24 && S.q > .55) setQ(S.q * .82); }
     }
+    // the film stock turns slowly from one song's to the next
+    function film(to, dt) {
+      const v = { sepia: 0, saturate: 1, contrast: 1, brightness: 1, grayscale: 0, "hue-rotate": 0 }; for (const [, k, n] of String(to || "").matchAll(/([a-z-]+)\((-?[\d.]+)/g)) v[k] = +n;
+      const s = S.stock ??= { ...v }; for (const k in v) s[k] = lerp(s[k] ?? v[k], v[k], S.still || S.wipe > .9 ? 1 : Math.min(1, dt * .7)); return Object.keys(v).map(k => `${k}(${(+s[k].toFixed(3))}${k === "hue-rotate" ? "deg" : ""})`).join(" ");
+    }
+    let old = null;
+    const dropOld = () => { if (old) old.remove(); old = null; if (fv) fv.style.opacity = ""; };
+    function reframe(secs) { if (!fx) return; dropOld(); if (secs && fv.width && fv.parentNode) { old = fv.cloneNode(); old.getContext("2d").drawImage(fv, 0, 0); fv.before(old); S.fade = 0; S.fadeD = secs; fv.style.opacity = 0; } drawFrame(); }
+    // Another ride, or a jump by hand: mist closes over the land, far things first, the country and the vehicle
+    // change inside it, and it lifts again. The sky's light turns all the while.
+    function change() { const o = S.then, ride = o.ride !== S.ride; S.then = null; S.ride = o.ride; S.place = o.place; S.year = o.year; S.seed = o.seed; if (ride) sprites.clear(); build(); if (ride || S.mirror) reframe(S.veilOut); S.fresh = true; }
     function setQ(q) { S.q = q; cv.width = Math.round(S.W * q); cv.height = Math.round(S.H * q); }
 
     function drawSky(L, W, t) {
@@ -438,7 +469,7 @@ const RIDE = (() => {
       if (L.night > .6 && !(L.rain > .4)) { const r = rng(9); for (let i = 0; i < 150; i++) { const x = r() * W, y = top + r() * vh * .85, a = (L.night - .6) * 2 * (.35 + .65 * r()) * (.75 + .25 * Math.sin(t * (1 + r()) + i)); ctx.fillStyle = `rgba(255,250,235,${a})`; ctx.fillRect(x, y, r() < .12 ? 2 : 1.2, r() < .12 ? 2 : 1.2); } }
       if (L.sun && L.sunA > .01) { const x = W * .69, y = hy - vh * L.sy * .94, m = L.moon, rr = vh * (m ? .055 : .06 + .03 * (1 - L.sy)); ctx.globalAlpha = L.sunA; const q = ctx.createRadialGradient(x, y, 0, x, y, vh * (m ? .7 : 1.25)); q.addColorStop(0, css(L.sun, m ? .5 : .85)); q.addColorStop(.12, css(L.sun, m ? .18 : .3 * L.glow)); q.addColorStop(1, css(L.sun, 0)); ctx.fillStyle = q; ctx.fillRect(-40, -40, W + 80, hy + 60); ctx.fillStyle = css(L.sun); ctx.beginPath(); ctx.arc(x, y, rr, 0, TAU); ctx.fill(); if (m) { ctx.fillStyle = "rgba(150,160,190,.22)"; for (const [a, b, c] of [[-.3, -.2, .22], [.2, .1, .3], [-.1, .45, .16], [.35, -.4, .12]]) { ctx.beginPath(); ctx.arc(x + a * rr, y + b * rr, c * rr, 0, TAU); ctx.fill(); } } ctx.globalAlpha = 1; }
       const cover = L.rain || L.over; for (const c of sky) { const w = c.c.width * c.k * W / 900 * (1 + cover * .9), h = c.c.height * c.k * W / 900 * (1 + cover * .5), x = ((c.x * (W + w * 2) - S.cam * .05 * c.v - t * 3 * c.v) % (W + w * 2) + W + w * 2) % (W + w * 2) - w; tint(c.c, L.cloud); ctx.globalAlpha = lerp(.72, .95, cover) * (1 - .45 * L.night); ctx.drawImage(tinted(c, L.cloud), x, top + c.y * vh * (1 - cover * .4) - h * .4, w, h); } ctx.globalAlpha = 1;
-      if (L.night < .4 && !cover) { ctx.strokeStyle = css(mix(L.top, "#1a1a24", .55), .6); ctx.lineWidth = 1.4; for (let i = 0; i < 7; i++) { const x = ((W * 1.3 - (t * 14 + i * 26 + Math.sin(i * 9) * 20)) % (W * 1.5) + W * 1.5) % (W * 1.5) - W * .1, y = top + vh * (.36 + .05 * Math.sin(i * 2.3) + .02 * Math.sin(t + i)), f = Math.sin(t * 6 + i) * 2.4; ctx.beginPath(); ctx.moveTo(x - 6, y - 2 - f); ctx.quadraticCurveTo(x - 2, y - 3, x, y); ctx.quadraticCurveTo(x + 2, y - 3, x + 6, y - 2 - f); ctx.stroke(); } }
+      if (L.night < .4 && !cover) { ctx.strokeStyle = css(mix(L.top, "#1a1a24", .55), .6 * clamp((.4 - L.night) * 6, 0, 1)); ctx.lineWidth = 1.4; for (let i = 0; i < 7; i++) { const x = ((W * 1.3 - (t * 14 + i * 26 + Math.sin(i * 9) * 20)) % (W * 1.5) + W * 1.5) % (W * 1.5) - W * .1, y = top + vh * (.36 + .05 * Math.sin(i * 2.3) + .02 * Math.sin(t + i)), f = Math.sin(t * 6 + i) * 2.4; ctx.beginPath(); ctx.moveTo(x - 6, y - 2 - f); ctx.quadraticCurveTo(x - 2, y - 3, x, y); ctx.quadraticCurveTo(x + 2, y - 3, x + 6, y - 2 - f); ctx.stroke(); } }
       if (hills) { const hh = vh * hills.h * 2.6, ww = hh * 2400 / 420 * HW, ox = ((S.cam * .035 * foc / 900) % ww + ww) % ww; for (let x = -ox - 40; x < W + 40; x += ww) { ctx.drawImage(hills.c, x, hy - hh + 1, ww + 1, hh); if (L.night > .03) { ctx.globalAlpha = L.night; ctx.drawImage(hills.n, x, hy - hh + 1, ww + 1, hh); ctx.globalAlpha = 1; } } const f = ctx.createLinearGradient(0, hy - hh, 0, hy); f.addColorStop(0, css(L.haze, .02)); f.addColorStop(1, css(L.haze, .6)); ctx.fillStyle = f; ctx.fillRect(-40, hy - hh, W + 80, hh + 2); }
     }
     const tint = () => {}, tinted = (c, colr) => { const k = colr.map(v => v >> 4).join(); if (c.k2 !== k) { c.k2 = k; c.t ??= canvas(c.c.width, c.c.height); const x = c.t.getContext("2d"); x.globalCompositeOperation = "source-over"; x.clearRect(0, 0, c.t.width, c.t.height); x.drawImage(c.c, 0, 0); x.globalCompositeOperation = "source-atop"; x.fillStyle = css(colr); x.fillRect(0, 0, c.t.width, c.t.height); } return c.t; };
@@ -461,10 +492,10 @@ const RIDE = (() => {
       for (const [a, b, n] of spans(S.cam - 900, S.cam + 900)) { const w = STRETCH[n].water, pools = STRETCH[n].pools; if (w) water(L, a, b, w[0], w[1]); if (pools) for (let X = Math.ceil(a / 90) * 90; X < b - 40; X += 90) if (hash(X) % 3) water(L, X, X + 26 + hash(X + 1) % 34, 25, 44, 1); }
       // the road beside us, where there is one
       for (const [a, b, n] of spans(S.cam - 60, S.cam + 60)) { const K = STRETCH[n], xa = Math.max(-50, PX(a, 17)), xb = Math.min(W + 50, PX(b, 17)); if (xb <= xa || !(K.road || K.lane)) continue; const y0 = PY(K.road ? 9.5 : 15.5), y1 = PY(K.road ? 19 : 18.5); ctx.fillStyle = css(lit(K.road ? "#5d5c62" : "#b0936c", L, 14)); ctx.fillRect(xa, y1, xb - xa, y0 - y1); if (K.road) { ctx.fillStyle = css(lit("#b9b2a2", L, 14)); ctx.fillRect(xa, y1 - 2, xb - xa, 3); ctx.fillStyle = css(lit("#e6dfc8", L, 14), .7); const y = PY(13.4), len = 3; for (let X = Math.floor((S.cam - 60) / 9) * 9; X < S.cam + 60; X += 9) { const p = PX(X, 13.4); if (p > xa - 200 && p < xb) ctx.fillRect(p, y, len * foc / 13.4, 3); } } }
-      if (L.night > .4) for (const [a, b, n] of spans(S.cam - 60, S.cam + 60)) if (STRETCH[n].city) { const xa = Math.max(-50, PX(a, 17)), xb = Math.min(W + 50, PX(b, 17)), y1 = PY(24), y0 = PY(7.6), wet = L.rain > .4 ? 1 : .4; if (xb <= xa) continue; ctx.save(); ctx.beginPath(); ctx.rect(xa, y1, xb - xa, y0 - y1); ctx.clip(); ctx.globalCompositeOperation = "lighter"; const gap = 7, zz = 22; for (let X = Math.floor((S.cam - 34) / gap) * gap; X < S.cam + 34; X += gap) { const h = hash(X), x = PX(X + (h % 50) / 10, zz), w = 14 + h % 46, f = ["#ffb45a", "#ff8a4a", "#ffd79a", "#6fc6ff", "#ff5a7a"][h % 11 > 8 ? h % 5 : h % 3], q = ctx.createLinearGradient(0, y1, 0, y0), al = L.night * wet * (.2 + .16 * Math.sin(S.t * 5 + h)); q.addColorStop(0, css(f, al)); q.addColorStop(1, css(f, 0)); ctx.fillStyle = q; ctx.beginPath(); ctx.moveTo(x + w * .2, y1); ctx.lineTo(x + w * .8, y1); ctx.quadraticCurveTo(x + w * 1.15, (y0 + y1) / 2, x + w * .6, y0); ctx.lineTo(x + w * .4, y0); ctx.quadraticCurveTo(x - w * .15, (y0 + y1) / 2, x + w * .2, y1); ctx.fill(); ctx.fillStyle = css(f, al * .3); for (let k = 0; k < 5; k++) ctx.fillRect(x - 5 + 3 * Math.sin(S.t * 3 + k + h), y1 + (y0 - y1) * (.12 + k * .17), w + 10, 1.6); } ctx.restore(); }
+      if (L.night > .4) for (const [a, b, n] of spans(S.cam - 60, S.cam + 60)) if (STRETCH[n].city) { const xa = Math.max(-50, PX(a, 17)), xb = Math.min(W + 50, PX(b, 17)), y1 = PY(24), y0 = PY(7.6), wet = L.rain > .4 ? 1 : .4; if (xb <= xa) continue; ctx.save(); ctx.beginPath(); ctx.rect(xa, y1, xb - xa, y0 - y1); ctx.clip(); ctx.globalCompositeOperation = "lighter"; const gap = 7, zz = 22; for (let X = Math.floor((S.cam - 34) / gap) * gap; X < S.cam + 34; X += gap) { const h = hash(X), x = PX(X + (h % 50) / 10, zz), w = 14 + h % 46, f = ["#ffb45a", "#ff8a4a", "#ffd79a", "#6fc6ff", "#ff5a7a"][h % 11 > 8 ? h % 5 : h % 3], q = ctx.createLinearGradient(0, y1, 0, y0), al = L.night * clamp((L.night - .4) * 8, 0, 1) * wet * (.2 + .16 * Math.sin(S.t * 5 + h)); q.addColorStop(0, css(f, al)); q.addColorStop(1, css(f, 0)); ctx.fillStyle = q; ctx.beginPath(); ctx.moveTo(x + w * .2, y1); ctx.lineTo(x + w * .8, y1); ctx.quadraticCurveTo(x + w * 1.15, (y0 + y1) / 2, x + w * .6, y0); ctx.lineTo(x + w * .4, y0); ctx.quadraticCurveTo(x - w * .15, (y0 + y1) / 2, x + w * .2, y1); ctx.fill(); ctx.fillStyle = css(f, al * .3); for (let k = 0; k < 5; k++) ctx.fillRect(x - 5 + 3 * Math.sin(S.t * 3 + k + h), y1 + (y0 - y1) * (.12 + k * .17), w + 10, 1.6); } ctx.restore(); }
       // the verge that rushes by under the window: too fast to see, so it is drawn as streaks
       // from a car or bus the near lane with its painted edge, from a train the other track on its bed of stones
-      const K0 = STRETCH[kind(S.cam)], v0 = PY(9), R = rd(), road = R.sway === "road" || R.sway === "rough" && R.window !== "boxcar" || R.window === "coach", wet = K0.water && K0.water[0] < 7, grass = K0.city ? "#75706a" : wet ? "#55606a" : "#76834c";
+      const K0 = STRETCH[kind(S.cam)], v0 = PY(9), R = rd(), road = R.sway === "road" || R.sway === "rough" && R.window !== "boxcar" || R.window === "coach", wet = K0.water && K0.water[0] < 7, grass = S.verge = mix(S.verge || "#76834c", K0.city ? "#75706a" : wet ? "#55606a" : "#76834c", .03);
       const gg = ctx.createLinearGradient(0, v0, 0, H); gg.addColorStop(0, css(lit(grass, L, 9))); gg.addColorStop(.3, css(lit(road ? "#6d6a68" : "#8a847c", L, 7))); gg.addColorStop(1, css(lit(road ? "#4c4b52" : "#6b665f", L, 4))); ctx.fillStyle = gg; ctx.fillRect(-40, v0 - 1, W + 80, H - v0 + 40);
       verge ??= vergeTile(); for (const [z0, z1] of [[9, 7.2], [7.2, 5]]) { const y = PY(z0), h = PY(z1) - y, s = foc / z1 / 34, w = 1024 * s, ox = ((S.cam * foc / z1) % w + w) % w; ctx.globalAlpha = (road ? .45 : .8) * (1 - .55 * L.night); for (let x = -ox - 40; x < W + 40; x += w) ctx.drawImage(verge, x, y, w + 1, h + 1); }
       ctx.globalAlpha = 1; if (road) { ctx.fillStyle = css(lit("#ece4cc", L, 6), .8); ctx.fillRect(-40, PY(7.6), W + 80, Math.max(2, foc / 7.6 * .035)); }
@@ -494,12 +525,12 @@ const RIDE = (() => {
       movers = movers.filter(m => { m.X += m.s * dt * Math.min(1.4, .4 + Math.abs(S.speed)); return Math.abs(m.X - S.cam) < W * .62 * m.z / foc + 26; }); for (const m of movers) list.push(m);
       list.sort((a, b) => b.z - a.z);
       const cuts = [205, 64, 24]; let c = 0;
-      const haze = z => { const y = PY(z), h = hy - top, a = (z > 150 ? .5 : z > 50 ? .3 : .12) + (L.rain || 0) * .14 + S.wx.mist * .3, g = ctx.createLinearGradient(0, hy - h * .5, 0, y); g.addColorStop(0, css(L.haze, 0)); g.addColorStop(.62, css(L.haze, a)); g.addColorStop(1, css(L.haze, a * .5)); ctx.fillStyle = g; ctx.fillRect(-40, hy - h * .5, W + 80, y - hy + h * .5); };
-      for (const o of list) { if (S.wipe > .7 && performance.now() - S.built > 40) { S.short = true; break; } while (c < cuts.length && o.z < cuts[c]) haze(cuts[c++]); const s = sprite(o.n, o.v); if (s) { if (o.z < 60 && L.night < .7 && !["parapet", "shikara", "houseboat", "dhow", "yacht"].includes(o.n) && s.h > 1.5) { const w = s.w * foc / o.z; ctx.fillStyle = `rgba(20,20,30,${.2 * (1 - L.night)})`; ctx.beginPath(); ctx.ellipse(PX(o.X, o.z) - w * .06, PY(o.z), w * .42, foc / o.z * .32, 0, 0, TAU); ctx.fill(); } put(s, o.X, o.z, L, o.f, o.up); } }
+      const haze = z => { const y = PY(z), h = hy - top, a = Math.min(1, (z > 150 ? .5 : z > 50 ? .3 : .12) + (L.rain || 0) * .14 + S.wx.mist * .3 + ease(S.veil) * (z > 150 ? 1.4 : z > 50 ? .9 : .5)), g = ctx.createLinearGradient(0, hy - h * .5, 0, y); g.addColorStop(0, css(L.haze, 0)); g.addColorStop(.62, css(L.haze, a)); g.addColorStop(1, css(L.haze, a * .5)); ctx.fillStyle = g; ctx.fillRect(-40, hy - h * .5, W + 80, y - hy + h * .5); };
+      for (const o of list) { if ((S.wipe > .7 || S.fresh) && performance.now() - S.built > 40) { S.short = true; break; } while (c < cuts.length && o.z < cuts[c]) haze(cuts[c++]); const s = sprite(o.n, o.v, o.y); if (s) { if (o.z < 60 && L.night < .7 && !["parapet", "shikara", "houseboat", "dhow", "yacht"].includes(o.n) && s.h > 1.5) { const w = s.w * foc / o.z; ctx.fillStyle = `rgba(20,20,30,${.2 * (1 - L.night)})`; ctx.beginPath(); ctx.ellipse(PX(o.X, o.z) - w * .06, PY(o.z), w * .42, foc / o.z * .32, 0, 0, TAU); ctx.fill(); } put(s, o.X, o.z, L, o.f, o.up); } }
       while (c < cuts.length) haze(cuts[c++]);
       lines(L, W, H, K);
       // sunlight over everything when the sun is low
-      if (L.sun && !L.moon && L.glow > .8) { const x = W * .69, y = hy - (hy - top) * L.sy, g = ctx.createRadialGradient(x, y, 0, x, y, W * .6); g.addColorStop(0, css(L.sun, .15 * L.sunA * (L.glow - .4))); g.addColorStop(1, css(L.sun, 0)); ctx.globalCompositeOperation = "lighter"; ctx.fillStyle = g; ctx.fillRect(-40, -40, W + 80, H + 80); ctx.globalCompositeOperation = "source-over"; }
+      if (L.sun && !L.moon && L.glow > .8) { const x = W * .69, y = hy - (hy - top) * L.sy, g = ctx.createRadialGradient(x, y, 0, x, y, W * .6); g.addColorStop(0, css(L.sun, .15 * L.sunA * (L.glow - .4) * Math.min(1, (L.glow - .8) * 9))); g.addColorStop(1, css(L.sun, 0)); ctx.globalCompositeOperation = "lighter"; ctx.fillStyle = g; ctx.fillRect(-40, -40, W + 80, H + 80); ctx.globalCompositeOperation = "source-over"; }
     }
     // poles and their wires, which dip and climb as they go by; bridge steel and tunnels
     function lines(L, W, H, K) {
@@ -512,7 +543,7 @@ const RIDE = (() => {
     // paint what comes into view next, a little on each frame, so that nothing has to be painted in a hurry
     function ahead(v) {
       if (!v) return; const t0 = performance.now(), W = S.W, d = Math.sign(v);
-      for (let b = 0; b < 4; b++) { const [, z1, len] = BAND[b], half = W * .52 * z1 / foc + 20, i = Math.floor((S.cam + d * half) / len); for (const k of [i, i + d]) for (const o of chunk(b, k)) { sprite(o.n, o.v); if (performance.now() - t0 > 5) return; } }
+      for (let b = 0; b < 4; b++) { const [, z1, len] = BAND[b], half = W * .52 * z1 / foc + 20, i = Math.floor((S.cam + d * half) / len); for (const k of [i, i + d]) for (const o of chunk(b, k)) { sprite(o.n, o.v, o.y); if (performance.now() - t0 > 5) return; } }
     }
     function drawAir(L, W, H, dt, v, real) {
       const R = rd();
@@ -526,7 +557,11 @@ const RIDE = (() => {
       // mist lying on the fields
       if (S.wx.mist > .02) for (let i = 0; i < 6; i++) { const w = W * (.5 + i % 3 * .16), x = ((i * W * .37 - S.cam * (3 + i) - S.t * 6) % (W + w) + W + w) % (W + w) - w, y = hy + (H - hy - S.sill) * (.02 + i * .07), h = (hy - top) * .2, g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, css(mix(L.haze, "#ffffff", .3 * (1 - L.night)), .4 * S.wx.mist)); g.addColorStop(1, css(L.haze, 0)); ctx.save(); ctx.translate(x + w / 2, y); ctx.scale(w / 2, h); ctx.fillStyle = g; ctx.fillRect(-1, -1, 2, 2); ctx.restore(); }
       if (S.warp !== 1 && Math.abs(S.speed) > 3) { ctx.globalAlpha = clamp((Math.abs(S.speed) - 3) / 14, 0, .5); verge ??= vergeTile(); for (let i = 0; i < 3; i++) { const ox = (S.cam * (60 + i * 45)) % 1024; ctx.drawImage(verge, ((ox % 1024) + 1024) % 1024 / 2, 0, 512, 96, 0, hy - (hy - top) * .3 + i * (H - hy) * .4, W, (H - hy) * .5); } ctx.globalAlpha = 1; }
-      noise ??= noiseTile(); if (R.grain || R.old || S.year < 1965) { ctx.globalAlpha = R.old ? .85 : R.grain ? .5 : .38; const o = Math.floor(S.t * 16) * 53 % 180; for (let x = -o; x < W; x += 180) for (let y = -(o * 7 % 180); y < H; y += 180) ctx.drawImage(noise, x, y); ctx.globalAlpha = 1; }
+      if (S.then || S.veil > 0) {
+        const e = ease(S.veil), g = ctx.createLinearGradient(0, top, 0, H - S.sill); g.addColorStop(0, css(mix(L.mid, L.haze, .5), e)); g.addColorStop(.56, css(mix(L.haze, L.hor, .3), e)); g.addColorStop(1, css(L.haze, e)); ctx.fillStyle = g; if (e > 0) ctx.fillRect(0, 0, W, H);
+        if (S.then) S.veil = Math.min(1, S.veil + dt / S.veilIn); else if (S.fresh && S.short) S.veil = 1; else { S.fresh = false; S.veil = Math.max(0, S.veil - dt / S.veilOut); }
+      }
+      noise ??= noiseTile(); const grit = R.old ? .85 : R.grain ? .5 : S.year < 1965 ? .38 : 0; S.grit = lerp(S.grit ?? grit, grit, Math.min(1, dt * .7)); if (S.grit > .02) { ctx.globalAlpha = S.grit; const o = Math.floor(S.t * 16) * 53 % 180; for (let x = -o; x < W; x += 180) for (let y = -(o * 7 % 180); y < H; y += 180) ctx.drawImage(noise, x, y); ctx.globalAlpha = 1; }
       if (R.old) { const f = Math.floor(S.t * 14), r = rng(f); ctx.fillStyle = `rgba(255,240,210,${r() * .06})`; ctx.fillRect(0, 0, W, H); for (let i = 0; i < 2; i++) if (r() < .4) { ctx.fillStyle = "rgba(255,248,225,.24)"; ctx.fillRect(r() * W, 0, 1, H); } if (r() < .25) { ctx.fillStyle = "rgba(20,10,5,.5)"; ctx.beginPath(); ctx.ellipse(r() * W, r() * H, 1 + r() * 4, 1 + r() * 3, 0, 0, TAU); ctx.fill(); } }
       if (S.wipe > 0) { if (!S.short) S.wipe = Math.max(0, S.wipe - real * 1.1); ctx.fillStyle = `rgba(6,5,8,${Math.min(1, S.wipe * 1.3)})`; ctx.fillRect(0, 0, W, H); }
     }
@@ -579,16 +614,20 @@ const RIDE = (() => {
 
     return {
       S, frame, night: () => S.light ? S.light.night : 0,
-      resize(w, h, sill) { S.W = w; S.H = h; S.sill = sill; S.qMax = Math.min(1.5, devicePixelRatio || 1) * (w > 1700 ? .8 : 1); S.auto = true; top = w < 700 ? 14 : 24; const vh = h - sill - top; hy = top + vh * .56; foc = Math.max(vh * 1.12, w * .52); setQ(Math.min(S.q || 1, S.qMax) === S.q && S.n ? S.q : S.qMax); drops = []; drawFrame(); },
-      // the song's ride, place, year and light; a new ride fades in, the same ride lets its light turn slowly
+      resize(w, h, sill) { S.W = w; S.H = h; S.sill = sill; S.qMax = Math.min(1.5, devicePixelRatio || 1) * (w > 1700 ? .8 : 1); S.auto = true; top = w < 700 ? 14 : 24; const vh = h - sill - top; hy = top + vh * .56; foc = Math.max(vh * 1.12, w * .52); setQ(Math.min(S.q || 1, S.qMax) === S.q && S.n ? S.q : S.qMax); drops = []; reframe(0); },
+      // The song's ride, place, year and light. `auto` (the ride went on by itself) turns everything slowly: on the
+      // same ride the light and weather over some ten seconds, and the new place comes up along the way; another
+      // ride comes through mist. A jump by hand does the same quickly; `cut` (running through the years) at once.
       set(o) {
-        const other = o.ride && o.ride !== S.ride || !S.light, place = o.place && o.place !== S.place || (o.weather || "") !== S.weather; S.weather = o.weather || ""; if (o.pace) S.wantPace = o.pace; S.bpm = 0; if (o.year) S.year = o.year; if (o.place) S.place = o.place; if (o.seed != null) S.seed = o.seed;
-        if (o.tod && o.tod !== S.tod) { S.from = S.light || TOD[S.tod]; if (S.from === S.light) S.from = { ...S.light, sun: S.light.sun }; S.tod = o.tod; S.mixT = other || S.still ? 1 : 0; S.lightTod = null; }
-        if (other) { if (o.ride) S.ride = o.ride; sprites.clear(); S.light = null; S.wipe = S.still ? 0 : 1; build(); drawFrame(); }
-        else if (place) for (const key of [...chunks.keys()]) { const b = Math.floor(key / 1e7 + .5), i = key - b * 1e7; if (Math.abs(i * BAND[b][2] - S.cam) > S.W * .55 * BAND[b][1] / foc) chunks.delete(key); }
+        const n = { ride: o.ride || S.ride, place: o.place || S.place, year: o.year || S.year, seed: o.seed ?? S.seed }, first = !S.light, now = first || S.still || o.cut, ride = n.ride !== S.ride, was = here();
+        S.weather = o.weather || ""; if (o.pace) S.wantPace = o.pace; S.bpm = 0; S.veilIn = o.auto ? 3 : .7; S.veilOut = o.auto ? 4 : 1.3;
+        if (o.tod && o.tod !== S.tod) { S.from = S.light || TOD[S.tod]; S.tod = o.tod; S.mixT = now ? 1 : 0; S.mixD = !o.auto ? 2 : ride ? 7 : 10; S.lightTod = null; if (!now && !ride && S.mirror) reframe(S.mixD); }
+        if (now && (ride || first)) { S.then = null; S.veil = 0; Object.assign(S, n); sprites.clear(); S.light = null; S.wipe = S.still ? 0 : 1; build(); reframe(0); }
+        else if (ride || !now && !o.auto && !alike(was, { ...n, spring: S.weather === "spring" })) S.then = n;
+        else { S.then = null; Object.assign(S, n); roll(); }
       },
-      setYear(y) { if (Math.floor(y / 5) !== Math.floor(S.year / 5)) for (const key of [...chunks.keys()]) { const b = Math.floor(key / 1e7 + .5), i = key - b * 1e7; if (i * BAND[b][2] > S.cam + S.W * .55 * BAND[b][1] / foc) chunks.delete(key); } S.year = y; },
-      here: () => kind(S.cam), destroy() { sprites.clear(); chunks.clear(); } };
+      setYear(y) { S.then = null; const far = Math.floor(y / 5) !== Math.floor(S.year / 5); S.year = y; if (far) roll(); },
+      here: () => kind(S.cam), veiled: () => S.veil, destroy() { dropOld(); sprites.clear(); chunks.clear(); } };
   }
   // which ride a wave takes; a wave not named here, and songs in no wave, ride by their country
   const WAVE = { "bw-early-sound": "steam", "bw-golden-age": "golden", "bw-romantic-musicals": "hills", "bw-classic": "taxi", "bw-new-bollywood": "express", "bw-mumbai-noir": "local", "bw-ott": "metro", "mw-partition": "painted", "mw-nashville-sound": "pickup", "mw-folk-protest": "boxcar", "mw-british-invasion": "british", "mw-mambo-bolero": "mambo" };
