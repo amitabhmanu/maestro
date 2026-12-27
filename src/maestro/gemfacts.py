@@ -13,7 +13,8 @@ the same facts, and applies the audit's ledger last, so a rebuild keeps every co
   raga      as names; "-" when none is sure
   place     places of the atlas (`places.tsv` ids), where a tag has the wrong one
   archive, youtube                 "-" takes a recording or video of another song away; a YouTube id puts there a video
-            that another tag holds
+            that another tag holds, or one the gem recordings search found (`gem_videos`: checked in the YouTube ledger);
+            an Internet Archive "identifier/file" puts there that recording
   take      what the video plays, when it is the song but not the recording of the year shown ("live, 1996")
 `gem_names.tsv` (spelling, name): one name for each person, and credit lines that are not names."""
 
@@ -23,6 +24,7 @@ import csv
 import re
 from functools import lru_cache
 from pathlib import Path
+from urllib.parse import quote
 from typing import Any
 
 from .resolve import fold, skeleton
@@ -117,10 +119,12 @@ def _same_song(a: dict[str, Any], b: dict[str, Any]) -> bool:
 
 
 def settle(rows: list[dict[str, Any]], fixes: dict[tuple[str, str], dict[str, str]] | None = None,
-           names: dict[str, list[str]] | None = None, famous: set[str] | frozenset[str] = frozenset()) -> list[dict[str, Any]]:
+           names: dict[str, list[str]] | None = None, famous: set[str] | frozenset[str] = frozenset(),
+           found: dict[str, dict[str, str]] | None = None) -> list[dict[str, Any]]:
     """Join the rows of one song (`j`, the song's number) and give them one set of facts; `full` is the longest title
-    they had. `famous` holds the names with a canon here, whose spelling wins."""
-    fixes, names = fixes or {}, names or {}
+    they had. `famous` holds the names with a canon here, whose spelling wins. `found` ({YouTube id: {"v": watch
+    link, "e": embed when it may be embedded}}) holds the videos a `youtube` fix may name that no tag holds."""
+    fixes, names, found = fixes or {}, names or {}, found or {}
     fixed: list[dict[str, Any]] = []
     videos = {g["v"][-11:]: {k: g[k] for k in ("v", "e") if g.get(k)} for g in rows if "youtube" in (g.get("v") or "")}
     for g in rows:
@@ -148,9 +152,16 @@ def settle(rows: list[dict[str, Any]], fixes: dict[tuple[str, str], dict[str, st
                 if g.get("e") and not keep(g["e"]):
                     del g["e"]
                 if field == "youtube" and value != "-":
-                    if value not in videos:
+                    if value not in videos and value not in found:
                         raise ValueError(f"{g['canon']} {g['unit']}: no tag holds the video {value}")
-                    g.update(videos[value])
+                    g.update({**videos.get(value, {}), **found.get(value, {})})
+                elif field == "archive" and value != "-":
+                    if "/" not in value.strip("/"):
+                        raise ValueError(f"{g['canon']} {g['unit']}: an archive fix names identifier/file, not {value}")
+                    path = quote(value.strip("/"))
+                    g.update({"a": "https://archive.org/download/" + path,
+                              "ap": "https://archive.org/details/" + path.split("/")[0],
+                              "e": "https://archive.org/embed/" + path})
         g.update(now)
         fixed.append({**now, "song": fix.get("song")})
     # tags of one song
