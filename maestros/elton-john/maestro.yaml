@@ -6,6 +6,7 @@ identity:
   name: "Elton John"
   slug: elton-john
   ids: {wikidata: "Q2808", musicbrainz: "b83bc61f-8451-4a5d-8b8e-7e9ed295e822", discogs: "57103", viaf: "84034533", isni: "0000000109201181"}
+  misdated_releases: {"c59c191f-6d74-414d-a1dd-612fa5d318e4": null, "8c6466f4-f2d4-457c-bfba-7383b1478f21": null}  # MusicBrainz has these at the wrong date: the right year, or null to ignore it
   variants: ["Elton John", "Lord Choc Ice", "Tripe", "Elton Hercules John né Reginald Kenneth Dwight", "Rockaday Johnnie", "Prince Rhino", "Dinah Card", "Nancy Treadlight", "Ann Orson"]
   namesakes: ["not checked yet"]
   active: [1962, 2026]

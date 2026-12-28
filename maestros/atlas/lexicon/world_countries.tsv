@@ -1,0 +1,608 @@
+# Countries and past states that Wikidata gives musicians as citizenship (P27) or origin (P495), each in one region of places.tsv.
+# Drafted from Wikidata continent and coordinates with corrections for past states; the Caucasus sits with Europe except Azerbaijan, Central Asia with the Middle East.
+wikidata	name	region
+Q30	United States	north-america
+Q17	Japan	east-asia
+Q145	United Kingdom	europe
+Q142	France	europe
+Q183	Germany	europe
+Q34	Sweden	europe
+Q668	India	south-asia
+Q29	Spain	europe
+Q20	Norway	europe
+Q38	Italy	europe
+Q33	Finland	europe
+Q16	Canada	north-america
+Q884	South Korea	east-asia
+Q15180	Soviet Union	europe
+Q36	Poland	europe
+Q29999	Kingdom of the Netherlands	europe
+Q155	Brazil	latin-america
+Q28	Hungary	europe
+Q159	Russia	europe
+Q801	Israel	mena
+Q408	Australia	oceania
+Q31	Belgium	europe
+Q756617	Kingdom of Denmark	europe
+Q40	Austria	europe
+Q414	Argentina	latin-america
+Q34266	Russian Empire	europe
+Q213	Czech Republic	europe
+Q129286	British Raj	south-asia
+Q172579	Kingdom of Italy	europe
+Q252	Indonesia	southeast-asia
+Q41	Greece	europe
+Q191	Estonia	europe
+Q1775277	Dominion of India	south-asia
+Q174193	United Kingdom of Great Britain and Ireland	europe
+Q39	Switzerland	europe
+Q96	Mexico	latin-america
+Q148	People's Republic of China	east-asia
+Q212	Ukraine	europe
+Q33946	Czechoslovakia	europe
+Q27	Republic of Ireland	europe
+Q188712	Empire of Japan	east-asia
+Q865	Taiwan	east-asia
+Q43	Turkey	mena
+Q55	Netherlands	europe
+Q843	Pakistan	south-asia
+Q218	Romania	europe
+Q298	Chile	latin-america
+Q219	Bulgaria	europe
+Q902	Bangladesh	south-asia
+Q215	Slovenia	europe
+Q45	Portugal	europe
+Q833	Malaysia	southeast-asia
+Q1033	Nigeria	africa
+Q664	New Zealand	oceania
+Q794	Iran	mena
+Q869	Thailand	southeast-asia
+Q131964	Austrian Empire	europe
+Q79	Egypt	mena
+Q35	Denmark	europe
+Q419	Peru	latin-america
+Q83286	Socialist Federal Republic of Yugoslavia	europe
+Q189	Iceland	europe
+Q258	South Africa	africa
+Q533534	Cisleithania	europe
+Q28513	Austria–Hungary	europe
+Q928	Philippines	southeast-asia
+Q16957	East Germany	europe
+Q403	Serbia	europe
+Q766	Jamaica	latin-america
+Q211	Latvia	europe
+Q27306	Kingdom of Prussia	europe
+Q224	Croatia	europe
+Q241	Cuba	latin-america
+Q77	Uruguay	latin-america
+Q184	Belarus	europe
+Q1206012	German Reich	europe
+Q739	Colombia	latin-america
+Q161885	Kingdom of Great Britain	europe
+Q214	Slovakia	europe
+Q12560	Ottoman Empire	mena
+Q227	Azerbaijan	mena
+Q37	Lithuania	europe
+Q1054923	British Hong Kong	east-asia
+Q837	Nepal	south-asia
+Q717	Venezuela	latin-america
+Q881	Vietnam	southeast-asia
+Q854	Sri Lanka	south-asia
+Q399	Armenia	europe
+Q191077	Kingdom of Yugoslavia	europe
+Q889	Afghanistan	south-asia
+Q822	Lebanon	mena
+Q225	Bosnia and Herzegovina	europe
+Q12548	Holy Roman Empire	europe
+Q62633	Grand Duchy of Finland	europe
+Q8646	Hong Kong	east-asia
+Q4948	Republic of Venice	europe
+Q1028	Morocco	mena
+Q262	Algeria	mena
+Q974	Democratic Republic of the Congo	africa
+Q230	Georgia	europe
+Q36704	Yugoslavia	europe
+Q786	Dominican Republic	latin-america
+Q32	Luxembourg	europe
+Q43287	German Empire	europe
+Q153015	Kingdom of Saxony	europe
+Q15102440	Kingdom of Serbs, Croats and Slovenes	europe
+Q912	Mali	africa
+Q170468	United Arab Republic	mena
+Q124943	Kingdom of Egypt	mena
+Q154195	Kingdom of Bavaria	europe
+Q179876	Kingdom of England	europe
+Q21	England	europe
+Q334	Singapore	southeast-asia
+Q858	Syria	mena
+Q3087763	Republic of Egypt	mena
+Q70972	Kingdom of France	europe
+Q207272	Second Polish Republic	europe
+Q948	Tunisia	mena
+Q217	Moldova	europe
+Q221	North Macedonia	europe
+Q45670	Kingdom of Portugal	europe
+Q117	Ghana	africa
+Q222	Albania	europe
+Q1041	Senegal	africa
+Q13426199	Republic of China	east-asia
+Q736	Ecuador	latin-america
+Q713750	West Germany	europe
+Q1009	Cameroon	africa
+Q229	Cyprus	europe
+Q750	Bolivia	latin-america
+Q790	Haiti	latin-america
+Q172107	Polish–Lithuanian Commonwealth	europe
+Q2305208	Russian Socialist Federative Soviet Republic	europe
+Q41304	Weimar Republic	europe
+Q153136	Habsburg monarchy	europe
+Q206411	Azerbaijan Democratic Republic	mena
+Q170174	Papal States	europe
+Q232	Kazakhstan	mena
+Q25	Wales	europe
+Q22	Scotland	europe
+Q1008	Ivory Coast	africa
+Q233	Malta	europe
+Q265	Uzbekistan	mena
+Q203493	Kingdom of Romania	europe
+Q2184	Russian Soviet Federative Socialist Republic	europe
+Q243610	Ukrainian People's Republic	europe
+Q754	Trinidad and Tobago	latin-america
+Q711	Mongolia	east-asia
+Q924	Tanzania	africa
+Q204920	Crown of Aragon	europe
+Q211274	Polish People's Republic	europe
+Q796	Iraq	mena
+Q851	Saudi Arabia	mena
+Q12536	Abbasid Caliphate	mena
+Q370173	Sultanate of Egypt	mena
+Q7318	Nazi Germany	europe
+Q733	Paraguay	latin-america
+Q1183	Puerto Rico	latin-america
+Q170072	Dutch Republic	europe
+Q730	Suriname	latin-america
+Q173065	Kingdom of Naples	europe
+Q209065	Kingdom of Greece	europe
+Q804	Panama	latin-america
+Q1006	Guinea	africa
+Q42585	Kingdom of Bohemia	europe
+Q8733	Qing dynasty	east-asia
+Q954	Zimbabwe	africa
+Q159631	Kingdom of Württemberg	europe
+Q221457	Congress Poland	europe
+Q154849	Grand Duchy of Tuscany	europe
+Q219060	Palestine	mena
+Q156199	Electorate of Saxony	europe
+Q171150	Kingdom of Hungary	europe
+Q193714	Mandatory Palestine	mena
+Q1036	Uganda	africa
+Q139319	Russian Republic	europe
+Q2017684	French protectorate of Tunisia	mena
+Q774	Guatemala	latin-america
+Q127861	Khedivate of Egypt	mena
+Q1055	Hamburg	europe
+Q133356	Ukrainian Soviet Socialist Republic	europe
+Q8575586	Umayyad Caliphate	mena
+Q2895	Byelorussian Soviet Socialist Republic	europe
+Q811	Nicaragua	latin-america
+Q800	Costa Rica	latin-america
+Q863	Tajikistan	mena
+Q1049	Sudan	africa
+Q115	Ethiopia	africa
+Q1246	Kosovo	europe
+Q916	Angola	africa
+Q945	Togo	africa
+Q971	Republic of the Congo	africa
+Q114	Kenya	africa
+Q424	Cambodia	southeast-asia
+Q236	Montenegro	europe
+Q965	Burkina Faso	africa
+Q1019	Madagascar	africa
+Q423	North Korea	east-asia
+Q146600	Arab Kingdom of Syria	mena
+Q20135	Grand Duchy of Hesse	europe
+Q1031430	Habsburg Netherlands	europe
+Q146885	Second Syrian Republic	mena
+Q457167	West Ukrainian People's Republic	europe
+Q4628	Faroe Islands	europe
+Q792	El Salvador	latin-america
+Q962	Benin	africa
+Q1029	Mozambique	africa
+Q12490507	Rashidun Caliphate	mena
+Q146880	State of Syria	mena
+Q148540	Republic of Florence	europe
+Q164079	Kingdom of Hanover	europe
+Q170603	New Spain	latin-america
+Q29520	China	east-asia
+Q810	Jordan	mena
+Q813	Kyrgyzstan	mena
+Q838261	Federal Republic of Yugoslavia	europe
+Q1011	Cape Verde	africa
+Q146562	State of Damascus	mena
+Q158835	Prince-Bishopric of Liège	europe
+Q18097	Korea	east-asia
+Q186320	Grand Duchy of Baden	europe
+Q244	Barbados	latin-america
+Q37024	Serbia and Montenegro	europe
+Q503585	Korea under Japanese rule	east-asia
+Q805	Yemen	mena
+Q1020	Malawi	africa
+Q1747689	Ancient Rome	europe
+Q228	Andorra	europe
+Q878	United Arab Emirates	mena
+Q983	Equatorial Guinea	africa
+Q107258515	Pahlavi Iran	mena
+Q245160	Democratic Republic of Georgia	europe
+Q391980	Free Territory of Trieste	europe
+Q699964	Archduchy of Austria	europe
+Q817	Kuwait	mena
+Q1000	Gabon	africa
+Q147909	Kingdom of Bulgaria	europe
+Q153529	Duchy of Milan	europe
+Q155570	Duchy of Saxe-Weimar-Eisenach	europe
+Q180393	Kingdom of the Two Sicilies	europe
+Q217196	Crown of Castile	europe
+Q235	Monaco	europe
+Q5705	Catalonia	europe
+Q622783	Spanish Netherlands	europe
+Q844930	Classical Athens	europe
+Q1030	Namibia	africa
+Q1044	Sierra Leone	africa
+Q1045	Somalia	africa
+Q12544	Byzantine Empire	europe
+Q130842	French mandate of Lebanon	mena
+Q131337	Azerbaijan Soviet Socialist Republic	mena
+Q137816	Taiwan under Japanese rule	east-asia
+Q26	Northern Ireland	europe
+Q63158027	Qajar Iran	mena
+Q783	Honduras	latin-america
+Q836	Myanmar	southeast-asia
+Q842794	Socialist Republic of Romania	europe
+Q1005	The Gambia	africa
+Q121932	People's Republic of Bulgaria	europe
+Q1235720	Republic of Lucca	europe
+Q1290149	Federal People's Republic of Yugoslavia	europe
+Q156418	Kingdom of Hawaiʻi	oceania
+Q22880	Electoral Palatinate	europe
+Q256961	Electorate of Bavaria	europe
+Q28233	Korean Empire	east-asia
+Q31747	Irish Free State	europe
+Q31929	Carolingian Empire	europe
+Q326029	Duchy of Brunswick	europe
+Q6581823	Southern Netherlands	europe
+Q778	The Bahamas	latin-america
+Q1032	Niger	africa
+Q1508143	Ukrainian State	europe
+Q152115	Duchy of Warsaw	europe
+Q158445	Grand Duchy of Mecklenburg-Schwerin	europe
+Q165040	Duchy of Parma and Piacenza	europe
+Q16550783	Duchy of Anhalt	europe
+Q209857	Kingdom of Lombardy–Venetia	europe
+Q211435	Viceroyalty of Peru	latin-america
+Q216	Vilnius	europe
+Q2227570	Duchy of Württemberg	europe
+Q242	Belize	latin-america
+Q330756	Transcaucasian Democratic Federative Republic	europe
+Q3462133	Duchy of Saxe-Coburg and Gotha	europe
+Q347	Liechtenstein	europe
+Q38872	Prussia	europe
+Q398	Bahrain	mena
+Q6744657	Crown Colony of Malta	europe
+Q734	Guyana	latin-america
+Q963	Botswana	africa
+Q970	Comoros	africa
+Q107299	Kingdom of Northumbria	europe
+Q108865226	State of Greater Lebanon	mena
+Q1277557	Democratic Federal Yugoslavia	europe
+Q174306	Republic of Genoa	europe
+Q18234383	Safavid Iran	mena
+Q216173	Free City of Danzig	europe
+Q23366230	Republic of Geneva	europe
+Q2577303	Kingdom of Sardinia	europe
+Q26234937	First Syrian Republic	mena
+Q2843	Lübeck	europe
+Q3041595	First Republic of Iraq	mena
+Q3108185	Ba'athist Iraq	mena
+Q545205	Transcaucasian Socialist Federative Soviet Republic	europe
+Q693669	Grand Duchy of Oldenburg	europe
+Q853348	Czechoslovak Socialist Republic	europe
+Q874	Turkmenistan	mena
+Q9903	Ming dynasty	east-asia
+Q1014	Liberia	africa
+Q1016	Libya	mena
+Q108865218	Lebanese Republic under French mandate	mena
+Q1479726	Federation of Malaya	southeast-asia
+Q149805	Kingdom of Iraq	mena
+Q153128	Independent State of Croatia	europe
+Q15864	United Kingdom of the Netherlands	europe
+Q186096	Tsardom of Russia	europe
+Q209062	Socialist Republic of Croatia	europe
+Q223	Greenland	north-america
+Q2252973	Duchy of Florence	europe
+Q234963	Catalan countries	europe
+Q25279	Curaçao	latin-america
+Q2685298	Romanian People's Republic	europe
+Q28179	Joseon	east-asia
+Q630163	Principality of Schwarzburg-Sondershausen	europe
+Q657	Chad	africa
+Q691	Papua New Guinea	oceania
+Q701614	Prince-Archbishopric of Salzburg	europe
+Q704288	Duchy of Holstein	europe
+Q706018	Electorate of Hanover	europe
+Q80252	Sinaloa	latin-america
+Q921	Brunei	southeast-asia
+Q953	Zambia	africa
+Q958	South Sudan	africa
+Q958291	United Principalities of Moldavia and Wallachia	europe
+Q986	Eritrea	africa
+Q1013	Lesotho	africa
+Q1037	Rwanda	africa
+Q1140152	Irish Republic	europe
+Q11696332	Medieval Egypt	mena
+Q132856	Armenian Soviet Socialist Republic	europe
+Q151624	German Confederation	europe
+Q157070	County of Flanders	europe
+Q157367	Brandenburg-Prussia	europe
+Q158151	Duchy of Saxe-Altenburg	europe
+Q180573	South Vietnam	southeast-asia
+Q215530	Kingdom of Ireland	europe
+Q223936	Kingdom of Italy	europe
+Q234	Flanders	europe
+Q23681	Northern Cyprus	europe
+Q23792	Palestine	mena
+Q238	San Marino	europe
+Q238445	Emirate of Granada	europe
+Q2562456	Republic of West Papua	oceania
+Q26167	Duchy of Schleswig	europe
+Q284667	Electorate of Mainz	europe
+Q323904	Portuguese India	south-asia
+Q46	Europe	europe
+Q46370	West Francia	europe
+Q529605	Electorate of Hesse	europe
+Q541455	Anglo-Egyptian Sudan	africa
+Q639100	Principality of Reuss-Gera	europe
+Q6500954	Zaire	africa
+Q686971	Lands of the Bohemian Crown	europe
+Q712	Fiji	oceania
+Q757	Saint Vincent and the Grenadines	latin-america
+Q769	Grenada	latin-america
+Q784	Dominica	latin-america
+Q838931	Kingdom of Italy	europe
+Q929	Central African Republic	africa
+Q1007	Guinea-Bissau	africa
+Q1027	Mauritius	africa
+Q1077630	Septinsular Republic	europe
+Q10957559	Principality of Moldavia	europe
+Q11024667	Duchy of Mecklenburg-Schwerin	europe
+Q1147037	Eastern Han	east-asia
+Q12150341	Samanid Empire	south-asia
+Q123559	al-Andalus	europe
+Q1274468	Republic of Bosnia and Herzegovina	europe
+Q139708	French Mandate for Syria and the Lebanon	mena
+Q1428	Georgia	north-america
+Q14773	Macau	east-asia
+Q15282	Nuevo León	latin-america
+Q153080	East Francia	europe
+Q153660	Italian Social Republic	europe
+Q160307	Fatimid Caliphate	europe
+Q16410	Hungarian People's Republic	europe
+Q165154	Kingdom of Sardinia	europe
+Q188586	Kingdom of Sicily	europe
+Q199688	Almohad Caliphate	europe
+Q210198	Erivan Khanate	mena
+Q211092	Socialist Republic of Slovenia	europe
+Q21203	Aruba	latin-america
+Q217169	Rhodesia	africa
+Q217230	Empire of Brazil	latin-america
+Q22890	Ireland	europe
+Q230791	Kingdom of Scotland	europe
+Q237	Vatican City	europe
+Q2415901	allied-occupied Germany	europe
+Q241748	Kingdom of Serbia	europe
+Q252580	Duchy of Modena and Reggio	europe
+Q265824	Second Hellenic Republic	europe
+Q2670751	Margraviate of Moravia	europe
+Q303421	Kingdom of Galicia	europe
+Q31354462	Republic of Abkhazia	europe
+Q327	Brittany	europe
+Q330533	Seventeen Provinces	europe
+Q3708094	Seljuk Empire	mena
+Q389004	Principality of Wallachia	europe
+Q3908	Galicia	europe
+Q39193	Bohemia	europe
+Q46422	Sonora	latin-america
+Q47588	Basque Country	europe
+Q491507	Egypt eyalet	mena
+Q523380	Republic of Central Lithuania	europe
+Q556263	Brunswick-Lüneburg	europe
+Q568638	Duchy of Silesia	europe
+Q574	Timor-Leste	southeast-asia
+Q61292	Far Eastern Republic	east-asia
+Q646374	French India	south-asia
+Q685	Solomon Islands	oceania
+Q691981	Duchies of Silesia	europe
+Q693551	Landgraviate of Hesse-Darmstadt	europe
+Q693570	Duchy of Ferrara	europe
+Q704300	Free City of Frankfurt	europe
+Q718374	State of Slovenes, Croats and Serbs	europe
+Q7313	Yuan dynasty	east-asia
+Q7904317	Electorate of Cologne	europe
+Q830084	Principality of Brunswick-Wolfenbüttel	europe
+Q842199	Belarusian People's Republic	europe
+Q846	Qatar	mena
+Q8680	British Empire	europe
+Q956357	Kingdom of Hejaz	mena
+Q9676	Isle of Man	europe
+Q97464297	Hospitaller-controlled Malta	europe
+Q980	Bavaria	europe
+Q1039	São Tomé and Príncipe	africa
+Q1044536	Spain under the Restoration	europe
+Q11177699	Czechoslovak Federal Republic	europe
+Q1121436	Province of Canada	north-america
+Q114334914	Donetsk People's Republic	europe
+Q1152445	Aerican Empire	north-america
+Q116080	Polish Underground State	europe
+Q11772	Ancient Greece	europe
+Q1205	Thuringia	europe
+Q12060881	Chinese Empire	east-asia
+Q12130	Brittany	europe
+Q1240096	Hyderabad State	south-asia
+Q1250763	Muslim Sicily	europe
+Q126936	Visigothic Kingdom	europe
+Q128226	Terracina	europe
+Q130280	Estonian Soviet Socialist Republic	europe
+Q1335260	Emirate of Afghanistan	south-asia
+Q13360	Reggio Emilia	europe
+Q1337854	Emirate of Córdoba	europe
+Q13580795	Samos	europe
+Q139670	First Republic of Armenia	europe
+Q14551680	Principality of Lippe	europe
+Q146597	Zand Iran	mena
+Q146872	State of Aleppo	mena
+Q1489	Mexico City	latin-america
+Q150	French	europe
+Q150981	North German Confederation	europe
+Q152750	Protectorate of Bohemia and Moravia	europe
+Q153091	Duchy of Prussia	europe
+Q153943	Kingdom of Westphalia	europe
+Q15581	Principality of Catalonia	europe
+Q156038	Duchy of Courland and Semigallia	europe
+Q157904	Sultanate of Zanzibar	africa
+Q159856	Duchy of Brabant	europe
+Q16000109	Herodian Kingdom of Judea	mena
+Q16069	Biberach an der Riß	europe
+Q161215	Grand Duchy of Mecklenburg-Strelitz	europe
+Q16150196	Donetsk People's Republic	europe
+Q164092	Duchy of Saxony	europe
+Q1643555	British Honduras	latin-america
+Q170361	Territory of the Saar Basin	europe
+Q17063	Mayotte	africa
+Q17070	Réunion	africa
+Q170770	Grand Principality of Moscow	europe
+Q170895	Moldavian Soviet Socialist Republic	europe
+Q172640	North Vietnam	southeast-asia
+Q173761	Lithuanian Soviet Socialist Republic	europe
+Q1756546	Kingdom of Nejd and Hejaz	mena
+Q1778994	Kuban People's Republic	europe
+Q178038	Second Spanish Republic	europe
+Q179293	Kingdom of Castile	europe
+Q1794352	Electorate of Trier	europe
+Q1852345	Trucial States	mena
+Q188161	Dutch East Indies	southeast-asia
+Q188553	Batavian Republic	europe
+Q192180	Latvian Soviet Socialist Republic	europe
+Q199442	Kingdom of Aragon	europe
+Q200262	Kingdom of Navarre	europe
+Q2044	Florence	europe
+Q205662	Tokugawa shogunate	east-asia
+Q207521	Ethiopian Empire	africa
+Q207991	Pahlavi dynasty	mena
+Q208169	Republic of Ragusa	europe
+Q208404	Kingdom of Armenia	europe
+Q212439	Cossack Hetmanate	europe
+Q213353	Cisalpine Republic	europe
+Q215443	Swedish Empire	europe
+Q2288441	Kingdom of Candia	europe
+Q2320005	Ptolemaic Kingdom	mena
+Q2360973	Duchy of Carniola	europe
+Q2396442	Kingdom of Galicia and Lodomeria	europe
+Q2444884	Tibet	south-asia
+Q249578	Ghaznavid Empire	south-asia
+Q2526023	Colony of Jamaica	latin-america
+Q25305	British Virgin Islands	latin-america
+Q253094	Kingdom of Hungary	europe
+Q262269	Farther Pomerania	europe
+Q269864	Socialist Republic of Serbia	europe
+Q26988	Cook Islands	oceania
+Q270	Warsaw	europe
+Q278874	Anhalt-Dessau	europe
+Q27996474	Northern Low Countries	europe
+Q30623	Manchukuo	east-asia
+Q3091664	Viscount of Carcassonne	europe
+Q3113481	Principality of Transylvania	europe
+Q315667	Duchy of Saxe-Weimar	europe
+Q319586	Prince-Bishopric of Basel	europe
+Q33061	Taifa of Zaragoza	europe
+Q3327860	Gaelic Ireland	europe
+Q3399982	Kingdom of Spain	europe
+Q3607380	Akragas	europe
+Q376178	Straits Settlements	southeast-asia
+Q3817714	Enugu State	africa
+Q3916279	Portuguese Macau	east-asia
+Q3995	Basque Country	europe
+Q40362	Sahrawi Arab Democratic Republic	mena
+Q407199	Occupied Palestinian territory	mena
+Q4093	Glasgow	europe
+Q42295059	Mytilene	europe
+Q426025	Duchy of Savoy	europe
+Q42908	Hanseatic League	europe
+Q43475	Derby	europe
+Q435583	Old Swiss Confederacy	europe
+Q43937	Azawad	africa
+Q4533605	South Russia	europe
+Q467864	People's Socialist Republic of Albania	europe
+Q47611	Ephesus	europe
+Q484195	Timurid Empire	south-asia
+Q484578	Uzbek Soviet Socialist Republic	mena
+Q48685	Kingdom of Judah	mena
+Q490	Milan	europe
+Q495	Turin	europe
+Q501303	Free City of Kraków	europe
+Q5148518	Colony of New Zealand	oceania
+Q52636	Menorca	europe
+Q531783	Principality of Reuss-Greiz	europe
+Q533558	Kingdom of Croatia-Slavonia	europe
+Q552822	Mecklenburg-Güstrow	europe
+Q5690	Sparta	europe
+Q5710	Bashkortostan	europe
+Q582861	Marinid dynasty	mena
+Q5866728	Democratic Republic of Sudan	africa
+Q595283	Ondarroa	europe
+Q62132	Sápmi	europe
+Q622855	Ifriqiya	mena
+Q62519	Finnish Democratic Republic	europe
+Q62589	Union between Sweden and Norway	europe
+Q641	Venice	europe
+Q660702	Further Austria	europe
+Q6681	Crotone	europe
+Q672	Tuvalu	oceania
+Q675085	Duchy of Saxe-Gotha-Altenburg	europe
+Q678	Tonga	oceania
+Q696241	Khanate of Kokand	mena
+Q696651	Duchy of Saxe-Eisenach	europe
+Q696908	Kingdom of Poland	europe
+Q697	Nauru	oceania
+Q697254	Prince-Bishopric of Münster	europe
+Q699923	Illyrian Provinces	europe
+Q700283	Austrian Netherlands	europe
+Q700663	Saxe-Coburg-Saalfeld	europe
+Q706152	Principality of Anhalt-Zerbst	europe
+Q709	Marshall Islands	oceania
+Q710	Kiribati	oceania
+Q723118	Italian Republic	europe
+Q72785	Cretan State	europe
+Q736727	Republic of Siena	europe
+Q760	Saint Lucia	latin-america
+Q7603765	State of Malta	europe
+Q76236	Lithuanian–Byelorussian Soviet Socialist Republic	europe
+Q763808	Captaincy General of Chile	latin-america
+Q766501	Duchy of Mantua	europe
+Q770	Friesland	europe
+Q797422	Republic of Upper Volta	africa
+Q80702	Spanish Empire	europe
+Q816709	Tuvan People's Republic	east-asia
+Q819	Laos	southeast-asia
+Q826	Maldives	south-asia
+Q8272919	Republic of Lithuania	europe
+Q837855	Qi	east-asia
+Q83958	Macedonia	europe
+Q842	Oman	mena
+Q842931	East Pakistan	south-asia
+Q853968	Hindustan	south-asia
+Q8660	Karachi	south-asia
+Q913582	Roman Italy	europe
+Q917	Bhutan	south-asia
+Q918126	British Guiana	latin-america
+Q934644	Republic of Serbia	europe
+Q940741	Second Hungarian Republic	europe
+Q9679	Isle of Wight	europe

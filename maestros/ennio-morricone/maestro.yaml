@@ -26,6 +26,7 @@ canon_model:
   container_has_full_listing: true
   match_titles_across_containers: true
   year_from_releases: true
+  min_popularity: 50  # Amitabh, 25 Dec 2026: "do morricone but can we limit it somehow?"; the cut-off is Claude's pick
   _why: {reason: "The same song was recorded again and reissued on many compilations, so the song (or work) is the unit and recordings and releases are versions; compilations are never containers of new songs.", confidence: 0.7}
 tiers:
   A: {label: "Songs on records issued by 2020", target_missing: 0.05}

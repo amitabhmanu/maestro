@@ -1143,6 +1143,7 @@ def _match_uncontained_by_title(store, norm, groups, distinct, stats, unit_recs)
     and their years, where both are known, are at most YEAR_SLACK apart. Other matches go to review.
     A unit of a `*_recording` kind only matches another recording, never a work."""
     years = _years(store)
+    openings = bool(store.pack.data["canon_model"].get("match_title_openings"))
     recordings = {groups.find(r["entity_id"]) for r in store.conn.execute(
         """SELECT entity_id FROM claim WHERE field = 'work_kind' AND status = 'active'
              AND value #>> '{}' LIKE '%%\\_recording' ESCAPE '\\'""").fetchall()}
@@ -1164,6 +1165,8 @@ def _match_uncontained_by_title(store, norm, groups, distinct, stats, unit_recs)
             if g in year and c in year and abs(year[g] - year[c]) > YEAR_SLACK:
                 continue
             sim = max((whole_title_similarity(x, y) for x in keys[g] for y in keys[c]), default=0.0)
+            if openings and sim < WHOLE_TITLE_RATIO:
+                sim = max(sim, max((opening_similarity(x, y) for x in keys[g] for y in keys[c]), default=0.0))
             if sim >= WHOLE_TITLE_RATIO:
                 out.append((sim, c))
         return out
@@ -1189,6 +1192,29 @@ def _match_uncontained_by_title(store, norm, groups, distinct, stats, unit_recs)
                                 {"labels": [sorted(keys[g])[0], sorted(keys[c])[0]], "similarity": round(sim, 3),
                                  "years": [year.get(g), year.get(c)]}, priority=0):
                     stats.queued["unit"] += 1
+
+
+OPENING_LETTERS = 9  # the shorter title's letters before an opening alone may match (`opening_similarity`)
+
+
+def _opening_key(t: str) -> str:
+    """A title's letters for `opening_similarity`: a leading track number gone, no spaces, and the
+    aspirate "h" after a consonant dropped, so IAST ("Sādhiñcenē", "rucirā") meets common spellings
+    ("Sadhinchene", "Ruchira")."""
+    t = re.sub(r"^\d{1,3}\s+", "", t).replace(" ", "")
+    return _squash(re.sub(r"(?<=[bcdgjkpstr])h", "", t))
+
+
+def opening_similarity(a: str, b: str) -> float:
+    """How closely the shorter of two titles opens the longer, for works known by their opening words
+    (a Carnatic kriti by its pallavi: MusicBrainz's "Sadhinchene" is Wikipedia's "Sādhiñcenē ō manasā").
+    Used only where the pack sets `canon_model.match_title_openings`."""
+    x, y = _opening_key(a), _opening_key(b)
+    if len(x) > len(y):
+        x, y = y, x
+    if len(x) < OPENING_LETTERS:
+        return 0.0
+    return _prefix_similarity(x, y)
 
 
 def _release_years(store: Store) -> dict[int, int]:

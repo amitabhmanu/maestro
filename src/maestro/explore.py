@@ -45,7 +45,7 @@ UNIT_TEXT_FIELDS = {
     "matrix": "matrix", "label": "label", "description": "description", "artist_credit": "artist_credit",
     "work_type": "work_type", "work_kind": "kind", "date": "date", "issues": "issues", "full_title": "full_title",
     "recorded_year": "recorded_year", "release_year": "release_year", "primary_performer": "performer",
-    "raga": "raga", "recorded_at": "recorded_at",
+    "raga": "raga", "recorded_at": "recorded_at", "tala": "tala", "form": "form",
 }
 CONTAINER_TEXT_FIELDS = {
     "title_hi": "title_alt_script", "language": "language", "container_kind": "kind", "date": "date",
@@ -337,6 +337,14 @@ def snapshot(store: Store, include_private: bool = False, draft: bool | str = Fa
         gem = gemness.scores(summary)
         if gem:
             unit["gemness"] = gem
+    # A catalogue too large to browse may show only its popular units (pack canon_model.min_popularity).
+    floor, limited = pack.data["canon_model"].get("min_popularity"), None
+    if floor:
+        kept = [x for x in out_units if ((x.get("pop") or {}).get("score") or 0) >= floor]
+        limited = {"min_popularity": floor, "of": len(out_units)}
+        out_units = kept
+        containers = {x["container"] for x in kept if x["container"] is not None}
+        people = {q for x in kept for ids in [*x["credits"].values(), x.get("on_screen", [])] for q in ids}
     popularity = {k: pop[k] for k in ("signals", "facets_present", "gems", "low_rule", "listed_without_data",
                                        "unmatched_mentions")}
 
@@ -434,6 +442,8 @@ def snapshot(store: Store, include_private: bool = False, draft: bool | str = Fa
         "popularity": popularity,
         "gemness": gemness.describe(),
     }
+    if limited:
+        snap["limited"] = limited
     if draft:  # published before review is done: the picker and overview say so
         snap["draft"] = {"note": draft if isinstance(draft, str) else "",
                          "open_reviews": sum((report or {}).get("open_reviews", {}).values())}
@@ -446,7 +456,7 @@ def write_page(out: Path) -> list[Path]:
     """The page itself and the catalogue of maestros its picker offers (explorer/catalogue.json)."""
     out.mkdir(parents=True, exist_ok=True)
     written = []
-    for name in ("index.html", "catalogue.json", "atlas.js", "atlas.css", "geo/world-india-view.topo.json"):
+    for name in ("index.html", "catalogue.json", "atlas.js", "atlas.css", "views.js", "ride.js", "tempo.js", "folk.js", "world.html", "geo/world-india-view.topo.json"):
         (out / name).parent.mkdir(parents=True, exist_ok=True)
         (out / name).write_text(resources.files("maestro").joinpath(f"explorer/{name}").read_text("utf-8"), "utf-8")
         written.append(out / name)

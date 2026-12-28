@@ -1,0 +1,260 @@
+{
+ "format": "maestro-translation/1",
+ "unit": 357,
+ "title": "Erlkönig",
+ "lang": "de",
+ "dir": "ltr",
+ "title_en": "The Erl-King",
+ "year": 1815,
+ "credits": "Words: Johann Wolfgang von Goethe (1782). Music: Franz Schubert, D 328, Op. 1 (1815).",
+ "rights": {
+  "status": "public_domain",
+  "basis": "Goethe died in 1832 and the poem was published in 1782: public domain everywhere. The translation is new work of this project."
+ },
+ "text_source": "Goethe's ballad as printed in the en.wikipedia article 'Erlkönig', with two small changes Schubert's setting makes (line 30 'in Armen', line 31 'mit Müh' und Not'). TO CHECK against the published score. Schubert repeats nothing else; the repeated cries 'Mein Vater, mein Vater' are Goethe's.",
+ "meter": {
+  "original": "Four stressed beats a line with free unstressed syllables (8 to 12 syllables), rhyming couplets AABB; Schubert sets it to a galloping triplet accompaniment, with four voices (narrator, father, son, Erl-King) in one singer.",
+  "singable": "Four stressed beats a line, the same syllable count within one, rhyming couplets; the Erl-King's lines stay sweet and lulling, the boy's cries rise."
+ },
+ "brief": [
+  "Goethe wrote the ballad in 1782 for a play, after a Danish folk tale of the elf king's daughter, which Herder had translated (the 'Erl' comes from a misreading of the Danish word for elf). A father rides home through a stormy night with his sick son in his arms. The boy sees the Erl-King and hears him coax, then threaten. The father explains every sight away as mist, wind and willows. When they reach the farm, the boy is dead.",
+  "It is a poem about fear and fever and about two ways of seeing: the child's, open to the uncanny, and the adult's, which reassures and cannot save. Readers have also heard in the Erl-King's last lines ('I love you, your beautiful form tempts me') a predator's seduction turning to force, which is why the translation keeps their menace plain.",
+  "Schubert set it at 17 or 18 in 1815; it was published in 1821 as his Opus 1 and made his name in Vienna. A single singer plays all four voices: the narrator in the middle, the father low and steady, the son high and rising a step each time he cries out, the Erl-King in sweet major-key melodies. The piano's pounding triplets are the horse's gallop and the boy's heartbeat, and they stop only for the last line, which is half spoken."
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Erlk%C3%B6nig",
+  "https://en.wikipedia.org/wiki/Erlk%C3%B6nig_(Schubert)"
+ ],
+ "notes": [
+  "'Train' renders Schweif (a tail or trailing robe) to rhyme with 'plain'; the father reads it as a streak of mist.",
+  "'Lair' renders am düstern Ort (in the gloomy place).",
+  "The Erl-King's 'and lull you and sing' renders 'und singen dich ein', which means to sing someone to sleep: in this poem, a hint at death."
+ ],
+ "lines": [
+  {
+   "orig": "Wer reitet so spät durch Nacht und Wind?",
+   "gloss": "who rides so late through night and wind",
+   "meaning": "Who is riding so late through the night and the wind?",
+   "sing": "Who rides so late through the night and the wild?",
+   "units": 9
+  },
+  {
+   "orig": "Es ist der Vater mit seinem Kind;",
+   "gloss": "it is the father with his child",
+   "meaning": "It is a father with his child.",
+   "sing": "It is the father who holds his child;",
+   "units": 9
+  },
+  {
+   "orig": "Er hat den Knaben wohl in dem Arm,",
+   "gloss": "he has the boy well in the arm",
+   "meaning": "He holds the boy safe in his arm,",
+   "sing": "He holds the boy close in his arm,",
+   "units": 9
+  },
+  {
+   "orig": "Er faßt ihn sicher, er hält ihn warm.",
+   "gloss": "he grasps him securely, he holds him warm",
+   "meaning": "he grips him securely, he keeps him warm.",
+   "sing": "He grips him tight, he keeps him warm.",
+   "units": 9
+  },
+  {
+   "orig": "Mein Sohn, was birgst du so bang dein Gesicht?",
+   "gloss": "my son, why hide you so anxiously your face",
+   "meaning": "'My son, why do you hide your face in such fear?'",
+   "sing": "My son, why hide your face in such fear?",
+   "units": 10
+  },
+  {
+   "orig": "Siehst, Vater, du den Erlkönig nicht?",
+   "gloss": "see, father, you the elf-king not",
+   "meaning": "'Father, don't you see the Erl-King?",
+   "sing": "Father, don't you see the Erl-King here?",
+   "units": 9
+  },
+  {
+   "orig": "Den Erlenkönig mit Kron' und Schweif?",
+   "gloss": "the elf-king with crown and train",
+   "meaning": "The Erl-King with his crown and his trailing robe?'",
+   "sing": "The Erl-King there, with crown and train?",
+   "units": 9
+  },
+  {
+   "orig": "Mein Sohn, es ist ein Nebelstreif.",
+   "gloss": "my son, it is a mist-streak",
+   "meaning": "'My son, it is a streak of mist.'",
+   "sing": "My son, it's mist upon the plain.",
+   "units": 8
+  },
+  {
+   "orig": "„Du liebes Kind, komm, geh mit mir!",
+   "gloss": "you dear child, come, go with me",
+   "meaning": "'You lovely child, come, go with me!",
+   "sing": "You lovely child, come, go with me!",
+   "units": 8
+  },
+  {
+   "orig": "Gar schöne Spiele spiel' ich mit dir;",
+   "gloss": "very fine games play I with you",
+   "meaning": "I'll play such beautiful games with you;",
+   "sing": "Such wonderful games we'll play, you'll see;",
+   "units": 9
+  },
+  {
+   "orig": "Manch' bunte Blumen sind an dem Strand,",
+   "gloss": "many bright flowers are on the shore",
+   "meaning": "many bright flowers grow on the shore,",
+   "sing": "Bright flowers bloom along the shore,",
+   "units": 9
+  },
+  {
+   "orig": "Meine Mutter hat manch gülden Gewand.“",
+   "gloss": "my mother has many golden garments",
+   "meaning": "and my mother has many golden robes.'",
+   "sing": "My mother has golden robes in store.",
+   "units": 10
+  },
+  {
+   "orig": "Mein Vater, mein Vater, und hörest du nicht,",
+   "gloss": "my father, my father, and hear you not",
+   "meaning": "'Father, my father, don't you hear",
+   "sing": "My father, my father, and don't you hear",
+   "units": 11
+  },
+  {
+   "orig": "Was Erlenkönig mir leise verspricht?",
+   "gloss": "what elf-king to-me softly promises",
+   "meaning": "what the Erl-King is softly promising me?'",
+   "sing": "What the Erl-King whispers into my ear?",
+   "units": 10
+  },
+  {
+   "orig": "Sei ruhig, bleibe ruhig, mein Kind;",
+   "gloss": "be calm, stay calm, my child",
+   "meaning": "'Be calm, stay calm, my child;",
+   "sing": "Be calm, stay calm, my child, my own;",
+   "units": 9
+  },
+  {
+   "orig": "In dürren Blättern säuselt der Wind.",
+   "gloss": "in withered leaves rustles the wind",
+   "meaning": "it is the wind rustling in the dry leaves.'",
+   "sing": "Through withered leaves the wind has blown.",
+   "units": 9
+  },
+  {
+   "orig": "„Willst, feiner Knabe, du mit mir gehn?",
+   "gloss": "will, fine boy, you with me go",
+   "meaning": "'Fine boy, won't you come with me?",
+   "sing": "Fine boy, won't you come away with me?",
+   "units": 9
+  },
+  {
+   "orig": "Meine Töchter sollen dich warten schön;",
+   "gloss": "my daughters shall you tend nicely",
+   "meaning": "My daughters will take lovely care of you;",
+   "sing": "My daughters shall tend you so tenderly;",
+   "units": 10
+  },
+  {
+   "orig": "Meine Töchter führen den nächtlichen Reihn,",
+   "gloss": "my daughters lead the nightly round-dance",
+   "meaning": "my daughters lead the night's round dance,",
+   "sing": "My daughters lead the night-dance in a ring,",
+   "units": 11
+  },
+  {
+   "orig": "Und wiegen und tanzen und singen dich ein.“",
+   "gloss": "and rock and dance and sing you to-sleep",
+   "meaning": "and they will rock you, dance with you and sing you to sleep.'",
+   "sing": "They'll rock you and dance you and lull you and sing.",
+   "units": 11
+  },
+  {
+   "orig": "Mein Vater, mein Vater, und siehst du nicht dort",
+   "gloss": "my father, my father, and see you not there",
+   "meaning": "'Father, my father, don't you see there",
+   "sing": "My father, my father, and don't you see there",
+   "units": 10
+  },
+  {
+   "orig": "Erlkönigs Töchter am düstern Ort?",
+   "gloss": "elf-king's daughters at-the gloomy place",
+   "meaning": "the Erl-King's daughters in that gloomy place?'",
+   "sing": "The Erl-King's daughters in that dark lair?",
+   "units": 9
+  },
+  {
+   "orig": "Mein Sohn, mein Sohn, ich seh' es genau:",
+   "gloss": "my son, my son, I see it exactly",
+   "meaning": "'My son, my son, I see it clearly:",
+   "sing": "My son, my son, I see it clear:",
+   "units": 9
+  },
+  {
+   "orig": "Es scheinen die alten Weiden so grau.",
+   "gloss": "there gleam the old willows so grey",
+   "meaning": "it's the old willows glimmering grey.'",
+   "sing": "It's the old grey willows standing near.",
+   "units": 10
+  },
+  {
+   "orig": "„Ich liebe dich, mich reizt deine schöne Gestalt;",
+   "gloss": "I love you, me charms your beautiful form",
+   "meaning": "'I love you, your beautiful form tempts me;",
+   "sing": "I love you, your beautiful form tempts me so;",
+   "units": 12
+  },
+  {
+   "orig": "Und bist du nicht willig, so brauch' ich Gewalt.“",
+   "gloss": "and are you not willing, so use I force",
+   "meaning": "and if you are not willing, I will use force.'",
+   "sing": "And if you're not willing, by force you shall go.",
+   "units": 11
+  },
+  {
+   "orig": "Mein Vater, mein Vater, jetzt faßt er mich an!",
+   "gloss": "my father, my father, now grabs he me on",
+   "meaning": "'Father, my father, now he is seizing me!",
+   "sing": "My father, my father, he's got hold of me!",
+   "units": 11
+  },
+  {
+   "orig": "Erlkönig hat mir ein Leids getan!",
+   "gloss": "elf-king has to-me a harm done",
+   "meaning": "The Erl-King has hurt me!'",
+   "sing": "The Erl-King has hurt me so cruelly!",
+   "units": 9
+  },
+  {
+   "orig": "Dem Vater grauset's; er reitet geschwind,",
+   "gloss": "the father shudders; he rides swiftly",
+   "meaning": "The father shudders; he rides fast,",
+   "sing": "The father shudders, he gallops on wild,",
+   "units": 10
+  },
+  {
+   "orig": "Er hält in Armen das ächzende Kind,",
+   "gloss": "he holds in arms the moaning child",
+   "meaning": "he holds the moaning child in his arms,",
+   "sing": "He holds in his arms the moaning child,",
+   "units": 10
+  },
+  {
+   "orig": "Erreicht den Hof mit Müh' und Not;",
+   "gloss": "reaches the farm with toil and need",
+   "meaning": "he reaches the farm with great trouble;",
+   "sing": "He reaches the farm with toil and dread;",
+   "units": 8
+  },
+  {
+   "orig": "In seinen Armen das Kind war tot.",
+   "gloss": "in his arms the child was dead",
+   "meaning": "in his arms the child was dead.",
+   "sing": "And there in his arms, the child was dead.",
+   "units": 9
+  }
+ ],
+ "translator": "Claude (draft), awaiting Amitabh's review"
+}

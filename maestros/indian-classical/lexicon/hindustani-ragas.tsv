@@ -1,0 +1,37 @@
+# Hindustani ragas that classical recordings name and the film table (maestros/hindi-films/lexicon/ragas.tsv) does not
+# hold. Same columns; thaat and time from Bhatkhande's scheme as Wikipedia's raga articles give them, left blank where
+# a raga is newer than the scheme or sources differ. Listed after the film table in a pack's lexicon.styles.
+# Drafted 26 Dec 2026 for the Indian classical batch.
+Ahir Lalit	Ahir Lalat		d1			
+Bhupal Todi	Bhupal Todi|Bhupala Todi	Bhairavi	d1			
+Nat Bhairav	Nat Bhairava|Natbhairav	Bhairav	d1			
+Ramkali	Ramkali|Raamkali	Bhairav	d1			
+Gunkali	Gunakri|Gunkri	Bhairav	d1			
+Bairagi	Bairagi Bhairav		d1			
+Bairagi Bhairavi		Bhairavi				
+Sindhi Bhairavi	Sindh Bhairavi|Sindh Bhairavin|Sindhi Bhairavin	Bhairavi			yes	
+Purvi	Poorvi|Poorbi|Purbi	Purvi	d4			
+Shuddh Sarang	Shuddha Sarang	Kalyan	d3			
+Miyan Ki Sarang	Mian Ki Sarang	Kafi	d3			
+Dhanashri	Dhanashree|Dhanasri	Kafi	d3			
+Puriya	Puria	Marwa	n1			
+Puriya Kalyan	Puria Kalyan	Marwa	n1			
+Shyam Kalyan	Shyam Kalyan	Kalyan	n1			
+Jog		Khamaj	n2			
+Jog Kauns	Jogkauns		n2			
+Gorakh Kalyan		Khamaj	n2			
+Shahana	Shahana Kanada|Sahana Kanada	Kafi	n2			
+Bihagda	Bihagara	Bilawal	n2			
+Kaunsi Kanada	Kaunsi Kanhra|Kaushi Kanada|Kaushi Kanhra|Kausi Kanada|Kaunsi	Asavari	n3			
+Paraj		Purvi	n3			
+Shankara	Shankara Bharan	Bilawal	n3			
+Bhinna Shadja		Bilawal	n3			
+Ramdasi Malhar		Kafi		monsoon		
+Barwa	Barva	Kafi			yes	
+Madhukauns						
+Kalashri						
+Jeevanpuri	Jivanpuri	Asavari	d2			
+Zila Kafi	Zila|Jila|Jhila|Jilla|Zilla Kafi	Kafi			yes	
+Sindhura	Sindhoora|Sindura	Kafi				
+Devgiri Bilawal	Devgiri	Bilawal	d2			
+Yaman Bilawal	Emni Bilawal|Imni Bilawal	Kalyan				

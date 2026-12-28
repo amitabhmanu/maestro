@@ -6,6 +6,7 @@ identity:
   name: "John Lennon"
   slug: john-lennon
   ids: {wikidata: "Q1203", musicbrainz: "4d5447d7-c61c-4120-ba1b-d7f471d385b9", discogs: "46481", viaf: "196844", isni: "0000000121174585"}
+  misdated_releases: {"008231ac-1370-4b79-a20f-e7a0569e34e2": null}  # MusicBrainz has these at the wrong date: the right year, or null to ignore it
   variants: ["John Lennon"]
   namesakes: ["not checked yet"]
   active: [1968, 1980]

@@ -1,0 +1,107 @@
+{
+ "format": "maestro-translation/1",
+ "unit": 463,
+ "title": "Chaap Tilak Sab Cheeni",
+ "lang": "hi",
+ "dir": "ltr",
+ "title_en": "You Took My Every Mark (with One Glance)",
+ "credits": "Words: traditionally Amir Khusrau (1253 to 1325), in Hindavi. Sung as a qawwali by Nusrat Fateh Ali Khan.",
+ "rights": {
+  "status": "public_domain",
+  "basis": "The words are seven centuries old, whether by Khusrau or by later singers in his name: public domain everywhere. Nusrat's own added verses (girahs in Punjabi and Persian) are not translated here. The translation is new work of this project."
+ },
+ "text_source": "The Hindavi text as sung in the qawwali tradition: refrain and four couplets. TO CHECK against a printed source and against Nusrat's recording, which adds many verses of its own.",
+ "meter": {
+  "original": "A folk-song form: a first half-line, then the refrain 'mose nainaa milaa-ike' (8 syllables), sung over and over with rising intensity; no fixed metre beyond the tune.",
+  "singable": "Same syllables a line within one; the refrain kept as an English one, 'with one glance into my eyes'."
+ },
+ "brief": [
+  "Amir Khusrau, poet and musician of Delhi and disciple of the Sufi saint Nizamuddin Auliya, is honoured as the father of qawwali. This song, in the Hindavi of his day, is sung at every Sufi shrine in South Asia, and is the traditional song of Basant at Nizamuddin's shrine.",
+  "The voice is a young bride's, a Sufi image for the soul. With one look into her eyes, the beloved (the master, and through him God) has taken away her chhaap and tilak, the marks on the forehead that showed her sect and caste: her outward identity is gone. He made her drunk on the wine of love, took her by the arm, dyed her in his own colour as a dyer dyes cloth, and made her his bride. Khusrau gives himself wholly to Nizam.",
+  "Nusrat Fateh Ali Khan's qawwali stretches the few lines into a long ecstatic performance, with the party's handclaps, repeated phrases and improvised runs building towards trance."
+ ],
+ "sources": [
+  "https://en.wikipedia.org/wiki/Amir_Khusrau",
+  "https://en.wikipedia.org/wiki/Nusrat_Fateh_Ali_Khan"
+ ],
+ "notes": [
+  "'Mark' renders chhaap tilak: the sect-mark and the forehead mark, the signs of who one is in the world.",
+  "Rangrajvaa is the dyer: the master who colours the disciple's soul. 'Made me his bride' renders suhaagan, a married woman whose husband lives: the soul united with the divine.",
+  "Bal bal jaaoon, 'I am a sacrifice to you', becomes 'I give my all to you'."
+ ],
+ "lines": [
+  {
+   "orig": "छाप तिलक सब छीनी रे मोसे नैना मिलाइके",
+   "translit": "chhaap tilak sab chhini re mose nainaa milaa-ike",
+   "gloss": "mark forehead-mark all snatched, oh, from-me eyes meeting",
+   "meaning": "You took away every mark of who I was, when your eyes met mine.",
+   "sing": "You've stripped me of every mark, with one glance into my eyes.",
+   "units": 15
+  },
+  {
+   "orig": "प्रेम भटी का मधवा पिलाइके",
+   "translit": "prem bhati kaa madhvaa pilaa-ike",
+   "gloss": "love's still of wine making-drink",
+   "meaning": "You made me drink the wine of love's still,",
+   "sing": "You poured me the wine distilled from love,",
+   "units": 10
+  },
+  {
+   "orig": "मतवारी कर लीन्ही रे मोसे नैना मिलाइके",
+   "translit": "matvaari kar linhi re mose nainaa milaa-ike",
+   "gloss": "drunk made took, oh, from-me eyes meeting",
+   "meaning": "you made me drunk, when your eyes met mine.",
+   "sing": "You made me drunk, made me yours, with one glance into my eyes.",
+   "units": 15
+  },
+  {
+   "orig": "गोरी गोरी बइयाँ हरी हरी चूड़ियाँ",
+   "translit": "gori gori baiyaan hari hari choodiyaan",
+   "gloss": "fair fair arms, green green bangles",
+   "meaning": "My fair arms, my green bangles,",
+   "sing": "Fair, fair are my arms, and my bangles green, so green;",
+   "units": 13
+  },
+  {
+   "orig": "बइयाँ पकड़ धर लीन्ही रे मोसे नैना मिलाइके",
+   "translit": "baiyaan pakad dhar linhi re mose nainaa milaa-ike",
+   "gloss": "arm seizing held took, oh, from-me eyes meeting",
+   "meaning": "you took my arm and held me, when your eyes met mine.",
+   "sing": "You took my arm and held me fast, with one glance into my eyes.",
+   "units": 16
+  },
+  {
+   "orig": "बल बल जाऊँ मैं तोरे रंगरजवा",
+   "translit": "bal bal jaaoon main tore rangrajvaa",
+   "gloss": "sacrifice sacrifice go I your dyer",
+   "meaning": "I give myself to you, my dyer,",
+   "sing": "I give my all to you, my dyer;",
+   "units": 10
+  },
+  {
+   "orig": "अपनी सी रंग दीन्ही रे मोसे नैना मिलाइके",
+   "translit": "apni si rang dinhi re mose nainaa milaa-ike",
+   "gloss": "your-own like colour gave, oh, from-me eyes meeting",
+   "meaning": "you dyed me in your own colour, when your eyes met mine.",
+   "sing": "You've dyed me in your own colour, with one glance into my eyes.",
+   "units": 15
+  },
+  {
+   "orig": "ख़ुसरो निज़ाम के बल बल जइए",
+   "translit": "khusro nizaam ke bal bal jaiye",
+   "gloss": "Khusrau Nizam's sacrifice sacrifice go",
+   "meaning": "Khusrau gives himself wholly to Nizam,",
+   "sing": "Khusrau gives his all to Nizam,",
+   "units": 9
+  },
+  {
+   "orig": "मोहे सुहागन कीन्ही रे मोसे नैना मिलाइके",
+   "translit": "mohe suhaagan kinhi re mose nainaa milaa-ike",
+   "gloss": "me bride made, oh, from-me eyes meeting",
+   "meaning": "who made me his bride, when his eyes met mine.",
+   "sing": "He has made me his own, his bride, with one glance into my eyes.",
+   "units": 16
+  }
+ ],
+ "translator": "Claude (draft), awaiting Amitabh's review"
+}

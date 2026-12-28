@@ -40,6 +40,7 @@ from maestro.images import _q, sparql
 
 DEFAULT_LEDGER = Path("maestros/atlas/media.tsv")
 RECORDINGS = Path("maestros/atlas/recordings.tsv")
+WRONG = Path("maestros/atlas/recordings_wrong.tsv")  # files that hold another song than the one they were matched to
 REC_COLUMNS = ["maestro", "unit", "title", "year", "identifier", "file", "page", "embed", "licence", "note"]
 COLUMNS = ["subject", "register", "title", "year", "kind", "id", "embed", "status", "rights", "source", "channel", "basis"]
 PD = "Q19652"  # public domain
@@ -321,7 +322,10 @@ def recording_rows(rows: list[dict[str, str]]) -> list[dict[str, str]]:
     return sorted(by.values(), key=lambda r: (r["maestro"], int(r["unit"]) if r["unit"].isdigit() else 0))
 
 
-def write_recordings(rows: list[dict[str, str]], path: Path = RECORDINGS) -> None:
+def write_recordings(rows: list[dict[str, str]], path: Path = RECORDINGS, wrong: Path = WRONG) -> None:
+    """Write the ledger, without the files heard or read to be another song (`recordings_wrong.tsv`)."""
+    bad = {(r["maestro"], r["unit"], r["file"]) for r in read_rows(wrong)} if wrong.exists() else set()
+    rows = [r for r in rows if (r["maestro"], str(r["unit"]), r["file"]) not in bad]
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="") as f:
         f.write("# Song recordings on the Internet Archive found by the recordings searches (clean rows only:\n"
