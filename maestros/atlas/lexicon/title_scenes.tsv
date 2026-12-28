@@ -1,0 +1,87 @@
+# What a song's title says of the scene, for the gem ride (#atlas/gems): atlasbuild.title_scene reads it.
+# pattern: words or phrases, | between alternatives, * for any ending, = for a whole title. Titles and patterns are
+# folded alike (Raat = Rat, Chaandni = Chandni, Hawa = Hava). For each of hour, air and place the first row that
+# matches and fills it wins, so phrases stand above words; - means the words say nothing of it.
+# hour: sunrise dawn morning noon gold dusk moon night. air: clear rain overcast mist breeze spring.
+# place: sea river hills flowers village town farm mustard desert prairie forest temple taj bombay.
+pattern	hour	air	place	note
+# phrases whose words would mislead, or that say more than their words
+badal ke|badal jae|badal gae|karavaten badal*		-		badal here is 'to change', not a cloud
+house of the rising sun	-		town	a house in New Orleans, not a sunrise
+qismat ki hava|qismat ki hawa		-		the wind of luck
+ishq ka sitara	-			the star of his fate
+=tera ghata		-		ghaata, a loss, not ghata, a cloud
+barabadi ki tara	-			tarah, like, not a star
+rat kali|nanhin kali|ke kali			flowers	a bud, where kali elsewhere is black
+ankhon ka tara	-			the apple of one's eye, not a star
+the rain|raindrop*|rainy	-	rain		English rain, not Hindi rain, night
+subah sham|sanjh sakare|rat din|raat din	-			all day long
+din rain|rain din	dusk			where day meets night
+dhup khil gai rat men	moon	rain		moonlit night and rain
+hue gulabi lal|jyoti kalash	dawn	clear		dawn spills over the sky
+subah ka tara|gaya andhera hua ujara	dawn	clear		the morning star
+kab ho savera	night			still waiting for dawn
+chand sitare chup*|chup hai chand	moon	clear		
+kahani hai diye ki	night	rain		a lamp against the storm
+megh de	noon	clear	desert	a prayer for rain in a drought
+ujla hi ujla shahar	morning	clear	town	
+neela asman so gaya|so gaya asama*|so gaya yeh jahan	moon			the sky has gone to sleep
+nel blu	noon	clear		in the blue
+neele gagan|nil gagan|neelagagan	noon	clear		under the blue sky
+zindagi dhup	noon			life is sunlight, you the shade
+kabhi ghup|kabhi dhup	noon			
+bombay meri jan|hai mushkil jina yahan	noon		bombay	the song of Bombay
+manali*			hills	
+ambarsariya			mustard	a man of Amritsar, in the Punjab
+vrindavan|brijabala|gokul|mathura			village	Krishna's country
+desh ki dharti|teri mitti	morning		farm	the country's soil
+tajamahal|taj tere|sangemarmar*	moon	clear	taj	the Taj Mahal and its marble
+teri mandir|mere mandir|jaise mandir|mandir			temple	
+masakali	morning	clear	town	a pigeon over the rooftops
+samanevali khidki|samnewali khidki|ghar ke samane			town	the window across the way
+home on the range|cattle call|blue prairie			prairie	
+cool water	noon	clear	desert	thirst on a desert trail
+el paso|big iron|per un pugno di dollari|far from any road|the good the bad and the ugly	gold	clear	desert	the western desert
+green green grass	morning	clear	farm	
+on the bayou			river	
+bare necessities|be like you|wimoweh			forest	the jungle
+here comes the sun	sunrise	clear		
+beautiful sunday	morning	clear		
+in the summertime	noon	clear		
+banana boat	dawn	clear	sea	daylight come
+apple blossom*|cherry pink		spring	flowers	
+in the park	morning	spring	flowers	
+in the wind		breeze		
+dum maro dum	night			
+ek leher si|ek lehar si		breeze	sea	a wave rises
+chand ke par	moon	clear		beyond the moon
+bela mahaka		spring	flowers	jasmine in flower
+# the hour
+chand|chanda|chandra|chandrama|chandani|chandni|chaandni|mahatab|chaudahvin|chaidahavin|moon|moonlight|luna	moon			
+sitare|sitaron|sitara|tare|taron|tara|stars|starlight	night			
+subah|savera|savere|saveraa|bhor|sahar|dawn|daybreak|sunrise	dawn			
+sham|shaam|sanjh|saanjh|sandhya|shame|din dhal*|dusk|evening|sunset	dusk			
+adhi rat|rat|raat|raten|raaten|raton|raataan|rain|raina|rateean|nisha|shab|night|nights|midnight	night			
+andhera|andhere|andhiyara|deep|dipak|deepak|dip jale|diya jale|hua diya|shama*|lau diye	night			lamps and the dark
+nindiya|nind|neend|nindon|so ja|so jao|sone chali|lullaby	night			sleep
+theme for a dream|to do is dream	moon			dream
+din chadh*|sooraj|suraj|morning	sunrise			
+dopahar|dhup|dhoop|noon|summer	noon			
+# weather and season
+savan|sava|sawan|barasat|barsat|barkha|barakha|rimajhim|rimjhim|barase|barasen|barasata|badara|badra|megh|megha|ghanaghor|monsoon|bijali		rain		
+ghata|ghataen|badal|badalon|baadal|clouds		overcast		
+dhuan|dhuen men lipati|kohara|kohra|dhund|mist|fog		mist		
+bahar|bahara|baharen|baharon|bahaara|nobahar|basant|basanti|basante*|phagun|holi|spring		spring		
+hava|havaon|havaen|hawa|hawayein|pavan|purava*|saba|faza|fiza|fizaon|fizayen|mausam|rut|wind|breeze		breeze		
+# the place
+manjhi|majhi|manjhee|naiya|nadi|nadiya|nadiyan|nadiyon|nadee|ganga|jamuna|yamuna|kinare|kinara|dariya|daryaa|dhara|river|bayou			river	
+sagar|samundar|samandar|sahil|sea|ocean|beach			sea	
+parabat*|parbat*|pahad*|vadiyan|vadiyon|vaadi|himalay*|mountain*			hills	
+phul|phool|phoolon|phulon|phulava|bagiya|bagh|baag|gulshan|gulistan|chaman|kali kali|kaliyan|gunche|gullon|rajaneegandha|genda|malee|flowers|roses		spring	flowers	
+ganv|gaon|babul|basti|panghat			village	
+galiyon|gali|galee|galliyan|galiyan|shahar|bazar|bazaar|city|street			town	
+banjara*|banjaara|registan|sahara re|desert			desert	
+khet|kheton			farm	the earth
+jangal|jungle|forest			forest	
+# nostalgia rides at dusk unless the title names another hour above (Amitabh, 26 Dec 2026)
+yad*|yaad*|bhuli|bhooli|bhule bisar*|bachapan*|bachpan*|guzara zamana|gaya zamana|beete din*|bite din*|purane din*|bichhade|bichhare|yesterday*|remember*|memor*|nostalg*|old days|were the days|recuerd*|souvenir*|saudade*	dusk			looking back

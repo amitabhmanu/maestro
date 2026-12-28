@@ -11,6 +11,7 @@ names a title column (Song, Title, Name, Work) is read, one unit per row, with t
 - writers: a Songwriter(s), Composer(s), Writer(s) or Lyricist(s) column: the maestro's own names are
   credits, other names `credit_unlinked` (a group's members' names, "Lennon–McCartney", stay unlinked);
 - article: the title cell's link, kept as an `xref`;
+- raga and tala: a Raga or Tala column (a Carnatic composer's kritis, 26 Dec 2026), kept as `raga` and `tala`;
 - first line: a First lines column (Russian Wikipedia's "Первые строки" in the list of Vysotsky's songs)
   names the song by its first line (up to the first ellipsis); the titles column then becomes a
   `variant_title` claim (only the first line is kept, as the lyrics policy allows).
@@ -28,7 +29,9 @@ import re
 from maestro.wikitable import read_tables
 
 SOURCE = "wikipedia"
-TITLE = re.compile(r"^(song|title|name|work|composition)s?\b|^(авторские )?назван")
+TITLE = re.compile(r"^(song|title|name|work|composition|k[rṛ]iti)s?\b|^(авторские )?назван")
+RAGA = re.compile(r"^(r[aā]a?ga?m?|raag)$")
+TALA = re.compile(r"^(t[aā][lḷ]a?m?|taal)$")
 FIRST = re.compile(r"^(first lines?|первые строки)")
 YEAR = re.compile(r"^(year|date|composed|released?|дата)\b")
 CAT = re.compile(r"^(d\s*utd|d|bwv|k|kv|op\.?|opus|catalogue|cat\.?)$")
@@ -59,6 +62,7 @@ def parse(page: str, sections: list[str] | None = None) -> list[dict]:
         if ti is None and fi is None:
             continue
         yi, ri, wi = _col(heads, YEAR), _col(heads, RELEASE), _col(heads, WRITER)
+        gi, li = _col(heads, RAGA), _col(heads, TALA)
         ci = _col(heads, CAT, prefer=re.compile(r"utd"))
         section = re.sub(r"\W+", "_", (t.heading or "").lower()).strip("_") or None
         for row in t.body():
@@ -69,6 +73,10 @@ def parse(page: str, sections: list[str] | None = None) -> list[dict]:
             # a list keyed by first lines (Vysotsky's) names each song by its first line; its titles
             # cell runs several titles together (the table breaks them with <br>), kept as a variant
             title = first or names
+            # "Jagadānanda kāraka జగదానంద కారక": the romanised title, its Indic-script spelling a variant
+            script = re.search(r"\s([\u0900-\u0dff][\u0900-\u0dff\s\-–]*)$", title) if not first else None
+            if script and re.search(r"[A-Za-z]", title[:script.start()]):
+                title, names = title[:script.start()].strip(), script.group(1).strip()
             cell = cell if cell and cell.text.strip() else (row[fi] if fi is not None and fi < len(row) else None)
             if not title or title.lower() in heads:
                 continue
@@ -85,7 +93,9 @@ def parse(page: str, sections: list[str] | None = None) -> list[dict]:
                         "article": link.split("#")[0][len("/wiki/"):] if link else None,
                         "note": (NOTE.search(title) or NOTE.search(get(len(row) - 1)) or [None])[0],
                         "section": section, "first_line": first or None,
-                        "names": names if first and names and names != first else None})
+                        "raga": re.sub(r"\s+", " ", get(gi)).strip() or None,
+                        "tala": re.sub(r"\s+", " ", get(li)).strip() or None,
+                        "names": names if names and names != title else None})
     return out
 
 
@@ -130,5 +140,10 @@ def extract(ctx) -> None:
             cid = store.find_or_create_by_xref("container", SOURCE, f"release:{s['release']}", s["release"])
             claim(cid, "title", s["release"])
             claim(uid, "part_of", {}, ref=cid)
+        # A list of a composer's works in ragas (Tyagaraja's kritis): the raga and tala each row names.
+        if s["raga"] and s["raga"] not in ("—", "-", "–", "?"):
+            claim(uid, "raga", s["raga"])
+        if s["tala"] and s["tala"] not in ("—", "-", "–", "?"):
+            claim(uid, "tala", s["tala"])
         if s["article"]:
             claim(uid, "xref", f"https://en.wikipedia.org/wiki/{s['article']}")
