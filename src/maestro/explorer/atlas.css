@@ -1080,3 +1080,21 @@ button.ly-w { cursor: pointer; min-height: 40px; } button.ly-w:hover { border-co
 .ly-th { display: flex; flex-direction: column; } .ly-th h3 { margin: 0 0 4px; } .ly-th p { margin: 0 0 8px; } .ly-th p:first-of-type { flex: 1; }
 .ly-cols7 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; height: 64px; border-bottom: 1px solid var(--line); } .ly-cols7 span { display: flex; align-items: flex-end; } .ly-cols7 i { display: block; width: 100%; min-height: 1px; border-radius: 4px 4px 0 0; background: var(--c1); }
 .ly-ends { display: flex; justify-content: space-between; margin-top: 5px !important; }
+
+/* phones: one line for the name and switches, one for the search, one for the tabs; only the tabs stay when the page
+   scrolls. Fields are 16px, below which iPhones zoom the page in when one is touched. */
+@media (max-width: 640px) {
+  .at-main { padding: 0 0 calc(40px + var(--dock-h)); }
+  .at-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; padding: 8px 12px 6px; }
+  .at-top { top: calc(env(safe-area-inset-top, 0px) - 106px); }
+  .at-brand, .at-bar > .at-theme { grid-row: 1; height: 42px; }
+  .at-search { grid-row: 2; grid-column: 1 / -1; max-width: none; margin: 0; height: 42px; }
+  .at-tabs { grid-row: 3; grid-column: 1 / -1; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; justify-content: space-between; margin-inline: -6px; }
+  .at-tabs::-webkit-scrollbar { display: none; }
+  .at-tabs a { flex: none; padding: 11px 8px; }
+  .at-main :is(h2, section) { scroll-margin-top: 56px; }
+  .at-zoom { inset: auto auto 8px 8px; flex-direction: row; } /* over the empty Pacific, clear of the names of South Asia */
+  :is(.at-main, .top) :is(input, select) { font-size: 16px; }
+}
+@media (max-width: 380px) { .at-tabs a { padding-inline: 6px; } }
+@media (max-height: 500px) { .at-top { position: static; } }

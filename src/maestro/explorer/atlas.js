@@ -433,20 +433,22 @@ const ATLAS = (() => {
   function drawPins(box) {
     const svg = box.querySelector("svg"), g = svg && svg.querySelector(".ps"); if (!g) return;
     const v = A.mapView, k = W / v.w, h = v.w * H / W;
-    const ps = pins(1.3 / k), top = Math.max(1, ...ps.map(p => p.v));
-    const r = val => (3 + 22 * Math.sqrt(val / top)) / k;
+    // on a phone the whole map is drawn small: names keep their size on screen, pins shrink less than the land does
+    const f = Math.min(1, (svg.clientWidth || W) / 900), kt = k * f, kp = k * Math.sqrt(f);
+    const ps = pins(1.3 / kp), top = Math.max(1, ...ps.map(p => p.v));
+    const r = val => (3 + 22 * Math.sqrt(val / top)) / kp;
     const unit = A.by === "films" ? "films" : A.by === "maestros" ? "maestros on the picker" : "canon songs";
     const inView = ([x, y]) => x >= v.x && x <= v.x + v.w && y >= v.y && y <= v.y + h;
-    const placed = [], most = Math.min(30, Math.round(6 * Math.sqrt(k))), label = (p, x, y, rr) => {
+    const placed = [], most = Math.min(30, Math.round(6 * Math.sqrt(kt))), label = (p, x, y, rr) => {
       const t = placeName(p.id) + (p.with.length ? " +" + p.with.length : "");
-      const b = [x + rr + 2 / k, y - 9 / k, x + rr + (8 + t.length * 7.2) / k, y + 7 / k];
-      if (!inView([x, y]) || placed.length >= most || placed.some(q => b[0] < q[2] && q[0] < b[2] && b[1] < q[3] && q[1] < b[3])) return "";
+      const b = [x + rr + 2 / kt, y - 9 / kt, x + rr + (8 + t.length * 7.2) / kt, y + 7 / kt];
+      if (!inView([x, y]) || (f < 1 && b[2] > v.x + v.w) || placed.length >= most || placed.some(q => b[0] < q[2] && q[0] < b[2] && b[1] < q[3] && q[1] < b[3])) return "";
       placed.push(b); return t;
     };
     svg.querySelector("title").textContent = `World map, India's official view: ${ps.map(p => `${placeName(p.id)} ${fmt(p.v)} ${unit}`).join(", ")}`;
     g.innerHTML = ps.map((p, i) => { const [x, y] = px(p.lon, p.lat), rr = r(p.v), names = [p.id, ...p.with].map(placeName), t = label(p, x, y, rr);
-      return `<a href="#atlas/place/${p.id}" class="pin" style="--i:${Math.min(i, 20)}" aria-label="${esc(names.join(", "))}: ${fmt(p.v)} ${unit}"><circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${rr.toFixed(2)}" stroke-width="${(1.2 / k).toFixed(3)}"></circle>
-<title>${esc(names.join(", "))}: ${fmt(p.v)} ${unit}</title>${t ? `<text x="${(x + rr + 4 / k).toFixed(2)}" y="${(y + 4 / k).toFixed(2)}" font-size="${(13 / k).toFixed(2)}" stroke-width="${(3 / k).toFixed(2)}">${esc(t)}</text>` : ""}</a>`; }).join("");
+      return `<a href="#atlas/place/${p.id}" class="pin" style="--i:${Math.min(i, 20)}" aria-label="${esc(names.join(", "))}: ${fmt(p.v)} ${unit}"><circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${rr.toFixed(2)}" stroke-width="${(1.2 / kp).toFixed(3)}"></circle>
+<title>${esc(names.join(", "))}: ${fmt(p.v)} ${unit}</title>${t ? `<text x="${(x + rr + 4 / kt).toFixed(2)}" y="${(y + 4 / kt).toFixed(2)}" font-size="${(13 / kt).toFixed(2)}" stroke-width="${(3 / kt).toFixed(2)}">${esc(t)}</text>` : ""}</a>`; }).join("");
     box.querySelector(".at-mapview").classList.toggle("zoomed", k > 1.01);
     box.querySelector('[data-z="out"]').disabled = k <= 1.01;
     box.querySelector('[data-z="reset"]').disabled = k <= 1.01;
