@@ -2037,14 +2037,15 @@ const ATLAS = (() => {
     }).catch(() => el.closest("section")?.remove());
   }
   // ---- how the words changed: the lyric-word study (counts only; `maestros/atlas/lyric_study.json`) ----
-  const LY = { d: null, picks: ["mohabbat", "ishq", "chanda", "badan"], focus: "ishq", brk: 1, era: 0,
+  const LY = { d: null, Y: null, mode: "period", year: 0, them: "as", co: "raat", picks: ["mohabbat", "ishq", "chanda", "badan"], focus: "ishq", brk: 1, era: 0,
     sets: [["The mehfil", ["mohabbat", "husn", "julf", "ulfat"]], ["Sky to body", ["chanda", "chandani", "badan", "sanso"]], ["Love’s names", ["pyar", "ishq", "preet", "prem"]],
       ["Life and duty", ["jivan", "zindagi", "insan", "dharti"]], ["Friends", ["yaar", "dost", "sathi", "bhai"]], ["After 2000", ["ishq", "pal", "tanha", "baby"]]] };
   const lyW = k => (LY.d.words[k] || [k])[0], lyM = k => (LY.d.words[k] || [])[1] || "", lyPc = v => (v >= 10 ? Math.round(v) : v.toFixed(1)) + "%";
   const lySw = c => `<i class="ly-sw" style="background:var(${c})"></i>`;
   const lyLegend = rows => `<div class="ly-legend">${rows.map(([n, c]) => `<span>${lySw(c)}${esc(n)}</span>`).join("")}</div>`;
-  const lyWord = (k, side = "") => LY.d.tracks[k] ? `<button class="ly-w ${side}" data-lyw="${esc(k)}" title="Follow ${esc(lyW(k))} through the years"><b lang="hi-Latn">${esc(lyW(k))}</b><span>${esc(lyM(k))}</span></button>`
-    : `<span class="ly-w ${side}"><b lang="hi-Latn">${esc(lyW(k))}</b><span>${esc(lyM(k))}</span></span>`;
+  const lyWord = (k, side = "") => !LY.d.words[k] ? `<button class="ly-w ${side}" data-lyw="${esc(k)}" title="Follow ${esc(k)} year by year"><b lang="hi-Latn">${esc(k)}</b></button>` : LY.d.tracks[k] ? `<button class="ly-w ${side}" data-lyw="${esc(k)}" title="Follow ${esc(lyW(k))} through the years"><b lang="hi-Latn">${esc(lyW(k))}</b><span>${esc(lyM(k))}</span></button>`
+    : `<button class="ly-w ${side}" data-lyw="${esc(k)}" title="Follow ${esc(lyW(k))} year by year"><b lang="hi-Latn">${esc(lyW(k))}</b><span>${esc(lyM(k))}</span></button>`;
+  const lyYears = async () => LY.Y = LY.Y || await shard("canon/atlas/lenses/lyric-words-years.json");
   const lyTable = (head, rows) => `<details class="ly-data"><summary>The numbers</summary><div class="at-tablebox" tabindex="0"><table class="at-table"><thead><tr>${head.map(h => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead>
       <tbody>${rows.map(r => `<tr>${r.map((c, i) => i ? `<td>${esc(c ?? "–")}</td>` : `<th scope="row">${esc(c)}</th>`).join("")}</tr>`).join("")}</tbody></table></div></details>`;
   // One line chart: `xs` labels, `series` [{name, c, ys}], drawn to the box's own width so its text keeps its size.
@@ -2075,6 +2076,11 @@ const ATLAS = (() => {
   }
   function lyBreak() {
     const b = LY.d.breaks[LY.brk];
+    if (LY.year) {
+      const [i, o] = LY.d.turn_words[LY.year], r = LY.d.turning.find(x => x[0] === LY.year), near = [r[2], r[3]].filter(v => v != null).every(v => v < 1.1);
+      return `<div class="ly-brk"><p><b>${LY.year}</b>. The fifteen words that rose and fell most between the songs just before and just after.${near ? " The words hardly turned this year, so much of this list may be chance." : ""}</p>
+        <div class="ly-two"><div><h3>Coming in</h3><div class="ly-ws">${i.map(k => lyWord(k, "in")).join("")}</div></div><div><h3>Going out</h3><div class="ly-ws">${o.map(k => lyWord(k, "out")).join("")}</div></div></div></div>`;
+    }
     return `<div class="ly-brk"><p><b>${esc(b.label)}</b>, ${esc(b.who)}. ${esc(b.text)}</p>
       <div class="ly-two"><div><h3>Coming in</h3><div class="ly-ws">${b.in.map(k => lyWord(k, "in")).join("")}</div></div><div><h3>Going out</h3><div class="ly-ws">${b.out.map(k => lyWord(k, "out")).join("")}</div></div></div></div>`;
   }
@@ -2094,20 +2100,38 @@ const ATLAS = (() => {
       ${rows.map(r => { const s = known(r), v = (r[3] > 0 ? "+" : r[3] < 0 ? "−" : "") + Math.abs(r[3]).toFixed(1); return `<div class="ly-dot ${sure(r)}" role="row" data-lyd="${esc(`${r[0]}|${v}|${r[4]}|${r[5]}|${r[1]}|${r[2]}`)}"><span role="cell">${s ? `<a href="#atlas/maestro/${s}">${esc(r[0])}</a>` : esc(r[0])}</span>
         <span class="ax" role="cell"><em style="left:${pos(0)}%"></em><b style="left:${pos(Math.max(lo, r[4]))}%;width:${(pos(Math.min(hi, r[5])) - pos(Math.max(lo, r[4]))).toFixed(2)}%"></b><i style="left:${pos(r[3])}%"></i></span><span class="v" role="cell">${v}</span></div>`; }).join("")}</div>`;
   }
+  // a typed word among the counted ones: as typed, by its other spelling, or by the words this page glosses
+  async function lyFind(q) {
+    const Y = await lyYears().catch(() => null); if (!Y) return null;
+    const has = x => Object.hasOwn(Y.words, x) ? x : Object.hasOwn(Y.alias, x) ? Y.alias[x] : null, flat = s => s.replace(/aa/g, "a").replace(/ee/g, "i").replace(/oo/g, "u");
+    const gloss = Object.keys(LY.d.words).find(x => lyW(x).toLowerCase() === q);
+    return has(q) || (gloss && has(gloss)) || has(flat(q)) || Object.keys(Y.words).find(x => flat(x) === flat(q)) || null;
+  }
+  function lyThemes() {
+    const rows = LY.d.themes.map((t, i) => ({ t, i })), ch = t => t.by[6] - t.by[0], max = Math.max(...LY.d.themes.flatMap(t => t.by)), P = LY.d.periods;
+    if (LY.them === "up") rows.sort((a, b) => ch(b.t) - ch(a.t)); if (LY.them === "down") rows.sort((a, b) => ch(a.t) - ch(b.t)); if (LY.them === "as") rows.sort((a, b) => b.t.share - a.t.share);
+    const note = { rhyme: "held together by rhyme", loose: "a loose group", spelling: "partly a change of spelling" };
+    return rows.map(({ t }) => `<div class="ly-th"><h3>${esc(t.name)}</h3><p class="muted small">${t.words.slice(0, 8).map(w => esc(lyW(w))).join(", ")}${note[t.kind] ? ` <em>(${note[t.kind]})</em>` : ""}</p>
+      <div class="ly-cols7" role="img" aria-label="${esc(`${t.name}: ` + t.by.map((v, i) => `${P[i]} ${v}%`).join(", "))}">${t.by.map((v, i) => `<span data-lytip="${esc(`${P[i]}|${v}`)}"><i style="height:${(v / max * 100).toFixed(1)}%"></i></span>`).join("")}</div>
+      <p class="small ly-ends"><span class="mono">${lyPc(t.by[0])}</span><span class="muted">1948–54 to 2000 on</span><span class="mono">${lyPc(t.by[6])}</span></p></div>`).join("");
+  }
+  const lyCells = cells => cells.map(([t, l]) => `<td>${l.length ? l.slice().sort((a, b) => b[1] - a[1]).map(([w, c]) => `<div title="${esc(lyM(w))}${lyM(w) ? ": " : ""}${c} of ${t} songs">${esc(lyW(w))} <span class="mono">${Math.round(c / t * 100)}%</span></div>`).join("") : `<span class="muted">none stands out</span>`}</td>`).join("");
+  const lyCompany = () => { const k = LY.co; return `<div class="at-tablebox" tabindex="0"><table class="at-table ly-co"><thead><tr><th scope="col">Word</th>${LY.d.company.eras.map(e => `<th scope="col">${esc(e)}</th>`).join("")}</tr></thead><tbody><tr><th scope="row"><b>${esc(lyW(k))}</b><span class="muted">${esc(lyM(k))}</span></th>${lyCells(LY.d.company_all[k])}</tr></tbody></table></div>`; };
   async function lyricPage() {
     const d = LY.d = LY.d || await shard("canon/atlas/lenses/lyric-words.json"), F = d.form, P = d.periods, M = d.madras, C = d.company, n = x => x.toLocaleString();
     const pair = (k, a, b, max, ca, cb) => `<div class="ly-row">${lyWord(k)}<div>${[[a, ca], [b, cb]].map(([v, c]) => `<div class="ly-bar"><span class="t"><i style="width:${(v / max * 100).toFixed(1)}%;background:var(${c})"></i></span><span class="v">${lyPc(v)}</span></div>`).join("")}</div></div>`;
     return lensHero("LENS · HINDI FILM LYRICS", "How the words changed", `The full lyrics of ${n(d.songs)} songs from ${n(d.films)} Hindi films, counted word by word. The words turned three times in the golden age, and once more after 2000.`) + `<div class="at-wrap at-body ly">
-      ${section("When the words turned", `<p class="lede">Each point compares the songs just before a year with those just after it. The higher the line, the more the words changed. Choose a turn to see what came and went.</p>
+      ${section("When the words turned", `<p class="lede">Each point compares the songs just before a year with those just after it. The higher the line, the more the words changed. Choose a turn, or any year on the chart, to see what came and went.</p>
         ${lyLegend([["Rafi, Lata, Asha and Kishore", "--c1"], ["Other singers", "--c2"]])}<div class="ly-chart" id="ly-turn"></div>
-        <div class="at-toggle light" role="group" aria-label="Turn">${d.breaks.map((b, i) => `<button data-lybrk="${i}" aria-pressed="${i === LY.brk}">${esc(b.label)}</button>`).join("")}</div><div id="ly-brk">${lyBreak()}</div>
-        <p class="muted small">1.0 is what shuffled songs give. The four singers’ songs are thinned to as many as the other singers have, so the two lines compare fairly. The high start in 1949 rests on few early songs, and the rise around 1980 is heard only from the other singers. Small grammar words are left out of the lists.</p>
+        <div class="at-toggle light" role="group" aria-label="Turn">${d.breaks.map((b, i) => `<button data-lybrk="${i}" aria-pressed="${!LY.year && i === LY.brk}">${esc(b.label)}</button>`).join("")}<label class="ly-any">Any year <select id="ly-year"><option value="">–</option>${Object.keys(d.turn_words).map(y => `<option${+y === LY.year ? " selected" : ""}>${y}</option>`).join("")}</select></label></div><div id="ly-brk">${lyBreak()}</div>
+        <p class="muted small">1.0 is what shuffled songs give. The four singers’ songs are thinned to as many as the other singers have, so the two lines compare fairly. The high start in 1949 rests on few early songs, and the rise around 1980 is heard only from the other singers. Small grammar words are left out of the lists for the four turns.</p>
         ${lyTable(["Year", "Four stars", "Other singers"], d.turning.map(r => [r[0], r[2], r[3]]))}`, "ly1")}
-      ${section("Follow a word", `<p class="lede">Up to four of ${Object.keys(d.tracks).length} words, as a share of all songs in each period.</p>
+      ${section("Follow a word", `<p class="lede">Up to four words at a time, as a share of all songs. Year by year, any word found in at least ${d.min_songs} songs can be followed; by period, ${Object.keys(d.tracks).length} words also show who sang them.</p>
+        <div class="at-toggle light" role="group" aria-label="Chart by">${[["period", "By period"], ["year", "Year by year"]].map(([k, t]) => `<button data-lymode="${k}" aria-pressed="${LY.mode === k}">${t}</button>`).join("")}</div>
         <div class="at-toggle light" role="group" aria-label="Sets of words">${LY.sets.map(([t], i) => `<button data-lyset="${i}">${esc(t)}</button>`).join("")}</div>
         <form class="ly-form" id="ly-form" autocomplete="off"><input id="ly-q" type="search" list="ly-list" placeholder="Add a word: dil, moon, eyes…" aria-label="Add a word"><button class="at-btn" type="submit">Add</button>
           <datalist id="ly-list">${Object.keys(d.tracks).map(k => `<option value="${esc(lyW(k))}">${esc(lyM(k))}</option>`).join("")}</datalist></form><p class="muted small" id="ly-miss" role="status"></p>
-        <div id="ly-words"></div><p class="muted small">The all-songs line holds the mix of men’s, women’s and shared songs steady, so a word does not rise only because more men are singing. Spellings of a word are counted together.</p>`, "ly2")}
+        <div id="ly-words"></div><p class="muted small">By period, the all-songs line holds the mix of men’s, women’s and shared songs steady, so a word does not rise only because more men are singing. Year by year, three years are pooled and the mix is not held steady. Spellings of a word are counted together.</p>`, "ly2")}
       ${section("In the 1970s the stars got the romance", `<p class="lede">From 1969 to 1975 the songs of God, country, mother and mankind went to other singers.</p>${lyLegend([["Rafi, Lata, Asha and Kishore", "--c1"], ["Other singers", "--c2"]])}
         <div class="ly-cols">${d.moral.map(([k, a, b]) => pair(k, a, b, 60, "--c1", "--c2")).join("")}</div><p class="muted small">Share of songs that use the word. By 1986 to 1999 the two groups sing mostly alike.</p>`, "ly3")}
       ${section("What men and women were given to sing", `<div class="at-toggle light" role="group" aria-label="Years">${d.voice.map((v, i) => `<button data-lyera="${i}" aria-pressed="${i === LY.era}">${esc(v.era)}</button>`).join("")}</div><div id="ly-voice">${lyVoice()}</div>`, "ly4")}
@@ -2116,10 +2140,15 @@ const ATLAS = (() => {
       ${section("Who changed the words", `<p class="lede">Until 2000 it was mostly the same lyricists writing differently. After 2000 it was mostly new people.</p>
         <div class="ly-turnover">${d.turnover.map(([a, b, s, c]) => `<div><span class="mono">${esc(a)} to ${esc(b)}</span><span class="t"><i style="width:${c}%"></i></span><span class="v">${c}%</span><span class="muted small">with ${s}% of the songs</span></div>`).join("")}</div>
         <p class="muted small">Share of the change in words that came from lyricists who wrote in both periods, beside the share of songs they wrote.</p>`, "ly6")}
-      ${section("The company a word keeps", `<p class="lede">Most words kept the same neighbours for decades. These four did not.</p><div class="at-tablebox" tabindex="0"><table class="at-table ly-co"><thead><tr><th scope="col">Word</th>${C.eras.map(e => `<th scope="col">${esc(e)}</th>`).join("")}</tr></thead>
-        <tbody>${Object.entries(C.words).map(([k, cells]) => `<tr><th scope="row"><b>${esc(lyW(k))}</b><span class="muted">${esc(lyM(k))}</span></th>${cells.map(([t, l]) => `<td>${l.length ? l.slice().sort((a, b) => b[1] - a[1]).map(([w, c]) => `<div title="${esc(lyM(w))}: ${c} of ${t} songs">${esc(lyW(w))} <span class="mono">${Math.round(c / t * 100)}%</span></div>`).join("") : `<span class="muted">none stands out</span>`}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+      ${section("The company a word keeps", `<p class="lede">Most words kept the same neighbours for decades. Here are four that did not.</p><div class="at-tablebox" tabindex="0"><table class="at-table ly-co"><thead><tr><th scope="col">Word</th>${C.eras.map(e => `<th scope="col">${esc(e)}</th>`).join("")}</tr></thead>
+        <tbody>${Object.entries(C.words).map(([k, cells]) => `<tr><th scope="row"><b>${esc(lyW(k))}</b><span class="muted">${esc(lyM(k))}</span></th>${lyCells(cells)}</tr>`).join("")}</tbody></table></div>
         <ul class="ly-notes">${Object.entries(C.notes).map(([k, t]) => `<li><b>${esc(lyW(k))}.</b> ${esc(t)}</li>`).join("")}</ul>
-        <p class="muted small">Words that stand beside it far more often than chance, with the share of its songs that hold both.</p>`, "ly7")}
+        <p class="muted small">Words that stand beside it far more often than chance, with the share of its songs that hold both.</p>
+        <h3>Look up another word</h3><form class="ly-form" id="ly-cof" autocomplete="off"><input id="ly-coq" type="search" list="ly-col" placeholder="raat, dil, sapna…" aria-label="Word whose company to show"><button class="at-btn" type="submit">Show</button>
+          <datalist id="ly-col">${Object.keys(d.company_all).map(k => `<option value="${esc(lyW(k))}">${esc(lyM(k))}</option>`).join("")}</datalist></form><p class="muted small" id="ly-com" role="status">${Object.keys(d.company_all).length} of the most used words have company that stands out.</p><div id="ly-co">${lyCompany()}</div>`, "ly7")}
+      ${section("The themes the words fall into", `<p class="lede">Left to sort themselves by the company they keep, the words fall into ${d.themes.length} groups. Some are ideas; some are families of rhyme.</p>
+        <div class="at-toggle light" role="group" aria-label="Order">${[["as", "Biggest first"], ["up", "Most risen"], ["down", "Most fallen"]].map(([k, t]) => `<button data-lythem="${k}" aria-pressed="${LY.them === k}">${t}</button>`).join("")}</div><div class="ly-ths" id="ly-ths">${lyThemes()}</div>
+        <p class="muted small">Columns show how much of an average song’s words belong to the group in each of seven periods, all on one scale. The groups were found by counting alone; the names are ours.</p>`, "ly12")}
       ${section("How songs say “you”", `<p class="lede">The close tu rose and the courteous aap, always rare, peaked in the 1960s.</p><div class="ly-chart" id="ly-you"></div>
         <p class="muted small">Share of songs with a form of tu, tum or aap. God is also addressed as tu.</p>${lyTable(["Form", ...P], [["tu", ...d.you.tu.map(lyPc)], ["tum", ...d.you.tum.map(lyPc)], ["aap", ...d.you.aap.map(lyPc)]])}`, "ly8")}
       ${section("The shape of a lyric", `<p class="lede">Lyrics grew longer until the 1990s. Since 2000 they repeat and rhyme less, and one in ten uses English.</p><div class="ly-small wide">${[["words", "Words in a song", v => String(v)], ["repeats", "Lines that repeat", lyPc], ["rhyme", "Neighbouring lines that rhyme", lyPc], ["english", "Songs with two or more English words", lyPc]].map(([k, t]) => `<div><h3>${t}</h3><div class="ly-chart" data-lyform="${k}"></div></div>`).join("")}</div>
@@ -2134,38 +2163,56 @@ const ATLAS = (() => {
     const d = LY.d, $ = q => main.querySelector(q), COL = ["--c1", "--c2", "--c3", "--c4"];
     const turn = () => lyLines($("#ly-turn"), d.turning.map(r => String(r[0])), [{ name: "Four stars", c: "--c1", ys: d.turning.map(r => r[2]) }, { name: "Other singers", c: "--c2", ys: d.turning.map(r => r[3]) }],
       { lo: .9, h: 280, ends: false, base: 1, baseName: "chance", label: "How much the words changed around each year, for four star singers and for other singers", fmt: v => v.toFixed(2), axis: v => v.toFixed(1), tick: t => t % 10 === 0,
-        marks: d.breaks.map((b, i) => ({ i: d.turning.findIndex(r => r[0] === b.year), on: i === LY.brk })), pick: i => { const y = d.turning[i][0], k = d.breaks.findIndex(b => Math.abs(b.year - y) <= 2); if (k >= 0) brk(k); } });
-    const brk = i => { LY.brk = i; main.querySelectorAll("[data-lybrk]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.lybrk === i)); $("#ly-brk").innerHTML = lyBreak(); turn(); };
+        marks: d.breaks.map((b, i) => ({ i: d.turning.findIndex(r => r[0] === b.year), on: !LY.year && i === LY.brk })).concat(LY.year ? [{ i: d.turning.findIndex(r => r[0] === LY.year), on: 1 }] : []), pick: i => { const y = d.turning[i][0], k = d.breaks.findIndex(b => b.year === y); k >= 0 ? brk(k) : brk(LY.brk, y); } });
+    const brk = (i, y = 0) => { LY.brk = i; LY.year = y; $("#ly-year").value = y || ""; main.querySelectorAll("[data-lybrk]").forEach(b => b.setAttribute("aria-pressed", !y && +b.dataset.lybrk === i)); $("#ly-brk").innerHTML = lyBreak(); turn(); };
     const col = (k, i) => d.tracks[k].map(r => r[i]);
-    const words = () => {
+    const words = async () => {
+      const yr = LY.mode === "year"; main.querySelectorAll("[data-lymode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lymode === LY.mode));
+      if (yr && !LY.Y) { $("#ly-words").innerHTML = `<p class="muted">Loading the word counts…</p>`; try { await lyYears(); } catch { $("#ly-words").innerHTML = `<p class="muted">The yearly counts could not be loaded.</p>`; return; } if (!main.contains($("#ly-words")) || LY.mode !== "year") return; }
+      if (!yr) { LY.picks = LY.picks.filter(k => d.tracks[k]); if (!LY.picks.length) LY.picks = ["ishq"]; }
       if (!LY.picks.includes(LY.focus)) LY.focus = LY.picks[LY.picks.length - 1];
-      const f = LY.focus;
+      const f = LY.focus, who = d.tracks[f];
       $("#ly-words").innerHTML = `<div class="ly-picks">${LY.picks.map((k, i) => `<span>${lySw(COL[i])}<button data-lyfocus="${esc(k)}" aria-pressed="${k === f}" title="Show who sang it">${esc(lyW(k))} <small>${esc(lyM(k))}</small></button>${LY.picks.length > 1 ? `<button data-lydrop="${esc(k)}" aria-label="Remove ${esc(lyW(k))}">×</button>` : ""}</span>`).join("")}</div>
-        <div class="ly-chart" id="ly-main"></div><h3>Who sang ${esc(lyW(f))}</h3><p class="muted small">Choose another word above to see its singers.</p><div class="ly-small"><div><div class="ly-chart" id="ly-wm"></div></div><div><div class="ly-chart" id="ly-so"></div></div></div>
-        ${lyTable(["Word", ...d.periods], LY.picks.map(k => [lyW(k), ...col(k, 0).map(lyPc)]))}`;
+        <div class="ly-chart" id="ly-main"></div>${!who ? "" : `<h3>Who sang ${esc(lyW(f))}</h3><p class="muted small">Choose another word above to see its singers.</p><div class="ly-small"><div><div class="ly-chart" id="ly-wm"></div></div><div><div class="ly-chart" id="ly-so"></div></div></div>`}
+        ${yr ? lyTable(["Year", ...LY.picks.map(lyW)], LY.Y.years.map((y, i) => [y, ...LY.picks.map(k => pooled(k)[i])]).filter(r => r[1] != null).map(r => r.map((v, i) => i ? lyPc(v) : v))) : lyTable(["Word", ...d.periods], LY.picks.map(k => [lyW(k), ...col(k, 0).map(lyPc)]))}`;
+      if (yr) { const Y = LY.Y.years, a = Y.indexOf(1946); lyLines($("#ly-main"), Y.slice(a).map(String), LY.picks.map((k, i) => ({ name: lyW(k), c: COL[i], ys: pooled(k).slice(a) })), { h: 300, min: 1, tick: t => t % ($("#ly-main").clientWidth < 520 ? 20 : 10) === 0, label: `Share of songs using ${LY.picks.map(lyW).join(", ")}, year by year` }); }
+      else
       lyLines($("#ly-main"), d.periods, LY.picks.map((k, i) => ({ name: lyW(k), c: COL[i], ys: col(k, 0) })), { h: 300, min: 1, label: `Share of songs using ${LY.picks.map(lyW).join(", ")}, by period` });
+      if (!who) { bind(); return; }
       const max = Math.max(...[1, 2, 3, 4].flatMap(i => col(f, i)).filter(v => v != null), 1);
       lyLines($("#ly-wm"), d.periods, [{ name: "Women", c: "--c1", ys: col(f, 1) }, { name: "Men", c: "--c2", ys: col(f, 2) }], { h: 200, min: max, every: 2, label: `${lyW(f)} in women's and men's solos` });
       lyLines($("#ly-so"), d.periods, [{ name: "Four stars", c: "--c1", ys: col(f, 3) }, { name: "Others", c: "--c2", ys: col(f, 4) }], { h: 200, min: max, every: 2, label: `${lyW(f)} in the four stars' songs and in other singers'` });
+      bind();
+    };
+    // songs with the word among three years' songs; blank where those hold fewer than 200
+    const pooled = k => { const { songs: n, words: w } = LY.Y, s = (a, i) => (a[i - 1] || 0) + a[i] + (a[i + 1] || 0); return n.map((_, i) => s(n, i) < 200 ? null : s(w[k], i) / s(n, i) * 100); };
+    const bind = () => {
       main.querySelectorAll("[data-lyfocus]").forEach(b => b.onclick = () => { LY.focus = b.dataset.lyfocus; words(); $(`[data-lyfocus="${LY.focus}"]`).focus(); });
       main.querySelectorAll("[data-lydrop]").forEach(b => b.onclick = () => { LY.picks = LY.picks.filter(k => k !== b.dataset.lydrop); words(); });
     };
-    const add = k => { if (!LY.picks.includes(k)) LY.picks = [...LY.picks, k].slice(-4); LY.focus = k; words(); };
+    const add = k => { if (!d.tracks[k]) LY.mode = "year"; if (!LY.picks.includes(k)) LY.picks = [...LY.picks, k].slice(-4); LY.focus = k; words(); };
     const rest = () => {
       lyLines($("#ly-you"), d.periods, [["tu", "--c1"], ["tum", "--c2"], ["aap", "--c3"]].map(([k, c]) => ({ name: k, c, ys: d.you[k] })), { label: "Share of songs that say tu, tum and aap, by period" });
       main.querySelectorAll("[data-lyform]").forEach(b => { const k = b.dataset.lyform, w = k === "words"; lyLines(b, d.periods, [{ name: w ? "words" : "songs", c: "--c1", ys: d.form[k] }], { h: 180, ends: false, every: 2, label: b.previousElementSibling.textContent, ...(w ? { fmt: v => String(v), axis: v => v } : {}) }); });
     };
     turn(); words(); rest();
     main.querySelectorAll("[data-lybrk]").forEach(b => b.onclick = () => brk(+b.dataset.lybrk));
+    $("#ly-year").onchange = e => brk(LY.brk, +e.target.value);
     main.querySelectorAll("[data-lyset]").forEach(b => b.onclick = () => { LY.picks = LY.sets[+b.dataset.lyset][1].slice(); LY.focus = LY.picks[0]; words(); });
     main.querySelectorAll("[data-lyera]").forEach(b => b.onclick = () => { LY.era = +b.dataset.lyera; main.querySelectorAll("[data-lyera]").forEach(x => x.setAttribute("aria-pressed", x === b)); $("#ly-voice").innerHTML = lyVoice(); });
-    $("#ly-form").onsubmit = e => {
+    $("#ly-form").onsubmit = async e => {
       e.preventDefault(); const q = $("#ly-q").value.trim().toLowerCase(), flat = s => s.toLowerCase().replace(/aa/g, "a").replace(/ee/g, "i").replace(/oo/g, "u").replace(/n$/, ""), ks = Object.keys(d.tracks); if (!q) return;
       const k = ks.find(x => x === q || lyW(x).toLowerCase() === q) || ks.find(x => flat(lyW(x)) === flat(q)) || ks.find(x => lyM(x).toLowerCase().split(/[ ,]+/).includes(q));
-      $("#ly-miss").textContent = k ? "" : `“${q}” is not one of the words followed here. The Words page of a maestro's canon can look up any word.`; if (k) { $("#ly-q").value = ""; add(k); }
+      const hit = k || await lyFind(q), miss = $("#ly-miss"); if (!miss) return;
+      miss.textContent = hit ? "" : `“${q}” is not in at least ${d.min_songs} songs, or is spelt another way here.`; if (hit) { $("#ly-q").value = ""; add(hit); }
     };
     main.querySelector(".ly").addEventListener("click", e => { const b = e.target.closest("[data-lyw]"); if (b) { add(b.dataset.lyw); $("#ly2").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } });
     main.querySelectorAll("[data-lyd]").forEach(r => { r.onpointermove = e => { const [who, v, a, b, n, y] = r.dataset.lyd.split("|"); showTip(e, `<b>${esc(who)}</b><br>${v} years (${a} to ${b})<br>${(+n).toLocaleString()} songs, middle year ${y}`); }; r.onpointerleave = () => { tip.hidden = true; }; });
+    main.querySelectorAll("[data-lymode]").forEach(b => b.onclick = () => { LY.mode = b.dataset.lymode; words(); });
+    main.querySelectorAll("[data-lythem]").forEach(b => b.onclick = () => { LY.them = b.dataset.lythem; main.querySelectorAll("[data-lythem]").forEach(x => x.setAttribute("aria-pressed", x === b)); $("#ly-ths").innerHTML = lyThemes(); });
+    $("#ly-ths").onpointermove = e => { const s = e.target.closest("[data-lytip]"); if (!s) { tip.hidden = true; return; } const [p, v] = s.dataset.lytip.split("|"); showTip(e, `<b>${esc(p)}</b><br>${v}% of a song’s words`); }; $("#ly-ths").onpointerleave = () => { tip.hidden = true; };
+    $("#ly-cof").onsubmit = async e => { e.preventDefault(); const q = $("#ly-coq").value.trim().toLowerCase(); if (!q) return; const k = Object.keys(d.company_all).find(x => x === q || lyW(x).toLowerCase() === q) || await lyFind(q), ok = k && d.company_all[k], m = $("#ly-com"); if (!m) return;
+      m.textContent = ok ? "" : `No company stands out for “${q}”.`; if (ok) { LY.co = k; $("#ly-co").innerHTML = lyCompany(); } };
     let w = innerWidth; const re = () => { if (!main.contains($("#ly-turn"))) { removeEventListener("resize", re); return; } if (innerWidth !== w) { w = innerWidth; turn(); words(); rest(); } }; addEventListener("resize", re);
   }
 

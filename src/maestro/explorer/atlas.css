@@ -1075,3 +1075,8 @@ button.ly-w { cursor: pointer; min-height: 40px; } button.ly-w:hover { border-co
 .ly-notes { margin: 14px 0 0; padding-left: 20px; display: grid; gap: 7px; max-width: 78ch; }
 .ly-data { margin-top: 10px; } .ly-data summary { cursor: pointer; color: var(--muted); font-size: 14px; min-height: 32px; } .ly-data .at-tablebox { max-height: 380px; overflow: auto; }
 @media (max-width: 520px) { .ly-dot { grid-template-columns: 112px 1fr 40px; gap: 8px; font-size: 13.5px; } .ly-turnover > div { grid-template-columns: 1fr 46px; } .ly-turnover .mono, .ly-turnover .small { grid-column: 1 / -1; } }
+.ly-any { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-2); } .ly-any select { min-height: 44px; border-radius: 8px; border: 1px solid var(--line); color: var(--ink); font: inherit; padding: 0 8px; }
+.ly-ths { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 22px 32px; margin: 14px 0; }
+.ly-th { display: flex; flex-direction: column; } .ly-th h3 { margin: 0 0 4px; } .ly-th p { margin: 0 0 8px; } .ly-th p:first-of-type { flex: 1; }
+.ly-cols7 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; height: 64px; border-bottom: 1px solid var(--line); } .ly-cols7 span { display: flex; align-items: flex-end; } .ly-cols7 i { display: block; width: 100%; min-height: 1px; border-radius: 4px 4px 0 0; background: var(--c1); }
+.ly-ends { display: flex; justify-content: space-between; margin-top: 5px !important; }
