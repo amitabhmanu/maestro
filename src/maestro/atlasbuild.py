@@ -1225,6 +1225,9 @@ def build(web: Path, atlas_dir: Path = A.DEFAULT_DIR, catalogue: Path | None = N
         if wp.exists():
             words[slug] = json.loads(wp.read_text(encoding="utf-8"))
     lenses["words"] = words_lens(words)
+    study = atlas_dir / "lyric_study.json"
+    if study.exists():
+        lenses["lyric_study"] = json.loads(study.read_text(encoding="utf-8"))
     ragas: dict[str, Any] = {}
     for slug, c in canon_aggs.items():
         for raga, decs in c["ragas"].items():
@@ -1260,7 +1263,8 @@ def build(web: Path, atlas_dir: Path = A.DEFAULT_DIR, catalogue: Path | None = N
             p = out / "lenses" / f"people-{slug}-graph.json"
             wrote(p, "lens", _dump(p, graph))
     lens_names = {"gems": "gems", "words": "words", "ragas": "ragas", "coverage": "coverage", "shelves": "shelves",
-                  "tunes": "copied-tunes", "films": "films", "people": "people"}
+                  "tunes": "copied-tunes", "films": "films", "people": "people",
+                  "lyric_study": "lyric-words"}
     for k, data in lenses.items():
         p = out / "lenses" / f"{lens_names[k]}.json"
         wrote(p, "lens", _dump(p, data))

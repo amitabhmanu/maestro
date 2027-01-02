@@ -821,6 +821,7 @@ const ATLAS = (() => {
         <a class="at-card at-way" href="#atlas/gems"><span class="k mono">GEMS</span><b>The gem ride</b><span>Every song tagged as a gem, one at a time, from the window of its own wave's train, car or bus.</span></a>
         <a class="at-card at-way" href="#atlas/maestros"><span class="k mono">MAESTROS</span><b>All maestros</b><span>The crate of every canon, with ragas, words and gems inside.</span></a>
         <a class="at-card at-way" href="#atlas/lens/borrowed-tunes"><span class="k mono">LENS · HINDI FILM</span><b>Borrowed tunes</b><span>Songs reported as taken from an earlier tune, from where and when.</span></a>
+        <a class="at-card at-way" href="#atlas/lens/lyric-words"><span class="k mono">LENS · HINDI FILM LYRICS</span><b>How the words changed</b><span>When the words of film songs turned, who sang them and which lyricists were ahead, from the full lyrics of 25,056 songs (counts only).</span></a>
         <a class="at-card at-way" href="#atlas/lens/ragas"><span class="k mono">LENS · HINDI FILM</span><b>Ragas by decade</b><span>Which ragas each decade's film songs were set in.</span></a>
         <a class="at-card at-way" href="#atlas/lens/people"><span class="k mono">LENS · PEOPLE</span><b>Degrees of Lata</b><span>Who worked with whom: chains between any two people, most partners, bridges.</span></a>
         <a class="at-card at-way" href="world.html"><span class="k mono">LENS · PEOPLE</span><b>The world as a network</b><span>Over 100,000 musicians in one connected web: find anyone, and the chain between any two.</span></a>
@@ -867,6 +868,7 @@ const ATLAS = (() => {
     if (p[0] === "wave" && p[1] && isMusic(p[1])) return [`wave:${p[1]}`];  // a music wave borrows no film pictures
     if (p[0] === "wave" && p[1]) { const w = L().waves[p[1]] || {}, reg = ((L().industries || {})[w.industry] || {}).register; return [`wave:${p[1]}`, ...(reg ? [`reg:${reg}`] : []), "all"]; }
     if (p[0] === "lens" && p[1] === "people" && PP.reg) return ["lens:people", `reg:${PP.reg}`, "all"];
+    if (p[0] === "lens" && p[1] === "lyric-words") return ["lens:lyric-words", "genre:hindi-film-song", "reg:hindi-films"];
     if (["decade", "lens"].includes(p[0]) && p[1]) return [`${p[0]}:${p[1]}`, "all"];
     if (p[0] === "raga") return ["lens:ragas", "all"];
     if (p[0] === "places") return ["place:world", "all"];
@@ -2034,7 +2036,140 @@ const ATLAS = (() => {
         <p><a class="at-btn" href="#atlas/lens/people/${esc(slug)}">Degrees of ${esc(pFirst(p.name))}</a></p>`;
     }).catch(() => el.closest("section")?.remove());
   }
-  const LENSES = { "borrowed-tunes": [borrowedPage, wireBorrowed], ragas: [ragasPage], people: [peoplePage, wirePeople],
+  // ---- how the words changed: the lyric-word study (counts only; `maestros/atlas/lyric_study.json`) ----
+  const LY = { d: null, picks: ["mohabbat", "ishq", "chanda", "badan"], focus: "ishq", brk: 1, era: 0,
+    sets: [["The mehfil", ["mohabbat", "husn", "julf", "ulfat"]], ["Sky to body", ["chanda", "chandani", "badan", "sanso"]], ["Love’s names", ["pyar", "ishq", "preet", "prem"]],
+      ["Life and duty", ["jivan", "zindagi", "insan", "dharti"]], ["Friends", ["yaar", "dost", "sathi", "bhai"]], ["After 2000", ["ishq", "pal", "tanha", "baby"]]] };
+  const lyW = k => (LY.d.words[k] || [k])[0], lyM = k => (LY.d.words[k] || [])[1] || "", lyPc = v => (v >= 10 ? Math.round(v) : v.toFixed(1)) + "%";
+  const lySw = c => `<i class="ly-sw" style="background:var(${c})"></i>`;
+  const lyLegend = rows => `<div class="ly-legend">${rows.map(([n, c]) => `<span>${lySw(c)}${esc(n)}</span>`).join("")}</div>`;
+  const lyWord = (k, side = "") => LY.d.tracks[k] ? `<button class="ly-w ${side}" data-lyw="${esc(k)}" title="Follow ${esc(lyW(k))} through the years"><b lang="hi-Latn">${esc(lyW(k))}</b><span>${esc(lyM(k))}</span></button>`
+    : `<span class="ly-w ${side}"><b lang="hi-Latn">${esc(lyW(k))}</b><span>${esc(lyM(k))}</span></span>`;
+  const lyTable = (head, rows) => `<details class="ly-data"><summary>The numbers</summary><div class="at-tablebox" tabindex="0"><table class="at-table"><thead><tr>${head.map(h => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead>
+      <tbody>${rows.map(r => `<tr>${r.map((c, i) => i ? `<td>${esc(c ?? "–")}</td>` : `<th scope="row">${esc(c)}</th>`).join("")}</tr>`).join("")}</tbody></table></div></details>`;
+  // One line chart: `xs` labels, `series` [{name, c, ys}], drawn to the box's own width so its text keeps its size.
+  function lyLines(box, xs, series, o = {}) {
+    const W = Math.max(280, box.clientWidth), H = o.h || 260, phone = W < 520, L = 40, R = o.ends === false ? 28 : phone ? 74 : 96, T = 14, B = 28;
+    const all = series.flatMap(s => s.ys).filter(v => v != null), lo = o.lo ?? 0, top = Math.max(...all, o.min || 0), step = [.1, .2, .5, 1, 2, 5, 10, 20, 50].find(q => (top - lo) / q <= 5) || 50, hi = lo + Math.ceil((top - lo) / step - 1e-9) * step;
+    const x = i => L + (W - L - R) * (xs.length > 1 ? i / (xs.length - 1) : .5), y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo)), f = o.fmt || lyPc;
+    const grid = []; for (let v = lo; v <= hi + 1e-9; v += step) grid.push(v);
+    const path = ys => { let d = "", on = false; ys.forEach((v, i) => { if (v == null) { on = false; return; } d += `${on ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`; on = true; }); return d; };
+    // names at the line ends, pushed apart where they would touch
+    const ends = o.ends === false ? [] : series.map(s => { let i = s.ys.length - 1; while (i >= 0 && s.ys[i] == null) i--; return i < 0 ? null : { s, i, y: y(s.ys[i]) }; }).filter(Boolean).sort((a, b) => a.y - b.y);
+    ends.forEach((e, i) => { e.ty = i ? Math.max(e.y, ends[i - 1].ty + 15) : e.y; });
+    for (let i = ends.length - 1, max = H - B; i >= 0; i--) { ends[i].ty = Math.min(ends[i].ty, max); max = ends[i].ty - 15; }
+    const every = o.every || (phone && xs.length > 5 ? 2 : 1);
+    box.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || "")}">
+      ${grid.map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="g"/><text x="${L - 7}" y="${y(v) + 4}" text-anchor="end">${o.axis ? o.axis(v) : +v.toFixed(2) + "%"}</text>`).join("")}
+      ${(o.marks || []).map(m => `<rect x="${x(m.i) - 9}" y="${T}" width="18" height="${H - T - B}" rx="4" class="m${m.on ? " on" : ""}"/>`).join("")}
+      ${o.base != null ? `<line x1="${L}" x2="${W - R}" y1="${y(o.base)}" y2="${y(o.base)}" class="b"/><text x="${W - R - 2}" y="${y(o.base) - 6}" text-anchor="end">${esc(o.baseName)}</text>` : ""}
+      ${xs.map((t, i) => (o.tick ? o.tick(t) : i % every === 0) ? `<text x="${x(i)}" y="${H - 8}" text-anchor="middle">${esc(t)}</text>` : "").join("")}
+      ${series.map(s => `<path d="${path(s.ys)}" style="stroke:var(${s.c})"/>`).join("")}
+      ${xs.length < 12 ? series.map(s => s.ys.map((v, i) => v == null ? "" : `<circle cx="${x(i)}" cy="${y(v)}" r="4" style="fill:var(${s.c})"/>`).join("")).join("") : ""}
+      ${ends.map(e => `<text class="n" x="${x(e.i) + 9}" y="${e.ty + 4}">${esc(e.s.name)}</text>`).join("")}<line class="h" y1="${T}" y2="${H - B}" hidden/></svg>`;
+    const svg = box.querySelector("svg"), hair = svg.querySelector(".h"), at = e => Math.max(0, Math.min(xs.length - 1, Math.round((e.clientX - svg.getBoundingClientRect().left - L) / (W - L - R) * (xs.length - 1))));
+    svg.onpointermove = e => { const i = at(e); hair.removeAttribute("hidden"); hair.setAttribute("x1", x(i)); hair.setAttribute("x2", x(i));
+      showTip(e, `<b>${esc(xs[i])}</b><br>` + series.filter(s => s.ys[i] != null).map(s => `${lySw(s.c)}${esc(s.name)}: ${f(s.ys[i])}`).join("<br>")); };
+    svg.onpointerleave = () => { hair.setAttribute("hidden", ""); tip.hidden = true; };
+    if (o.pick) svg.onclick = e => o.pick(at(e));
+  }
+  function lyBreak() {
+    const b = LY.d.breaks[LY.brk];
+    return `<div class="ly-brk"><p><b>${esc(b.label)}</b>, ${esc(b.who)}. ${esc(b.text)}</p>
+      <div class="ly-two"><div><h3>Coming in</h3><div class="ly-ws">${b.in.map(k => lyWord(k, "in")).join("")}</div></div><div><h3>Going out</h3><div class="ly-ws">${b.out.map(k => lyWord(k, "out")).join("")}</div></div></div></div>`;
+  }
+  function lyVoice() {
+    const v = LY.d.voice[LY.era], max = Math.max(...v.women.map(r => r[1]), ...v.men.map(r => r[2]));
+    const bar = (n, c, who) => `<div class="ly-bar"><span class="t"><i style="width:${(n / max * 100).toFixed(1)}%;background:var(${c})"></i></span><span class="v">${lyPc(n)}</span><span class="sr-only">${who}</span></div>`;
+    const list = rows => rows.map(([k, w, m]) => `<div class="ly-row">${lyWord(k)}<div>${bar(w, "--c1", "of women’s songs")}${bar(m, "--c2", "of men’s songs")}</div></div>`).join("");
+    return `${lyLegend([["Women’s solos", "--c1"], ["Men’s solos", "--c2"]])}<div class="ly-two"><div><h3>More in women’s songs</h3>${list(v.women)}</div><div><h3>More in men’s songs</h3>${list(v.men)}</div></div>
+      <p class="muted small">Share of songs that use the word, from ${v.women_songs.toLocaleString()} women’s and ${v.men_songs.toLocaleString()} men’s solos.</p>`;
+  }
+  function lyDots() {
+    const rows = LY.d.lyricists, lo = -5.5, hi = 7.5, pos = v => ((v - lo) / (hi - lo) * 100).toFixed(2), fold = s => s.toLowerCase().replace(/[^a-z]/g, "");
+    const canon = {}; for (const [slug, c] of Object.entries(A.d.canons)) canon[fold(c.name)] = slug;
+    const known = r => { const k = fold(r[0]); return canon[k] || (Object.entries(canon).find(([n]) => n.length > 7 && k.startsWith(n)) || [])[1]; };
+    const sure = r => r[4] > 0 ? "ahead" : r[5] < 0 ? "behind" : "";
+    return `<div class="ly-dots" role="table" aria-label="How far each lyricist's words run ahead of or behind the year of the song"><div class="ly-dot head" role="row"><span role="columnheader">Lyricist</span><span class="ax" role="columnheader" aria-label="Years"><i style="left:${pos(-4)}%">behind</i><i style="left:${pos(0)}%">on time</i><i style="left:${pos(4)}%">ahead</i></span><span role="columnheader">Years</span></div>
+      ${rows.map(r => { const s = known(r), v = (r[3] > 0 ? "+" : r[3] < 0 ? "−" : "") + Math.abs(r[3]).toFixed(1); return `<div class="ly-dot ${sure(r)}" role="row" data-lyd="${esc(`${r[0]}|${v}|${r[4]}|${r[5]}|${r[1]}|${r[2]}`)}"><span role="cell">${s ? `<a href="#atlas/maestro/${s}">${esc(r[0])}</a>` : esc(r[0])}</span>
+        <span class="ax" role="cell"><em style="left:${pos(0)}%"></em><b style="left:${pos(Math.max(lo, r[4]))}%;width:${(pos(Math.min(hi, r[5])) - pos(Math.max(lo, r[4]))).toFixed(2)}%"></b><i style="left:${pos(r[3])}%"></i></span><span class="v" role="cell">${v}</span></div>`; }).join("")}</div>`;
+  }
+  async function lyricPage() {
+    const d = LY.d = LY.d || await shard("canon/atlas/lenses/lyric-words.json"), F = d.form, P = d.periods, M = d.madras, C = d.company, n = x => x.toLocaleString();
+    const pair = (k, a, b, max, ca, cb) => `<div class="ly-row">${lyWord(k)}<div>${[[a, ca], [b, cb]].map(([v, c]) => `<div class="ly-bar"><span class="t"><i style="width:${(v / max * 100).toFixed(1)}%;background:var(${c})"></i></span><span class="v">${lyPc(v)}</span></div>`).join("")}</div></div>`;
+    return lensHero("LENS · HINDI FILM LYRICS", "How the words changed", `The full lyrics of ${n(d.songs)} songs from ${n(d.films)} Hindi films, counted word by word. The words turned three times in the golden age, and once more after 2000.`) + `<div class="at-wrap at-body ly">
+      ${section("When the words turned", `<p class="lede">Each point compares the songs just before a year with those just after it. The higher the line, the more the words changed. Choose a turn to see what came and went.</p>
+        ${lyLegend([["Rafi, Lata, Asha and Kishore", "--c1"], ["Other singers", "--c2"]])}<div class="ly-chart" id="ly-turn"></div>
+        <div class="at-toggle light" role="group" aria-label="Turn">${d.breaks.map((b, i) => `<button data-lybrk="${i}" aria-pressed="${i === LY.brk}">${esc(b.label)}</button>`).join("")}</div><div id="ly-brk">${lyBreak()}</div>
+        <p class="muted small">1.0 is what shuffled songs give. The four singers’ songs are thinned to as many as the other singers have, so the two lines compare fairly. The high start in 1949 rests on few early songs, and the rise around 1980 is heard only from the other singers. Small grammar words are left out of the lists.</p>
+        ${lyTable(["Year", "Four stars", "Other singers"], d.turning.map(r => [r[0], r[2], r[3]]))}`, "ly1")}
+      ${section("Follow a word", `<p class="lede">Up to four of ${Object.keys(d.tracks).length} words, as a share of all songs in each period.</p>
+        <div class="at-toggle light" role="group" aria-label="Sets of words">${LY.sets.map(([t], i) => `<button data-lyset="${i}">${esc(t)}</button>`).join("")}</div>
+        <form class="ly-form" id="ly-form" autocomplete="off"><input id="ly-q" type="search" list="ly-list" placeholder="Add a word: dil, moon, eyes…" aria-label="Add a word"><button class="at-btn" type="submit">Add</button>
+          <datalist id="ly-list">${Object.keys(d.tracks).map(k => `<option value="${esc(lyW(k))}">${esc(lyM(k))}</option>`).join("")}</datalist></form><p class="muted small" id="ly-miss" role="status"></p>
+        <div id="ly-words"></div><p class="muted small">The all-songs line holds the mix of men’s, women’s and shared songs steady, so a word does not rise only because more men are singing. Spellings of a word are counted together.</p>`, "ly2")}
+      ${section("In the 1970s the stars got the romance", `<p class="lede">From 1969 to 1975 the songs of God, country, mother and mankind went to other singers.</p>${lyLegend([["Rafi, Lata, Asha and Kishore", "--c1"], ["Other singers", "--c2"]])}
+        <div class="ly-cols">${d.moral.map(([k, a, b]) => pair(k, a, b, 60, "--c1", "--c2")).join("")}</div><p class="muted small">Share of songs that use the word. By 1986 to 1999 the two groups sing mostly alike.</p>`, "ly3")}
+      ${section("What men and women were given to sing", `<div class="at-toggle light" role="group" aria-label="Years">${d.voice.map((v, i) => `<button data-lyera="${i}" aria-pressed="${i === LY.era}">${esc(v.era)}</button>`).join("")}</div><div id="ly-voice">${lyVoice()}</div>`, "ly4")}
+      ${section("Lyricists ahead of their time", `<p class="lede">A song’s words alone suggest the year it was written. A lyricist whose songs keep sounding later than they are was ahead.</p>${lyDots()}
+        <p class="muted small">The dot is the average, the bar its likely range. Coloured dots are clearly ahead or behind; grey ones could be chance. A single song is dated only to within 8 years on average, so read this for lyricists, never for one song. Ahead of the time is not better or worse.</p>`, "ly5")}
+      ${section("Who changed the words", `<p class="lede">Until 2000 it was mostly the same lyricists writing differently. After 2000 it was mostly new people.</p>
+        <div class="ly-turnover">${d.turnover.map(([a, b, s, c]) => `<div><span class="mono">${esc(a)} to ${esc(b)}</span><span class="t"><i style="width:${c}%"></i></span><span class="v">${c}%</span><span class="muted small">with ${s}% of the songs</span></div>`).join("")}</div>
+        <p class="muted small">Share of the change in words that came from lyricists who wrote in both periods, beside the share of songs they wrote.</p>`, "ly6")}
+      ${section("The company a word keeps", `<p class="lede">Most words kept the same neighbours for decades. These four did not.</p><div class="at-tablebox" tabindex="0"><table class="at-table ly-co"><thead><tr><th scope="col">Word</th>${C.eras.map(e => `<th scope="col">${esc(e)}</th>`).join("")}</tr></thead>
+        <tbody>${Object.entries(C.words).map(([k, cells]) => `<tr><th scope="row"><b>${esc(lyW(k))}</b><span class="muted">${esc(lyM(k))}</span></th>${cells.map(([t, l]) => `<td>${l.length ? l.slice().sort((a, b) => b[1] - a[1]).map(([w, c]) => `<div title="${esc(lyM(w))}: ${c} of ${t} songs">${esc(lyW(w))} <span class="mono">${Math.round(c / t * 100)}%</span></div>`).join("") : `<span class="muted">none stands out</span>`}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+        <ul class="ly-notes">${Object.entries(C.notes).map(([k, t]) => `<li><b>${esc(lyW(k))}.</b> ${esc(t)}</li>`).join("")}</ul>
+        <p class="muted small">Words that stand beside it far more often than chance, with the share of its songs that hold both.</p>`, "ly7")}
+      ${section("How songs say “you”", `<p class="lede">The close tu rose and the courteous aap, always rare, peaked in the 1960s.</p><div class="ly-chart" id="ly-you"></div>
+        <p class="muted small">Share of songs with a form of tu, tum or aap. God is also addressed as tu.</p>${lyTable(["Form", ...P], [["tu", ...d.you.tu.map(lyPc)], ["tum", ...d.you.tum.map(lyPc)], ["aap", ...d.you.aap.map(lyPc)]])}`, "ly8")}
+      ${section("The shape of a lyric", `<p class="lede">Lyrics grew longer until the 1990s. Since 2000 they repeat and rhyme less, and one in ten uses English.</p><div class="ly-small wide">${[["words", "Words in a song", v => String(v)], ["repeats", "Lines that repeat", lyPc], ["rhyme", "Neighbouring lines that rhyme", lyPc], ["english", "Songs with two or more English words", lyPc]].map(([k, t]) => `<div><h3>${t}</h3><div class="ly-chart" data-lyform="${k}"></div></div>`).join("")}</div>
+        ${lyTable(["Measure", ...P], [["Words", ...F.words], ["Different words", ...F.different], ["Repeated lines", ...F.repeats.map(lyPc)], ["Rhymed neighbours", ...F.rhyme.map(lyPc)], ["English", ...F.english.map(lyPc)]])}`, "ly9")}
+      ${section("Madras and Bombay", `<p class="lede">Hindi films made in Madras lean a little more to God and family.</p>${lyLegend([["Madras", "--c1"], ["Matching Bombay songs", "--c2"]])}<div class="ly-two"><div><h3>More in Madras</h3>${M.more.map(r => pair(...r, 60, "--c1", "--c2")).join("")}</div><div><h3>Less in Madras</h3>${M.less.map(r => pair(...r, 60, "--c1", "--c2")).join("")}</div></div>
+        <p class="muted small">${n(M.songs)} Madras songs against Bombay songs of the same years and kind. The gap is small: ${M.differ} of ${n(M.tested)} words differ clearly, and ${M.chance} would by chance alone. Once the lyricist and the year are known, the city adds almost nothing.</p>`, "ly10")}
+      ${section("How far to trust this", `<ul class="ly-notes"><li>The songs are those of ${d.artists} singers, composers and lyricists with canons here, not every Hindi film song. Their choice shapes the result.</li><li>Before 1948 there are only 467 songs, so the charts start there.</li>
+        <li>The four stars’ group also holds the songs of Yesudas and Jagjit Kaur, a small part of it.</li><li>Spelling habits differ between lyric sites and years. Known variants are joined, but some small changes may still be spelling.</li><li>Calcutta, Poona and Lahore have too few songs to compare, and the city is unknown for a third of all songs.</li>
+        <li>Only counts are kept here. The lyrics themselves are private and never published.</li></ul><p><a class="at-btn ghost" href="#atlas/lens/ragas">Ragas by the hour</a> <a class="at-btn ghost" href="#atlas/maestro/${A.d.canons.sahir ? "sahir" : Object.keys(A.d.canons)[0]}">Open a lyricist’s page</a></p>`, "ly11")}</div>`;
+  }
+  function wireLyric(main) {
+    const d = LY.d, $ = q => main.querySelector(q), COL = ["--c1", "--c2", "--c3", "--c4"];
+    const turn = () => lyLines($("#ly-turn"), d.turning.map(r => String(r[0])), [{ name: "Four stars", c: "--c1", ys: d.turning.map(r => r[2]) }, { name: "Other singers", c: "--c2", ys: d.turning.map(r => r[3]) }],
+      { lo: .9, h: 280, ends: false, base: 1, baseName: "chance", label: "How much the words changed around each year, for four star singers and for other singers", fmt: v => v.toFixed(2), axis: v => v.toFixed(1), tick: t => t % 10 === 0,
+        marks: d.breaks.map((b, i) => ({ i: d.turning.findIndex(r => r[0] === b.year), on: i === LY.brk })), pick: i => { const y = d.turning[i][0], k = d.breaks.findIndex(b => Math.abs(b.year - y) <= 2); if (k >= 0) brk(k); } });
+    const brk = i => { LY.brk = i; main.querySelectorAll("[data-lybrk]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.lybrk === i)); $("#ly-brk").innerHTML = lyBreak(); turn(); };
+    const col = (k, i) => d.tracks[k].map(r => r[i]);
+    const words = () => {
+      if (!LY.picks.includes(LY.focus)) LY.focus = LY.picks[LY.picks.length - 1];
+      const f = LY.focus;
+      $("#ly-words").innerHTML = `<div class="ly-picks">${LY.picks.map((k, i) => `<span>${lySw(COL[i])}<button data-lyfocus="${esc(k)}" aria-pressed="${k === f}" title="Show who sang it">${esc(lyW(k))} <small>${esc(lyM(k))}</small></button>${LY.picks.length > 1 ? `<button data-lydrop="${esc(k)}" aria-label="Remove ${esc(lyW(k))}">×</button>` : ""}</span>`).join("")}</div>
+        <div class="ly-chart" id="ly-main"></div><h3>Who sang ${esc(lyW(f))}</h3><p class="muted small">Choose another word above to see its singers.</p><div class="ly-small"><div><div class="ly-chart" id="ly-wm"></div></div><div><div class="ly-chart" id="ly-so"></div></div></div>
+        ${lyTable(["Word", ...d.periods], LY.picks.map(k => [lyW(k), ...col(k, 0).map(lyPc)]))}`;
+      lyLines($("#ly-main"), d.periods, LY.picks.map((k, i) => ({ name: lyW(k), c: COL[i], ys: col(k, 0) })), { h: 300, min: 1, label: `Share of songs using ${LY.picks.map(lyW).join(", ")}, by period` });
+      const max = Math.max(...[1, 2, 3, 4].flatMap(i => col(f, i)).filter(v => v != null), 1);
+      lyLines($("#ly-wm"), d.periods, [{ name: "Women", c: "--c1", ys: col(f, 1) }, { name: "Men", c: "--c2", ys: col(f, 2) }], { h: 200, min: max, every: 2, label: `${lyW(f)} in women's and men's solos` });
+      lyLines($("#ly-so"), d.periods, [{ name: "Four stars", c: "--c1", ys: col(f, 3) }, { name: "Others", c: "--c2", ys: col(f, 4) }], { h: 200, min: max, every: 2, label: `${lyW(f)} in the four stars' songs and in other singers'` });
+      main.querySelectorAll("[data-lyfocus]").forEach(b => b.onclick = () => { LY.focus = b.dataset.lyfocus; words(); $(`[data-lyfocus="${LY.focus}"]`).focus(); });
+      main.querySelectorAll("[data-lydrop]").forEach(b => b.onclick = () => { LY.picks = LY.picks.filter(k => k !== b.dataset.lydrop); words(); });
+    };
+    const add = k => { if (!LY.picks.includes(k)) LY.picks = [...LY.picks, k].slice(-4); LY.focus = k; words(); };
+    const rest = () => {
+      lyLines($("#ly-you"), d.periods, [["tu", "--c1"], ["tum", "--c2"], ["aap", "--c3"]].map(([k, c]) => ({ name: k, c, ys: d.you[k] })), { label: "Share of songs that say tu, tum and aap, by period" });
+      main.querySelectorAll("[data-lyform]").forEach(b => { const k = b.dataset.lyform, w = k === "words"; lyLines(b, d.periods, [{ name: w ? "words" : "songs", c: "--c1", ys: d.form[k] }], { h: 180, ends: false, every: 2, label: b.previousElementSibling.textContent, ...(w ? { fmt: v => String(v), axis: v => v } : {}) }); });
+    };
+    turn(); words(); rest();
+    main.querySelectorAll("[data-lybrk]").forEach(b => b.onclick = () => brk(+b.dataset.lybrk));
+    main.querySelectorAll("[data-lyset]").forEach(b => b.onclick = () => { LY.picks = LY.sets[+b.dataset.lyset][1].slice(); LY.focus = LY.picks[0]; words(); });
+    main.querySelectorAll("[data-lyera]").forEach(b => b.onclick = () => { LY.era = +b.dataset.lyera; main.querySelectorAll("[data-lyera]").forEach(x => x.setAttribute("aria-pressed", x === b)); $("#ly-voice").innerHTML = lyVoice(); });
+    $("#ly-form").onsubmit = e => {
+      e.preventDefault(); const q = $("#ly-q").value.trim().toLowerCase(), flat = s => s.toLowerCase().replace(/aa/g, "a").replace(/ee/g, "i").replace(/oo/g, "u").replace(/n$/, ""), ks = Object.keys(d.tracks); if (!q) return;
+      const k = ks.find(x => x === q || lyW(x).toLowerCase() === q) || ks.find(x => flat(lyW(x)) === flat(q)) || ks.find(x => lyM(x).toLowerCase().split(/[ ,]+/).includes(q));
+      $("#ly-miss").textContent = k ? "" : `“${q}” is not one of the words followed here. The Words page of a maestro's canon can look up any word.`; if (k) { $("#ly-q").value = ""; add(k); }
+    };
+    main.querySelector(".ly").addEventListener("click", e => { const b = e.target.closest("[data-lyw]"); if (b) { add(b.dataset.lyw); $("#ly2").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } });
+    main.querySelectorAll("[data-lyd]").forEach(r => { r.onpointermove = e => { const [who, v, a, b, n, y] = r.dataset.lyd.split("|"); showTip(e, `<b>${esc(who)}</b><br>${v} years (${a} to ${b})<br>${(+n).toLocaleString()} songs, middle year ${y}`); }; r.onpointerleave = () => { tip.hidden = true; }; });
+    let w = innerWidth; const re = () => { if (!main.contains($("#ly-turn"))) { removeEventListener("resize", re); return; } if (innerWidth !== w) { w = innerWidth; turn(); words(); rest(); } }; addEventListener("resize", re);
+  }
+
+  const LENSES = { "lyric-words": [lyricPage, wireLyric], "borrowed-tunes": [borrowedPage, wireBorrowed], ragas: [ragasPage], people: [peoplePage, wirePeople],
     teams: [filmsLensPage("teams", "LENS · FILMS", "Teams", "The composer and lyricist pairs who made songs together in the most films, from each song's own credits.",
       (t, F) => [`${t.composer} & ${t.lyricist}`, t.films, null, `<span class="at-pair" aria-hidden="true">${face(F, t.composer)}${face(F, t.lyricist)}</span>`], "Team"), wireLensReg],
     studios: [filmsLensPage("banners", "LENS · FILMS", "Studios and banners", "The banners and studios that made the most films, decade by decade. Spellings of one banner are joined.",
@@ -2449,6 +2584,7 @@ const ATLAS = (() => {
     for (const [k, g] of Object.entries(L().genres)) if (f(g.name).includes(q) && genreCount(k).some(Boolean)) out.push(["#atlas/genre/" + k, g.name, "Genre"]);
     for (const [k, w] of Object.entries(L().waves)) if (f(w.name).includes(q)) out.push(["#atlas/wave/" + k, w.name, "Wave"]);
     for (const [k, c] of Object.entries(A.d.canons)) if (f(c.name).includes(q)) out.push(["#atlas/maestro/" + k, c.name, "Maestro"]);
+    if (q.length > 3 && "how the words changed: lyric words, lyrics".includes(q)) out.push(["#atlas/lens/lyric-words", "How the words changed", "Lens"]);
     if (RG.lens) { for (const r of Object.keys(RG.lens.ragas || {})) if (f(r).includes(q)) out.push([ragaHref(r), r, "Raga"]); } else ragaLens().catch(() => {});
     return out.sort((a, b) => f(a[1]).indexOf(q) - f(b[1]).indexOf(q)).slice(0, 8);
   }
