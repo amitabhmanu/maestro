@@ -1132,7 +1132,8 @@ def apply_decisions(obs: list[dict[str, Any]], path: Path = DECISIONS) -> list[d
 def lyric_lens(study: dict[str, Any], depth: dict[str, Any] | None) -> tuple[dict[str, Any], dict[str, Any] | None]:
     """The lyric-word lens: the curated study (`maestros/atlas/lyric_study.json`) joined with the counts-only result of
     `scripts/lyric_depth.py` (`maestros/hindi-films/lyric-depth/depth.json`): the words that came in and went out at
-    each year, the themes, and the company of every word it has; and apart (loaded when a visitor asks for it) each
+    each year, the themes, the company of every word it has, what decides a song's words, and the grammar of women's
+    and men's songs; and apart (loaded when a visitor asks for it) each
     word's songs per year. Word counts and statistics only, never a line of lyrics."""
     main = {k: v for k, v in study.items() if k != "theme_names"}
     if not depth:
@@ -1148,6 +1149,20 @@ def lyric_lens(study: dict[str, Any], depth: dict[str, Any] | None) -> tuple[dic
         main["themes"].append({"name": name, "kind": kind, "words": t["words"][:12], "share": round(100 * t["share"], 1),
                                "stable": round(t["stable"], 2), "by": [round(100 * t["by"][s][0], 1) for s in spans],
                                "women": round(100 * t["by"]["voice woman"][0], 1), "men": round(100 * t["by"]["voice man"][0], 1)})
+    # how far each fact about a song foretells its words (share of the guesswork removed, on films held out), and the
+    # words each fact says most about that no other fact does
+    dr, facts = depth["drivers"], ("lyricist", "year", "voice", "composer", "genre", "city")
+    main["drivers"] = {"songs": dr["songs"], "words": len(dr["words"]),
+                       "together": round(100 * sum(w["explained"] for w in dr["words"]) / len(dr["words"]), 1),
+                       "facts": {f: [round(100 * max(0, dr[k][f]), 2) for k in ("mean_alone", "mean_only")] for f in facts},
+                       "most": {f: [w["word"] for w in sorted(dr["words"], key=lambda w: -w["only"][f])[:5]]
+                                for f in ("lyricist", "year", "voice", "genre")}}
+    # the past tense is left out: its "the" is also the English word, common after 2000
+    grammar = depth["voice"]["grammar"]
+    main["grammar"] = {who: {"songs": [grammar[g][s.removeprefix("period ")]["songs"] for s in spans],
+                             **{k: [round(100 * grammar[g][s.removeprefix("period ")][k][0], 1) for s in spans]
+                                for k in ("main", "ham", "question", "negation", "if", "future", "yaad", "tu", "tum", "aap")}}
+                       for who, g in (("women", "woman"), ("men", "man"))}
     meaning = depth["meaning"]
     main["company_all"] = {w: [[e["songs"], [[x, n] for x, n, _ in e["with"]]] for e in (by[k] for k in meaning["eras"])]
                            for w, by in meaning["company"].items() if any(e["with"] for e in by.values())}

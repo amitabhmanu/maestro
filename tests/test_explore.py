@@ -106,6 +106,7 @@ def test_site(store_for, tmp_path):
     build(s)
     write_site(tmp_path, [snapshot(s)])
     assert "<title>Canon Explorer</title>" in (tmp_path / "index.html").read_text("utf-8")
+    assert 'name="viewport" content="width=device-width' in (tmp_path / "index.html").read_text("utf-8")  # phones
     index = json.loads((tmp_path / "canon" / "index.json").read_text("utf-8"))
     assert index["maestros"][0]["slug"] == "rafi" and index["maestros"][0]["units"] == 2
     assert json.loads((tmp_path / "canon" / "rafi.json").read_text("utf-8"))["format"] == 1

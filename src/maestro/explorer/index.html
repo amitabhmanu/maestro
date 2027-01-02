@@ -1,4 +1,5 @@
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Canon Explorer</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -986,7 +987,7 @@ function setView() {
   S.view = v === "home" || MAESTRO_VIEWS.includes(v) || (v === "films" && S.registers.length) ? v : "home";
   for (const k of ["home", ...MAESTRO_VIEWS, "films"]) {
     const a = document.getElementById("v-" + k);
-    if (k === S.view) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    if (k === S.view) { a.setAttribute("aria-current", "page"); const n = a.closest(".views"); if (n && n.scrollWidth > n.clientWidth) n.scrollLeft += a.getBoundingClientRect().left - n.getBoundingClientRect().left - 40; } else a.removeAttribute("aria-current");
   }
 }
 function render() {
@@ -2700,6 +2701,7 @@ new MutationObserver(() => { const scr = document.getElementById("subscr"); if (
 // ---- Words view: lyric words over time (maestro-words). Counts only: no lyric text reaches the page.
 const WCOL = ["--c1", "--c2", "--c3", "--c4", "--c5", "--c6", "--c7", "--c8"];
 const W = { data: {}, picked: {}, concept: {} };
+// Only the first draw waits for the file and redraws: a draw while it loads that did the same would redraw without end.
 async function loadWords(m) {
   if (W.data[m.slug] !== undefined) return W.data[m.slug];
   W.data[m.slug] = null;
@@ -2757,7 +2759,7 @@ function renderWords() {
   const d = S.d, main = document.getElementById("main"), m = S.index.find(x => x.slug === S.slug);
   if (!m || !m.words) { main.innerHTML = `<div class="stack"><div class="panel"><h2>Words over time</h2><div class="empty">No word counts for ${esc(d.maestro.name)} yet. Run <span class="mono">maestro-words --site</span> to add them.</div></div></div>`; return; }
   const wd = W.data[m.slug];
-  if (wd === undefined || wd === null) { main.innerHTML = `<div class="empty">Loading word counts…</div>`; loadWords(m).then(() => { if (S.view === "words" && S.slug === m.slug) render(); }); return; }
+  if (wd === undefined || wd === null) { main.innerHTML = `<div class="empty">Loading word counts…</div>`; if (wd === undefined) loadWords(m).then(() => { if (S.view === "words" && S.slug === m.slug) render(); }); return; }
   if (wd.error) { main.innerHTML = `<div class="empty">Could not load ${esc(m.words)} (${esc(wd.error)}).</div>`; return; }
   const look = wordLookup(wd), label = k => (wd.words[k] || {}).label || k;
   const waves = wd.waves.filter(w => wd.words[w.word]).slice(0, 40).sort((a, b) => a.from - b.from || b.score - a.score);
