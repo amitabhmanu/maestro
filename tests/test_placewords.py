@@ -30,3 +30,14 @@ def test_distinctive_compares_with_other_places_in_the_same_years():
 def test_site_credit_lines_are_not_counted():
     text = "Chanda ki naav chali\nLyrics typed by: Someone\nTaaron ki baat"
     assert "typed" not in clean_lyrics(text) and "Taaron" in clean_lyrics(text)
+
+
+def test_another_languages_film_songs_can_be_left_out():
+    snap = {"maestro": {"slug": "yesudas"}, "containers": {"1": {"title": "Chitchor", "year": 1976}},
+            "units": [{"id": 10, "tier": "A", "year": 1976, "container": 1, "title": "Gori tera gaon"},
+                      {"id": 11, "tier": "A", "year": 1976, "container": 1, "title": "Other"}]}
+    shard = {"units": {"10": [["bombay"], ["hindi-film-song"], []], "11": [["madras"], ["malayalam-film-song"], []]}}
+    lyrics = {10: "words", 11: "words"}
+    assert len(pw.canon_songs(snap, shard, lyrics)) == 2
+    got = pw.canon_songs(snap, shard, lyrics, frozenset({"malayalam-film-song"}))
+    assert [s["id"] for s in got] == [10] and got[0]["place"] == "bombay"

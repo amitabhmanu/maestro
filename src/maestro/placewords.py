@@ -42,8 +42,11 @@ def film_key(container: dict[str, Any] | None) -> str | None:
     return "".join(lw.key(w) for w in lw.words_of(container.get("title") or "")) + f"|{container.get('year') or ''}"
 
 
-def canon_songs(snap: dict[str, Any], shard: dict[str, Any] | None, lyrics: dict[int, str]) -> list[dict[str, Any]]:
-    """The canon's dated Tier A songs that have lyrics, with their place and a film key shared across canons."""
+def canon_songs(snap: dict[str, Any], shard: dict[str, Any] | None, lyrics: dict[int, str],
+                drop_genres: frozenset[str] = frozenset()) -> list[dict[str, Any]]:
+    """The canon's dated Tier A songs that have lyrics, with their place and a film key shared across canons.
+    Songs the atlas tags with one of `drop_genres` (another language's film songs: Yesudas's Malayalam songs
+    among the Hindi places) are left out."""
     units = (shard or {}).get("units", {})
     containers = snap.get("containers", {})
     out = []
@@ -52,6 +55,8 @@ def canon_songs(snap: dict[str, Any], shard: dict[str, Any] | None, lyrics: dict
         if not text:
             continue
         tags = units.get(str(s["id"]))
+        if tags and drop_genres & set(tags[1]):
+            continue
         place = tags[0][0] if tags and tags[0] else None
         film = film_key(containers.get(str(s["container"]))) or f"{snap['maestro']['slug']}:{s['container']}"
         out.append({**s, "text": text, "kind": "lyrics", "container": film, "place": place,
@@ -184,6 +189,8 @@ def main(argv: list[str] | None = None) -> int:
                     help="site folder holding canon/<slug>.json and canon/atlas/ (read)")
     ap.add_argument("--lexicon-pack", default=None, help="pack whose lyric lexicons to use (default: the first)")
     ap.add_argument("--out", type=Path, required=True, help="folder for index.json and <place>.json (counts only)")
+    ap.add_argument("--drop-genre", action="append", default=[], metavar="GENRE",
+                    help="leave out songs the atlas tags with this genre (repeatable: malayalam-film-song)")
     ap.add_argument("--min-place", type=int, default=MIN_PLACE)
     ap.add_argument("--min-songs", type=int, default=lw.MIN_SONGS)
     args = ap.parse_args(argv)
@@ -208,7 +215,8 @@ def main(argv: list[str] | None = None) -> int:
         shard_path = args.site / "canon" / "atlas" / "canon" / f"{slug}.json"
         shard = json.loads(shard_path.read_text("utf-8")) if shard_path.is_file() else None
         store = Store.connect(dsn, pack)
-        got = canon_songs(json.loads(snap_path.read_text("utf-8")), shard, lw.lyrics_by_unit(store))
+        got = canon_songs(json.loads(snap_path.read_text("utf-8")), shard, lw.lyrics_by_unit(store),
+                          frozenset(args.drop_genre))
         store.close()
         print(f"{slug}: {len(got)} songs with lyrics", file=sys.stderr)
         songs += got
