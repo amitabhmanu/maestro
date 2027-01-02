@@ -1129,6 +1129,41 @@ def apply_decisions(obs: list[dict[str, Any]], path: Path = DECISIONS) -> list[d
 
 # ---- the build -------------------------------------------------------------------
 
+def lyric_lens(study: dict[str, Any], depth: dict[str, Any] | None) -> tuple[dict[str, Any], dict[str, Any] | None]:
+    """The lyric-word lens: the curated study (`maestros/atlas/lyric_study.json`) joined with the counts-only result of
+    `scripts/lyric_depth.py` (`maestros/hindi-films/lyric-depth/depth.json`): the words that came in and went out at
+    each year, the themes, and the company of every word it has; and apart (loaded when a visitor asks for it) each
+    word's songs per year. Word counts and statistics only, never a line of lyrics."""
+    main = {k: v for k, v in study.items() if k != "theme_names"}
+    if not depth:
+        return main, None
+    lo, hi = study["turning"][0][0], study["turning"][-1][0]
+    main["turn_words"] = {str(r["year"]): [[w for w, _ in r["in"]], [w for w, _ in r["out"]]]
+                          for r in depth["turning"] if lo <= r["year"] <= hi}
+    names = study.get("theme_names") or {}
+    spans = [f"period {p}" for p in ("1948-1954", "1955-1961", "1962-1968", "1969-1975", "1976-1985", "1986-1999", "2000-2030")]
+    main["themes"] = []
+    for t in depth["themes"]["themes"]:
+        name, kind = names.get(" ".join(t["words"][:2]), [", ".join(t["words"][:3]), "idea"])
+        main["themes"].append({"name": name, "kind": kind, "words": t["words"][:12], "share": round(100 * t["share"], 1),
+                               "stable": round(t["stable"], 2), "by": [round(100 * t["by"][s][0], 1) for s in spans],
+                               "women": round(100 * t["by"]["voice woman"][0], 1), "men": round(100 * t["by"]["voice man"][0], 1)})
+    meaning = depth["meaning"]
+    main["company_all"] = {w: [[e["songs"], [[x, n] for x, n, _ in e["with"]]] for e in (by[k] for k in meaning["eras"])]
+                           for w, by in meaning["company"].items() if any(e["with"] for e in by.values())}
+    counts, per_year = depth["counts"], depth["corpus"]["years"]
+    years = list(range(min(map(int, per_year)), max(map(int, per_year)) + 1))
+    words: dict[str, list[int]] = {}
+    alias: dict[str, str] = {}     # the folded key, where it is not the spelling shown ("ishk" for "ishq")
+    for key, row in counts["words"].items():
+        label = row.get("label") or key
+        words[label] = [int(row["years"].get(str(y), 0)) for y in years]
+        if key != label:
+            alias[key] = label
+    return main, {"format": "maestro-atlas-lyric-years/1", "years": years,
+                  "songs": [int(per_year.get(str(y), 0)) for y in years], "words": words, "alias": alias}
+
+
 def build_lineages(path: Path) -> list[dict[str, Any]]:
     """The cited teacher and pupil links (`lineages.tsv`, the guru-shishya parampara of the Indian classical
     canons, 26 Dec 2026): each maestro page lists its teachers and pupils with the page that says so."""
@@ -1227,7 +1262,11 @@ def build(web: Path, atlas_dir: Path = A.DEFAULT_DIR, catalogue: Path | None = N
     lenses["words"] = words_lens(words)
     study = atlas_dir / "lyric_study.json"
     if study.exists():
-        lenses["lyric_study"] = json.loads(study.read_text(encoding="utf-8"))
+        depth = atlas_dir.parent / "hindi-films" / "lyric-depth" / "depth.json"
+        lenses["lyric_study"], lyric_years = lyric_lens(json.loads(study.read_text(encoding="utf-8")),
+                                                        json.loads(depth.read_text(encoding="utf-8")) if depth.exists() else None)
+        if lyric_years:
+            lenses["lyric_years"] = lyric_years
     ragas: dict[str, Any] = {}
     for slug, c in canon_aggs.items():
         for raga, decs in c["ragas"].items():
@@ -1264,7 +1303,7 @@ def build(web: Path, atlas_dir: Path = A.DEFAULT_DIR, catalogue: Path | None = N
             wrote(p, "lens", _dump(p, graph))
     lens_names = {"gems": "gems", "words": "words", "ragas": "ragas", "coverage": "coverage", "shelves": "shelves",
                   "tunes": "copied-tunes", "films": "films", "people": "people",
-                  "lyric_study": "lyric-words"}
+                  "lyric_study": "lyric-words", "lyric_years": "lyric-words-years"}
     for k, data in lenses.items():
         p = out / "lenses" / f"{lens_names[k]}.json"
         wrote(p, "lens", _dump(p, data))

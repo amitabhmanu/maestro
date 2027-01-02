@@ -343,7 +343,18 @@ def test_lyric_study_holds_counts_only_and_ships_as_a_lens(tmp_path):
     """The lyric-word study (`#atlas/lens/lyric-words`): every word shown has a gloss, series fit the periods, no text
     longer than a word is a lyric, and the file on the site is the curated one."""
     study = json.loads((ROOT / "maestros/atlas/lyric_study.json").read_text(encoding="utf-8"))
-    assert study == json.loads((ROOT / "web/canon/atlas/lenses/lyric-words.json").read_text(encoding="utf-8"))
+    depth = json.loads((ROOT / "maestros/hindi-films/lyric-depth/depth.json").read_text(encoding="utf-8"))
+    main, years = B.lyric_lens(study, depth)
+    lenses = ROOT / "web/canon/atlas/lenses"
+    assert main == json.loads((lenses / "lyric-words.json").read_text(encoding="utf-8"))
+    assert years == json.loads((lenses / "lyric-words-years.json").read_text(encoding="utf-8"))
+    assert main["songs"] == depth["corpus"]["songs"] == sum(years["songs"])
+    assert all(" " not in w and sum(v) >= study["min_songs"] for w, v in years["words"].items())
+    shown = {w for i, o in main["turn_words"].values() for w in i + o} | set(main["tracks"]) | set(main["company_all"])
+    shown |= {w for b in study["breaks"] for w in b["in"] + b["out"]} | {w for t in main["themes"] for w in t["words"]}
+    assert shown <= set(years["words"])      # every word a visitor can click can be followed year by year
+    assert len(main["themes"]) == 26 and {" ".join(t["words"][:2]) for t in main["themes"]} == set(study["theme_names"])
+    assert B.lyric_lens(study, None)[1] is None
     n = len(study["periods"])
     assert all(len(rows) == n and all(len(r) == 5 for r in rows) for rows in study["tracks"].values())
     used = set(study["tracks"]) | {r[0] for r in study["moral"]}
