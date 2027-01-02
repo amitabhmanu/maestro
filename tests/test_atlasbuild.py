@@ -199,3 +199,18 @@ def test_build_years_counts_films_and_waves_per_year():
     assert [f["id"] for f in ys["1951"]["top"]] == [1]
     assert [f["id"] for f in ys["1951"]["pics"]] == [2, 1]
     assert ys["1952"]["pics"] == []
+
+
+def test_depth_lens_keeps_counts_apart_and_keys_words_by_their_shown_spelling():
+    from maestro.atlasbuild import depth_lens
+    depth = {"corpus": {"songs": 3, "years": {"1950": 2, "1952": 1}},
+             "turning": [{"year": 1951, "all": {"z": 4.0}}],
+             "counts": {"songs": {"all": {"1950": 2}},
+                        "words": {"ishk": {"label": "ishq", "years": {"1950": 1, "1952": 1}},
+                                  "dil": {"label": "dil", "years": {"1950": 2}}}}}
+    main, words = depth_lens(depth)
+    assert "counts" not in main and main["turning"] == depth["turning"]
+    assert main["songs_by_place"] == {"all": {"1950": 2}}
+    assert words["years"] == [1950, 1951, 1952] and words["songs"] == [2, 0, 1]
+    assert words["words"] == {"ishq": [1, 0, 1], "dil": [2, 0, 0]}
+    assert words["alias"] == {"ishk": "ishq"}

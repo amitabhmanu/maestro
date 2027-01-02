@@ -807,6 +807,7 @@ const ATLAS = (() => {
         <a class="at-card at-way" href="#atlas/lens/people"><span class="k mono">LENS · PEOPLE</span><b>Degrees of Lata</b><span>Who worked with whom: chains between any two people, most partners, bridges.</span></a>
         <a class="at-card at-way" href="#atlas/lens/teams"><span class="k mono">LENS · FILMS</span><b>Teams</b><span>Composers and lyricists who worked together most, film by film.</span></a>
         <a class="at-card at-way" href="#atlas/lens/studios"><span class="k mono">LENS · FILMS</span><b>Studios and banners</b><span>The banners that made the most films, by decade.</span></a>
+        <a class="at-card at-way" href="#atlas/lens/lyric-depth"><span class="k mono">LENS · HINDI FILM LYRICS</span><b>Lyrics in depth</b><span>Ninety years of film song words: where they turned, themes, women's and men's words, meaning, Madras.</span></a>
         <a class="at-card at-way" href="#atlas/lens/languages"><span class="k mono">LENS · SONGS</span><b>Languages</b><span>The languages each canon sang in.</span></a></div>`, "l-h")}</div>`;
   }
   function decadePage(d) {
@@ -1945,12 +1946,266 @@ const ATLAS = (() => {
         <p><a class="at-btn" href="#atlas/lens/people/${esc(slug)}">Degrees of ${esc(pFirst(p.name))}</a></p>`;
     }).catch(() => el.closest("section")?.remove());
   }
+  // ---------------------------------------------------------------- lyrics in depth (#atlas/lens/lyric-depth)
+  // The deep analysis of Hindi film lyrics (scripts/lyric_depth.py): word counts and statistics only, read from
+  // the full lyrics held privately; the site never shows a line. lenses/lyric-depth.json holds every analysis,
+  // lenses/lyric-depth-words.json each word's songs per year (loaded when a visitor follows a word).
+  const LD = { year: 1961, groups: ["all", "same_lyricists", "other_singers"], words: ["ishq", "pyar", "yaar"], turn: 4, era: null, gram: "all",
+    company: "yaar", city: null, themeSort: "order", charts: {}, W: null };
+  const LD_GROUPS = [["all", "All songs"], ["same_lyricists", "Same lyricists on both sides"], ["other_singers", "Songs by singers the first run did not have"],
+    ["women_solos", "Women's solos"], ["men_solos", "Men's solos"]];
+  const LD_PEAKS = [1953, 1961, 1962, 1969, 1970, 2007, 2008, 2015];
+  const LD_GRAM = [["tu", "tu (intimate you)"], ["tum", "tum (familiar you)"], ["aap", "aap (formal you)"], ["main", "main (I)"], ["ham", "ham (we, or a lofty I)"],
+    ["question", "a question"], ["negation", "a no or not"], ["past", "the past tense"], ["if", "an if"], ["yaad", "memory (yaad)"], ["future", "the future tense"]];
+  const LD_FORM = [["words", "Words in a song", 0], ["different_words", "Different words", 0], ["words_per_line", "Words a line", 1],
+    ["repeated_lines", "Lines sung again", "%"], ["variety_first_80", "Variety in the first 80 words", "%"], ["rhymed_neighbours", "Lines rhymed with the next", "%"], ["english_song", "Songs with English", "%"]];
+  const LD_DRV = [["lyricist", "Lyricist"], ["year", "Year"], ["voice", "Voice (woman, man, both)"], ["composer", "Composer"], ["genre", "Kind of song"], ["city", "Film city"]];
+  // a followed word keeps its colour while others come and go
+  const ldSlot = w => { LD.slot = LD.slot || {}; for (const k of Object.keys(LD.slot)) if (!LD.words.includes(k)) delete LD.slot[k];
+    if (LD.slot[w] == null) { const used = new Set(Object.values(LD.slot)); let i = 0; while (used.has(i)) i++; LD.slot[w] = i; } return LD.slot[w]; };
+  const pct = (x, d = 1) => (100 * (+x || 0)).toFixed(d) + "%";
+  const ldColor = i => `var(--ld-${i + 1})`;
+  const ldWordChips = (list, signed) => `<div class="ld-words">${list.map(([w, z]) => `<span class="ld-w${signed && z < 0 ? " out" : ""}">${esc(w)} <span class="mono">${(z > 0 && signed ? "+" : "") + (+z).toFixed(1)}</span></span>`).join("")}</div>`;
+  const ldTabs = (list, cur, attr, label) => `<div class="at-toggle light" role="group" aria-label="${esc(label)}">${list.map(([k, n]) => `<button type="button" data-${attr}="${esc(k)}" aria-pressed="${String(k) === String(cur)}">${esc(n)}</button>`).join("")}</div>`;
+
+  // a line chart over years: series [{label, color, v: {year: value}}]; hover shows every series at that year
+  function ldLines(id, years, series, o = {}) {
+    const W = 1000, H = o.h || 280, L0 = 46, R0 = 150, T0 = 14, B0 = 30;
+    const vals = series.flatMap(s => Object.values(s.v).filter(v => v != null));
+    let lo = Math.min(0, ...vals), hi = Math.max(o.min || 0, ...vals);
+    if (hi === lo) hi = lo + 1;
+    const step = o.step || (hi - lo > 20 ? 5 : hi - lo > 8 ? 2 : hi - lo > 2 ? 1 : hi - lo > 0.2 ? 0.05 : 0.01);
+    hi = Math.ceil(hi / step) * step; lo = Math.floor(lo / step) * step;
+    const y0 = years[0], y1 = years[years.length - 1];
+    const X = y => L0 + (y - y0) / Math.max(1, y1 - y0) * (W - L0 - R0), Y = v => T0 + (hi - v) / (hi - lo) * (H - T0 - B0);
+    const grid = []; for (let v = lo; v <= hi + 1e-9; v += step * (Math.round((hi - lo) / step) > 8 ? 2 : 1)) grid.push(v);
+    const lab = v => o.fmt ? o.fmt(v) : (+v.toFixed(2)).toString();
+    const paths = series.map(s => {
+      let d = "", pen = false;
+      for (const y of years) { const v = s.v[y]; if (v == null) { pen = false; continue; } d += `${pen ? "L" : "M"}${X(y).toFixed(1)} ${Y(v).toFixed(1)}`; pen = true; }
+      return `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    }).join("");
+    // end labels, nudged apart
+    const ends = series.map(s => { const ys = years.filter(y => s.v[y] != null); const y = ys[ys.length - 1]; return y == null ? null : { s, y, py: Y(s.v[y]) }; }).filter(Boolean).sort((a, b) => a.py - b.py);
+    for (let i = 1; i < ends.length; i++) if (ends[i].py - ends[i - 1].py < 15) ends[i].py = ends[i - 1].py + 15;
+    const endLab = ends.map(e => `<circle cx="${X(e.y).toFixed(1)}" cy="${Y(e.s.v[e.y]).toFixed(1)}" r="4" fill="${e.s.color}" stroke="var(--panel)" stroke-width="2"/><text x="${(X(e.y) + 8).toFixed(1)}" y="${(e.py + 4).toFixed(1)}" class="ld-end">${esc(e.s.short || e.s.label)}</text>`).join("");
+    const ref = o.ref != null && o.ref > lo && o.ref < hi ? `<line x1="${L0}" x2="${W - R0}" y1="${Y(o.ref)}" y2="${Y(o.ref)}" class="ld-ref"/><text x="${W - R0 + 8}" y="${Y(o.ref) + 4}" class="ld-tick">${esc(o.refLabel || "")}</text>` : "";
+    const mark = o.mark != null ? `<line x1="${X(o.mark)}" x2="${X(o.mark)}" y1="${T0}" y2="${H - B0}" class="ld-mark"/>` : "";
+    const xt = years.filter(y => y % 10 === 0).map(y => `<text x="${X(y)}" y="${H - 10}" text-anchor="middle" class="ld-tick">${y}</text>`).join("");
+    LD.charts[id] = { years, series, X, Y, W, H, L0, R0, T0, B0, fmt: o.tip || lab, click: o.click };
+    return `<div class="ld-chart" data-ld-chart="${id}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || "Line chart")}">
+      ${grid.map(v => `<line x1="${L0}" x2="${W - R0}" y1="${Y(v)}" y2="${Y(v)}" class="${v === 0 ? "ld-base" : "ld-grid"}"/><text x="${L0 - 8}" y="${Y(v) + 4}" text-anchor="end" class="ld-tick">${lab(v)}</text>`).join("")}
+      ${xt}${ref}${mark}${paths}${endLab}<line class="ld-cross" x1="0" x2="0" y1="${T0}" y2="${H - B0}" visibility="hidden"/>
+      <rect class="ld-hit" x="${L0}" y="${T0}" width="${W - L0 - R0}" height="${H - T0 - B0}" fill="transparent"${o.click ? ` style="cursor:pointer"` : ""}/></svg>
+      <div class="ld-tip" hidden></div>
+      <div class="at-legendrow ld-legend">${series.map(s => `<span class="ld-key"><i style="background:${s.color}"></i>${esc(s.label)}</span>`).join("")}</div></div>`;
+  }
+  function wireLdCharts(main) {
+    main.querySelectorAll("[data-ld-chart]").forEach(box => {
+      const C = LD.charts[box.dataset.ldChart]; if (!C) return;
+      const svg = box.querySelector("svg"), hit = box.querySelector(".ld-hit"), cross = box.querySelector(".ld-cross"), tip = box.querySelector(".ld-tip");
+      const yearAt = ev => { const r = svg.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width * C.W;
+        let best = C.years[0]; for (const y of C.years) if (Math.abs(C.X(y) - x) < Math.abs(C.X(best) - x)) best = y; return best; };
+      hit.addEventListener("pointermove", ev => {
+        const y = yearAt(ev), r = svg.getBoundingClientRect();
+        cross.setAttribute("x1", C.X(y)); cross.setAttribute("x2", C.X(y)); cross.setAttribute("visibility", "visible");
+        const rows = C.series.map(s => [s, s.v[y]]).filter(([, v]) => v != null).sort((a, b) => b[1] - a[1]);
+        tip.innerHTML = `<b class="mono">${y}</b>${rows.map(([s, v]) => `<div><i style="background:${s.color}"></i>${esc(s.short || s.label)} <span class="mono">${C.fmt(v, s, y)}</span></div>`).join("") || `<div class="muted">no data</div>`}`;
+        tip.hidden = false;
+        const px = C.X(y) / C.W * r.width;
+        tip.style.left = Math.min(Math.max(px + 12, 0), r.width - 190) + "px"; tip.style.top = "8px";
+      });
+      hit.addEventListener("pointerleave", () => { cross.setAttribute("visibility", "hidden"); tip.hidden = true; });
+      if (C.click) hit.addEventListener("click", ev => C.click(yearAt(ev)));
+    });
+  }
+
+  async function lyricDepthPage() {
+    const D = await shard("canon/atlas/lenses/lyric-depth.json");
+    LD.charts = {};
+    const C = D.corpus, T = D.turning || [];
+    const tyears = T.map(r => r.year);
+    // 1. where the words turned
+    const gOn = LD_GROUPS.filter(([k]) => LD.groups.includes(k));
+    const turnSeries = gOn.map(([k, n]) => ({ label: n, short: n.replace(/ on both sides/, "").replace(/Songs by singers the first run did not have/, "Other singers"), color: ldColor(LD_GROUPS.findIndex(g => g[0] === k)),
+      v: Object.fromEntries(T.filter(r => r[k]).map(r => [r.year, r[k].z])) }));
+    const row = T.find(r => r.year === LD.year) || T[0];
+    const yearPanel = row ? `<div class="at-card ld-year"><span class="k mono">THE TURN AT ${row.year}</span>
+      <p class="small">${row.all ? `${fmt(row.all.sides[0])} songs of the years before ${row.year} against ${fmt(row.all.sides[1])} from ${row.year} on.` : ""} Words that came in and words that went out, with how far beyond chance each moved (z):</p>
+      <div class="at-grid2"><div><b>Came in</b>${ldWordChips(row.in || [], true)}</div><div><b>Went out</b>${ldWordChips(row.out || [], true)}</div></div>
+      <div class="at-tablebox"><table class="at-table ld-small"><thead><tr><th scope="col">Songs</th><th scope="col">Songs tested</th><th scope="col">Change against chance</th><th scope="col">z</th></tr></thead><tbody>
+      ${LD_GROUPS.map(([k, n]) => row[k] ? `<tr><th scope="row">${esc(n)}</th><td class="mono">${fmt(row[k].songs)}</td><td class="mono">${(row[k].distance / row[k].chance).toFixed(2)}×</td><td class="mono"><b>${row[k].z.toFixed(1)}</b></td></tr>` : `<tr><th scope="row">${esc(n)}</th><td colspan="3" class="muted small">too few songs</td></tr>`).join("")}
+      ${row.first_singers_same_size ? `<tr><th scope="row">First singers, cut to the other singers' size</th><td class="mono">${fmt((row.other_singers || {}).songs)}</td><td class="mono">${row.first_singers_same_size.ratio.toFixed(2)}×</td><td class="mono"><b>${row.first_singers_same_size.z.toFixed(1)}</b> <span class="muted">(lowest ${row.first_singers_same_size.z_low.toFixed(1)})</span></td></tr>` : ""}
+      </tbody></table></div></div>` : "";
+    const turnSec = `<p>For every year, the songs of the years just before are set against the songs just after. The line is how far apart their words are, against how far apart two random halves of the same songs would be (z; above 3 is beyond chance). The same test is run on songs whose lyricists wrote on both sides, so a new generation of writers cannot explain the turn, and on songs by singers outside the first canons.</p>
+      ${ldTabs(LD_GROUPS.map(([k, n]) => [k, n]), null, "ldg", "Groups shown").replace(/aria-pressed="false"/g, "").replace(/data-ldg="([^"]+)"/g, (m, k) => `${m} aria-pressed="${LD.groups.includes(k)}"`)}
+      ${ldLines("turn", tyears, turnSeries, { aria: "How far the words turned each year", ref: 3, refLabel: "beyond chance", mark: LD.year, click: y => { LD.year = y; render(); }, tip: v => v.toFixed(1) })}
+      <p class="small muted">Pick a year on the chart, or one of the peaks: ${LD_PEAKS.map(y => `<button type="button" class="linklike mono" data-ldy="${y}">${y}</button>`).join(" · ")}</p>
+      ${yearPanel}
+      <details class="ld-details"><summary>Every year as a table</summary><div class="at-tablebox"><table class="at-table ld-small"><thead><tr><th scope="col">Year</th>${LD_GROUPS.map(([, n]) => `<th scope="col">${esc(n)}</th>`).join("")}<th scope="col">First singers, same size</th></tr></thead><tbody>
+        ${T.map(r => `<tr><th scope="row" class="mono">${r.year}</th>${LD_GROUPS.map(([k]) => `<td class="mono">${r[k] ? r[k].z.toFixed(1) : ""}</td>`).join("")}<td class="mono">${r.first_singers_same_size ? r.first_singers_same_size.z.toFixed(1) : ""}</td></tr>`).join("")}</tbody></table></div></details>`;
+    // 2. follow a word
+    const follow = `<p>Type a word to see the share of songs that use it, year by year (three years pooled, so one busy year does not jump). Up to five words at once. ${fmt(C.vocabulary)} words are counted, each used in at least ${C.min_songs} songs; romanised spellings of one word are counted together.</p>
+      <form class="ld-find" data-ld-find><label for="ld-q" class="k mono">FOLLOW A WORD</label><input id="ld-q" type="search" autocomplete="off" placeholder="ishq, pyar, yaar, piya, you…" list="ld-list"><datalist id="ld-list"></datalist><button type="submit" class="at-btn">Add</button></form>
+      <div class="ld-picked">${LD.words.map((w, i) => `<button type="button" class="ld-chip" data-ldrm="${esc(w)}" aria-label="Remove ${esc(w)}"><i style="background:${ldColor(ldSlot(w))}"></i>${esc(w)} ×</button>`).join("")}</div>
+      <div data-ld-follow><p class="muted small">Loading the word counts…</p></div>`;
+    // 3. turnover
+    const TO = D.turnover || [];
+    LD.turn = Math.min(LD.turn, TO.length - 1);
+    const to = TO[LD.turn];
+    const toMax = to ? Math.max(...to.words.map(w => Math.max(w.before, w.after))) : 1;
+    const turnover = to ? `${ldTabs(TO.map((t, i) => [i, `${t.from[0]}–${String(t.from[1]).slice(2)} → ${t.to[0]}–${String(t.to[1]).slice(2)}`]), LD.turn, "ldt", "Eras compared")}
+      <p>${fmt(to.songs[0])} songs of ${to.from[0]}–${to.from[1]} against ${fmt(to.songs[1])} of ${to.to[0]}–${to.to[1]}. ${to.stayers} lyricists wrote at least ten songs in both; their songs are ${pct(to.stayers_share, 0)} of the two spans. Their own words moved ${pct(to.stayers_change_against_all, 0)} as far as all songs' words did, and that change inside their own songs makes up ${pct(to.within_share_of_change, 0)} of the whole shift. ${to.stayers_change_against_all >= 0.75 ? "The writers who stayed changed with the times: the shift is not only new people." : "Much of the shift came with writers who were new."}</p>
+      <div class="ld-dumbbells">${to.words.map(w => { const a = 100 * w.before / toMax, b = 100 * w.after / toMax, up = w.after > w.before;
+        return `<div class="ld-db" title="${esc(`${w.word}: ${pct(w.before)} of songs before, ${pct(w.after)} after (z ${w.z})`)}"><span class="l">${esc(w.word)}</span><span class="b"><i class="seg ${up ? "up" : "down"}" style="left:${Math.min(a, b).toFixed(1)}%;width:${Math.abs(b - a).toFixed(1)}%"></i><i class="dot from" style="left:${a.toFixed(1)}%"></i><i class="dot to ${up ? "up" : "down"}" style="left:${b.toFixed(1)}%"></i></span><span class="n mono">${pct(w.before)} → ${pct(w.after)}</span></div>`; }).join("")}</div>
+      <p class="small muted"><span class="ld-key"><i class="ring"></i>earlier share</span> <span class="ld-key"><i style="background:var(--ld-1)"></i>later, rose</span> <span class="ld-key"><i style="background:var(--ld-2)"></i>later, fell</span> The 30 words that moved most, by how far beyond chance.</p>` : "";
+    // 4. themes
+    const TH = (D.themes || {}).themes || [];
+    const periods = Object.keys((D.form || {}).periods || {});
+    const thRows = TH.map((t, i) => ({ t, i, first: (t.by["period " + periods[0]] || [0])[0], last: (t.by["period " + periods[periods.length - 1]] || [0])[0] }));
+    if (LD.themeSort === "rising") thRows.sort((a, b) => (b.last - b.first) - (a.last - a.first));
+    if (LD.themeSort === "share") thRows.sort((a, b) => b.t.share - a.t.share);
+    const thMax = Math.max(...TH.flatMap(t => periods.map(p => (t.by["period " + p] || [0])[0])));
+    const themes = `<p>Words that keep each other's company across ${fmt(D.themes.songs)} songs, found without being told what to look for. Each theme is named only by its words. Its bars are the share of songs of each period that lean on it; a stable theme is found again, nearly the same, when the songs are resampled.</p>
+      ${ldTabs([["order", "As found"], ["share", "Biggest first"], ["rising", "Most risen"]], LD.themeSort, "ldts", "Sort themes")}
+      <div class="ld-themes">${thRows.map(({ t, i }) => `<div class="at-card ld-theme"><span class="k mono">THEME ${i + 1} · ${pct(t.share)} OF SONGS · ${t.stable >= 0.8 ? "STABLE" : t.stable >= 0.5 ? "FAIRLY STABLE" : "LOOSE"}</span>
+        <p class="ld-tw">${t.words.slice(0, 10).map(esc).join(" · ")}</p>
+        <div class="ld-spark" role="img" aria-label="${esc("Share by period: " + periods.map(p => `${p} ${pct((t.by["period " + p] || [0])[0])}`).join(", "))}">${periods.map(p => { const v = (t.by["period " + p] || [0])[0]; return `<span title="${esc(`${p}: ${pct(v)} of songs`)}"><i style="height:${(100 * v / thMax).toFixed(1)}%"></i></span>`; }).join("")}</div>
+        <div class="ld-sparkx mono"><span>${periods[0].slice(0, 4)}</span><span>${periods[periods.length - 1].slice(0, 4)}+</span></div>
+        <p class="small muted">Bombay ${pct((t.by["place bombay"] || [0])[0])} · Madras ${pct((t.by["place madras"] || [0])[0])} · women ${pct((t.by["voice woman"] || [0])[0])} · men ${pct((t.by["voice man"] || [0])[0])} · duets ${pct((t.by["voice both"] || [0])[0])}</p></div>`).join("")}</div>`;
+    // 5. voice
+    const VW = (D.voice || {}).words || {}, eras = Object.keys(VW);
+    LD.era = eras.includes(LD.era) ? LD.era : eras[0];
+    const ve = VW[LD.era] || { songs: [0, 0], women: [], men: [] };
+    const vList = (rows) => { const vMax = Math.max(1e-9, ...rows.map(r => Math.max(r[2], r[3]))); return `<ul class="ld-vs">${rows.map(([w, z, sw, sm]) => `<li title="${esc(`${w}: ${pct(sw)} of women's songs, ${pct(sm)} of men's (z ${z})`)}"><span class="l">${esc(w)}</span><span class="b"><i class="w" style="width:${(100 * sw / vMax).toFixed(1)}%"></i><i class="m" style="width:${(100 * sm / vMax).toFixed(1)}%"></i></span><span class="n mono">${pct(sw)} · ${pct(sm)}</span></li>`).join("")}</ul>`; };
+    const GR = (D.voice || {}).grammar || {}, gk = GR[LD.gram] ? LD.gram : "all", gp = Object.keys(GR[gk] || {});
+    const shadeP = v => v >= 0.6 ? 5 : v >= 0.45 ? 4 : v >= 0.3 ? 3 : v >= 0.15 ? 2 : v > 0 ? 1 : 0;
+    const voice = `<p>Songs a woman sings alone against songs a man sings alone, in the same years. Each bar pair is the share of women's songs (<span class="ld-key"><i style="background:var(--ld-1)"></i>women</span>) and men's songs (<span class="ld-key"><i style="background:var(--ld-2)"></i>men</span>) that use the word; the 25 words that lean most each way.</p>
+      ${ldTabs(eras.map(e => [e, e.replace("-2030", "+")]), LD.era, "lde", "Era")}
+      <p class="small muted">${fmt(ve.songs[0])} women's solos and ${fmt(ve.songs[1])} men's solos in ${esc(LD.era.replace("-2030", " on"))}.</p>
+      <div class="at-grid2"><div><h3 class="ld-h3">Leans to women</h3>${vList(ve.women)}</div><div><h3 class="ld-h3">Leans to men</h3>${vList(ve.men)}</div></div>
+      <h3 class="ld-h3">How the songs speak</h3><p class="small">The share of songs that use each form at least once.</p>
+      ${ldTabs([["all", "All songs"], ["woman", "Women's solos"], ["man", "Men's solos"]], gk, "ldgr", "Voice")}
+      <div class="at-tablebox" tabindex="0" role="region" aria-label="Table (scrolls sideways on narrow screens)"><table class="at-table"><thead><tr><th scope="col">Songs with…</th>${gp.map(p => `<th scope="col" class="mono">${esc(p.replace("-2030", "+"))}</th>`).join("")}</tr></thead><tbody>
+        <tr><th scope="row" class="muted">songs</th>${gp.map(p => `<td class="mono muted">${fmt(GR[gk][p].songs)}</td>`).join("")}</tr>
+        ${LD_GRAM.map(([k, n]) => `<tr><th scope="row">${esc(n)}</th>${gp.map(p => { const v = (GR[gk][p][k] || [0])[0]; return `<td class="mono h${shadeP(v)}" title="${esc(`${pct(v)} (range ${pct((GR[gk][p][k] || [])[1] || 0)}–${pct((GR[gk][p][k] || [])[2] || 0)})`)}">${pct(v, 0)}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>`;
+    // 6. meaning
+    const M = D.meaning || {}, comp = M.company || {}, mEras = Object.keys(M.eras || {});
+    LD.company = comp[LD.company] ? LD.company : Object.keys(comp)[0];
+    const cw = comp[LD.company] || {};
+    const meaning = `<p>A word's meaning shows in the words that stand beside it. For ${Object.keys(comp).length} common words, these are the words found with it far more often than chance, era by era (songs together, and z).</p>
+      <form class="ld-find" data-ld-company><label for="ld-cw" class="k mono">A WORD'S COMPANY</label><select id="ld-cw">${Object.keys(comp).sort().map(w => `<option${w === LD.company ? " selected" : ""}>${esc(w)}</option>`).join("")}</select></form>
+      <div class="at-tablebox" tabindex="0" role="region" aria-label="Table (scrolls sideways on narrow screens)"><table class="at-table ld-company"><thead><tr><th scope="col">Era</th><th scope="col">Songs with <i>${esc(LD.company)}</i></th><th scope="col">Its company</th></tr></thead><tbody>
+        ${mEras.map(e => { const x = cw[e] || { songs: 0, with: [] }; return `<tr><th scope="row" class="mono">${esc(e.replace("-2030", "+"))}</th><td class="mono">${fmt(x.songs)}</td><td class="ld-left">${x.with.length ? x.with.map(([w, n, z]) => `<span class="ld-w">${esc(w)} <span class="mono">${n} · ${(+z).toFixed(1)}</span></span>`).join(" ") : `<span class="muted small">nothing beyond chance</span>`}</td></tr>`; }).join("")}</tbody></table></div>
+      <h3 class="ld-h3">Words whose company changed most</h3>
+      ${(M.changed || []).map(c => `<p class="small"><b>${esc(c.from.replace("-2030", "+"))} → ${esc(c.to.replace("-2030", "+"))}</b> <span class="muted">(${c.beyond_3} of ${fmt(c.tested)} words tested changed beyond chance)</span></p>
+        <div class="ld-words">${c.words.filter(w => w.z > 3).slice(0, 24).map(w => comp[w.word] ? `<button type="button" class="ld-w linklike" data-ldc="${esc(w.word)}">${esc(w.word)} <span class="mono">${w.z.toFixed(1)}</span></button>` : `<span class="ld-w">${esc(w.word)} <span class="mono">${w.z.toFixed(1)}</span></span>`).join("")}</div>`).join("")}`;
+    // 7. form
+    const FP = (D.form || {}).periods || {};
+    const form = `<p>Each period's average song, counted from its full words.</p>
+      <div class="at-tablebox" tabindex="0" role="region" aria-label="Table (scrolls sideways on narrow screens)"><table class="at-table"><thead><tr><th scope="col">The average song</th>${periods.map(p => `<th scope="col" class="mono">${esc(p.replace("-2030", "+"))}</th>`).join("")}</tr></thead><tbody>
+        <tr><th scope="row" class="muted">songs</th>${periods.map(p => `<td class="mono muted">${fmt(FP[p].songs)}</td>`).join("")}</tr>
+        ${LD_FORM.map(([k, n, d]) => { const vs = periods.map(p => (FP[p][k] || [0])[0]), mx = Math.max(...vs), mn = Math.min(...vs);
+          return `<tr><th scope="row">${esc(n)}</th>${vs.map((v, i) => `<td class="mono${v === mx ? " ld-hi" : v === mn ? " ld-lo" : ""}" title="${esc(`range ${d === "%" ? pct(FP[periods[i]][k][1]) + "–" + pct(FP[periods[i]][k][2]) : FP[periods[i]][k][1].toFixed(1) + "–" + FP[periods[i]][k][2].toFixed(1)}`)}">${d === "%" ? pct(v) : v.toFixed(d)}</td>`).join("")}</tr>`; }).join("")}</tbody></table></div>
+      <p class="small muted">Bold is each row's highest period, faint its lowest. Hover a cell for its range.</p>`;
+    // 8. dating
+    const DT = D.dating || {}, LY = (DT.lyricists || []).slice().sort((a, b) => b.sounds_later_by - a.sounds_later_by);
+    const dMax = Math.max(5, ...LY.map(l => Math.max(Math.abs(l.range[0]), Math.abs(l.range[1]))));
+    const dX = v => 50 + 50 * v / dMax;
+    const dating = `<p>A model learnt to guess a song's year from its words alone. On songs it had not seen it is off by <b>${DT.error_years.toFixed(1)} years</b> on average, against ${DT.error_guessing_median.toFixed(1)} for always guessing the middle year (correlation ${DT.correlation.toFixed(2)}); on lyricists it had never seen, ${DT.unseen_lyricists.error_years.toFixed(1)} years. So the words carry their time.</p>
+      <p>Where a lyricist's songs sound later or earlier than their real years, the lyricist wrote ahead of, or behind, the words of the day:</p>
+      <ul class="ld-range">${LY.map(l => `<li title="${esc(`${l.lyricist}: ${fmt(l.songs)} songs, middle year ${l.median_year}; sounds ${l.sounds_later_by >= 0 ? "later" : "earlier"} by ${Math.abs(l.sounds_later_by)} years (${l.range[0]} to ${l.range[1]})`)}"><span class="l">${esc(l.lyricist)} <span class="muted mono small">${l.median_year}</span></span><span class="b"><i class="zero"></i><i class="rg" style="left:${dX(l.range[0]).toFixed(1)}%;width:${(dX(l.range[1]) - dX(l.range[0])).toFixed(1)}%"></i><i class="pt ${l.sounds_later_by >= 0 ? "up" : "down"}" style="left:${dX(l.sounds_later_by).toFixed(1)}%"></i></span><span class="n mono">${l.sounds_later_by > 0 ? "+" : ""}${l.sounds_later_by.toFixed(1)}</span></li>`).join("")}</ul>
+      <div class="ld-rangex mono small"><span></span><span>← sounds earlier · ${dMax.toFixed(0)} years</span><span>0</span><span>${dMax.toFixed(0)} years · sounds later →</span><span></span></div>
+      <p class="small muted">Years a lyricist's songs sound later (+) or earlier (−) than they are, with the range from resampling; lyricists with at least 60 songs. The line in the middle is "sounds its age".</p>
+      <div class="at-grid2"><div><h3 class="ld-h3">Words that date a song early</h3><div class="ld-words">${(DT.early_words || []).slice(0, 40).map(w => `<span class="ld-w">${esc(w)}</span>`).join("")}</div></div>
+      <div><h3 class="ld-h3">Words that date a song late</h3><div class="ld-words">${(DT.late_words || []).slice(0, 40).map(w => `<span class="ld-w">${esc(w)}</span>`).join("")}</div></div></div>`;
+    // 9. cities
+    const CI = D.cities || {}, cks = Object.keys(CI);
+    LD.city = cks.includes(LD.city) ? LD.city : cks[0];
+    const cv = CI[LD.city] || { more: [], less: [] };
+    const cities = `<p>Hindi films made in Madras against Hindi films made in Bombay. Each test holds something equal so that it cannot explain the difference; the placebo compares two random sets of Bombay films cut to Madras's size, to show how much differs by chance alone.</p>
+      ${ldTabs(cks.map(k => [k, k.replace(/^(\w)/, m => m.toUpperCase())]), LD.city, "ldci", "Comparison")}
+      <p>${fmt(cv.songs)} songs from ${fmt(cv.films)} films; of ${fmt(cv.tested)} words tested, <b>${cv.beyond_3}</b> differ beyond chance (z above 3)${/placebo/.test(LD.city) ? ", which is what chance alone gives" : ""}.</p>
+      <div class="at-grid2"><div><h3 class="ld-h3">More in ${esc(LD.city.split(",")[0].replace(/^./, c => c.toUpperCase()))}</h3>${ldShareList(cv.more, 1)}</div><div><h3 class="ld-h3">Less in ${esc(LD.city.split(",")[0].replace(/^./, c => c.toUpperCase()))}</h3>${ldShareList(cv.less, 2)}</div></div>`;
+    // 10. drivers
+    const DR = D.drivers || {};
+    const drMax = Math.max(...LD_DRV.map(([k]) => DR.mean_alone[k] || 0));
+    const drivers = `<p>What decides which words a song uses? For the ${DR.words.length} commonest words in ${fmt(DR.songs)} songs, the share of the word's use each thing explains on its own, and what only it explains once the others are known.</p>
+      <ul class="ld-vs ld-drv">${LD_DRV.map(([k, n]) => `<li title="${esc(`${n}: explains ${pct(DR.mean_alone[k], 2)} on its own, ${pct(Math.max(0, DR.mean_only[k]), 2)} that nothing else does`)}"><span class="l">${esc(n)}</span><span class="b"><i class="w" style="width:${(100 * Math.max(0, DR.mean_alone[k]) / drMax).toFixed(1)}%"></i><i class="m" style="width:${(100 * Math.max(0, DR.mean_only[k]) / drMax).toFixed(1)}%"></i></span><span class="n mono">${pct(DR.mean_alone[k], 2)} · ${pct(DR.mean_only[k], 2)}</span></li>`).join("")}</ul>
+      <p class="small muted"><span class="ld-key"><i style="background:var(--ld-1)"></i>on its own</span> <span class="ld-key"><i style="background:var(--ld-2)"></i>only it</span> Each word is mostly the song's own choice: even the lyricist, the strongest, explains about one part in a hundred of a word's use.</p>`;
+    // the page
+    const stat = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
+    return lensHero("LENS · HINDI FILM LYRICS", "Lyrics in depth", `What the words of Hindi film songs did over ninety years: where they turned, what came and went, the themes, how women's and men's songs differ, what words mean beside each other, and what a Madras film sounds like. Read from the full lyrics of ${fmt(C.songs)} songs; only word counts are shown here, never a line.`)
+      + `<div class="at-wrap at-body ld">
+      <dl class="at-stats light">${stat("SONGS", fmt(C.songs))}${stat("FILMS", fmt(C.films))}${stat("CANONS", fmt(Object.keys(C.canons || {}).length))}${stat("WORDS COUNTED", fmt(C.vocabulary))}${stat("YEARS", `${tyears[0] || ""}–${tyears[tyears.length - 1] || ""}`)}</dl>
+      <nav class="ld-toc small" aria-label="On this page">${[["ld-turn", "Turns"], ["ld-follow", "Follow a word"], ["ld-to", "Came and went"], ["ld-th", "Themes"], ["ld-v", "Women and men"], ["ld-m", "Meaning"], ["ld-f", "Song shape"], ["ld-d", "Dating"], ["ld-c", "Madras"], ["ld-dr", "What decides"], ["ld-n", "How"]].map(([id, n]) => `<a href="#atlas/lens/lyric-depth" data-ldgo="${id}">${n}</a>`).join("")}</nav>
+      ${section("Where the words turned", turnSec, "ld-turn")}
+      ${section("Follow a word", follow, "ld-follow")}
+      ${section("Words that came and went", turnover, "ld-to")}
+      ${section("Themes", themes, "ld-th")}
+      ${section("Women's words and men's words", voice, "ld-v")}
+      ${section("The company a word keeps", meaning, "ld-m")}
+      ${section("The shape of a song", form, "ld-f")}
+      ${section("Can the words date a song?", dating, "ld-d")}
+      ${section("Madras and Bombay", cities, "ld-c")}
+      ${section("What decides the words", drivers, "ld-dr")}
+      ${section("How this was counted", `<ul class="small ld-notes">
+        <li>The songs: every dated Tier A film song with stored lyrics in ${fmt(Object.keys(C.canons || {}).length)} Hindi and Urdu canons (singers, composers and lyricists), a song held by several canons counted once. Lyrics come from Hindi Geetmala and LRCLIB and stay private; this page holds counts and statistics only.</li>
+        <li>Films are the unit of chance: every range and z resamples whole films, so one film's many songs cannot make a word look common.</li>
+        <li>A word is counted once a song, and only if at least ${C.min_songs} songs use it. Romanised spellings are folded (long vowels, nasal endings, v and w); some pairs are still apart (jahan and jaha, toh and to, pahle and pehle), so part of the 2015 turn is spelling.</li>
+        <li>Voice comes from the singers' names: a song by women only is a woman's song, by men only a man's. A lyricist spelt two ways (Raja Mehdi and Raja Mahdi Ali Khan) is still counted as two.</li>
+        <li>The years 2000 on have fewer women's solos, so some of their lines are missing where there were too few songs to test.</li></ul>`, "ld-n")}
+      </div>`;
+  }
+  function ldShareList(rows, slot) {
+    const mx = Math.max(...rows.map(r => Math.max(r[2], r[3])), 1e-9);
+    return `<ul class="ld-vs">${rows.map(([w, z, a, b]) => `<li title="${esc(`${w}: ${pct(a)} of these songs, ${pct(b)} of the comparison (z ${z})`)}"><span class="l">${esc(w)}</span><span class="b"><i class="${slot === 1 ? "w" : "m"}" style="width:${(100 * a / mx).toFixed(1)}%"></i><i class="cmp" style="width:${(100 * b / mx).toFixed(1)}%"></i></span><span class="n mono">${pct(a)} · ${pct(b)}</span></li>`).join("")}</ul>
+      <p class="small muted">Upper bar: these films. Grey bar: the comparison.</p>`;
+  }
+  async function ldFollow(main) {
+    const box = main.querySelector("[data-ld-follow]"); if (!box) return;
+    try {
+      const W = LD.W || (LD.W = await shard("canon/atlas/lenses/lyric-depth-words.json"));
+      const D = await shard("canon/atlas/lenses/lyric-depth.json");
+      const dl = main.querySelector("#ld-list"), q = main.querySelector("#ld-q");
+      if (q && dl) q.addEventListener("input", () => { const s = q.value.trim().toLowerCase(); dl.innerHTML = s.length < 2 ? "" : Object.keys(W.words).filter(w => w.startsWith(s)).slice(0, 12).map(w => `<option value="${esc(w)}">`).join(""); });
+      const ys = W.years, pool = (arr, i) => [i - 1, i, i + 1].filter(j => j >= 0 && j < ys.length).reduce((a, j) => a + arr[j], 0);
+      const series = LD.words.filter(w => W.words[w]).map((w, i) => ({ label: w, color: ldColor(ldSlot(w)),
+        v: Object.fromEntries(ys.map((y, k) => { const n = pool(W.songs, k); return [y, n >= 60 ? 100 * pool(W.words[w], k) / n : null]; }).filter(([, v]) => v != null)) }));
+      const missing = LD.words.filter(w => !W.words[w]);
+      const TR = (D.tracks || {}).words || {}, tp = Object.keys((D.tracks || {}).songs || {});
+      const trackRows = LD.words.filter(w => TR[w]);
+      box.innerHTML = (series.length ? ldLines("follow", ys.filter(y => series.some(s => s.v[y] != null)), series, { aria: "Share of songs using each word, by year", fmt: v => (v === 0 ? "0" : v.toFixed(v < 10 ? 1 : 0)) + "%", tip: v => v.toFixed(1) + "%" }) : `<p class="muted">Pick a word.</p>`)
+        + (missing.length ? `<p class="small muted">Not counted (fewer than ${D.corpus.min_songs} songs, or spelt another way): ${missing.map(esc).join(", ")}.</p>` : "")
+        + (trackRows.length ? `<h3 class="ld-h3">By voice, period by period</h3><p class="small">The share of songs using the word among songs sung by women only, by men only, and by singers outside the first canons.</p><div class="at-tablebox" tabindex="0" role="region" aria-label="Table (scrolls sideways on narrow screens)"><table class="at-table ld-small"><thead><tr><th scope="col">Word</th><th scope="col">Songs</th>${tp.map(p => `<th scope="col" class="mono">${esc(p.replace("-2030", "+"))}</th>`).join("")}</tr></thead><tbody>
+          ${trackRows.map(w => ["woman", "man", "other_singers"].map((g, gi) => `<tr><th scope="row">${gi ? "" : esc(w)}</th><td class="small">${{ woman: "women only", man: "men only", other_singers: "other singers" }[g]}</td>${tp.map(p => `<td class="mono">${pct((TR[w][p] || {})[g] || 0)}</td>`).join("")}</tr>`).join("")).join("")}</tbody></table></div>` : "");
+      wireLdCharts(box);
+    } catch { box.innerHTML = `<p class="muted">The word counts could not be loaded.</p>`; }
+  }
+  function wireLyricDepth(main) {
+    wireLdCharts(main);
+    const re = () => render();
+    main.querySelectorAll("[data-ldg]").forEach(b => b.onclick = () => { const k = b.dataset.ldg; LD.groups = LD.groups.includes(k) ? LD.groups.filter(x => x !== k) : LD.groups.concat(k); if (!LD.groups.length) LD.groups = ["all"]; re(); });
+    main.querySelectorAll("[data-ldy]").forEach(b => b.onclick = () => { LD.year = +b.dataset.ldy; re(); });
+    main.querySelectorAll("[data-ldt]").forEach(b => b.onclick = () => { LD.turn = +b.dataset.ldt; re(); });
+    main.querySelectorAll("[data-ldts]").forEach(b => b.onclick = () => { LD.themeSort = b.dataset.ldts; re(); });
+    main.querySelectorAll("[data-lde]").forEach(b => b.onclick = () => { LD.era = b.dataset.lde; re(); });
+    main.querySelectorAll("[data-ldgr]").forEach(b => b.onclick = () => { LD.gram = b.dataset.ldgr; re(); });
+    main.querySelectorAll("[data-ldci]").forEach(b => b.onclick = () => { LD.city = b.dataset.ldci; re(); });
+    main.querySelectorAll("[data-ldc]").forEach(b => b.onclick = () => { LD.company = b.dataset.ldc; re(); });
+    main.querySelectorAll("[data-ldrm]").forEach(b => b.onclick = () => { LD.words = LD.words.filter(w => w !== b.dataset.ldrm); re(); });
+    main.querySelectorAll("[data-ldgo]").forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.ldgo)?.scrollIntoView({ behavior: motionOK() ? "smooth" : "auto" }); });
+    const sel = main.querySelector("#ld-cw"); if (sel) sel.onchange = () => { LD.company = sel.value; re(); };
+    const f = main.querySelector("[data-ld-find]");
+    if (f) f.onsubmit = ev => { ev.preventDefault(); let w = f.querySelector("input").value.trim().toLowerCase(); w = ((LD.W || {}).alias || {})[w] || w; if (w && !LD.words.includes(w)) { LD.words = LD.words.concat(w).slice(-5); re(); } };
+    ldFollow(main);
+  }
   const LENSES = { "borrowed-tunes": [borrowedPage, wireBorrowed], ragas: [ragasPage], people: [peoplePage, wirePeople],
     teams: [filmsLensPage("teams", "LENS · FILMS", "Teams", "The composer and lyricist pairs who made songs together in the most films, from each song's own credits.",
       (t, F) => [`${t.composer} & ${t.lyricist}`, t.films, null, `<span class="at-pair" aria-hidden="true">${face(F, t.composer)}${face(F, t.lyricist)}</span>`], "Team"), wireLensReg],
     studios: [filmsLensPage("banners", "LENS · FILMS", "Studios and banners", "The banners and studios that made the most films, decade by decade. Spellings of one banner are joined.",
       b => [b.name, b.films], "Banner"), wireLensReg],
-    languages: [languagesPage] };
+    languages: [languagesPage], "lyric-depth": [lyricDepthPage, wireLyricDepth] };
 
   // ---------------------------------------------------------------- docked player and queue
   // Free films (Commons and archive.org embeds only) play in a dock that stays while you move around the atlas.

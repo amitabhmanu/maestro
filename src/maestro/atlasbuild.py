@@ -12,7 +12,9 @@ Writes under `<out>/canon/atlas/`:
   credits (other titles, director, music, lyrics, writer, cast, banner, remakes, Wikipedia article, the song
   file that lists its songs). No IMDb ids.
 - `lenses/<lens>.json`: film teams, banners and languages per register (`films`), ragas, lyric words (aggregate waves only), gems (the tags visitors see), one-hit
-  wonders, reported copied tunes (citations only; computed matches stay private) and playable coverage.
+  wonders, reported copied tunes (citations only; computed matches stay private) and playable coverage;
+  `lenses/lyric-depth.json` and `lyric-depth-words.json`: the deep analysis of Hindi film lyrics
+  (`scripts/lyric_depth.py`, its counts-only result in `maestros/hindi-films/lyric-depth/depth.json`).
 - `observations.json`: every observation the templates produce, each with its evidence, guardrail values,
   the view it links to and its status (`candidate` until the user keeps it; `user` decisions in
   `maestros/atlas/observations.tsv` win and survive rebuilds).
@@ -220,6 +222,7 @@ def build_register(at: A.Atlas, snap: dict[str, Any], industry: str, images: dic
 
 ART_FILMS = 12
 LENS_ART = {"borrowed-tunes": "reg:hindi-films", "ragas": "reg:hindi-films", "languages": "reg:hindi-films",
+            "lyric-depth": "reg:hindi-films",
             "teams": "all", "studios": "all"}
 
 
@@ -303,7 +306,7 @@ def build_art(at: A.Atlas, reg_shards: dict[str, dict[str, list[dict[str, Any]]]
 # ---- sound ---------------------------------------------------------------------
 
 SOUND_CLIPS = 6
-LENS_SOUND = {"ragas": "raga", "borrowed-tunes": "reg:hindi-films", "languages": "reg:hindi-films",
+LENS_SOUND = {"ragas": "raga", "borrowed-tunes": "reg:hindi-films", "languages": "reg:hindi-films", "lyric-depth": "reg:hindi-films",
               "teams": "reg:hindi-films", "studios": "reg:hindi-films"}
 
 
@@ -625,6 +628,30 @@ def words_lens(words: dict[str, dict[str, Any]]) -> dict[str, Any]:
     return {"format": "maestro-atlas-words/1",
             "canons": {slug: {"text": w.get("text"), "min_songs": w.get("min_songs"), "waves": w.get("waves", [])[:40]}
                        for slug, w in words.items()}}
+
+
+DEPTH = Path("maestros/hindi-films/lyric-depth/depth.json")
+
+
+def depth_lens(depth: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+    """The lyric-depth lens from `scripts/lyric_depth.py`'s counts-only result: every analysis as it stands, and
+    apart (loaded only when a visitor follows a word) each word's songs per year, aligned to one list of years.
+    Holds word counts and statistics only, never a line of lyrics."""
+    counts = depth.get("counts") or {}
+    main = {k: v for k, v in depth.items() if k != "counts"}
+    main["format"] = "maestro-atlas-lyric-depth/1"
+    main["songs_by_place"] = counts.get("songs") or {}
+    per_year = (depth.get("corpus") or {}).get("years") or {}
+    years = list(range(min(map(int, per_year)), max(map(int, per_year)) + 1)) if per_year else []
+    words: dict[str, list[int]] = {}
+    alias: dict[str, str] = {}     # the folded key, where it is not the spelling shown ("ishk" for "ishq")
+    for key, row in (counts.get("words") or {}).items():
+        by, label = row.get("years") or {}, row.get("label") or key
+        words[label] = [int(by.get(str(y), 0)) for y in years]
+        if key != label:
+            alias[key] = label
+    return main, {"format": "maestro-atlas-lyric-depth-words/1", "years": years,
+                  "songs": [int(per_year.get(str(y), 0)) for y in years], "words": words, "alias": alias}
 
 
 # ---- observations ----------------------------------------------------------------
@@ -1043,8 +1070,12 @@ def build(web: Path, atlas_dir: Path = A.DEFAULT_DIR, catalogue: Path | None = N
         for slug, graph in graphs.items():
             p = out / "lenses" / f"people-{slug}-graph.json"
             wrote(p, "lens", _dump(p, graph))
+    if DEPTH.exists():
+        lenses["depth"], depth_words = depth_lens(json.loads(DEPTH.read_text(encoding="utf-8")))
+        p = out / "lenses" / "lyric-depth-words.json"
+        wrote(p, "lens", _dump(p, depth_words))
     lens_names = {"gems": "gems", "words": "words", "ragas": "ragas", "coverage": "coverage", "shelves": "shelves",
-                  "tunes": "copied-tunes", "films": "films", "people": "people"}
+                  "tunes": "copied-tunes", "films": "films", "people": "people", "depth": "lyric-depth"}
     for k, data in lenses.items():
         p = out / "lenses" / f"{lens_names[k]}.json"
         wrote(p, "lens", _dump(p, data))
