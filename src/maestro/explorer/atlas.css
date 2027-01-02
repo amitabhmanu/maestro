@@ -1052,6 +1052,7 @@ button.ly-w { cursor: pointer; min-height: 40px; } button.ly-w:hover { border-co
 .ly-row { display: grid; grid-template-columns: minmax(118px, 150px) 1fr; gap: 14px; align-items: center; padding: 7px 0; }
 .ly-row .ly-w { border: 0; background: none; padding: 0; flex-direction: column; gap: 0; }
 .ly-row button.ly-w:hover b { text-decoration: underline; }
+.ly-drv { max-width: 760px; }
 .ly-cols { columns: 2 330px; column-gap: 36px; } .ly-cols .ly-row { break-inside: avoid; }
 .ly-bar { display: flex; align-items: center; gap: 8px; } .ly-bar + .ly-bar { margin-top: 2px; }
 .ly-bar .t { flex: 1; } .ly-bar .t i { display: block; height: 11px; min-width: 2px; border-radius: 0 4px 4px 0; }

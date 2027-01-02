@@ -352,9 +352,11 @@ def test_lyric_study_holds_counts_only_and_ships_as_a_lens(tmp_path):
     assert all(" " not in w and sum(v) >= study["min_songs"] for w, v in years["words"].items())
     shown = {w for i, o in main["turn_words"].values() for w in i + o} | set(main["tracks"]) | set(main["company_all"])
     shown |= {w for b in study["breaks"] for w in b["in"] + b["out"]} | {w for t in main["themes"] for w in t["words"]}
+    shown |= {w for ws in main["drivers"]["most"].values() for w in ws}
     assert shown <= set(years["words"])      # every word a visitor can click can be followed year by year
     assert len(main["themes"]) == 26 and {" ".join(t["words"][:2]) for t in main["themes"]} == set(study["theme_names"])
     assert B.lyric_lens(study, None)[1] is None
+    assert all(len(v) == len(study["periods"]) for who in main["grammar"].values() for v in who.values())
     n = len(study["periods"])
     assert all(len(rows) == n and all(len(r) == 5 for r in rows) for rows in study["tracks"].values())
     used = set(study["tracks"]) | {r[0] for r in study["moral"]}
